@@ -1,7 +1,7 @@
 # Phase 2A — Accepted independent review and closeout
 
 **Owner accepted:** November 30, 2026, with the independent-review qualifications.
-**Status:** Phase 2A closed and accepted for research purposes. Available original deliverable archived and verified.
+**Status:** Phase 2A accepted for research purposes; available original deliverable archived and verified. Evidence reconciliation open through Phase 2E (see §7).
 **Authority:** Research only. No engine, architecture, spending, infrastructure, implementation, deployment or data migration is authorized.
 
 ## 1. Archived deliverable and evidence limits
@@ -46,3 +46,19 @@ The owner accepted the review's proposed allocation of research effort: principa
 Continuous and modular character meshes remain candidates; unintended fused topology was the demonstrated articulation issue. CharacterForge's bounded success does not prove a general pipeline. Rendering causes are not isolated. Actual assistant environment capabilities, device measurements and complete astrology correctness remain unverified. WebKit's seven-day restriction has qualifying conditions and installed-app exceptions; test storage and recovery rather than promising durability. Keep local-first birth data and informed optional sharing. Cross-project save compatibility remains undecided; no player data transfer authorized.
 
 Phase 2A is accepted and closed based on the available owner-provided research, with evidence limitations above. Next recommended assignment: Phase 2B, subject to owner direction. No production implementation or new expenditure is authorized.
+
+## 7. Owner-directed evidence reconciliation (November 30, 2026)
+
+The owner directed that any substantive gaps in the available Phase 2A report be resolved through later research, with a supplemental report or cross-references as appropriate. Phase 2B is already underway, as reported by the owner. Do not interrupt it or require the owner to locate another export.
+
+The original response contains a substantive landscape, case studies, candidate matrix and handoff, but its session-local citations are not independently traceable from the archived file and the claimed separate source register is unavailable. The cause of the missing export is unknown; neither an interrupted session nor fabrication of the export has been established. Acceptance of the available strategic findings remains in effect; evidence reconciliation is open.
+
+**Required checkpoint — Phase 2E, before the Phase 3 shortlist and feasibility plan are approved:**
+
+1. Build a claim-and-coverage crosswalk from the archived 2A response, accepted closeout, original research agenda (R1–R10) and reviewed 2B–2E deliverables. Verify consequential inherited claims against current primary sources. Link exact report sections, portable URLs, dates, applicable versions and limitations.
+2. Route art/asset/rendering evidence to 2B; platform, engine deployment, persistence, environment and iPhone workflow evidence to 2C; architecture, gameplay production, verification and astrology evidence to 2D; rights, cost, staffing, comparative production, candidate synthesis and any residual landscape gaps to 2E. Do not repeat research already adequately covered by a traceable later report.
+3. Explicitly reconcile the original case studies, technology inventory and candidate priorities, emerging technologies, workflow alternatives, historical comparison, licensing and production burden, and research handoff. Mark each decision-relevant claim corroborated, corrected, superseded, still unknown, or out of scope with justification. Preserve contrary findings and distinguish documented capabilities from project-specific feasibility.
+4. Deliver an owner-reviewable, standalone evidence reconciliation addendum linked to 2A and later reports, provisionally named `research/phase-2/2A-evidence-reconciliation.md`. If substantial gaps remain after 2B–2E, commission a focused supplemental 2A investigation before approving the Phase 3 shortlist. A full repeat of 2A is unnecessary unless the crosswalk demonstrates that it is warranted.
+5. Require a complete portable source register for the new evidence and explicit remaining uncertainties; do not invent or reconstruct the missing S1–S76 register as though it were recovered. Unresolved material questions must either receive targeted research or be explicitly carried into a justified feasibility experiment, deferred by the owner, or excluded from selection evidence.
+
+Keep the archived original unchanged. Closeout and addendum govern interpretation; new evidence should correct or qualify prior conclusions transparently. This is a research-quality checkpoint, not an engine choice, expenditure authorization or permission to begin implementation.
