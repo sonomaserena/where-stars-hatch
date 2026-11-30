@@ -1,0 +1,20 @@
+2026-11-30T16:25:31Z
+git version 2.56.1
+v24.22.3
+11.19.1
+e604fcebb9921737a5a8a9a23a76672d7f2c2c57
+
+added 5 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm ci: 3.125 seconds
+npm ci exit: 0
+
+> wsh-p3-02b-playcanvas@1.0.0 build
+> node build.mjs
+
+{"build":"P3-02B-d6139f7dfb27","source":"d6139f7dfb27e2c78823d13da7ffaf87393815b7c41bfb4e376fa0e5c61d8b54","inputs":["package.json","package-lock.json","../babylon/scene.json","index.html","geometry.mjs","main.js","build.mjs"],"engine":"playcanvas@2.24.2","bundler":"esbuild@0.27.0"}
+npm run build: 0.572 seconds
+Build exit: 0

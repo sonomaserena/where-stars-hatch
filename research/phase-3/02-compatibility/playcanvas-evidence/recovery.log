@@ -1,0 +1,14 @@
+Build P3-02B-d6139f7dfb27
+Remote preview commit ec980ba023b338207830186b8ff36660ee5311fb
+Remote git clone: 0.893 seconds
+Babylon preview commit is an ancestor.
+No changes outside playcanvas/.
+PLAYCANVAS-LICENSE.txt: OK
+THIRD-PARTY-NOTICES.txt: OK
+app.js: OK
+build.json: OK
+index.html: OK
+Archive extraction and checksum verification: 0.106 seconds
+Recovery archive SHA-256 and bytes
+a9356b1737144384a34bc9b50f02eef2bb880ca20c20ba63057ff71b10201ff5
+547666
