@@ -1,0 +1,48 @@
+2026-11-30 UTC | Godot Web admission check | started 16:42:36
+
+Installed command versions
+/usr/local/bin/godot: 4.7.2.stable.official.ed1daf0bf
+/usr/local/bin/godot4: 4.7.2.stable.official.ed1daf0bf
+Installed standard editor: /opt/godot/4.7.2/Godot_v4.7.2-stable_linux.x86_64
+XDG_DATA_HOME unset. The default Godot export_templates directory was absent.
+Filesystem search for the versioned directory, Web no-threads ZIPs and
+standard template bundles found no matches in /home/agent, /opt, /usr/share,
+/usr/local/share, /workspace or /tmp.
+
+Scene-free prerequisite probe (temporary directory discarded)
+project.godot: renderer/rendering_method="gl_compatibility"
+Web preset: variant/extensions_support=false, variant/thread_support=false
+Command: godot --headless --path <temporary project> --export-release Web <temporary project>/index.html
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+ERROR: Cannot export project with preset "Web" due to configuration errors:
+No export template found at the expected path:
+/home/agent/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_debug.zip
+No export template found at the expected path:
+/home/agent/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip
+ERROR: Project export for preset "Web" failed.
+Godot exit status: 1
+
+The minimal preset also emitted missing include_filter and exclude_filter
+key diagnostics. The template error above independently names both missing files.
+
+Release asset checked with curl -L -I (headers only)
+https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+HTTP 302 followed by HTTP 200; Content-Length: 1281349702 bytes.
+No templates were downloaded or installed.
+
+Chromium and browser capability
+/usr/bin/chromium --version: Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Existing Playwright module used by prior browser evidence.
+Headless launch flags: --no-sandbox --use-angle=swiftshader --enable-unsafe-swiftshader
+Context: isMobile=true, hasTouch=true, viewport 375 x 547, DPR 2.
+Page used a width=device-width, initial-scale=1 viewport meta tag and obtained
+a WebGL2 context from a blank canvas.
+{"gl":"WebGL 2.0 (OpenGL ES 3.0 Chromium)","viewport":[375,547],"dpr":2,"touch":1}
+
+Pinned upstream references read
+https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/LICENSE.txt
+https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/COPYRIGHT.txt
+https://raw.githubusercontent.com/godotengine/godot/4.7.2-stable/platform/web/export/export_plugin.cpp
+The web exporter declares variant/thread_support=false by default and
+checks the official template filenames for the requested variant.

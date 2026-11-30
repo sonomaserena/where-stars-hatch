@@ -1,0 +1,13 @@
+From https://github.com/sonomaserena/where-stars-hatch
+ * branch            preview/p3-02a-babylon -> FETCH_HEAD
+Verified remote artifact commit bac6eca46dddb9049613e0a54dd33cc09c46e216
+GODOT-LICENSE.txt: OK
+GODOT-THIRD-PARTY-NOTICES.txt: OK
+build.json: OK
+index.audio.position.worklet.js: OK
+index.audio.worklet.js: OK
+index.html: OK
+index.js: OK
+index.pck: OK
+index.png: OK
+index.wasm: OK

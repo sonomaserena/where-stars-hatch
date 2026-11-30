@@ -1,0 +1,805 @@
+{
+  "browser": "156.0.8078.79",
+  "mode": "Chromium SwiftShader touch emulation",
+  "build": "P3-02C-7bd34a36c95c",
+  "runs": [
+    {
+      "label": "A",
+      "url": "http://127.0.0.1:8768/A/godot/",
+      "errors": [],
+      "warnings": [],
+      "requests": [
+        "http://127.0.0.1:8768/A/godot/",
+        "http://127.0.0.1:8768/A/godot/index.js",
+        "http://127.0.0.1:8768/A/godot/index.wasm",
+        "http://127.0.0.1:8768/A/godot/index.pck",
+        "blob:http://127.0.0.1:8768/3abfaa24-68e3-4c88-a22e-6e538774c0c6",
+        "http://127.0.0.1:8768/A/godot/",
+        "http://127.0.0.1:8768/A/godot/index.js",
+        "http://127.0.0.1:8768/A/godot/index.wasm",
+        "http://127.0.0.1:8768/A/godot/index.pck",
+        "blob:http://127.0.0.1:8768/839979cf-40eb-449a-89bb-8c2dddb4b135"
+      ],
+      "states": {
+        "initial": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "outside": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "firstTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "repeatedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "reload": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "resized": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        },
+        "resizedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        }
+      },
+      "firstReadyMs": 2142
+    },
+    {
+      "label": "B",
+      "url": "http://127.0.0.1:8768/B/godot/",
+      "errors": [],
+      "warnings": [],
+      "requests": [
+        "http://127.0.0.1:8768/B/godot/",
+        "http://127.0.0.1:8768/B/godot/index.js",
+        "http://127.0.0.1:8768/B/godot/index.wasm",
+        "http://127.0.0.1:8768/B/godot/index.pck",
+        "blob:http://127.0.0.1:8768/0df8c9e5-c7fe-4664-b641-d3857d162fec",
+        "http://127.0.0.1:8768/B/godot/",
+        "http://127.0.0.1:8768/B/godot/index.js",
+        "http://127.0.0.1:8768/B/godot/index.wasm",
+        "http://127.0.0.1:8768/B/godot/index.pck",
+        "blob:http://127.0.0.1:8768/b36e4ce2-a3d3-4d28-908e-54091a8c4003"
+      ],
+      "states": {
+        "initial": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "outside": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "firstTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "repeatedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "reload": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "resized": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        },
+        "resizedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        }
+      },
+      "firstReadyMs": 1378
+    },
+    {
+      "label": "R",
+      "url": "http://127.0.0.1:8768/R/godot/",
+      "errors": [],
+      "warnings": [],
+      "requests": [
+        "http://127.0.0.1:8768/R/godot/",
+        "http://127.0.0.1:8768/R/godot/index.js",
+        "http://127.0.0.1:8768/R/godot/index.wasm",
+        "http://127.0.0.1:8768/R/godot/index.pck",
+        "blob:http://127.0.0.1:8768/427b6df9-3029-411b-b68f-ca5d1f8ce280",
+        "http://127.0.0.1:8768/R/godot/",
+        "http://127.0.0.1:8768/R/godot/index.js",
+        "http://127.0.0.1:8768/R/godot/index.wasm",
+        "http://127.0.0.1:8768/R/godot/index.pck",
+        "blob:http://127.0.0.1:8768/66d32269-b686-4de2-81f6-eea9a26e3cb0"
+      ],
+      "states": {
+        "initial": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "outside": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "firstTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "repeatedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "reload": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "crossOriginIsolated": false
+        },
+        "resized": {
+          "color": "#C58A32",
+          "count": 0,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        },
+        "resizedTap": {
+          "color": "#327AC5",
+          "count": 1,
+          "engine": "4.7.2-stable (official)",
+          "engineViewport": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "indices": 9216,
+              "name": "egg",
+              "vertices": 1617
+            },
+            {
+              "indices": 13824,
+              "name": "ground",
+              "vertices": 2425
+            }
+          ],
+          "renderer": "gl_compatibility",
+          "build": "P3-02C-7bd34a36c95c",
+          "backend": "webgl2",
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "crossOriginIsolated": false
+        }
+      },
+      "firstReadyMs": 2293
+    }
+  ]
+}

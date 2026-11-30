@@ -1,0 +1,18 @@
+Initial clean A/B package inspection | P3-02C-97c8f38bc656
+Godot Engine 4.7.2, PCK version 4. Validated every entry MD5.
+.godot/exported/133200997/export-e82d42156e68c6c2a43f8278616ae7f8-fixture.scn: different (892 bytes)
+  Difference confined to scene offsets 704–719 (0-based), node_ids.
+  A: (1936621064, 1248114105, 392768714, 752993186)
+  B: (1082848711, 572292609, 801909975, 2071411428)
+.godot/global_script_class_cache.cfg: identical (8 bytes)
+.godot/uid_cache.bin: identical (69 bytes)
+fixture.gd.remap: identical (34 bytes)
+fixture.gdc: identical (5171 bytes)
+fixture.tscn.remap: identical (100 bytes)
+hemisphere.gdshader: identical (450 bytes)
+project.binary: identical (572 bytes)
+scene.json: identical (622 bytes)
+
+To restore an initial export, extract the complete final Godot artifact,
+overlay the three replacement files for A or B from initial-export-differences.zip,
+then verify every file against the corresponding manifest.sha256.

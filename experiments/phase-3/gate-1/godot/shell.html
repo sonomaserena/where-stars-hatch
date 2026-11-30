@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Where Stars Hatch · P3-02C</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #e9e6df; font: 14px system-ui; color: #222; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+    header, footer { position: absolute; left: 12px; right: 12px; pointer-events: none; }
+    header { top: max(12px, env(safe-area-inset-top)); }
+    footer { bottom: max(12px, env(safe-area-inset-bottom)); font-size: 11px; background: #e9e6df; padding: 4px 6px; overflow-wrap: anywhere; }
+    h1 { font-size: 18px; margin: 0 0 6px; }
+    p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" aria-label="Tap the amber egg to turn it blue"></canvas>
+  <header>
+    <h1>Where Stars Hatch · Gate 1</h1>
+    <p>Tap the egg · Counter: <strong id="count" aria-live="polite">0</strong></p>
+    <p id="status">Starting WebGL2…</p>
+  </header>
+  <footer>
+    <div id="build">__BUILD_ID__ · Godot 4.7.2</div>
+    <div id="dimensions"></div>
+    <div>Fixture: gate-1-synthetic-v1 · Chart: not run</div>
+  </footer>
+  <script src="$GODOT_URL"></script>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const statusText = document.getElementById('status');
+    const dimensions = document.getElementById('dimensions');
+    const counter = document.getElementById('count');
+    const config = $GODOT_CONFIG;
+    const build = '__BUILD_ID__';
+
+    function resize() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+      dimensions.textContent = `Viewport ${innerWidth}×${innerHeight} · DPR ${devicePixelRatio} · render ${canvas.width}×${canvas.height}`;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.gate1Update = (json) => {
+      const state = JSON.parse(json);
+      const context = canvas.getContext('webgl2');
+      counter.textContent = state.count;
+      statusText.textContent = 'WebGL2 · tap ready';
+      window.gate1Snapshot = () => ({
+        ...state, build, backend: 'webgl2',
+        gl: context.getParameter(context.VERSION),
+        viewport: [innerWidth, innerHeight], dpr: devicePixelRatio,
+        render: [canvas.width, canvas.height],
+        crossOriginIsolated: window.crossOriginIsolated
+      });
+    };
+
+    new Engine(config).startGame({ canvas }).catch(error => {
+      statusText.textContent = `Blocked: ${error.message}`;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

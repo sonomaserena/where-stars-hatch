@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://fixture.gd" id="1"]
+
+[node name="Fixture" type="Node3D" unique_id=101]
+script = ExtResource("1")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=102]
+projection = 1
+current = true
+
+[node name="Egg" type="MeshInstance3D" parent="." unique_id=103]
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=104]
