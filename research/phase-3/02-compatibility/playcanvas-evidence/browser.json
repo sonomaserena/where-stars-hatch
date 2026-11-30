@@ -1,0 +1,660 @@
+{
+  "browser": "156.0.8078.79",
+  "mode": "Chromium SwiftShader touch emulation",
+  "build": "P3-02B-d6139f7dfb27",
+  "runs": [
+    {
+      "label": "A",
+      "url": "http://127.0.0.1:8768/A/experiments/phase-3/gate-1/playcanvas/dist/",
+      "errors": [],
+      "requests": [
+        "http://127.0.0.1:8768/A/experiments/phase-3/gate-1/playcanvas/dist/",
+        "http://127.0.0.1:8768/A/experiments/phase-3/gate-1/playcanvas/dist/app.js",
+        "http://127.0.0.1:8768/A/experiments/phase-3/gate-1/playcanvas/dist/",
+        "http://127.0.0.1:8768/A/experiments/phase-3/gate-1/playcanvas/dist/app.js"
+      ],
+      "browserIconMessages": [
+        "Failed to load resource: the server responded with a status of 404 (File not found)"
+      ],
+      "states": {
+        "initial": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "outside": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "firstTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "repeatedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "reload": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resized": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resizedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        }
+      }
+    },
+    {
+      "label": "B",
+      "url": "http://127.0.0.1:8768/B/experiments/phase-3/gate-1/playcanvas/dist/",
+      "errors": [],
+      "requests": [
+        "http://127.0.0.1:8768/B/experiments/phase-3/gate-1/playcanvas/dist/",
+        "http://127.0.0.1:8768/B/experiments/phase-3/gate-1/playcanvas/dist/app.js",
+        "http://127.0.0.1:8768/B/experiments/phase-3/gate-1/playcanvas/dist/",
+        "http://127.0.0.1:8768/B/experiments/phase-3/gate-1/playcanvas/dist/app.js"
+      ],
+      "browserIconMessages": [],
+      "states": {
+        "initial": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "outside": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "firstTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "repeatedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "reload": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resized": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resizedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        }
+      }
+    },
+    {
+      "label": "recovered",
+      "url": "http://127.0.0.1:8768/remote-recovered/playcanvas/",
+      "errors": [],
+      "requests": [
+        "http://127.0.0.1:8768/remote-recovered/playcanvas/",
+        "http://127.0.0.1:8768/remote-recovered/playcanvas/app.js",
+        "http://127.0.0.1:8768/remote-recovered/playcanvas/",
+        "http://127.0.0.1:8768/remote-recovered/playcanvas/app.js"
+      ],
+      "browserIconMessages": [],
+      "states": {
+        "initial": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "outside": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "firstTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "repeatedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "reload": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            547
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            547
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resized": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 0,
+          "color": "#C58A32",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "resizedTap": {
+          "build": "P3-02B-d6139f7dfb27",
+          "engine": "2.24.2",
+          "backend": "webgl2",
+          "count": 1,
+          "color": "#327AC5",
+          "viewport": [
+            375,
+            667
+          ],
+          "dpr": 2,
+          "render": [
+            375,
+            667
+          ],
+          "meshes": [
+            {
+              "name": "egg",
+              "vertices": 1617,
+              "indices": 9216
+            },
+            {
+              "name": "ground",
+              "vertices": 2425,
+              "indices": 13824
+            }
+          ],
+          "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        }
+      }
+    }
+  ]
+}

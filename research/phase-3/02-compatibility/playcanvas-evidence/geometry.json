@@ -1,0 +1,27 @@
+{
+  "build": "P3-02B-d6139f7dfb27",
+  "fixture": "gate-1-synthetic-v1",
+  "meshes": {
+    "egg": {
+      "vertices": 1617,
+      "triangles": 3072,
+      "outwardTriangles": 2976,
+      "collapsedTriangles": 96,
+      "minimumFaceNormalDot": 0.9964933595932945,
+      "formula": "pass",
+      "poleNormals": "pass",
+      "seamNormals": "pass"
+    },
+    "ground": {
+      "vertices": 2425,
+      "triangles": 4608,
+      "outwardTriangles": 4512,
+      "collapsedTriangles": 96,
+      "minimumFaceNormalDot": 0.9996374199060074,
+      "formula": "pass",
+      "poleNormals": "pass",
+      "seamNormals": "pass"
+    }
+  },
+  "recoveredSourceEdit": "Doubling ground radius in the restored specification doubles each ground coordinate."
+}
