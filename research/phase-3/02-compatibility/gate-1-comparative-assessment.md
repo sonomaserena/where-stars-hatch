@@ -1,6 +1,6 @@
 # Gate 1 — Comparative assessment and proposed progression
 
-**Status:** Proposed independent synthesis for owner review, November 30, 2026. Based on main `25e39d04b7a3b47376d12c01b1624bc7a268a7c9`. No additional experiments, procurement, final shortlist, production architecture or asset adoption authorized.
+**Status:** Accepted by the owner November 30, 2026, with all seven recommendations and qualifications. Based on main `25e39d04b7a3b47376d12c01b1624bc7a268a7c9`. Only bounded P3-03A fixture preparation is authorized by this acceptance; engine experiments, deployment, procurement, final shortlist, production architecture and production asset adoption require separate approval.
 
 ## Accepted evidence
 
@@ -36,4 +36,4 @@ First bounded task P3-03A: fixture preparation, not three parallel builds. Consu
 
 Propose a one-time preparation cap of 30 assistant minutes, 10 human minutes, 1 hour elapsed, USD 0; stop with an explicit gap if needed. No engine builds or new tooling for preparation. Once a common pack is approved, propose separate Gate 2 import tests per candidate with scope/caps approved at that time. Preserve matched conditions, independent artifacts and owner review on the reference phone. No binding aesthetic/performance thresholds at this stage; evaluate against emotional attachment, gameplay needs and Celestial Folkcraft direction. 
 
-**Owner decisions proposed:** accept Gate 1 basic screening synthesis and conditional progression; approve the bounded shared fixture preparation (including evaluation-only use of specifically verified and cleared assets, no production adoption); retain native/hosted routes and comparators; authorize independent chart-reference preparation separately when ready. No implementation or deployment is performed by this assessment.
+**Owner decisions accepted (November 30, 2026):** accept completed basic compatibility screening with remaining Gate 1 obligations retained; conditionally advance Babylon.js, PlayCanvas code-only and Godot Web to Gate 2; retain native/hosted routes and comparators; approve one shared rights-cleared evaluation-only fixture pack and the P3-03A preparation caps above; conduct independent astronomical verification separately before personalization; reuse existing development and preview infrastructure. The separate chart reference task and each candidate import experiment require their own bounded execution instructions. No production adoption, implementation or deployment is performed by this assessment.
