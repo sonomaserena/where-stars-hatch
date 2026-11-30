@@ -1,0 +1,14 @@
+[
+  {
+    "build": "A",
+    "seconds": 4.9751105308532715,
+    "exit": 0,
+    "log": "\nadded 3 packages in 3s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n\n> wsh-p3-02a-babylon@1.0.0 build\n> node build.mjs\n\n{\"source\":\"46ae3635f6e83e99d765de5f4558464b1811cf37819fd9737d354e4c0f699cd9\",\"build\":\"P3-02A-46ae3635f6e8\"}\n"
+  },
+  {
+    "build": "B",
+    "seconds": 4.860102653503418,
+    "exit": 0,
+    "log": "\nadded 3 packages in 3s\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n\n> wsh-p3-02a-babylon@1.0.0 build\n> node build.mjs\n\n{\"source\":\"46ae3635f6e83e99d765de5f4558464b1811cf37819fd9737d354e4c0f699cd9\",\"build\":\"P3-02A-46ae3635f6e8\"}\n"
+  }
+]

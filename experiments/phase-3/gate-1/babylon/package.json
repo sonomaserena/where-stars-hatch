@@ -1,0 +1,1 @@
+{"name":"wsh-p3-02a-babylon","private":true,"version":"1.0.0","type":"module","engines":{"node":"24.22.3","npm":"11.19.1"},"scripts":{"build":"node build.mjs"},"dependencies":{"@babylonjs/core":"9.38.0"},"devDependencies":{"esbuild":"0.27.0"}}

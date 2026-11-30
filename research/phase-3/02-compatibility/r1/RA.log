@@ -1,0 +1,19 @@
+
+added 3 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+real	0m3.583s
+user	0m2.042s
+sys	0m2.365s
+
+> wsh-p3-02a-babylon@1.0.0 build
+> node build.mjs
+
+{"source":"d43c0de89084682e7fe1694b7fecb53b3a056b7e3f4e368d9cdcec4780115295","build":"P3-02A-d43c0de89084"}
+
+real	0m1.881s
+user	0m0.144s
+sys	0m0.050s
