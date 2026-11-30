@@ -1,6 +1,6 @@
 # Where Stars Hatch — contributor and agent guidance
 
-Start with [README.md](README.md) and the [research agenda](research/README.md). Follow the owner's current assignment and verified repository state. Where Stars Hatch is in preproduction; the current stage is professional industry research.
+Start with [README.md](README.md) and the [research agenda](research/README.md). Follow the owner's current assignment and verified repository state. Where Stars Hatch is in preproduction; Phase 2 industry research is accepted and closed; the current stage is [Phase 3 comparative feasibility planning](research/phase-3/README.md).
 
 ## Working principles
 
@@ -15,7 +15,7 @@ Start with [README.md](README.md) and the [research agenda](research/README.md).
 
 ## Current phase boundaries
 
-Research and documentation are appropriate within the owner's requested scope. Establish no final engine, renderer, framework, platform, repository toolchain, Codespace, paid service, asset acquisition or deployment until the appropriate feasibility and approval steps. Do not begin production game implementation during industry research. Keep future feasibility prototypes isolated and obtain authorization for expenses, infrastructure and experiments. No cross-project player data transfer is authorized.
+Research and documentation are appropriate within the owner's requested scope. Establish no final engine, renderer, framework, platform, repository toolchain, Codespace, paid service, asset acquisition or deployment until the appropriate feasibility and approval steps. Do not begin production game implementation during feasibility planning or experiments. Keep future feasibility prototypes isolated and obtain authorization for expenses, infrastructure and experiments. No cross-project player data transfer is authorized.
 
 The accepted retrospective remains in its [research archive](https://github.com/sonomaserena/astral-bloom/tree/f29d4518f5477c657517b55b853785903fb47620/research/phase-1-audit). Consult its closeout for qualifications when using historical evidence; keep that history in the archive. CharacterForge and Software Foundry can inform research where authorized, but access or inclusion does not imply adoption. Do not publish confidential material from supporting sources.
 
