@@ -1,0 +1,14 @@
+{
+  "build": "P3-02C-7bd34a36c95c",
+  "sourceCommit": "7bd34a36c95c119b0d2014b24639db19b4f00adc",
+  "editor": "4.7.2.stable.official.ed1daf0bf",
+  "template": {
+    "file": "web_nothreads_release.zip",
+    "version": "4.7.2.stable",
+    "sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
+  },
+  "fixtureSha256": "c2e9e2d5fdf9cfc18ff50f14289792723c5dbd5eadf28c7a29f74e10aa5fc6d2",
+  "renderer": "gl_compatibility",
+  "backend": "WebGL2",
+  "threads": false
+}
