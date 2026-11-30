@@ -1,0 +1,11 @@
+{
+  "startUTC": "2026-11-30T15:50:00+00:00",
+  "evidenceCloseUTC": "2026-11-30T15:55:20.979096+00:00",
+  "assistantElapsedUpperBoundSeconds": 320.979096,
+  "activeHumanSecondsObserved": 0,
+  "buildRecoveryCommandSeconds": 21.819947481155396,
+  "correctiveRetries": 1,
+  "incrementalPaidActionsUSD": 0,
+  "billingMeterAvailable": false,
+  "notes": "Start rounded down conservatively; final Git push follows ledger close. Browser/extraction overhead not separately metered."
+}

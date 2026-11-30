@@ -1,0 +1,65 @@
+{
+  "builds": {
+    "A": [
+      {
+        "path": "BABYLON-LICENSE.txt",
+        "bytes": 9226,
+        "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+      },
+      {
+        "path": "BABYLON-NOTICE.txt",
+        "bytes": 793,
+        "sha256": "7f85d099ce3c6e1900a45ee8d5b8fa405e760c746af687b3ee2081416e48f183"
+      },
+      {
+        "path": "app.js",
+        "bytes": 7461190,
+        "sha256": "239b2489cf16289c01d3a2e05aa22f2c8b46209ff3ac9aca1e5f863d742ca29f"
+      },
+      {
+        "path": "build.json",
+        "bytes": 283,
+        "sha256": "13f4dd0110cc562f47ff305258ab3e16b179437dbe3e1e4b090e2123813afca3"
+      },
+      {
+        "path": "index.html",
+        "bytes": 1055,
+        "sha256": "0b2d20bc677c26d23c2341a56e93c9d6a2818f75986f90bfd77c2f5f91d141ba"
+      }
+    ],
+    "B": [
+      {
+        "path": "BABYLON-LICENSE.txt",
+        "bytes": 9226,
+        "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+      },
+      {
+        "path": "BABYLON-NOTICE.txt",
+        "bytes": 793,
+        "sha256": "7f85d099ce3c6e1900a45ee8d5b8fa405e760c746af687b3ee2081416e48f183"
+      },
+      {
+        "path": "app.js",
+        "bytes": 7461190,
+        "sha256": "239b2489cf16289c01d3a2e05aa22f2c8b46209ff3ac9aca1e5f863d742ca29f"
+      },
+      {
+        "path": "build.json",
+        "bytes": 283,
+        "sha256": "13f4dd0110cc562f47ff305258ab3e16b179437dbe3e1e4b090e2123813afca3"
+      },
+      {
+        "path": "index.html",
+        "bytes": 1055,
+        "sha256": "0b2d20bc677c26d23c2341a56e93c9d6a2818f75986f90bfd77c2f5f91d141ba"
+      }
+    ]
+  },
+  "identical": true,
+  "archive": {
+    "path": "babylon-P3-02A-ae57e50a6ec5.tar.gz",
+    "bytes": 1654658,
+    "sha256": "166d2aba2a74f1836e83e75b43a3b7354b56cdd857ffa2f8d0590d075ffedb81"
+  },
+  "localRetrievalVerified": true
+}
