@@ -1,0 +1,46 @@
+{
+  "build": "P3-02C-7bd34a36c95c",
+  "reference": "P3-02B-d6139f7dfb27",
+  "viewport": [
+    375,
+    547
+  ],
+  "states": {
+    "amber": {
+      "referenceEggBounds": [
+        127,
+        164,
+        247,
+        326
+      ],
+      "godotEggBounds": [
+        127,
+        164,
+        247,
+        326
+      ],
+      "silhouetteIoU": 0.9972480670947451,
+      "meanAbsoluteRgbDeltaInsideEgg": 0.847634691195795,
+      "meanAbsoluteRgbDeltaSceneCrop": 0.23513618233618233,
+      "cleanBuildsIdenticalPixels": true
+    },
+    "blue": {
+      "referenceEggBounds": [
+        127,
+        165,
+        247,
+        326
+      ],
+      "godotEggBounds": [
+        127,
+        165,
+        247,
+        326
+      ],
+      "silhouetteIoU": 0.9965901639344262,
+      "meanAbsoluteRgbDeltaInsideEgg": 0.8063999649076633,
+      "meanAbsoluteRgbDeltaSceneCrop": 0.23584957264957265,
+      "cleanBuildsIdenticalPixels": true
+    }
+  }
+}

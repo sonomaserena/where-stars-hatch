@@ -1,0 +1,27 @@
+Build P3-02C-7bd34a36c95c
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[
+  {
+    "bottomPoleNormalError": 0.0000152590218931437,
+    "degeneratePoleTriangles": 96,
+    "indices": 9216,
+    "minimumOutwardDot": 0.917017340660095,
+    "minimumWindingDot": 0.999561667442322,
+    "pass": true,
+    "surface": "Egg",
+    "topPoleNormalError": 0.0000152590218931437,
+    "vertices": 1617
+  },
+  {
+    "bottomPoleNormalError": null,
+    "degeneratePoleTriangles": 96,
+    "indices": 13824,
+    "minimumOutwardDot": 0.99999988079071,
+    "minimumWindingDot": 0.999955058097839,
+    "pass": true,
+    "surface": "Ground",
+    "topPoleNormalError": 0.0000152590218931437,
+    "vertices": 2425
+  }
+]
