@@ -10,7 +10,7 @@ The visual direction is **Celestial Folkcraft**: handcrafted storybook miniature
 
 ## Development status
 
-Established November 30, 2026. **Preproduction — ready for Phase 2 professional industry research.** Engine, renderer, target distribution, asset pipeline and development infrastructure are open decisions. No production implementation has begun.
+Established November 30, 2026. **Preproduction — Phase 2 professional industry research underway; 2A and 2B accepted, 2C next.** Engine, renderer, target distribution, asset pipeline and development infrastructure are open decisions. No production implementation has begun.
 
 - [Research agenda](research/README.md): questions, evidence standards, deliverables and feasibility handoff.
 - [Contributor and agent guidance](AGENTS.md): working principles and current boundaries.
@@ -18,7 +18,7 @@ Established November 30, 2026. **Preproduction — ready for Phase 2 professiona
 ## Road to a playable foundation
 
 1. Retrospective and evidence gathering — completed in the research archive.
-2. Professional industry research — next.
+2. Professional industry research — underway.
 3. Technology feasibility — comparative experiments.
 4. Production architecture — select and specify a coherent foundation.
 5. Production standards — establish practical art, engineering and acceptance criteria.
