@@ -1,0 +1,13 @@
+{
+  "source": "d43c0de89084682e7fe1694b7fecb53b3a056b7e3f4e368d9cdcec4780115295",
+  "inputs": [
+    "package.json",
+    "package-lock.json",
+    "scene.json",
+    "index.html",
+    "main.js",
+    "build.mjs"
+  ],
+  "engine": "@babylonjs/core@9.38.0",
+  "bundler": "esbuild@0.27.0"
+}
