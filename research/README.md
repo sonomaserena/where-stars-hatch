@@ -1,6 +1,6 @@
 # Production research agenda
 
-**Stage:** Phase 2 — 2A–2D accepted; 2E next; cross-report evidence reconciliation open. This agenda defines questions, not answers, approved technology or production specifications.
+**Stage:** Phase 2A–2E accepted and industry research closed; Phase 3 comparative feasibility planning underway. Residual decision-relevant evidence verification remains open. This agenda defines questions, not answers, approved technology or production specifications.
 
 ## Research objective
 
@@ -59,7 +59,11 @@ The [original Phase 2C report](phase-2/2C-platforms-persistence-and-development-
 
 ## Phase 2D accepted research
 
-The [original Phase 2D report](phase-2/2D-game-systems-verification-and-astrological-personalization.md) and [accepted independent review and closeout](phase-2/2D-independent-review-and-closeout.md) are archived. Retain the seven accepted recommendations and qualifications as research directions. Phase 2E (R9/R10, production viability, evidence reconciliation and feasibility synthesis) is next. No additional Phase 2D research or recovery is required. No final technology, experiment, spending or implementation is authorized.
+The [original Phase 2D report](phase-2/2D-game-systems-verification-and-astrological-personalization.md) and [accepted independent review and closeout](phase-2/2D-independent-review-and-closeout.md) are archived. Retain the seven accepted recommendations and qualifications as research directions. Phase 2E is accepted (see below). No additional Phase 2D research or recovery is required. No final technology, experiment, spending or implementation is authorized.
+
+## Phase 2E accepted research
+
+The [original Phase 2E report](phase-2/2E-production-viability-and-research-synthesis.md) and [accepted independent review and closeout](phase-2/2E-independent-review-and-closeout.md) complete industry research. The report's evidence crosswalk and addendum partially reconcile earlier source gaps; verify remaining material claims before affected tests or decisions, or exclude them from selection evidence. The owner accepted eight recommendations, including the progressive eight-gate program, early inexpensive phone and chart screening, preservation of rights and editable masters, and measured workflow economics. Cost scenarios are nonbinding. No new spending or experiment execution is authorized. See [Phase 3 planning](phase-3/README.md).
 
 ## Feasibility handoff (proposed scope)
 
@@ -69,4 +73,4 @@ Compare candidates under equivalent conditions: a modular or otherwise articulat
 
 An accepted preproduction retrospective informs the questions above. The [archived closeout](https://github.com/sonomaserena/astral-bloom/blob/f29d4518f5477c657517b55b853785903fb47620/research/phase-1-audit/G-accepted-closeout.md) records qualifications and evidence limits. All research results, new production decisions and specifications should stand on their own here. No historical audit files or prototype implementation are imported.
 
-**Open:** final engine, language, distribution strategy, development environment, production asset method, budget, schedule, save interoperability and staffing. The owner reviews Phase 2 results before proceeding to feasibility.
+**Open:** final engine, language, distribution strategy, development environment, production asset method, budget, schedule, save interoperability and staffing. The owner has accepted Phase 2; bounded experiment scope, caps and criteria require approval before execution.
