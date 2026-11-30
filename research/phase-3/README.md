@@ -1,15 +1,17 @@
 # Phase 3 — Comparative feasibility preparation
 
-**Status:** Phase 2A–2E and P3-01 accepted; bounded P3-02 screening next.
+**Status:** Phase 2A–2E and P3-01 accepted; P3-02A basic compatibility screening accepted; P3-02B next.
 **Governing record:** [Phase 2E closeout](../phase-2/2E-independent-review-and-closeout.md) and [original report](../phase-2/2E-production-viability-and-research-synthesis.md).
 
 ## P3-01 — Accepted and closed
 
 The [technical readiness package](01-technical-readiness/README.md) is accepted with the [owner-approved independent review qualifications](01-technical-readiness/accepted-closeout.md). The original five deliverables are preserved unchanged. The closeout supersedes conflicting proposals in those documents.
 
-## P3-02 — Next bounded assignment
+## P3-02 — Compatibility and reproducibility screening
 
-Begin inexpensive compatibility and reproducibility screening with existing resources: Babylon.js, PlayCanvas code-only, then Godot web if prerequisites permit. Preserve native Godot and Unity/URP with their unresolved operational blockers. Apply the closeout's reduced caps, reference device, preview-route constraints and separate astronomical reference activity. No repeated onboarding, new infrastructure or incremental spending. Execute only within the specifically authorized bounded assignment and verified rights and delivery prerequisites.
+[P3-02A — Babylon.js accepted closeout](02-compatibility/P3-02A-accepted-closeout.md): basic browser and physical iPhone compatibility passed with qualifications. Full Gate 1 coverage and final selection remain open. Next assignment: P3-02B, PlayCanvas code-only browser, using the matched fixture and existing Pages preview channel.
+
+Continue inexpensive compatibility and reproducibility screening with existing resources: Babylon.js, PlayCanvas code-only, then Godot web if prerequisites permit. Preserve native Godot and Unity/URP with their unresolved operational blockers. Apply the closeout's reduced caps, reference device, preview-route constraints and separate astronomical reference activity. No repeated onboarding, new infrastructure or incremental spending. Execute only within the specifically authorized bounded assignment and verified rights and delivery prerequisites.
 
 ## Progressive evaluation
 
