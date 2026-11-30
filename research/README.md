@@ -1,6 +1,6 @@
 # Production research agenda
 
-**Stage:** Phase 2 — ready to begin upon owner request. This agenda defines questions, not answers, approved technology or production specifications.
+**Stage:** Phase 2 — 2A accepted; 2B underway; 2A evidence reconciliation open. This agenda defines questions, not answers, approved technology or production specifications.
 
 ## Research objective
 
@@ -44,6 +44,10 @@ Organize substantive records under research/ as the investigation proceeds; a co
 - An executive handoff with coverage, evidence gaps, strongest candidates and decisions requiring owner review.
 
 Store durable findings in commits and keep a concise checkpoint if work is interrupted. No paid trials, engine selection, infrastructure provisioning or implementation is authorized by this agenda alone.
+
+## Phase 2A evidence reconciliation
+
+Phase 2A's available original report has been accepted and archived. Its claimed separate source register is unavailable and its session-local citations are not portable. Phase 2B is underway; subsequent research must independently substantiate consequential inherited claims within its own scope. Before Phase 3 approval, Phase 2E must reconcile cross-report coverage and source traceability, record corrections and unresolved issues, and produce a linked evidence addendum. Commission targeted supplemental 2A research if material gaps remain; avoid duplicating adequately substantiated work. See [accepted Phase 2A closeout, §7](phase-2/2A-independent-review-and-closeout.md#7-owner-directed-evidence-reconciliation-november-30-2026). This checkpoint does not change the ten workstreams or authorize implementation.
 
 ## Feasibility handoff (proposed scope)
 
