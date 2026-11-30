@@ -1,0 +1,2 @@
+PlayCanvas Engine 2.24.2 is distributed under MIT. See PLAYCANVAS-LICENSE.txt.
+The package type declarations and esbuild are build dependencies and are excluded from the runtime.
