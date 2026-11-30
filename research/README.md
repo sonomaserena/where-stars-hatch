@@ -1,6 +1,6 @@
 # Production research agenda
 
-**Stage:** Phase 2 — 2A, 2B and 2C accepted; 2D next; cross-report evidence reconciliation open. This agenda defines questions, not answers, approved technology or production specifications.
+**Stage:** Phase 2 — 2A–2D accepted; 2E next; cross-report evidence reconciliation open. This agenda defines questions, not answers, approved technology or production specifications.
 
 ## Research objective
 
@@ -55,7 +55,11 @@ The [original Phase 2B report](phase-2/2B-character-asset-and-mobile-rendering-p
 
 ## Phase 2C accepted research
 
-The [original Phase 2C report](phase-2/2C-platforms-persistence-and-development-environments.md) is archived unchanged; the [accepted independent review and closeout](phase-2/2C-independent-review-and-closeout.md) records all nine owner-accepted recommendations, qualifications, O1–O6 and evidence obligations. Retain hybrid operational workflows, native and web alternatives, iPhone-directed production evaluation, durable saves, local-first privacy and recoverable environments as research priorities. Actual access, durability, cost and production suitability remain unverified. Consolidate O1–O6 with E1–E6 and later proposals during Phase 2E. Before Phase 3 approval, reconcile nonportable citations, broad source entries, incomplete repository inspections and cost assumptions alongside the existing 2A evidence checkpoint. Phase 2D (game systems, verification and astrology; R5/R6/R8, coordinated with R7) is next. No stack, infrastructure, spending or experiments are authorized.
+The [original Phase 2C report](phase-2/2C-platforms-persistence-and-development-environments.md) is archived unchanged; the [accepted independent review and closeout](phase-2/2C-independent-review-and-closeout.md) records all nine owner-accepted recommendations, qualifications, O1–O6 and evidence obligations. Retain hybrid operational workflows, native and web alternatives, iPhone-directed production evaluation, durable saves, local-first privacy and recoverable environments as research priorities. Actual access, durability, cost and production suitability remain unverified. Consolidate O1–O6 with E1–E6 and later proposals during Phase 2E. Before Phase 3 approval, reconcile nonportable citations, broad source entries, incomplete repository inspections and cost assumptions alongside the existing 2A evidence checkpoint. Phase 2D is accepted (see below). No stack, infrastructure, spending or experiments are authorized.
+
+## Phase 2D accepted research
+
+The [original Phase 2D report](phase-2/2D-game-systems-verification-and-astrological-personalization.md) and [accepted independent review and closeout](phase-2/2D-independent-review-and-closeout.md) are archived. Retain the seven accepted recommendations and qualifications as research directions. Phase 2E (R9/R10, production viability, evidence reconciliation and feasibility synthesis) is next. No additional Phase 2D research or recovery is required. No final technology, experiment, spending or implementation is authorized.
 
 ## Feasibility handoff (proposed scope)
 
