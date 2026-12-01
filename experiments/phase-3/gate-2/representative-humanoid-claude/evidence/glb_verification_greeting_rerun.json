@@ -1,0 +1,481 @@
+{
+ "glb_inventory": {
+  "bytes": 35643872,
+  "asset": {
+   "generator": "Khronos glTF Blender I/O v4.3.47",
+   "version": "2.0"
+  },
+  "nodes": 31,
+  "meshes": 8,
+  "materials": [
+   "Odu_Skin",
+   "Odu_Trousers_Felt",
+   "Odu_Boots_Felt",
+   "Odu_Eye_Sclera",
+   "Odu_Eye_Iris",
+   "Odu_Eye_Pupil",
+   "Odu_Hair_Base",
+   "Odu_Hair_Coils",
+   "Odu_Lashes",
+   "Odu_FeltStar",
+   "Odu_Pullover_Knit",
+   "Odu_Pullover_Rib"
+  ],
+  "images": [
+   [
+    "knit_normal_gl",
+    "image/png"
+   ],
+   [
+    "knit_basecolor_marigold",
+    "image/png"
+   ],
+   [
+    "knit_roughness",
+    "image/png"
+   ],
+   [
+    "knit_basecolor_cream",
+    "image/png"
+   ]
+  ],
+  "skins": 1,
+  "joints": 22,
+  "animations": [
+   {
+    "name": "Idle",
+    "channels": 66,
+    "duration_s": 3.0417,
+    "paths": [
+     "rotation",
+     "scale",
+     "translation"
+    ]
+   },
+   {
+    "name": "Greeting",
+    "channels": 67,
+    "duration_s": 2.5417,
+    "paths": [
+     "rotation",
+     "scale",
+     "translation",
+     "weights"
+    ]
+   },
+   {
+    "name": "Walk",
+    "channels": 66,
+    "duration_s": 1.375,
+    "paths": [
+     "rotation",
+     "scale",
+     "translation"
+    ]
+   }
+  ],
+  "extensionsUsed": [
+   "KHR_materials_specular",
+   "KHR_materials_sheen"
+  ],
+  "primitives": [
+   {
+    "mesh": "Odu_Body",
+    "material": "Odu_Skin",
+    "tris": 96794,
+    "attrs": [
+     "COLOR_0",
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 2
+   },
+   {
+    "mesh": "Odu_Body",
+    "material": "Odu_Trousers_Felt",
+    "tris": 31390,
+    "attrs": [
+     "COLOR_0",
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 2
+   },
+   {
+    "mesh": "Odu_Body",
+    "material": "Odu_Boots_Felt",
+    "tris": 10012,
+    "attrs": [
+     "COLOR_0",
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 2
+   },
+   {
+    "mesh": "Odu_Eye_L",
+    "material": "Odu_Eye_Sclera",
+    "tris": 1120,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Eye_L",
+    "material": "Odu_Eye_Iris",
+    "tris": 192,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Eye_L",
+    "material": "Odu_Eye_Pupil",
+    "tris": 160,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Eye_R",
+    "material": "Odu_Eye_Sclera",
+    "tris": 1120,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Eye_R",
+    "material": "Odu_Eye_Iris",
+    "tris": 192,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Eye_R",
+    "material": "Odu_Eye_Pupil",
+    "tris": 160,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Hair",
+    "material": "Odu_Hair_Base",
+    "tris": 109224,
+    "attrs": [
+     "COLOR_0",
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Hair",
+    "material": "Odu_Hair_Coils",
+    "tris": 254688,
+    "attrs": [
+     "COLOR_0",
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Lashes_L",
+    "material": "Odu_Lashes",
+    "tris": 180,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Lashes_R",
+    "material": "Odu_Lashes",
+    "tris": 180,
+    "attrs": [
+     "NORMAL",
+     "POSITION"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_FeltStar",
+    "material": "Odu_FeltStar",
+    "tris": 30,
+    "attrs": [
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Pullover",
+    "material": "Odu_Pullover_Knit",
+    "tris": 52530,
+    "attrs": [
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "TANGENT",
+     "TEXCOORD_0",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 0
+   },
+   {
+    "mesh": "Odu_Pullover",
+    "material": "Odu_Pullover_Rib",
+    "tris": 105768,
+    "attrs": [
+     "JOINTS_0",
+     "NORMAL",
+     "POSITION",
+     "TANGENT",
+     "TEXCOORD_0",
+     "WEIGHTS_0"
+    ],
+    "morph_targets": 0
+   }
+  ],
+  "morph_names": {
+   "Odu_Body": [
+    "Smile",
+    "BrowRaise"
+   ]
+  },
+  "triangles": 663740,
+  "material_maps": {
+   "Odu_Skin": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": null,
+    "roughnessFactor": 0.5600000023841858
+   },
+   "Odu_Trousers_Felt": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.028426039963960648,
+     0.06847816705703735,
+     0.061246052384376526,
+     1
+    ],
+    "roughnessFactor": 0.8799999952316284
+   },
+   "Odu_Boots_Felt": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.2541520893573761,
+     0.07036009430885315,
+     0.03310476616024971,
+     1
+    ],
+    "roughnessFactor": 0.800000011920929
+   },
+   "Odu_Eye_Sclera": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.8549926280975342,
+     0.7912979125976562,
+     0.68668532371521,
+     1
+    ],
+    "roughnessFactor": 0.11999999731779099
+   },
+   "Odu_Eye_Iris": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.1119324266910553,
+     0.0423114113509655,
+     0.012983032502233982,
+     1
+    ],
+    "roughnessFactor": 0.07999999821186066
+   },
+   "Odu_Eye_Pupil": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.0033465358428657055,
+     0.002124688820913434,
+     0.0018211619462817907,
+     1
+    ],
+    "roughnessFactor": 0.05999999865889549
+   },
+   "Odu_Hair_Base": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.006995410192757845,
+     0.004024717025458813,
+     0.0030352699104696512,
+     1
+    ],
+    "roughnessFactor": 0.949999988079071
+   },
+   "Odu_Hair_Coils": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": null,
+    "roughnessFactor": 0.7200000286102295
+   },
+   "Odu_Lashes": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.006048833020031452,
+     0.0036765073891729116,
+     0.0030352699104696512,
+     1
+    ],
+    "roughnessFactor": 0.6000000238418579
+   },
+   "Odu_FeltStar": {
+    "baseColorTexture": false,
+    "metallicRoughnessTexture": false,
+    "normalTexture": false,
+    "baseColorFactor": [
+     0.027320891618728638,
+     0.0423114113509655,
+     0.18782077729701996,
+     1
+    ],
+    "roughnessFactor": 0.9200000166893005
+   },
+   "Odu_Pullover_Knit": {
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true,
+    "baseColorFactor": null,
+    "roughnessFactor": null
+   },
+   "Odu_Pullover_Rib": {
+    "baseColorTexture": true,
+    "metallicRoughnessTexture": true,
+    "normalTexture": true,
+    "baseColorFactor": null,
+    "roughnessFactor": null
+   }
+  }
+ },
+ "master_smile_at_peak": 1.0,
+ "reimport": {
+  "objects": [
+   "Icosphere",
+   "Odu_Body",
+   "Odu_Body.001",
+   "Odu_Eye_L",
+   "Odu_Eye_R",
+   "Odu_FeltStar",
+   "Odu_Hair",
+   "Odu_Lashes_L",
+   "Odu_Lashes_R",
+   "Odu_Pullover",
+   "Odu_Rig"
+  ],
+  "actions": [
+   "Greeting_Odu_Body.001",
+   "Greeting_Odu_Rig",
+   "Idle_Odu_Rig",
+   "Walk_Odu_Rig"
+  ],
+  "bones": 22,
+  "fps": 24
+ },
+ "deformed_hausdorff_mm": {
+  "Greeting@1": {
+   "Odu_Body": 0.0003,
+   "Odu_Pullover": 0.0003,
+   "Odu_Hair": 0.0004,
+   "Odu_Eye_L": 0.0002,
+   "Odu_Lashes_L": 0.0003,
+   "Odu_FeltStar": 0.0
+  },
+  "Greeting@8": {
+   "Odu_Body": 0.0003,
+   "Odu_Pullover": 0.0002,
+   "Odu_Hair": 0.0005,
+   "Odu_Eye_L": 0.0003,
+   "Odu_Lashes_L": 0.0005,
+   "Odu_FeltStar": 0.0001
+  },
+  "Greeting@18": {
+   "Odu_Body": 0.0006,
+   "Odu_Pullover": 0.0006,
+   "Odu_Hair": 0.0004,
+   "Odu_Eye_L": 0.0002,
+   "Odu_Lashes_L": 0.0003,
+   "Odu_FeltStar": 0.0001
+  },
+  "Greeting@22": {
+   "Odu_Body": 0.0005,
+   "Odu_Pullover": 0.0004,
+   "Odu_Hair": 0.0005,
+   "Odu_Eye_L": 0.0003,
+   "Odu_Lashes_L": 0.0004,
+   "Odu_FeltStar": 0.0001
+  },
+  "Greeting@28": {
+   "Odu_Body": 0.0006,
+   "Odu_Pullover": 0.0004,
+   "Odu_Hair": 0.0004,
+   "Odu_Eye_L": 0.0004,
+   "Odu_Lashes_L": 0.0003,
+   "Odu_FeltStar": 0.0001
+  },
+  "Greeting@46": {
+   "Odu_Body": 0.0006,
+   "Odu_Pullover": 0.0005,
+   "Odu_Hair": 0.0004,
+   "Odu_Eye_L": 0.0005,
+   "Odu_Lashes_L": 0.0003,
+   "Odu_FeltStar": 0.0001
+  },
+  "Greeting@61": {
+   "Odu_Body": 0.0003,
+   "Odu_Pullover": 0.0003,
+   "Odu_Hair": 0.0004,
+   "Odu_Eye_L": 0.0002,
+   "Odu_Lashes_L": 0.0003,
+   "Odu_FeltStar": 0.0
+  }
+ },
+ "max_hausdorff_mm": 0.0006
+}

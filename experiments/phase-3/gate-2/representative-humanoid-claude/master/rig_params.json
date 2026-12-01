@@ -1,0 +1,74 @@
+{
+ "rig": {
+  "fps": 24,
+  "transition_blend_frames": 6,
+  "transition_blend_s": 0.25
+ },
+ "weights": {
+  "method": "normalised inverse distance to bone segments, distance divided by limb radius, power 6, top 4; head region rigid above neck blend",
+  "bone_radius_m": {
+   "hips": 0.17,
+   "spine": 0.18,
+   "chest": 0.17,
+   "neck": 0.075,
+   "head": 0.2,
+   "shoulder.L": 0.08,
+   "upper_arm.L": 0.056,
+   "forearm.L": 0.048,
+   "hand.L": 0.042,
+   "thigh.L": 0.075,
+   "shin.L": 0.058,
+   "foot.L": 0.05,
+   "shoulder.R": 0.08,
+   "upper_arm.R": 0.056,
+   "forearm.R": 0.048,
+   "hand.R": 0.042,
+   "thigh.R": 0.075,
+   "shin.R": 0.058,
+   "foot.R": 0.05
+  },
+  "power": 6
+ },
+ "shape_keys": [
+  "Basis",
+  "Smile",
+  "BrowRaise"
+ ],
+ "actions": {
+  "Idle": [
+   1,
+   73
+  ],
+  "Greeting": [
+   1,
+   61
+  ],
+  "Walk": [
+   1,
+   33
+  ]
+ },
+ "markers": {
+  "Greeting": {
+   "anticipation": 8,
+   "peak_lift": 18,
+   "wave_extreme_out": [
+    22,
+    34
+   ],
+   "wave_extreme_in": [
+    28,
+    40
+   ],
+   "settle_start": 46,
+   "rest": 61
+  },
+  "Walk": {
+   "contact_L": 1,
+   "passing_R_swing": 9,
+   "contact_R": 17,
+   "passing_L_swing": 25,
+   "loop": 33
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "restore_max_abs_pixel_diff": 0.003921583294868469,
+ "normal_off_mean_abs_diff": 0.06870071291370557,
+ "rough_const_mean_abs_diff": 0.0017741681564815552,
+ "ladder": [
+  {
+   "ortho_span_m": 0.42,
+   "px_per_stitch_column": 10.42,
+   "image": "knit_ladder_span0.42m.png"
+  },
+  {
+   "ortho_span_m": 0.9,
+   "px_per_stitch_column": 4.86,
+   "image": "knit_ladder_span0.90m.png"
+  },
+  {
+   "ortho_span_m": 1.8,
+   "px_per_stitch_column": 2.43,
+   "image": "knit_ladder_span1.80m.png"
+  },
+  {
+   "ortho_span_m": 2.7,
+   "px_per_stitch_column": 1.62,
+   "image": "knit_ladder_span2.70m.png"
+  },
+  {
+   "ortho_span_m": 4.4,
+   "px_per_stitch_column": 0.99,
+   "image": "knit_ladder_span4.40m.png"
+  }
+ ]
+}

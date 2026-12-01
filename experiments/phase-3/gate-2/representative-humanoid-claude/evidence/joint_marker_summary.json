@@ -1,0 +1,21 @@
+{
+ "Idle": {
+  "foot.L": 0.08492,
+  "foot.R": 0.08492,
+  "foot.L_toe": 0.03493,
+  "foot.R_toe": 0.03493
+ },
+ "Greeting": {
+  "foot.L": 0.085,
+  "foot.R": 0.085,
+  "foot.L_toe": 0.035,
+  "foot.R_toe": 0.035
+ },
+ "Walk": {
+  "foot.L": 0.09142,
+  "foot.R": 0.09142,
+  "foot.L_toe": 0.0115,
+  "foot.R_toe": 0.0115
+ },
+ "note": "foot.* = ankle joint, *_toe = foot bone tail; rest ankle z 0.085 m, toe z 0.035 m"
+}

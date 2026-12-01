@@ -1,0 +1,141 @@
+{
+ "objects": {
+  "Odu_Body": {
+   "verts": [
+    69584,
+    69584
+   ],
+   "faces": [
+    69552,
+    69552
+   ],
+   "vertex_groups": [
+    19,
+    19
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Eye_L": {
+   "verts": [
+    738,
+    738
+   ],
+   "faces": [
+    768,
+    768
+   ],
+   "vertex_groups": [
+    0,
+    0
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Eye_R": {
+   "verts": [
+    738,
+    738
+   ],
+   "faces": [
+    768,
+    768
+   ],
+   "vertex_groups": [
+    0,
+    0
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_FeltStar": {
+   "verts": [
+    21,
+    21
+   ],
+   "faces": [
+    20,
+    20
+   ],
+   "vertex_groups": [
+    19,
+    19
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Hair": {
+   "verts": [
+    189083,
+    189083
+   ],
+   "faces": [
+    182428,
+    182428
+   ],
+   "vertex_groups": [
+    0,
+    0
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Lashes_L": {
+   "verts": [
+    92,
+    92
+   ],
+   "faces": [
+    90,
+    90
+   ],
+   "vertex_groups": [
+    0,
+    0
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Lashes_R": {
+   "verts": [
+    92,
+    92
+   ],
+   "faces": [
+    90,
+    90
+   ],
+   "vertex_groups": [
+    0,
+    0
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  },
+  "Odu_Pullover": {
+   "verts": [
+    81546,
+    81546
+   ],
+   "faces": [
+    79521,
+    79521
+   ],
+   "vertex_groups": [
+    19,
+    19
+   ],
+   "shape_keys_equal": true,
+   "max_nearest_mm_sampled": 0.0,
+   "bbox_equal_1um": true
+  }
+ },
+ "actions_identical": true
+}
