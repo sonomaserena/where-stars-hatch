@@ -1,0 +1,48 @@
+{
+  "phase": "baseline",
+  "browser": "156.0.8078.79",
+  "mode": "Headless Chromium, SwiftShader, touch/mobile emulated viewport",
+  "console": [
+    {
+      "level": "log",
+      "text": "BJS - [02:43:47]: Babylon.js v9.38.0 - WebGL2"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    },
+    {
+      "level": "error",
+      "text": "RuntimeError: Unable to load from binary data: wr is not a constructor\n    at ls (http://127.0.0.1:8797/app.js:18040:233048)\n    at xv (http://127.0.0.1:8797/app.js:18040:233218)\n    at E_ (http://127.0.0.1:8797/app.js:18040:238997)\n    at async o3 (http://127.0.0.1:8797/app.js:18040:239205)\n    at async c (http://127.0.0.1:8797/app.js:18048:741)\n    at async I6 (http://127.0.0.1:8797/app.js:18048:939)"
+    }
+  ],
+  "errors": [
+    "page.waitForFunction: Timeout 30000ms exceeded."
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8797/?inspect=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/fixture-manifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/Knight.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/controls.glb",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:8797/d22c0f61-0887-4e28-a371-9fe9edce9be2",
+      "status": 200
+    }
+  ]
+}

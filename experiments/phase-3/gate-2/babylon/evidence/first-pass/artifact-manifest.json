@@ -1,0 +1,77 @@
+{
+  "id": "P3-03B-45f5893496d8",
+  "source": "45f5893496d824184e21a1fbe7e174925458c29e82a910dd2577555cc47394d0",
+  "frozen": "1a3a9a92db4bc9c7dc23f1d50249072e2e56e32f",
+  "approvedManifest": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d",
+  "inputs": [
+    "package.json",
+    "package-lock.json",
+    "index.html",
+    "build.mjs",
+    "main.js",
+    "probe.js",
+    "ASSET-NOTICES.txt"
+  ],
+  "engine": "@babylonjs/core@9.38.0",
+  "loader": "@babylonjs/loaders@9.38.0",
+  "bundler": "esbuild@0.27.0",
+  "totals_exclude": "build.json",
+  "payloadBytes": 9710772,
+  "files": [
+    {
+      "file": "ASSET-NOTICES.txt",
+      "bytes": 495,
+      "sha256": "416adb11a82b186d2cccae61f221c2839b11873e0c7e5906f64bba6b099f8d17"
+    },
+    {
+      "file": "BABYLON-LICENSE.txt",
+      "bytes": 9226,
+      "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+    },
+    {
+      "file": "BABYLON-LOADERS-LICENSE.txt",
+      "bytes": 9226,
+      "sha256": "9362ea9ea17cb221a20cbbd63f404710834cc273d2a9a7b60314fd68ab702cd6"
+    },
+    {
+      "file": "BABYLON-NOTICE.txt",
+      "bytes": 793,
+      "sha256": "7f85d099ce3c6e1900a45ee8d5b8fa405e760c746af687b3ee2081416e48f183"
+    },
+    {
+      "file": "ESBUILD-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "file": "KAYKIT-LICENSE.txt",
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    {
+      "file": "Knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "file": "app.js",
+      "bytes": 2734366,
+      "sha256": "2227ac8a989701c0327cfd98f35da0b097cbe7eb2ab25af21ddf9fa05be0b292"
+    },
+    {
+      "file": "controls.glb",
+      "bytes": 3275432,
+      "sha256": "02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290"
+    },
+    {
+      "file": "fixture-manifest.json",
+      "bytes": 17844,
+      "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+    },
+    {
+      "file": "index.html",
+      "bytes": 1898,
+      "sha256": "7a096d0a3777a15cdb1aef2e352e67d271797cf9c867f0ad9a6374b895187081"
+    }
+  ]
+}

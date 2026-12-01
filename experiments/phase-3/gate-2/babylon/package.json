@@ -1,0 +1,10 @@
+{
+  "name": "wsh-p3-03b-babylon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "24.22.3", "npm": "11.19.1"},
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"@babylonjs/core": "9.38.0", "@babylonjs/loaders": "9.38.0"},
+  "devDependencies": {"esbuild": "0.27.0"}
+}
