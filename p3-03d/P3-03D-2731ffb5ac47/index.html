@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Where Stars Hatch · P3-03D</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #e9e6df; font: 14px system-ui; color: #222; }
+    canvas { display: block; width: 100%; height: 100%; outline: none; }
+    .controls, footer { position: absolute; left: 8px; right: 8px; }
+    .controls { top: max(8px, env(safe-area-inset-top)); display: flex; flex-wrap: wrap; gap: 4px; }
+    select, button, summary { border: 1px solid #655f55; border-radius: 4px; background: #faf7f0; color: #222; font: inherit; min-height: 36px; padding: 4px; }
+    footer { bottom: max(8px, env(safe-area-inset-bottom)); font-size: 12px; pointer-events: none; }
+    details { background: #faf7f0; pointer-events: auto; max-height: 60vh; overflow: auto; }
+    summary { cursor: pointer; min-height: 24px; }
+    pre { margin: 6px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" aria-label="Godot 3D engineering controls"></canvas>
+  <div class="controls" id="controls">
+    <select id="fixture" aria-label="Fixture" disabled>
+      <option value="knight">Knight</option>
+      <option value="textile">Textile</option>
+      <option value="environment">Miniature</option>
+    </select>
+    <button id="distance" disabled>Gameplay</button>
+    <button id="lighting" disabled>Neutral</button>
+    <select id="motion" aria-label="Knight animation" disabled>
+      <option value="Idle">Idle</option>
+      <option value="Interact">Reach</option>
+      <option value="Walking_A">Walk</option>
+      <option value="T-Pose">T-Pose</option>
+    </select>
+  </div>
+  <footer>
+    <details id="details">
+      <summary id="status">Starting Godot Web…</summary>
+      <pre id="measurements"></pre>
+    </details>
+  </footer>
+  <script src="index.js"></script>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const controls = document.getElementById('controls');
+    const fixture = document.getElementById('fixture');
+    const distance = document.getElementById('distance');
+    const lighting = document.getElementById('lighting');
+    const motion = document.getElementById('motion');
+    const status = document.getElementById('status');
+    const panel = document.getElementById('measurements');
+    const build = 'P3-03D-2731ffb5ac47';
+    const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":8937060,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+    const clock = { navigationStart: 0 };
+    const responses = new Map();
+    let nextId = 0;
+    let state;
+    let startup;
+    let gl;
+
+    function resize() {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (canvas.width !== width) canvas.width = width;
+      if (canvas.height !== height) canvas.height = height;
+    }
+
+    function resourceTimings() {
+      return [
+        ...performance.getEntriesByType('navigation'),
+        ...performance.getEntriesByType('resource').filter(entry => /index\.(pck|wasm|js)/.test(entry.name))
+      ].map(entry => ({
+        file: new URL(entry.name).pathname.split('/').pop() || 'HTML',
+        startMs: entry.startTime,
+        responseEndMs: entry.responseEnd,
+        transferBytes: entry.transferSize,
+        encodedBodyBytes: entry.encodedBodySize,
+        decodedBodyBytes: entry.decodedBodySize
+      }));
+    }
+
+    function snapshot() {
+      return { build, state, startup, gl, viewport: [innerWidth, innerHeight], dpr: devicePixelRatio,
+        render: [canvas.width, canvas.height], crossOriginIsolated, clock, resourceTimings: resourceTimings() };
+    }
+
+    function showMeasurements() {
+      const data = snapshot();
+      const timeLines = Object.entries(data.clock).map(([label, time]) => label + ' ' + Math.round(time) + ' ms');
+      const transfers = data.resourceTimings.map(entry =>
+        entry.file + ' response ' + Math.round(entry.responseEndMs) + ' ms · ' + entry.transferBytes + ' B');
+      panel.textContent = [
+        build + ' · Godot 4.7.2 · ' + (gl || 'starting WebGL2'),
+        'Viewport ' + data.viewport.join(' × ') + ' · DPR ' + data.dpr + ' · render ' + data.render.join(' × '),
+        ...timeLines, ...transfers
+      ].join('\n');
+    }
+
+    function send(action, data = {}) {
+      const id = ++nextId;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          responses.delete(id);
+          reject(new Error('Godot frame timeout for ' + action));
+        }, 8000);
+        responses.set(id, value => {
+          clearTimeout(timer);
+          resolve(value);
+        });
+        window.nativeCommand(JSON.stringify({ id, action, data }));
+      });
+    }
+
+    function updateControls() {
+      fixture.value = state.view.fixture;
+      motion.disabled = fixture.value !== 'knight';
+      motion.value = state.clip || 'Idle';
+      distance.textContent = state.view.distance === 'close' ? 'Close' : 'Gameplay';
+      lighting.textContent = state.view.lighting === 'neutral' ? 'Neutral' : 'Dusk';
+      showMeasurements();
+    }
+
+    window.godotSceneReady = () => { clock.sceneReady = performance.now(); };
+    window.godotDrawn = (json) => {
+      const drawn = JSON.parse(json);
+      state = drawn;
+      if (drawn.id === 'ready') {
+        clock.firstCompleteFrame = performance.now();
+        gl = canvas.getContext('webgl2').getParameter(WebGL2RenderingContext.VERSION);
+        startup = drawn.result;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          clock.paintOpportunity = performance.now();
+          for (const control of controls.children) control.disabled = false;
+          clock.controlsEnabled = performance.now();
+          status.textContent = 'WebGL2 · Build & timings';
+          updateControls();
+          window.p3Probe = { snapshot, send };
+        }));
+        return;
+      }
+      if (drawn.id === 'finished') {
+        updateControls();
+        return;
+      }
+      const respond = responses.get(drawn.id);
+      if (respond) {
+        responses.delete(drawn.id);
+        respond(drawn);
+      }
+    };
+
+    async function handle(event, action, data) {
+      const inputAt = performance.now();
+      const drawn = await send(action, data);
+      if (event.isTrusted && clock.firstTrustedControlFrame === undefined) {
+        clock.firstTrustedInput = inputAt;
+        clock.firstTrustedControlFrame = performance.now();
+      }
+      state = drawn;
+      updateControls();
+    }
+
+    fixture.addEventListener('change', event => handle(event, 'view', { fixture: fixture.value }));
+    distance.addEventListener('click', event => handle(event, 'view', {
+      distance: state.view.distance === 'close' ? 'gameplay' : 'close'
+    }));
+    lighting.addEventListener('click', event => handle(event, 'view', {
+      lighting: state.view.lighting === 'neutral' ? 'dusk' : 'neutral'
+    }));
+    motion.addEventListener('change', event => handle(event, 'play', { clip: motion.value }));
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pageshow', showMeasurements);
+    document.getElementById('details').addEventListener('toggle', showMeasurements);
+    resize();
+    const engine = new Engine(config);
+    clock.engineStartCalled = performance.now();
+    Engine.load(config.executable, config.fileSizes[config.executable + '.wasm']).then(() => {
+      clock.wasmResponse = performance.now();
+    }).catch(() => {});
+    engine.init(config.executable).then(() => {
+      clock.engineInitialized = performance.now();
+    }).catch(() => {});
+    engine.startGame({ canvas }).then(() => {
+      clock.engineStartResolved = performance.now();
+      showMeasurements();
+    }).catch(error => {
+      status.textContent = 'Godot startup failed';
+      panel.textContent = String(error);
+      document.getElementById('details').open = true;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
+

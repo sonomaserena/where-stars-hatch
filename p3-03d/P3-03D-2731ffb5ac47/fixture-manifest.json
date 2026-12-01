@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "id": "wsh-p3-03a-shared-v1",
+  "status": "prepared for owner review; evaluation only",
+  "prepared_utc_date": "2026-12-01",
+  "paths_relative_to_repo_directory": "experiments/phase-3/gate-2/shared",
+  "candidates": [
+    "Babylon.js (code-only)",
+    "PlayCanvas (code-only)",
+    "Godot Web (single-thread Compatibility)"
+  ],
+  "common_conventions": {
+    "coordinate_system": "right-handed glTF scene, +Y up, character faces +Z, +X is character left",
+    "units": "metres and seconds, scale 1; preserve source dimensions",
+    "camera": "orthographic, up +Y, near 0.05 m, far 30 m, vertical span held across portrait aspect; frame each control separately",
+    "color": "linear-light calculations using sRGB primaries, sRGB display output, fixed unity exposure; default native PBR BRDF, no tone curve if selectable",
+    "baseline": "opaque standard materials, no HDRI, post effects, dynamic resolution, SSAO, custom shaders, or cast shadows for matched captures"
+  },
+  "assets": {
+    "kaykit-knight": {
+      "role": "skeletal import and noncombat animation control",
+      "license": "CC0-1.0",
+      "revision": "672074b73ba276876a19e8816ecdc5241817ab47",
+      "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/tree/672074b73ba276876a19e8816ecdc5241817ab47",
+      "original_runtime_glb": {
+        "path": "inputs/kaykit/Knight.glb",
+        "bytes": 3659532,
+        "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+        "upstream": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+        "upstream_git_blob_sha1": "717b56ca2b5ff5392679774725201ba03a3eefab"
+      },
+      "license_notice": {
+        "path": "inputs/kaykit/LICENSE.txt",
+        "bytes": 891,
+        "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629",
+        "upstream": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/LICENSE.txt"
+      },
+      "transformation": "None. Runtime visibility only. Import the entire source and hide the specified rigid meshes for presentation.",
+      "editable_source": {
+        "availability": "GLB can be reimported; pinned FBX and sibling PNG are upstream interchange. No native Blender master or export recipe found at this revision.",
+        "fbx": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/fbx/Knight.fbx",
+        "fbx_atlas": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/fbx/knight_texture.png"
+      },
+      "native_import": {
+        "nodes": 57,
+        "meshes": 15,
+        "primitives": 15,
+        "vertices": 7024,
+        "triangles": 6952,
+        "skinned_meshes": 6,
+        "skinned_triangles": 4148,
+        "rigid_meshes": 9,
+        "visible_triangles": 4232,
+        "skin_count": 1,
+        "joints": 41,
+        "skeleton_root_node": "root",
+        "inverse_bind_matrices": 41,
+        "max_vertex_influences": 4,
+        "morph_targets": 0,
+        "embedded_clip_count": 76,
+        "external_dependencies": [],
+        "required_extensions": [],
+        "material": {
+          "name": "knight_texture",
+          "base_color": "sRGB PNG atlas",
+          "double_sided": true,
+          "roughness_factor": 0.5,
+          "metallic_factor": 0,
+          "normal_map": null
+        },
+        "atlas": {
+          "dimensions_px": [
+            1024,
+            1024
+          ],
+          "sha256": "5d250ccc5da020e6126bfa3839f83bd9a465a951ed223e4d13c08b1925e154d4",
+          "matches_upstream_file": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/672074b73ba276876a19e8816ecdc5241817ab47/addons/kaykit_character_pack_adventures/Characters/gltf/knight_texture.png"
+        }
+      },
+      "hide_mesh_nodes": [
+        "1H_Sword_Offhand",
+        "Badge_Shield",
+        "Rectangle_Shield",
+        "Round_Shield",
+        "Spike_Shield",
+        "1H_Sword",
+        "2H_Sword",
+        "Knight_Helmet"
+      ],
+      "expected": [
+        "Six skinned meshes hold the authored rest alignment with feet near y=0.",
+        "The rigid cape follows chest as a single piece.",
+        "Idle bobs gently, Interact reaches and returns, and Walking_A alternates legs in place.",
+        "No joint retargeting is required; all selected clips animate the GLB's own 41 joints."
+      ],
+      "limitations": [
+        "Interact is a forward reach, not a greeting animation. Cape attachment does not exercise skinned knit.",
+        "Unselected animations and hidden rigid meshes remain in the original bytes for importer coverage."
+      ],
+      "rest": {
+        "seconds": 0,
+        "skinned_aabb_min_m": [
+          -0.971253,
+          -2.7e-05,
+          -0.485231
+        ],
+        "skinned_aabb_max_m": [
+          0.971253,
+          2.314508,
+          0.531794
+        ],
+        "joints_world_m": {
+          "root": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "hips": [
+            0.0,
+            0.405663,
+            0.0
+          ],
+          "hand.l": [
+            0.787007,
+            1.106761,
+            -1e-06
+          ],
+          "hand.r": [
+            -0.787007,
+            1.106761,
+            -1e-06
+          ],
+          "foot.l": [
+            0.170945,
+            0.145237,
+            -0.018586
+          ],
+          "foot.r": [
+            -0.170945,
+            0.145237,
+            -0.018586
+          ]
+        }
+      },
+      "animation_reference": {
+        "method": "Decoded source transforms without an engine. Composed node hierarchy and applied joint/world matrices with inverse binds and weights to the six skinned meshes. LINEAR TRS with shortest-path quaternion slerp. Sample final frames with looping off and use native looping for playback checks.",
+        "sample_columns": [
+          "seconds",
+          "hips_y_m",
+          "right_hand_z_m",
+          "left_foot_y_m",
+          "skinned_min_y_m",
+          "skinned_max_y_m"
+        ],
+        "clips": [
+          {
+            "source_index": 64,
+            "name": "T-Pose",
+            "duration_s": 0.0,
+            "channels": 123,
+            "samples": [
+              [0, 0.405663, -1e-06, 0.145237, -2.7e-05, 2.314508]
+            ]
+          },
+          {
+            "source_index": 36,
+            "name": "Idle",
+            "duration_s": 1.0666667222976685,
+            "channels": 123,
+            "samples": [
+              [0, 0.392064, 0.097977, 0.145237, -0.000855, 2.300908],
+              [0.26666667, 0.380042, 0.098866, 0.145237, -0.00097, 2.288886],
+              [0.53333333, 0.36802, 0.098975, 0.145236, -0.00098, 2.276864],
+              [0.8, 0.380042, 0.096414, 0.145237, -0.00097, 2.288886],
+              [1.06666667, 0.392064, 0.097977, 0.145237, -0.000855, 2.300908]
+            ]
+          },
+          {
+            "source_index": 37,
+            "name": "Interact",
+            "duration_s": 1.2999999523162842,
+            "channels": 123,
+            "samples": [
+              [0, 0.392064, 0.097977, 0.145237, -0.000855, 2.300908],
+              [0.325, 0.376971, 0.568549, 0.14524, -0.00081, 2.276406],
+              [0.65, 0.377529, 0.633035, 0.145237, -0.000814, 2.261674],
+              [0.975, 0.385796, 0.339483, 0.145239, -0.000848, 2.292412],
+              [1.3, 0.392064, 0.097977, 0.145237, -0.000855, 2.300908]
+            ]
+          },
+          {
+            "source_index": 72,
+            "name": "Walking_A",
+            "duration_s": 1.0666667222976685,
+            "channels": 123,
+            "samples": [
+              [0, 0.360311, 0.283736, 0.146325, -0.02624, 2.267729],
+              [0.26666667, 0.37993, 0.071781, 0.140087, -0.00554, 2.288774],
+              [0.53333333, 0.360311, -0.167234, 0.227593, -0.02624, 2.267729],
+              [0.8, 0.37993, 0.071781, 0.31388, -0.005541, 2.288774],
+              [1.06666667, 0.360311, 0.283736, 0.146325, -0.02624, 2.267729]
+            ]
+          }
+        ]
+      }
+    },
+    "knitted-fleece-1k": {
+      "role": "source textures for textile swatch and miniature ground",
+      "creator": {
+        "photography": "colormass",
+        "processing": "Rico Cilliers"
+      },
+      "license": "CC0-1.0",
+      "source": "https://polyhaven.com/a/knitted_fleece",
+      "license_url": "https://polyhaven.com/license",
+      "revision": "polyhaven-api-2026-11-29",
+      "revision_note": "CharacterForge snapshot pinned by direct file URL, SHA-256 and upstream MD5. Local originals rehashed; live asset/license pages checked; Cloud could not reread the API/CDN.",
+      "format": "Original 8-bit 1024 × 1040 JPGs, with source aspect preserved; U/V repeat with linear/mipmap filtering",
+      "tile_metres_uv": [
+        0.2667,
+        0.2709
+      ],
+      "tile_scale_basis": "Approximately 38.4 px/cm per the published 1K density. Fixture uses the actual map aspect; labelled 0.3 m height is rounded.",
+      "files": [
+        {
+          "path": "inputs/polyhaven/knitted_fleece_diff_1k.jpg",
+          "bytes": 887569,
+          "sha256": "57d7e416b698d02171a260da1a47109fc0f85b232f565d2a42d6d1be416c32e0",
+          "upstream": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_diff_1k.jpg",
+          "catalog_md5": "712475d9e6358c001260f6555a7821be",
+          "convention": "sRGB RGB base color",
+          "embedded_in_derived_glb": true
+        },
+        {
+          "path": "inputs/polyhaven/knitted_fleece_nor_gl_1k.jpg",
+          "bytes": 1128139,
+          "sha256": "ca1f965fee9957665a78a54bfa09e2c44f4e626d38fff6238a9a214cad5bab99",
+          "upstream": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_nor_gl_1k.jpg",
+          "catalog_md5": "c76c323dc9249aaea3150f1770090c05",
+          "convention": "linear tangent-space OpenGL +Y normal; use scale 1",
+          "embedded_in_derived_glb": true
+        },
+        {
+          "path": "inputs/polyhaven/knitted_fleece_rough_1k.jpg",
+          "bytes": 959605,
+          "sha256": "0f82adaf29135b0d0a799d7dfcb2f64e76a9836bbf43d5745fb66330077e2042",
+          "upstream": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_rough_1k.jpg",
+          "catalog_md5": "9122b74fc45c09b132bc6bacb95d3d11",
+          "convention": "linear standalone roughness, retained for diagnosis",
+          "embedded_in_derived_glb": false
+        },
+        {
+          "path": "inputs/polyhaven/knitted_fleece_arm_1k.jpg",
+          "bytes": 1205555,
+          "sha256": "5d391163b4375452e7da832c19b9fe57b83aa73a81cf8ccd06a5abc0d5fa7beb",
+          "upstream": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_arm_1k.jpg",
+          "catalog_md5": "58d16521420595def8e3dce8e0c5b0e2",
+          "convention": "linear RGB AO/roughness/metal; read G for roughness, metallic factor 0 and AO input disconnected in baseline",
+          "embedded_in_derived_glb": true
+        },
+        {
+          "path": "inputs/polyhaven/knitted_fleece_disp_1k.jpg",
+          "bytes": 879566,
+          "sha256": "85e0881b12bac9c70dc77e425b1d43f252774456e3260ea81344180105ef988d",
+          "upstream": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/knitted_fleece/knitted_fleece_disp_1k.jpg",
+          "catalog_md5": "9cf031531af855bee0fdb7a30c246d77",
+          "convention": "linear displacement, retained for diagnosis",
+          "embedded_in_derived_glb": false
+        }
+      ],
+      "editable_source": "Image inputs sufficient for reproducing the fixture material; scan/capture and processing master unavailable in the prepared pack."
+    },
+    "static-controls": {
+      "role": "original UV swatch and knit-covered miniature curved environment",
+      "rights": "Original Where Stars Hatch work authorized for this public evaluation package; project licensing remains pending. Embedded Poly Haven files retain CC0.",
+      "editor_recipe": {
+        "path": "make_controls.py",
+        "bytes": 10497,
+        "sha256": "967fe42d44e367c4cddede43a4e22134a70ef3b2415c3b479597a4c208cfb192"
+      },
+      "original_geometry_reference": "experiments/phase-3/gate-1/babylon/scene.json (4 m sphere equation only)",
+      "derived_glb": {
+        "path": "derived/controls.glb",
+        "bytes": 3275432,
+        "sha256": "02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290"
+      },
+      "transformation": "Generated geometry, normals, tangents, UVs and standard PBR factors; three original JPEG byte streams embedded unchanged.",
+      "regeneration": "Run python make_controls.py from the shared directory with Python 3 and the original JPEGs. Verified byte-identical with Python 3.12.14.",
+      "mesh_count": 7,
+      "triangles": 1316,
+      "skins": 0,
+      "external_dependencies": [],
+      "groups": {
+        "TextileSwatch": {
+          "nodes": [
+            "KnitPanel"
+          ],
+          "translation_m": [
+            5,
+            0.72,
+            0
+          ],
+          "panel_width_height_m": [
+            0.54,
+            0.54
+          ],
+          "triangles": 128,
+          "geometry_comparison": "Viewer-left flat vs viewer-right original ribs (45 mm pitch, 8 mm peak-to-trough), same material and continuous UVs."
+        },
+        "MiniatureEnvironment": {
+          "nodes": [
+            "CurvedKnitGround",
+            "WoodBoard",
+            "PaintedFace",
+            "ExposedGrainLine",
+            "LeavesLeft",
+            "LeavesRight"
+          ],
+          "sphere_radius_m": 4,
+          "cap_rim_radius_m": 1.55,
+          "triangles": 1188,
+          "materials": "Moss-tinted knit with projected UVs; rough exposed wood and smoother terracotta paint; matte sage leaves."
+        }
+      },
+      "expected": [
+        "Knit repeat stays continuous and reads at close range. At distance record persistence, aliasing or loss of stitch detail.",
+        "Panel ribs remain geometric when the normal map is disconnected; only knit-scale relief responds to the map.",
+        "Ground crown, board/paint contrast and two vegetation clumps remain identifiable in both light presets."
+      ],
+      "limitations": [
+        "Coarse geometric ribs are a scale proxy, not identical knit topology. No fuzz, weave anisotropy or true displacement.",
+        "The cap has an open underside; keep cameras above the ground."
+      ]
+    }
+  },
+  "lighting": {
+    "convention": "Normalize the supplied surface-to-light direction; key RGB and intensity plus uniform ambient RGB and intensity are linear relative inputs. Use nearest native equivalent and record any differences. Preserve albedo, exposure and positions between conditions.",
+    "neutral": {
+      "key_direction": [
+        0.45,
+        0.75,
+        0.48
+      ],
+      "key_rgb": [
+        1,
+        1,
+        1
+      ],
+      "key_intensity": 1,
+      "ambient_rgb": [
+        1,
+        1,
+        1
+      ],
+      "ambient_intensity": 0.28,
+      "background_srgb_hex": "#E9E6DF"
+    },
+    "dusk": {
+      "key_direction": [
+        0.8,
+        0.28,
+        0.52
+      ],
+      "key_rgb": [
+        1,
+        0.61,
+        0.42
+      ],
+      "key_intensity": 0.63,
+      "ambient_rgb": [
+        0.37,
+        0.47,
+        1
+      ],
+      "ambient_intensity": 0.29,
+      "background_srgb_hex": "#343B57"
+    }
+  },
+  "camera_views": {
+    "knight_close": {
+      "eye_m": [
+        0,
+        1.55,
+        3.2
+      ],
+      "target_m": [
+        0,
+        1.4,
+        0
+      ],
+      "orthographic_vertical_span_m": 2.0,
+      "eye_target_distance_m": 3.204
+    },
+    "knight_gameplay": {
+      "eye_m": [
+        0,
+        2.7,
+        6
+      ],
+      "target_m": [
+        0,
+        1.05,
+        0
+      ],
+      "orthographic_vertical_span_m": 4.4,
+      "eye_target_distance_m": 6.223
+    },
+    "textile_close": {
+      "eye_m": [
+        5.35,
+        0.9,
+        0.9
+      ],
+      "target_m": [
+        5,
+        0.72,
+        0
+      ],
+      "orthographic_vertical_span_m": 0.85,
+      "eye_target_distance_m": 0.982
+    },
+    "textile_gameplay": {
+      "eye_m": [
+        6.1,
+        1.5,
+        3.35
+      ],
+      "target_m": [
+        5,
+        0.72,
+        0
+      ],
+      "orthographic_vertical_span_m": 3.3,
+      "eye_target_distance_m": 3.611
+    },
+    "environment_close": {
+      "eye_m": [
+        0.8,
+        0.8,
+        1.5
+      ],
+      "target_m": [
+        0,
+        0.24,
+        0
+      ],
+      "orthographic_vertical_span_m": 1.5,
+      "eye_target_distance_m": 1.79
+    },
+    "environment_gameplay": {
+      "eye_m": [
+        2,
+        1.8,
+        3.8
+      ],
+      "target_m": [
+        0,
+        -0.06,
+        0
+      ],
+      "orthographic_vertical_span_m": 5.1,
+      "eye_target_distance_m": 4.68
+    }
+  },
+  "coverage_gaps": [
+    "Representative rounded humanoid with readable face, darker skin, tightly coiled natural hair, deforming knit, greeting and walking on one cleared master.",
+    "No transferable garment fit or clipping, coiled-hair attachment/silhouette, darker-skin tone or undertone, inclusive customization, or character quality result. Record these as blocked for all candidates.",
+    "No candidate engine import or rendering, physical iPhone performance, or production engine/rig/format decision from preparation."
+  ]
+}

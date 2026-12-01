@@ -1,0 +1,65 @@
+{
+  "build": "P3-03D-a5d8fc59b951",
+  "sourceCommit": "a5d8fc59b951e558b350ff2af663a22574ea332a",
+  "fixtureCommit": "1a3a9a92db4bc9c7dc23f1d50249072e2e56e32f",
+  "fixtureManifestSha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d",
+  "editor": "4.7.2.stable.official.ed1daf0bf",
+  "template": {
+    "file": "web_nothreads_release.zip",
+    "version": "4.7.2.stable",
+    "sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
+  },
+  "renderer": "gl_compatibility",
+  "backend": "WebGL2",
+  "threads": false,
+  "files": {
+    "ASSET-NOTICES.txt": {
+      "bytes": 495,
+      "sha256": "be1a4250c6617f360a2af2e211b6a3e393e73541def386b00dbcd130e1c521d9"
+    },
+    "GODOT-LICENSE.txt": {
+      "bytes": 1149,
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+    },
+    "GODOT-THIRD-PARTY-NOTICES.txt": {
+      "bytes": 100108,
+      "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+    },
+    "KAYKIT-LICENSE.txt": {
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    "fixture-manifest.json": {
+      "bytes": 17844,
+      "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.html": {
+      "bytes": 8270,
+      "sha256": "fed587108e03474499f4504b4dd10c1950c3fa3b6468bef66814c53e196cb32d"
+    },
+    "index.js": {
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "index.pck": {
+      "bytes": 8390116,
+      "sha256": "c4f39f4746008de8f00982f8ebbb75673461984ab06cc8bbf37511922b72e31f"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.wasm": {
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    }
+  }
+}
