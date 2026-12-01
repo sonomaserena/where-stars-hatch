@@ -1,0 +1,67 @@
+{
+  "id": "P3-03C-b5b19d743e71",
+  "source": "b5b19d743e71a649bc3d2bf84819404906f85b945e3df1f1c965c89268a16f71",
+  "frozen": "1a3a9a92db4bc9c7dc23f1d50249072e2e56e32f",
+  "approvedManifest": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d",
+  "inputs": [
+    "package.json",
+    "package-lock.json",
+    "index.html",
+    "build.mjs",
+    "main.js",
+    "probe.js",
+    "ASSET-NOTICES.txt"
+  ],
+  "engine": "playcanvas@2.24.2",
+  "loader": "PlayCanvas ContainerHandler",
+  "bundler": "esbuild@0.27.0",
+  "totals_exclude": "build.json",
+  "payloadBytes": 9074219,
+  "files": [
+    {
+      "file": "ASSET-NOTICES.txt",
+      "bytes": 495,
+      "sha256": "f07c008d10caae4083d7e16faf4198f7905ad27b95da50c280943070ae688630"
+    },
+    {
+      "file": "ESBUILD-LICENSE.txt",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "file": "KAYKIT-LICENSE.txt",
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    {
+      "file": "Knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "file": "PLAYCANVAS-LICENSE.txt",
+      "bytes": 1064,
+      "sha256": "42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34"
+    },
+    {
+      "file": "app.js",
+      "bytes": 2115974,
+      "sha256": "e6d41a86b962568bcf4b354a09fb53bd0303b08886d27bd23d5172093a6f7ed9"
+    },
+    {
+      "file": "controls.glb",
+      "bytes": 3275432,
+      "sha256": "02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290"
+    },
+    {
+      "file": "fixture-manifest.json",
+      "bytes": 17844,
+      "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+    },
+    {
+      "file": "index.html",
+      "bytes": 1918,
+      "sha256": "c5b34cf7a0619f379c3cf09417d95df3eede046a70eb663724ef84d3712dd8cc"
+    }
+  ]
+}
