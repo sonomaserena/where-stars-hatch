@@ -1,0 +1,14 @@
+{
+  "browser": "156.0.8078.79",
+  "mode": "Chromium emulated touch through the recovered build’s default URL on loopback",
+  "initialMotion": "Idle",
+  "oneShotReturnedToIdle": true,
+  "afterTouch": {
+    "fixture": "textile",
+    "lighting": "Dusk",
+    "distance": "Close",
+    "motionDisabled": true
+  },
+  "panel": "Viewport 375 × 547 CSS, DPR 2\nRender 375 × 547 · WebGL 2\nAll offsets from navigation start except import durations.\nKnight.glb body ready 1212 ms\ncontrols.glb body ready 1212 ms\nKnight.glb transfer 3659832 B\ncontrols.glb transfer 3275732 B\nKnight.glb import 317 ms\ncontrols.glb import 122 ms\nEngine ready 1075 ms\nScene ready 1978 ms\nComplete frame submitted 1987 ms\nPaint opportunity (proxy) 2112 ms\nControls enabled 2112 ms\nFirst control handled 3797 ms",
+  "errors": []
+}

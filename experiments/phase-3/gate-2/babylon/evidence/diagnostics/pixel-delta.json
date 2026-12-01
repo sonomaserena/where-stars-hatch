@@ -1,0 +1,12 @@
+{
+  "method": "8-bit RGB PNG comparison for pixels where the baseline RGB differs from the clear color. Use the same 375 x 547 close camera. Mean is across all channels of included pixels.",
+  "object_pixels_each_preset": 111263,
+  "neutral": {
+    "normal-off": {"pixels_changed_percent": 49.91, "mean_absolute_rgb_code_change": 0.245, "max_absolute_rgb_code_change": 3},
+    "roughness-075": {"pixels_changed_percent": 90.93, "mean_absolute_rgb_code_change": 0.592, "max_absolute_rgb_code_change": 2}
+  },
+  "dusk": {
+    "normal-off": {"pixels_changed_percent": 35.36, "mean_absolute_rgb_code_change": 0.146, "max_absolute_rgb_code_change": 2},
+    "roughness-075": {"pixels_changed_percent": 79.04, "mean_absolute_rgb_code_change": 0.456, "max_absolute_rgb_code_change": 6}
+  }
+}

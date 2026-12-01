@@ -1,0 +1,3953 @@
+{
+  "phase": "baseline",
+  "browser": "156.0.8078.79",
+  "mode": "Headless Chromium, SwiftShader, touch/mobile emulated viewport",
+  "console": [
+    {
+      "level": "log",
+      "text": "BJS - [02:45:52]: Babylon.js v9.38.0 - WebGL2"
+    },
+    {
+      "level": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+    },
+    {
+      "level": "info",
+      "text": "Native import inventory (before visibility) {\"knight\":{\"meshes\":[{\"name\":\"1H_Sword_Offhand\",\"parent\":\"handslot.l\",\"material\":\"knight_texture\",\"vertices\":359,\"triangles\":300,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Badge_Shield\",\"parent\":\"handslot.l\",\"material\":\"knight_texture\",\"vertices\":285,\"triangles\":262,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Rectangle_Shield\",\"parent\":\"handslot.l\",\"material\":\"knight_texture\",\"vertices\":286,\"triangles\":262,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Round_Shield\",\"parent\":\"handslot.l\",\"material\":\"knight_texture\",\"vertices\":322,\"triangles\":284,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Spike_Shield\",\"parent\":\"handslot.l\",\"material\":\"knight_texture\",\"vertices\":592,\"triangles\":420,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"1H_Sword\",\"parent\":\"handslot.r\",\"material\":\"knight_texture\",\"vertices\":359,\"triangles\":300,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"2H_Sword\",\"parent\":\"handslot.r\",\"material\":\"knight_texture\",\"vertices\":545,\"triangles\":412,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Knight_Helmet\",\"parent\":\"head\",\"material\":\"knight_texture\",\"vertices\":504,\"triangles\":480,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Knight_Cape\",\"parent\":\"chest\",\"material\":\"knight_texture\",\"vertices\":56,\"triangles\":84,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\"],\"influencers\":null},{\"name\":\"Knight_ArmLeft\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":486,\"triangles\":594,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4},{\"name\":\"Knight_ArmRight\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":486,\"triangles\":594,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4},{\"name\":\"Knight_Body\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":1141,\"triangles\":1052,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4},{\"name\":\"Knight_Head\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":727,\"triangles\":956,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4},{\"name\":\"Knight_LegLeft\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":438,\"triangles\":476,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4},{\"name\":\"Knight_LegRight\",\"parent\":\"Rig\",\"material\":\"knight_texture\",\"vertices\":438,\"triangles\":476,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"uv\",\"matricesIndices\",\"matricesWeights\"],\"skin\":\"Rig\",\"influencers\":4}],\"syntheticMeshNodes\":[\"__root__\"],\"transformNodes\":[{\"name\":\"handslot.l\",\"parent\":\"hand.l\"},{\"name\":\"hand.l\",\"parent\":\"wrist.l\"},{\"name\":\"wrist.l\",\"parent\":\"lowerarm.l\"},{\"name\":\"lowerarm.l\",\"parent\":\"upperarm.l\"},{\"name\":\"upperarm.l\",\"parent\":\"chest\"},{\"name\":\"handslot.r\",\"parent\":\"hand.r\"},{\"name\":\"hand.r\",\"parent\":\"wrist.r\"},{\"name\":\"wrist.r\",\"parent\":\"lowerarm.r\"},{\"name\":\"lowerarm.r\",\"parent\":\"upperarm.r\"},{\"name\":\"upperarm.r\",\"parent\":\"chest\"},{\"name\":\"head\",\"parent\":\"chest\"},{\"name\":\"chest\",\"parent\":\"spine\"},{\"name\":\"spine\",\"parent\":\"hips\"},{\"name\":\"toes.l\",\"parent\":\"foot.l\"},{\"name\":\"foot.l\",\"parent\":\"lowerleg.l\"},{\"name\":\"lowerleg.l\",\"parent\":\"upperleg.l\"},{\"name\":\"upperleg.l\",\"parent\":\"hips\"},{\"name\":\"toes.r\",\"parent\":\"foot.r\"},{\"name\":\"foot.r\",\"parent\":\"lowerleg.r\"},{\"name\":\"lowerleg.r\",\"parent\":\"upperleg.r\"},{\"name\":\"upperleg.r\",\"parent\":\"hips\"},{\"name\":\"hips\",\"parent\":\"root\"},{\"name\":\"kneeIK.l\",\"parent\":\"root\"},{\"name\":\"heelIK.l\",\"parent\":\"control-foot-roll.l\"},{\"name\":\"IK-foot.l\",\"parent\":\"control-foot-roll.l\"},{\"name\":\"control-foot-roll.l\",\"parent\":\"control-heel-roll.l\"},{\"name\":\"IK-toe.l\",\"parent\":\"control-heel-roll.l\"},{\"name\":\"control-heel-roll.l\",\"parent\":\"control-toe-roll.l\"},{\"name\":\"control-toe-roll.l\",\"parent\":\"root\"},{\"name\":\"kneeIK.r\",\"parent\":\"root\"},{\"name\":\"heelIK.r\",\"parent\":\"control-foot-roll.r\"},{\"name\":\"IK-foot.r\",\"parent\":\"control-foot-roll.r\"},{\"name\":\"control-foot-roll.r\",\"parent\":\"control-heel-roll.r\"},{\"name\":\"IK-toe.r\",\"parent\":\"control-heel-roll.r\"},{\"name\":\"control-heel-roll.r\",\"parent\":\"control-toe-roll.r\"},{\"name\":\"control-toe-roll.r\",\"parent\":\"root\"},{\"name\":\"elbowIK.l\",\"parent\":\"root\"},{\"name\":\"handIK.l\",\"parent\":\"root\"},{\"name\":\"elbowIK.r\",\"parent\":\"root\"},{\"name\":\"handIK.r\",\"parent\":\"root\"},{\"name\":\"root\",\"parent\":\"Rig\"},{\"name\":\"Knight_ArmLeft\",\"parent\":\"Rig\"},{\"name\":\"Knight_ArmRight\",\"parent\":\"Rig\"},{\"name\":\"Knight_Body\",\"parent\":\"Rig\"},{\"name\":\"Knight_Head\",\"parent\":\"Rig\"},{\"name\":\"Knight_LegLeft\",\"parent\":\"Rig\"},{\"name\":\"Knight_LegRight\",\"parent\":\"Rig\"},{\"name\":\"Rig\",\"parent\":\"__root__\"}],\"materials\":[{\"name\":\"knight_texture\",\"type\":\"PBRMaterial\",\"albedo\":[1,1,1],\"metallic\":0,\"roughness\":0.5,\"culling\":false,\"aoConnected\":false,\"roughnessFromGreen\":false,\"metalFromBlue\":false,\"invertNormalXY\":[false,false],\"physicalLightFalloff\":true,\"textures\":{\"color\":{\"name\":\"knight_texture (Base Color)\",\"size\":[1024,1024],\"gammaSpace\":false,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]},\"normal\":null,\"metallicRoughness\":null}}],\"skins\":[{\"name\":\"Rig\",\"bones\":[{\"name\":\"root\",\"transform\":\"root\"},{\"name\":\"hips\",\"parent\":\"root\",\"transform\":\"hips\"},{\"name\":\"spine\",\"parent\":\"hips\",\"transform\":\"spine\"},{\"name\":\"chest\",\"parent\":\"spine\",\"transform\":\"chest\"},{\"name\":\"upperarm.l\",\"parent\":\"chest\",\"transform\":\"upperarm.l\"},{\"name\":\"lowerarm.l\",\"parent\":\"upperarm.l\",\"transform\":\"lowerarm.l\"},{\"name\":\"wrist.l\",\"parent\":\"lowerarm.l\",\"transform\":\"wrist.l\"},{\"name\":\"hand.l\",\"parent\":\"wrist.l\",\"transform\":\"hand.l\"},{\"name\":\"handslot.l\",\"parent\":\"hand.l\",\"transform\":\"handslot.l\"},{\"name\":\"upperarm.r\",\"parent\":\"chest\",\"transform\":\"upperarm.r\"},{\"name\":\"lowerarm.r\",\"parent\":\"upperarm.r\",\"transform\":\"lowerarm.r\"},{\"name\":\"wrist.r\",\"parent\":\"lowerarm.r\",\"transform\":\"wrist.r\"},{\"name\":\"hand.r\",\"parent\":\"wrist.r\",\"transform\":\"hand.r\"},{\"name\":\"handslot.r\",\"parent\":\"hand.r\",\"transform\":\"handslot.r\"},{\"name\":\"head\",\"parent\":\"chest\",\"transform\":\"head\"},{\"name\":\"upperleg.l\",\"parent\":\"hips\",\"transform\":\"upperleg.l\"},{\"name\":\"lowerleg.l\",\"parent\":\"upperleg.l\",\"transform\":\"lowerleg.l\"},{\"name\":\"foot.l\",\"parent\":\"lowerleg.l\",\"transform\":\"foot.l\"},{\"name\":\"toes.l\",\"parent\":\"foot.l\",\"transform\":\"toes.l\"},{\"name\":\"upperleg.r\",\"parent\":\"hips\",\"transform\":\"upperleg.r\"},{\"name\":\"lowerleg.r\",\"parent\":\"upperleg.r\",\"transform\":\"lowerleg.r\"},{\"name\":\"foot.r\",\"parent\":\"lowerleg.r\",\"transform\":\"foot.r\"},{\"name\":\"toes.r\",\"parent\":\"foot.r\",\"transform\":\"toes.r\"},{\"name\":\"kneeIK.l\",\"parent\":\"root\",\"transform\":\"kneeIK.l\"},{\"name\":\"control-toe-roll.l\",\"parent\":\"root\",\"transform\":\"control-toe-roll.l\"},{\"name\":\"control-heel-roll.l\",\"parent\":\"control-toe-roll.l\",\"transform\":\"control-heel-roll.l\"},{\"name\":\"control-foot-roll.l\",\"parent\":\"control-heel-roll.l\",\"transform\":\"control-foot-roll.l\"},{\"name\":\"heelIK.l\",\"parent\":\"control-foot-roll.l\",\"transform\":\"heelIK.l\"},{\"name\":\"IK-foot.l\",\"parent\":\"control-foot-roll.l\",\"transform\":\"IK-foot.l\"},{\"name\":\"IK-toe.l\",\"parent\":\"control-heel-roll.l\",\"transform\":\"IK-toe.l\"},{\"name\":\"kneeIK.r\",\"parent\":\"root\",\"transform\":\"kneeIK.r\"},{\"name\":\"control-toe-roll.r\",\"parent\":\"root\",\"transform\":\"control-toe-roll.r\"},{\"name\":\"control-heel-roll.r\",\"parent\":\"control-toe-roll.r\",\"transform\":\"control-heel-roll.r\"},{\"name\":\"control-foot-roll.r\",\"parent\":\"control-heel-roll.r\",\"transform\":\"control-foot-roll.r\"},{\"name\":\"heelIK.r\",\"parent\":\"control-foot-roll.r\",\"transform\":\"heelIK.r\"},{\"name\":\"IK-foot.r\",\"parent\":\"control-foot-roll.r\",\"transform\":\"IK-foot.r\"},{\"name\":\"IK-toe.r\",\"parent\":\"control-heel-roll.r\",\"transform\":\"IK-toe.r\"},{\"name\":\"elbowIK.l\",\"parent\":\"root\",\"transform\":\"elbowIK.l\"},{\"name\":\"handIK.l\",\"parent\":\"root\",\"transform\":\"handIK.l\"},{\"name\":\"elbowIK.r\",\"parent\":\"root\",\"transform\":\"elbowIK.r\"},{\"name\":\"handIK.r\",\"parent\":\"root\",\"transform\":\"handIK.r\"}]}],\"animations\":[{\"name\":\"1H_Melee_Attack_Chop\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"1H_Melee_Attack_Slice_Diagonal\",\"channels\":123,\"from\":0,\"to\":60,\"fps\":60},{\"name\":\"1H_Melee_Attack_Slice_Horizontal\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"1H_Melee_Attack_Stab\",\"channels\":123,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"1H_Ranged_Aiming\",\"channels\":120,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"1H_Ranged_Reload\",\"channels\":122,\"from\":0,\"to\":69.99999761581421,\"fps\":60},{\"name\":\"1H_Ranged_Shoot\",\"channels\":120,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"1H_Ranged_Shooting\",\"channels\":101,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"2H_Melee_Attack_Chop\",\"channels\":98,\"from\":0,\"to\":97.99999952316284,\"fps\":60},{\"name\":\"2H_Melee_Attack_Slice\",\"channels\":94,\"from\":0,\"to\":66.00000143051147,\"fps\":60},{\"name\":\"2H_Melee_Attack_Spin\",\"channels\":98,\"from\":0,\"to\":144.0000057220459,\"fps\":60},{\"name\":\"2H_Melee_Attack_Spinning\",\"channels\":87,\"from\":0,\"to\":40.000001192092896,\"fps\":60},{\"name\":\"2H_Melee_Attack_Stab\",\"channels\":97,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"2H_Melee_Idle\",\"channels\":94,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"2H_Ranged_Aiming\",\"channels\":123,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"2H_Ranged_Reload\",\"channels\":109,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"2H_Ranged_Shoot\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"2H_Ranged_Shooting\",\"channels\":108,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Block\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Block_Attack\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Block_Hit\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Blocking\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Cheer\",\"channels\":123,\"from\":0,\"to\":99.99999761581421,\"fps\":60},{\"name\":\"Death_A\",\"channels\":123,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Death_A_Pose\",\"channels\":83,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Death_B\",\"channels\":123,\"from\":0,\"to\":158.00000667572021,\"fps\":60},{\"name\":\"Death_B_Pose\",\"channels\":83,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Dodge_Backward\",\"channels\":123,\"from\":0,\"to\":24.00000035762787,\"fps\":60},{\"name\":\"Dodge_Forward\",\"channels\":123,\"from\":0,\"to\":24.00000035762787,\"fps\":60},{\"name\":\"Dodge_Left\",\"channels\":123,\"from\":0,\"to\":24.00000035762787,\"fps\":60},{\"name\":\"Dodge_Right\",\"channels\":123,\"from\":0,\"to\":24.00000035762787,\"fps\":60},{\"name\":\"Dualwield_Melee_Attack_Chop\",\"channels\":123,\"from\":0,\"to\":75.99999904632568,\"fps\":60},{\"name\":\"Dualwield_Melee_Attack_Slice\",\"channels\":96,\"from\":0,\"to\":69.99999761581421,\"fps\":60},{\"name\":\"Dualwield_Melee_Attack_Stab\",\"channels\":94,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"Hit_A\",\"channels\":123,\"from\":0,\"to\":40.000001192092896,\"fps\":60},{\"name\":\"Hit_B\",\"channels\":123,\"from\":0,\"to\":52.00000047683716,\"fps\":60},{\"name\":\"Idle\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Interact\",\"channels\":123,\"from\":0,\"to\":77.99999713897705,\"fps\":60},{\"name\":\"Jump_Full_Long\",\"channels\":123,\"from\":0,\"to\":139.99999523162842,\"fps\":60},{\"name\":\"Jump_Full_Short\",\"channels\":123,\"from\":0,\"to\":69.99999761581421,\"fps\":60},{\"name\":\"Jump_Idle\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Jump_Land\",\"channels\":123,\"from\":0,\"to\":40.000001192092896,\"fps\":60},{\"name\":\"Jump_Start\",\"channels\":123,\"from\":0,\"to\":36.000001430511475,\"fps\":60},{\"name\":\"Lie_Down\",\"channels\":123,\"from\":0,\"to\":180,\"fps\":60},{\"name\":\"Lie_Idle\",\"channels\":102,\"from\":0,\"to\":160.00000476837158,\"fps\":60},{\"name\":\"Lie_Pose\",\"channels\":102,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Lie_StandUp\",\"channels\":123,\"from\":0,\"to\":139.99999523162842,\"fps\":60},{\"name\":\"PickUp\",\"channels\":123,\"from\":0,\"to\":77.99999713897705,\"fps\":60},{\"name\":\"Running_A\",\"channels\":122,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Running_B\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Running_Strafe_Left\",\"channels\":123,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Running_Strafe_Right\",\"channels\":123,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Sit_Chair_Down\",\"channels\":123,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Sit_Chair_Idle\",\"channels\":89,\"from\":0,\"to\":215.9999942779541,\"fps\":60},{\"name\":\"Sit_Chair_Pose\",\"channels\":85,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Sit_Chair_StandUp\",\"channels\":123,\"from\":0,\"to\":48.00000071525574,\"fps\":60},{\"name\":\"Sit_Floor_Down\",\"channels\":123,\"from\":0,\"to\":60,\"fps\":60},{\"name\":\"Sit_Floor_Idle\",\"channels\":89,\"from\":0,\"to\":240,\"fps\":60},{\"name\":\"Sit_Floor_Pose\",\"channels\":84,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Sit_Floor_StandUp\",\"channels\":94,\"from\":0,\"to\":67.99999952316284,\"fps\":60},{\"name\":\"Spellcast_Long\",\"channels\":123,\"from\":0,\"to\":151.99999809265137,\"fps\":60},{\"name\":\"Spellcast_Raise\",\"channels\":123,\"from\":0,\"to\":125.9999942779541,\"fps\":60},{\"name\":\"Spellcast_Shoot\",\"channels\":123,\"from\":0,\"to\":56.00000023841858,\"fps\":60},{\"name\":\"Spellcasting\",\"channels\":95,\"from\":0,\"to\":40.000001192092896,\"fps\":60},{\"name\":\"T-Pose\",\"channels\":123,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Throw\",\"channels\":100,\"from\":0,\"to\":82.00000047683716,\"fps\":60},{\"name\":\"Unarmed_Idle\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Unarmed_Melee_Attack_Kick\",\"channels\":123,\"from\":0,\"to\":56.00000023841858,\"fps\":60},{\"name\":\"Unarmed_Melee_Attack_Punch_A\",\"channels\":123,\"from\":0,\"to\":88.00000190734863,\"fps\":60},{\"name\":\"Unarmed_Melee_Attack_Punch_B\",\"channels\":123,\"from\":0,\"to\":99.99999761581421,\"fps\":60},{\"name\":\"Unarmed_Pose\",\"channels\":123,\"from\":0,\"to\":0,\"fps\":60},{\"name\":\"Use_Item\",\"channels\":123,\"from\":0,\"to\":96.00000143051147,\"fps\":60},{\"name\":\"Walking_A\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Walking_B\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Walking_Backwards\",\"channels\":123,\"from\":0,\"to\":64.00000333786011,\"fps\":60},{\"name\":\"Walking_C\",\"channels\":119,\"from\":0,\"to\":96.00000143051147,\"fps\":60}]},\"static\":{\"meshes\":[{\"name\":\"KnitPanel\",\"parent\":\"TextileSwatch\",\"material\":\"NaturalKnittedFleece\",\"vertices\":130,\"triangles\":128,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"tangent\",\"uv\"],\"influencers\":null},{\"name\":\"CurvedKnitGround\",\"parent\":\"MiniatureEnvironment\",\"material\":\"MossTintedKnittedFleece\",\"vertices\":577,\"triangles\":1104,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\",\"tangent\",\"uv\"],\"influencers\":null},{\"name\":\"WoodBoard\",\"parent\":\"MiniatureEnvironment\",\"material\":\"ExposedWood\",\"vertices\":24,\"triangles\":12,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\"],\"influencers\":null},{\"name\":\"PaintedFace\",\"parent\":\"MiniatureEnvironment\",\"material\":\"TerracottaPaint\",\"vertices\":24,\"triangles\":12,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\"],\"influencers\":null},{\"name\":\"ExposedGrainLine\",\"parent\":\"MiniatureEnvironment\",\"material\":\"ExposedWood\",\"vertices\":24,\"triangles\":12,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\"],\"influencers\":null},{\"name\":\"LeavesLeft\",\"parent\":\"MiniatureEnvironment\",\"material\":\"SageFoliage\",\"vertices\":72,\"triangles\":24,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\"],\"influencers\":null},{\"name\":\"LeavesRight\",\"parent\":\"MiniatureEnvironment\",\"material\":\"SageFoliage\",\"vertices\":72,\"triangles\":24,\"subMeshes\":1,\"attributes\":[\"position\",\"normal\"],\"influencers\":null}],\"syntheticMeshNodes\":[\"__root__\"],\"transformNodes\":[{\"name\":\"TextileSwatch\",\"parent\":\"__root__\"},{\"name\":\"MiniatureEnvironment\",\"parent\":\"__root__\"}],\"materials\":[{\"name\":\"NaturalKnittedFleece\",\"type\":\"PBRMaterial\",\"albedo\":[1,1,1],\"metallic\":0,\"roughness\":1,\"culling\":true,\"normalScale\":1,\"aoConnected\":false,\"roughnessFromGreen\":true,\"metalFromBlue\":true,\"invertNormalXY\":[false,true],\"physicalLightFalloff\":true,\"textures\":{\"color\":{\"name\":\"NaturalKnittedFleece (Base Color)\",\"size\":[1024,1040],\"gammaSpace\":false,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]},\"normal\":{\"name\":\"NaturalKnittedFleece (Normal)\",\"size\":[1024,1040],\"gammaSpace\":true,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]},\"metallicRoughness\":{\"name\":\"NaturalKnittedFleece (Metallic Roughness)\",\"size\":[1024,1040],\"gammaSpace\":true,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]}}},{\"name\":\"MossTintedKnittedFleece\",\"type\":\"PBRMaterial\",\"albedo\":[0.45,0.73,0.38],\"metallic\":0,\"roughness\":1,\"culling\":true,\"normalScale\":1,\"aoConnected\":false,\"roughnessFromGreen\":true,\"metalFromBlue\":true,\"invertNormalXY\":[false,true],\"physicalLightFalloff\":true,\"textures\":{\"color\":{\"name\":\"MossTintedKnittedFleece (Base Color)\",\"size\":[1024,1040],\"gammaSpace\":false,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]},\"normal\":{\"name\":\"MossTintedKnittedFleece (Normal)\",\"size\":[1024,1040],\"gammaSpace\":true,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]},\"metallicRoughness\":{\"name\":\"MossTintedKnittedFleece (Metallic Roughness)\",\"size\":[1024,1040],\"gammaSpace\":true,\"samplingMode\":3,\"anisotropy\":4,\"noMipmap\":false,\"wrap\":[1,1]}}},{\"name\":\"ExposedWood\",\"type\":\"PBRMaterial\",\"albedo\":[0.28,0.12,0.045],\"metallic\":0,\"roughness\":0.7,\"culling\":true,\"aoConnected\":false,\"roughnessFromGreen\":false,\"metalFromBlue\":false,\"invertNormalXY\":[false,false],\"physicalLightFalloff\":true,\"textures\":{\"color\":null,\"normal\":null,\"metallicRoughness\":null}},{\"name\":\"TerracottaPaint\",\"type\":\"PBRMaterial\",\"albedo\":[0.59,0.14,0.07],\"metallic\":0,\"roughness\":0.49,\"culling\":true,\"aoConnected\":false,\"roughnessFromGreen\":false,\"metalFromBlue\":false,\"invertNormalXY\":[false,false],\"physicalLightFalloff\":true,\"textures\":{\"color\":null,\"normal\":null,\"metallicRoughness\":null}},{\"name\":\"SageFoliage\",\"type\":\"PBRMaterial\",\"albedo\":[0.13,0.36,0.13],\"metallic\":0,\"roughness\":0.86,\"culling\":true,\"aoConnected\":false,\"roughnessFromGreen\":false,\"metalFromBlue\":false,\"invertNormalXY\":[false,false],\"physicalLightFalloff\":true,\"textures\":{\"color\":null,\"normal\":null,\"metallicRoughness\":null}}],\"skins\":[],\"animations\":[]}}"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8797/?inspect=1",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/app.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/fixture-manifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/Knight.glb",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8797/controls.glb",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:8797/6fb0a652-26a0-46e7-8b94-52066876bed0",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:8797/50cf9a58-2333-454f-aa64-c939502e2138",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:8797/d0432645-96ab-45ed-bc71-b1d2c7a48e2e",
+      "status": 200
+    },
+    {
+      "url": "blob:http://127.0.0.1:8797/86f6b158-0df9-4ab1-8f40-fa50dacf5c99",
+      "status": 200
+    }
+  ],
+  "initial": {
+    "state": {
+      "fixture": "knight",
+      "distance": "gameplay",
+      "lighting": "neutral",
+      "clip": "rest"
+    },
+    "inventory": {
+      "knight": {
+        "meshes": [
+          {
+            "name": "1H_Sword_Offhand",
+            "parent": "handslot.l",
+            "material": "knight_texture",
+            "vertices": 359,
+            "triangles": 300,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Badge_Shield",
+            "parent": "handslot.l",
+            "material": "knight_texture",
+            "vertices": 285,
+            "triangles": 262,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Rectangle_Shield",
+            "parent": "handslot.l",
+            "material": "knight_texture",
+            "vertices": 286,
+            "triangles": 262,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Round_Shield",
+            "parent": "handslot.l",
+            "material": "knight_texture",
+            "vertices": 322,
+            "triangles": 284,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Spike_Shield",
+            "parent": "handslot.l",
+            "material": "knight_texture",
+            "vertices": 592,
+            "triangles": 420,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "1H_Sword",
+            "parent": "handslot.r",
+            "material": "knight_texture",
+            "vertices": 359,
+            "triangles": 300,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "2H_Sword",
+            "parent": "handslot.r",
+            "material": "knight_texture",
+            "vertices": 545,
+            "triangles": 412,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Knight_Helmet",
+            "parent": "head",
+            "material": "knight_texture",
+            "vertices": 504,
+            "triangles": 480,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Knight_Cape",
+            "parent": "chest",
+            "material": "knight_texture",
+            "vertices": 56,
+            "triangles": 84,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "Knight_ArmLeft",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 486,
+            "triangles": 594,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          },
+          {
+            "name": "Knight_ArmRight",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 486,
+            "triangles": 594,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          },
+          {
+            "name": "Knight_Body",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 1141,
+            "triangles": 1052,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          },
+          {
+            "name": "Knight_Head",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 727,
+            "triangles": 956,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          },
+          {
+            "name": "Knight_LegLeft",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 438,
+            "triangles": 476,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          },
+          {
+            "name": "Knight_LegRight",
+            "parent": "Rig",
+            "material": "knight_texture",
+            "vertices": 438,
+            "triangles": 476,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "uv",
+              "matricesIndices",
+              "matricesWeights"
+            ],
+            "skin": "Rig",
+            "influencers": 4
+          }
+        ],
+        "syntheticMeshNodes": [
+          "__root__"
+        ],
+        "transformNodes": [
+          {
+            "name": "handslot.l",
+            "parent": "hand.l"
+          },
+          {
+            "name": "hand.l",
+            "parent": "wrist.l"
+          },
+          {
+            "name": "wrist.l",
+            "parent": "lowerarm.l"
+          },
+          {
+            "name": "lowerarm.l",
+            "parent": "upperarm.l"
+          },
+          {
+            "name": "upperarm.l",
+            "parent": "chest"
+          },
+          {
+            "name": "handslot.r",
+            "parent": "hand.r"
+          },
+          {
+            "name": "hand.r",
+            "parent": "wrist.r"
+          },
+          {
+            "name": "wrist.r",
+            "parent": "lowerarm.r"
+          },
+          {
+            "name": "lowerarm.r",
+            "parent": "upperarm.r"
+          },
+          {
+            "name": "upperarm.r",
+            "parent": "chest"
+          },
+          {
+            "name": "head",
+            "parent": "chest"
+          },
+          {
+            "name": "chest",
+            "parent": "spine"
+          },
+          {
+            "name": "spine",
+            "parent": "hips"
+          },
+          {
+            "name": "toes.l",
+            "parent": "foot.l"
+          },
+          {
+            "name": "foot.l",
+            "parent": "lowerleg.l"
+          },
+          {
+            "name": "lowerleg.l",
+            "parent": "upperleg.l"
+          },
+          {
+            "name": "upperleg.l",
+            "parent": "hips"
+          },
+          {
+            "name": "toes.r",
+            "parent": "foot.r"
+          },
+          {
+            "name": "foot.r",
+            "parent": "lowerleg.r"
+          },
+          {
+            "name": "lowerleg.r",
+            "parent": "upperleg.r"
+          },
+          {
+            "name": "upperleg.r",
+            "parent": "hips"
+          },
+          {
+            "name": "hips",
+            "parent": "root"
+          },
+          {
+            "name": "kneeIK.l",
+            "parent": "root"
+          },
+          {
+            "name": "heelIK.l",
+            "parent": "control-foot-roll.l"
+          },
+          {
+            "name": "IK-foot.l",
+            "parent": "control-foot-roll.l"
+          },
+          {
+            "name": "control-foot-roll.l",
+            "parent": "control-heel-roll.l"
+          },
+          {
+            "name": "IK-toe.l",
+            "parent": "control-heel-roll.l"
+          },
+          {
+            "name": "control-heel-roll.l",
+            "parent": "control-toe-roll.l"
+          },
+          {
+            "name": "control-toe-roll.l",
+            "parent": "root"
+          },
+          {
+            "name": "kneeIK.r",
+            "parent": "root"
+          },
+          {
+            "name": "heelIK.r",
+            "parent": "control-foot-roll.r"
+          },
+          {
+            "name": "IK-foot.r",
+            "parent": "control-foot-roll.r"
+          },
+          {
+            "name": "control-foot-roll.r",
+            "parent": "control-heel-roll.r"
+          },
+          {
+            "name": "IK-toe.r",
+            "parent": "control-heel-roll.r"
+          },
+          {
+            "name": "control-heel-roll.r",
+            "parent": "control-toe-roll.r"
+          },
+          {
+            "name": "control-toe-roll.r",
+            "parent": "root"
+          },
+          {
+            "name": "elbowIK.l",
+            "parent": "root"
+          },
+          {
+            "name": "handIK.l",
+            "parent": "root"
+          },
+          {
+            "name": "elbowIK.r",
+            "parent": "root"
+          },
+          {
+            "name": "handIK.r",
+            "parent": "root"
+          },
+          {
+            "name": "root",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_ArmLeft",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_ArmRight",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_Body",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_Head",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_LegLeft",
+            "parent": "Rig"
+          },
+          {
+            "name": "Knight_LegRight",
+            "parent": "Rig"
+          },
+          {
+            "name": "Rig",
+            "parent": "__root__"
+          }
+        ],
+        "materials": [
+          {
+            "name": "knight_texture",
+            "type": "PBRMaterial",
+            "albedo": [
+              1,
+              1,
+              1
+            ],
+            "metallic": 0,
+            "roughness": 0.5,
+            "culling": false,
+            "aoConnected": false,
+            "roughnessFromGreen": false,
+            "metalFromBlue": false,
+            "invertNormalXY": [
+              false,
+              false
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": {
+                "name": "knight_texture (Base Color)",
+                "size": [
+                  1024,
+                  1024
+                ],
+                "gammaSpace": false,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              },
+              "normal": null,
+              "metallicRoughness": null
+            }
+          }
+        ],
+        "skins": [
+          {
+            "name": "Rig",
+            "bones": [
+              {
+                "name": "root",
+                "transform": "root"
+              },
+              {
+                "name": "hips",
+                "parent": "root",
+                "transform": "hips"
+              },
+              {
+                "name": "spine",
+                "parent": "hips",
+                "transform": "spine"
+              },
+              {
+                "name": "chest",
+                "parent": "spine",
+                "transform": "chest"
+              },
+              {
+                "name": "upperarm.l",
+                "parent": "chest",
+                "transform": "upperarm.l"
+              },
+              {
+                "name": "lowerarm.l",
+                "parent": "upperarm.l",
+                "transform": "lowerarm.l"
+              },
+              {
+                "name": "wrist.l",
+                "parent": "lowerarm.l",
+                "transform": "wrist.l"
+              },
+              {
+                "name": "hand.l",
+                "parent": "wrist.l",
+                "transform": "hand.l"
+              },
+              {
+                "name": "handslot.l",
+                "parent": "hand.l",
+                "transform": "handslot.l"
+              },
+              {
+                "name": "upperarm.r",
+                "parent": "chest",
+                "transform": "upperarm.r"
+              },
+              {
+                "name": "lowerarm.r",
+                "parent": "upperarm.r",
+                "transform": "lowerarm.r"
+              },
+              {
+                "name": "wrist.r",
+                "parent": "lowerarm.r",
+                "transform": "wrist.r"
+              },
+              {
+                "name": "hand.r",
+                "parent": "wrist.r",
+                "transform": "hand.r"
+              },
+              {
+                "name": "handslot.r",
+                "parent": "hand.r",
+                "transform": "handslot.r"
+              },
+              {
+                "name": "head",
+                "parent": "chest",
+                "transform": "head"
+              },
+              {
+                "name": "upperleg.l",
+                "parent": "hips",
+                "transform": "upperleg.l"
+              },
+              {
+                "name": "lowerleg.l",
+                "parent": "upperleg.l",
+                "transform": "lowerleg.l"
+              },
+              {
+                "name": "foot.l",
+                "parent": "lowerleg.l",
+                "transform": "foot.l"
+              },
+              {
+                "name": "toes.l",
+                "parent": "foot.l",
+                "transform": "toes.l"
+              },
+              {
+                "name": "upperleg.r",
+                "parent": "hips",
+                "transform": "upperleg.r"
+              },
+              {
+                "name": "lowerleg.r",
+                "parent": "upperleg.r",
+                "transform": "lowerleg.r"
+              },
+              {
+                "name": "foot.r",
+                "parent": "lowerleg.r",
+                "transform": "foot.r"
+              },
+              {
+                "name": "toes.r",
+                "parent": "foot.r",
+                "transform": "toes.r"
+              },
+              {
+                "name": "kneeIK.l",
+                "parent": "root",
+                "transform": "kneeIK.l"
+              },
+              {
+                "name": "control-toe-roll.l",
+                "parent": "root",
+                "transform": "control-toe-roll.l"
+              },
+              {
+                "name": "control-heel-roll.l",
+                "parent": "control-toe-roll.l",
+                "transform": "control-heel-roll.l"
+              },
+              {
+                "name": "control-foot-roll.l",
+                "parent": "control-heel-roll.l",
+                "transform": "control-foot-roll.l"
+              },
+              {
+                "name": "heelIK.l",
+                "parent": "control-foot-roll.l",
+                "transform": "heelIK.l"
+              },
+              {
+                "name": "IK-foot.l",
+                "parent": "control-foot-roll.l",
+                "transform": "IK-foot.l"
+              },
+              {
+                "name": "IK-toe.l",
+                "parent": "control-heel-roll.l",
+                "transform": "IK-toe.l"
+              },
+              {
+                "name": "kneeIK.r",
+                "parent": "root",
+                "transform": "kneeIK.r"
+              },
+              {
+                "name": "control-toe-roll.r",
+                "parent": "root",
+                "transform": "control-toe-roll.r"
+              },
+              {
+                "name": "control-heel-roll.r",
+                "parent": "control-toe-roll.r",
+                "transform": "control-heel-roll.r"
+              },
+              {
+                "name": "control-foot-roll.r",
+                "parent": "control-heel-roll.r",
+                "transform": "control-foot-roll.r"
+              },
+              {
+                "name": "heelIK.r",
+                "parent": "control-foot-roll.r",
+                "transform": "heelIK.r"
+              },
+              {
+                "name": "IK-foot.r",
+                "parent": "control-foot-roll.r",
+                "transform": "IK-foot.r"
+              },
+              {
+                "name": "IK-toe.r",
+                "parent": "control-heel-roll.r",
+                "transform": "IK-toe.r"
+              },
+              {
+                "name": "elbowIK.l",
+                "parent": "root",
+                "transform": "elbowIK.l"
+              },
+              {
+                "name": "handIK.l",
+                "parent": "root",
+                "transform": "handIK.l"
+              },
+              {
+                "name": "elbowIK.r",
+                "parent": "root",
+                "transform": "elbowIK.r"
+              },
+              {
+                "name": "handIK.r",
+                "parent": "root",
+                "transform": "handIK.r"
+              }
+            ]
+          }
+        ],
+        "animations": [
+          {
+            "name": "1H_Melee_Attack_Chop",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "1H_Melee_Attack_Slice_Diagonal",
+            "channels": 123,
+            "from": 0,
+            "to": 60,
+            "fps": 60
+          },
+          {
+            "name": "1H_Melee_Attack_Slice_Horizontal",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "1H_Melee_Attack_Stab",
+            "channels": 123,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "1H_Ranged_Aiming",
+            "channels": 120,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "1H_Ranged_Reload",
+            "channels": 122,
+            "from": 0,
+            "to": 69.99999761581421,
+            "fps": 60
+          },
+          {
+            "name": "1H_Ranged_Shoot",
+            "channels": 120,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "1H_Ranged_Shooting",
+            "channels": 101,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Attack_Chop",
+            "channels": 98,
+            "from": 0,
+            "to": 97.99999952316284,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Attack_Slice",
+            "channels": 94,
+            "from": 0,
+            "to": 66.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Attack_Spin",
+            "channels": 98,
+            "from": 0,
+            "to": 144.0000057220459,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Attack_Spinning",
+            "channels": 87,
+            "from": 0,
+            "to": 40.000001192092896,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Attack_Stab",
+            "channels": 97,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "2H_Melee_Idle",
+            "channels": 94,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "2H_Ranged_Aiming",
+            "channels": 123,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "2H_Ranged_Reload",
+            "channels": 109,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "2H_Ranged_Shoot",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "2H_Ranged_Shooting",
+            "channels": 108,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Block",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Block_Attack",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Block_Hit",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Blocking",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Cheer",
+            "channels": 123,
+            "from": 0,
+            "to": 99.99999761581421,
+            "fps": 60
+          },
+          {
+            "name": "Death_A",
+            "channels": 123,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Death_A_Pose",
+            "channels": 83,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Death_B",
+            "channels": 123,
+            "from": 0,
+            "to": 158.00000667572021,
+            "fps": 60
+          },
+          {
+            "name": "Death_B_Pose",
+            "channels": 83,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Dodge_Backward",
+            "channels": 123,
+            "from": 0,
+            "to": 24.00000035762787,
+            "fps": 60
+          },
+          {
+            "name": "Dodge_Forward",
+            "channels": 123,
+            "from": 0,
+            "to": 24.00000035762787,
+            "fps": 60
+          },
+          {
+            "name": "Dodge_Left",
+            "channels": 123,
+            "from": 0,
+            "to": 24.00000035762787,
+            "fps": 60
+          },
+          {
+            "name": "Dodge_Right",
+            "channels": 123,
+            "from": 0,
+            "to": 24.00000035762787,
+            "fps": 60
+          },
+          {
+            "name": "Dualwield_Melee_Attack_Chop",
+            "channels": 123,
+            "from": 0,
+            "to": 75.99999904632568,
+            "fps": 60
+          },
+          {
+            "name": "Dualwield_Melee_Attack_Slice",
+            "channels": 96,
+            "from": 0,
+            "to": 69.99999761581421,
+            "fps": 60
+          },
+          {
+            "name": "Dualwield_Melee_Attack_Stab",
+            "channels": 94,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "Hit_A",
+            "channels": 123,
+            "from": 0,
+            "to": 40.000001192092896,
+            "fps": 60
+          },
+          {
+            "name": "Hit_B",
+            "channels": 123,
+            "from": 0,
+            "to": 52.00000047683716,
+            "fps": 60
+          },
+          {
+            "name": "Idle",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Interact",
+            "channels": 123,
+            "from": 0,
+            "to": 77.99999713897705,
+            "fps": 60
+          },
+          {
+            "name": "Jump_Full_Long",
+            "channels": 123,
+            "from": 0,
+            "to": 139.99999523162842,
+            "fps": 60
+          },
+          {
+            "name": "Jump_Full_Short",
+            "channels": 123,
+            "from": 0,
+            "to": 69.99999761581421,
+            "fps": 60
+          },
+          {
+            "name": "Jump_Idle",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Jump_Land",
+            "channels": 123,
+            "from": 0,
+            "to": 40.000001192092896,
+            "fps": 60
+          },
+          {
+            "name": "Jump_Start",
+            "channels": 123,
+            "from": 0,
+            "to": 36.000001430511475,
+            "fps": 60
+          },
+          {
+            "name": "Lie_Down",
+            "channels": 123,
+            "from": 0,
+            "to": 180,
+            "fps": 60
+          },
+          {
+            "name": "Lie_Idle",
+            "channels": 102,
+            "from": 0,
+            "to": 160.00000476837158,
+            "fps": 60
+          },
+          {
+            "name": "Lie_Pose",
+            "channels": 102,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Lie_StandUp",
+            "channels": 123,
+            "from": 0,
+            "to": 139.99999523162842,
+            "fps": 60
+          },
+          {
+            "name": "PickUp",
+            "channels": 123,
+            "from": 0,
+            "to": 77.99999713897705,
+            "fps": 60
+          },
+          {
+            "name": "Running_A",
+            "channels": 122,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Running_B",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Running_Strafe_Left",
+            "channels": 123,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Running_Strafe_Right",
+            "channels": 123,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Chair_Down",
+            "channels": 123,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Chair_Idle",
+            "channels": 89,
+            "from": 0,
+            "to": 215.9999942779541,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Chair_Pose",
+            "channels": 85,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Chair_StandUp",
+            "channels": 123,
+            "from": 0,
+            "to": 48.00000071525574,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Floor_Down",
+            "channels": 123,
+            "from": 0,
+            "to": 60,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Floor_Idle",
+            "channels": 89,
+            "from": 0,
+            "to": 240,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Floor_Pose",
+            "channels": 84,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Sit_Floor_StandUp",
+            "channels": 94,
+            "from": 0,
+            "to": 67.99999952316284,
+            "fps": 60
+          },
+          {
+            "name": "Spellcast_Long",
+            "channels": 123,
+            "from": 0,
+            "to": 151.99999809265137,
+            "fps": 60
+          },
+          {
+            "name": "Spellcast_Raise",
+            "channels": 123,
+            "from": 0,
+            "to": 125.9999942779541,
+            "fps": 60
+          },
+          {
+            "name": "Spellcast_Shoot",
+            "channels": 123,
+            "from": 0,
+            "to": 56.00000023841858,
+            "fps": 60
+          },
+          {
+            "name": "Spellcasting",
+            "channels": 95,
+            "from": 0,
+            "to": 40.000001192092896,
+            "fps": 60
+          },
+          {
+            "name": "T-Pose",
+            "channels": 123,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Throw",
+            "channels": 100,
+            "from": 0,
+            "to": 82.00000047683716,
+            "fps": 60
+          },
+          {
+            "name": "Unarmed_Idle",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Unarmed_Melee_Attack_Kick",
+            "channels": 123,
+            "from": 0,
+            "to": 56.00000023841858,
+            "fps": 60
+          },
+          {
+            "name": "Unarmed_Melee_Attack_Punch_A",
+            "channels": 123,
+            "from": 0,
+            "to": 88.00000190734863,
+            "fps": 60
+          },
+          {
+            "name": "Unarmed_Melee_Attack_Punch_B",
+            "channels": 123,
+            "from": 0,
+            "to": 99.99999761581421,
+            "fps": 60
+          },
+          {
+            "name": "Unarmed_Pose",
+            "channels": 123,
+            "from": 0,
+            "to": 0,
+            "fps": 60
+          },
+          {
+            "name": "Use_Item",
+            "channels": 123,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          },
+          {
+            "name": "Walking_A",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Walking_B",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Walking_Backwards",
+            "channels": 123,
+            "from": 0,
+            "to": 64.00000333786011,
+            "fps": 60
+          },
+          {
+            "name": "Walking_C",
+            "channels": 119,
+            "from": 0,
+            "to": 96.00000143051147,
+            "fps": 60
+          }
+        ]
+      },
+      "static": {
+        "meshes": [
+          {
+            "name": "KnitPanel",
+            "parent": "TextileSwatch",
+            "material": "NaturalKnittedFleece",
+            "vertices": 130,
+            "triangles": 128,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "tangent",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "CurvedKnitGround",
+            "parent": "MiniatureEnvironment",
+            "material": "MossTintedKnittedFleece",
+            "vertices": 577,
+            "triangles": 1104,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal",
+              "tangent",
+              "uv"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "WoodBoard",
+            "parent": "MiniatureEnvironment",
+            "material": "ExposedWood",
+            "vertices": 24,
+            "triangles": 12,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "PaintedFace",
+            "parent": "MiniatureEnvironment",
+            "material": "TerracottaPaint",
+            "vertices": 24,
+            "triangles": 12,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "ExposedGrainLine",
+            "parent": "MiniatureEnvironment",
+            "material": "ExposedWood",
+            "vertices": 24,
+            "triangles": 12,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "LeavesLeft",
+            "parent": "MiniatureEnvironment",
+            "material": "SageFoliage",
+            "vertices": 72,
+            "triangles": 24,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal"
+            ],
+            "influencers": null
+          },
+          {
+            "name": "LeavesRight",
+            "parent": "MiniatureEnvironment",
+            "material": "SageFoliage",
+            "vertices": 72,
+            "triangles": 24,
+            "subMeshes": 1,
+            "attributes": [
+              "position",
+              "normal"
+            ],
+            "influencers": null
+          }
+        ],
+        "syntheticMeshNodes": [
+          "__root__"
+        ],
+        "transformNodes": [
+          {
+            "name": "TextileSwatch",
+            "parent": "__root__"
+          },
+          {
+            "name": "MiniatureEnvironment",
+            "parent": "__root__"
+          }
+        ],
+        "materials": [
+          {
+            "name": "NaturalKnittedFleece",
+            "type": "PBRMaterial",
+            "albedo": [
+              1,
+              1,
+              1
+            ],
+            "metallic": 0,
+            "roughness": 1,
+            "culling": true,
+            "normalScale": 1,
+            "aoConnected": false,
+            "roughnessFromGreen": true,
+            "metalFromBlue": true,
+            "invertNormalXY": [
+              false,
+              true
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": {
+                "name": "NaturalKnittedFleece (Base Color)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": false,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              },
+              "normal": {
+                "name": "NaturalKnittedFleece (Normal)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": true,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              },
+              "metallicRoughness": {
+                "name": "NaturalKnittedFleece (Metallic Roughness)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": true,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "name": "MossTintedKnittedFleece",
+            "type": "PBRMaterial",
+            "albedo": [
+              0.45,
+              0.73,
+              0.38
+            ],
+            "metallic": 0,
+            "roughness": 1,
+            "culling": true,
+            "normalScale": 1,
+            "aoConnected": false,
+            "roughnessFromGreen": true,
+            "metalFromBlue": true,
+            "invertNormalXY": [
+              false,
+              true
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": {
+                "name": "MossTintedKnittedFleece (Base Color)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": false,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              },
+              "normal": {
+                "name": "MossTintedKnittedFleece (Normal)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": true,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              },
+              "metallicRoughness": {
+                "name": "MossTintedKnittedFleece (Metallic Roughness)",
+                "size": [
+                  1024,
+                  1040
+                ],
+                "gammaSpace": true,
+                "samplingMode": 3,
+                "anisotropy": 4,
+                "noMipmap": false,
+                "wrap": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "name": "ExposedWood",
+            "type": "PBRMaterial",
+            "albedo": [
+              0.28,
+              0.12,
+              0.045
+            ],
+            "metallic": 0,
+            "roughness": 0.7,
+            "culling": true,
+            "aoConnected": false,
+            "roughnessFromGreen": false,
+            "metalFromBlue": false,
+            "invertNormalXY": [
+              false,
+              false
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": null,
+              "normal": null,
+              "metallicRoughness": null
+            }
+          },
+          {
+            "name": "TerracottaPaint",
+            "type": "PBRMaterial",
+            "albedo": [
+              0.59,
+              0.14,
+              0.07
+            ],
+            "metallic": 0,
+            "roughness": 0.49,
+            "culling": true,
+            "aoConnected": false,
+            "roughnessFromGreen": false,
+            "metalFromBlue": false,
+            "invertNormalXY": [
+              false,
+              false
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": null,
+              "normal": null,
+              "metallicRoughness": null
+            }
+          },
+          {
+            "name": "SageFoliage",
+            "type": "PBRMaterial",
+            "albedo": [
+              0.13,
+              0.36,
+              0.13
+            ],
+            "metallic": 0,
+            "roughness": 0.86,
+            "culling": true,
+            "aoConnected": false,
+            "roughnessFromGreen": false,
+            "metalFromBlue": false,
+            "invertNormalXY": [
+              false,
+              false
+            ],
+            "physicalLightFalloff": true,
+            "textures": {
+              "color": null,
+              "normal": null,
+              "metallicRoughness": null
+            }
+          }
+        ],
+        "skins": [],
+        "animations": []
+      }
+    },
+    "timings": {
+      "moduleStartMs": 619.3000000000466,
+      "resources": {
+        "fixture-manifest.json": {
+          "fetchStartMs": 620.3,
+          "bodyReadyMs": 852.9,
+          "requestStartMs": 800.6000000000931,
+          "responseStartMs": 801.8999999999069,
+          "responseEndMs": 802.3999999999069,
+          "transferSize": 18144,
+          "encodedBodySize": 17844,
+          "decodedBodySize": 17844
+        },
+        "Knight.glb": {
+          "fetchStartMs": 799.5,
+          "bodyReadyMs": 896.2,
+          "requestStartMs": 800.6999999999534,
+          "responseStartMs": 802.8000000000466,
+          "responseEndMs": 866.8000000000466,
+          "transferSize": 3659832,
+          "encodedBodySize": 3659532,
+          "decodedBodySize": 3659532
+        },
+        "controls.glb": {
+          "fetchStartMs": 800.2,
+          "bodyReadyMs": 896.3,
+          "requestStartMs": 801.3000000000466,
+          "responseStartMs": 803.1999999999534,
+          "responseEndMs": 865.3000000000466,
+          "transferSize": 3275732,
+          "encodedBodySize": 3275432,
+          "decodedBodySize": 3275432
+        }
+      },
+      "imports": {
+        "Knight.glb": {
+          "startMs": 896.4,
+          "endMs": 1105.2,
+          "durationMs": 208.8
+        },
+        "controls.glb": {
+          "startMs": 1105.2,
+          "endMs": 1237.5,
+          "durationMs": 132.3
+        }
+      },
+      "engineStartMs": 800.9,
+      "engineReadyMs": 830,
+      "sceneReadyMs": 1401.4,
+      "firstFrameSubmittedMs": 1410.5,
+      "firstPaintOpportunityMs": 1410.9,
+      "controlsReadyMs": 1410.9,
+      "navigation": {
+        "startMs": 0,
+        "requestStartMs": 2.199999999953434,
+        "responseStartMs": 9.399999999906868,
+        "responseEndMs": 9.899999999906868,
+        "transferSize": 2198,
+        "encodedBodySize": 1898
+      },
+      "bundle": {
+        "requestStartMs": 77,
+        "responseStartMs": 83.5,
+        "responseEndMs": 279.19999999995343,
+        "transferSize": 7917382,
+        "encodedBodySize": 7917082
+      }
+    },
+    "viewport": {
+      "css": [
+        375,
+        547
+      ],
+      "visual": [
+        375,
+        547
+      ],
+      "dpr": 2,
+      "render": [
+        375,
+        547
+      ],
+      "webGL": 2
+    },
+    "displayed": {
+      "meshes": 7,
+      "triangles": 4232
+    },
+    "camera": {
+      "position": [
+        0,
+        2.7,
+        6
+      ],
+      "target": [
+        0,
+        1.0500000331752926,
+        5.320029217159572e-8
+      ],
+      "span": 4.4,
+      "near": 0.05,
+      "far": 30
+    },
+    "lighting": {
+      "keyDirection": [
+        -0.4510385844931978,
+        -0.7517309741553295,
+        -0.4811078234594109
+      ],
+      "keyDiffuse": [
+        1,
+        1,
+        1
+      ],
+      "keyIntensity": 1,
+      "ambientDiffuse": [
+        1,
+        1,
+        1
+      ],
+      "ambientGround": [
+        1,
+        1,
+        1
+      ],
+      "ambientIntensity": 0.28,
+      "exposure": 1,
+      "toneMapping": false
+    },
+    "nativeCaps": {
+      "textureLOD": true,
+      "maxAnisotropy": 16
+    },
+    "activeAnimations": []
+  },
+  "rest": {
+    "min": [
+      -0.9712530970573425,
+      -0.00002686105653992854,
+      -0.4852306544780731
+    ],
+    "max": [
+      0.9712531566619873,
+      2.3145079612731934,
+      0.5317936539649963
+    ],
+    "joints": {
+      "root": [
+        0,
+        0,
+        0
+      ],
+      "hips": [
+        0,
+        0.4056634306907654,
+        0
+      ],
+      "hand.l": [
+        0.7870072722434998,
+        1.10676109790802,
+        -7.783450541865022e-7
+      ],
+      "hand.r": [
+        -0.7870072722434998,
+        1.10676109790802,
+        -8.137660074680753e-7
+      ],
+      "foot.l": [
+        0.17094503343105316,
+        0.14523710310459137,
+        -0.01858591102063656
+      ],
+      "foot.r": [
+        -0.17094503343105316,
+        0.14523710310459137,
+        -0.01858591102063656
+      ]
+    },
+    "cape": {
+      "parent": "chest",
+      "local": [
+        1.998904568454266e-21,
+        0.24326236658075567,
+        -1.406604042131221e-7
+      ],
+      "world": [
+        0,
+        1.2158912420272827,
+        -1.406604042131221e-7
+      ]
+    }
+  },
+  "captures": [
+    {
+      "name": "knight-close-neutral",
+      "sha256": "79b91c3a314d1a47d3775ac00547d2c4c86c8d39c84f6b6632ef70b1a96020f4",
+      "displayed": {
+        "meshes": 7,
+        "triangles": 4232
+      },
+      "camera": {
+        "position": [
+          0,
+          1.55,
+          3.2
+        ],
+        "target": [
+          0,
+          1.3999999968925765,
+          6.10044939008958e-8
+        ],
+        "span": 2,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "knight-close-dusk",
+      "sha256": "e8599318c5b026dd3d7a2ebc4de480aca668eef04595dfbf6a1790c3bcf8a191",
+      "displayed": {
+        "meshes": 7,
+        "triangles": 4232
+      },
+      "camera": {
+        "position": [
+          0,
+          1.55,
+          3.2
+        ],
+        "target": [
+          0,
+          1.3999999968925765,
+          6.10044939008958e-8
+        ],
+        "span": 2,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "knight-gameplay-neutral",
+      "sha256": "26b0dde9b7cadf14e0a00b8f469ff4f7f2676fd4c2174ff8bfb70732ddf0842c",
+      "displayed": {
+        "meshes": 7,
+        "triangles": 4232
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7,
+          6
+        ],
+        "target": [
+          0,
+          1.0500000331752926,
+          5.320029217159572e-8
+        ],
+        "span": 4.4,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "knight-gameplay-dusk",
+      "sha256": "7cd82c60586832d97a41bb00a9f29f7f801b679b277b35a31e1f7593711bce28",
+      "displayed": {
+        "meshes": 7,
+        "triangles": 4232
+      },
+      "camera": {
+        "position": [
+          0,
+          2.7,
+          6
+        ],
+        "target": [
+          0,
+          1.0500000331752926,
+          5.320029217159572e-8
+        ],
+        "span": 4.4,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "textile-close-neutral",
+      "sha256": "68ab3eca88655505a6e4ccf55b9d8d9f60676898b764d45cc6b86c4202503c65",
+      "displayed": {
+        "meshes": 1,
+        "triangles": 128
+      },
+      "camera": {
+        "position": [
+          5.35,
+          0.9,
+          0.9
+        ],
+        "target": [
+          5.000000024359085,
+          0.719999994962758,
+          4.088409943925342e-9
+        ],
+        "span": 0.85,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "textile-close-dusk",
+      "sha256": "e58dbe6dd15b20bbe49775de78d090ac091935550a86eb67222ce0ccd67d125e",
+      "displayed": {
+        "meshes": 1,
+        "triangles": 128
+      },
+      "camera": {
+        "position": [
+          5.35,
+          0.9,
+          0.9
+        ],
+        "target": [
+          5.000000024359085,
+          0.719999994962758,
+          4.088409943925342e-9
+        ],
+        "span": 0.85,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "textile-gameplay-neutral",
+      "sha256": "a308700d74d1b96e816fa47dea3450ef899c93981fc11a4153c2853d395ec62c",
+      "displayed": {
+        "meshes": 1,
+        "triangles": 128
+      },
+      "camera": {
+        "position": [
+          6.1,
+          1.5,
+          3.35
+        ],
+        "target": [
+          4.999999987644214,
+          0.7200000020008949,
+          -3.7628983484694345e-8
+        ],
+        "span": 3.3,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "textile-gameplay-dusk",
+      "sha256": "d4ecc2dc7e766147354059d58600bc829c440db4244348f6e4ba9f67160bcaf1",
+      "displayed": {
+        "meshes": 1,
+        "triangles": 128
+      },
+      "camera": {
+        "position": [
+          6.1,
+          1.5,
+          3.35
+        ],
+        "target": [
+          4.999999987644214,
+          0.7200000020008949,
+          -3.7628983484694345e-8
+        ],
+        "span": 3.3,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "environment-close-neutral",
+      "sha256": "10e5a0b63242b0324c103ec619b5e2fb9ca931ff67afe8cfe4ffb48a193dde72",
+      "displayed": {
+        "meshes": 6,
+        "triangles": 1188
+      },
+      "camera": {
+        "position": [
+          0.8,
+          0.8,
+          1.5
+        ],
+        "target": [
+          2.245804098244264e-8,
+          0.24000000505222974,
+          -3.7904165139934776e-8
+        ],
+        "span": 1.5,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "environment-close-dusk",
+      "sha256": "87ece9f90359c24bc50ec6ad2a06c80fda44808a8d7c95bcde80ee1c01091c81",
+      "displayed": {
+        "meshes": 6,
+        "triangles": 1188
+      },
+      "camera": {
+        "position": [
+          0.8,
+          0.8,
+          1.5
+        ],
+        "target": [
+          2.245804098244264e-8,
+          0.24000000505222974,
+          -3.7904165139934776e-8
+        ],
+        "span": 1.5,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "environment-gameplay-neutral",
+      "sha256": "875c9591665d8e0e702cf654c72367828572e32c941c1b8cb27d0616bb640063",
+      "displayed": {
+        "meshes": 6,
+        "triangles": 1188
+      },
+      "camera": {
+        "position": [
+          2,
+          1.8,
+          3.8
+        ],
+        "target": [
+          -6.658597850872638e-8,
+          -0.059999958720154734,
+          -9.862016892014935e-8
+        ],
+        "span": 5.1,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.4510385844931978,
+          -0.7517309741553295,
+          -0.4811078234594109
+        ],
+        "keyDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "keyIntensity": 1,
+        "ambientDiffuse": [
+          1,
+          1,
+          1
+        ],
+        "ambientGround": [
+          1,
+          1,
+          1
+        ],
+        "ambientIntensity": 0.28,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    },
+    {
+      "name": "environment-gameplay-dusk",
+      "sha256": "11fa333d7527e8e975e26a868d57370f46261a5e4eeeee49e3dc64a3b8e222e0",
+      "displayed": {
+        "meshes": 6,
+        "triangles": 1188
+      },
+      "camera": {
+        "position": [
+          2,
+          1.8,
+          3.8
+        ],
+        "target": [
+          -6.658597850872638e-8,
+          -0.059999958720154734,
+          -9.862016892014935e-8
+        ],
+        "span": 5.1,
+        "near": 0.05,
+        "far": 30
+      },
+      "viewport": {
+        "css": [
+          375,
+          547
+        ],
+        "visual": [
+          375,
+          547
+        ],
+        "dpr": 2,
+        "render": [
+          375,
+          547
+        ],
+        "webGL": 2
+      },
+      "nativeLighting": {
+        "keyDirection": [
+          -0.8045179867091297,
+          -0.28158129534819537,
+          -0.5229366913609342
+        ],
+        "keyDiffuse": [
+          1,
+          0.61,
+          0.42
+        ],
+        "keyIntensity": 0.63,
+        "ambientDiffuse": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientGround": [
+          0.37,
+          0.47,
+          1
+        ],
+        "ambientIntensity": 0.29,
+        "exposure": 1,
+        "toneMapping": false
+      }
+    }
+  ],
+  "samples": [
+    {
+      "clip": "T-Pose",
+      "requested": 0,
+      "timeErrorS": 0,
+      "expected": [
+        0.405663,
+        -0.000001,
+        0.145237,
+        -0.000027,
+        2.314508
+      ],
+      "measured": {
+        "frame": 0,
+        "seconds": 0,
+        "fps": 60,
+        "min": [
+          -0.9712532162666321,
+          -0.00002683712591533549,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.9712530970573425,
+          2.3145079612731934,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.4056634306907654,
+            0
+          ],
+          "hand.l": [
+            0.7870072722434998,
+            1.106760859489441,
+            -8.372418847102381e-7
+          ],
+          "hand.r": [
+            -0.7870073318481445,
+            1.106760859489441,
+            -8.188372930817422e-7
+          ],
+          "foot.l": [
+            0.17094503343105316,
+            0.14523711800575256,
+            -0.01858590543270111
+          ],
+          "foot.r": [
+            -0.17094503343105316,
+            0.14523711800575256,
+            -0.01858590543270111
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            0,
+            1.2158912420272827,
+            -1.406604042131221e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        4.3069076538504447e-7,
+        1.811627069182577e-7,
+        1.180057525584921e-7,
+        1.628740846645077e-7,
+        3.872680665040207e-8
+      ]
+    },
+    {
+      "clip": "Idle",
+      "requested": 0,
+      "timeErrorS": 0,
+      "expected": [
+        0.392064,
+        0.097977,
+        0.145237,
+        -0.000855,
+        2.300908
+      ],
+      "measured": {
+        "frame": 0,
+        "seconds": 0,
+        "fps": 60,
+        "min": [
+          -0.6515776515007019,
+          -0.0008545235032215714,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6690316200256348,
+          2.300908327102661,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.39206382632255554,
+            0
+          ],
+          "hand.l": [
+            0.5632458925247192,
+            0.7328303456306458,
+            -0.03363565728068352
+          ],
+          "hand.r": [
+            -0.5479111671447754,
+            0.7371547222137451,
+            0.09797676652669907
+          ],
+          "foot.l": [
+            0.23486869037151337,
+            0.14523720741271973,
+            -0.06477820873260498
+          ],
+          "foot.r": [
+            -0.19087834656238556,
+            0.14523717761039734,
+            -0.020624887198209763
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.202291488647461,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.7367744448160138e-7,
+        2.334733009284884e-7,
+        2.0741271972157804e-7,
+        4.764967784285203e-7,
+        3.27102660957479e-7
+      ]
+    },
+    {
+      "clip": "Idle",
+      "requested": 0.26666667,
+      "timeErrorS": 0,
+      "expected": [
+        0.380042,
+        0.098866,
+        0.145237,
+        -0.00097,
+        2.288886
+      ],
+      "measured": {
+        "frame": 16.0000002,
+        "seconds": 0.26666667,
+        "fps": 60,
+        "min": [
+          -0.6511738896369934,
+          -0.0009701769449748099,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6687794327735901,
+          2.288886308670044,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.3800418972969055,
+            0
+          ],
+          "hand.l": [
+            0.5630424618721008,
+            0.7271973490715027,
+            -0.03274635598063469
+          ],
+          "hand.r": [
+            -0.5475109219551086,
+            0.7316920757293701,
+            0.09886623173952103
+          ],
+          "foot.l": [
+            0.23486870527267456,
+            0.1452370434999466,
+            -0.06477827578783035
+          ],
+          "foot.r": [
+            -0.19087837636470795,
+            0.14523662626743317,
+            -0.02062496729195118
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.1902695894241333,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.0270309447335535e-7,
+        2.3173952103106021e-7,
+        4.3499946589253824e-8,
+        1.7694497480983448e-7,
+        3.086700437471279e-7
+      ]
+    },
+    {
+      "clip": "Idle",
+      "requested": 0.53333333,
+      "timeErrorS": 0,
+      "expected": [
+        0.36802,
+        0.098975,
+        0.145236,
+        -0.00098,
+        2.276864
+      ],
+      "measured": {
+        "frame": 31.999999800000005,
+        "seconds": 0.53333333,
+        "fps": 60,
+        "min": [
+          -0.6508570909500122,
+          -0.0009799562394618988,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6684693098068237,
+          2.2768642902374268,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.3680199980735779,
+            0
+          ],
+          "hand.l": [
+            0.5627648830413818,
+            0.7165164947509766,
+            -0.03264755755662918
+          ],
+          "hand.r": [
+            -0.5471963882446289,
+            0.7210351824760437,
+            0.09897530823945999
+          ],
+          "foot.l": [
+            0.23486900329589844,
+            0.14523537456989288,
+            -0.06477852910757065
+          ],
+          "foot.r": [
+            -0.1908787488937378,
+            0.14523077011108398,
+            -0.020625635981559753
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.1782476902008057,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.926422132925154e-9,
+        3.082394599979166e-7,
+        6.254301071206836e-7,
+        4.376053810116465e-8,
+        2.9023742653677687e-7
+      ]
+    },
+    {
+      "clip": "Idle",
+      "requested": 0.8,
+      "timeErrorS": 0,
+      "expected": [
+        0.380042,
+        0.096414,
+        0.145237,
+        -0.00097,
+        2.288886
+      ],
+      "measured": {
+        "frame": 48,
+        "seconds": 0.8,
+        "fps": 60,
+        "min": [
+          -0.6514664888381958,
+          -0.0009701769449748099,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.66865473985672,
+          2.288886308670044,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.3800418972969055,
+            0
+          ],
+          "hand.l": [
+            0.5628668665885925,
+            0.7115749716758728,
+            -0.03522785007953644
+          ],
+          "hand.r": [
+            -0.5477992296218872,
+            0.7156338095664978,
+            0.0964144915342331
+          ],
+          "foot.l": [
+            0.23486870527267456,
+            0.1452370434999466,
+            -0.06477826833724976
+          ],
+          "foot.r": [
+            -0.19087837636470795,
+            0.14523667097091675,
+            -0.02062496729195118
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.1902695894241333,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.0270309447335535e-7,
+        4.915342330935601e-7,
+        4.3499946589253824e-8,
+        1.7694497480983448e-7,
+        3.086700437471279e-7
+      ]
+    },
+    {
+      "clip": "Idle",
+      "requested": 1.06666667,
+      "timeErrorS": 0,
+      "expected": [
+        0.392064,
+        0.097977,
+        0.145237,
+        -0.000855,
+        2.300908
+      ],
+      "measured": {
+        "frame": 64.0000002,
+        "seconds": 1.06666667,
+        "fps": 60,
+        "min": [
+          -0.6515776515007019,
+          -0.000854524492751807,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6690316200256348,
+          2.300908327102661,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.39206382632255554,
+            0
+          ],
+          "hand.l": [
+            0.5632458925247192,
+            0.7328303456306458,
+            -0.03363565728068352
+          ],
+          "hand.r": [
+            -0.5479111671447754,
+            0.7371547222137451,
+            0.09797676652669907
+          ],
+          "foot.l": [
+            0.23486869037151337,
+            0.14523720741271973,
+            -0.06477820128202438
+          ],
+          "foot.r": [
+            -0.19087834656238556,
+            0.14523717761039734,
+            -0.020624887198209763
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.202291488647461,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.7367744448160138e-7,
+        2.334733009284884e-7,
+        2.0741271972157804e-7,
+        4.7550724819299135e-7,
+        3.27102660957479e-7
+      ]
+    },
+    {
+      "clip": "Interact",
+      "requested": 0,
+      "timeErrorS": 0,
+      "expected": [
+        0.392064,
+        0.097977,
+        0.145237,
+        -0.000855,
+        2.300908
+      ],
+      "measured": {
+        "frame": 0,
+        "seconds": 0,
+        "fps": 60,
+        "min": [
+          -0.6515776515007019,
+          -0.0008545235032215714,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6690316200256348,
+          2.300908327102661,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.39206382632255554,
+            0
+          ],
+          "hand.l": [
+            0.5632458925247192,
+            0.7328303456306458,
+            -0.03363565728068352
+          ],
+          "hand.r": [
+            -0.5479111671447754,
+            0.7371547222137451,
+            0.09797676652669907
+          ],
+          "foot.l": [
+            0.23486869037151337,
+            0.14523720741271973,
+            -0.06477820873260498
+          ],
+          "foot.r": [
+            -0.19087834656238556,
+            0.14523717761039734,
+            -0.020624887198209763
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.202291488647461,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.7367744448160138e-7,
+        2.334733009284884e-7,
+        2.0741271972157804e-7,
+        4.764967784285203e-7,
+        3.27102660957479e-7
+      ]
+    },
+    {
+      "clip": "Interact",
+      "requested": 0.325,
+      "timeErrorS": 0,
+      "expected": [
+        0.376971,
+        0.568549,
+        0.14524,
+        -0.00081,
+        2.276406
+      ],
+      "measured": {
+        "frame": 19.5,
+        "seconds": 0.325,
+        "fps": 60,
+        "min": [
+          -0.6211689710617065,
+          -0.0008100575068965554,
+          -0.37480199337005615
+        ],
+        "max": [
+          0.7091373205184937,
+          2.2764058113098145,
+          0.7554847002029419
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0.021706227213144302,
+            0.3769708275794983,
+            -0.007901075296103954
+          ],
+          "hand.l": [
+            0.5374469757080078,
+            0.7707242965698242,
+            -0.0942637100815773
+          ],
+          "hand.r": [
+            -0.3978740870952606,
+            0.8671178221702576,
+            0.5685492157936096
+          ],
+          "foot.l": [
+            0.23486816883087158,
+            0.14523954689502716,
+            -0.06477827578783035
+          ],
+          "foot.r": [
+            -0.19087888300418854,
+            0.1452340930700302,
+            -0.020625129342079163
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -0.05901208892464638,
+            1.1797429323196411,
+            0.04755258932709694
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.7242050170951373e-7,
+        2.1579360964807393e-7,
+        4.531049728473402e-7,
+        5.750689655546759e-8,
+        1.8869018569844798e-7
+      ]
+    },
+    {
+      "clip": "Interact",
+      "requested": 0.65,
+      "timeErrorS": 0,
+      "expected": [
+        0.377529,
+        0.633035,
+        0.145237,
+        -0.000814,
+        2.261674
+      ],
+      "measured": {
+        "frame": 39,
+        "seconds": 0.65,
+        "fps": 60,
+        "min": [
+          -0.6090826988220215,
+          -0.0008143759332597256,
+          -0.325726181268692
+        ],
+        "max": [
+          0.6958231329917908,
+          2.261674404144287,
+          0.8152348399162292
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0.020903049036860466,
+            0.3775292932987213,
+            -0.0076087177731096745
+          ],
+          "hand.l": [
+            0.5397149324417114,
+            0.781583309173584,
+            -0.1868802011013031
+          ],
+          "hand.r": [
+            -0.39835068583488464,
+            0.8937340378761292,
+            0.6330345273017883
+          ],
+          "foot.l": [
+            0.23486876487731934,
+            0.14523732662200928,
+            -0.06477850675582886
+          ],
+          "foot.r": [
+            -0.19087958335876465,
+            0.1452302485704422,
+            -0.02062632329761982
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -0.04679054394364357,
+            1.1714318990707397,
+            0.1355440616607666
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        2.932987213100091e-7,
+        4.7269821168427484e-7,
+        3.266220092723593e-7,
+        3.759332597255173e-7,
+        4.041442869251455e-7
+      ]
+    },
+    {
+      "clip": "Interact",
+      "requested": 0.975,
+      "timeErrorS": 0,
+      "expected": [
+        0.385796,
+        0.339483,
+        0.145239,
+        -0.000848,
+        2.292412
+      ],
+      "measured": {
+        "frame": 58.5,
+        "seconds": 0.975,
+        "fps": 60,
+        "min": [
+          -0.5969108939170837,
+          -0.0008484264253638685,
+          -0.37948739528656006
+        ],
+        "max": [
+          0.6774182319641113,
+          2.292412519454956,
+          0.6396862268447876
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0.009014361537992954,
+            0.38579586148262024,
+            -0.003281230805441737
+          ],
+          "hand.l": [
+            0.5527609586715698,
+            0.7509457468986511,
+            -0.09605849534273148
+          ],
+          "hand.r": [
+            -0.4821607768535614,
+            0.8049489259719849,
+            0.3394826650619507
+          ],
+          "foot.l": [
+            0.23486919701099396,
+            0.14523851871490479,
+            -0.06477927416563034
+          ],
+          "foot.r": [
+            -0.1908804327249527,
+            0.1452340930700302,
+            -0.020626405254006386
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -0.014815987087786198,
+            1.1929270029067993,
+            0.06243189424276352
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.3851737973302747e-7,
+        3.3493804929563e-7,
+        4.812850952218284e-7,
+        4.264253638684625e-7,
+        5.194549559384143e-7
+      ]
+    },
+    {
+      "clip": "Interact",
+      "requested": 1.3,
+      "timeErrorS": -4.768371586472142e-8,
+      "expected": [
+        0.392064,
+        0.097977,
+        0.145237,
+        -0.000855,
+        2.300908
+      ],
+      "measured": {
+        "frame": 77.99999713897705,
+        "seconds": 1.2999999523162842,
+        "fps": 60,
+        "min": [
+          -0.6515776515007019,
+          -0.0008545235032215714,
+          -0.4850950241088867
+        ],
+        "max": [
+          0.6690316200256348,
+          2.300908327102661,
+          0.5316449403762817
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.39206382632255554,
+            0
+          ],
+          "hand.l": [
+            0.5632458925247192,
+            0.7328303456306458,
+            -0.03363565728068352
+          ],
+          "hand.r": [
+            -0.5479111671447754,
+            0.7371547222137451,
+            0.09797676652669907
+          ],
+          "foot.l": [
+            0.23486869037151337,
+            0.14523720741271973,
+            -0.06477820873260498
+          ],
+          "foot.r": [
+            -0.19087834656238556,
+            0.14523717761039734,
+            -0.020624887198209763
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -1.6302260874567764e-8,
+            1.202291488647461,
+            -1.4013642157806316e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        1.7367744448160138e-7,
+        2.334733009284884e-7,
+        2.0741271972157804e-7,
+        4.764967784285203e-7,
+        3.27102660957479e-7
+      ]
+    },
+    {
+      "clip": "Walking_A",
+      "requested": 0,
+      "timeErrorS": 0,
+      "expected": [
+        0.360311,
+        0.283736,
+        0.146325,
+        -0.02624,
+        2.267729
+      ],
+      "measured": {
+        "frame": 0,
+        "seconds": 0,
+        "fps": 60,
+        "min": [
+          -0.6471208930015564,
+          -0.026240061968564987,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.6725130081176758,
+          2.2677292823791504,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            4.3561183941614556e-18,
+            0.36031147837638855,
+            1.23808331243295e-31
+          ],
+          "hand.l": [
+            0.5730509757995605,
+            0.8220543265342712,
+            -0.16723378002643585
+          ],
+          "hand.r": [
+            -0.5477356314659119,
+            0.9331030249595642,
+            0.2837356925010681
+          ],
+          "foot.l": [
+            0.17094507813453674,
+            0.1463245302438736,
+            0.14331302046775818
+          ],
+          "foot.r": [
+            -0.17094507813453674,
+            0.22759248316287994,
+            -0.18963934481143951
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            0.03268235921859741,
+            1.1691124439239502,
+            -1.4074177556722134e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        4.78376388557411e-7,
+        3.074989318729848e-7,
+        4.697561264144223e-7,
+        6.196856498774661e-8,
+        2.823791502848394e-7
+      ]
+    },
+    {
+      "clip": "Walking_A",
+      "requested": 0.26666667,
+      "timeErrorS": 0,
+      "expected": [
+        0.37993,
+        0.071781,
+        0.140087,
+        -0.00554,
+        2.288774
+      ],
+      "measured": {
+        "frame": 16.0000002,
+        "seconds": 0.26666667,
+        "fps": 60,
+        "min": [
+          -0.6601114273071289,
+          -0.005540137179195881,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.6601112484931946,
+          2.288774251937866,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.37992969155311584,
+            0
+          ],
+          "hand.l": [
+            0.5603074431419373,
+            0.8782157897949219,
+            0.07178037613630295
+          ],
+          "hand.r": [
+            -0.5603076815605164,
+            0.8782156705856323,
+            0.07178058475255966
+          ],
+          "foot.l": [
+            0.17094506323337555,
+            0.14008665084838867,
+            -0.12894393503665924
+          ],
+          "foot.r": [
+            -0.17094506323337555,
+            0.31387969851493835,
+            0.06418698281049728
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            4.242854956260089e-9,
+            1.1901575326919556,
+            -1.404650475933522e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        3.0844688414521926e-7,
+        4.152474403357198e-7,
+        3.491516113174331e-7,
+        1.3717919588110417e-7,
+        2.519378661247629e-7
+      ]
+    },
+    {
+      "clip": "Walking_A",
+      "requested": 0.53333333,
+      "timeErrorS": 0,
+      "expected": [
+        0.360311,
+        -0.167234,
+        0.227593,
+        -0.02624,
+        2.267729
+      ],
+      "measured": {
+        "frame": 31.999999800000005,
+        "seconds": 0.53333333,
+        "fps": 60,
+        "min": [
+          -0.6725131273269653,
+          -0.026239752769470215,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.6471208333969116,
+          2.2677292823791504,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            4.356114258258393e-18,
+            0.36031147837638855,
+            1.2380821369385992e-31
+          ],
+          "hand.l": [
+            0.5477355718612671,
+            0.9331028461456299,
+            0.28373539447784424
+          ],
+          "hand.r": [
+            -0.5730511546134949,
+            0.8220540285110474,
+            -0.1672336608171463
+          ],
+          "foot.l": [
+            0.17094504833221436,
+            0.22759252786636353,
+            -0.18963952362537384
+          ],
+          "foot.r": [
+            -0.17094504833221436,
+            0.14632460474967957,
+            0.14331310987472534
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -0.03268235921859741,
+            1.1691124439239502,
+            -1.4074177556722134e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        4.78376388557411e-7,
+        3.39182853692499e-7,
+        4.721336364643669e-7,
+        2.4723052978459226e-7,
+        2.823791502848394e-7
+      ]
+    },
+    {
+      "clip": "Walking_A",
+      "requested": 0.8,
+      "timeErrorS": 0,
+      "expected": [
+        0.37993,
+        0.071781,
+        0.31388,
+        -0.005541,
+        2.288774
+      ],
+      "measured": {
+        "frame": 48,
+        "seconds": 0.8,
+        "fps": 60,
+        "min": [
+          -0.6601113677024841,
+          -0.005540645215660334,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.6601111888885498,
+          2.288774251937866,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            0,
+            0.37992969155311584,
+            0
+          ],
+          "hand.l": [
+            0.5603074431419373,
+            0.8782158493995667,
+            0.07178039103746414
+          ],
+          "hand.r": [
+            -0.5603076815605164,
+            0.8782156705856323,
+            0.07178056985139847
+          ],
+          "foot.l": [
+            0.17094506323337555,
+            0.31387966871261597,
+            0.06418681144714355
+          ],
+          "foot.r": [
+            -0.17094506323337555,
+            0.14008663594722748,
+            -0.1289438158273697
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            -4.489570493149131e-9,
+            1.1901575326919556,
+            -1.404650475933522e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        3.0844688414521926e-7,
+        4.3014860152956746e-7,
+        3.3128738402554703e-7,
+        3.5478433966628503e-7,
+        2.519378661247629e-7
+      ]
+    },
+    {
+      "clip": "Walking_A",
+      "requested": 1.06666667,
+      "timeErrorS": 0,
+      "expected": [
+        0.360311,
+        0.283736,
+        0.146325,
+        -0.02624,
+        2.267729
+      ],
+      "measured": {
+        "frame": 64.0000002,
+        "seconds": 1.06666667,
+        "fps": 60,
+        "min": [
+          -0.6471208333969116,
+          -0.02624003030359745,
+          -0.4852306544780731
+        ],
+        "max": [
+          0.6725130081176758,
+          2.2677292823791504,
+          0.5317936539649963
+        ],
+        "joints": {
+          "root": [
+            0,
+            0,
+            0
+          ],
+          "hips": [
+            4.356111363126249e-18,
+            0.36031147837638855,
+            1.2380813140925536e-31
+          ],
+          "hand.l": [
+            0.5730509757995605,
+            0.8220543265342712,
+            -0.16723376512527466
+          ],
+          "hand.r": [
+            -0.5477356314659119,
+            0.9331030249595642,
+            0.2837356626987457
+          ],
+          "foot.l": [
+            0.17094507813453674,
+            0.1463245451450348,
+            0.14331300556659698
+          ],
+          "foot.r": [
+            -0.17094507813453674,
+            0.22759245336055756,
+            -0.1896393746137619
+          ]
+        },
+        "cape": {
+          "parent": "chest",
+          "local": [
+            1.998904568454266e-21,
+            0.24326236658075567,
+            -1.406604042131221e-7
+          ],
+          "world": [
+            0.03268235921859741,
+            1.1691124439239502,
+            -1.4074177556722134e-7
+          ]
+        }
+      },
+      "absoluteErrorsM": [
+        4.78376388557411e-7,
+        3.3730125426068014e-7,
+        4.5485496522057467e-7,
+        3.030359745082034e-8,
+        2.823791502848394e-7
+      ]
+    }
+  ],
+  "playback": [
+    {
+      "label": "Idle 300ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Idle"
+      },
+      "activeAnimations": [
+        {
+          "name": "Idle",
+          "frame": 16.28399999999441,
+          "loop": true,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "label": "Idle 1300ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Idle"
+      },
+      "activeAnimations": [
+        {
+          "name": "Idle",
+          "frame": 12.649996662139898,
+          "loop": true,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "label": "Walking_A 300ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Walking_A"
+      },
+      "activeAnimations": [
+        {
+          "name": "Walking_A",
+          "frame": 16.32600000000559,
+          "loop": true,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "label": "Walking_A 1300ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Walking_A"
+      },
+      "activeAnimations": [
+        {
+          "name": "Walking_A",
+          "frame": 13.339996662139896,
+          "loop": true,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "label": "Interact 450ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Interact"
+      },
+      "activeAnimations": [
+        {
+          "name": "Interact",
+          "frame": 19.608000000002793,
+          "loop": false,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "label": "Interact 1550ms",
+      "state": {
+        "fixture": "knight",
+        "distance": "gameplay",
+        "lighting": "neutral",
+        "clip": "Idle"
+      },
+      "activeAnimations": [
+        {
+          "name": "Idle",
+          "frame": 6.768000000002794,
+          "loop": true,
+          "speed": 1
+        }
+      ]
+    }
+  ]
+}

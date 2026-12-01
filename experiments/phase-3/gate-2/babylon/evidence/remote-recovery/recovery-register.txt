@@ -1,0 +1,30 @@
+Accepted baseline d84215dfdca4897618b9e4ab3dba784d3362ab80
+Frozen pack 1a3a9a92db4bc9c7dc23f1d50249072e2e56e32f
+Frozen manifest SHA-256 cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d
+Corrected source f3aa7e419354c8ab39651cd7bdd37ab8379fd32b
+
+Clean source archive extracted from corrected Git commit. Nine frozen inputs matched
+the manifest by byte size and SHA-256, and the manifest matched the frozen commit.
+Python 3.12.14 regenerated the static GLB in 0.065 s to
+02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290.
+Node 24.22.3 / npm 11.19.1. npm ci took 4.866 s, build 2.120 s.
+All 12 clean-rebuilt corrected output files matched the original corrected dist.
+The separately extracted first-pass source (71ec6f0e42f07224f14d533f5921d4f96b50c0e5)
+also reproduced its 12 files byte for byte after npm ci (4.305 s) and build (0.545 s).
+
+Fresh bare repository fetched the remote Pages commit
+8435afe6e1aaded20919f4faecb506e75980d2ba at depth one in 3.028 s.
+Archive/extraction of the two build directories took 0.128 s.
+Each fetched build.json matched the local manifest and every archived file's
+byte count and SHA-256. All files matched the local dist or the original saved dist.
+
+Build                           Files  Total bytes  build.json SHA-256
+P3-03B-45f5893496d8              12     9713043      05346817f187ab06040088a220c76cf92d2705bd219ee3482edacd4fd823b66c
+P3-03B-48bf6aca0617              12     14895760     ccaeb15104ba099ae5d3d17b7e5d2dfc52595fe40ed73e830770a952934310e4
+
+The fetched corrected artifact was served on loopback and loaded via Chromium
+156.0.8078.79 SwiftShader. Both GLBs reimported on launch and normal refresh.
+Lighting switched with touch. The recovery.json captures the exact inventory
+and timings. The recovered Pages Git bytes are verified. The Cloud proxy
+refused a direct github.io request. The Pages workflow independently reported
+a successful deployment for the exact Pages commit in run 46563615902.

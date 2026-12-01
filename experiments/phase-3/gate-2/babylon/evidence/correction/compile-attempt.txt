@@ -1,0 +1,3 @@
+During the one bounded module-registration correction, esbuild rejected the animation start enum import from the glTF 2.0 subindex before emitting an artifact.
+main.js:3:9: ERROR: No matching export in "node_modules/@babylonjs/loaders/glTF/2.0/index.js" for import "GLTFLoaderAnimationStartMode"
+The development harness subsequently waited for the missing build on the loopback server. See compile-smoke.json. The retry uses the glTF package index, which exports the enum.
