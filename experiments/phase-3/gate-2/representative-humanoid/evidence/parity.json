@@ -1,0 +1,312 @@
+{
+  "master": {
+    "meshes": 64,
+    "joints": 15,
+    "bounds_m": [
+      [
+        -0.7307265996932983,
+        -0.3900178372859955,
+        0.017064252868294716
+      ],
+      [
+        0.7307265996932983,
+        0.4041801691055298,
+        2.064481019973755
+      ]
+    ],
+    "sole_min_z_m": [
+      [
+        1,
+        0.019537536427378654,
+        0.0453491285443306
+      ],
+      [
+        9,
+        0.0029911156743764877,
+        0.02967994101345539
+      ],
+      [
+        17,
+        0.0453491285443306,
+        0.019537536427378654
+      ],
+      [
+        25,
+        0.02967994101345539,
+        0.0029911156743764877
+      ],
+      [
+        33,
+        0.019537536427378654,
+        0.0453491285443306
+      ]
+    ]
+  },
+  "reimport": {
+    "meshes": 64,
+    "joints": 15,
+    "bounds_m": [
+      [
+        -0.7307263612747192,
+        -0.3900178372859955,
+        0.01706436276435852
+      ],
+      [
+        0.7307263016700745,
+        0.4041801691055298,
+        2.064481019973755
+      ]
+    ],
+    "sole_min_z_m": [
+      [
+        1,
+        0.019537631422281265,
+        0.04534930735826492
+      ],
+      [
+        9,
+        0.002991095185279846,
+        0.02967999316751957
+      ],
+      [
+        17,
+        0.045349303632974625,
+        0.019537637010216713
+      ],
+      [
+        25,
+        0.029679976403713226,
+        0.002991095185279846
+      ],
+      [
+        33,
+        0.019537631422281265,
+        0.04534930735826492
+      ]
+    ]
+  },
+  "surface_max_m": {
+    "Idle-1": {
+      "Face \u2022 carved malar planes and nose": 0.0,
+      "Cuff.R": 3.21326533747432e-07,
+      "Almanac \u2022 seamless raglan pullover": 2.7324478997133004e-07,
+      "Open hand.R": 4.057361068764364e-07,
+      "Sole.R": 3.1206511352319713e-06,
+      "Sole.L": 3.1206511352319713e-06,
+      "Twist field 0": 0.0,
+      "Brush brow": 0.0,
+      "Lower lip": 0.0,
+      "Trousers \u2022 joined soft twill": 2.0992037688944078e-06
+    },
+    "Idle-13": {
+      "Face \u2022 carved malar planes and nose": 1.2310379476739693e-07,
+      "Cuff.R": 6.468288388978883e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.995779578161303e-07,
+      "Open hand.R": 4.234558964812872e-07,
+      "Sole.R": 3.0855170888828685e-06,
+      "Sole.L": 3.106468294738522e-06,
+      "Twist field 0": 2.38912831914782e-07,
+      "Brush brow": 1.2377834115800373e-07,
+      "Lower lip": 1.2013700229374393e-07,
+      "Trousers \u2022 joined soft twill": 2.095587755563232e-06
+    },
+    "Idle-37": {
+      "Face \u2022 carved malar planes and nose": 2.384185791015625e-07,
+      "Cuff.R": 3.2236140449023154e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.152581363052824e-07,
+      "Open hand.R": 1.8852324677824966e-07,
+      "Sole.R": 3.108736897620704e-06,
+      "Sole.L": 3.083069359040323e-06,
+      "Twist field 0": 2.38912831914782e-07,
+      "Brush brow": 1.228781230931777e-07,
+      "Lower lip": 1.2013700229374393e-07,
+      "Trousers \u2022 joined soft twill": 2.0996571916280455e-06
+    },
+    "Greeting-7": {
+      "Face \u2022 carved malar planes and nose": 1.228781230931777e-07,
+      "Cuff.R": 2.647054034991639e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.838290242866939e-07,
+      "Open hand.R": 4.4092394967802863e-07,
+      "Sole.R": 3.10699540137064e-06,
+      "Sole.L": 3.1174297860703896e-06,
+      "Twist field 0": 1.1944189326376765e-07,
+      "Brush brow": 6.006850114687196e-08,
+      "Lower lip": 6.006850114687196e-08,
+      "Trousers \u2022 joined soft twill": 2.0992037688944078e-06
+    },
+    "Greeting-21": {
+      "Face \u2022 carved malar planes and nose": 2.403894931808364e-07,
+      "Cuff.R": 2.669762502188819e-07,
+      "Almanac \u2022 seamless raglan pullover": 2.3948981283770357e-06,
+      "Open hand.R": 5.339974750468745e-07,
+      "Sole.R": 3.1299760728506236e-06,
+      "Sole.L": 3.122020535665037e-06,
+      "Twist field 0": 2.407644485243637e-07,
+      "Brush brow": 1.2731557704981462e-07,
+      "Lower lip": 1.2489448945403256e-07,
+      "Trousers \u2022 joined soft twill": 2.096038650047661e-06
+    },
+    "Greeting-28": {
+      "Face \u2022 carved malar planes and nose": 1.292627421982398e-07,
+      "Cuff.R": 3.9768237307913657e-07,
+      "Almanac \u2022 seamless raglan pullover": 3.0420479705201684e-06,
+      "Open hand.R": 5.099737375251738e-07,
+      "Sole.R": 3.1163612006523126e-06,
+      "Sole.L": 3.122020535665037e-06,
+      "Twist field 0": 2.4027400458748785e-07,
+      "Brush brow": 2.4131141216608354e-07,
+      "Lower lip": 2.4131141216608354e-07,
+      "Trousers \u2022 joined soft twill": 2.09154399255174e-06
+    },
+    "Greeting-35": {
+      "Face \u2022 carved malar planes and nose": 4.2146848510894035e-08,
+      "Cuff.R": 3.16890631886374e-07,
+      "Almanac \u2022 seamless raglan pullover": 1.925917438717972e-06,
+      "Open hand.R": 6.78626840319717e-07,
+      "Sole.R": 3.121495966230224e-06,
+      "Sole.L": 3.1235937153993216e-06,
+      "Twist field 0": 1.1920928955078125e-07,
+      "Brush brow": 6.143906154658885e-08,
+      "Lower lip": 1.2293457984924316e-07,
+      "Trousers \u2022 joined soft twill": 2.096038650047661e-06
+    },
+    "Greeting-42": {
+      "Face \u2022 carved malar planes and nose": 1.3514129182113002e-07,
+      "Cuff.R": 3.273383565427911e-07,
+      "Almanac \u2022 seamless raglan pullover": 2.919432310489947e-06,
+      "Open hand.R": 2.918121361924209e-07,
+      "Sole.R": 3.102758150171342e-06,
+      "Sole.L": 3.105918199336226e-06,
+      "Twist field 0": 2.4027400458748785e-07,
+      "Brush brow": 2.4620758953479386e-07,
+      "Lower lip": 2.4027400458748785e-07,
+      "Trousers \u2022 joined soft twill": 2.09154399255174e-06
+    },
+    "Greeting-57": {
+      "Face \u2022 carved malar planes and nose": 1.3328003749250113e-07,
+      "Cuff.R": 5.333283593706274e-07,
+      "Almanac \u2022 seamless raglan pullover": 7.882488919950785e-07,
+      "Open hand.R": 5.523614441240453e-07,
+      "Sole.R": 3.121495966230224e-06,
+      "Sole.L": 3.088493143402743e-06,
+      "Twist field 0": 2.388837865275353e-07,
+      "Brush brow": 2.4027400458748785e-07,
+      "Lower lip": 1.2013700229374393e-07,
+      "Trousers \u2022 joined soft twill": 2.095362427164883e-06
+    },
+    "Greeting-65": {
+      "Face \u2022 carved malar planes and nose": 0.0,
+      "Cuff.R": 3.21326533747432e-07,
+      "Almanac \u2022 seamless raglan pullover": 2.7324478997133004e-07,
+      "Open hand.R": 4.057361068764364e-07,
+      "Sole.R": 3.1206511352319713e-06,
+      "Sole.L": 3.1206511352319713e-06,
+      "Twist field 0": 0.0,
+      "Brush brow": 0.0,
+      "Lower lip": 0.0,
+      "Trousers \u2022 joined soft twill": 2.0992037688944078e-06
+    },
+    "Walk-1": {
+      "Face \u2022 carved malar planes and nose": 1.862645149230957e-09,
+      "Cuff.R": 3.788090890314031e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.278086787449e-07,
+      "Open hand.R": 3.777864995768322e-07,
+      "Sole.R": 3.296298865174806e-06,
+      "Sole.L": 2.816634816472743e-06,
+      "Twist field 0": 1.862645149230957e-09,
+      "Brush brow": 0.0,
+      "Lower lip": 9.313225746154785e-10,
+      "Trousers \u2022 joined soft twill": 2.266696086131188e-06
+    },
+    "Walk-9": {
+      "Face \u2022 carved malar planes and nose": 7.450580596923828e-09,
+      "Cuff.R": 3.5762786865234375e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.777675730550706e-07,
+      "Open hand.R": 3.7170856247146194e-07,
+      "Sole.R": 2.9502094245788628e-06,
+      "Sole.L": 3.582482123425993e-06,
+      "Twist field 0": 7.450580596923828e-09,
+      "Brush brow": 7.450580596923828e-09,
+      "Lower lip": 7.450580596923828e-09,
+      "Trousers \u2022 joined soft twill": 2.2100486814855264e-06
+    },
+    "Walk-17": {
+      "Face \u2022 carved malar planes and nose": 1.862645149230957e-09,
+      "Cuff.R": 3.5262583393452264e-07,
+      "Almanac \u2022 seamless raglan pullover": 5.69811129718986e-07,
+      "Open hand.R": 2.669762502188819e-07,
+      "Sole.R": 2.812868007851791e-06,
+      "Sole.L": 3.314882541511131e-06,
+      "Twist field 0": 1.862645149230957e-09,
+      "Brush brow": 0.0,
+      "Lower lip": 9.313225746154785e-10,
+      "Trousers \u2022 joined soft twill": 2.254060962526698e-06
+    },
+    "Walk-25": {
+      "Face \u2022 carved malar planes and nose": 7.450580596923828e-09,
+      "Cuff.R": 4.182955279236495e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.676686175607209e-07,
+      "Open hand.R": 3.819467311494439e-07,
+      "Sole.R": 3.5709351116527862e-06,
+      "Sole.L": 2.94327227520529e-06,
+      "Twist field 0": 7.679882693323606e-09,
+      "Brush brow": 7.450580596923828e-09,
+      "Lower lip": 7.450580596923828e-09,
+      "Trousers \u2022 joined soft twill": 2.134054909828616e-06
+    },
+    "Walk-33": {
+      "Face \u2022 carved malar planes and nose": 1.862645149230957e-09,
+      "Cuff.R": 3.788090890314031e-07,
+      "Almanac \u2022 seamless raglan pullover": 4.278086787449e-07,
+      "Open hand.R": 3.777864995768322e-07,
+      "Sole.R": 3.296298865174806e-06,
+      "Sole.L": 2.816634816472743e-06,
+      "Twist field 0": 1.862645149230957e-09,
+      "Brush brow": 0.0,
+      "Lower lip": 9.313225746154785e-10,
+      "Trousers \u2022 joined soft twill": 2.266696086131188e-06
+    }
+  },
+  "joint_head_max_m": {
+    "Idle-1": 6.134752315109872e-07,
+    "Idle-13": 6.208529771891703e-07,
+    "Idle-37": 6.208529771891703e-07,
+    "Greeting-7": 6.149297436585585e-07,
+    "Greeting-21": 6.328540823248955e-07,
+    "Greeting-28": 6.288487646925134e-07,
+    "Greeting-35": 6.302550010806257e-07,
+    "Greeting-42": 6.198174505918288e-07,
+    "Greeting-57": 6.30105658830516e-07,
+    "Greeting-65": 6.134752315109872e-07,
+    "Walk-1": 1.2355390155149251e-06,
+    "Walk-9": 1.3268938102206236e-06,
+    "Walk-17": 1.2436891564646561e-06,
+    "Walk-25": 1.3268938102206236e-06,
+    "Walk-33": 1.2355390155149251e-06
+  },
+  "morph_max": 0.0,
+  "maximum_sampled_weight_delta": {
+    "Face \u2022 carved malar planes and nose": 0.0,
+    "Cuff.R": 0.0,
+    "Almanac \u2022 seamless raglan pullover": 3.248453140258789e-05,
+    "Open hand.R": 0.0,
+    "Sole.R": 0.0,
+    "Sole.L": 0.0,
+    "Twist field 0": 0.0,
+    "Brush brow": 0.0,
+    "Lower lip": 0.0,
+    "Trousers \u2022 joined soft twill": 7.62939453125e-06
+  },
+  "surface_sample_count_per_mesh": {
+    "Face \u2022 carved malar planes and nose": 193,
+    "Cuff.R": 193,
+    "Almanac \u2022 seamless raglan pullover": 193,
+    "Open hand.R": 193,
+    "Sole.R": 193,
+    "Sole.L": 193,
+    "Twist field 0": 193,
+    "Brush brow": 193,
+    "Lower lip": 193,
+    "Trousers \u2022 joined soft twill": 193
+  }
+}

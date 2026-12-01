@@ -1,0 +1,103 @@
+{
+  "first": {
+    "bytes": 12642688,
+    "sha256": "4da3069ac51705964e3030ec9ea35879c8c95e840d2dcd8dcbf880cf882fdff4"
+  },
+  "second": {
+    "bytes": 12642688,
+    "sha256": "b7eabcf942c137354a78993ca26d1313501d20b005456d7802c0f699e895951b"
+  },
+  "identical_json": true,
+  "drift": [
+    {
+      "view": 3,
+      "primitive_attributes": [
+        [
+          "Almanac \u2022 seamless raglan pullover",
+          "TANGENT"
+        ]
+      ],
+      "different_bytes": 4,
+      "components": [
+        [
+          8174,
+          "x",
+          0.8431000113487244,
+          0.8429999947547913
+        ],
+        [
+          8174,
+          "z",
+          -0.5378000140190125,
+          -0.5378999710083008
+        ]
+      ]
+    }
+  ],
+  "inventory": {
+    "meshes": 64,
+    "materials": 19,
+    "nodes": 80,
+    "animations": 3,
+    "images": 3,
+    "skins": 1,
+    "triangles": 345132,
+    "joints": 15,
+    "morph_meshes": 14,
+    "clips": {
+      "Idle": {
+        "seconds": 2,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      },
+      "Greeting": {
+        "seconds": 2.6666666666666665,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      },
+      "Walk": {
+        "seconds": 1.3333333333333333,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      }
+    }
+  },
+  "textures": {
+    "night-almanac": {
+      "embedded": "night-almanac",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    },
+    "stitch-normal": {
+      "embedded": "stitch-normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    },
+    "wool-roughness": {
+      "embedded": "wool-roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    }
+  }
+}
