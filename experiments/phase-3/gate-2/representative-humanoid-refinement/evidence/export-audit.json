@@ -1,0 +1,78 @@
+{
+  "first": {
+    "bytes": 12720288,
+    "sha256": "b5180fd085190fddb85d07896dd4d1beb06d015f1872a57307019e57bf25eef6"
+  },
+  "second": {
+    "bytes": 12720288,
+    "sha256": "b5180fd085190fddb85d07896dd4d1beb06d015f1872a57307019e57bf25eef6"
+  },
+  "identical_json": true,
+  "drift": [],
+  "inventory": {
+    "meshes": 68,
+    "materials": 19,
+    "nodes": 84,
+    "animations": 3,
+    "images": 3,
+    "skins": 1,
+    "triangles": 347676,
+    "joints": 15,
+    "morph_meshes": 14,
+    "clips": {
+      "Idle": {
+        "seconds": 2,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      },
+      "Greeting": {
+        "seconds": 2.6666666666666665,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      },
+      "Walk": {
+        "seconds": 1.3333333333333333,
+        "path_counts": {
+          "translation": 15,
+          "scale": 15,
+          "rotation": 15,
+          "weights": 14
+        }
+      }
+    }
+  },
+  "textures": {
+    "night-almanac": {
+      "embedded": "night-almanac",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    },
+    "stitch-normal": {
+      "embedded": "stitch-normal",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    },
+    "wool-roughness": {
+      "embedded": "wool-roughness",
+      "size": [
+        1024,
+        1024
+      ],
+      "max_byte_delta": 0
+    }
+  }
+}
