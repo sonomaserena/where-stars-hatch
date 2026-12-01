@@ -1,0 +1,8 @@
+Evaluation fixtures for Where Stars Hatch P3-03D.
+KayKit Knight and embedded art/animations: Kay Lousberg, CC0 1.0.
+See KAYKIT-LICENSE.txt and the upstream revision in fixture-manifest.json.
+Knitted Fleece: Poly Haven, photography colormass, processing Rico Cilliers, CC0 1.0.
+https://polyhaven.com/a/knitted_fleece
+https://polyhaven.com/license
+Textile swatch and miniature geometry: original Where Stars Hatch evaluation work.
+Source provenance, hashes and scope are in fixture-manifest.json.
