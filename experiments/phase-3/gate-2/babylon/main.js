@@ -1,13 +1,6 @@
-import { Engine } from '@babylonjs/core/Engines/engine.js';
-import { Scene } from '@babylonjs/core/scene.js';
-import { Camera } from '@babylonjs/core/Cameras/camera.js';
-import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js';
-import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js';
-import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
-import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
-import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader.js';
-import '@babylonjs/loaders/glTF/2.0/glTFLoader.js';
+import { Bone, Camera, Color3, Color4, DirectionalLight, Engine, FreeCamera, HemisphericLight,
+  LoadAssetContainerAsync, Scene, Vector3 } from '@babylonjs/core';
+import { GLTFLoaderAnimationStartMode } from '@babylonjs/loaders/glTF/index.js';
 import { describeImport, makeProbe } from './probe.js';
 
 const byId = id => document.getElementById(id);
@@ -70,6 +63,7 @@ function updateMeasurements(engine) {
 }
 
 async function start() {
+  if (typeof Bone !== 'function') throw new Error('Native Bone class did not initialize');
   const payloads = Promise.all([download('fixture-manifest.json', true), download('Knight.glb'), download('controls.glb')]);
   timings.engineStartMs = round(performance.now());
   const engine = new Engine(canvas, true, { preserveDrawingBuffer: false, disableWebGL2Support: false }, false);
@@ -91,7 +85,7 @@ async function start() {
   async function importAsset(name, bytes) {
     const startMs = performance.now();
     const asset = await LoadAssetContainerAsync(bytes, scene, {
-      name, pluginExtension: '.glb', pluginOptions: { gltf: { animationStartMode: 0 } },
+      name, pluginExtension: '.glb', pluginOptions: { gltf: { animationStartMode: GLTFLoaderAnimationStartMode.NONE } },
     });
     timings.imports[name] = { startMs: round(startMs), endMs: round(performance.now()), durationMs: round(performance.now() - startMs) };
     return asset;
