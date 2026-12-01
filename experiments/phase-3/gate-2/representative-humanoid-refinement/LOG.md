@@ -1,0 +1,4 @@
+# P3-03G investigation ledger · 1 December 2026 UTC
+07:59 start. Clean F branch and remote both 4f20705. Main ce0fcaf adds a separate Claude readiness suite. G branch absent locally and remotely. Branched from immutable F. All F SHA256SUMS verified. One continuation, no expenditure or founder tests.
+
+Predeclared numerical limits for same-space joint positions and sampled surfaces 0.0001 m, rotation 0.05 degrees after rest compensation, morph weight 0.0001, sampled skin-weight difference 0.0001. Prior successful errors were micrometres, including about 11 micrometres through Greeting. These limits accommodate repeated floating-point conversions while remaining far below one pixel at the fixed gameplay camera. Byte identity is tested separately. No visible spikes, missing hand or leg flip acceptable.
