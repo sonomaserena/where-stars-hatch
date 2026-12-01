@@ -5,13 +5,14 @@ from mathutils.kdtree import KDTree
 D=Path(__file__).resolve().parents[1];E=D/'evidence'
 exec((D/'source/studio.py').read_text())
 samples={'Idle':[1,13,37],'Greeting':[7,21,28,35,42,57,65],'Walk':[1,9,17,25,33]}
-names=['Face • carved malar planes and nose','Cuff.R','Almanac • seamless raglan pullover','Open hand.R','Sole.R','Sole.L','Twist field 0','Brush brow','Lower lip','Trousers • joined soft twill']
+names=['Face • carved malar planes and nose','Cuff.R','Almanac • seamless raglan pullover','Open hand.R','Sole.R','Sole.L','Twist field 0','Brush brow','Lower lip','Trousers • joined soft twill','Sculpted lid.R','Sculpted lid.L','Cross lacing.R','Cross lacing.L']
 def snapshot(imported,match=None):
     meshes=[o for o in S.objects if o.type=='MESH' and any(m.type=='ARMATURE' for m in o.modifiers)]
     lookup={n:next(o for o in meshes if o.name==n or (S.objects[n].type=='EMPTY' and o.name.startswith(n+'.') and o.data.shape_keys and o.data.shape_keys.name.startswith(n))) for n in names}
     rig=next(o for o in S.objects if o.type=='ARMATURE')
     ids=[rig]+[o.data.shape_keys for o in meshes if o.data.shape_keys]
     for id in ids:id.animation_data.action=None
+    face_channels=sorted((o for o in meshes if o.data.shape_keys),key=lambda o:o.data.name)
     def setclip(clip,f):
         for id in ids:
             for t in id.animation_data.nla_tracks:t.mute=t.name!=clip
@@ -37,7 +38,7 @@ def snapshot(imported,match=None):
             setclip(clip,f);tag=f'{clip}-{f}'
             tracks[tag]={n:coords(lookup[n])[idx[n]] for n in names}
             joints[tag]={b.name:list(rig.matrix_world@b.head) for b in rig.pose.bones}
-            morph[tag]=[lookup[n].data.shape_keys.key_blocks['Greet'].value for n in ('Brush brow','Lower lip',names[0])]
+            morph[tag]=[o.data.shape_keys.key_blocks['Greet'].value for o in face_channels]
             if clip=='Walk':feet.append([f,*[float(coords(lookup[n])[:,2].min()) for n in ('Sole.R','Sole.L')]])
             if imported and (clip,f) in [('Greeting',28),('Walk',9),('Idle',1)]:
                 capture('clearance','neutral',E/f'reimport-{clip}-{f:02}.png')
