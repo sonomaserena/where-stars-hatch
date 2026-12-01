@@ -1,0 +1,17 @@
+2026-12-01T03:32:26Z
+Previously installed ZIP absent in selected runtime; restoring through accepted Gate 1 official release URL.
+HTTP 200; 1281349702 bytes; 21.729873 s
+/tmp/p3-03d/Godot_v4.7.2-stable_export_templates.tpz: OK
+4.7.2.stable
+/tmp/p3-03d/web_nothreads_release.zip: OK
+Archive:  /tmp/p3-03d/web_nothreads_release.zip
+    testing: godot.js                 OK
+    testing: godot.wasm               OK
+    testing: godot.audio.worklet.js   OK
+    testing: godot.audio.position.worklet.js   OK
+    testing: godot.html               OK
+    testing: godot.service.worker.js   OK
+    testing: godot.offline.html       OK
+No errors detected in compressed data of /tmp/p3-03d/web_nothreads_release.zip.
+-rw------- 10245903 /home/agent/.local/share/godot/export_templates/4.7.2.stable/web_nothreads_release.zip
+2026-12-01T03:32:49Z

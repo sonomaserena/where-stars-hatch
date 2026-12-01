@@ -1,0 +1,320 @@
+{
+  "first": {
+    "build": "P3-03D-2731ffb5ac47",
+    "totalBytes": 48894336,
+    "files": {
+      "ASSET-NOTICES.txt": {
+        "bytes": 495,
+        "sha256": "be1a4250c6617f360a2af2e211b6a3e393e73541def386b00dbcd130e1c521d9"
+      },
+      "GODOT-LICENSE.txt": {
+        "bytes": 1149,
+        "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+      },
+      "GODOT-THIRD-PARTY-NOTICES.txt": {
+        "bytes": 100108,
+        "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+      },
+      "KAYKIT-LICENSE.txt": {
+        "bytes": 891,
+        "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+      },
+      "build.json": {
+        "bytes": 2236,
+        "sha256": "33770da665282d5db9be011823fb5793b009d03a3be66b1fcd5ac9ee338036be"
+      },
+      "fixture-manifest.json": {
+        "bytes": 17844,
+        "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+      },
+      "index.audio.position.worklet.js": {
+        "bytes": 2973,
+        "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+      },
+      "index.audio.worklet.js": {
+        "bytes": 7298,
+        "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+      },
+      "index.html": {
+        "bytes": 8270,
+        "sha256": "00d483019e96156298add3e5d3a2dd6d70092c7d9ba8cd17d6c0b467ac6529f6"
+      },
+      "index.js": {
+        "bytes": 279815,
+        "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+      },
+      "index.pck": {
+        "bytes": 8937060,
+        "sha256": "14a44eae1c39362dbabf3caded4233dcaf21cbf6ad50e07164c2441d38f2b826"
+      },
+      "index.png": {
+        "bytes": 21443,
+        "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+      },
+      "index.wasm": {
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      }
+    },
+    "pack": {
+      "engine": [
+        4,
+        7,
+        2
+      ],
+      "entries": {
+        ".godot/exported/133200997/export-e82d42156e68c6c2a43f8278616ae7f8-fixture.scn": {
+          "bytes": 930,
+          "sha256": "9cc3e322242e94843172e9c8a6b455de504d06d5833364a21e35104414ae45c1"
+        },
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 8,
+          "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+        },
+        ".godot/imported/Knight.glb-b316cf4ccd080943acd7d6e76ac51f75.scn": {
+          "bytes": 1843340,
+          "sha256": "08b06ee323ba179135f8fd3589372d4518eeb719f5f675201fe7d9769eb66a98"
+        },
+        ".godot/imported/Knight_knight_texture.png-81e98f9f6decd7b44ed1d80508eed6ac.ctex": {
+          "bytes": 28984,
+          "sha256": "42d47ab8dc1fce6f43012ee47182b02f546bac61da11d517b4194a2b63b734b6"
+        },
+        ".godot/imported/controls.glb-e35ff2152280d9e5eae891c5579e5b11.scn": {
+          "bytes": 36096,
+          "sha256": "e34ae41f75d035edf6ffe6924c605252926b18f904fe491144f157c3fa735a81"
+        },
+        ".godot/imported/controls_knitted_fleece_arm_1k.jpg-e8b9eab21fe67e67f8fbab127c9961ab.ctex": {
+          "bytes": 2565708,
+          "sha256": "061b04ac5edcf27e61e613ce444d43c58f6079e824811fb0c2305bb5a8fb8251"
+        },
+        ".godot/imported/controls_knitted_fleece_diff_1k.jpg-1c03589a8a0e55f7d6b38b2c8f1c15c4.ctex": {
+          "bytes": 1758378,
+          "sha256": "2b1cad5f073d85f5797a79f95a168ef49d046a9bb9ed8ade64e698d079d590ca"
+        },
+        ".godot/imported/controls_knitted_fleece_nor_gl_1k.jpg-bc7993452fc32b2319a965d39a7f7d97.ctex": {
+          "bytes": 2669300,
+          "sha256": "e374768fe995d0ecb16efdeb6a66c88b8354ea1ede92153b0f71ea1810f6b657"
+        },
+        ".godot/uid_cache.bin": {
+          "bytes": 322,
+          "sha256": "99936e59210e15f56d57d2767ea12fadcb53152946bdbb402c4420a38f0ed647"
+        },
+        "Knight.glb.import": {
+          "bytes": 167,
+          "sha256": "73884cb17317b7da8ee04911551c0cf67d94b45de15a900a17e23d2fb1494cee"
+        },
+        "Knight_knight_texture.png.import": {
+          "bytes": 276,
+          "sha256": "81cf12866fc68eb7b5bd3e9d9ce08df5427248c16b81b4b451de7c1cfaae8ea0"
+        },
+        "controls.glb.import": {
+          "bytes": 170,
+          "sha256": "fb8d9ddabe0872b6063d82a268b3edf142829edc4bf9ede5cfb9009f9c66b2f7"
+        },
+        "controls_knitted_fleece_arm_1k.jpg.import": {
+          "bytes": 285,
+          "sha256": "a5e8f9f54e002c60f6d58440ac09aa07ad2670869c6175618d34c082930ae32f"
+        },
+        "controls_knitted_fleece_diff_1k.jpg.import": {
+          "bytes": 287,
+          "sha256": "07f2340f9a136c2ec924679b79b8d25f51490e9a947e7ab7829b28e1dd8af1f8"
+        },
+        "controls_knitted_fleece_nor_gl_1k.jpg.import": {
+          "bytes": 289,
+          "sha256": "98e8821ae485740260494eb36318e6afde28a3e8441b4931307e8750c9c80925"
+        },
+        "evidence.gd.remap": {
+          "bytes": 35,
+          "sha256": "355571e64376ae3166398998dfc9cd5e2daaa062525fda6a8b193412b19a9a0b"
+        },
+        "evidence.gdc": {
+          "bytes": 5569,
+          "sha256": "db9de7a7dd6b2adc5424efa11460297f492ccda1c08c31f00a738d2b2afdb044"
+        },
+        "fixture-manifest.json": {
+          "bytes": 17844,
+          "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+        },
+        "fixture.gd.remap": {
+          "bytes": 34,
+          "sha256": "fb83956b5fa2e12a2cc59914c70d0836d22eb969230fe1a2a8ccf09a67f7236a"
+        },
+        "fixture.gdc": {
+          "bytes": 6338,
+          "sha256": "fdfc382992aef5ccd0526c0e9df49c7a74e07ca6d0494571f9c8a0d5ce17f861"
+        },
+        "fixture.tscn.remap": {
+          "bytes": 100,
+          "sha256": "24e7a4a9f26e061ba67d01523f0b4b40d33ad7fb761cbd13a8434475a6c8fd2c"
+        },
+        "project.binary": {
+          "bytes": 454,
+          "sha256": "57ab846e58735abf5b6464c6794af5c1258e5677b7d1f3bc9b678154141ebc5f"
+        }
+      }
+    }
+  },
+  "second": {
+    "build": "P3-03D-2731ffb5ac47",
+    "totalBytes": 48894336,
+    "files": {
+      "ASSET-NOTICES.txt": {
+        "bytes": 495,
+        "sha256": "be1a4250c6617f360a2af2e211b6a3e393e73541def386b00dbcd130e1c521d9"
+      },
+      "GODOT-LICENSE.txt": {
+        "bytes": 1149,
+        "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+      },
+      "GODOT-THIRD-PARTY-NOTICES.txt": {
+        "bytes": 100108,
+        "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+      },
+      "KAYKIT-LICENSE.txt": {
+        "bytes": 891,
+        "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+      },
+      "build.json": {
+        "bytes": 2236,
+        "sha256": "b87ba3f2ac82950a1a9ed16e47e8dbfb5857910a1c75be662f634c08b354a0af"
+      },
+      "fixture-manifest.json": {
+        "bytes": 17844,
+        "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+      },
+      "index.audio.position.worklet.js": {
+        "bytes": 2973,
+        "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+      },
+      "index.audio.worklet.js": {
+        "bytes": 7298,
+        "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+      },
+      "index.html": {
+        "bytes": 8270,
+        "sha256": "00d483019e96156298add3e5d3a2dd6d70092c7d9ba8cd17d6c0b467ac6529f6"
+      },
+      "index.js": {
+        "bytes": 279815,
+        "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+      },
+      "index.pck": {
+        "bytes": 8937060,
+        "sha256": "605db78835c5de9ea89ccc043d89ccf4aae9814bba3de978b325fe80df03b3cd"
+      },
+      "index.png": {
+        "bytes": 21443,
+        "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+      },
+      "index.wasm": {
+        "bytes": 39514754,
+        "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+      }
+    },
+    "pack": {
+      "engine": [
+        4,
+        7,
+        2
+      ],
+      "entries": {
+        ".godot/exported/133200997/export-e82d42156e68c6c2a43f8278616ae7f8-fixture.scn": {
+          "bytes": 930,
+          "sha256": "9cc3e322242e94843172e9c8a6b455de504d06d5833364a21e35104414ae45c1"
+        },
+        ".godot/global_script_class_cache.cfg": {
+          "bytes": 8,
+          "sha256": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16"
+        },
+        ".godot/imported/Knight.glb-b316cf4ccd080943acd7d6e76ac51f75.scn": {
+          "bytes": 1843340,
+          "sha256": "2b0a47f9e61c17f722cd07b854c94408277a31e82a5afbf1b7eac7933c10c9d1"
+        },
+        ".godot/imported/Knight_knight_texture.png-81e98f9f6decd7b44ed1d80508eed6ac.ctex": {
+          "bytes": 28984,
+          "sha256": "42d47ab8dc1fce6f43012ee47182b02f546bac61da11d517b4194a2b63b734b6"
+        },
+        ".godot/imported/controls.glb-e35ff2152280d9e5eae891c5579e5b11.scn": {
+          "bytes": 36096,
+          "sha256": "e39087ecd078bc82a1708ba00e938aaff6b97ee17aa11008317bdb3ed2a4936c"
+        },
+        ".godot/imported/controls_knitted_fleece_arm_1k.jpg-e8b9eab21fe67e67f8fbab127c9961ab.ctex": {
+          "bytes": 2565708,
+          "sha256": "061b04ac5edcf27e61e613ce444d43c58f6079e824811fb0c2305bb5a8fb8251"
+        },
+        ".godot/imported/controls_knitted_fleece_diff_1k.jpg-1c03589a8a0e55f7d6b38b2c8f1c15c4.ctex": {
+          "bytes": 1758378,
+          "sha256": "2b1cad5f073d85f5797a79f95a168ef49d046a9bb9ed8ade64e698d079d590ca"
+        },
+        ".godot/imported/controls_knitted_fleece_nor_gl_1k.jpg-bc7993452fc32b2319a965d39a7f7d97.ctex": {
+          "bytes": 2669300,
+          "sha256": "e374768fe995d0ecb16efdeb6a66c88b8354ea1ede92153b0f71ea1810f6b657"
+        },
+        ".godot/uid_cache.bin": {
+          "bytes": 322,
+          "sha256": "99936e59210e15f56d57d2767ea12fadcb53152946bdbb402c4420a38f0ed647"
+        },
+        "Knight.glb.import": {
+          "bytes": 167,
+          "sha256": "73884cb17317b7da8ee04911551c0cf67d94b45de15a900a17e23d2fb1494cee"
+        },
+        "Knight_knight_texture.png.import": {
+          "bytes": 276,
+          "sha256": "81cf12866fc68eb7b5bd3e9d9ce08df5427248c16b81b4b451de7c1cfaae8ea0"
+        },
+        "controls.glb.import": {
+          "bytes": 170,
+          "sha256": "fb8d9ddabe0872b6063d82a268b3edf142829edc4bf9ede5cfb9009f9c66b2f7"
+        },
+        "controls_knitted_fleece_arm_1k.jpg.import": {
+          "bytes": 285,
+          "sha256": "a5e8f9f54e002c60f6d58440ac09aa07ad2670869c6175618d34c082930ae32f"
+        },
+        "controls_knitted_fleece_diff_1k.jpg.import": {
+          "bytes": 287,
+          "sha256": "07f2340f9a136c2ec924679b79b8d25f51490e9a947e7ab7829b28e1dd8af1f8"
+        },
+        "controls_knitted_fleece_nor_gl_1k.jpg.import": {
+          "bytes": 289,
+          "sha256": "98e8821ae485740260494eb36318e6afde28a3e8441b4931307e8750c9c80925"
+        },
+        "evidence.gd.remap": {
+          "bytes": 35,
+          "sha256": "355571e64376ae3166398998dfc9cd5e2daaa062525fda6a8b193412b19a9a0b"
+        },
+        "evidence.gdc": {
+          "bytes": 5569,
+          "sha256": "db9de7a7dd6b2adc5424efa11460297f492ccda1c08c31f00a738d2b2afdb044"
+        },
+        "fixture-manifest.json": {
+          "bytes": 17844,
+          "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+        },
+        "fixture.gd.remap": {
+          "bytes": 34,
+          "sha256": "fb83956b5fa2e12a2cc59914c70d0836d22eb969230fe1a2a8ccf09a67f7236a"
+        },
+        "fixture.gdc": {
+          "bytes": 6338,
+          "sha256": "fdfc382992aef5ccd0526c0e9df49c7a74e07ca6d0494571f9c8a0d5ce17f861"
+        },
+        "fixture.tscn.remap": {
+          "bytes": 100,
+          "sha256": "24e7a4a9f26e061ba67d01523f0b4b40d33ad7fb761cbd13a8434475a6c8fd2c"
+        },
+        "project.binary": {
+          "bytes": 454,
+          "sha256": "57ab846e58735abf5b6464c6794af5c1258e5677b7d1f3bc9b678154141ebc5f"
+        }
+      }
+    }
+  },
+  "differentFiles": [
+    "build.json",
+    "index.pck"
+  ],
+  "differentPackEntries": [
+    ".godot/imported/Knight.glb-b316cf4ccd080943acd7d6e76ac51f75.scn",
+    ".godot/imported/controls.glb-e35ff2152280d9e5eae891c5579e5b11.scn"
+  ]
+}

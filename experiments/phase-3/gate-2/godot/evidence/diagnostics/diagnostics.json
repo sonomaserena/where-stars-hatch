@@ -1,0 +1,4519 @@
+{
+  "mode": "diagnostics",
+  "console": [
+    {
+      "level": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "level": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "level": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "level": "warning",
+      "text": "[.WebGL-0x13c0567e200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "errors": [],
+  "requests": [
+    [
+      200,
+      "http://127.0.0.1:8765/?inspect=1"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8765/index.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8765/index.wasm"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8765/index.pck"
+    ],
+    [
+      200,
+      "blob:http://127.0.0.1:8765/27f8dc16-a339-4402-8dfc-617feee3d3ca"
+    ]
+  ],
+  "browser": "156.0.8078.79",
+  "context": "Headless Chromium, SwiftShader, mobile/touch emulation",
+  "initial": {
+    "build": "P3-03D-a5d8fc59b951",
+    "state": {
+      "ambientEnergy": 0.280000001192093,
+      "clip": "",
+      "directionalEnergy": 1,
+      "id": "ready",
+      "playing": false,
+      "result": {
+        "initMs": 1175,
+        "inventory": {
+          "bones": [
+            {
+              "name": "root",
+              "parent": -1,
+              "restOrigin": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "name": "hips",
+              "parent": 0,
+              "restOrigin": [
+                0,
+                0.405663430690765,
+                0
+              ]
+            },
+            {
+              "name": "spine",
+              "parent": 1,
+              "restOrigin": [
+                0,
+                0.191977500915527,
+                0
+              ]
+            },
+            {
+              "name": "chest",
+              "parent": 2,
+              "restOrigin": [
+                0,
+                0.374987959861755,
+                0
+              ]
+            },
+            {
+              "name": "upperarm.l",
+              "parent": 3,
+              "restOrigin": [
+                0.212007373571396,
+                0.134132146835327,
+                8.40246201505579e-08
+              ]
+            },
+            {
+              "name": "lowerarm.l",
+              "parent": 4,
+              "restOrigin": [
+                -3.21966497907056e-09,
+                0.24189729988575,
+                -1.19405612508672e-07
+              ]
+            },
+            {
+              "name": "wrist.l",
+              "parent": 5,
+              "restOrigin": [
+                8.71929195511711e-09,
+                0.260043829679489,
+                -1.50195175740997e-10
+              ]
+            },
+            {
+              "name": "hand.l",
+              "parent": 6,
+              "restOrigin": [
+                9.08162434143378e-13,
+                0.0738258361816406,
+                2.22044604925031e-16
+              ]
+            },
+            {
+              "name": "handslot.l",
+              "parent": 7,
+              "restOrigin": [
+                8.34814883887702e-10,
+                0.096125066280365,
+                -0.0575001239776611
+              ]
+            },
+            {
+              "name": "upperarm.r",
+              "parent": 3,
+              "restOrigin": [
+                -0.212007373571396,
+                0.134132146835327,
+                8.40246201505579e-08
+              ]
+            },
+            {
+              "name": "lowerarm.r",
+              "parent": 9,
+              "restOrigin": [
+                -7.12185657669728e-11,
+                0.241897329688072,
+                -1.19405612508672e-07
+              ]
+            },
+            {
+              "name": "wrist.r",
+              "parent": 10,
+              "restOrigin": [
+                -8.71838334859376e-09,
+                0.260043829679489,
+                -1.50195175740997e-10
+              ]
+            },
+            {
+              "name": "hand.r",
+              "parent": 11,
+              "restOrigin": [
+                1.33226762955019e-15,
+                0.0738258361816406,
+                2.22044604925031e-16
+              ]
+            },
+            {
+              "name": "handslot.r",
+              "parent": 12,
+              "restOrigin": [
+                -8.34814883887702e-10,
+                0.096125066280365,
+                -0.0575001239776611
+              ]
+            },
+            {
+              "name": "head",
+              "parent": 3,
+              "restOrigin": [
+                0,
+                0.268796563148499,
+                0
+              ]
+            },
+            {
+              "name": "upperleg.l",
+              "parent": 1,
+              "restOrigin": [
+                0.170945063233376,
+                0.113587260246277,
+                1.39232723128657e-08
+              ]
+            },
+            {
+              "name": "lowerleg.l",
+              "parent": 15,
+              "restOrigin": [
+                3.57981821963449e-09,
+                0.227077499032021,
+                -6.13985973174636e-09
+              ]
+            },
+            {
+              "name": "foot.l",
+              "parent": 16,
+              "restOrigin": [
+                1.83222298444363e-10,
+                0.1494370251894,
+                9.66536628510539e-10
+              ]
+            },
+            {
+              "name": "toes.l",
+              "parent": 17,
+              "restOrigin": [
+                -2.13059653253467e-10,
+                0.165650025010109,
+                5.17173504022139e-09
+              ]
+            },
+            {
+              "name": "upperleg.r",
+              "parent": 1,
+              "restOrigin": [
+                -0.170945063233376,
+                0.113587260246277,
+                1.39232723128657e-08
+              ]
+            },
+            {
+              "name": "lowerleg.r",
+              "parent": 19,
+              "restOrigin": [
+                -3.57981821963449e-09,
+                0.227077499032021,
+                -6.13985973174636e-09
+              ]
+            },
+            {
+              "name": "foot.r",
+              "parent": 20,
+              "restOrigin": [
+                -1.83221021687885e-10,
+                0.1494370251894,
+                9.66541513491848e-10
+              ]
+            },
+            {
+              "name": "toes.r",
+              "parent": 21,
+              "restOrigin": [
+                2.13057682607598e-10,
+                0.165650025010109,
+                5.17173948111349e-09
+              ]
+            },
+            {
+              "name": "kneeIK.l",
+              "parent": 0,
+              "restOrigin": [
+                0.170944914221764,
+                0.292310267686844,
+                0.575812458992004
+              ]
+            },
+            {
+              "name": "control-toe-roll.l",
+              "parent": 0,
+              "restOrigin": [
+                0.170944973826408,
+                0.0259902626276016,
+                0.245789378881454
+              ]
+            },
+            {
+              "name": "control-heel-roll.l",
+              "parent": 24,
+              "restOrigin": [
+                1.94581097900937e-08,
+                0.36283266544342,
+                -2.42861286636753e-15
+              ]
+            },
+            {
+              "name": "control-foot-roll.l",
+              "parent": 25,
+              "restOrigin": [
+                -1.114821657211e-08,
+                0.213436141610146,
+                -2.50941980953559e-15
+              ]
+            },
+            {
+              "name": "heelIK.l",
+              "parent": 26,
+              "restOrigin": [
+                8.58988169483155e-09,
+                0.16565003991127,
+                -5.09136555137957e-09
+              ]
+            },
+            {
+              "name": "IK-foot.l",
+              "parent": 26,
+              "restOrigin": [
+                8.58988169483155e-09,
+                0.16565003991127,
+                -5.09136555137957e-09
+              ]
+            },
+            {
+              "name": "IK-toe.l",
+              "parent": 25,
+              "restOrigin": [
+                -4.55694904033521e-09,
+                -7.95029209132991e-10,
+                -1.86264514923096e-09
+              ]
+            },
+            {
+              "name": "kneeIK.r",
+              "parent": 0,
+              "restOrigin": [
+                -0.170945182442665,
+                0.292310267686844,
+                0.575812339782715
+              ]
+            },
+            {
+              "name": "control-toe-roll.r",
+              "parent": 0,
+              "restOrigin": [
+                -0.170945093035698,
+                0.0259902626276016,
+                0.245789289474487
+              ]
+            },
+            {
+              "name": "control-heel-roll.r",
+              "parent": 31,
+              "restOrigin": [
+                1.945810623738e-08,
+                0.36283266544342,
+                2.42861286636753e-15
+              ]
+            },
+            {
+              "name": "control-foot-roll.r",
+              "parent": 32,
+              "restOrigin": [
+                3.75294151311323e-09,
+                0.213436141610146,
+                0
+              ]
+            },
+            {
+              "name": "heelIK.r",
+              "parent": 33,
+              "restOrigin": [
+                -6.31127505812401e-09,
+                0.16565003991127,
+                1.36608235834501e-09
+              ]
+            },
+            {
+              "name": "IK-foot.r",
+              "parent": 33,
+              "restOrigin": [
+                -2.12124362519717e-08,
+                0.16565003991127,
+                1.36607658518528e-09
+              ]
+            },
+            {
+              "name": "IK-toe.r",
+              "parent": 32,
+              "restOrigin": [
+                -4.55694548762153e-09,
+                7.95036203538046e-10,
+                -1.86264514923096e-09
+              ]
+            },
+            {
+              "name": "elbowIK.l",
+              "parent": 0,
+              "restOrigin": [
+                0.453507483005524,
+                1.10676109790802,
+                -0.588859379291534
+              ]
+            },
+            {
+              "name": "handIK.l",
+              "parent": 0,
+              "restOrigin": [
+                0.713181495666504,
+                1.10676109790802,
+                2.54914141351037e-07
+              ]
+            },
+            {
+              "name": "elbowIK.r",
+              "parent": 0,
+              "restOrigin": [
+                -0.4535071849823,
+                1.10676109790802,
+                -0.588859617710114
+              ]
+            },
+            {
+              "name": "handIK.r",
+              "parent": 0,
+              "restOrigin": [
+                -0.713181555271149,
+                1.10676109790802,
+                -8.51573105364878e-08
+              ]
+            }
+          ],
+          "clips": [
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 718,
+              "name": "1H_Melee_Attack_Chop",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 713,
+              "name": "1H_Melee_Attack_Slice_Diagonal",
+              "nativeLoop": 0,
+              "seconds": 1,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 626,
+              "name": "1H_Melee_Attack_Slice_Horizontal",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1156,
+              "name": "1H_Melee_Attack_Stab",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 547,
+              "name": "1H_Ranged_Aiming",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 803,
+              "name": "1H_Ranged_Reload",
+              "nativeLoop": 0,
+              "seconds": 1.16666662693024,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 845,
+              "name": "1H_Ranged_Shoot",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 821,
+              "name": "1H_Ranged_Shooting",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1333,
+              "name": "2H_Melee_Attack_Chop",
+              "nativeLoop": 0,
+              "seconds": 1.63333332538605,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 759,
+              "name": "2H_Melee_Attack_Slice",
+              "nativeLoop": 0,
+              "seconds": 1.10000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1798,
+              "name": "2H_Melee_Attack_Spin",
+              "nativeLoop": 0,
+              "seconds": 2.40000009536743,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 367,
+              "name": "2H_Melee_Attack_Spinning",
+              "nativeLoop": 0,
+              "seconds": 0.666666686534882,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1290,
+              "name": "2H_Melee_Attack_Stab",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 604,
+              "name": "2H_Melee_Idle",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 858,
+              "name": "2H_Ranged_Aiming",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 609,
+              "name": "2H_Ranged_Reload",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 671,
+              "name": "2H_Ranged_Shoot",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 693,
+              "name": "2H_Ranged_Shooting",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 640,
+              "name": "Block",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 708,
+              "name": "Block_Attack",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 628,
+              "name": "Block_Hit",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 521,
+              "name": "Blocking",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1100,
+              "name": "Cheer",
+              "nativeLoop": 0,
+              "seconds": 1.66666662693024,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 612,
+              "name": "Death_A",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Death_A_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1799,
+              "name": "Death_B",
+              "nativeLoop": 0,
+              "seconds": 2.63333344459534,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Death_B_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 13,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 322,
+              "name": "Dodge_Backward",
+              "nativeLoop": 0,
+              "seconds": 0.400000005960464,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 13,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 352,
+              "name": "Dodge_Forward",
+              "nativeLoop": 0,
+              "seconds": 0.400000005960464,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 13,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 347,
+              "name": "Dodge_Left",
+              "nativeLoop": 0,
+              "seconds": 0.400000005960464,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 13,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 349,
+              "name": "Dodge_Right",
+              "nativeLoop": 0,
+              "seconds": 0.400000005960464,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1006,
+              "name": "Dualwield_Melee_Attack_Chop",
+              "nativeLoop": 0,
+              "seconds": 1.26666665077209,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 921,
+              "name": "Dualwield_Melee_Attack_Slice",
+              "nativeLoop": 0,
+              "seconds": 1.16666662693024,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1191,
+              "name": "Dualwield_Melee_Attack_Stab",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 457,
+              "name": "Hit_A",
+              "nativeLoop": 0,
+              "seconds": 0.666666686534882,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 621,
+              "name": "Hit_B",
+              "nativeLoop": 0,
+              "seconds": 0.866666674613953,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 505,
+              "name": "Idle",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 875,
+              "name": "Interact",
+              "nativeLoop": 0,
+              "seconds": 1.29999995231628,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1422,
+              "name": "Jump_Full_Long",
+              "nativeLoop": 0,
+              "seconds": 2.33333325386047,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 771,
+              "name": "Jump_Full_Short",
+              "nativeLoop": 0,
+              "seconds": 1.16666662693024,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 691,
+              "name": "Jump_Idle",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 481,
+              "name": "Jump_Land",
+              "nativeLoop": 0,
+              "seconds": 0.666666686534882,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 371,
+              "name": "Jump_Start",
+              "nativeLoop": 0,
+              "seconds": 0.600000023841858,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 3077,
+              "name": "Lie_Down",
+              "nativeLoop": 0,
+              "seconds": 3,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 447,
+              "name": "Lie_Idle",
+              "nativeLoop": 0,
+              "seconds": 2.66666674613953,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Lie_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 2829,
+              "name": "Lie_StandUp",
+              "nativeLoop": 0,
+              "seconds": 2.33333325386047,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 903,
+              "name": "PickUp",
+              "nativeLoop": 0,
+              "seconds": 1.29999995231628,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 18,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 764,
+              "name": "Running_A",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 985,
+              "name": "Running_B",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 762,
+              "name": "Running_Strafe_Left",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 762,
+              "name": "Running_Strafe_Right",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 819,
+              "name": "Sit_Chair_Down",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 687,
+              "name": "Sit_Chair_Idle",
+              "nativeLoop": 0,
+              "seconds": 3.59999990463257,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Sit_Chair_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 969,
+              "name": "Sit_Chair_StandUp",
+              "nativeLoop": 0,
+              "seconds": 0.800000011920929,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 759,
+              "name": "Sit_Floor_Down",
+              "nativeLoop": 0,
+              "seconds": 1,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 851,
+              "name": "Sit_Floor_Idle",
+              "nativeLoop": 0,
+              "seconds": 4,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Sit_Floor_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1330,
+              "name": "Sit_Floor_StandUp",
+              "nativeLoop": 0,
+              "seconds": 1.13333332538605,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1505,
+              "name": "Spellcast_Long",
+              "nativeLoop": 0,
+              "seconds": 2.53333330154419,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1286,
+              "name": "Spellcast_Raise",
+              "nativeLoop": 0,
+              "seconds": 2.09999990463257,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 678,
+              "name": "Spellcast_Shoot",
+              "nativeLoop": 0,
+              "seconds": 0.933333337306976,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 380,
+              "name": "Spellcasting",
+              "nativeLoop": 0,
+              "seconds": 0.666666686534882,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "T-Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1294,
+              "name": "Throw",
+              "nativeLoop": 0,
+              "seconds": 1.36666667461395,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 505,
+              "name": "Unarmed_Idle",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 817,
+              "name": "Unarmed_Melee_Attack_Kick",
+              "nativeLoop": 0,
+              "seconds": 0.933333337306976,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1078,
+              "name": "Unarmed_Melee_Attack_Punch_A",
+              "nativeLoop": 0,
+              "seconds": 1.46666669845581,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1377,
+              "name": "Unarmed_Melee_Attack_Punch_B",
+              "nativeLoop": 0,
+              "seconds": 1.66666662693024,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 57,
+              "name": "Unarmed_Pose",
+              "nativeLoop": 0,
+              "seconds": 0.001,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 795,
+              "name": "Use_Item",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 858,
+              "name": "Walking_A",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 861,
+              "name": "Walking_B",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 863,
+              "name": "Walking_Backwards",
+              "nativeLoop": 0,
+              "seconds": 1.06666672229767,
+              "tracks": 57
+            },
+            {
+              "firstTrack": {
+                "keys": 1,
+                "path": "Rig/Skeleton3D:root",
+                "type": 1
+              },
+              "keys": 1184,
+              "name": "Walking_C",
+              "nativeLoop": 0,
+              "seconds": 1.60000002384186,
+              "tracks": 57
+            }
+          ],
+          "controls": {
+            "descendants": 9,
+            "materials": {
+              "ExposedWood": {
+                "albedo": "90613cff",
+                "albedoMap": null,
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 0,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 0,
+                "metallicMap": null,
+                "name": "ExposedWood",
+                "normalEnabled": false,
+                "normalMap": null,
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 0.699999988079071,
+                "roughnessChannel": 0,
+                "roughnessMap": null,
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "MossTintedKnittedFleece": {
+                "albedo": "b3dea6ff",
+                "albedoMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_diff_1k.jpg"
+                },
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 0,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 2,
+                "metallicMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_arm_1k.jpg"
+                },
+                "name": "MossTintedKnittedFleece",
+                "normalEnabled": true,
+                "normalMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_nor_gl_1k.jpg"
+                },
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 1,
+                "roughnessChannel": 1,
+                "roughnessMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_arm_1k.jpg"
+                },
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "NaturalKnittedFleece": {
+                "albedo": "ffffffff",
+                "albedoMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_diff_1k.jpg"
+                },
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 0,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 2,
+                "metallicMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_arm_1k.jpg"
+                },
+                "name": "NaturalKnittedFleece",
+                "normalEnabled": true,
+                "normalMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_nor_gl_1k.jpg"
+                },
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 1,
+                "roughnessChannel": 1,
+                "roughnessMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1040
+                  ],
+                  "imageFormat": 4,
+                  "mipmaps": true,
+                  "path": "res://controls_knitted_fleece_arm_1k.jpg"
+                },
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "SageFoliage": {
+                "albedo": "65a265ff",
+                "albedoMap": null,
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 0,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 0,
+                "metallicMap": null,
+                "name": "SageFoliage",
+                "normalEnabled": false,
+                "normalMap": null,
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 0.860000014305115,
+                "roughnessChannel": 0,
+                "roughnessMap": null,
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "TerracottaPaint": {
+                "albedo": "ca694bff",
+                "albedoMap": null,
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 0,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 0,
+                "metallicMap": null,
+                "name": "TerracottaPaint",
+                "normalEnabled": false,
+                "normalMap": null,
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 0.490000009536743,
+                "roughnessChannel": 0,
+                "roughnessMap": null,
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "meshes": [
+              {
+                "binds": 0,
+                "path": "TextileSwatch/KnitPanel",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 130,
+                      "1": 130,
+                      "2": 520,
+                      "4": 130,
+                      "12": 384
+                    },
+                    "formatFlags": 34896613399,
+                    "material": "NaturalKnittedFleece",
+                    "triangles": 128,
+                    "vertices": 130
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/CurvedKnitGround",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 577,
+                      "1": 577,
+                      "2": 2308,
+                      "4": 577,
+                      "12": 3312
+                    },
+                    "formatFlags": 34896613399,
+                    "material": "MossTintedKnittedFleece",
+                    "triangles": 1104,
+                    "vertices": 577
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/WoodBoard",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 24,
+                      "1": 24,
+                      "2": 96,
+                      "12": 36
+                    },
+                    "formatFlags": 34896613383,
+                    "material": "ExposedWood",
+                    "triangles": 12,
+                    "vertices": 24
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/PaintedFace",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 24,
+                      "1": 24,
+                      "2": 96,
+                      "12": 36
+                    },
+                    "formatFlags": 34896613383,
+                    "material": "TerracottaPaint",
+                    "triangles": 12,
+                    "vertices": 24
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/ExposedGrainLine",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 24,
+                      "1": 24,
+                      "2": 96,
+                      "12": 36
+                    },
+                    "formatFlags": 34896613383,
+                    "material": "ExposedWood",
+                    "triangles": 12,
+                    "vertices": 24
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/LeavesLeft",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 72,
+                      "1": 72,
+                      "2": 288,
+                      "12": 72
+                    },
+                    "formatFlags": 34896613383,
+                    "material": "SageFoliage",
+                    "triangles": 24,
+                    "vertices": 72
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "MiniatureEnvironment/LeavesRight",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 72,
+                      "1": 72,
+                      "2": 288,
+                      "12": 72
+                    },
+                    "formatFlags": 34896613383,
+                    "material": "SageFoliage",
+                    "triangles": 24,
+                    "vertices": 72
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              }
+            ]
+          },
+          "knight": {
+            "descendants": 22,
+            "materials": {
+              "knight_texture": {
+                "albedo": "ffffffff",
+                "albedoMap": {
+                  "class": "CompressedTexture2D",
+                  "dimensions": [
+                    1024,
+                    1024
+                  ],
+                  "imageFormat": 5,
+                  "mipmaps": true,
+                  "path": "res://Knight_knight_texture.png"
+                },
+                "aoEnabled": false,
+                "aoMap": null,
+                "class": "StandardMaterial3D",
+                "cullMode": 2,
+                "filter": 3,
+                "metallic": 0,
+                "metallicChannel": 0,
+                "metallicMap": null,
+                "name": "knight_texture",
+                "normalEnabled": false,
+                "normalMap": null,
+                "normalScale": 1,
+                "repeat": true,
+                "roughness": 0.5,
+                "roughnessChannel": 0,
+                "roughnessMap": null,
+                "uv1Scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "meshes": [
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_l/1H_Sword_Offhand",
+                "position": [
+                  0,
+                  0.0170117858797312,
+                  -2.73665845540449e-09
+                ],
+                "rigidBone": "handslot.l",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 359,
+                      "1": 359,
+                      "2": 1436,
+                      "4": 359,
+                      "12": 900
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 300,
+                    "vertices": 359
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_l/Badge_Shield",
+                "position": [
+                  0,
+                  0.0170117858797312,
+                  0.155885338783264
+                ],
+                "rigidBone": "handslot.l",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 285,
+                      "1": 285,
+                      "2": 1140,
+                      "4": 285,
+                      "12": 786
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 262,
+                    "vertices": 285
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_l/Rectangle_Shield",
+                "position": [
+                  0,
+                  0.0170117858797312,
+                  0.155885338783264
+                ],
+                "rigidBone": "handslot.l",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 286,
+                      "1": 286,
+                      "2": 1144,
+                      "4": 286,
+                      "12": 786
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 262,
+                    "vertices": 286
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_l/Round_Shield",
+                "position": [
+                  0,
+                  0.0170117858797312,
+                  0.155885338783264
+                ],
+                "rigidBone": "handslot.l",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 322,
+                      "1": 322,
+                      "2": 1288,
+                      "4": 322,
+                      "12": 852
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 284,
+                    "vertices": 322
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_l/Spike_Shield",
+                "position": [
+                  0,
+                  0.0170117858797312,
+                  0.155885338783264
+                ],
+                "rigidBone": "handslot.l",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 592,
+                      "1": 592,
+                      "2": 2368,
+                      "4": 592,
+                      "12": 1260
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 420,
+                    "vertices": 592
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_r/1H_Sword",
+                "position": [
+                  0,
+                  0.0333093069493771,
+                  -1.20715469620336e-07
+                ],
+                "rigidBone": "handslot.r",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 359,
+                      "1": 359,
+                      "2": 1436,
+                      "4": 359,
+                      "12": 900
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 300,
+                    "vertices": 359
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/handslot_r/2H_Sword",
+                "position": [
+                  0,
+                  0.0333093069493771,
+                  -1.20715469620336e-07
+                ],
+                "rigidBone": "handslot.r",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 545,
+                      "1": 545,
+                      "2": 2180,
+                      "4": 545,
+                      "12": 1236
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 412,
+                    "vertices": 545
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/head/Knight_Helmet",
+                "position": [
+                  4.76837158203125e-07,
+                  -0.0255343280732632,
+                  -1.08542309362747e-07
+                ],
+                "rigidBone": "head",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 504,
+                      "1": 504,
+                      "2": 2016,
+                      "4": 504,
+                      "12": 1440
+                    },
+                    "formatFlags": 34359742487,
+                    "material": "knight_texture",
+                    "triangles": 480,
+                    "vertices": 504
+                  }
+                ],
+                "visibleByDefaultInExperiment": false
+              },
+              {
+                "binds": 0,
+                "path": "Rig/Skeleton3D/chest/Knight_Cape",
+                "position": [
+                  1.99890456845e-21,
+                  0.243262365460396,
+                  -1.40660404213122e-07
+                ],
+                "rigidBone": "chest",
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 56,
+                      "1": 56,
+                      "2": 224,
+                      "4": 56,
+                      "12": 252
+                    },
+                    "formatFlags": 34896613399,
+                    "material": "knight_texture",
+                    "triangles": 84,
+                    "vertices": 56
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_ArmLeft",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 486,
+                      "1": 486,
+                      "2": 1944,
+                      "4": 486,
+                      "10": 1944,
+                      "11": 1944,
+                      "12": 1782
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 594,
+                    "vertices": 486
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_ArmRight",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 486,
+                      "1": 486,
+                      "2": 1944,
+                      "4": 486,
+                      "10": 1944,
+                      "11": 1944,
+                      "12": 1782
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 594,
+                    "vertices": 486
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_Body",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 1141,
+                      "1": 1141,
+                      "2": 4564,
+                      "4": 1141,
+                      "10": 4564,
+                      "11": 4564,
+                      "12": 3156
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 1052,
+                    "vertices": 1141
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_Head",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 727,
+                      "1": 727,
+                      "2": 2908,
+                      "4": 727,
+                      "10": 2908,
+                      "11": 2908,
+                      "12": 2868
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 956,
+                    "vertices": 727
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_LegLeft",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 438,
+                      "1": 438,
+                      "2": 1752,
+                      "4": 438,
+                      "10": 1752,
+                      "11": 1752,
+                      "12": 1428
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 476,
+                    "vertices": 438
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              },
+              {
+                "binds": 41,
+                "path": "Rig/Skeleton3D/Knight_LegRight",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "surfaces": [
+                  {
+                    "arrayLengthsBySlot": {
+                      "0": 438,
+                      "1": 438,
+                      "2": 1752,
+                      "4": 438,
+                      "10": 1752,
+                      "11": 1752,
+                      "12": 1428
+                    },
+                    "formatFlags": 34359745559,
+                    "material": "knight_texture",
+                    "triangles": 476,
+                    "vertices": 438
+                  }
+                ],
+                "visibleByDefaultInExperiment": true
+              }
+            ]
+          },
+          "rest": {
+            "cape": {
+              "attachmentOrigin": [
+                0,
+                0.972628891468048,
+                0
+              ],
+              "bone": "chest",
+              "localPosition": [
+                1.99890456845e-21,
+                0.243262365460396,
+                -1.40660404213122e-07
+              ],
+              "node": "Rig/Skeleton3D/chest/Knight_Cape"
+            },
+            "joints": {
+              "chest": [
+                0,
+                0.972628891468048,
+                0
+              ],
+              "foot.l": [
+                0.170945033431053,
+                0.145237118005753,
+                -0.0185859091579914
+              ],
+              "foot.r": [
+                -0.170945033431053,
+                0.145237118005753,
+                -0.0185859091579914
+              ],
+              "hand.l": [
+                0.78700715303421,
+                1.10676109790802,
+                -6.80418111187464e-07
+              ],
+              "hand.r": [
+                -0.7870072722435,
+                1.10676109790802,
+                -7.24378764971334e-07
+              ],
+              "hips": [
+                0,
+                0.405663430690765,
+                0
+              ],
+              "root": [
+                0,
+                0,
+                0
+              ]
+            },
+            "max": [
+              0.971252918243408,
+              2.31450796127319,
+              0.531793653964996
+            ],
+            "min": [
+              -0.971253097057343,
+              -2.68748190137558e-05,
+              -0.485230654478073
+            ],
+            "seconds": 0
+          }
+        }
+      },
+      "seconds": 0,
+      "view": {
+        "distance": "gameplay",
+        "fixture": "knight",
+        "lighting": "neutral"
+      }
+    },
+    "startup": {
+      "initMs": 1175,
+      "inventory": {
+        "bones": [
+          {
+            "name": "root",
+            "parent": -1,
+            "restOrigin": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "name": "hips",
+            "parent": 0,
+            "restOrigin": [
+              0,
+              0.405663430690765,
+              0
+            ]
+          },
+          {
+            "name": "spine",
+            "parent": 1,
+            "restOrigin": [
+              0,
+              0.191977500915527,
+              0
+            ]
+          },
+          {
+            "name": "chest",
+            "parent": 2,
+            "restOrigin": [
+              0,
+              0.374987959861755,
+              0
+            ]
+          },
+          {
+            "name": "upperarm.l",
+            "parent": 3,
+            "restOrigin": [
+              0.212007373571396,
+              0.134132146835327,
+              8.40246201505579e-08
+            ]
+          },
+          {
+            "name": "lowerarm.l",
+            "parent": 4,
+            "restOrigin": [
+              -3.21966497907056e-09,
+              0.24189729988575,
+              -1.19405612508672e-07
+            ]
+          },
+          {
+            "name": "wrist.l",
+            "parent": 5,
+            "restOrigin": [
+              8.71929195511711e-09,
+              0.260043829679489,
+              -1.50195175740997e-10
+            ]
+          },
+          {
+            "name": "hand.l",
+            "parent": 6,
+            "restOrigin": [
+              9.08162434143378e-13,
+              0.0738258361816406,
+              2.22044604925031e-16
+            ]
+          },
+          {
+            "name": "handslot.l",
+            "parent": 7,
+            "restOrigin": [
+              8.34814883887702e-10,
+              0.096125066280365,
+              -0.0575001239776611
+            ]
+          },
+          {
+            "name": "upperarm.r",
+            "parent": 3,
+            "restOrigin": [
+              -0.212007373571396,
+              0.134132146835327,
+              8.40246201505579e-08
+            ]
+          },
+          {
+            "name": "lowerarm.r",
+            "parent": 9,
+            "restOrigin": [
+              -7.12185657669728e-11,
+              0.241897329688072,
+              -1.19405612508672e-07
+            ]
+          },
+          {
+            "name": "wrist.r",
+            "parent": 10,
+            "restOrigin": [
+              -8.71838334859376e-09,
+              0.260043829679489,
+              -1.50195175740997e-10
+            ]
+          },
+          {
+            "name": "hand.r",
+            "parent": 11,
+            "restOrigin": [
+              1.33226762955019e-15,
+              0.0738258361816406,
+              2.22044604925031e-16
+            ]
+          },
+          {
+            "name": "handslot.r",
+            "parent": 12,
+            "restOrigin": [
+              -8.34814883887702e-10,
+              0.096125066280365,
+              -0.0575001239776611
+            ]
+          },
+          {
+            "name": "head",
+            "parent": 3,
+            "restOrigin": [
+              0,
+              0.268796563148499,
+              0
+            ]
+          },
+          {
+            "name": "upperleg.l",
+            "parent": 1,
+            "restOrigin": [
+              0.170945063233376,
+              0.113587260246277,
+              1.39232723128657e-08
+            ]
+          },
+          {
+            "name": "lowerleg.l",
+            "parent": 15,
+            "restOrigin": [
+              3.57981821963449e-09,
+              0.227077499032021,
+              -6.13985973174636e-09
+            ]
+          },
+          {
+            "name": "foot.l",
+            "parent": 16,
+            "restOrigin": [
+              1.83222298444363e-10,
+              0.1494370251894,
+              9.66536628510539e-10
+            ]
+          },
+          {
+            "name": "toes.l",
+            "parent": 17,
+            "restOrigin": [
+              -2.13059653253467e-10,
+              0.165650025010109,
+              5.17173504022139e-09
+            ]
+          },
+          {
+            "name": "upperleg.r",
+            "parent": 1,
+            "restOrigin": [
+              -0.170945063233376,
+              0.113587260246277,
+              1.39232723128657e-08
+            ]
+          },
+          {
+            "name": "lowerleg.r",
+            "parent": 19,
+            "restOrigin": [
+              -3.57981821963449e-09,
+              0.227077499032021,
+              -6.13985973174636e-09
+            ]
+          },
+          {
+            "name": "foot.r",
+            "parent": 20,
+            "restOrigin": [
+              -1.83221021687885e-10,
+              0.1494370251894,
+              9.66541513491848e-10
+            ]
+          },
+          {
+            "name": "toes.r",
+            "parent": 21,
+            "restOrigin": [
+              2.13057682607598e-10,
+              0.165650025010109,
+              5.17173948111349e-09
+            ]
+          },
+          {
+            "name": "kneeIK.l",
+            "parent": 0,
+            "restOrigin": [
+              0.170944914221764,
+              0.292310267686844,
+              0.575812458992004
+            ]
+          },
+          {
+            "name": "control-toe-roll.l",
+            "parent": 0,
+            "restOrigin": [
+              0.170944973826408,
+              0.0259902626276016,
+              0.245789378881454
+            ]
+          },
+          {
+            "name": "control-heel-roll.l",
+            "parent": 24,
+            "restOrigin": [
+              1.94581097900937e-08,
+              0.36283266544342,
+              -2.42861286636753e-15
+            ]
+          },
+          {
+            "name": "control-foot-roll.l",
+            "parent": 25,
+            "restOrigin": [
+              -1.114821657211e-08,
+              0.213436141610146,
+              -2.50941980953559e-15
+            ]
+          },
+          {
+            "name": "heelIK.l",
+            "parent": 26,
+            "restOrigin": [
+              8.58988169483155e-09,
+              0.16565003991127,
+              -5.09136555137957e-09
+            ]
+          },
+          {
+            "name": "IK-foot.l",
+            "parent": 26,
+            "restOrigin": [
+              8.58988169483155e-09,
+              0.16565003991127,
+              -5.09136555137957e-09
+            ]
+          },
+          {
+            "name": "IK-toe.l",
+            "parent": 25,
+            "restOrigin": [
+              -4.55694904033521e-09,
+              -7.95029209132991e-10,
+              -1.86264514923096e-09
+            ]
+          },
+          {
+            "name": "kneeIK.r",
+            "parent": 0,
+            "restOrigin": [
+              -0.170945182442665,
+              0.292310267686844,
+              0.575812339782715
+            ]
+          },
+          {
+            "name": "control-toe-roll.r",
+            "parent": 0,
+            "restOrigin": [
+              -0.170945093035698,
+              0.0259902626276016,
+              0.245789289474487
+            ]
+          },
+          {
+            "name": "control-heel-roll.r",
+            "parent": 31,
+            "restOrigin": [
+              1.945810623738e-08,
+              0.36283266544342,
+              2.42861286636753e-15
+            ]
+          },
+          {
+            "name": "control-foot-roll.r",
+            "parent": 32,
+            "restOrigin": [
+              3.75294151311323e-09,
+              0.213436141610146,
+              0
+            ]
+          },
+          {
+            "name": "heelIK.r",
+            "parent": 33,
+            "restOrigin": [
+              -6.31127505812401e-09,
+              0.16565003991127,
+              1.36608235834501e-09
+            ]
+          },
+          {
+            "name": "IK-foot.r",
+            "parent": 33,
+            "restOrigin": [
+              -2.12124362519717e-08,
+              0.16565003991127,
+              1.36607658518528e-09
+            ]
+          },
+          {
+            "name": "IK-toe.r",
+            "parent": 32,
+            "restOrigin": [
+              -4.55694548762153e-09,
+              7.95036203538046e-10,
+              -1.86264514923096e-09
+            ]
+          },
+          {
+            "name": "elbowIK.l",
+            "parent": 0,
+            "restOrigin": [
+              0.453507483005524,
+              1.10676109790802,
+              -0.588859379291534
+            ]
+          },
+          {
+            "name": "handIK.l",
+            "parent": 0,
+            "restOrigin": [
+              0.713181495666504,
+              1.10676109790802,
+              2.54914141351037e-07
+            ]
+          },
+          {
+            "name": "elbowIK.r",
+            "parent": 0,
+            "restOrigin": [
+              -0.4535071849823,
+              1.10676109790802,
+              -0.588859617710114
+            ]
+          },
+          {
+            "name": "handIK.r",
+            "parent": 0,
+            "restOrigin": [
+              -0.713181555271149,
+              1.10676109790802,
+              -8.51573105364878e-08
+            ]
+          }
+        ],
+        "clips": [
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 718,
+            "name": "1H_Melee_Attack_Chop",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 713,
+            "name": "1H_Melee_Attack_Slice_Diagonal",
+            "nativeLoop": 0,
+            "seconds": 1,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 626,
+            "name": "1H_Melee_Attack_Slice_Horizontal",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1156,
+            "name": "1H_Melee_Attack_Stab",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 547,
+            "name": "1H_Ranged_Aiming",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 803,
+            "name": "1H_Ranged_Reload",
+            "nativeLoop": 0,
+            "seconds": 1.16666662693024,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 845,
+            "name": "1H_Ranged_Shoot",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 821,
+            "name": "1H_Ranged_Shooting",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1333,
+            "name": "2H_Melee_Attack_Chop",
+            "nativeLoop": 0,
+            "seconds": 1.63333332538605,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 759,
+            "name": "2H_Melee_Attack_Slice",
+            "nativeLoop": 0,
+            "seconds": 1.10000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1798,
+            "name": "2H_Melee_Attack_Spin",
+            "nativeLoop": 0,
+            "seconds": 2.40000009536743,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 367,
+            "name": "2H_Melee_Attack_Spinning",
+            "nativeLoop": 0,
+            "seconds": 0.666666686534882,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1290,
+            "name": "2H_Melee_Attack_Stab",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 604,
+            "name": "2H_Melee_Idle",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 858,
+            "name": "2H_Ranged_Aiming",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 609,
+            "name": "2H_Ranged_Reload",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 671,
+            "name": "2H_Ranged_Shoot",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 693,
+            "name": "2H_Ranged_Shooting",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 640,
+            "name": "Block",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 708,
+            "name": "Block_Attack",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 628,
+            "name": "Block_Hit",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 521,
+            "name": "Blocking",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1100,
+            "name": "Cheer",
+            "nativeLoop": 0,
+            "seconds": 1.66666662693024,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 612,
+            "name": "Death_A",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Death_A_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1799,
+            "name": "Death_B",
+            "nativeLoop": 0,
+            "seconds": 2.63333344459534,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Death_B_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 13,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 322,
+            "name": "Dodge_Backward",
+            "nativeLoop": 0,
+            "seconds": 0.400000005960464,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 13,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 352,
+            "name": "Dodge_Forward",
+            "nativeLoop": 0,
+            "seconds": 0.400000005960464,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 13,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 347,
+            "name": "Dodge_Left",
+            "nativeLoop": 0,
+            "seconds": 0.400000005960464,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 13,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 349,
+            "name": "Dodge_Right",
+            "nativeLoop": 0,
+            "seconds": 0.400000005960464,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1006,
+            "name": "Dualwield_Melee_Attack_Chop",
+            "nativeLoop": 0,
+            "seconds": 1.26666665077209,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 921,
+            "name": "Dualwield_Melee_Attack_Slice",
+            "nativeLoop": 0,
+            "seconds": 1.16666662693024,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1191,
+            "name": "Dualwield_Melee_Attack_Stab",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 457,
+            "name": "Hit_A",
+            "nativeLoop": 0,
+            "seconds": 0.666666686534882,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 621,
+            "name": "Hit_B",
+            "nativeLoop": 0,
+            "seconds": 0.866666674613953,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 505,
+            "name": "Idle",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 875,
+            "name": "Interact",
+            "nativeLoop": 0,
+            "seconds": 1.29999995231628,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1422,
+            "name": "Jump_Full_Long",
+            "nativeLoop": 0,
+            "seconds": 2.33333325386047,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 771,
+            "name": "Jump_Full_Short",
+            "nativeLoop": 0,
+            "seconds": 1.16666662693024,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 691,
+            "name": "Jump_Idle",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 481,
+            "name": "Jump_Land",
+            "nativeLoop": 0,
+            "seconds": 0.666666686534882,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 371,
+            "name": "Jump_Start",
+            "nativeLoop": 0,
+            "seconds": 0.600000023841858,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 3077,
+            "name": "Lie_Down",
+            "nativeLoop": 0,
+            "seconds": 3,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 447,
+            "name": "Lie_Idle",
+            "nativeLoop": 0,
+            "seconds": 2.66666674613953,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Lie_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 2829,
+            "name": "Lie_StandUp",
+            "nativeLoop": 0,
+            "seconds": 2.33333325386047,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 903,
+            "name": "PickUp",
+            "nativeLoop": 0,
+            "seconds": 1.29999995231628,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 18,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 764,
+            "name": "Running_A",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 985,
+            "name": "Running_B",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 762,
+            "name": "Running_Strafe_Left",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 762,
+            "name": "Running_Strafe_Right",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 819,
+            "name": "Sit_Chair_Down",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 687,
+            "name": "Sit_Chair_Idle",
+            "nativeLoop": 0,
+            "seconds": 3.59999990463257,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Sit_Chair_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 969,
+            "name": "Sit_Chair_StandUp",
+            "nativeLoop": 0,
+            "seconds": 0.800000011920929,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 759,
+            "name": "Sit_Floor_Down",
+            "nativeLoop": 0,
+            "seconds": 1,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 851,
+            "name": "Sit_Floor_Idle",
+            "nativeLoop": 0,
+            "seconds": 4,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Sit_Floor_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1330,
+            "name": "Sit_Floor_StandUp",
+            "nativeLoop": 0,
+            "seconds": 1.13333332538605,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1505,
+            "name": "Spellcast_Long",
+            "nativeLoop": 0,
+            "seconds": 2.53333330154419,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1286,
+            "name": "Spellcast_Raise",
+            "nativeLoop": 0,
+            "seconds": 2.09999990463257,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 678,
+            "name": "Spellcast_Shoot",
+            "nativeLoop": 0,
+            "seconds": 0.933333337306976,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 380,
+            "name": "Spellcasting",
+            "nativeLoop": 0,
+            "seconds": 0.666666686534882,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "T-Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1294,
+            "name": "Throw",
+            "nativeLoop": 0,
+            "seconds": 1.36666667461395,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 505,
+            "name": "Unarmed_Idle",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 817,
+            "name": "Unarmed_Melee_Attack_Kick",
+            "nativeLoop": 0,
+            "seconds": 0.933333337306976,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1078,
+            "name": "Unarmed_Melee_Attack_Punch_A",
+            "nativeLoop": 0,
+            "seconds": 1.46666669845581,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1377,
+            "name": "Unarmed_Melee_Attack_Punch_B",
+            "nativeLoop": 0,
+            "seconds": 1.66666662693024,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 57,
+            "name": "Unarmed_Pose",
+            "nativeLoop": 0,
+            "seconds": 0.001,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 795,
+            "name": "Use_Item",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 858,
+            "name": "Walking_A",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 861,
+            "name": "Walking_B",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 863,
+            "name": "Walking_Backwards",
+            "nativeLoop": 0,
+            "seconds": 1.06666672229767,
+            "tracks": 57
+          },
+          {
+            "firstTrack": {
+              "keys": 1,
+              "path": "Rig/Skeleton3D:root",
+              "type": 1
+            },
+            "keys": 1184,
+            "name": "Walking_C",
+            "nativeLoop": 0,
+            "seconds": 1.60000002384186,
+            "tracks": 57
+          }
+        ],
+        "controls": {
+          "descendants": 9,
+          "materials": {
+            "ExposedWood": {
+              "albedo": "90613cff",
+              "albedoMap": null,
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 0,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 0,
+              "metallicMap": null,
+              "name": "ExposedWood",
+              "normalEnabled": false,
+              "normalMap": null,
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 0.699999988079071,
+              "roughnessChannel": 0,
+              "roughnessMap": null,
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "MossTintedKnittedFleece": {
+              "albedo": "b3dea6ff",
+              "albedoMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_diff_1k.jpg"
+              },
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 0,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 2,
+              "metallicMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_arm_1k.jpg"
+              },
+              "name": "MossTintedKnittedFleece",
+              "normalEnabled": true,
+              "normalMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_nor_gl_1k.jpg"
+              },
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 1,
+              "roughnessChannel": 1,
+              "roughnessMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_arm_1k.jpg"
+              },
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "NaturalKnittedFleece": {
+              "albedo": "ffffffff",
+              "albedoMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_diff_1k.jpg"
+              },
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 0,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 2,
+              "metallicMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_arm_1k.jpg"
+              },
+              "name": "NaturalKnittedFleece",
+              "normalEnabled": true,
+              "normalMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_nor_gl_1k.jpg"
+              },
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 1,
+              "roughnessChannel": 1,
+              "roughnessMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1040
+                ],
+                "imageFormat": 4,
+                "mipmaps": true,
+                "path": "res://controls_knitted_fleece_arm_1k.jpg"
+              },
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "SageFoliage": {
+              "albedo": "65a265ff",
+              "albedoMap": null,
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 0,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 0,
+              "metallicMap": null,
+              "name": "SageFoliage",
+              "normalEnabled": false,
+              "normalMap": null,
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 0.860000014305115,
+              "roughnessChannel": 0,
+              "roughnessMap": null,
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "TerracottaPaint": {
+              "albedo": "ca694bff",
+              "albedoMap": null,
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 0,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 0,
+              "metallicMap": null,
+              "name": "TerracottaPaint",
+              "normalEnabled": false,
+              "normalMap": null,
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 0.490000009536743,
+              "roughnessChannel": 0,
+              "roughnessMap": null,
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "meshes": [
+            {
+              "binds": 0,
+              "path": "TextileSwatch/KnitPanel",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 130,
+                    "1": 130,
+                    "2": 520,
+                    "4": 130,
+                    "12": 384
+                  },
+                  "formatFlags": 34896613399,
+                  "material": "NaturalKnittedFleece",
+                  "triangles": 128,
+                  "vertices": 130
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/CurvedKnitGround",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 577,
+                    "1": 577,
+                    "2": 2308,
+                    "4": 577,
+                    "12": 3312
+                  },
+                  "formatFlags": 34896613399,
+                  "material": "MossTintedKnittedFleece",
+                  "triangles": 1104,
+                  "vertices": 577
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/WoodBoard",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 24,
+                    "1": 24,
+                    "2": 96,
+                    "12": 36
+                  },
+                  "formatFlags": 34896613383,
+                  "material": "ExposedWood",
+                  "triangles": 12,
+                  "vertices": 24
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/PaintedFace",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 24,
+                    "1": 24,
+                    "2": 96,
+                    "12": 36
+                  },
+                  "formatFlags": 34896613383,
+                  "material": "TerracottaPaint",
+                  "triangles": 12,
+                  "vertices": 24
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/ExposedGrainLine",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 24,
+                    "1": 24,
+                    "2": 96,
+                    "12": 36
+                  },
+                  "formatFlags": 34896613383,
+                  "material": "ExposedWood",
+                  "triangles": 12,
+                  "vertices": 24
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/LeavesLeft",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 72,
+                    "1": 72,
+                    "2": 288,
+                    "12": 72
+                  },
+                  "formatFlags": 34896613383,
+                  "material": "SageFoliage",
+                  "triangles": 24,
+                  "vertices": 72
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "MiniatureEnvironment/LeavesRight",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 72,
+                    "1": 72,
+                    "2": 288,
+                    "12": 72
+                  },
+                  "formatFlags": 34896613383,
+                  "material": "SageFoliage",
+                  "triangles": 24,
+                  "vertices": 72
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            }
+          ]
+        },
+        "knight": {
+          "descendants": 22,
+          "materials": {
+            "knight_texture": {
+              "albedo": "ffffffff",
+              "albedoMap": {
+                "class": "CompressedTexture2D",
+                "dimensions": [
+                  1024,
+                  1024
+                ],
+                "imageFormat": 5,
+                "mipmaps": true,
+                "path": "res://Knight_knight_texture.png"
+              },
+              "aoEnabled": false,
+              "aoMap": null,
+              "class": "StandardMaterial3D",
+              "cullMode": 2,
+              "filter": 3,
+              "metallic": 0,
+              "metallicChannel": 0,
+              "metallicMap": null,
+              "name": "knight_texture",
+              "normalEnabled": false,
+              "normalMap": null,
+              "normalScale": 1,
+              "repeat": true,
+              "roughness": 0.5,
+              "roughnessChannel": 0,
+              "roughnessMap": null,
+              "uv1Scale": [
+                1,
+                1,
+                1
+              ]
+            }
+          },
+          "meshes": [
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_l/1H_Sword_Offhand",
+              "position": [
+                0,
+                0.0170117858797312,
+                -2.73665845540449e-09
+              ],
+              "rigidBone": "handslot.l",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 359,
+                    "1": 359,
+                    "2": 1436,
+                    "4": 359,
+                    "12": 900
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 300,
+                  "vertices": 359
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_l/Badge_Shield",
+              "position": [
+                0,
+                0.0170117858797312,
+                0.155885338783264
+              ],
+              "rigidBone": "handslot.l",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 285,
+                    "1": 285,
+                    "2": 1140,
+                    "4": 285,
+                    "12": 786
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 262,
+                  "vertices": 285
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_l/Rectangle_Shield",
+              "position": [
+                0,
+                0.0170117858797312,
+                0.155885338783264
+              ],
+              "rigidBone": "handslot.l",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 286,
+                    "1": 286,
+                    "2": 1144,
+                    "4": 286,
+                    "12": 786
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 262,
+                  "vertices": 286
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_l/Round_Shield",
+              "position": [
+                0,
+                0.0170117858797312,
+                0.155885338783264
+              ],
+              "rigidBone": "handslot.l",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 322,
+                    "1": 322,
+                    "2": 1288,
+                    "4": 322,
+                    "12": 852
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 284,
+                  "vertices": 322
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_l/Spike_Shield",
+              "position": [
+                0,
+                0.0170117858797312,
+                0.155885338783264
+              ],
+              "rigidBone": "handslot.l",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 592,
+                    "1": 592,
+                    "2": 2368,
+                    "4": 592,
+                    "12": 1260
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 420,
+                  "vertices": 592
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_r/1H_Sword",
+              "position": [
+                0,
+                0.0333093069493771,
+                -1.20715469620336e-07
+              ],
+              "rigidBone": "handslot.r",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 359,
+                    "1": 359,
+                    "2": 1436,
+                    "4": 359,
+                    "12": 900
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 300,
+                  "vertices": 359
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/handslot_r/2H_Sword",
+              "position": [
+                0,
+                0.0333093069493771,
+                -1.20715469620336e-07
+              ],
+              "rigidBone": "handslot.r",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 545,
+                    "1": 545,
+                    "2": 2180,
+                    "4": 545,
+                    "12": 1236
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 412,
+                  "vertices": 545
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/head/Knight_Helmet",
+              "position": [
+                4.76837158203125e-07,
+                -0.0255343280732632,
+                -1.08542309362747e-07
+              ],
+              "rigidBone": "head",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 504,
+                    "1": 504,
+                    "2": 2016,
+                    "4": 504,
+                    "12": 1440
+                  },
+                  "formatFlags": 34359742487,
+                  "material": "knight_texture",
+                  "triangles": 480,
+                  "vertices": 504
+                }
+              ],
+              "visibleByDefaultInExperiment": false
+            },
+            {
+              "binds": 0,
+              "path": "Rig/Skeleton3D/chest/Knight_Cape",
+              "position": [
+                1.99890456845e-21,
+                0.243262365460396,
+                -1.40660404213122e-07
+              ],
+              "rigidBone": "chest",
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 56,
+                    "1": 56,
+                    "2": 224,
+                    "4": 56,
+                    "12": 252
+                  },
+                  "formatFlags": 34896613399,
+                  "material": "knight_texture",
+                  "triangles": 84,
+                  "vertices": 56
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_ArmLeft",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 486,
+                    "1": 486,
+                    "2": 1944,
+                    "4": 486,
+                    "10": 1944,
+                    "11": 1944,
+                    "12": 1782
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 594,
+                  "vertices": 486
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_ArmRight",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 486,
+                    "1": 486,
+                    "2": 1944,
+                    "4": 486,
+                    "10": 1944,
+                    "11": 1944,
+                    "12": 1782
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 594,
+                  "vertices": 486
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_Body",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 1141,
+                    "1": 1141,
+                    "2": 4564,
+                    "4": 1141,
+                    "10": 4564,
+                    "11": 4564,
+                    "12": 3156
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 1052,
+                  "vertices": 1141
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_Head",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 727,
+                    "1": 727,
+                    "2": 2908,
+                    "4": 727,
+                    "10": 2908,
+                    "11": 2908,
+                    "12": 2868
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 956,
+                  "vertices": 727
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_LegLeft",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 438,
+                    "1": 438,
+                    "2": 1752,
+                    "4": 438,
+                    "10": 1752,
+                    "11": 1752,
+                    "12": 1428
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 476,
+                  "vertices": 438
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            },
+            {
+              "binds": 41,
+              "path": "Rig/Skeleton3D/Knight_LegRight",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "surfaces": [
+                {
+                  "arrayLengthsBySlot": {
+                    "0": 438,
+                    "1": 438,
+                    "2": 1752,
+                    "4": 438,
+                    "10": 1752,
+                    "11": 1752,
+                    "12": 1428
+                  },
+                  "formatFlags": 34359745559,
+                  "material": "knight_texture",
+                  "triangles": 476,
+                  "vertices": 438
+                }
+              ],
+              "visibleByDefaultInExperiment": true
+            }
+          ]
+        },
+        "rest": {
+          "cape": {
+            "attachmentOrigin": [
+              0,
+              0.972628891468048,
+              0
+            ],
+            "bone": "chest",
+            "localPosition": [
+              1.99890456845e-21,
+              0.243262365460396,
+              -1.40660404213122e-07
+            ],
+            "node": "Rig/Skeleton3D/chest/Knight_Cape"
+          },
+          "joints": {
+            "chest": [
+              0,
+              0.972628891468048,
+              0
+            ],
+            "foot.l": [
+              0.170945033431053,
+              0.145237118005753,
+              -0.0185859091579914
+            ],
+            "foot.r": [
+              -0.170945033431053,
+              0.145237118005753,
+              -0.0185859091579914
+            ],
+            "hand.l": [
+              0.78700715303421,
+              1.10676109790802,
+              -6.80418111187464e-07
+            ],
+            "hand.r": [
+              -0.7870072722435,
+              1.10676109790802,
+              -7.24378764971334e-07
+            ],
+            "hips": [
+              0,
+              0.405663430690765,
+              0
+            ],
+            "root": [
+              0,
+              0,
+              0
+            ]
+          },
+          "max": [
+            0.971252918243408,
+            2.31450796127319,
+            0.531793653964996
+          ],
+          "min": [
+            -0.971253097057343,
+            -2.68748190137558e-05,
+            -0.485230654478073
+          ],
+          "seconds": 0
+        }
+      }
+    },
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      375,
+      547
+    ],
+    "dpr": 2,
+    "render": [
+      375,
+      547
+    ],
+    "crossOriginIsolated": false,
+    "clock": {
+      "navigationStart": 0,
+      "engineStartCalled": 57.90000000002328,
+      "wasmResponse": 95.5,
+      "engineInitialized": 934.1000000000349,
+      "sceneReady": 2685.5,
+      "firstCompleteFrame": 2911.600000000035,
+      "engineStartResolved": 2927.3000000000466,
+      "paintOpportunity": 3288.3000000000466,
+      "controlsEnabled": 3288.4000000000233
+    },
+    "resourceTimings": [
+      {
+        "file": "HTML",
+        "startMs": 0,
+        "responseEndMs": 6.600000000034925,
+        "transferBytes": 8570,
+        "encodedBodyBytes": 8270,
+        "decodedBodyBytes": 8270
+      },
+      {
+        "file": "index.js",
+        "startMs": 27.600000000034925,
+        "responseEndMs": 40.20000000001164,
+        "transferBytes": 280115,
+        "encodedBodyBytes": 279815,
+        "decodedBodyBytes": 279815
+      },
+      {
+        "file": "index.wasm",
+        "startMs": 58.600000000034925,
+        "responseEndMs": 647.3000000000466,
+        "transferBytes": 39515054,
+        "encodedBodyBytes": 39514754,
+        "decodedBodyBytes": 39514754
+      },
+      {
+        "file": "index.pck",
+        "startMs": 59,
+        "responseEndMs": 303.30000000004657,
+        "transferBytes": 8390416,
+        "encodedBodyBytes": 8390116,
+        "decodedBodyBytes": 8390116
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "light": "neutral",
+      "mode": "normal-off",
+      "before": "66918f3b6e7329c36f2f1ffdd334d821a3382f05d40ab0244e447f53af6c8247",
+      "changed": "f0e065eeb39d0f38b0e7cc26b66e647035594365763e192cffa4ff6f5d5b72db",
+      "restored": "66918f3b6e7329c36f2f1ffdd334d821a3382f05d40ab0244e447f53af6c8247",
+      "restoresBaseline": true,
+      "pixelDelta": {
+        "pixels": 110355,
+        "channelMeans": [
+          0.4746953015268905,
+          0.452439853201033,
+          0.4229260115083141
+        ],
+        "mean": 0.45002038874541256
+      }
+    },
+    {
+      "light": "neutral",
+      "mode": "roughness-075",
+      "before": "66918f3b6e7329c36f2f1ffdd334d821a3382f05d40ab0244e447f53af6c8247",
+      "changed": "cd6ad52152ea9892da0ba166ad37abaed35477463b12708281306dbbe4300b4e",
+      "restored": "66918f3b6e7329c36f2f1ffdd334d821a3382f05d40ab0244e447f53af6c8247",
+      "restoresBaseline": true,
+      "pixelDelta": {
+        "pixels": 110355,
+        "channelMeans": [
+          1.0826242580762087,
+          1.186099406460967,
+          1.3660006343165239
+        ],
+        "mean": 1.2115747662845664
+      }
+    },
+    {
+      "light": "dusk",
+      "mode": "normal-off",
+      "before": "7eabe60788115415c02a4522d94c76dd58c646ebf171e3bd8d4ac7a36fddb062",
+      "changed": "9b999789e906d6452e22225736a520bbed0417639131631e52a5bd459b490854",
+      "restored": "7eabe60788115415c02a4522d94c76dd58c646ebf171e3bd8d4ac7a36fddb062",
+      "restoresBaseline": true,
+      "pixelDelta": {
+        "pixels": 110355,
+        "channelMeans": [
+          0.4164378596348149,
+          0.2883874767794844,
+          0.17300530107380727
+        ],
+        "mean": 0.2926102124960355
+      }
+    },
+    {
+      "light": "dusk",
+      "mode": "roughness-075",
+      "before": "7eabe60788115415c02a4522d94c76dd58c646ebf171e3bd8d4ac7a36fddb062",
+      "changed": "f57aa486cb77d581dda784fc028f8eea520eeced899a218b600a46e54b9b8d00",
+      "restored": "7eabe60788115415c02a4522d94c76dd58c646ebf171e3bd8d4ac7a36fddb062",
+      "restoresBaseline": true,
+      "pixelDelta": {
+        "pixels": 110355,
+        "channelMeans": [
+          1.2200897104798152,
+          0.960898917131077,
+          0.7056499478954283
+        ],
+        "mean": 0.9622128585021068
+      }
+    }
+  ],
+  "wallS": 15.341575797000019
+}

@@ -1,0 +1,167 @@
+Verified d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0  web_nothreads_release.zip
+Verified cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d  fixture-manifest.json
+Verified 60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168  Knight.glb
+Verified 02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290  controls.glb
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (2 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  33% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (2 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | controls.glb[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | Knight.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (2 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparing scenes for reload (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analyzing scene [empty][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparation done.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | controls.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  33% ] [90m[1mreimport[22m | Knight.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  66% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (2 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+Godot --import: 4.748 s
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/controls.glb-e35ff2152280d9e5eae891c5579e5b11.scn[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://controls.glb.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/controls_knitted_fleece_arm_1k.jpg-e8b9eab21fe67e67f8fbab127c9961ab.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://controls_knitted_fleece_arm_1k.jpg.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/controls_knitted_fleece_diff_1k.jpg-1c03589a8a0e55f7d6b38b2c8f1c15c4.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://controls_knitted_fleece_diff_1k.jpg.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/controls_knitted_fleece_nor_gl_1k.jpg-bc7993452fc32b2319a965d39a7f7d97.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://controls_knitted_fleece_nor_gl_1k.jpg.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://evidence.gdc[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://fixture-manifest.json[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://fixture.gdc[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-e82d42156e68c6c2a43f8278616ae7f8-fixture.scn[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Knight.glb-b316cf4ccd080943acd7d6e76ac51f75.scn[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://Knight.glb.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/Knight_knight_texture.png-81e98f9f6decd7b44ed1d80508eed6ac.ctex[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://Knight_knight_texture.png.import[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://evidence.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://fixture.gd.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://fixture.tscn.remap[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m
+Godot --export-release: 3.337 s
+{
+  "build": "P3-03D-a5d8fc59b951",
+  "sourceCommit": "a5d8fc59b951e558b350ff2af663a22574ea332a",
+  "fixtureCommit": "1a3a9a92db4bc9c7dc23f1d50249072e2e56e32f",
+  "fixtureManifestSha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d",
+  "editor": "4.7.2.stable.official.ed1daf0bf",
+  "template": {
+    "file": "web_nothreads_release.zip",
+    "version": "4.7.2.stable",
+    "sha256": "d3ee2f08cef0cf3cf6678a6355a92a8db48ccdd35cbd2e8bfd5f0e8a0b4032a0"
+  },
+  "renderer": "gl_compatibility",
+  "backend": "WebGL2",
+  "threads": false,
+  "files": {
+    "ASSET-NOTICES.txt": {
+      "bytes": 495,
+      "sha256": "be1a4250c6617f360a2af2e211b6a3e393e73541def386b00dbcd130e1c521d9"
+    },
+    "GODOT-LICENSE.txt": {
+      "bytes": 1149,
+      "sha256": "b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80"
+    },
+    "GODOT-THIRD-PARTY-NOTICES.txt": {
+      "bytes": 100108,
+      "sha256": "cb1980c88089573bcacd7221d777c689bb8bbd778799f24c27fca0fe5f774d6d"
+    },
+    "KAYKIT-LICENSE.txt": {
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    "fixture-manifest.json": {
+      "bytes": 17844,
+      "sha256": "cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d"
+    },
+    "index.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "index.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "index.html": {
+      "bytes": 8270,
+      "sha256": "fed587108e03474499f4504b4dd10c1950c3fa3b6468bef66814c53e196cb32d"
+    },
+    "index.js": {
+      "bytes": 279815,
+      "sha256": "33c94cb3175f3333b82e2a3be5e8e86f77986f0aa2042b1631f6367a4e5bb6ba"
+    },
+    "index.pck": {
+      "bytes": 8390116,
+      "sha256": "c4f39f4746008de8f00982f8ebbb75673461984ab06cc8bbf37511922b72e31f"
+    },
+    "index.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "index.wasm": {
+      "bytes": 39514754,
+      "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
+    }
+  }
+}
+
+real	0m8.240s
+user	0m6.901s
+sys	0m1.821s

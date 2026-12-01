@@ -1,0 +1,387 @@
+{
+  "mode": "touch",
+  "console": [
+    {
+      "level": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "level": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "level": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "level": "log",
+      "text": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+    },
+    {
+      "level": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "level": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    }
+  ],
+  "errors": [],
+  "requests": [
+    [
+      200,
+      "http://127.0.0.1:8766/"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/index.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/index.wasm"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/index.pck"
+    ],
+    [
+      200,
+      "blob:http://127.0.0.1:8766/c84f668f-4b5b-4444-93c9-96ca7fdd5e50"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/"
+    ],
+    [
+      304,
+      "http://127.0.0.1:8766/index.js"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/index.wasm"
+    ],
+    [
+      200,
+      "http://127.0.0.1:8766/index.pck"
+    ],
+    [
+      200,
+      "blob:http://127.0.0.1:8766/981d850b-38a8-44a2-a07c-c16bf587f571"
+    ]
+  ],
+  "browser": "156.0.8078.79",
+  "context": "Headless Chromium, SwiftShader, mobile/touch emulation",
+  "initial": {
+    "build": "P3-03D-2731ffb5ac47",
+    "state": {
+      "ambientEnergy": 0.280000001192093,
+      "clip": "Idle",
+      "directionalEnergy": 1,
+      "id": "ready",
+      "playing": true,
+      "result": {
+        "initMs": 1274
+      },
+      "seconds": 0.1433,
+      "view": {
+        "distance": "gameplay",
+        "fixture": "knight",
+        "lighting": "neutral"
+      }
+    },
+    "startup": {
+      "initMs": 1274
+    },
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      375,
+      547
+    ],
+    "dpr": 2,
+    "render": [
+      375,
+      547
+    ],
+    "crossOriginIsolated": false,
+    "clock": {
+      "navigationStart": 0,
+      "engineStartCalled": 209.59999999997672,
+      "wasmResponse": 225.40000000002328,
+      "engineInitialized": 1278.9000000000233,
+      "sceneReady": 2576.1999999999534,
+      "firstCompleteFrame": 2867.9000000000233,
+      "engineStartResolved": 2885,
+      "paintOpportunity": 2933.0999999999767,
+      "controlsEnabled": 2933.4000000000233
+    },
+    "resourceTimings": [
+      {
+        "file": "HTML",
+        "startMs": 0,
+        "responseEndMs": 9,
+        "transferBytes": 8570,
+        "encodedBodyBytes": 8270,
+        "decodedBodyBytes": 8270
+      },
+      {
+        "file": "index.js",
+        "startMs": 161.69999999995343,
+        "responseEndMs": 185.29999999993015,
+        "transferBytes": 280115,
+        "encodedBodyBytes": 279815,
+        "decodedBodyBytes": 279815
+      },
+      {
+        "file": "index.wasm",
+        "startMs": 210.29999999993015,
+        "responseEndMs": 1091.0999999999767,
+        "transferBytes": 39515054,
+        "encodedBodyBytes": 39514754,
+        "decodedBodyBytes": 39514754
+      },
+      {
+        "file": "index.pck",
+        "startMs": 210.69999999995343,
+        "responseEndMs": 917.4000000000233,
+        "transferBytes": 8937360,
+        "encodedBodyBytes": 8937060,
+        "decodedBodyBytes": 8937060
+      }
+    ]
+  },
+  "tapped": {
+    "build": "P3-03D-2731ffb5ac47",
+    "state": {
+      "ambientEnergy": 0.28999999165535,
+      "clip": "Idle",
+      "directionalEnergy": 0.629999995231628,
+      "id": 1,
+      "playing": true,
+      "result": {},
+      "seconds": 0.916666666666667,
+      "view": {
+        "distance": "gameplay",
+        "fixture": "knight",
+        "lighting": "dusk"
+      }
+    },
+    "startup": {
+      "initMs": 1274
+    },
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      375,
+      547
+    ],
+    "dpr": 2,
+    "render": [
+      375,
+      547
+    ],
+    "crossOriginIsolated": false,
+    "clock": {
+      "navigationStart": 0,
+      "engineStartCalled": 209.59999999997672,
+      "wasmResponse": 225.40000000002328,
+      "engineInitialized": 1278.9000000000233,
+      "sceneReady": 2576.1999999999534,
+      "firstCompleteFrame": 2867.9000000000233,
+      "engineStartResolved": 2885,
+      "paintOpportunity": 2933.0999999999767,
+      "controlsEnabled": 2933.4000000000233,
+      "firstTrustedInput": 3686.9000000000233,
+      "firstTrustedControlFrame": 3760.29999999993
+    },
+    "resourceTimings": [
+      {
+        "file": "HTML",
+        "startMs": 0,
+        "responseEndMs": 9,
+        "transferBytes": 8570,
+        "encodedBodyBytes": 8270,
+        "decodedBodyBytes": 8270
+      },
+      {
+        "file": "index.js",
+        "startMs": 161.69999999995343,
+        "responseEndMs": 185.29999999993015,
+        "transferBytes": 280115,
+        "encodedBodyBytes": 279815,
+        "decodedBodyBytes": 279815
+      },
+      {
+        "file": "index.wasm",
+        "startMs": 210.29999999993015,
+        "responseEndMs": 1091.0999999999767,
+        "transferBytes": 39515054,
+        "encodedBodyBytes": 39514754,
+        "decodedBodyBytes": 39514754
+      },
+      {
+        "file": "index.pck",
+        "startMs": 210.69999999995343,
+        "responseEndMs": 917.4000000000233,
+        "transferBytes": 8937360,
+        "encodedBodyBytes": 8937060,
+        "decodedBodyBytes": 8937060
+      }
+    ]
+  },
+  "controlsExercised": {
+    "build": "P3-03D-2731ffb5ac47",
+    "state": {
+      "ambientEnergy": 0.28999999165535,
+      "clip": "Idle",
+      "directionalEnergy": 0.629999995231628,
+      "id": 8,
+      "playing": true,
+      "result": {},
+      "seconds": 0.717366666666667,
+      "view": {
+        "distance": "close",
+        "fixture": "environment",
+        "lighting": "dusk"
+      }
+    },
+    "startup": {
+      "initMs": 1274
+    },
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      375,
+      547
+    ],
+    "dpr": 2,
+    "render": [
+      375,
+      547
+    ],
+    "crossOriginIsolated": false,
+    "clock": {
+      "navigationStart": 0,
+      "engineStartCalled": 209.59999999997672,
+      "wasmResponse": 225.40000000002328,
+      "engineInitialized": 1278.9000000000233,
+      "sceneReady": 2576.1999999999534,
+      "firstCompleteFrame": 2867.9000000000233,
+      "engineStartResolved": 2885,
+      "paintOpportunity": 2933.0999999999767,
+      "controlsEnabled": 2933.4000000000233,
+      "firstTrustedInput": 3686.9000000000233,
+      "firstTrustedControlFrame": 3760.29999999993
+    },
+    "resourceTimings": [
+      {
+        "file": "HTML",
+        "startMs": 0,
+        "responseEndMs": 9,
+        "transferBytes": 8570,
+        "encodedBodyBytes": 8270,
+        "decodedBodyBytes": 8270
+      },
+      {
+        "file": "index.js",
+        "startMs": 161.69999999995343,
+        "responseEndMs": 185.29999999993015,
+        "transferBytes": 280115,
+        "encodedBodyBytes": 279815,
+        "decodedBodyBytes": 279815
+      },
+      {
+        "file": "index.wasm",
+        "startMs": 210.29999999993015,
+        "responseEndMs": 1091.0999999999767,
+        "transferBytes": 39515054,
+        "encodedBodyBytes": 39514754,
+        "decodedBodyBytes": 39514754
+      },
+      {
+        "file": "index.pck",
+        "startMs": 210.69999999995343,
+        "responseEndMs": 917.4000000000233,
+        "transferBytes": 8937360,
+        "encodedBodyBytes": 8937060,
+        "decodedBodyBytes": 8937060
+      }
+    ]
+  },
+  "refreshed": {
+    "build": "P3-03D-2731ffb5ac47",
+    "state": {
+      "ambientEnergy": 0.280000001192093,
+      "clip": "Idle",
+      "directionalEnergy": 1,
+      "id": "ready",
+      "playing": true,
+      "result": {
+        "initMs": 450
+      },
+      "seconds": 0.148933333333333,
+      "view": {
+        "distance": "gameplay",
+        "fixture": "knight",
+        "lighting": "neutral"
+      }
+    },
+    "startup": {
+      "initMs": 450
+    },
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      375,
+      547
+    ],
+    "dpr": 2,
+    "render": [
+      375,
+      547
+    ],
+    "crossOriginIsolated": false,
+    "clock": {
+      "navigationStart": 0,
+      "engineStartCalled": 277,
+      "wasmResponse": 282.10000000009313,
+      "engineInitialized": 928.2000000000698,
+      "sceneReady": 1384.2000000000698,
+      "firstCompleteFrame": 1497.7000000000698,
+      "engineStartResolved": 1498.6000000000931,
+      "paintOpportunity": 1794.3000000000466,
+      "controlsEnabled": 1794.5
+    },
+    "resourceTimings": [
+      {
+        "file": "HTML",
+        "startMs": 0,
+        "responseEndMs": 6.400000000023283,
+        "transferBytes": 300,
+        "encodedBodyBytes": 8270,
+        "decodedBodyBytes": 8270
+      },
+      {
+        "file": "index.js",
+        "startMs": 258.4000000000233,
+        "responseEndMs": 262,
+        "transferBytes": 300,
+        "encodedBodyBytes": 0,
+        "decodedBodyBytes": 0
+      },
+      {
+        "file": "index.wasm",
+        "startMs": 277.30000000004657,
+        "responseEndMs": 718.2000000000698,
+        "transferBytes": 39515054,
+        "encodedBodyBytes": 39514754,
+        "decodedBodyBytes": 39514754
+      },
+      {
+        "file": "index.pck",
+        "startMs": 277.5,
+        "responseEndMs": 463,
+        "transferBytes": 8937360,
+        "encodedBodyBytes": 8937060,
+        "decodedBodyBytes": 8937060
+      }
+    ]
+  },
+  "wallS": 12.338030559000003
+}
