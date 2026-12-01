@@ -1,6 +1,6 @@
 # Phase 3 — Comparative feasibility preparation
 
-**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation accepted with qualifications; P3-03B Babylon.js engineering control next; Gate 2 open.
+**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation accepted with qualifications; P3-03B Babylon.js engineering and founder functional testing accepted; P3-03C PlayCanvas engineering control next; Gate 2 open.
 **Governing record:** [Phase 2E closeout](../phase-2/2E-independent-review-and-closeout.md) and [original report](../phase-2/2E-production-viability-and-research-synthesis.md).
 
 ## P3-01 — Accepted and closed
@@ -19,7 +19,7 @@ Basic screening is accepted for Babylon.js, PlayCanvas code-only and Godot Web. 
 
 ## P3-03 — Representative assets and import
 
-[P3-03A accepted closeout](03-assets/P3-03A-accepted-closeout.md): the frozen shared pack is approved for evaluation only. The original preparation deliverables remain unchanged. The owner approved separate sequential Babylon.js, PlayCanvas code-only and Godot Web engineering control experiments, the run card with refinements, per-candidate caps and reuse of the existing iPhone preview route. Next: [P3-03B Babylon.js authorized assignment](03-assets/P3-03B-assignment.md). Return for owner review before each subsequent run. Representative humanoid preparation is authorized for planning only; representative character evidence remains blocked and Gate 2 stays open. Independent astronomical reference work remains separate and must precede personalization investment. No production adoption or new infrastructure/spending authorized.
+[P3-03A accepted closeout](03-assets/P3-03A-accepted-closeout.md): the frozen shared pack is approved for evaluation only. The original preparation deliverables remain unchanged. The owner approved separate sequential Babylon.js, PlayCanvas code-only and Godot Web engineering control experiments, the run card with refinements, per-candidate caps and reuse of the existing iPhone preview route. [P3-03B accepted closeout](03-assets/P3-03B-accepted-closeout.md): corrected native Babylon import, recovery and founder-confirmed physical functional testing accepted; additional controlled performance measurements retained separately for coordinated mobile testing. Next: [P3-03C PlayCanvas authorized assignment](03-assets/P3-03C-assignment.md). Return for owner review before each subsequent run; apply the founder testing and acceptance rule in [AGENTS.md](../../AGENTS.md). Representative humanoid preparation is authorized for planning only; representative character evidence remains blocked and Gate 2 stays open. Independent astronomical reference work remains separate and must precede personalization investment. No production adoption or new infrastructure/spending authorized.
 
 ## Progressive evaluation
 
