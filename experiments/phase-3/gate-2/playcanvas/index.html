@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlayCanvas · Gate 2 fixtures</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #242a37; color: #f5f2ec; font: 14px system-ui, sans-serif; }
+  main { position: relative; width: min(100vw, 375px); height: min(100dvh, 547px); margin: 0 auto; }
+  canvas { display: block; width: 100%; height: 100%; background: #e9e6df; }
+  .controls { position: absolute; inset: 6px 6px auto; display: flex; flex-wrap: wrap; gap: 4px; }
+  button, select, summary { min-height: 36px; padding: 4px 7px; border-radius: 6px; border: 1px solid #e9e6df80; background: #242a37; color: #fff; font: inherit; }
+  button:disabled, select:disabled { opacity: .72; }
+  footer { position: absolute; inset: auto 6px 6px; }
+  details { background: #242a37; border-radius: 6px; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; margin: 0; padding: 8px; font: 11px ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="fixture-canvas" aria-label="Shared Gate 2 engineering controls"></canvas>
+  <div class="controls">
+    <select id="fixture" aria-label="Fixture" disabled>
+      <option value="knight">Knight</option><option value="textile">Textile</option><option value="environment">Environment</option>
+    </select>
+    <button id="distance" disabled>Gameplay</button>
+    <button id="lighting" disabled>Neutral</button>
+    <select id="motion" aria-label="Knight animation" disabled>
+      <option value="Idle">Idle</option><option value="Interact">Reach</option><option value="Walking_A">Walk</option>
+    </select>
+  </div>
+  <footer><details id="details"><summary id="status">Loading fixtures…</summary><pre id="measurements"></pre></details></footer>
+</main>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "method": "Compare RGB channels of close-panel pixels whose baseline RGB differs from the preset clear color. Mask includes antialiased edges if present. No perceptual weighting.",
+  "results": {
+    "neutral": {
+      "objectPixels": 111263,
+      "backgroundRGB": [
+        233,
+        230,
+        223
+      ],
+      "normal-off": {
+        "meanAbs8bitChannelDelta": 0.48703821875496195,
+        "maxAbs8bitChannelDelta": 6,
+        "changedObjectPixels": 75571,
+        "pngByteIdentical": false
+      },
+      "roughness-075": {
+        "meanAbs8bitChannelDelta": 1.4716332773099174,
+        "maxAbs8bitChannelDelta": 6,
+        "changedObjectPixels": 103527,
+        "pngByteIdentical": false
+      },
+      "restored-normal": {
+        "meanAbs8bitChannelDelta": 0.0,
+        "maxAbs8bitChannelDelta": 0,
+        "changedObjectPixels": 0,
+        "pngByteIdentical": true
+      },
+      "restored-roughness": {
+        "meanAbs8bitChannelDelta": 0.0,
+        "maxAbs8bitChannelDelta": 0,
+        "changedObjectPixels": 0,
+        "pngByteIdentical": true
+      }
+    },
+    "dusk": {
+      "objectPixels": 111263,
+      "backgroundRGB": [
+        52,
+        59,
+        87
+      ],
+      "normal-off": {
+        "meanAbs8bitChannelDelta": 0.340256868860268,
+        "maxAbs8bitChannelDelta": 5,
+        "changedObjectPixels": 64275,
+        "pngByteIdentical": false
+      },
+      "roughness-075": {
+        "meanAbs8bitChannelDelta": 1.0355883507245596,
+        "maxAbs8bitChannelDelta": 13,
+        "changedObjectPixels": 94658,
+        "pngByteIdentical": false
+      },
+      "restored-normal": {
+        "meanAbs8bitChannelDelta": 0.0,
+        "maxAbs8bitChannelDelta": 0,
+        "changedObjectPixels": 0,
+        "pngByteIdentical": true
+      },
+      "restored-roughness": {
+        "meanAbs8bitChannelDelta": 0.0,
+        "maxAbs8bitChannelDelta": 0,
+        "changedObjectPixels": 0,
+        "pngByteIdentical": true
+      }
+    }
+  }
+}
