@@ -96,9 +96,9 @@ Candidate GLB: `export/odu_candidate.glb`, 35,643,872 bytes, SHA-256 `b2c439a72b
 
 | Meter | Actual | Ceiling |
 | --- | --- | --- |
-| Assistant time | 14:01–about 14:58 UTC, about 57 min (setup and reading ~6, appearance ~15, rig and actions ~6 overlapping, checkpoint and retry ~3, export, recovery and evidence ~16, report and delivery ~12) | 120 |
+| Assistant time | 14:01–14:44 UTC, about 43 min (setup and reading ~6, appearance ~15, rig and actions ~6 overlapping, checkpoint and retry ~3, export, recovery and evidence ~16, report and delivery ~4) | 120 |
 | Active machine time | 16.1 min: the sum of 63 Blender process wall times in [`machine_meter.tsv`](../../../experiments/phase-3/gate-2/representative-humanoid-claude/evidence/machine_meter.tsv), 3 of them failed starts. Conservative bound 16.6 min including small Python steps | 25 |
-| Elapsed | about 57 min | 150 |
+| Elapsed | about 43 min | 150 |
 | Corrective retries | 1 (hands, partial) plus 1 logged technical export preparation | 1 |
 | Incremental cash, services, installs | USD 0, none, none | USD 0 |
 | Founder testing | 0 | 0 |
@@ -111,7 +111,7 @@ Assistant time is wall-clock session time, which upper-bounds active effort. Mac
 
 **What doesn't, yet.** The face is the gap between "pleasant doll" and "a character you'd remember". The lower head is heavy, the expression range is small, there is no blink and the mouth cannot open. The hands remain simple paddles. Up close, the coils look like springs sitting on a dark cap rather than hair growing from a scalp, and the nape hairline is high. The motion is blocked and readable but stiff in the way of keyed Euler curves: no overlap, no follow-through in the hair or sleeves. I found three motion defects (the face crease, the hip axis and the toe dip) by measuring, not by looking, which is itself worth knowing about this workflow.
 
-**What this says about Claude Code as a Blender author.** Headless, script-only authoring with render-and-look inspection produced a coherent original character, a faithful export and a full scripted recovery in under an hour of wall time and 16 machine minutes. It is strongest where structure can be stated as procedure: knit, ribbing, hair distribution, weights, recovery. It is weakest where an artist would push and pull a surface by eye: face planes, hands, hairline subtlety. Each round of that costs a full rebuild and a render. A hybrid workflow, with procedural construction plus a short interactive sculpt pass on face and hands by a human or a viewport-capable host, is the likely way to close the gap.
+**What this says about Claude Code as a Blender author.** Headless, script-only authoring with render-and-look inspection produced a coherent original character, a faithful export and a full scripted recovery in about 43 minutes of wall time and 16 machine minutes. It is strongest where structure can be stated as procedure: knit, ribbing, hair distribution, weights, recovery. It is weakest where an artist would push and pull a surface by eye: face planes, hands, hairline subtlety. Each round of that costs a full rebuild and a render. A hybrid workflow, with procedural construction plus a short interactive sculpt pass on face and hands by a human or a viewport-capable host, is the likely way to close the gap.
 
 ## Rights
 
