@@ -20,6 +20,11 @@ Start with [README.md](README.md) and the [research agenda](research/README.md).
 - Preserve founder observations as founder-confirmed evidence. Distinguish them from instrumented quantitative measurements, independently reproduced tests and unmeasured conditions. Record genuine remaining measurement obligations separately; do not use them to override functional acceptance. Only seek new testing when a specific material issue, a new test scope or an explicit owner instruction warrants it.
 - Acceptance applies to the assigned scope and does not silently authorize unrelated implementation, spending, production adoption or closure of other gates. Respect the owner's explicit approval and progression decisions.
 
+## Cross-agent Blender work
+
+- For separately authorized Blender assignments, Codex and Claude Code may alternate author/reviewer roles. Use a single active writer for each editable master, immutable input revisions and isolated review branches or disposable copies. Preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.
+- Follow the [accepted Blender readiness qualifications](research/phase-3/01-technical-readiness/claude-code-blender/accepted-closeout.md). Record Blender build, embedded Python and standalone Python separately; verify frozen fixture hashes if regenerating with a different standalone interpreter. A suite command/output pass does not substitute for numerical and visual review. Do not change an active assignment simply because another agent has become available.
+
 ## Current phase boundaries
 
 Research and documentation are appropriate within the owner's requested scope. Establish no final engine, renderer, framework, platform, repository toolchain, Codespace, paid service, asset acquisition or deployment until the appropriate feasibility and approval steps. Do not begin production game implementation during feasibility planning or experiments. Keep future feasibility prototypes isolated and obtain authorization for expenses, infrastructure and experiments. No cross-project player data transfer is authorized.

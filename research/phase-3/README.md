@@ -7,6 +7,8 @@
 
 The [technical readiness package](01-technical-readiness/README.md) is accepted with the [owner-approved independent review qualifications](01-technical-readiness/accepted-closeout.md). The original five deliverables are preserved unchanged. The closeout supersedes conflicting proposals in those documents.
 
+The supplementary [Claude Code Blender readiness audit and owner-approved qualifications](01-technical-readiness/claude-code-blender/accepted-closeout.md) are accepted for future bounded cross-agent authoring and review. The existing Codex P3-03F assignment remains unchanged; no duplicate construction, new infrastructure or production decision follows.
+
 ## P3-02 — Compatibility and reproducibility screening
 
 [P3-02A — Babylon.js accepted closeout](02-compatibility/P3-02A-accepted-closeout.md): basic browser and physical iPhone compatibility passed with qualifications. Full Gate 1 coverage and final selection remain open. 
