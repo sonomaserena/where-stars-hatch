@@ -1,0 +1,43 @@
+Clean source extraction from 5e88de263ff1b425e443badd78cd9b00d17072ac
+
+real	0m0.131s
+user	0m0.059s
+sys	0m0.102s
+v24.22.3
+11.19.1
+Python 3.12.14
+cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d  ../../../../research/phase-3/03-assets/fixture-manifest.json
+60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168  ../shared/inputs/kaykit/Knight.glb
+02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290  ../shared/derived/controls.glb
+Verified frozen input inputs/kaykit/Knight.glb
+Verified frozen input inputs/kaykit/LICENSE.txt
+Verified frozen input inputs/polyhaven/knitted_fleece_diff_1k.jpg
+Verified frozen input inputs/polyhaven/knitted_fleece_nor_gl_1k.jpg
+Verified frozen input inputs/polyhaven/knitted_fleece_rough_1k.jpg
+Verified frozen input inputs/polyhaven/knitted_fleece_arm_1k.jpg
+Verified frozen input inputs/polyhaven/knitted_fleece_disp_1k.jpg
+Verified frozen input make_controls.py
+Verified frozen input derived/controls.glb
+
+real	0m0.075s
+user	0m0.028s
+sys	0m0.046s
+02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290  <clean-source>/controls.glb
+
+added 5 packages in 5s
+
+real	0m5.167s
+user	0m2.084s
+sys	0m2.383s
+
+> wsh-p3-03c-playcanvas@1.0.0 build
+> node build.mjs
+
+P3-03C-b5b19d743e71
+
+real	0m0.916s
+user	0m0.161s
+sys	0m0.056s
+Clean source distribution matches the first-pass distribution, all ten files.
+8999bcb3e66c93e35cfb140f279ff690b4454f19a03575095aa667f6434b662b  dist/build.json
+e6d41a86b962568bcf4b354a09fb53bd0303b08886d27bd23d5172093a6f7ed9  dist/app.js

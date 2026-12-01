@@ -1,0 +1,10 @@
+Existing publication branch: refs/heads/preview/p3-02a-babylon
+Before: 8435afe6e1aaded20919f4faecb506e75980d2ba
+After: 801b3f092f5ac47073eacdd96e940beaf7f27a5a
+Verified with remote ls-remote and clean fetch.
+Tree diff: ten added files, all under p3-03c/P3-03C-b5b19d743e71/.
+GitHub Pages workflow: https://github.com/sonomaserena/where-stars-hatch/actions/runs/46567558724
+Workflow status verified on GitHub: Success, 31 seconds, commit 801b3f092f5ac47073eacdd96e940beaf7f27a5a.
+Preview: https://sonomaserena.github.io/where-stars-hatch/p3-03c/P3-03C-b5b19d743e71/
+Direct Cloud HTTP probe: CONNECT tunnel failed with 403, no origin status.
+The generated PlayCanvas bundle contains upstream shader-string whitespace. Artifact byte checks include the bundle.

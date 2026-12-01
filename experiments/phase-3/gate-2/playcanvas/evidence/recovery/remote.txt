@@ -1,0 +1,27 @@
+From https://github.com/sonomaserena/where-stars-hatch
+ * branch            801b3f092f5ac47073eacdd96e940beaf7f27a5a -> FETCH_HEAD
+
+real	0m3.313s
+user	0m1.335s
+sys	0m0.308s
+
+real	0m0.049s
+user	0m0.027s
+sys	0m0.022s
+Verified f07c008d10caae4083d7e16faf4198f7905ad27b95da50c280943070ae688630 495 ASSET-NOTICES.txt
+Verified b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681 1069 ESBUILD-LICENSE.txt
+Verified ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629 891 KAYKIT-LICENSE.txt
+Verified 60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168 3659532 Knight.glb
+Verified 42fa51ddd556be151a29f381fb97ee975825dcc454e805ea3ea9c079cca04d34 1064 PLAYCANVAS-LICENSE.txt
+Verified e6d41a86b962568bcf4b354a09fb53bd0303b08886d27bd23d5172093a6f7ed9 2115974 app.js
+Verified 02f0c4032361e6faf7ddaa0daff9056267d8c57c171352bff62c54931c27d290 3275432 controls.glb
+Verified cce0dc95c3154ba67e01e95ed2af56cf4d09bde8a3070c90c2e71d0de489096d 17844 fixture-manifest.json
+Verified c5b34cf7a0619f379c3cf09417d95df3eede046a70eb663724ef84d3712dd8cc 1918 index.html
+Verified build.json against first-pass distribution: 8999bcb3e66c93e35cfb140f279ff690b4454f19a03575095aa667f6434b662b 1957
+Total artifact file bytes: 9076176
+
+real	0m3.521s
+user	0m0.897s
+sys	0m0.373s
+true
+Retrieved artifact imported both GLBs on launch and refresh. Lighting tap worked.

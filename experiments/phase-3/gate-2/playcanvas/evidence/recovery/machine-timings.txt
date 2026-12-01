@@ -1,0 +1,21 @@
+UTC window for engineering handoff: December 1, 2026, approximately 03:13–03:23.
+Shell real durations, seconds:
+  First lockfile installation: 3.632
+  First artifact build: 0.906
+  First baseline browser: 9.361
+  Material diagnostics browser: 3.103
+  Chromium touch/refresh: 3.075
+  Chromium default route: 6.153
+  Clean source extraction: 0.131
+  Clean Python regeneration: 0.075
+  Clean lockfile installation: 5.167
+  Clean artifact build: 0.916
+  Clean remote fetch: 3.313
+  Clean remote artifact extraction: 0.049
+  Retrieved artifact reimport browser: 3.521
+Install/build/regeneration/retrieval subtotal: 14.189 s.
+Browser check subtotal: 25.213 s.
+GitHub Pages reported workflow duration: 31 s, outside Cloud shell measurement.
+Some operations overlapped. Ancillary checks were within the report's active-machine upper bound.
+No separate assistant active-effort, founder effort, compute or subscription meter was available.
+Corrective retries: 0. Incremental cash: USD 0.
