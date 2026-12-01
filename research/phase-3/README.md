@@ -1,6 +1,6 @@
 # Phase 3 — Comparative feasibility preparation
 
-**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation next.
+**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation accepted with qualifications; P3-03B Babylon.js engineering control next; Gate 2 open.
 **Governing record:** [Phase 2E closeout](../phase-2/2E-independent-review-and-closeout.md) and [original report](../phase-2/2E-production-viability-and-research-synthesis.md).
 
 ## P3-01 — Accepted and closed
@@ -19,7 +19,7 @@ Basic screening is accepted for Babylon.js, PlayCanvas code-only and Godot Web. 
 
 ## P3-03 — Representative assets and import
 
-Next authorized bounded assignment: P3-03A, prepare one rights-cleared evaluation-only common fixture pack for Babylon.js, PlayCanvas code-only and Godot Web, within 30 assistant minutes, 10 human minutes, one hour elapsed and USD 0 incremental cash. No engine builds, production asset adoption or deployment during preparation. Candidate import experiments require separately approved scope and caps. Independent astronomical reference work remains separate and must precede personalization investment.
+[P3-03A accepted closeout](03-assets/P3-03A-accepted-closeout.md): the frozen shared pack is approved for evaluation only. The original preparation deliverables remain unchanged. The owner approved separate sequential Babylon.js, PlayCanvas code-only and Godot Web engineering control experiments, the run card with refinements, per-candidate caps and reuse of the existing iPhone preview route. Next: [P3-03B Babylon.js authorized assignment](03-assets/P3-03B-assignment.md). Return for owner review before each subsequent run. Representative humanoid preparation is authorized for planning only; representative character evidence remains blocked and Gate 2 stays open. Independent astronomical reference work remains separate and must precede personalization investment. No production adoption or new infrastructure/spending authorized.
 
 ## Progressive evaluation
 
