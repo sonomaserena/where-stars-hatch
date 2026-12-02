@@ -16,14 +16,21 @@ action=bpy.data.actions['Greeting | skeleton']
 path='pose.bones["Hand.L"].rotation_quaternion'
 curve=next(fc for fc in action.fcurves if fc.data_path==path and fc.array_index==1)
 key=next(k for k in curve.keyframe_points if k.co.x==f-92+1)
-saved=key.co.y
+saved=float(key.co.y)
 key.co.y+=.08
 curve.update()
+action.update_tag()
+scene.frame_set(f-1)
 scene.frame_set(f)
 d=np.linalg.norm(points()-before,axis=1)
 assert d.max()>.001
 print('EDIT affected / max mm',sum(d>.000001),1000*d.max())
+key=next(k for k in curve.keyframe_points if k.co.x==f-92+1)
 key.co.y=saved
 curve.update()
+action.update_tag()
+scene.frame_set(f-1)
 scene.frame_set(f)
-print('RESTORED max mm',1000*np.linalg.norm(points()-before,axis=1).max())
+restored=1000*np.linalg.norm(points()-before,axis=1).max()
+print('RESTORED max mm',restored)
+assert restored<.001
