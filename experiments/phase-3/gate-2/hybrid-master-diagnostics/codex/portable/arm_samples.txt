@@ -1,0 +1,21 @@
+ARM False rest pairs 0 p99edge/p1area [1. 1.] hand/other ball gaps mm [219.8 189.4] head drift mm 0.0
+ARM False elbow45 pairs 0 p99edge/p1area [1.475 0.54 ] hand/other ball gaps mm [100.1 134.5] head drift mm 0.0
+ARM False elbow85 pairs 99 p99edge/p1area [1.734 0.691] hand/other ball gaps mm [ 33.3 150.5] head drift mm 0.0
+ARM False lift35 pairs 0 p99edge/p1area [1.233 0.809] hand/other ball gaps mm [200.1 189.4] head drift mm 0.0
+ARM False lift65 pairs 0 p99edge/p1area [1.435 0.61 ] hand/other ball gaps mm [208.3 189.4] head drift mm 0.0
+ARM False reach pairs 19 p99edge/p1area [1.749 0.583] hand/other ball gaps mm [-27.7  92.4] head drift mm 0.0
+ARM True rest pairs 0 p99edge/p1area [1. 1.] hand/other ball gaps mm [219.8 189.4] head drift mm 0.0
+ARM True elbow45 pairs 0 p99edge/p1area [1.273 0.649] hand/other ball gaps mm [100.1 137.3] head drift mm 0.0
+ARM True elbow85 pairs 0 p99edge/p1area [1.462 0.346] hand/other ball gaps mm [ 33.3 153.7] head drift mm 0.0
+ARM True lift35 pairs 0 p99edge/p1area [1.102 0.84 ] hand/other ball gaps mm [200.1 189.2] head drift mm 0.0
+ARM True lift65 pairs 0 p99edge/p1area [1.186 0.649] hand/other ball gaps mm [208.3 188.9] head drift mm 0.0
+ARM True reach pairs 0 p99edge/p1area [1.505 0.519] hand/other ball gaps mm [-27.7  96.5] head drift mm 0.0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 0.0 73.16884160041809 143.1707864999771 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 2.0239830017089844 63.25706601142883 140.22505044937134 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 4.047966003417969 53.47147345542908 137.60874927043915 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 6.071949005126953 43.88013243675232 133.29557836055756 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 8.095932006835938 34.4185134768486 129.31738555431366 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 10.119915008544922 25.27578681707382 125.69992005825043 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 12.143898010253906 16.486098468303677 120.40939688682556 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 14.16788101196289 8.021739721298216 115.4642528295517 0
+CONTACT pitch/gap_mm/other_gap_mm/body_pairs 16.191864013671875 0.002329647541043922 110.90929567813873 0
