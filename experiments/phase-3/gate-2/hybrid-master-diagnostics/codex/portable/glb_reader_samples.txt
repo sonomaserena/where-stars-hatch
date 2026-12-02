@@ -1,0 +1,10 @@
+weights 1 max mm direct vs reimport 3.2782493331051654e-05
+weights 7 max mm direct vs reimport 6.266603689763866e-05
+weights 13 max mm direct vs reimport 5.8553606155880996e-05
+weights 19 max mm direct vs reimport 8.851079818666624e-05
+weights 25 max mm direct vs reimport 6.892145766605001e-05
+one-corrective 1 max mm direct vs reimport 3.2782493331051654e-05
+one-corrective 7 max mm direct vs reimport 6.266603689763866e-05
+one-corrective 13 max mm direct vs reimport 5.8553606155880996e-05
+one-corrective 19 max mm direct vs reimport 8.851079818666624e-05
+one-corrective 25 max mm direct vs reimport 6.857659151169146e-05
