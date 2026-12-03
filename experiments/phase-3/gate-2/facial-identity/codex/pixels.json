@@ -1,0 +1,306 @@
+{
+  "conditions": {
+    "Original-neutral-close": {
+      "eye_median_codes": [
+        91.03659999999999,
+        196.0984
+      ],
+      "eye_contrast_codes": 105.0618,
+      "mouth_contrast_codes": 109.03909999999999,
+      "smile_mouth_roi_RGB_MAE": 12.34014784014784,
+      "blink_eye_roi_RGB_MAE": 50.40187030884705
+    },
+    "Medium-neutral-close": {
+      "eye_median_codes": [
+        85.73289999999999,
+        149.54035
+      ],
+      "eye_contrast_codes": 63.80744999999999,
+      "mouth_contrast_codes": 55.82382,
+      "smile_mouth_roi_RGB_MAE": 10.348925848925848,
+      "blink_eye_roi_RGB_MAE": 37.03223821828473
+    },
+    "Deep-neutral-close": {
+      "eye_median_codes": [
+        80.8504,
+        107.73705
+      ],
+      "eye_contrast_codes": 26.886650000000003,
+      "mouth_contrast_codes": 27.118279999999988,
+      "smile_mouth_roi_RGB_MAE": 8.033841533841533,
+      "blink_eye_roi_RGB_MAE": 28.7515688445921
+    },
+    "Original-dusk-close": {
+      "eye_median_codes": [
+        43.489,
+        143.2158
+      ],
+      "eye_contrast_codes": 99.7268,
+      "mouth_contrast_codes": 70.9094,
+      "smile_mouth_roi_RGB_MAE": 9.92018942018942,
+      "blink_eye_roi_RGB_MAE": 49.564291866617445
+    },
+    "Medium-dusk-close": {
+      "eye_median_codes": [
+        40.2876,
+        85.46735
+      ],
+      "eye_contrast_codes": 45.17975,
+      "mouth_contrast_codes": 29.991259999999997,
+      "smile_mouth_roi_RGB_MAE": 6.355509355509356,
+      "blink_eye_roi_RGB_MAE": 28.319059923711087
+    },
+    "Deep-dusk-close": {
+      "eye_median_codes": [
+        36.9753,
+        53.45739999999999
+      ],
+      "eye_contrast_codes": 16.4821,
+      "mouth_contrast_codes": 14.299819999999997,
+      "smile_mouth_roi_RGB_MAE": 4.444790944790944,
+      "blink_eye_roi_RGB_MAE": 18.644641319059925
+    },
+    "Original-neutral-game": {
+      "eye_median_codes": [
+        91.05134999999999,
+        196.07935
+      ],
+      "eye_contrast_codes": 105.02800000000002,
+      "mouth_contrast_codes": 32.14899999999999,
+      "smile_mouth_roi_RGB_MAE": 7.353968253968254,
+      "blink_eye_roi_RGB_MAE": 45.828125
+    },
+    "Medium-neutral-game": {
+      "eye_median_codes": [
+        86.9117,
+        149.73719999999997
+      ],
+      "eye_contrast_codes": 62.82549999999999,
+      "mouth_contrast_codes": 21.033100000000005,
+      "smile_mouth_roi_RGB_MAE": 6.834920634920635,
+      "blink_eye_roi_RGB_MAE": 34.217013888888886
+    },
+    "Deep-neutral-game": {
+      "eye_median_codes": [
+        80.4931,
+        108.01984999999999
+      ],
+      "eye_contrast_codes": 27.52675,
+      "mouth_contrast_codes": 8.684739999999998,
+      "smile_mouth_roi_RGB_MAE": 5.431746031746032,
+      "blink_eye_roi_RGB_MAE": 27.09027777777778
+    },
+    "Original-dusk-game": {
+      "eye_median_codes": [
+        43.8794,
+        143.8211
+      ],
+      "eye_contrast_codes": 99.9417,
+      "mouth_contrast_codes": 30.034319999999994,
+      "smile_mouth_roi_RGB_MAE": 6.895238095238096,
+      "blink_eye_roi_RGB_MAE": 46.982638888888886
+    },
+    "Medium-dusk-game": {
+      "eye_median_codes": [
+        40.8939,
+        86.1291
+      ],
+      "eye_contrast_codes": 45.23519999999999,
+      "mouth_contrast_codes": 12.080540000000003,
+      "smile_mouth_roi_RGB_MAE": 4.4,
+      "blink_eye_roi_RGB_MAE": 26.73611111111111
+    },
+    "Deep-dusk-game": {
+      "eye_median_codes": [
+        36.830600000000004,
+        53.8839
+      ],
+      "eye_contrast_codes": 17.053299999999997,
+      "mouth_contrast_codes": 5.104039999999998,
+      "smile_mouth_roi_RGB_MAE": 3.0682539682539685,
+      "blink_eye_roi_RGB_MAE": 17.682291666666668
+    }
+  },
+  "reimport": [
+    {
+      "tone": "Original",
+      "light": "neutral",
+      "view": "close",
+      "frame": 1,
+      "whole_MAE": 0.0023482510288065843,
+      "face_MAE": 0.001749265101643688,
+      "face_p99": 0.0,
+      "max_abs_code": 21.0
+    },
+    {
+      "tone": "Original",
+      "light": "neutral",
+      "view": "close",
+      "frame": 12,
+      "whole_MAE": 0.0023482510288065843,
+      "face_MAE": 0.001718213058419244,
+      "face_p99": 0.0,
+      "max_abs_code": 21.0
+    },
+    {
+      "tone": "Original",
+      "light": "neutral",
+      "view": "close",
+      "frame": 39,
+      "whole_MAE": 0.00257201646090535,
+      "face_MAE": 0.0024531114147310893,
+      "face_p99": 0.0,
+      "max_abs_code": 20.0
+    },
+    {
+      "tone": "Medium",
+      "light": "neutral",
+      "view": "close",
+      "frame": 1,
+      "whole_MAE": 0.001491769547325103,
+      "face_MAE": 0.0014697967126236907,
+      "face_p99": 0.0,
+      "max_abs_code": 15.0
+    },
+    {
+      "tone": "Medium",
+      "light": "neutral",
+      "view": "close",
+      "frame": 12,
+      "whole_MAE": 0.0015046296296296296,
+      "face_MAE": 0.0014801473936985055,
+      "face_p99": 0.0,
+      "max_abs_code": 15.0
+    },
+    {
+      "tone": "Medium",
+      "light": "neutral",
+      "view": "close",
+      "frame": 39,
+      "whole_MAE": 0.0015534979423868314,
+      "face_MAE": 0.0015940048855214673,
+      "face_p99": 0.0,
+      "max_abs_code": 14.0
+    },
+    {
+      "tone": "Deep",
+      "light": "neutral",
+      "view": "close",
+      "frame": 1,
+      "whole_MAE": 0.0011599794238683128,
+      "face_MAE": 0.0015215501179977643,
+      "face_p99": 0.0,
+      "max_abs_code": 22.0
+    },
+    {
+      "tone": "Deep",
+      "light": "neutral",
+      "view": "close",
+      "frame": 12,
+      "whole_MAE": 0.0011856995884773664,
+      "face_MAE": 0.0016561089719703556,
+      "face_p99": 0.0,
+      "max_abs_code": 22.0
+    },
+    {
+      "tone": "Deep",
+      "light": "neutral",
+      "view": "close",
+      "frame": 39,
+      "whole_MAE": 0.0011676954732510287,
+      "face_MAE": 0.0015629528422970232,
+      "face_p99": 0.0,
+      "max_abs_code": 22.0
+    },
+    {
+      "tone": "Original",
+      "light": "dusk",
+      "view": "game",
+      "frame": 1,
+      "whole_MAE": 0.0003282551289863904,
+      "face_MAE": 0.003001715265866209,
+      "face_p99": 0.0,
+      "max_abs_code": 7.0
+    },
+    {
+      "tone": "Original",
+      "light": "dusk",
+      "view": "game",
+      "frame": 12,
+      "whole_MAE": 0.0003136299004671948,
+      "face_MAE": 0.0017152658662092624,
+      "face_p99": 0.0,
+      "max_abs_code": 7.0
+    },
+    {
+      "tone": "Original",
+      "light": "dusk",
+      "view": "game",
+      "frame": 39,
+      "whole_MAE": 0.0003250050782043469,
+      "face_MAE": 0.0024299599771297883,
+      "face_p99": 0.0,
+      "max_abs_code": 7.0
+    },
+    {
+      "tone": "Medium",
+      "light": "dusk",
+      "view": "game",
+      "frame": 1,
+      "whole_MAE": 0.00015112736136502133,
+      "face_MAE": 0.002572898799313894,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    },
+    {
+      "tone": "Medium",
+      "light": "dusk",
+      "view": "game",
+      "frame": 12,
+      "whole_MAE": 0.0001397521836278692,
+      "face_MAE": 0.0017152658662092624,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    },
+    {
+      "tone": "Medium",
+      "light": "dusk",
+      "view": "game",
+      "frame": 39,
+      "whole_MAE": 0.00014787731058297785,
+      "face_MAE": 0.0024299599771297883,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    },
+    {
+      "tone": "Deep",
+      "light": "dusk",
+      "view": "game",
+      "frame": 1,
+      "whole_MAE": 0.00010725167580743449,
+      "face_MAE": 0.0011435105774728416,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    },
+    {
+      "tone": "Deep",
+      "light": "dusk",
+      "view": "game",
+      "frame": 12,
+      "whole_MAE": 0.00010075157424334755,
+      "face_MAE": 0.0004288164665523156,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    },
+    {
+      "tone": "Deep",
+      "light": "dusk",
+      "view": "game",
+      "frame": 39,
+      "whole_MAE": 0.00011050172658947796,
+      "face_MAE": 0.0010005717552887365,
+      "face_p99": 0.0,
+      "max_abs_code": 4.0
+    }
+  ]
+}

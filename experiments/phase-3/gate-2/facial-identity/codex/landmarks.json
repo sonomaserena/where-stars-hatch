@@ -1,0 +1,153 @@
+{
+  "payload": {
+    "Original": {
+      "accepted_arrays_equal": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true,
+        "indices": true,
+        "bind": true,
+        "body_morphs": true,
+        "facial_morphs_vs_original_tone": true
+      },
+      "accepted_images_equal": {
+        "baseColor": true,
+        "metallicRoughness": true,
+        "normal": true
+      },
+      "image_sha256": {
+        "baseColor": "d3158c6773c413a357360ac01e2466ca6b9a7e98fac8971196e800be0e763e99",
+        "metallicRoughness": "3a9fbe98547de4fc05bfde252e5952a17fa2f37dab99bcd62409cd0322242d20",
+        "normal": "155d4cad0ad6788cf490710b5caf3ed5f1d2a608cb33d2c4fd1f3154a5184d48"
+      },
+      "targets": [
+        "Knee volume.L",
+        "Knee volume.R",
+        "Seat compression",
+        "Blink | both lids",
+        "Smile | corners and cheeks"
+      ],
+      "joints": 16,
+      "channels": [
+        "weights"
+      ]
+    },
+    "Medium": {
+      "accepted_arrays_equal": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true,
+        "indices": true,
+        "bind": true,
+        "body_morphs": true,
+        "facial_morphs_vs_original_tone": true
+      },
+      "accepted_images_equal": {
+        "baseColor": false,
+        "metallicRoughness": true,
+        "normal": true
+      },
+      "image_sha256": {
+        "baseColor": "c8311c133b7d365492f272897fc7b07449659b8dcc76d779700b497830d0b417",
+        "metallicRoughness": "3a9fbe98547de4fc05bfde252e5952a17fa2f37dab99bcd62409cd0322242d20",
+        "normal": "155d4cad0ad6788cf490710b5caf3ed5f1d2a608cb33d2c4fd1f3154a5184d48"
+      },
+      "targets": [
+        "Knee volume.L",
+        "Knee volume.R",
+        "Seat compression",
+        "Blink | both lids",
+        "Smile | corners and cheeks"
+      ],
+      "joints": 16,
+      "channels": [
+        "weights"
+      ]
+    },
+    "Deep": {
+      "accepted_arrays_equal": {
+        "POSITION": true,
+        "NORMAL": true,
+        "TEXCOORD_0": true,
+        "JOINTS_0": true,
+        "WEIGHTS_0": true,
+        "indices": true,
+        "bind": true,
+        "body_morphs": true,
+        "facial_morphs_vs_original_tone": true
+      },
+      "accepted_images_equal": {
+        "baseColor": false,
+        "metallicRoughness": true,
+        "normal": true
+      },
+      "image_sha256": {
+        "baseColor": "9b895714a323f8a82fc046768700f76c4783d99636b712ef8b223aff6cd4a470",
+        "metallicRoughness": "3a9fbe98547de4fc05bfde252e5952a17fa2f37dab99bcd62409cd0322242d20",
+        "normal": "155d4cad0ad6788cf490710b5caf3ed5f1d2a608cb33d2c4fd1f3154a5184d48"
+      },
+      "targets": [
+        "Knee volume.L",
+        "Knee volume.R",
+        "Seat compression",
+        "Blink | both lids",
+        "Smile | corners and cheeks"
+      ],
+      "joints": 16,
+      "channels": [
+        "weights"
+      ]
+    }
+  },
+  "eye": {
+    "L": {
+      "painted_central_height_mm": [
+        116.06812477111816,
+        5.24747371673584
+      ],
+      "percent_compacted": 95.47897088276075
+    },
+    "R": {
+      "painted_central_height_mm": [
+        116.0513162612915,
+        5.2280426025390625
+      ],
+      "percent_compacted": 95.49505962451296
+    }
+  },
+  "smile": {
+    "L": {
+      "corner_median_delta_xyz_mm": [
+        3.82932,
+        -1.28911,
+        10.07569
+      ],
+      "cheek_median_delta_xyz_mm": [
+        1.65344,
+        -2.72197,
+        5.35524
+      ]
+    },
+    "R": {
+      "corner_median_delta_xyz_mm": [
+        -3.82693,
+        -1.28651,
+        10.0596
+      ],
+      "cheek_median_delta_xyz_mm": [
+        -1.41366,
+        -2.75484,
+        4.75538
+      ]
+    },
+    "center_median_delta_xyz_mm": [
+      -0.00048,
+      -0.0321,
+      0.5511
+    ]
+  }
+}

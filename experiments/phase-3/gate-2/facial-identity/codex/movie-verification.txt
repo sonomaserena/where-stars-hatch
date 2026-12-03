@@ -1,0 +1,4 @@
+neutral-close.mp4 {'width': 1132, 'height': 454, 'r_frame_rate': '24/1', 'nb_read_frames': '73'}
+neutral-game.mp4 {'width': 1178, 'height': 642, 'r_frame_rate': '24/1', 'nb_read_frames': '73'}
+dusk-close.mp4 {'width': 1132, 'height': 454, 'r_frame_rate': '24/1', 'nb_read_frames': '73'}
+dusk-game.mp4 {'width': 1178, 'height': 642, 'r_frame_rate': '24/1', 'nb_read_frames': '73'}
