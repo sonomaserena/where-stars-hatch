@@ -1,0 +1,180 @@
+{
+  "native_frames": 241,
+  "rate_fps": 24,
+  "movement": {
+    "approach": {
+      "adaptive": {
+        "speed_peak_m_s": 0.5503868828028686,
+        "accel_peak_m_s2": 3.666320155747312,
+        "accel_rms_m_s2": 1.8661241663179233,
+        "support_margin_min_mm": 24.291789497219813
+      },
+      "accepted_25cm": {
+        "speed_peak_m_s": 1.032609699846236,
+        "accel_peak_m_s2": 15.598143986221547,
+        "accel_rms_m_s2": 7.582285563253134,
+        "support_margin_min_mm": 22.560117805950103
+      }
+    },
+    "sit": {
+      "adaptive": {
+        "speed_peak_m_s": 0.46088716130635776,
+        "accel_peak_m_s2": 1.1998334046888115,
+        "accel_rms_m_s2": 0.8951149922308882,
+        "support_margin_min_mm": 58.928844296964904
+      },
+      "accepted_25cm": {
+        "speed_peak_m_s": 0.48703663051604973,
+        "accel_peak_m_s2": 1.3183306737658966,
+        "accel_rms_m_s2": 0.9681948604092862,
+        "support_margin_min_mm": 76.83885653289121
+      }
+    },
+    "idle": {
+      "adaptive": {
+        "speed_peak_m_s": 0.0,
+        "accel_peak_m_s2": 0.0,
+        "accel_rms_m_s2": 0.0,
+        "support_margin_min_mm": 58.02755248544861
+      },
+      "accepted_25cm": {
+        "speed_peak_m_s": 0.0,
+        "accel_peak_m_s2": 0.0,
+        "accel_rms_m_s2": 0.0,
+        "support_margin_min_mm": 73.75114128237017
+      }
+    },
+    "stand": {
+      "adaptive": {
+        "speed_peak_m_s": 0.4783876897160909,
+        "accel_peak_m_s2": 1.2941969244956908,
+        "accel_rms_m_s2": 0.9468851616068165,
+        "support_margin_min_mm": 58.927620979537934
+      },
+      "accepted_25cm": {
+        "speed_peak_m_s": 0.48703663051604973,
+        "accel_peak_m_s2": 1.3183306737658966,
+        "accel_rms_m_s2": 0.9681948604092862,
+        "support_margin_min_mm": 76.83885653289121
+      }
+    },
+    "depart": {
+      "adaptive": {
+        "speed_peak_m_s": 0.5162394956712449,
+        "accel_peak_m_s2": 3.606794851560109,
+        "accel_rms_m_s2": 1.8446246901551868,
+        "support_margin_min_mm": 24.38043086067168
+      },
+      "accepted_25cm": {
+        "speed_peak_m_s": 1.032609699846236,
+        "accel_peak_m_s2": 15.598143986221547,
+        "accel_rms_m_s2": 7.582285563253134,
+        "support_margin_min_mm": 22.560117805950103
+      }
+    }
+  },
+  "hands": {
+    "L": {
+      "within_2mm_frames": [
+        [
+          89,
+          154
+        ]
+      ],
+      "idle_gap_mm": [
+        0.8500322583131492,
+        0.8804414537735283
+      ],
+      "idle_close_vertex_count": [
+        23.0,
+        25.0
+      ],
+      "idle_nearest_thigh_normal_z": [
+        0.6753026247024536,
+        0.7223264575004578
+      ],
+      "max_crossing_pairs": 0.0
+    },
+    "R": {
+      "within_2mm_frames": [
+        [
+          96,
+          148
+        ]
+      ],
+      "idle_gap_mm": [
+        0.8505014702677727,
+        0.9968957165256143
+      ],
+      "idle_close_vertex_count": [
+        26.0,
+        33.0
+      ],
+      "idle_nearest_thigh_normal_z": [
+        0.7714139819145203,
+        0.8489211797714233
+      ],
+      "max_crossing_pairs": 0.0
+    }
+  },
+  "root_join_steps_mm": {
+    "61": [
+      0.953215,
+      0.113101
+    ],
+    "97": [
+      0.0,
+      0.0
+    ],
+    "145": [
+      0.0,
+      0.0
+    ],
+    "181": [
+      0.126403,
+      0.956457
+    ]
+  },
+  "baseline_join_steps_mm": {
+    "61": [
+      8.606919,
+      0.12867
+    ],
+    "97": [
+      0.0,
+      0.0
+    ],
+    "145": [
+      0.0,
+      0.0
+    ],
+    "181": [
+      0.12867,
+      8.606919
+    ]
+  },
+  "max_self_pairs": 0.0,
+  "crossing_frames": [],
+  "max_hard_chair_pairs": 0.0,
+  "min_cushion_gap_mm": -0.25164894759655,
+  "cushion_contact": [
+    [
+      89,
+      154
+    ]
+  ],
+  "max_inner_hip_pairs": 0.0,
+  "max_belly_thigh_pairs": 0.0,
+  "min_belly_vertex_gap_mm": 38.110971715195724,
+  "hip_area_p1_min": 0.32435793461807705,
+  "hip_edge_p99_max": 1.7282385342623445,
+  "plant_xy_max_mm": 0.00022710198258392032,
+  "plant_floor_max_mm": 0.0001341104507446289,
+  "negative_support_frames": [],
+  "max_reimport_mm": 0.0006107659,
+  "max_corrective_step": [
+    0.20359865203499794,
+    0.24599112570285797,
+    0.3302241414785385
+  ]
+}

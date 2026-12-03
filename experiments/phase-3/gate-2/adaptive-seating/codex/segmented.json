@@ -1,0 +1,27 @@
+{
+  "Approach": {
+    "max_vs_continuous_native_mm": 0.0006107658846303821,
+    "join_pose_jump_mm": null,
+    "samples": 61
+  },
+  "Sit down": {
+    "max_vs_continuous_native_mm": 0.0005424104747362435,
+    "join_pose_jump_mm": 0.0,
+    "samples": 37
+  },
+  "Seated idle": {
+    "max_vs_continuous_native_mm": 0.000662557256873697,
+    "join_pose_jump_mm": 0.0,
+    "samples": 49
+  },
+  "Stand": {
+    "max_vs_continuous_native_mm": 0.0006982907652854919,
+    "join_pose_jump_mm": 0.0,
+    "samples": 37
+  },
+  "Walk away": {
+    "max_vs_continuous_native_mm": 0.0005662441253662109,
+    "join_pose_jump_mm": 0.0,
+    "samples": 61
+  }
+}

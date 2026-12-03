@@ -1,0 +1,21 @@
+{
+  "chair_height": 0.31,
+  "seat_depth": 0.28,
+  "front": 0.25,
+  "back": 0.53,
+  "hip": 58.91082763671875,
+  "knee": 63.91082763671875,
+  "fit_gap_mm": -0.2513342769816518,
+  "start_offset_m": 0.075,
+  "start_yaw_deg": 12.0,
+  "hand_gap_mm_L": 0.8642025059089065,
+  "hand_gap_mm_R": 0.8658642182126641,
+  "self_pairs": 326,
+  "crossing_region_pairs": {
+    "Forearm/Pelvis": 214,
+    "Forearm/Thigh": 27,
+    "Hand/Thigh": 74,
+    "Hand/Pelvis": 11
+  },
+  "held_cushion_gap_mm": -0.2513342769816518
+}
