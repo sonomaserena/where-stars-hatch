@@ -53,3 +53,7 @@ None of this authorizes reusing the prototype's code or assets. It sets directio
 ## D-009 · Soothing ambient music and gentle sound
 
 **December 4, 2026. Founder direction, given after the third planet doll test.** The game needs music and small sound effects, as the earlier prototype had. The music stays ambient and should be soothing enough to calm an anxious or restless mind and make a player want to settle in. The prototype's browser-generated music and sounds are the liked reference. They are the project's own work, so there is no third-party rights question, but keeping them or writing new music is left to the audio stage, under the working principles in the design document, section 10. Sound stays optional: every clue and conversation remains readable with it off (section 2).
+
+## D-010 · Project files live in the repository
+
+**December 4, 2026. Founder direction.** The repository is private, and it is where the project's files belong. Meshy-derived meshes, Blender masters and game files are committed to it, starting with the doll in [assets/doll](../assets/doll/README.md). They had been kept out of Git and stored only in temporary session workspaces, which meant every new session either lost them or had to rebuild them. Files over GitHub's 100 MB limit will need their own plan when one appears. Masters are still never overwritten.

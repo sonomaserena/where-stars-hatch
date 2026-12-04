@@ -1,12 +1,12 @@
 // Builds the private test page into dist/: two engine bundles, the menu page and the doll split
-// all packed into ONE self-contained page: on iPhone the private host cannot serve a page's separate files. The doll comes from private storage (H_GLB) and
-// is never committed; its SHA-256 must match the frozen file.
+// all packed into ONE self-contained page: on iPhone the private host cannot serve a page's separate files. The doll comes from the repository's
+// assets/doll folder (or H_GLB); its SHA-256 must match the recorded light copy.
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const DOLL = process.env.H_GLB || '/home/user/wsh-private-rebuild/h-doll-light.glb'; // made by light-doll.py (D-007)
+const DOLL = process.env.H_GLB || new URL('../../../../assets/doll/h-doll-light.glb', import.meta.url).pathname; // made by light-doll.py (D-007)
 const DOLL_SHA = '08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0'; // the light test copy
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 

@@ -41,8 +41,8 @@ The current game design lives in [design/](design/README.md).
 ### Handoffs and interruptions
 
 - On completion, transfer or interruption of substantive work, record the branch and commit, completed and remaining work, decisions, evidence, known defects, source revisions and artifact checksums where applicable, remaining measurable resource allowances, authorization boundaries and exact continuation instructions.
-- Record private asset custody, dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
-- Keep shared guidance in this file and substantive project state in the repository, with restricted assets in authorized private storage. Preserve existing evidence and masters.
+- Commit project masters and working files, including Meshy-derived meshes, blends and GLBs, to this private repository so every session can reach them (D-010). Files over 100 MB need a separate plan. Record dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
+- Keep shared guidance in this file and substantive project state in the repository, including character masters and game files. Preserve existing evidence and masters.
 
 ### Blender-specific safeguards
 

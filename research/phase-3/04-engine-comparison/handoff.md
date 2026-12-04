@@ -23,29 +23,9 @@ This is the default next step, already announced to the founder. It needs nothin
 - Republish the same artifact as a new version. Check it locally in headless Chromium, and in the artifact viewer emulation where it helps.
 - Then ask the founder to run Busy planet in both engines, PlayCanvas first, then repeat with Babylon.js first if they're willing. Record the results in a new P3-04C file, and update the phase README status line.
 
-## The private doll files: check first
+## The doll files
 
-Everything the page needs is built from a private, non-Git copy of the doll. In the session that wrote this, the files lay in `/home/user/wsh-private-rebuild/`, inside a temporary container. Independent retention was never verified. **A new session will almost certainly not have them.** Check first, and don't assume.
-
-| File | Bytes | SHA-256 |
-| --- | ---: | --- |
-| `h-doll.glb` (frozen test doll) | 49,905,296 | `bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5` |
-| `h-doll-light.glb` (D-007 test copy) | 13,235,220 | `08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0` |
-| `h-dressed-finished.blend` (source of `h-doll.glb`) | 70,735,089 | `f25134095fd8c9d60cc3085062749fffe9af76712f1c1703bbfe69c1edf8ace6` |
-
-If they're missing, rebuild them from public inputs with the recorded recipes. The founder accepts this route.
-
-1. **P3-03G masters.** Use Astral Bloom `363728d` `felt-doll-master-textured.glb` (SHA-256 `bae4560b…`) and the unmodified recipes at Where Stars Hatch `d066753`. The full order and the expected measurements are in [P3-03G regeneration record](https://github.com/sonomaserena/where-stars-hatch/blob/957ae89/research/phase-3/03-assets/P3-03G-claude-regeneration-recovery.md). Use Blender 4.3.2. SciPy goes in a scratch `--target` directory only.
-2. **The dressed doll.** Run steps 1, 2 and 5–8 of the [P3-03H scripts](https://github.com/sonomaserena/where-stars-hatch/blob/afa3fa55ca4a89baa06f2aaf6b7cbdb8a8e26af0/experiments/phase-3/gate-2/modular-appearance/claude/README.md) on branch `research/p3-03h-modular-appearance` at `afa3fa5`, in the order listed. Use the recorded settings and the recorded reports.
-3. **Compare.** Compare the result against the recorded measurements:
-   - triangle and byte breakdown (`glb-weight.json`)
-   - clip inventory
-   - motion checks
-
-   Expect different bytes from a different build. Record the rebuilt files as a **regenerated candidate** with their new hashes, and say so in the report.
-4. **The light copy.** Make it with `light-doll.py`. Its frozen-hash check, and the hash check in `build.mjs`, may change only to the recorded regenerated candidate, with the change explained in the README and P3-04A.
-
-The rebuild should take about half an hour of mostly unattended machine time. The P3-03G regeneration took about 6 minutes, and the recorded P3-03H steps ran for a few minutes each. Do it once, before P3-04C, and only if the files are missing. Private files never go into Git.
+They are in the repository, in [assets/doll](../../../assets/doll/README.md) (D-010). That folder holds the frozen doll, the light test copy, the Blender master and its two source masters, with their hashes. `build.mjs` reads the light copy from there. Verify the hashes before building, and never overwrite those files.
 
 ## Rules that keep biting
 
