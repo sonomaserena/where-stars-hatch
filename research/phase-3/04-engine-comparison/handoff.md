@@ -45,7 +45,7 @@ If they're missing, rebuild them from public inputs with the recorded recipes. T
    Expect different bytes from a different build. Record the rebuilt files as a **regenerated candidate** with their new hashes, and say so in the report.
 4. **The light copy.** Make it with `light-doll.py`. Its frozen-hash check, and the hash check in `build.mjs`, may change only to the recorded regenerated candidate, with the change explained in the README and P3-04A.
 
-The rebuild is one to two hours of machine time. Do it once, before P3-04C, and only if the files are missing. Private files never go into Git.
+The rebuild should take about half an hour of mostly unattended machine time. The P3-03G regeneration took about 6 minutes, and the recorded P3-03H steps ran for a few minutes each. Do it once, before P3-04C, and only if the files are missing. Private files never go into Git.
 
 ## Rules that keep biting
 
