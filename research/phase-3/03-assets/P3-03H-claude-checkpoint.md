@@ -261,3 +261,5 @@ Earlier characters, for scale:
 - **Custody.** `h-doll.glb`, `h-dressed-finished.blend` and the 13 baked images are private Meshy derivatives, kept outside Git in the private working folder alongside the earlier copies. Independent retention of that folder is not verified and remains outstanding.
 - **Resources.** About 27 minutes elapsed. USD 0, zero credits, no new infrastructure.
 - **Next decision (founder).** Whether to name this doll the shared test character for the engine comparison, which is a separate round. Optimization (triangles, texture size and compression) would need its own authorization.
+
+**Founder decision, 4 December 2026.** The founder approved this doll as the shared test character for the engine comparison: "I guess he can be the shared test character." The engine comparison remains a separate round, and optimization still needs its own authorization. Production character selection and Gate 2 stay open.
