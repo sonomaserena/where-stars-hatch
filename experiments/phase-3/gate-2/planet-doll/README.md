@@ -2,7 +2,7 @@
 
 A private, matched comparison prototype for Gate 2. The same doll walks on the same small, fully traversable round planet, built once in Babylon.js and once in PlayCanvas, so the founder can compare the two engines on an iPhone. It is an isolated feasibility prototype, not production code, and it selects no engine.
 
-Research record and findings: [P3-04A](../../../../research/phase-3/04-engine-comparison/P3-04A-planet-doll.md).
+Research records and findings: [P3-04A](../../../../research/phase-3/04-engine-comparison/P3-04A-planet-doll.md) (the planet) and [P3-04C](../../../../research/phase-3/04-engine-comparison/P3-04C-busy-planet.md) (the Busy planet stress test).
 
 ## What is matched
 
@@ -23,6 +23,15 @@ Everything in `shared/` runs identically in both engines:
   - Light directions follow the doll, and only the doll casts shadows.
   - Both engines use ACES tone mapping, a pixel ratio capped at 2, and a 50° field of view.
   - The sky is a CSS gradient behind a transparent canvas, so it is identical in both.
+
+## Busy planet variant (P3-04C)
+
+The menu offers both engines in two variants. The page passes the choice to the engine code as `window.__planetVariant` (`planet` or `busy`), and the hash is `#playcanvas-busy` or `#babylon-busy` for the busy one.
+
+- **Scenery.** `buildDecor(true)` builds everything the baseline does, byte for byte, then a second pass from the same seeded builder adds trees at 1.3 m spacing and more bushes, still off the paths and places. The result is 68 trees and 92 bushes, against 32 and 46.
+- **Wanderers.** Two more copies of the doll, made from the one loaded file in each engine (`instantiateModelsToScene` in Babylon.js, `instantiateRenderEntity` in PlayCanvas). Each copy has its own skeleton and animation, and shares mesh and materials. The adapters' `loadDoll(bytes, copies)` returns a handle per copy, with `play(name, rate, phase)` and `set(position, rotation)`. `shared/app.js` walks the copies round the places in opposite directions, with pauses and phase-offset clips. A wanderer that stalls against the bench and the pond veers aside for a moment.
+- **Matched choices.** The copies receive shadows but cast none, in both engines. They use each engine's normal culling.
+- **Results card.** It names the variant and gives the triangle count of the scene, worked out from the shared geometry and the doll file.
 
 The doll is loaded from the same bytes in both. The Walk clip's root travel is zeroed in a working copy, again identically in both, so the code moves the doll.
 

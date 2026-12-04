@@ -54,22 +54,37 @@ run(async canvas => {
       e.addComponent('render', { meshInstances: [new MeshInstance(mesh, mat)], castShadows: false, receiveShadows: true });
       app.root.addChild(e);
     },
-    async loadDoll(bytes) {
+    async loadDoll(bytes, copies = 0) {
       const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
       const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' });
       app.assets.add(asset);
       await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
       URL.revokeObjectURL(url);
-      doll = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+      // each doll is its own entity from the one loaded file: own skin and animation, shared mesh and materials
+      const make = shadows => {
+        const e = asset.resource.instantiateRenderEntity({ castShadows: shadows, receiveShadows: true });
+        e.addComponent('anim', { activate: true });
+        for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource);
+        return e;
+      };
+      doll = make(true);
       dollRoot.addChild(doll);
-      doll.addComponent('anim', { activate: true });
       const durations = {};
-      for (const a of asset.resource.animations) {
-        const track = a.resource;
-        doll.anim.assignAnimation(track.name, track);
-        durations[track.name] = track.duration;
-      }
-      return { clips: Object.keys(durations), durations };
+      for (const a of asset.resource.animations) durations[a.resource.name] = a.resource.duration;
+      // Busy planet: the copies receive shadows but cast none, as in Babylon.js
+      const handles = Array.from({ length: copies }, (_, i) => {
+        const holder = new Entity('doll-copy' + (i + 1)), e = make(false), rot = new Quat();
+        holder.addChild(e); app.root.addChild(holder);
+        return {
+          play(name, rate = 1, phase = 0) {
+            e.anim.speed = rate;
+            e.anim.baseLayer.transition(name, 0.25);
+            e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
+          },
+          set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
+        };
+      });
+      return { clips: Object.keys(durations), durations, copies: handles };
     },
     play(name, rate = 1) {
       if (!doll?.anim) return;

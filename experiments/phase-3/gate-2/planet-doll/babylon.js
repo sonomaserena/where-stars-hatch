@@ -81,8 +81,12 @@ run(async canvas => {
       mesh.freezeWorldMatrix();
       statics.push(mesh);
     },
-    async loadDoll(bytes) {
+    async loadDoll(bytes, copies = 0) {
       const container = await LoadAssetContainerAsync(bytes, scene, { pluginExtension: '.glb', pluginOptions: { gltf: { animationStartMode: 0 } } });
+      // Busy planet: the extra dolls are cloned from the same loaded file before it joins the scene.
+      // Each clone has its own skeleton and animation groups and shares the geometry and materials.
+      const extra = [];
+      for (let i = 0; i < copies; i++) extra.push(container.instantiateModelsToScene(name => name + '-copy' + (i + 1), false));
       container.addAllToScene();
       const root = container.meshes.find(m => m.name === '__root__');
       root.parent = dollRoot;
@@ -90,7 +94,26 @@ run(async canvas => {
       const durations = {};
       for (const g of container.animationGroups) { g.stop(); groups[g.name] = g; durations[g.name] = g.to - g.from; g.enableBlending = true; g.blendingSpeed = 0.08; }
       for (const k in durations) durations[k] /= 60; // Babylon groups are in 60 fps frames
-      return { clips: Object.keys(groups), durations };
+      const handles = extra.map((inst, i) => {
+        const holder = new TransformNode('doll-copy' + (i + 1), scene);
+        holder.rotationQuaternion = Quaternion.Identity();
+        for (const n of inst.rootNodes) n.parent = holder;
+        // The copies receive shadows but cast none, as in PlayCanvas. They use the engine's normal
+        // culling, as PlayCanvas does, so neither engine draws a copy that is off screen.
+        for (const m of holder.getChildMeshes()) { m.receiveShadows = true; m.isPickable = false; }
+        const own = {};
+        for (const g of inst.animationGroups) { g.stop(); own[g.name.replace(/-copy\d+$/, '')] = g; g.enableBlending = true; g.blendingSpeed = 0.08; }
+        return {
+          play(name, rate = 1, phase = 0) {
+            const g = own[name]; if (!g) return;
+            for (const other of Object.values(own)) if (other !== g && other.isPlaying) other.stop();
+            g.start(true, rate, g.from, g.to, false);
+            g.goToFrame(g.from + (g.to - g.from) * phase);
+          },
+          set(p, q) { holder.position.set(p[0], p[1], p[2]); holder.rotationQuaternion.set(q[0], q[1], q[2], q[3]); },
+        };
+      });
+      return { clips: Object.keys(groups), durations, copies: handles };
     },
     play(name, rate = 1) {
       const g = groups[name]; if (!g) return;

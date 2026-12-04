@@ -1,7 +1,19 @@
 // Shared test harness: loading, controls, camera, the timed test and the results card.
 // Each engine supplies an adapter; everything the player touches is identical.
 import { RADIUS, WALK_RATE, WALK_SPEED, buildPlanet, buildDecor, createWalker, walk, turnToward,
-  cameraPose, basisQuat, tangent, rotate, v, PLACES } from './planet.js';
+  cameraPose, basisQuat, tangent, rotate, v, PLACES, DECOR_COUNTS } from './planet.js';
+
+// Which variant the menu chose: the baseline planet, or the Busy planet stress test (P3-04C).
+const BUSY = window.__planetVariant === 'busy';
+const VARIANT = BUSY ? 'Busy planet' : 'Planet';
+
+// Busy planet: two more copies of the doll walk their own loops round the four places, pausing at
+// each one. Their walk and idle cycles start at different points, so the three dolls never move in step.
+const WANDERERS = [
+  { route: ['hill', 'dock', 'cottage', 'orchard'], start: 0, pause: 3.5, phase: 0.33 },
+  { route: ['orchard', 'cottage', 'dock', 'hill'], start: 2, pause: 5.0, phase: 0.67 },
+];
+const ARRIVE = { cottage: 2.7, dock: 2.0, hill: 1.1, orchard: 1.0 }; // metres: the cottage is walked up to, not into
 
 // the timed test walks toward the place after the nearest one on the loop, so it never walks into a wall
 const ROUTE = ['cottage', 'dock', 'hill', 'orchard'];
@@ -59,6 +71,14 @@ function walkInPlace(bytes) {
   }
   return zeroed;
 }
+// triangles drawn for one doll, read from the file itself so both engines report the same number
+function dollTriangles(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset);
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + dv.getUint32(12, true))));
+  let t = 0;
+  for (const n of json.nodes) if (n.mesh != null) for (const p of json.meshes[n.mesh].primitives) t += json.accessors[p.indices].count / 3;
+  return t;
+}
 
 // ---------- the run ----------
 export async function run(createAdapter) {
@@ -73,16 +93,48 @@ export async function run(createAdapter) {
   bar.style.width = '100%';
   mark('downloadEnd');
   const zeroed = walkInPlace(model.bytes);
+  const dollTris = dollTriangles(model.bytes);
   status.textContent = 'Starting the engine…';
   mark('engineStart');
   const A = await createAdapter(canvas);
   $('engine').textContent = A.name + ' ' + A.version;
-  A.addStatic(buildPlanet(), 'planet');
-  A.addStatic(buildDecor(), 'decor');
+  const planet = buildPlanet(), decor = buildDecor(BUSY);
+  A.addStatic(planet, 'planet');
+  A.addStatic(decor, 'decor');
+  const stageTris = (planet.indices.length + decor.indices.length) / 3;
   mark('worldReady');
-  status.textContent = 'Preparing the doll…';
-  const doll = await A.loadDoll(model.bytes);
+  status.textContent = BUSY ? 'Preparing the three dolls…' : 'Preparing the doll…';
+  const doll = await A.loadDoll(model.bytes, BUSY ? WANDERERS.length : 0);
   mark('dollReady');
+  const sceneTris = stageTris + dollTris * (1 + doll.copies.length);
+
+  // the wandering dolls, each driven by the same shared walking code as the player's doll
+  const wanderers = doll.copies.map((handle, i) => {
+    const cfg = WANDERERS[i], n0 = PLACES[cfg.route[0]];
+    const w = { n: n0, f: tangent(PLACES[cfg.route[1]], n0) };
+    walk(w, w.f, ARRIVE[cfg.route[0]] + 0.4); // step off the place onto the path
+    return { handle, cfg, w, leg: 1, wait: cfg.start, clip: '', best: Infinity, stall: 0, veer: 0 };
+  });
+  const along = (a, b) => Math.acos(Math.min(1, v.dot(a, b))) * RADIUS;
+  const wanderClip = (o, name, rate) => { if (o.clip === name) return; o.clip = name; o.handle.play(name, rate, o.cfg.phase); };
+  function wanderStep(dt) {
+    for (const o of wanderers) {
+      if (o.wait > 0) { o.wait -= dt; wanderClip(o, 'Idle', 1); }
+      else {
+        const key = o.cfg.route[o.leg], goal = PLACES[key], gd = along(o.w.n, goal);
+        if (gd < ARRIVE[key]) { o.leg = (o.leg + 1) % o.cfg.route.length; o.wait = o.cfg.pause; o.best = Infinity; }
+        else {
+          // the bench and the pond leave too narrow a gap to walk straight through, so a wanderer that
+          // has made no progress for half a second veers aside for a moment and then heads on again
+          if (gd < o.best - 0.02) { o.best = gd; o.stall = 0; } else if ((o.stall += dt) > 0.5 && o.veer <= 0) o.veer = 1.2;
+          let dir = tangent(goal, o.w.n);
+          if (o.veer > 0) { o.veer -= dt; dir = rotate(dir, o.w.n, 1.3); if (o.veer <= 0) { o.stall = 0; o.best = gd; } }
+          turnToward(o.w, dir, dt * 5); walk(o.w, o.w.f, WALK_SPEED * dt); wanderClip(o, 'Walk', WALK_RATE);
+        }
+      }
+      o.handle.set(v.mul(o.w.n, RADIUS), basisQuat(o.w.n, o.w.f));
+    }
+  }
 
   // state
   const w = createWalker();
@@ -113,6 +165,7 @@ export async function run(createAdapter) {
     fpsAcc.push(real);
     if (time - fpsShown > 0.5) { const avg = fpsAcc.reduce((a, b) => a + b, 0) / fpsAcc.length; $('fps').textContent = Math.round(1 / avg) + ' fps'; fpsAcc = []; fpsShown = time; }
     if (test) test.tick(dt);
+    wanderStep(dt);
 
     // movement input: joystick, keys or the timed test
     let ix = input.x, iy = input.y;
@@ -237,8 +290,10 @@ export async function run(createAdapter) {
   function showResults() {
     const s = A.stats(), r = lastTest, f = n => Math.round(n);
     const lines = [
-      'Where Stars Hatch · planet doll test',
+      'Where Stars Hatch · planet doll test · ' + VARIANT,
       'Engine: ' + A.name + ' ' + A.version + ' · build ' + BUILD_ID,
+      'Variant: ' + VARIANT + ' · ' + (1 + doll.copies.length) + (doll.copies.length ? ' dolls' : ' doll') + ', ' + DECOR_COUNTS.trees + ' trees, ' + DECOR_COUNTS.bushes + ' bushes',
+      'Triangles in the scene: ' + sceneTris.toLocaleString('en-US') + ' (stage ' + stageTris.toLocaleString('en-US') + ', each doll ' + dollTris.toLocaleString('en-US') + ')',
       'Device: ' + navigator.userAgent,
       'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
       'Doll file: ' + model.name + ', ' + (model.total / 1048576).toFixed(1) + ' MB, ' + model.source + ', ' + model.check + (zeroed ? ', walk set to walk in place' : ''),
@@ -257,5 +312,5 @@ export async function run(createAdapter) {
 
   A.start(step);
   status.textContent = 'Ready';
-  window.__planetTest = { T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
+  window.__planetTest = { variant: VARIANT, sceneTris, wanderers, T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
 }

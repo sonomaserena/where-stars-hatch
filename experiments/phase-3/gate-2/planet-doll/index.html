@@ -25,6 +25,8 @@ h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:
 .planet{display:block;width:100%;height:auto;max-height:230px;margin:6px 0 14px}
 .go{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:8px 0 22px}
 .go button{min-height:64px;border:2px solid var(--ink);border-radius:18px;background:var(--card);font-weight:800;font-size:18px;padding:10px}
+.pick{font-size:15px;margin:10px 0 0;color:var(--soft);font-weight:800;letter-spacing:.02em}
+.go.calm button{min-height:52px;border-width:1px;font-size:16px}
 .go button small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
 .go button:focus-visible,.bar button:focus-visible,.pad button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 ol{padding-left:1.3em;margin:0}
@@ -66,7 +68,7 @@ ol li{margin:0 0 12px}
 <body>
 <section id="menu">
   <h1>The planet doll test</h1>
-  <p class="lede">The same doll on the same little planet, built twice: once in Babylon.js and once in PlayCanvas. Try each one, then send me the two results.</p>
+  <p class="lede">The same doll on the same little planet, built twice: once in Babylon.js and once in PlayCanvas. This round is the <b>Busy planet</b>: twice the trees and bushes, and two more dolls wandering their own way round.</p>
   <svg class="planet" viewBox="0 0 400 220" role="img" aria-label="A small round planet with a pink-roofed cottage and a doll standing on top">
     <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#a5c07a"/><stop offset="1" stop-color="#5f8b55"/></radialGradient></defs>
     <circle cx="200" cy="300" r="190" fill="url(#g)"/>
@@ -77,27 +79,33 @@ ol li{margin:0 0 12px}
     <circle cx="318" cy="126" r="16" fill="#b8a6d6"/><rect x="315" y="138" width="6" height="12" fill="#8a5f43"/>
     <circle cx="60" cy="30" r="3" fill="#e8bd77"/><circle cx="340" cy="22" r="2.5" fill="#a99bc9"/><circle cx="300" cy="52" r="2" fill="#e8bd77"/>
   </svg>
+  <h2 class="pick">Busy planet</h2>
   <div class="go">
-    <button data-engine="babylon">Babylon.js<small>Test 1</small></button>
-    <button data-engine="playcanvas">PlayCanvas<small>Test 2</small></button>
+    <button data-engine="playcanvas" data-variant="busy">PlayCanvas<small>Busy · first</small></button>
+    <button data-engine="babylon" data-variant="busy">Babylon.js<small>Busy · second</small></button>
+  </div>
+  <h2 class="pick">The planet as before</h2>
+  <div class="go calm">
+    <button data-engine="playcanvas">PlayCanvas<small>One doll</small></button>
+    <button data-engine="babylon">Babylon.js<small>One doll</small></button>
   </div>
   <div class="card">
-    <h2>What to do, for each engine</h2>
+    <h2>What to do: Busy planet, PlayCanvas first</h2>
     <ol>
-      <li><b>Open it and wait for the doll.</b> The page is about 15 MB, so it can take a little while to appear the first time.</li>
-      <li><b>Walk all the way around the planet.</b> The doll starts looking at the cottage. Drag the circle at the bottom left to turn round and walk away. Watch the cottage sink behind the curve, keep going, and see if it comes back into view from the other side. It takes about two minutes.</li>
-      <li><b>Look around.</b> Drag anywhere else to turn the camera, pinch to zoom. Try <b>Closer</b>, <b>Wave</b> and <b>Planet</b>.</li>
-      <li><b>Tap Run test</b> and leave the phone alone for 30 seconds. The doll walks, the camera circles, then it shows the whole planet.</li>
-      <li><b>Tap Copy results</b> and paste them to me, then tap <b>‹ Tests</b> and do the other engine.</li>
+      <li><b>Open Busy planet in PlayCanvas and wait for the dolls.</b> The page is about 15 MB, so it can take a little while the first time.</li>
+      <li><b>Wander for a minute.</b> Drag the circle at the bottom left to walk. Head round the planet and find the other two dolls on the paths; they stop at the cottage, the dock, the hill and the orchard. Try <b>Planet</b> to see all three at once.</li>
+      <li><b>Tap Run test</b> and leave the phone alone for 30 seconds.</li>
+      <li><b>Tap Copy results</b> and paste them to me, then tap <b>‹ Tests</b> and do Babylon.js the same way.</li>
+      <li>If you're willing, do the pair again later with Babylon.js first, so we can see whether going second matters.</li>
     </ol>
   </div>
   <div class="card">
     <h2>Then tell me, in your own words</h2>
     <ol>
-      <li>Which one felt smoother to walk and turn?</li>
-      <li>Which doll looked nicer: skin, sweater, hair?</li>
-      <li>Did walking round the planet feel like a little world?</li>
-      <li>Did either one go blank, reload itself, or make the phone warm?</li>
+      <li>Which one felt smoother with the crowd about?</li>
+      <li>Did the planet feel livelier, or just busier?</li>
+      <li>Did anything stutter, pop in, go blank or reload?</li>
+      <li>Did the phone get warm?</li>
     </ol>
     <p class="note">If <b>‹ Tests</b> ever does nothing, close this page and open it again. The doll is a test character; no personal information is used anywhere.</p>
   </div>
@@ -144,7 +152,8 @@ ol li{margin:0 0 12px}
   // Everything travels inside this one page: the host serves a page's separate files through a
   // cookie that iPhone browsers block in embedded pages. The engine code is unpacked, then started
   // by the first way of running a module that this viewer allows.
-  const open = async name => {
+  const open = async (name, variant) => {
+    window.__planetVariant = variant || 'planet'; // read by the engine code when it starts
     $('menu').hidden = true;
     $('view').classList.add('on');
     // The packed engines and doll follow this script in the page; wait for them if they are still arriving.
@@ -173,10 +182,14 @@ ol li{margin:0 0 12px}
     }
     fail('The engine code would not start. ' + tried.join(' | '));
   };
-  for (const b of document.querySelectorAll('[data-engine]')) b.onclick = () => { try { location.hash = b.dataset.engine; } catch {} open(b.dataset.engine); };
+  for (const b of document.querySelectorAll('[data-engine]')) b.onclick = () => {
+    const variant = b.dataset.variant || 'planet';
+    try { location.hash = b.dataset.engine + (variant === 'busy' ? '-busy' : ''); } catch {}
+    open(b.dataset.engine, variant);
+  };
   $('back').onclick = () => { try { location.hash = ''; } catch {} location.reload(); };
-  const start = location.hash.slice(1);
-  if (start === 'babylon' || start === 'playcanvas') open(start);
+  const [start, variant] = location.hash.slice(1).split('-');
+  if (start === 'babylon' || start === 'playcanvas') open(start, variant === 'busy' ? 'busy' : 'planet');
 }
 </script>
 <!--EMBED-->

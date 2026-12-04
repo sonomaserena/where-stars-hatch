@@ -186,9 +186,12 @@ function box(mb, fr, c, h, color) {
 const ball = (mb, fr, x, y, z, r, color, seg = 16) => lathe(mb, fr, blob(r, 2 * r, Math.max(6, seg / 2 | 0)), color, seg, [x, y - r, z]);
 const dist = (p, q) => Math.acos(Math.min(1, v.dot(p, q))) * RADIUS;
 
-export const OBSTACLES = []; // [unit point, radius in metres] the doll walks around
+export const OBSTACLES = [];
+export const DECOR_COUNTS = {}; // [unit point, radius in metres] the doll walks around
 
-export function buildDecor() {
+// busy: the Busy planet variant (P3-04C). It keeps every baseline item in the same place, then a
+// second pass from the same seeded builder roughly doubles the groves' trees and bushes.
+export function buildDecor(busy = false) {
   const mb = new MeshBuilder(), rand = rng(42);
   OBSTACLES.length = 0;
 
@@ -278,27 +281,37 @@ export function buildDecor() {
   const grove = p => Math.sin(p[0] * 2.3 + 1.1) * Math.cos(p[1] * 2.1 - p[2] * 1.7); // > 0 inside a grove
   const trees = [];
   let guard = 0;
-  while (trees.length < 34 && guard++ < 20000) {
-    const p = randomPoint();
-    if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
-    if (trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
-    const fr = frameAt(p, rand() * 6.28), kind = rand(), s = 0.85 + rand() * 0.35;
-    if (kind < 0.45) roundTree(fr, s, mix(P.leaf, P.leaf2, rand()), false);
-    else if (kind < 0.7) roundTree(fr, s * 0.9, mix(P.blossom, P.cream, rand() * 0.3), false);
-    else spire(fr, s, rand() < 0.5 ? P.lavender : P.fir);
-    trees.push(p);
-    OBSTACLES.push([p, 0.35 * s]);
-  }
+  const bushSpots = [];
+  const addTrees = (target, spacing, clearance) => {
+    let guard = 0;
+    while (trees.length < target && guard++ < 20000) {
+      const p = randomPoint();
+      if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
+      if (trees.some(q => dist(p, q) < spacing) || OBSTACLES.some(([q, r]) => dist(p, q) < r + clearance)) continue;
+      if (bushSpots.some(q => dist(p, q) < 0.9)) continue;
+      const fr = frameAt(p, rand() * 6.28), kind = rand(), s = 0.85 + rand() * 0.35;
+      if (kind < 0.45) roundTree(fr, s, mix(P.leaf, P.leaf2, rand()), false);
+      else if (kind < 0.7) roundTree(fr, s * 0.9, mix(P.blossom, P.cream, rand() * 0.3), false);
+      else spire(fr, s, rand() < 0.5 ? P.lavender : P.fir);
+      trees.push(p);
+      OBSTACLES.push([p, 0.35 * s]);
+    }
+  };
   // soft round bushes
-  let bushes = 0; guard = 0;
-  while (bushes < 46 && guard++ < 20000) {
-    const p = randomPoint();
-    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
-    const fr = frameAt(p, rand() * 6.28), c = mix(P.moss, P.leaf2, rand());
-    ball(mb, fr, 0, 0.3, 0, 0.36, c, 14);
-    ball(mb, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12);
-    bushes++;
-  }
+  const addBushes = (target, spacing = 0) => {
+    let guard = 0;
+    while (bushSpots.length < target && guard++ < 20000) {
+      const p = randomPoint();
+      if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
+      if (spacing && bushSpots.some(q => dist(p, q) < spacing)) continue;
+      const fr = frameAt(p, rand() * 6.28), c = mix(P.moss, P.leaf2, rand());
+      ball(mb, fr, 0, 0.3, 0, 0.36, c, 14);
+      ball(mb, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12);
+      bushSpots.push(p);
+    }
+  };
+  addTrees(34, 2.3, 1.4);
+  addBushes(46);
   // flowers gathered in little patches along the path edges
   let patches = 0; guard = 0;
   while (patches < 22 && guard++ < 20000) {
@@ -312,6 +325,11 @@ export function buildDecor() {
     }
     patches++;
   }
+  if (busy) { // second pass: tighter spacing inside the same groves, still off the paths and places
+    addTrees(68, 1.3, 0.7);
+    addBushes(92, 0.8);
+  }
+  DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
   return mb.finish();
 }
 
