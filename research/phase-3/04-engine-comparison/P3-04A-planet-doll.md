@@ -206,5 +206,5 @@ The founder's answers are recorded as founder-confirmed observations. The copied
 
 1. **Default next step.** Treat PlayCanvas as the lead candidate for the next Gate 2 step, and keep Babylon.js as the alternate. This is a research ordering, not a selection. The steadier frames matter more for a game you walk around in than the one-off 1.3 s difference in preparing the doll.
 2. Make one bounded stress variant to separate the engines more clearly on the same phone: a denser grove and two or three dolls on the planet. It stays within the single-page 16 MiB limit and needs no spending or infrastructure.
-3. Author a jog or skipping run cycle for the doll, to reach the pace the founder prefers (D-008). This is a Blender authoring task and needs its own assignment under the Blender safeguards.
+3. Author a jog or skipping run cycle for the doll, to reach the pace the founder prefers (D-008). This is a Blender authoring task. Its assignment, [P3-04B](P3-04B-jog-assignment.md), is drafted and held for the founder's go-ahead.
 4. Refining the art direction of the doll and the world remains a later, separate stage.
