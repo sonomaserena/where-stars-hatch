@@ -1,0 +1,75 @@
+{
+ "hidden_body": {
+  "covered_positions_by_frame": {
+   "1": 16085,
+   "70": 16077,
+   "116": 16109,
+   "165": 15993,
+   "182": 15993
+  },
+  "covered_all_frames": 14524,
+  "faces_removed": 28224
+ },
+ "body_after": {
+  "vertices": 59989,
+  "triangles": 107140,
+  "keys": [
+   "Basis",
+   "Knee volume.L",
+   "Knee volume.R",
+   "Seat compression",
+   "Blink | both lids",
+   "Smile | corners and cheeks",
+   "Sit | relaxed hips and knees"
+  ]
+ },
+ "garments": {
+  "Sweater | knit": {
+   "vertices": 13233,
+   "triangles": 25941,
+   "keys": 6
+  },
+  "Trousers | corduroy": {
+   "vertices": 5938,
+   "triangles": 11514,
+   "keys": 6
+  },
+  "Sweater | rolled collar": {
+   "vertices": 1524,
+   "triangles": 3048,
+   "keys": 6
+  },
+  "Trousers | turn-ups": {
+   "vertices": 2360,
+   "triangles": 4720,
+   "keys": 6
+  }
+ },
+ "bakes": {
+  "skin": [
+   "skin-roughness 2048 (paint and normal map reused)"
+  ],
+  "Sweater | knit": [
+   "knit colour/roughness/normal 2048"
+  ],
+  "Trousers | corduroy": [
+   "corduroy colour/roughness/normal 2048"
+  ],
+  "Sweater | rolled collar": [
+   "rolled-collar colour/roughness/normal 512"
+  ],
+  "Trousers | turn-ups": [
+   "turn-ups colour/roughness/normal 512"
+  ]
+ },
+ "triangles": {
+  "Felt doll | original textured surface": 107140,
+  "Sweater | knit": 25941,
+  "Trousers | corduroy": 11514,
+  "Sweater | rolled collar": 3048,
+  "Trousers | turn-ups": 4720,
+  "Hair | coiled mass": 9672,
+  "Hair | coil clusters": 33640
+ },
+ "triangles_total": 195675
+}

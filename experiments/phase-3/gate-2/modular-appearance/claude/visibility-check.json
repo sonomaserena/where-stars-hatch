@@ -1,0 +1,728 @@
+{
+ "views": 96,
+ "frames": [
+  1,
+  70,
+  116,
+  182
+ ],
+ "azimuths_deg": [
+  0,
+  45,
+  90,
+  135,
+  180,
+  225,
+  270,
+  315
+ ],
+ "elevations_deg": [
+  -25,
+  0,
+  30
+ ],
+ "resolution": [
+  420,
+  620
+ ],
+ "pixels_before": {
+  "body": 3330578,
+  "hole_into_body": 2,
+  "garment": 3774289,
+  "garment_inside": 921,
+  "hair": 2034888
+ },
+ "pixels_after": {
+  "body": 3330218,
+  "hole_into_body": 2,
+  "garment": 3774567,
+  "garment_inside": 1005,
+  "hair": 2034888
+ },
+ "changed_pixels_before_to_after": {
+  "garment->body": 278,
+  "body->garment": 614,
+  "garment->garment_inside": 105,
+  "garment_inside->garment": 52,
+  "body->garment_inside": 32,
+  "background->garment_inside": 13,
+  "garment->background": 12,
+  "garment_inside->body": 9,
+  "background->garment": 7,
+  "garment_inside->background": 5
+ },
+ "per_view_after": {
+  "f001-a000-e-25.png": {
+   "body": 52597,
+   "hole_into_body": 0,
+   "garment": 48336,
+   "garment_inside": 16,
+   "hair": 8112
+  },
+  "f001-a000-e+00.png": {
+   "body": 45413,
+   "hole_into_body": 0,
+   "garment": 54758,
+   "garment_inside": 1,
+   "hair": 12456
+  },
+  "f001-a000-e+30.png": {
+   "body": 37663,
+   "hole_into_body": 0,
+   "garment": 52128,
+   "garment_inside": 1,
+   "hair": 20065
+  },
+  "f001-a045-e-25.png": {
+   "body": 49700,
+   "hole_into_body": 0,
+   "garment": 39432,
+   "garment_inside": 5,
+   "hair": 10232
+  },
+  "f001-a045-e+00.png": {
+   "body": 41095,
+   "hole_into_body": 0,
+   "garment": 46088,
+   "garment_inside": 1,
+   "hair": 14863
+  },
+  "f001-a045-e+30.png": {
+   "body": 34274,
+   "hole_into_body": 0,
+   "garment": 43821,
+   "garment_inside": 0,
+   "hair": 22044
+  },
+  "f001-a090-e-25.png": {
+   "body": 42859,
+   "hole_into_body": 1,
+   "garment": 25199,
+   "garment_inside": 0,
+   "hair": 14887
+  },
+  "f001-a090-e+00.png": {
+   "body": 30627,
+   "hole_into_body": 0,
+   "garment": 29797,
+   "garment_inside": 0,
+   "hair": 20396
+  },
+  "f001-a090-e+30.png": {
+   "body": 24711,
+   "hole_into_body": 0,
+   "garment": 29904,
+   "garment_inside": 52,
+   "hair": 27330
+  },
+  "f001-a135-e-25.png": {
+   "body": 40797,
+   "hole_into_body": 0,
+   "garment": 40920,
+   "garment_inside": 8,
+   "hair": 20121
+  },
+  "f001-a135-e+00.png": {
+   "body": 28228,
+   "hole_into_body": 0,
+   "garment": 47126,
+   "garment_inside": 0,
+   "hair": 26741
+  },
+  "f001-a135-e+30.png": {
+   "body": 18814,
+   "hole_into_body": 0,
+   "garment": 44971,
+   "garment_inside": 14,
+   "hair": 33627
+  },
+  "f001-a180-e-25.png": {
+   "body": 39865,
+   "hole_into_body": 0,
+   "garment": 49470,
+   "garment_inside": 9,
+   "hair": 22429
+  },
+  "f001-a180-e+00.png": {
+   "body": 27166,
+   "hole_into_body": 0,
+   "garment": 56280,
+   "garment_inside": 1,
+   "hair": 29180
+  },
+  "f001-a180-e+30.png": {
+   "body": 16394,
+   "hole_into_body": 0,
+   "garment": 53808,
+   "garment_inside": 4,
+   "hair": 36391
+  },
+  "f001-a225-e-25.png": {
+   "body": 40880,
+   "hole_into_body": 0,
+   "garment": 40921,
+   "garment_inside": 19,
+   "hair": 20046
+  },
+  "f001-a225-e+00.png": {
+   "body": 28258,
+   "hole_into_body": 0,
+   "garment": 47121,
+   "garment_inside": 2,
+   "hair": 26665
+  },
+  "f001-a225-e+30.png": {
+   "body": 18828,
+   "hole_into_body": 0,
+   "garment": 44939,
+   "garment_inside": 11,
+   "hair": 33634
+  },
+  "f001-a270-e-25.png": {
+   "body": 42972,
+   "hole_into_body": 0,
+   "garment": 25162,
+   "garment_inside": 2,
+   "hair": 14790
+  },
+  "f001-a270-e+00.png": {
+   "body": 30700,
+   "hole_into_body": 0,
+   "garment": 29780,
+   "garment_inside": 0,
+   "hair": 20339
+  },
+  "f001-a270-e+30.png": {
+   "body": 24744,
+   "hole_into_body": 0,
+   "garment": 29917,
+   "garment_inside": 57,
+   "hair": 27317
+  },
+  "f001-a315-e-25.png": {
+   "body": 49730,
+   "hole_into_body": 0,
+   "garment": 39494,
+   "garment_inside": 2,
+   "hair": 10212
+  },
+  "f001-a315-e+00.png": {
+   "body": 41152,
+   "hole_into_body": 0,
+   "garment": 46071,
+   "garment_inside": 1,
+   "hair": 14871
+  },
+  "f001-a315-e+30.png": {
+   "body": 34290,
+   "hole_into_body": 0,
+   "garment": 43788,
+   "garment_inside": 2,
+   "hair": 22072
+  },
+  "f070-a000-e-25.png": {
+   "body": 51194,
+   "hole_into_body": 0,
+   "garment": 46928,
+   "garment_inside": 6,
+   "hair": 8102
+  },
+  "f070-a000-e+00.png": {
+   "body": 43249,
+   "hole_into_body": 0,
+   "garment": 54475,
+   "garment_inside": 2,
+   "hair": 12471
+  },
+  "f070-a000-e+30.png": {
+   "body": 35366,
+   "hole_into_body": 0,
+   "garment": 52514,
+   "garment_inside": 4,
+   "hair": 20084
+  },
+  "f070-a045-e-25.png": {
+   "body": 48363,
+   "hole_into_body": 0,
+   "garment": 37562,
+   "garment_inside": 3,
+   "hair": 10236
+  },
+  "f070-a045-e+00.png": {
+   "body": 40537,
+   "hole_into_body": 0,
+   "garment": 44089,
+   "garment_inside": 2,
+   "hair": 14872
+  },
+  "f070-a045-e+30.png": {
+   "body": 33458,
+   "hole_into_body": 0,
+   "garment": 41916,
+   "garment_inside": 5,
+   "hair": 22046
+  },
+  "f070-a090-e-25.png": {
+   "body": 43164,
+   "hole_into_body": 0,
+   "garment": 27871,
+   "garment_inside": 0,
+   "hair": 14891
+  },
+  "f070-a090-e+00.png": {
+   "body": 32895,
+   "hole_into_body": 0,
+   "garment": 31762,
+   "garment_inside": 2,
+   "hair": 20394
+  },
+  "f070-a090-e+30.png": {
+   "body": 25858,
+   "hole_into_body": 0,
+   "garment": 30843,
+   "garment_inside": 54,
+   "hair": 27345
+  },
+  "f070-a135-e-25.png": {
+   "body": 40010,
+   "hole_into_body": 0,
+   "garment": 40056,
+   "garment_inside": 0,
+   "hair": 20118
+  },
+  "f070-a135-e+00.png": {
+   "body": 26990,
+   "hole_into_body": 0,
+   "garment": 45534,
+   "garment_inside": 4,
+   "hair": 26739
+  },
+  "f070-a135-e+30.png": {
+   "body": 19758,
+   "hole_into_body": 0,
+   "garment": 42395,
+   "garment_inside": 16,
+   "hair": 33650
+  },
+  "f070-a180-e-25.png": {
+   "body": 39790,
+   "hole_into_body": 0,
+   "garment": 47541,
+   "garment_inside": 28,
+   "hair": 22417
+  },
+  "f070-a180-e+00.png": {
+   "body": 28509,
+   "hole_into_body": 0,
+   "garment": 52489,
+   "garment_inside": 11,
+   "hair": 29187
+  },
+  "f070-a180-e+30.png": {
+   "body": 19258,
+   "hole_into_body": 0,
+   "garment": 48282,
+   "garment_inside": 6,
+   "hair": 36387
+  },
+  "f070-a225-e-25.png": {
+   "body": 40695,
+   "hole_into_body": 0,
+   "garment": 38392,
+   "garment_inside": 16,
+   "hair": 20056
+  },
+  "f070-a225-e+00.png": {
+   "body": 30342,
+   "hole_into_body": 0,
+   "garment": 42488,
+   "garment_inside": 7,
+   "hair": 26662
+  },
+  "f070-a225-e+30.png": {
+   "body": 22541,
+   "hole_into_body": 0,
+   "garment": 37816,
+   "garment_inside": 13,
+   "hair": 33633
+  },
+  "f070-a270-e-25.png": {
+   "body": 44765,
+   "hole_into_body": 0,
+   "garment": 25818,
+   "garment_inside": 1,
+   "hair": 14797
+  },
+  "f070-a270-e+00.png": {
+   "body": 34151,
+   "hole_into_body": 0,
+   "garment": 30555,
+   "garment_inside": 3,
+   "hair": 20344
+  },
+  "f070-a270-e+30.png": {
+   "body": 27428,
+   "hole_into_body": 0,
+   "garment": 29924,
+   "garment_inside": 58,
+   "hair": 27323
+  },
+  "f070-a315-e-25.png": {
+   "body": 48514,
+   "hole_into_body": 0,
+   "garment": 38749,
+   "garment_inside": 6,
+   "hair": 10211
+  },
+  "f070-a315-e+00.png": {
+   "body": 38119,
+   "hole_into_body": 0,
+   "garment": 46271,
+   "garment_inside": 2,
+   "hair": 14875
+  },
+  "f070-a315-e+30.png": {
+   "body": 31631,
+   "hole_into_body": 0,
+   "garment": 45075,
+   "garment_inside": 5,
+   "hair": 22066
+  },
+  "f116-a000-e-25.png": {
+   "body": 52128,
+   "hole_into_body": 0,
+   "garment": 48354,
+   "garment_inside": 17,
+   "hair": 8126
+  },
+  "f116-a000-e+00.png": {
+   "body": 46286,
+   "hole_into_body": 0,
+   "garment": 52818,
+   "garment_inside": 5,
+   "hair": 12462
+  },
+  "f116-a000-e+30.png": {
+   "body": 39610,
+   "hole_into_body": 0,
+   "garment": 48228,
+   "garment_inside": 4,
+   "hair": 20071
+  },
+  "f116-a045-e-25.png": {
+   "body": 45029,
+   "hole_into_body": 0,
+   "garment": 42891,
+   "garment_inside": 8,
+   "hair": 9331
+  },
+  "f116-a045-e+00.png": {
+   "body": 40680,
+   "hole_into_body": 0,
+   "garment": 46513,
+   "garment_inside": 2,
+   "hair": 14277
+  },
+  "f116-a045-e+30.png": {
+   "body": 35709,
+   "hole_into_body": 0,
+   "garment": 40310,
+   "garment_inside": 9,
+   "hair": 21483
+  },
+  "f116-a090-e-25.png": {
+   "body": 35774,
+   "hole_into_body": 1,
+   "garment": 32791,
+   "garment_inside": 3,
+   "hair": 14077
+  },
+  "f116-a090-e+00.png": {
+   "body": 28076,
+   "hole_into_body": 0,
+   "garment": 34583,
+   "garment_inside": 1,
+   "hair": 19470
+  },
+  "f116-a090-e+30.png": {
+   "body": 25917,
+   "hole_into_body": 0,
+   "garment": 30259,
+   "garment_inside": 83,
+   "hair": 26454
+  },
+  "f116-a135-e-25.png": {
+   "body": 38764,
+   "hole_into_body": 0,
+   "garment": 45050,
+   "garment_inside": 9,
+   "hair": 19542
+  },
+  "f116-a135-e+00.png": {
+   "body": 27849,
+   "hole_into_body": 0,
+   "garment": 50145,
+   "garment_inside": 3,
+   "hair": 26024
+  },
+  "f116-a135-e+30.png": {
+   "body": 19473,
+   "hole_into_body": 0,
+   "garment": 46279,
+   "garment_inside": 26,
+   "hair": 32898
+  },
+  "f116-a180-e-25.png": {
+   "body": 37851,
+   "hole_into_body": 0,
+   "garment": 49609,
+   "garment_inside": 11,
+   "hair": 22428
+  },
+  "f116-a180-e+00.png": {
+   "body": 26299,
+   "hole_into_body": 0,
+   "garment": 56086,
+   "garment_inside": 5,
+   "hair": 29183
+  },
+  "f116-a180-e+30.png": {
+   "body": 16630,
+   "hole_into_body": 0,
+   "garment": 53229,
+   "garment_inside": 3,
+   "hair": 36373
+  },
+  "f116-a225-e-25.png": {
+   "body": 38760,
+   "hole_into_body": 0,
+   "garment": 40016,
+   "garment_inside": 19,
+   "hair": 20680
+  },
+  "f116-a225-e+00.png": {
+   "body": 26823,
+   "hole_into_body": 0,
+   "garment": 47242,
+   "garment_inside": 6,
+   "hair": 27401
+  },
+  "f116-a225-e+30.png": {
+   "body": 17528,
+   "hole_into_body": 0,
+   "garment": 42879,
+   "garment_inside": 1,
+   "hair": 34338
+  },
+  "f116-a270-e-25.png": {
+   "body": 43001,
+   "hole_into_body": 0,
+   "garment": 25162,
+   "garment_inside": 2,
+   "hair": 15630
+  },
+  "f116-a270-e+00.png": {
+   "body": 30628,
+   "hole_into_body": 0,
+   "garment": 30211,
+   "garment_inside": 3,
+   "hair": 21287
+  },
+  "f116-a270-e+30.png": {
+   "body": 23558,
+   "hole_into_body": 0,
+   "garment": 29852,
+   "garment_inside": 21,
+   "hair": 28182
+  },
+  "f116-a315-e-25.png": {
+   "body": 49275,
+   "hole_into_body": 0,
+   "garment": 40670,
+   "garment_inside": 5,
+   "hair": 10768
+  },
+  "f116-a315-e+00.png": {
+   "body": 42029,
+   "hole_into_body": 0,
+   "garment": 46492,
+   "garment_inside": 3,
+   "hair": 15496
+  },
+  "f116-a315-e+30.png": {
+   "body": 36338,
+   "hole_into_body": 0,
+   "garment": 42319,
+   "garment_inside": 4,
+   "hair": 22597
+  },
+  "f182-a000-e-25.png": {
+   "body": 54632,
+   "hole_into_body": 0,
+   "garment": 27131,
+   "garment_inside": 27,
+   "hair": 7698
+  },
+  "f182-a000-e+00.png": {
+   "body": 49757,
+   "hole_into_body": 0,
+   "garment": 36758,
+   "garment_inside": 17,
+   "hair": 11849
+  },
+  "f182-a000-e+30.png": {
+   "body": 44237,
+   "hole_into_body": 0,
+   "garment": 45176,
+   "garment_inside": 13,
+   "hair": 19266
+  },
+  "f182-a045-e-25.png": {
+   "body": 51768,
+   "hole_into_body": 0,
+   "garment": 23792,
+   "garment_inside": 18,
+   "hair": 10023
+  },
+  "f182-a045-e+00.png": {
+   "body": 44999,
+   "hole_into_body": 0,
+   "garment": 33472,
+   "garment_inside": 9,
+   "hair": 14427
+  },
+  "f182-a045-e+30.png": {
+   "body": 39875,
+   "hole_into_body": 0,
+   "garment": 39245,
+   "garment_inside": 12,
+   "hair": 21418
+  },
+  "f182-a090-e-25.png": {
+   "body": 41878,
+   "hole_into_body": 0,
+   "garment": 26089,
+   "garment_inside": 4,
+   "hair": 14967
+  },
+  "f182-a090-e+00.png": {
+   "body": 29947,
+   "hole_into_body": 0,
+   "garment": 28718,
+   "garment_inside": 4,
+   "hair": 20278
+  },
+  "f182-a090-e+30.png": {
+   "body": 27482,
+   "hole_into_body": 0,
+   "garment": 30932,
+   "garment_inside": 52,
+   "hair": 26978
+  },
+  "f182-a135-e-25.png": {
+   "body": 35240,
+   "hole_into_body": 0,
+   "garment": 30110,
+   "garment_inside": 5,
+   "hair": 20766
+  },
+  "f182-a135-e+00.png": {
+   "body": 22008,
+   "hole_into_body": 0,
+   "garment": 33883,
+   "garment_inside": 6,
+   "hair": 27273
+  },
+  "f182-a135-e+30.png": {
+   "body": 13060,
+   "hole_into_body": 0,
+   "garment": 30542,
+   "garment_inside": 10,
+   "hair": 33876
+  },
+  "f182-a180-e-25.png": {
+   "body": 33025,
+   "hole_into_body": 0,
+   "garment": 32654,
+   "garment_inside": 3,
+   "hair": 23233
+  },
+  "f182-a180-e+00.png": {
+   "body": 19332,
+   "hole_into_body": 0,
+   "garment": 36983,
+   "garment_inside": 2,
+   "hair": 29995
+  },
+  "f182-a180-e+30.png": {
+   "body": 5513,
+   "hole_into_body": 0,
+   "garment": 30088,
+   "garment_inside": 9,
+   "hair": 36913
+  },
+  "f182-a225-e-25.png": {
+   "body": 35214,
+   "hole_into_body": 0,
+   "garment": 30257,
+   "garment_inside": 4,
+   "hair": 20698
+  },
+  "f182-a225-e+00.png": {
+   "body": 21885,
+   "hole_into_body": 0,
+   "garment": 34059,
+   "garment_inside": 3,
+   "hair": 27202
+  },
+  "f182-a225-e+30.png": {
+   "body": 12895,
+   "hole_into_body": 0,
+   "garment": 30726,
+   "garment_inside": 5,
+   "hair": 33880
+  },
+  "f182-a270-e-25.png": {
+   "body": 41856,
+   "hole_into_body": 0,
+   "garment": 26161,
+   "garment_inside": 0,
+   "hair": 14845
+  },
+  "f182-a270-e+00.png": {
+   "body": 29859,
+   "hole_into_body": 0,
+   "garment": 28871,
+   "garment_inside": 2,
+   "hair": 20214
+  },
+  "f182-a270-e+30.png": {
+   "body": 27288,
+   "hole_into_body": 0,
+   "garment": 31178,
+   "garment_inside": 57,
+   "hair": 26977
+  },
+  "f182-a315-e-25.png": {
+   "body": 51611,
+   "hole_into_body": 0,
+   "garment": 24070,
+   "garment_inside": 7,
+   "hair": 9966
+  },
+  "f182-a315-e+00.png": {
+   "body": 44825,
+   "hole_into_body": 0,
+   "garment": 33680,
+   "garment_inside": 5,
+   "hair": 14413
+  },
+  "f182-a315-e+30.png": {
+   "body": 39675,
+   "hole_into_body": 0,
+   "garment": 39428,
+   "garment_inside": 16,
+   "hair": 21429
+  }
+ }
+}

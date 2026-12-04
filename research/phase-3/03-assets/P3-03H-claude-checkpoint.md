@@ -152,3 +152,112 @@ The remaining overlaps are at the turn-ups behind the calf, where the cuffs touc
 **Resources.** About 15 minutes elapsed and about 6 active-machine minutes. USD 0, zero credits.
 
 **Founder review, 4 December 2026.** The founder judged the seated pose "still a bit off" and deferred further seated work to a future round, preferring to move on. Trousers and the gentler sit remain in the current working copy. Seated shape stays an open artistic qualification.
+
+## Finishing pass and game file (founder-authorized, 4 December 2026, 09:23–09:50 UTC)
+
+The founder asked for a finishing pass so the doll can serve as the shared test character for the engine comparison. It had three parts: fix the hidden underarm overlap by removing skin under the clothes, export one game file, and measure his weight against earlier characters. Optimization was not authorized and none was done. Scripts and data are in [the experiment folder](../../../experiments/phase-3/gate-2/modular-appearance/claude/README.md), steps 8 and 9.
+
+### What was done
+
+- **Hidden skin removed.**
+  - Rule: a body point counts as covered when a sweater or trouser surface lies over or under it. That means a hit within 30 mm along its normal, or, for grazing contact, any garment surface within 12 mm. The covering point must also be at least 30 mm from every garment opening.
+  - It must be covered in all five sampled frames: rest 1, Walk 70, Greeting 116, Sit 165 and the hold at 182. The covered set was then shrunk by two rings of vertices.
+  - Result: 14,524 welded positions qualified and 28,224 body triangles were removed. The body went from 135,364 to 107,140 triangles, 20.9% fewer. Every body shape key survived.
+  - **Negative result:** the first attempt used the ray test alone. It removed 13,612 triangles but left the underarm untouched: 2,725 buried sweater points before and after.
+    - Cause (`underarm_debug.py`): about 190 of the 1,021 torso points under the overlap touch the sweater at a grazing angle, so neither normal ray finds it.
+    - The two-ring shrink then protected the whole patch. Adding the 12 mm nearest-surface rule fixed it.
+- **Garment thickness made real.**
+  - The rim-only Solidify on the sweater, collar, trousers and turn-ups was converted to geometry. Each of the six shape keys was re-evaluated through it.
+  - The garments' NLA tracks were restored afterwards. Triangle counts are unchanged.
+- **Materials made exportable.**
+  - Knit, corduroy and the skin's roughness mix were procedural, which glTF cannot carry. They were baked to images:
+    - sweater and trousers: colour, roughness and tangent normal at 2048 px, on a new smart-projected UV;
+    - collar and turn-ups: the same three maps at 512 px;
+    - skin: roughness at 2048 px. The painted colour and normal maps were reused as they were.
+  - The hair's per-coil tone became a vertex colour on its near-black base. The hair's procedural bump does not export and was dropped.
+- **Export fixes found by reimporting.**
+  - Blender's exporter writes the Principled sheen tint as the full glTF sheen colour and ignores the sheen weight. The first export looked chalky and the hair grey.
+  - `h_export_fix.py` folds each weight into its tint. `h_hair_fix.py` restores the hair's original warm sheen tint, which the finishing script had replaced with white by mistake.
+
+### Game file
+
+`h-doll.glb`: 49,905,296 bytes, SHA-256 `bc65c7fd…4bb5`. Exported from `h-dressed-finished.blend` (SHA-256 `f2513409…ace6`) with the recipe settings: NLA tracks, forced sampling, morphs without normals, skins, rest-position armature.
+
+Contents (measured from the file):
+
+- **Rig:** one skin with 16 joints.
+- **Meshes:** body and four garment pieces, skinned, each with the same six morph targets. The two hair meshes ride the Head joint and are not skinned.
+- **Animations:**
+
+  | Animation | Length |
+  | --- | --- |
+  | Idle | 2.04 s |
+  | Walk | 1.38 s |
+  | Greeting | 2.04 s |
+  | Sit | 1.54 s |
+  | Review \| four clips | 7.58 s |
+  | Face \| Blink and smile | 3.04 s |
+
+  The last clip is muted in Blender but exported anyway. Each clip drives the rig and every morph-carrying mesh together.
+- **Materials:** metallic-roughness with the `KHR_materials_specular` and `KHR_materials_sheen` extensions. All are double-sided.
+
+**Reimport check** (Blender 4.3.2 importer, empty scene):
+
+- All seven meshes, the six morph targets on five meshes, the 16-bone skin and all six animations came back.
+- Renders of the Review clip (rest, Walk, Greeting, seated hold, portrait, low underarm view) match the working file's look after the sheen fix. The skin and sweater read very slightly lighter.
+- No game engine has opened the file yet. The Khronos glTF validator was not run because it is not installed here.
+
+### Did the overlap go, and did anything break?
+
+- **Underarm** (`underarm_check.py`, rest pose):
+  - In the overlap band (z 0.80–0.87 m), sweater points buried in skin went from 2,725 to **0**.
+  - Elsewhere, 280 remain (127 deeper than 1 mm, deepest 3.1 mm) inside the margin kept near openings. Their exact locations were not mapped.
+- **Holes and newly visible skin** (`visibility-check.json`):
+  - Method: 96 flat-colour views at 420 × 620 px, before and after. That is four frames (1, 70, 116, 182), eight directions and three heights (−25°, 0°, +30°).
+  - Holes into the body: 2 pixels before, 2 after, so no new holes.
+  - 614 pixels changed from skin to sweater. This is the sliver of armpit skin that used to show through the sweater, visible mainly from below at Greeting and the seated hold.
+  - 278 pixels changed the other way, from sweater to skin, along garment edges. This is attributed (an inference) to the rim now being built in the rest pose rather than after posing.
+  - All other changes are 105 pixels or fewer per category, and all are at garment edges.
+- **Discarded metric:** `poke_check.py` (nearest-surface sign) flagged about 4,000 "skin outside sweater" points both before and after. It cannot tell an arm inside its sleeve from skin outside the torso, so it was set aside in favour of the rendered check.
+
+### Weight
+
+| Component | Triangles | Geometry + morphs | Textures |
+| --- | --- | --- | --- |
+| Body | 107,140 | 4.22 MB | 25.89 MB (4096 px paint and normal, 2048 px roughness) |
+| Hair (mass + coils) | 43,312 | 1.17 MB | none |
+| Sweater + collar | 28,989 | 2.02 MB | 9.70 MB |
+| Trousers + turn-ups | 16,234 | 1.03 MB | 5.70 MB |
+| Animations | — | 0.13 MB | — |
+| **Total** | **195,675** | **8.56 MB** | **41.27 MB** (PNG, uncompressed in GPU terms) |
+
+Earlier characters, for scale:
+
+| Character | Triangles | File size |
+| --- | --- | --- |
+| Knight | 6,952 | — |
+| CF-08 | 14,659 | — |
+| Bare hybrid body | 135,364 | 26.5 MB |
+| Vesper | 345,132 | 12.64 MB |
+| Odu | 663,740 | 35.6 MB |
+
+**Inferences (no project budget exists; P3-03F leaves budgets open):**
+
+- Textures are 83% of the file. Two 4096 px PNG maps on the body make up half of it.
+- Decoded to plain RGBA with mipmaps, the 15 images would need about 340 MB of graphics memory. That is the clearest phone risk. Compressed GPU formats would cut it several-fold.
+- The body, not the hair, is the largest share of triangles (55%). The hair is 22%. This corrects the expectation given to the founder before the pass.
+- He is 13–28 times the triangle count of the two lightweight characters. Whether that matters on a phone is a question for the engine comparison's device tests, not one this pass can settle.
+
+### Carried over or newly noticed
+
+- Dark, ragged shading patches at the sides of the sweater hem. They are also present in the working-file renders, so they are not caused by the export.
+- From a low angle, the trouser waistband shows a ragged edge just inside the sweater hem. This was seen in the reimport render and not compared against the earlier file.
+- The seated shape is still deferred by the founder.
+- The hair has lost its fine bump.
+- All materials are double-sided.
+
+### Custody, resources and next decision
+
+- **Custody.** `h-doll.glb`, `h-dressed-finished.blend` and the 13 baked images are private Meshy derivatives, kept outside Git in the private working folder alongside the earlier copies. Independent retention of that folder is not verified and remains outstanding.
+- **Resources.** About 27 minutes elapsed. USD 0, zero credits, no new infrastructure.
+- **Next decision (founder).** Whether to name this doll the shared test character for the engine comparison, which is a separate round. Optimization (triangles, texture size and compression) would need its own authorization.

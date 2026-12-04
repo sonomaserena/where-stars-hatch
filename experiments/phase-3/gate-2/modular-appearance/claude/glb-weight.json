@@ -1,0 +1,271 @@
+{
+ "file_bytes": 49905296,
+ "meshes": {
+  "Felt doll | original textured surface": {
+   "triangles": 107140,
+   "vertices": 60016,
+   "primitives": 1,
+   "morph_targets": 6,
+   "geometry_bytes": 3763672,
+   "morph_bytes": 456694,
+   "target_names": [
+    "Knee volume.L",
+    "Knee volume.R",
+    "Seat compression",
+    "Blink | both lids",
+    "Smile | corners and cheeks",
+    "Sit | relaxed hips and knees"
+   ]
+  },
+  "Hair | coil clusters": {
+   "triangles": 33640,
+   "vertices": 20184,
+   "primitives": 1,
+   "morph_targets": 0,
+   "geometry_bytes": 928464,
+   "morph_bytes": 0,
+   "target_names": null
+  },
+  "Hair | coiled mass": {
+   "triangles": 9672,
+   "vertices": 4933,
+   "primitives": 1,
+   "morph_targets": 0,
+   "geometry_bytes": 235620,
+   "morph_bytes": 0,
+   "target_names": null
+  },
+  "Sweater | knit": {
+   "triangles": 25941,
+   "vertices": 24730,
+   "primitives": 1,
+   "morph_targets": 6,
+   "geometry_bytes": 1441606,
+   "morph_bytes": 367273,
+   "target_names": [
+    "Knee volume.L",
+    "Knee volume.R",
+    "Seat compression",
+    "Blink | both lids",
+    "Smile | corners and cheeks",
+    "Sit | relaxed hips and knees"
+   ]
+  },
+  "Sweater | rolled collar": {
+   "triangles": 3048,
+   "vertices": 2857,
+   "primitives": 1,
+   "morph_targets": 6,
+   "geometry_bytes": 166852,
+   "morph_bytes": 36004,
+   "target_names": [
+    "Knee volume.L",
+    "Knee volume.R",
+    "Seat compression",
+    "Blink | both lids",
+    "Smile | corners and cheeks",
+    "Sit | relaxed hips and knees"
+   ]
+  },
+  "Trousers | corduroy": {
+   "triangles": 11514,
+   "vertices": 7186,
+   "primitives": 1,
+   "morph_targets": 6,
+   "geometry_bytes": 442756,
+   "morph_bytes": 261034,
+   "target_names": [
+    "Knee volume.L",
+    "Knee volume.R",
+    "Seat compression",
+    "Blink | both lids",
+    "Smile | corners and cheeks",
+    "Sit | relaxed hips and knees"
+   ]
+  },
+  "Trousers | turn-ups": {
+   "triangles": 4720,
+   "vertices": 3755,
+   "primitives": 1,
+   "morph_targets": 6,
+   "geometry_bytes": 223580,
+   "morph_bytes": 114372,
+   "target_names": [
+    "Knee volume.L",
+    "Knee volume.R",
+    "Seat compression",
+    "Blink | both lids",
+    "Smile | corners and cheeks",
+    "Sit | relaxed hips and knees"
+   ]
+  }
+ },
+ "images": {
+  "Image_2": {
+   "bytes": 11005129,
+   "mime": "image/png"
+  },
+  "Deep": {
+   "bytes": 14608581,
+   "mime": "image/png"
+  },
+  "skin-roughness": {
+   "bytes": 272929,
+   "mime": "image/png"
+  },
+  "knit-normal": {
+   "bytes": 4168722,
+   "mime": "image/png"
+  },
+  "knit-colour": {
+   "bytes": 3838994,
+   "mime": "image/png"
+  },
+  "knit-roughness": {
+   "bytes": 1161291,
+   "mime": "image/png"
+  },
+  "rolled-collar-normal": {
+   "bytes": 234892,
+   "mime": "image/png"
+  },
+  "rolled-collar-colour": {
+   "bytes": 236654,
+   "mime": "image/png"
+  },
+  "rolled-collar-roughness": {
+   "bytes": 58207,
+   "mime": "image/png"
+  },
+  "corduroy-normal": {
+   "bytes": 3405711,
+   "mime": "image/png"
+  },
+  "corduroy-colour": {
+   "bytes": 1789461,
+   "mime": "image/png"
+  },
+  "corduroy-roughness": {
+   "bytes": 128875,
+   "mime": "image/png"
+  },
+  "turn-ups-normal": {
+   "bytes": 168757,
+   "mime": "image/png"
+  },
+  "turn-ups-colour": {
+   "bytes": 169462,
+   "mime": "image/png"
+  },
+  "turn-ups-roughness": {
+   "bytes": 25992,
+   "mime": "image/png"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "bytes": 3824,
+   "channels": {
+    "translation": 16,
+    "rotation": 16,
+    "scale": 16,
+    "weights": 5
+   },
+   "seconds": 2.042
+  },
+  "Walk": {
+   "bytes": 13600,
+   "channels": {
+    "translation": 16,
+    "rotation": 16,
+    "scale": 16,
+    "weights": 5
+   },
+   "seconds": 1.375
+  },
+  "Greeting": {
+   "bytes": 5704,
+   "channels": {
+    "translation": 16,
+    "rotation": 16,
+    "scale": 16,
+    "weights": 5
+   },
+   "seconds": 2.042
+  },
+  "Sit": {
+   "bytes": 15804,
+   "channels": {
+    "translation": 16,
+    "rotation": 16,
+    "scale": 16,
+    "weights": 5
+   },
+   "seconds": 1.542
+  },
+  "Review | four clips": {
+   "bytes": 76824,
+   "channels": {
+    "translation": 16,
+    "rotation": 16,
+    "scale": 16,
+    "weights": 5
+   },
+   "seconds": 7.583
+  },
+  "Face | Blink and smile": {
+   "bytes": 10220,
+   "channels": {
+    "weights": 5
+   },
+   "seconds": 3.042
+  }
+ },
+ "skins": 1,
+ "totals": {
+  "triangles": 195675,
+  "geometry_bytes": 7202550,
+  "morph_bytes": 1235377,
+  "image_bytes": 41273657,
+  "animation_bytes": 125976
+ },
+ "joints": 16,
+ "materials": [
+  "Export | Deep skin",
+  "Export | Coiled hair",
+  "Export | Knit sweater | knit",
+  "Export | Knit sweater | rolled-collar",
+  "Export | Corduroy trousers | corduroy",
+  "Export | Corduroy trousers | turn-ups"
+ ],
+ "nodes_with_mesh": [
+  [
+   "Hair | coil clusters",
+   null
+  ],
+  [
+   "Hair | coiled mass",
+   null
+  ],
+  [
+   "Felt doll | original textured surface",
+   0
+  ],
+  [
+   "Sweater | knit",
+   0
+  ],
+  [
+   "Sweater | rolled collar",
+   0
+  ],
+  [
+   "Trousers | corduroy",
+   0
+  ],
+  [
+   "Trousers | turn-ups",
+   0
+  ]
+ ]
+}
