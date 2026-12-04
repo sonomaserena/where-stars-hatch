@@ -17,7 +17,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-button{font:inherit;color:inherit;cursor:pointer}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.go button:active,.pad button:active{transform:scale(.97)}
 #menu{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 24px) max(5vw,18px) calc(env(safe-area-inset-bottom) + 32px)}
 h1{font-size:clamp(32px,8vw,46px);line-height:1.05;margin:8px 0 6px;font-weight:800;text-wrap:balance}
 .lede{color:var(--soft);margin:0 0 18px;font-size:17px}
@@ -127,7 +128,6 @@ ol li{margin:0 0 12px}
   </div></div>
 </section>
 
-<!--EMBED-->
 <script>
 {
   const $ = id => document.getElementById(id);
@@ -147,6 +147,12 @@ ol li{margin:0 0 12px}
   const open = async name => {
     $('menu').hidden = true;
     $('view').classList.add('on');
+    // The packed engines and doll follow this script in the page; wait for them if they are still arriving.
+    if (document.readyState === 'loading') {
+      say('Still receiving the test (about 15 MB)…');
+      await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+    }
+    if (!$('code-' + name)) { fail('The page arrived without the ' + name + ' engine.'); return; }
     say('Unpacking the engine…');
     let code;
     try {
@@ -170,8 +176,9 @@ ol li{margin:0 0 12px}
   for (const b of document.querySelectorAll('[data-engine]')) b.onclick = () => { try { location.hash = b.dataset.engine; } catch {} open(b.dataset.engine); };
   $('back').onclick = () => { try { location.hash = ''; } catch {} location.reload(); };
   const start = location.hash.slice(1);
-  if ($('code-' + start)) open(start);
+  if (start === 'babylon' || start === 'playcanvas') open(start);
 }
 </script>
+<!--EMBED-->
 </body>
 </html>

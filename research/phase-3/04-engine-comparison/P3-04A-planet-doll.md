@@ -60,6 +60,7 @@ The margin comes from one run per engine. Thermal state and background activity 
 **Changes after the test.** These are shared by both engines, in version `1796393861-dc0c`, build `planet-077d62ea64`:
 
 - **Walk.** It is quicker: clip rate 2.2 with ground speed 35% ahead of the stride, about 0.69 m/s, up from 0.33. A round trip now takes about a minute, at the cost of slight foot slide. A proper brisk walk or run clip would need separately authorized animation work.
+- **Menu buttons.** The founder reported that both engine buttons took "a little wrestling" to start, and a long press selected the button text instead. The cause is shared and is not an engine difference: the script that wires up the buttons sat after the 14.6 MB of packed data, so the menu was visible before it worked. In version `1796394166-651f`, build `planet-89d287e1bc`, the script comes before the data, and a tap during delivery shows "Still receiving the test…" and starts by itself. The buttons no longer select text. A test that delivered the page slowly confirmed this: a tap made mid-delivery started the engine with no error.
 - **Camera gestures.** They are calmer: a 12 px dead zone before turning, an 8% threshold before zooming, and gentler response. In an automated check, a 7 px drag was ignored and an 80 px drag turned the camera.
 
 ### Measured locally
