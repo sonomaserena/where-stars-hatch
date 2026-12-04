@@ -1,5 +1,8 @@
 # P3-03A · Shared representative asset preparation
 
+For current character research, see the [P3-03G consolidated closeout](P3-03G-consolidated-assessment.md) and [Phase 3 index](../README.md). The fixture inventory below records the original shared engineering pack.
+
+
 **Prepared for owner review.** One frozen evaluation pack is ready for a bounded import and materials comparison in Babylon.js code-only, PlayCanvas code-only and Godot Web Compatibility. Representative humanoid coverage remains open. The [fixture manifest](fixture-manifest.json) identifies the exact inputs, exports, cameras, lights and sampled poses. The [rights register](rights-and-source-register.md) covers source recovery and exclusions. The [run card](asset-test-protocol.md) is proposed for separate authorization.
 
 | Fixture | Readiness and purpose |
