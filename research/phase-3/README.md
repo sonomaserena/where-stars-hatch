@@ -1,6 +1,6 @@
 # Phase 3 — Comparative feasibility preparation
 
-**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation accepted with qualifications; P3-03B Babylon.js engineering and founder functional testing accepted; P3-03C PlayCanvas engineering and founder functional testing accepted; P3-03D Godot Web founder functional pass and engineering control complete with reproducibility deviation; P3-03E representative humanoid planning accepted; P3-03F Codex Vesper authoring experiment accepted with qualifications; P3-03F-C independent Claude authoring experiment accepted with qualifications; P3-03G hybrid motion reference retained, seating and facial studies accepted with qualifications, P3-03H modular appearance study authorized; shared representative character selection pending; Gate 2 open.
+**Status:** Phase 2A–2E and P3-01 accepted; P3-02A–C basic compatibility screening accepted; Gate 1 comparative assessment accepted with outstanding obligations; P3-03A shared asset preparation accepted with qualifications; P3-03B Babylon.js engineering and founder functional testing accepted; P3-03C PlayCanvas engineering and founder functional testing accepted; P3-03D Godot Web founder functional pass and engineering control complete with reproducibility deviation; P3-03E representative humanoid planning accepted; P3-03F Codex Vesper authoring experiment accepted with qualifications; P3-03F-C independent Claude authoring experiment accepted with qualifications; P3-03G hybrid motion reference retained, seating and facial studies accepted with qualifications, P3-03H modular appearance study authorized; P3-04A planet doll test built and published privately, founder iPhone testing pending; shared representative character selection pending; Gate 2 open.
 **Governing record:** [Phase 2E closeout](../phase-2/2E-independent-review-and-closeout.md) and [original report](../phase-2/2E-production-viability-and-research-synthesis.md).
 
 ## P3-01 — Accepted and closed
@@ -28,6 +28,10 @@ Basic screening is accepted for Babylon.js, PlayCanvas code-only and Godot Web. 
 **P3-03F — independent Codex authoring experiment:** [Vesper owner-approved independent review and qualified closeout](03-assets/P3-03F-accepted-closeout.md). All seven owner decisions accepted December 2, 2026. Original evidence pinned to the separate research branch; provisional artistic exploration accepted, garment deformation, Walk blend failure, native gait and tangent reproducibility deviations retained. Component-level complexity and optimization feasibility investigation required before mobile suitability claims. Vesper is not selected as the shared engine-evaluation asset.
 
 **P3-03G and P3-03H.** The [consolidated assessment and qualified closeout](03-assets/P3-03G-consolidated-assessment.md) records the accepted motion, seating and facial evidence, independent character comparisons and private custody obligations. P3-03H authorizes one private modular appearance checkpoint on the verified integrated master. Gate 2 remains open. [Issue #6](https://github.com/sonomaserena/where-stars-hatch/issues/6)
+
+## P3-04 — Engine comparison on the round planet
+
+[P3-04A — Planet doll test](04-engine-comparison/P3-04A-planet-doll.md): the same doll on the same small, fully walkable planet, built in Babylon.js and PlayCanvas, published as a private Claude-hosted page for founder testing on iPhone under [D-005](../../design/decisions.md). Built and checked locally; phone results pending. No engine is selected, and Gate 2 stays open.
 
 ## Progressive evaluation
 

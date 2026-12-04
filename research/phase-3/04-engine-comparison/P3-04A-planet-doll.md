@@ -1,0 +1,106 @@
+# P3-04A — Planet doll test: Babylon.js and PlayCanvas
+
+**Status:** built, published privately and checked locally. Founder iPhone testing pending. Gate 2 stays open, and no engine is selected.
+**Date:** December 4, 2026.
+**Authority:** founder authorization of December 4, 2026, item 5 ([D-005](../../../design/decisions.md)). It covers private comparative prototypes on Claude-hosted pages with non-sensitive test data. It does not cover spending, production implementation or architectural commitment.
+
+## Why this test
+
+The round planet is now a fixed requirement ([D-001](../../../design/decisions.md)), so the engine comparison has to show how each candidate carries the defining experience: a doll you care about, walking over the curve of a small world until home sinks behind the horizon and comes back round. This test puts the same doll on the same planet in both web engines, so that differences come from the engine and not from the scene.
+
+## What was built
+
+The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/phase-3/gate-2/planet-doll/README.md).
+
+- **The stage.** Both engines draw one shared, deterministic scene: a 7 m planet and a stage of about 88k triangles in all. The stage holds a cottage, a pond and jetty, a telescope hill, an orchard, about 30 trees in loose groves, bushes and flower patches.
+- **Movement and camera.** Walking on the sphere, obstacle push-back, and a camera that keeps the surface "up" and never enters the cottage are all shared.
+- **The doll.** It is the private rebuilt doll (`h-doll.glb`, SHA-256 `bc65c7fd…4bb5`, 49,905,296 bytes), delivered as three base64 text parts. The page checks its fingerprint before use.
+- **The page.** It has a menu, the two engine views, a 30-second scripted test and a results card with a Copy button.
+- **Engine-specific deviations.** Each is needed to keep the two outputs equivalent, and each is documented in the experiment README: triangle winding (Babylon), light-unit calibration, and how the shadow component is imported (Babylon).
+
+The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796386330-c96e`, build `planet-b28f0a4800`. It is visible only to the owner.
+
+## Evidence so far
+
+The headings below separate what was measured, what was observed and what is inferred.
+
+### Measured locally
+
+This is headless Chromium on a server with software rendering (SwiftShader) and no GPU. Frame rates from this setup say nothing about phones and are not evidence.
+
+| | Babylon.js 9.38.0 | PlayCanvas 2.24.2 |
+| --- | --- | --- |
+| Draw calls, start view | 16 | 9 |
+| First frame after page load | about 4.3–5.1 s | about 4.1–5.5 s |
+| Doll fingerprint check | matches | matches |
+| Page errors | none | none |
+
+Bundle sizes are 3.9 MB for Babylon and 2.1 MB for PlayCanvas, before compression.
+
+### Checked in the artifact viewer
+
+The menu renders. Opening an engine loads its code from the artifact. The doll downloads and decodes, and the fingerprint check passes. The 3D view itself could not be drawn there, because that check runs without WebGL. This is a limit of the check, not of the page.
+
+### Observed in local renders
+
+These are observations, not a verdict:
+
+- **Matched surfaces.** After calibration, the cottage wall and the grass render within about 5% of each other in the two engines.
+- **Skin.** The doll's skin reads darker and flatter in Babylon. PlayCanvas shows more sheen on the cheeks and nose.
+- **Hair.** Babylon's hair shows more fine, sparkly noise. PlayCanvas's is softer.
+- **Shadows.** Both show the doll's shadow.
+
+All of this may look different on a real phone GPU.
+
+### Founder observation
+
+The founder saw early screenshots of the first stage and judged it cheap and messy. That was correct. The first stage was a quick measurement scaffold:
+
+- The doll was taller than the cottage and the trees.
+- There were 85 jagged low-poly trees.
+- The sky was flat.
+- The pond sat across the path.
+- Babylon showed a different sky colour.
+
+The stage was rebuilt before publishing:
+
+- Everything is now scaled to the doll.
+- There are fewer, rounder trees in groves.
+- The cottage has a door, round windows, a lantern and a chimney.
+- The pond sits beside the path with a jetty and lily pads.
+- The sky is a gradient shared by both engines.
+
+A routed timed walk and camera collision with the cottage were added at the same time. The stage is still a test set, not the game's art direction. Authored environment art is a separate, later question.
+
+## Testing protocol (founder, iPhone)
+
+The page carries these steps:
+
+1. Open one engine and wait for the doll. The page downloads about 66 MB, so Wi-Fi helps.
+2. Walk all the way round the planet with the joystick, watching the cottage sink and return.
+3. Look around: drag to turn, pinch to zoom, and try Closer, Wave and Planet.
+4. Tap Run test and leave the phone alone for 30 seconds.
+5. Copy the results and send them.
+6. Repeat with the other engine.
+
+Then answer four questions in your own words:
+
+- Which engine felt smoother?
+- Which doll looked nicer?
+- Did it feel like a little world?
+- Did anything go blank, reload or make the phone warm?
+
+The founder's answers are recorded as founder-confirmed observations. The copied results carry the instrumented numbers: frame-time median, p95, worst frame, share of frames over 34 ms, load timings, draw calls and the device's screen details.
+
+## Unresolved
+
+- No phone measurements exist yet. Every performance claim waits for the founder's results.
+- Lighting is matched on matte surfaces only. Material differences on the doll are part of what is being compared.
+- Godot Web remains eligible. It is not part of this pair, which covers the two web engines the founder approved for private demonstration.
+- The 66 MB first download is a test-delivery cost (the doll is not slimmed, and slimming remains unauthorized; see issue #7). It is not a production estimate.
+
+## Recommended next actions
+
+1. The founder runs the protocol on the iPhone and sends the two result blocks with the answers to the four questions.
+2. Record those results here, compare frame-time stability and doll fidelity, and recommend which engine, if either, should carry the next Gate 2 step. That recommendation is not a final selection.
+3. Only if the results are close: add one bounded stress variant (more trees, or a second character) to separate the engines. This needs no new spending or infrastructure.
