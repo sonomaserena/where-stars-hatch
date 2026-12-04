@@ -14,11 +14,11 @@ The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/p
 
 - **The stage.** Both engines draw one shared, deterministic scene: a 7 m planet and a stage of about 88k triangles in all. The stage holds a cottage, a pond and jetty, a telescope hill, an orchard, about 30 trees in loose groves, bushes and flower patches.
 - **Movement and camera.** Walking on the sphere, obstacle push-back, and a camera that keeps the surface "up" and never enters the cottage are all shared.
-- **The doll.** The test uses a light copy (`h-doll-light.glb`, SHA-256 `08640765…a1ace0`, 13,235,220 bytes) made under [D-007](../../../design/decisions.md) from the frozen doll (`h-doll.glb`, SHA-256 `bc65c7fd…4bb5`, 49,905,296 bytes, unchanged). The copy is delivered as one base64 text part of 17.6 MB. The page checks its fingerprint, then keeps it in the browser cache, so the second engine doesn't download it again.
+- **The doll.** The test uses a light copy (`h-doll-light.glb`, SHA-256 `08640765…a1ace0`, 13,235,220 bytes) made under [D-007](../../../design/decisions.md) from the frozen doll (`h-doll.glb`, SHA-256 `bc65c7fd…4bb5`, 49,905,296 bytes, unchanged). The copy travels inside the page, gzip-compressed and base64-encoded, and the page checks its fingerprint after unpacking.
 - **The page.** It has a menu, the two engine views, a 30-second scripted test and a results card with a Copy button.
 - **Engine-specific deviations.** Each is needed to keep the two outputs equivalent, and each is documented in the experiment README: triangle winding (Babylon), light-unit calibration, and how the shadow component is imported (Babylon).
 
-The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796392001-852e`, build `planet-1d38e1c225`. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
+The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796392480-4121`, build `planet-9a16375ede`: one self-contained page. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
 
 ## Evidence so far
 
@@ -64,6 +64,19 @@ All of this may look different on a real phone GPU.
 
 In the artifact viewer check, the first way started the engine and the doll downloaded. Whether the same holds on the iPhone is untested.
 
+**HTTP 403 on iPhone: the cause.** On version `1796392001-852e` the new error display showed the reason, in Safari (iOS 18.7, desktop-site mode) and in the Claude iOS app alike: `Could not download the engine code (./babylon-app.js): HTTP 403`, and the same for PlayCanvas.
+
+A probe in the artifact viewer emulation (December 4, 2026) showed how the host authorizes a page's own separate files. It uses a credentialed request: with cookies the request returned 200; with `credentials: 'omit'` it returned 403, for both JSON and JavaScript. The page runs in an embedded cross-site frame, and iPhone browsers block cookies there. So on iPhone every relative file request is refused, and only the page document itself loads.
+
+This is a property of the hosting route, not of either engine or of the founder's phone. It explains all three failed attempts. Version `1796392480-4121` (build `planet-9a16375ede`) is a single self-contained page of 14.6 MB, under the 16 MiB limit, holding:
+
+- both engine bundles, gzip-compressed and base64-encoded
+- the light doll, packed the same way
+
+In the viewer it makes no requests besides the page itself, and the engine starts.
+
+**Consequence for later phone tests on this route.** Anything an iPhone test needs must travel inside the page document, up to 16 MiB. A heavier test needs another private delivery route, which would be a new decision.
+
 **The first stage.** The founder saw early screenshots of the first stage and judged it cheap and messy. That was correct. The first stage was a quick measurement scaffold:
 
 - The doll was taller than the cottage and the trees.
@@ -86,7 +99,7 @@ A routed timed walk and camera collision with the cottage were added at the same
 
 The page carries these steps:
 
-1. Open one engine and wait for the doll. The first load downloads about 18 MB, and the second engine reuses it.
+1. Open the page (about 15 MB) and choose an engine.
 2. Walk all the way round the planet with the joystick, watching the cottage sink and return.
 3. Look around: drag to turn, pinch to zoom, and try Closer, Wave and Planet.
 4. Tap Run test and leave the phone alone for 30 seconds.

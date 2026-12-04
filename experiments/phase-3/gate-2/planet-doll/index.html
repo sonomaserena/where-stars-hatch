@@ -83,7 +83,7 @@ ol li{margin:0 0 12px}
   <div class="card">
     <h2>What to do, for each engine</h2>
     <ol>
-      <li><b>Open it and wait for the doll.</b> The first load downloads about 18 MB; after that the doll is kept on the phone, so the second engine starts quickly.</li>
+      <li><b>Open it and wait for the doll.</b> The page is about 15 MB, so it can take a little while to appear the first time.</li>
       <li><b>Walk all the way around the planet.</b> The doll starts looking at the cottage. Drag the circle at the bottom left to turn round and walk away. Watch the cottage sink behind the curve, keep going, and see if it comes back into view from the other side. It takes about two minutes.</li>
       <li><b>Look around.</b> Drag anywhere else to turn the camera, pinch to zoom. Try <b>Closer</b>, <b>Wave</b> and <b>Planet</b>.</li>
       <li><b>Tap Run test</b> and leave the phone alone for 30 seconds. The doll walks, the camera circles, then it shows the whole planet.</li>
@@ -127,9 +127,9 @@ ol li{margin:0 0 12px}
   </div></div>
 </section>
 
+<!--EMBED-->
 <script>
 {
-  const engines = { babylon: './babylon-app.js', playcanvas: './playcanvas-app.js' };
   const $ = id => document.getElementById(id);
   const say = text => { $('status').textContent = text; };
   const note = text => { $('detail').textContent = text; };
@@ -139,44 +139,38 @@ ol li{margin:0 0 12px}
   addEventListener('unhandledrejection', e => { if (!window.__planetRunning) fail('Error: ' + (e.reason?.message || e.reason)); });
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const started = async ms => { for (let t = 0; t < ms; t += 100) { if (window.__planetRunning) return true; await wait(100); } return !!window.__planetRunning; };
+  const fromBase64 = s => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s); const bin = atob(s), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
 
-  // The engine code is fetched like any other file (so it shows progress and any HTTP error),
-  // then started. If one way of starting a module is not allowed here, the next is tried.
+  // Everything travels inside this one page: the host serves a page's separate files through a
+  // cookie that iPhone browsers block in embedded pages. The engine code is unpacked, then started
+  // by the first way of running a module that this viewer allows.
   const open = async name => {
     $('menu').hidden = true;
     $('view').classList.add('on');
-    const url = engines[name];
-    say('Loading the engine code…');
+    say('Unpacking the engine…');
     let code;
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const size = +res.headers.get('content-length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
-      for (;;) {
-        const { done, value } = await reader.read(); if (done) break;
-        parts.push(value); got += value.length;
-        say('Loading the engine code… ' + (got / 1e6).toFixed(1) + (size ? ' of ' + (size / 1e6).toFixed(1) : '') + ' MB');
-      }
-      code = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
-    } catch (e) { fail('Could not download the engine code (' + url + '): ' + e.message); return; }
+      const packed = fromBase64($('code-' + name).textContent.trim());
+      const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+      code = await new Response(stream).text();
+    } catch (e) { fail('Could not unpack the engine code: ' + e.message); return; }
     const tried = [];
     const ways = [
       ['blob module', () => import(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })))],
       ['inline module', () => { const s = document.createElement('script'); s.type = 'module'; s.textContent = code; document.head.append(s); }],
-      ['direct module', () => import(url)],
     ];
     for (const [label, go] of ways) {
-      say('Starting the engine (' + label + ')…');
+      say('Starting the engine…');
       try { const p = go(); if (p) p.catch(e => tried.push(label + ': ' + e.message)); } catch (e) { tried.push(label + ': ' + e.message); continue; }
       if (await started(8000)) return;
       if (!tried.some(x => x.startsWith(label))) tried.push(label + ': did not start in 8 s');
     }
-    fail('The engine code downloaded but would not start. ' + tried.join(' | '));
+    fail('The engine code would not start. ' + tried.join(' | '));
   };
   for (const b of document.querySelectorAll('[data-engine]')) b.onclick = () => { try { location.hash = b.dataset.engine; } catch {} open(b.dataset.engine); };
   $('back').onclick = () => { try { location.hash = ''; } catch {} location.reload(); };
   const start = location.hash.slice(1);
-  if (engines[start]) open(start);
+  if ($('code-' + start)) open(start);
 }
 </script>
 </body>

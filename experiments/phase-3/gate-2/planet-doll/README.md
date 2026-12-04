@@ -43,7 +43,11 @@ The doll is private and is never committed. The test uses a light copy made by `
 
 In the light copy, geometry, rig, animation and materials are byte-identical. Textures become JPEG, the skin maps go from 4096 to 2048 px and the roughness maps to 1024 px, and normal maps are renormalised.
 
-`build.mjs` reads the light copy from `H_GLB`, or by default `/home/user/wsh-private-rebuild/h-doll-light.glb`. It refuses any other file and writes the doll into `dist/model/` as base64 text, because the private host serves text but not raw binary. The page checks the full SHA-256 before starting, then keeps the doll in the browser cache for the second engine. `dist/` and `node_modules/` are ignored by Git.
+`build.mjs` reads the light copy from `H_GLB`, or by default `/home/user/wsh-private-rebuild/h-doll-light.glb`, and refuses any other file. It writes ONE self-contained `dist/index.html` (about 14.6 MB, under the host's 16 MiB page limit) holding both engine bundles and the doll, each gzip-compressed and base64-encoded in a non-executing `<script type="text/plain">` block.
+
+The page unpacks them with `DecompressionStream` and starts the engine as a blob module, falling back to an inline module. It checks the doll's full SHA-256 after unpacking.
+
+Everything is in one page because the private host authorizes a page's separate files with a cookie, and iPhone browsers block that cookie in the embedded frame, so any separate file returns HTTP 403 there. See P3-04A. `dist/` and `node_modules/` are ignored by Git.
 
 ## Build and run
 
@@ -53,7 +57,7 @@ python3 -I light-doll.py <frozen h-doll.glb> <h-doll-light.glb>   # once
 node build.mjs          # prints the build ID and the doll hash
 ```
 
-Serve `dist/` over HTTP and open `index.html`, or `index.html#babylon` / `#playcanvas`. The query string `?sun=&ambient=&pcSun=&pcAmbient=` overrides the light values, for local calibration only.
+Open `dist/index.html` over HTTP, or `index.html#babylon` / `#playcanvas`. The query string `?sun=&ambient=&pcSun=&pcAmbient=` overrides the light values, for local calibration only.
 
 ## Versions
 

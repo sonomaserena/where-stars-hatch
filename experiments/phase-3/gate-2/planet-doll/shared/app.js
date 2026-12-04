@@ -16,65 +16,29 @@ addEventListener('unhandledrejection', e => { errors.push(String(e.reason?.messa
 function showError() { const el = $('error'); if (el) { el.hidden = false; el.textContent = 'Something went wrong: ' + errors.at(-1); } }
 
 // ---------- loading the doll ----------
-const concat = (chunks, n) => { const all = new Uint8Array(n); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; } return all; };
+// The doll travels inside the page itself, gzip-compressed and base64-encoded, because the private
+// host serves a page's separate files through a cookie that iPhone browsers block in embedded pages.
 function fromBase64(s) {
   if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
   const bin = atob(s), b = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
   return b;
 }
-// The checked doll is kept in the browser's cache, so the second engine (or a reload) starts
-// without downloading it again. Where the cache is unavailable the page simply downloads again.
-const CACHE = 'planet-doll-test';
-async function cachedModel(manifest) {
-  try {
-    const hit = await (await caches.open(CACHE)).match('model/' + manifest.sha256);
-    if (!hit) return null;
-    const bytes = new Uint8Array(await hit.arrayBuffer());
-    return bytes.length === manifest.bytes ? bytes : null;
-  } catch { return null; }
+export async function gunzip(bytes) {
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
-async function fetchModel(onProgress) {
-  const manifest = await (await fetch('model/manifest.json')).json();
-  const total = manifest.parts.reduce((s, p) => s + p.bytes, 0);
-  const saved = await cachedModel(manifest);
-  if (saved) { onProgress(1, total, total); return { bytes: saved, check: 'matched when first downloaded', total, name: manifest.name, source: 'saved copy on this phone' }; }
-  const wire = manifest.parts.reduce((s, p) => s + (p.encoding === 'base64' ? Math.ceil(p.bytes / 3) * 4 : p.bytes), 0);
-  let wireGot = 0;
-  const out = new Uint8Array(total);
-  let got = 0, offset = 0;
-  for (const part of manifest.parts) {
-    const res = await fetch('model/' + part.file);
-    if (!res.ok) throw new Error(part.file + ' HTTP ' + res.status);
-    const reader = res.body.getReader();
-    const chunks = []; let partGot = 0;
-    const scale = part.encoding === 'base64' ? 3 / 4 : 1; // progress in decoded bytes
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (part.encoding === 'base64') chunks.push(value); else out.set(value, offset + partGot);
-      partGot += value.length; wireGot += value.length;
-      onProgress(Math.min(1, (got + partGot * scale) / total), wireGot, wire);
-    }
-    if (part.encoding === 'base64') {
-      const text = new TextDecoder().decode(chunks.length === 1 ? chunks[0] : concat(chunks, partGot));
-      chunks.length = 0;
-      const bytes = fromBase64(text);
-      if (bytes.length !== part.bytes) throw new Error(part.file + ' decoded to ' + bytes.length + ' bytes');
-      out.set(bytes, offset);
-    }
-    offset += part.bytes; got += part.bytes;
-  }
+async function readModel() {
+  const el = document.getElementById('doll');
+  if (!el) throw new Error('the doll is missing from this page');
+  const out = await gunzip(fromBase64(el.textContent.trim()));
   let check = 'not checked';
   try {
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', out));
     const hexd = [...digest].map(b => b.toString(16).padStart(2, '0')).join('');
-    check = hexd === manifest.sha256 ? 'matches the frozen file' : 'DOES NOT MATCH (' + hexd.slice(0, 12) + ')';
+    check = hexd === el.dataset.sha256 ? 'matches the frozen file' : 'DOES NOT MATCH (' + hexd.slice(0, 12) + ')';
   } catch { check = 'could not be checked on this browser'; }
-  if (check === 'matches the frozen file') {
-    try { await (await caches.open(CACHE)).put('model/' + manifest.sha256, new Response(out.slice())); } catch {}
-  }
-  return { bytes: out, check, total, name: manifest.name, source: 'downloaded' };
+  if (out.length !== +el.dataset.bytes) throw new Error('the doll unpacked to ' + out.length + ' bytes');
+  return { bytes: out, check, total: out.length, name: el.dataset.name, source: 'inside the page' };
 }
 
 // The walk clip moves the doll forward by itself. The planet test moves the doll in code,
@@ -102,19 +66,11 @@ export async function run(createAdapter) {
   window.__planetRunning = true;
   const canvas = $('scene');
   const status = $('status'), bar = $('bar');
-  status.textContent = 'Downloading the doll…';
   mark('downloadStart');
-  const mb = n => (n / 1e6).toFixed(1);
-  let lastProgress = performance.now(), lastText = '';
-  const stallWatch = setInterval(() => {
-    if (performance.now() - lastProgress > 20000) status.textContent = lastText + ' (no data for ' + Math.round((performance.now() - lastProgress) / 1000) + ' s; the connection may have stalled)';
-  }, 2000);
-  const model = await fetchModel((p, got, wire) => {
-    lastProgress = performance.now();
-    bar.style.width = (p * 100).toFixed(1) + '%';
-    lastText = 'Downloading the doll… ' + Math.round(p * 100) + '% (' + mb(got) + ' of ' + mb(wire) + ' MB)';
-    status.textContent = lastText;
-  }).finally(() => clearInterval(stallWatch));
+  status.textContent = 'Unpacking the doll…';
+  bar.style.width = '50%';
+  const model = await readModel();
+  bar.style.width = '100%';
   mark('downloadEnd');
   const zeroed = walkInPlace(model.bytes);
   status.textContent = 'Starting the engine…';
