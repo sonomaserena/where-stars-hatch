@@ -23,9 +23,24 @@ function fromBase64(s) {
   for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
   return b;
 }
+// The checked doll is kept in the browser's cache, so the second engine (or a reload) starts
+// without downloading it again. Where the cache is unavailable the page simply downloads again.
+const CACHE = 'planet-doll-test';
+async function cachedModel(manifest) {
+  try {
+    const hit = await (await caches.open(CACHE)).match('model/' + manifest.sha256);
+    if (!hit) return null;
+    const bytes = new Uint8Array(await hit.arrayBuffer());
+    return bytes.length === manifest.bytes ? bytes : null;
+  } catch { return null; }
+}
 async function fetchModel(onProgress) {
   const manifest = await (await fetch('model/manifest.json')).json();
   const total = manifest.parts.reduce((s, p) => s + p.bytes, 0);
+  const saved = await cachedModel(manifest);
+  if (saved) { onProgress(1, total, total); return { bytes: saved, check: 'matched when first downloaded', total, name: manifest.name, source: 'saved copy on this phone' }; }
+  const wire = manifest.parts.reduce((s, p) => s + (p.encoding === 'base64' ? Math.ceil(p.bytes / 3) * 4 : p.bytes), 0);
+  let wireGot = 0;
   const out = new Uint8Array(total);
   let got = 0, offset = 0;
   for (const part of manifest.parts) {
@@ -38,8 +53,8 @@ async function fetchModel(onProgress) {
       const { done, value } = await reader.read();
       if (done) break;
       if (part.encoding === 'base64') chunks.push(value); else out.set(value, offset + partGot);
-      partGot += value.length;
-      onProgress(Math.min(1, (got + partGot * scale) / total));
+      partGot += value.length; wireGot += value.length;
+      onProgress(Math.min(1, (got + partGot * scale) / total), wireGot, wire);
     }
     if (part.encoding === 'base64') {
       const text = new TextDecoder().decode(chunks.length === 1 ? chunks[0] : concat(chunks, partGot));
@@ -56,7 +71,10 @@ async function fetchModel(onProgress) {
     const hexd = [...digest].map(b => b.toString(16).padStart(2, '0')).join('');
     check = hexd === manifest.sha256 ? 'matches the frozen file' : 'DOES NOT MATCH (' + hexd.slice(0, 12) + ')';
   } catch { check = 'could not be checked on this browser'; }
-  return { bytes: out, check, total, name: manifest.name };
+  if (check === 'matches the frozen file') {
+    try { await (await caches.open(CACHE)).put('model/' + manifest.sha256, new Response(out.slice())); } catch {}
+  }
+  return { bytes: out, check, total, name: manifest.name, source: 'downloaded' };
 }
 
 // The walk clip moves the doll forward by itself. The planet test moves the doll in code,
@@ -84,7 +102,17 @@ export async function run(createAdapter) {
   const status = $('status'), bar = $('bar');
   status.textContent = 'Downloading the doll…';
   mark('downloadStart');
-  const model = await fetchModel(p => { bar.style.width = (p * 100).toFixed(1) + '%'; status.textContent = 'Downloading the doll… ' + Math.round(p * 100) + '%'; });
+  const mb = n => (n / 1e6).toFixed(1);
+  let lastProgress = performance.now(), lastText = '';
+  const stallWatch = setInterval(() => {
+    if (performance.now() - lastProgress > 20000) status.textContent = lastText + ' (no data for ' + Math.round((performance.now() - lastProgress) / 1000) + ' s; the connection may have stalled)';
+  }, 2000);
+  const model = await fetchModel((p, got, wire) => {
+    lastProgress = performance.now();
+    bar.style.width = (p * 100).toFixed(1) + '%';
+    lastText = 'Downloading the doll… ' + Math.round(p * 100) + '% (' + mb(got) + ' of ' + mb(wire) + ' MB)';
+    status.textContent = lastText;
+  }).finally(() => clearInterval(stallWatch));
   mark('downloadEnd');
   const zeroed = walkInPlace(model.bytes);
   status.textContent = 'Starting the engine…';
@@ -243,7 +271,7 @@ export async function run(createAdapter) {
       'Engine: ' + A.name + ' ' + A.version + ' · build ' + BUILD_ID,
       'Device: ' + navigator.userAgent,
       'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
-      'Doll file: ' + (model.total / 1048576).toFixed(1) + ' MB, ' + model.check + (zeroed ? ', walk set to walk in place' : ''),
+      'Doll file: ' + model.name + ', ' + (model.total / 1048576).toFixed(1) + ' MB, ' + model.source + ', ' + model.check + (zeroed ? ', walk set to walk in place' : ''),
       'Download: ' + f(T.downloadEnd - T.downloadStart) + ' ms',
       'Engine start to world built: ' + f(T.worldReady - T.engineStart) + ' ms',
       'Doll prepared in engine: ' + f(T.dollReady - T.worldReady) + ' ms',

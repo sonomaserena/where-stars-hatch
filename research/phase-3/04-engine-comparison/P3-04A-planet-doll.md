@@ -14,11 +14,11 @@ The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/p
 
 - **The stage.** Both engines draw one shared, deterministic scene: a 7 m planet and a stage of about 88k triangles in all. The stage holds a cottage, a pond and jetty, a telescope hill, an orchard, about 30 trees in loose groves, bushes and flower patches.
 - **Movement and camera.** Walking on the sphere, obstacle push-back, and a camera that keeps the surface "up" and never enters the cottage are all shared.
-- **The doll.** It is the private rebuilt doll (`h-doll.glb`, SHA-256 `bc65c7fd…4bb5`, 49,905,296 bytes), delivered as three base64 text parts. The page checks its fingerprint before use.
+- **The doll.** The test uses a light copy (`h-doll-light.glb`, SHA-256 `08640765…a1ace0`, 13,235,220 bytes) made under [D-007](../../../design/decisions.md) from the frozen doll (`h-doll.glb`, SHA-256 `bc65c7fd…4bb5`, 49,905,296 bytes, unchanged). The copy is delivered as one base64 text part of 17.6 MB. The page checks its fingerprint, then keeps it in the browser cache, so the second engine doesn't download it again.
 - **The page.** It has a menu, the two engine views, a 30-second scripted test and a results card with a Copy button.
 - **Engine-specific deviations.** Each is needed to keep the two outputs equivalent, and each is documented in the experiment README: triangle winding (Babylon), light-unit calibration, and how the shadow component is imported (Babylon).
 
-The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796386330-c96e`, build `planet-b28f0a4800`. It is visible only to the owner.
+The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796388386-5257`, build `planet-a69c577cfc`. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
 
 ## Evidence so far
 
@@ -52,9 +52,11 @@ These are observations, not a verdict:
 
 All of this may look different on a real phone GPU.
 
-### Founder observation
+### Founder observations
 
-The founder saw early screenshots of the first stage and judged it cheap and messy. That was correct. The first stage was a quick measurement scaffold:
+**Loading.** On the first version, the founder's iPhone was still loading after more than six minutes, so the founder stopped. The cause was not diagnosed on the phone. The likely causes are the 66 MB download and the doll's two 4096 px textures. The light copy cuts the download to about 18 MB, and the loading screen now shows megabytes received and flags a stalled connection after 20 seconds. Locally, the doll is ready about 0.7–1.4 s after the engine starts, against 2.5–3.6 s with the full doll.
+
+**The first stage.** The founder saw early screenshots of the first stage and judged it cheap and messy. That was correct. The first stage was a quick measurement scaffold:
 
 - The doll was taller than the cottage and the trees.
 - There were 85 jagged low-poly trees.
@@ -76,7 +78,7 @@ A routed timed walk and camera collision with the cottage were added at the same
 
 The page carries these steps:
 
-1. Open one engine and wait for the doll. The page downloads about 66 MB, so Wi-Fi helps.
+1. Open one engine and wait for the doll. The first load downloads about 18 MB, and the second engine reuses it.
 2. Walk all the way round the planet with the joystick, watching the cottage sink and return.
 3. Look around: drag to turn, pinch to zoom, and try Closer, Wave and Planet.
 4. Tap Run test and leave the phone alone for 30 seconds.
@@ -97,7 +99,8 @@ The founder's answers are recorded as founder-confirmed observations. The copied
 - No phone measurements exist yet. Every performance claim waits for the founder's results.
 - Lighting is matched on matte surfaces only. Material differences on the doll are part of what is being compared.
 - Godot Web remains eligible. It is not part of this pair, which covers the two web engines the founder approved for private demonstration.
-- The 66 MB first download is a test-delivery cost (the doll is not slimmed, and slimming remains unauthorized; see issue #7). It is not a production estimate.
+- The light copy is a test-delivery measure under D-007, not a production texture budget. Production optimization stays with issue #7 and remains unauthorized.
+- Whether the first version's six-minute stall came from the download or from the phone unpacking 4096 px textures is not known. If the light copy still struggles, the loading screen's figures will tell which.
 
 ## Recommended next actions
 

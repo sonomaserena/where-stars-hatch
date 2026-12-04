@@ -34,3 +34,7 @@ This replaces the inherited Astral Bloom stance that the first version would be 
 ## D-006 · Working mode while founder bandwidth is limited
 
 **December 4, 2026. Founder direction, recorded in [AGENTS.md](../AGENTS.md).** Agents resolve routine, reversible decisions themselves, choose the strongest supported option when several are reasonable, record consequential decisions here with their reasons, and escalate only substantial irreversible changes, actual spending, security or privacy risks, public deployment, or fundamental changes to the game's identity. An escalation comes with a clear recommendation and a default.
+
+## D-007 · A light copy of the doll for phone testing
+
+**December 4, 2026. Founder authorization.** The first private test page took more than six minutes on the founder's iPhone and still had not finished, so the founder approved a lighter test copy of the doll. It is made by [light-doll.py](../experiments/phase-3/gate-2/planet-doll/light-doll.py) from the frozen doll, which stays unchanged. Geometry, rig, animation and materials are copied exactly. Only the texture pictures change: they become JPEG, the two 4096 px skin maps drop to 2048 px and the roughness maps to 1024 px. The file falls from 49.9 MB to 13.2 MB (SHA-256 `08640765…a1ace0`). Both engines get the same copy, so the comparison stays fair, and at phone size it looks the same as the full doll in local renders. This covers the private engine test only. Production optimization (issue #7) stays a separate, unauthorized question.

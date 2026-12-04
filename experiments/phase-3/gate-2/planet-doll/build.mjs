@@ -5,9 +5,9 @@ import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
 
-const DOLL = process.env.H_GLB || '/home/user/wsh-private-rebuild/h-doll.glb';
-const DOLL_SHA = 'bc65c7fd' ; // prefix check; full hash recorded in the manifest
-const PART = 16 * 1024 * 1024 + 3 * 200000; // three parts; a multiple of 3 so each part encodes cleanly
+const DOLL = process.env.H_GLB || '/home/user/wsh-private-rebuild/h-doll-light.glb'; // made by light-doll.py (D-007)
+const DOLL_SHA = '08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0'; // the light test copy
+const PART = 18 * 1024 * 1024; // a multiple of 3, so each part encodes cleanly; the light doll fits in one
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 
 const sources = ['package.json', 'package-lock.json', 'build.mjs', 'index.html', 'babylon.js', 'playcanvas.js', 'shared/app.js', 'shared/planet.js', 'shared/look.js'];
@@ -24,12 +24,12 @@ for (const [entry, out] of [['babylon.js', 'babylon-app.js'], ['playcanvas.js', 
 copyFileSync('index.html', 'dist/index.html');
 
 const doll = readFileSync(DOLL), full = sha256(doll);
-if (!full.startsWith(DOLL_SHA)) throw new Error('Doll does not match the frozen file: ' + full);
+if (full !== DOLL_SHA) throw new Error('Doll does not match the frozen file: ' + full);
 const parts = [];
 for (let i = 0, n = 1; i < doll.length; i += PART, n++) {
   const file = 'doll-' + n + '.txt', bytes = doll.subarray(i, i + PART);
   writeFileSync('dist/model/' + file, Buffer.from(bytes).toString('base64'));
   parts.push({ file, encoding: 'base64', bytes: bytes.length, sha256: sha256(bytes) });
 }
-writeFileSync('dist/model/manifest.json', JSON.stringify({ name: 'h-doll.glb', bytes: doll.length, sha256: full, parts }, null, 1));
+writeFileSync('dist/model/manifest.json', JSON.stringify({ name: 'h-doll-light.glb', bytes: doll.length, sha256: full, parts }, null, 1));
 console.log(id, full, parts.map(p => p.file + ' ' + p.bytes).join(', '));
