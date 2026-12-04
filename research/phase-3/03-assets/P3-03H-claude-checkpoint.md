@@ -98,3 +98,5 @@ The triangle-area figure got worse. The smoothing slides vertices into the folde
 **Working file.** The refined private working file (`h-dressed-sit-refined.blend`, 56,804,334 bytes, SHA-256 `06bd87bc…cca7`) supersedes `3690bb62…` as the current working copy. Both are private and outside Git. The founder's judgment of the seated look is pending.
 
 **Resources.** About 27 minutes elapsed and about 10 active-machine minutes. USD 0, zero credits.
+
+**Founder review of the seated refinement, 4 December 2026.** The founder saw "not much difference". The surface fix is measurable but does not change what reads as wonky at normal viewing size: the folded silhouette and the forward perch. The refined keys stay in the working copy because they are harmless. Seated-body work is parked. The founder suggested revisiting it through trouser design when more clothing is made.
