@@ -1,6 +1,6 @@
 # P3-04A — Planet doll test: Babylon.js and PlayCanvas
 
-**Status:** founder iPhone test completed December 4, 2026, on build `planet-9a16375ede`. Both engines ran smoothly. PlayCanvas was steadier and Babylon.js readied the doll faster. Gate 2 stays open, and no engine is selected.
+**Status:** accepted by the founder, December 4, 2026 ("I'd say this was pretty successful"), after three iPhone runs on builds `planet-9a16375ede`, `planet-89d287e1bc` and `planet-83c6eff0e2`. Both engines ran smoothly. PlayCanvas was steadier in all three runs, and Babylon.js readied the doll faster. Acceptance covers this test only: Gate 2 stays open, and no engine is selected.
 **Date:** December 4, 2026.
 **Authority:** founder authorization of December 4, 2026, item 5 ([D-005](../../../design/decisions.md)). It covers private comparative prototypes on Claude-hosted pages with non-sensitive test data. It does not cover spending, production implementation or architectural commitment.
 
@@ -18,7 +18,7 @@ The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/p
 - **The page.** It has a menu, the two engine views, a 30-second scripted test and a results card with a Copy button.
 - **Engine-specific deviations.** Each is needed to keep the two outputs equivalent, and each is documented in the experiment README: triangle winding (Babylon), light-unit calibration, and how the shadow component is imported (Babylon).
 
-The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796392480-4121`, build `planet-9a16375ede`: one self-contained page. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
+The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, now at version `1796394870-6fa3`, build `planet-83c6eff0e2`: one self-contained page. The first tested version was `1796392480-4121`, build `planet-9a16375ede`. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
 
 ## Evidence so far
 
@@ -77,6 +77,30 @@ The margin comes from one run per engine. Thermal state and background activity 
 - **Menu buttons.** The founder reported that both engine buttons took "a little wrestling" to start, and a long press selected the button text instead. The cause is shared and is not an engine difference: the script that wires up the buttons sat after the 14.6 MB of packed data, so the menu was visible before it worked. In version `1796394166-651f`, build `planet-89d287e1bc`, the script comes before the data, and a tap during delivery shows "Still receiving the test…" and starts by itself. The buttons no longer select text. A test that delivered the page slowly confirmed this: a tap made mid-delivery started the engine with no error.
 - **Walk pace, second step.** After the second run the founder found the walk "still a little slow" and pointed to the earlier prototype as the preferred pace (D-008). In version `1796394870-6fa3`, build `planet-83c6eff0e2`, the clip rate is 2.8 and ground speed runs 55% ahead of the stride, about 1.0 m/s, a lap in about 45 s. Foot slide is now visible and is accepted for this test. The pace the founder wants needs a jog cycle authored for the doll.
 - **Camera gestures.** They are calmer: a 12 px dead zone before turning, an 8% threshold before zooming, and gentler response. In an automated check, a 7 px drag was ignored and an 80 px drag turned the camera.
+
+**Third run (build `planet-83c6eff0e2`, same phone and app, December 4, 2026).** PlayCanvas ran first, at 6:40, and Babylon.js second, at 6:41.
+
+| | Babylon.js | PlayCanvas |
+| --- | --- | --- |
+| Average frame rate | 39.8 fps (1,195 frames) | 52.0 fps (1,559 frames) |
+| Typical frame | 25.0 ms | 18.0 ms |
+| Slowest 5% | 34.0 ms | 26.0 ms |
+| Worst frame | 41 ms | 51 ms |
+| Frames slower than 30 fps | 4.9% | 0.1% |
+| Draw calls | 16 | 9 |
+| Engine start to world built | 167 ms | 89 ms |
+| Doll prepared in engine | 423 ms | 648 ms |
+| Doll unpacked from the page | 105 ms | 90 ms |
+| Doll fingerprint | matches | matches |
+| Errors | none | none |
+
+The "page open to first picture" figures (42.6 s for PlayCanvas, 13.2 s for Babylon.js) again include time on the menu. The PlayCanvas figure also includes receiving the 15 MB page over LTE, because it ran first after opening. Neither is a loading measurement.
+
+Babylon.js had its lowest average and its highest share of slow frames so far. It ran second, on a phone warmed by the first test, which may account for some of the drop. Its worst frame was milder than PlayCanvas's this time, the only measure on which it led in any run. PlayCanvas prepared the doll in 648 ms, well under its earlier 1.5–1.7 s, so the preparation gap narrowed to about 0.2 s. The cause of that change is not known.
+
+**Founder observations, third run (founder-confirmed).** The walk "seems much faster". The founder agrees that a brisk walk or run cycle is the next step for movement, when it comes up. Otherwise "it's pretty good", and the founder judged the test "pretty successful".
+
+**Across the three runs.** PlayCanvas averaged 51.5–54.1 fps with 0.1% slow frames every time. Babylon.js averaged 39.8–47.1 fps with 0.4–4.9% slow frames. PlayCanvas led on average frame rate, typical frame and slow-frame share in every run, whichever engine went first. Babylon.js prepared the doll faster in every run, by between about 0.2 and 1.3 s. Thermal state was not controlled in any run.
 
 ### Measured locally
 
@@ -171,7 +195,8 @@ The founder's answers are recorded as founder-confirmed observations. The copied
 
 ## Unresolved
 
-- No phone measurements exist yet. Every performance claim waits for the founder's results.
+- The phone results come from three runs per engine on one phone, with thermal state and background activity uncontrolled. They rank the engines for this scene; they are not a performance budget.
+- The tested phone's model is taken from earlier records. The user-agent string doesn't name it.
 - Lighting is matched on matte surfaces only. Material differences on the doll are part of what is being compared.
 - Godot Web remains eligible. It is not part of this pair, which covers the two web engines the founder approved for private demonstration.
 - The light copy is a test-delivery measure under D-007, not a production texture budget. Production optimization stays with issue #7 and remains unauthorized.

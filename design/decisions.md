@@ -49,3 +49,7 @@ This replaces the inherited Astral Bloom stance that the first version would be 
 - **The cottage.** The outside stays. The inside is rethought: the ring of wedge-shaped rooms echoing a synastry wheel did not feel like a real home. The twelve houses now live in the corners and furniture of ordinary rooms (section 9).
 
 None of this authorizes reusing the prototype's code or assets. It sets direction for new work.
+
+## D-009 · Soothing ambient music and gentle sound
+
+**December 4, 2026. Founder direction, given after the third planet doll test.** The game needs music and small sound effects, as the earlier prototype had. The music stays ambient and should be soothing enough to calm an anxious or restless mind and make a player want to settle in. The prototype's browser-generated music and sounds are the liked reference. They are the project's own work, so there is no third-party rights question, but keeping them or writing new music is left to the audio stage, under the working principles in the design document, section 10. Sound stays optional: every clue and conversation remains readable with it off (section 2).

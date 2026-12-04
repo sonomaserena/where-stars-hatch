@@ -338,6 +338,17 @@ Morning is pearl-blue and gold, afternoon warm and clear, dusk peach and lavende
 
 Gentle motion everywhere (leaves and petals, chimney smoke, curtains, lanterns, pond ripples, insects, the telescope turning), all with a reduced-motion option. Each place has its own soundscape: orchard leaves and birds, pond water and frogs, the cottage fire, footsteps on wood and a clock, wind, stone, night crickets.
 
+**Music and sound: approved direction.** The founder wants the music ambient and deeply soothing: something that settles a nervous system and makes a player want to curl up and forget the world's stress for a while. It should suit players with anxiety or ADHD, without the game ever being framed as therapy. The earlier Astral Bloom prototype is the reference the founder liked: a music-box lullaby over the opening and the hatching; then a slow garden piece of soft pads and scattered plucked notes that never quite repeats, darker and sparser at night and muffled indoors; soft wooden taps for things you touch, small chimes for discoveries, a knock on the egg and a sparkle when it hatches. Its music was generated in the browser and is the project's own work, so re-creating or adapting it raises no third-party rights question. Whether to keep it or write new music is decided at the audio stage (D-009).
+
+These working principles guide that stage. They are hypotheses to check against the research on music and stress, and against players, not established findings:
+
+- a slow, steady pulse, around a resting heartbeat or slower
+- no sudden loud sounds, and nothing that startles: sounds fade in, and the loudest moments stay gentle
+- warm, soft timbres in the middle and low registers, with room between phrases
+- predictable shapes that change slowly, so the music never demands attention and never turns monotonous
+- no sung words while playing, since words compete with reading
+- separate volume for music, sounds and voices, and a fully quiet option, because steady background sound helps some people focus and distracts others
+
 **Original voices.** Tapping a resident, another player's character or the hatchling plays a brief invented phrase alongside readable text: low bubbly notes for the Angler, rising whistles for Mrs. Birdsong, a scolding chirp for Button, a sleepy trill or interrupted-puddle squeak for the hatchling. A separate **Voices** mute keeps music and garden sounds.
 
 **Our Song** (exploratory, see 8) recurs as a music-box at hatching, sparse during exploration, warm piano in the cottage, airy on the hill, full at the Bloom and as the bedtime lullaby. Hard aspects change its phrasing and harmony, never its worth.
