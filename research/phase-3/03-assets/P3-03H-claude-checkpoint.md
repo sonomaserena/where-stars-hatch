@@ -263,3 +263,5 @@ Earlier characters, for scale:
 - **Next decision (founder).** Whether to name this doll the shared test character for the engine comparison, which is a separate round. Optimization (triangles, texture size and compression) would need its own authorization.
 
 **Founder decision, 4 December 2026.** The founder approved this doll as the shared test character for the engine comparison: "I guess he can be the shared test character." The engine comparison remains a separate round, and optimization still needs its own authorization. Production character selection and Gate 2 stay open.
+
+**Slimming reminder.** At the founder's request, a later slimming pass for this character is tracked in [issue #7](https://github.com/sonomaserena/where-stars-hatch/issues/7). It is not authorized yet. It waits for the engine comparison's phone results.
