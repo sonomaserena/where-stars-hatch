@@ -56,3 +56,45 @@ About 28 minutes elapsed from authorization, all assistant-supervised. Active ma
 No GLB export, attachment sockets, LODs, engine import, dusk-gameplay movie or independent backup of the working file. The private renders and blend stay outside Git.
 
 **Next decision: the founder's.** Do you like this direction? Which sweater colour do you prefer? If yes, the next bounded step is to fix the underarm overlap by hiding the body faces under the sweater, export a GLB, and recheck the mouth at game size.
+
+## Seated refinement (founder request, 4 December 2026, 08:09–08:36 UTC)
+
+**Founder observation.** Seeing the checkpoint, the founder judged the dressed doll a success but found the seated body "a little wonky". The cause is in the P3-03G seating work, not the new clothing. The founder authorized a fix.
+
+**Diagnosis**, from clay renders and controls in the working copy:
+
+- When seated, the shins and the tops of the thighs showed streaky vertical ridges, and the hip crease looked crumpled.
+- Standing, the same legs render perfectly smooth.
+- Clearing the custom normals left the ridges. So did a geometric smoothing that kept the sculpt's surface detail.
+- Muting the two `Knee volume` correctives removed most of the ridges. Each corrective has one sharp displacement spike, peaking at about 66 mm.
+- The remaining ripple comes from the bend itself (linear skinning) and from the felt normal map stretching at the knee.
+
+**Change**, scripted in `sit_fix.py` and run on a copy of the dressed working file, with no master opened for writing:
+
+1. **Smoothed the knee correctives.** The two `Knee volume` displacements were diffused over the surface (150 uniform passes, welded across UV seams). The peak fell to 14 mm and 8 mm. Total displacement fell by about 22%. These are new candidate keys that replace the inherited ones in this working copy only.
+2. **Added a seated corrective, `Sit | relaxed hips and knees`.** It is a delta-mush correction taken at the seated hold:
+   - It uses Taubin smoothing (λ 0.63, μ −0.64, 50 passes) with no sculpt detail restored.
+   - It is masked to the thighs and shins and to strained hip and knee areas, below the sweater and above the feet.
+   - The seat-contact patch is protected.
+   - It was baked into rest space through the exact skinning matrices (fit error 0.0002 mm). Peak correction is 46 mm, 99th percentile 25 mm.
+   - It is keyed only in the Sit clip, following hip flexion. Walk, Greeting and Idle never receive it.
+   - It is protected where the leg folds against itself. The first pass made 85 crossings at the hold, so 297 positions around those spots were excluded automatically.
+
+**Measured results** (`sit-refinement.json`, `sit_verify.py`):
+
+| Check | Before | After |
+| --- | --- | --- |
+| Self-crossings, every other frame 1–181 plus 182 | 0 | 0 |
+| Lowest point inside the seat footprint | 249.2 mm | 246.7 mm (2.5 mm deeper into a 250 mm cushion top) |
+| Smallest-1% triangle area, knee and hip bands, at the hold | 0.25 / 0.32 | 0.08 / 0.21 |
+| Standing and Greeting renders | — | Unchanged (max pixel difference 1 and 0) |
+
+The triangle-area figure got worse. The smoothing slides vertices into the folded pit behind the knee and into the groin, where they are hidden. It is a texture-pinching risk at extreme closeups, not a visible defect at these views.
+
+**Visual observation (assistant).** In the seated closeups the streaks on the shins and thighs are mostly gone. The legs read as rounded legs instead of crumpled sacks, and the profile has a clearer thigh, knee and shin. Faint felt-texture stretching remains at the knee front.
+
+**Not changed.** The doll still sits on the front of the review chair with about 85 mm behind his back. Sliding the chair 30–70 mm forward multiplied cushion intersections by 3–9×, because his thighs slope below the seat top. Fixing it needs a reworked sit motion or a chair shaped for him, which is a separate decision. The underarm sweater overlap is unchanged.
+
+**Working file.** The refined private working file (`h-dressed-sit-refined.blend`, 56,804,334 bytes, SHA-256 `06bd87bc…cca7`) supersedes `3690bb62…` as the current working copy. Both are private and outside Git. The founder's judgment of the seated look is pending.
+
+**Resources.** About 27 minutes elapsed and about 10 active-machine minutes. USD 0, zero credits.
