@@ -98,6 +98,8 @@ function walkInPlace(bytes) {
 
 // ---------- the run ----------
 export async function run(createAdapter) {
+  if (window.__planetRunning) return; // the page may try more than one way to start this code
+  window.__planetRunning = true;
   const canvas = $('scene');
   const status = $('status'), bar = $('bar');
   status.textContent = 'Downloading the doll…';

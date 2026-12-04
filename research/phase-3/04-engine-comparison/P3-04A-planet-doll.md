@@ -18,7 +18,7 @@ The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/p
 - **The page.** It has a menu, the two engine views, a 30-second scripted test and a results card with a Copy button.
 - **Engine-specific deviations.** Each is needed to keep the two outputs equivalent, and each is documented in the experiment README: triangle winding (Babylon), light-unit calibration, and how the shadow component is imported (Babylon).
 
-The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796388386-5257`, build `planet-a69c577cfc`. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
+The page is published as a private artifact, **Planet doll test**, at <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, version `1796392001-852e`, build `planet-1d38e1c225`. The first version, `1796386330-c96e`, carried the full 66 MB doll. It is visible only to the owner.
 
 ## Evidence so far
 
@@ -30,7 +30,7 @@ This is headless Chromium on a server with software rendering (SwiftShader) and 
 
 | | Babylon.js 9.38.0 | PlayCanvas 2.24.2 |
 | --- | --- | --- |
-| Draw calls, start view | 16 | 9 |
+| Draw calls, start view | 16 | 9–16 (PlayCanvas counts vary between runs) |
 | First frame after page load | about 4.3–5.1 s | about 4.1–5.5 s |
 | Doll fingerprint check | matches | matches |
 | Page errors | none | none |
@@ -55,6 +55,14 @@ All of this may look different on a real phone GPU.
 ### Founder observations
 
 **Loading.** On the first version, the founder's iPhone was still loading after more than six minutes, so the founder stopped. The cause was not diagnosed on the phone. The likely causes are the 66 MB download and the doll's two 4096 px textures. The light copy cuts the download to about 18 MB, and the loading screen now shows megabytes received and flags a stalled connection after 20 seconds. Locally, the doll is ready about 0.7–1.4 s after the engine starts, against 2.5–3.6 s with the full doll.
+
+**Stuck on "Starting…".** On the light-copy version (`1796388386-5257`), the founder's iPhone SE (2nd generation) again never got past the page's first status line, "Starting…". This was in Safari on claude.ai, on LTE through two different carriers, after the founder had freed storage. That line comes before the doll download, so the engine code itself never started. Neither storage nor bandwidth explains it. A page defect hid the cause: the error banner sat underneath the loading panel. Version `1796392001-852e` (build `planet-1d38e1c225`) makes three changes:
+
+- Every failure is shown on the loading panel, together with the browser's details.
+- The engine code is fetched like any other file, with a progress display.
+- The page tries three ways of starting the code, in this order: a blob module, an inline module, then a direct module import.
+
+In the artifact viewer check, the first way started the engine and the doll downloaded. Whether the same holds on the iPhone is untested.
 
 **The first stage.** The founder saw early screenshots of the first stage and judged it cheap and messy. That was correct. The first stage was a quick measurement scaffold:
 
