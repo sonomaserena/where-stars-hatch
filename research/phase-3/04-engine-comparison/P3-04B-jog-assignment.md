@@ -12,7 +12,7 @@ The existing clips, rig, mesh, materials and textures stay unchanged. The jog is
 ## Inputs and custody
 
 - Frozen doll: `h-doll.glb`, 49,905,296 bytes, SHA-256 `bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5`. It is never modified.
-- Its source `.blend` is not recorded in the repository. Before authoring, establish which private master produced it, by hash and by comparing an export against the frozen doll. If that can't be established, author on a disposable import of the frozen doll and record that the jog lives outside the original master.
+- Its source is `h-dressed-finished.blend`, 70,735,089 bytes, SHA-256 `f25134095fd8c9d60cc3085062749fffe9af76712f1c1703bbfe69c1edf8ace6`, from the P3-03H finishing pass (branch `research/p3-03h-modular-appearance`, `afa3fa5`). Author on a fresh copy of it. If the private files are missing, rebuild them first as described in the [handoff](handoff.md).
 - All private files stay in private storage. Only scripts, measurements, hashes and the report go into Git.
 
 ## Work
