@@ -46,6 +46,20 @@ These figures are copied from the page's results card. Each engine was run once.
 
 The card's "page open to first picture" (15.5 s and 37.8 s) includes the time spent on the menu before an engine was tapped, so it isn't a loading measurement.
 
+**Second run (build `planet-89d287e1bc`, same phone and app, December 4, 2026).** This time PlayCanvas ran first and Babylon.js second, the reverse of the first run.
+
+| | Babylon.js | PlayCanvas |
+| --- | --- | --- |
+| Average frame rate | 43.7 fps (1,312 frames) | 51.5 fps (1,546 frames) |
+| Typical frame | 22.0 ms | 20.0 ms |
+| Slowest 5% | 30.0 ms | 25.0 ms |
+| Worst frame | 63 ms | 53 ms |
+| Frames slower than 30 fps | 1.8% | 0.1% |
+| Draw calls | 16 | 15 |
+| Doll prepared in engine | 401 ms | 1,549 ms |
+
+PlayCanvas stayed ahead on every frame measure with the order reversed, so running order doesn't explain its lead. Both engines ran a little slower than in the first run. Babylon.js again prepared the doll about 1.1 s faster.
+
 **Founder observations (founder-confirmed).**
 
 - Both engines worked, and the founder noticed no difference between them.
@@ -61,6 +75,7 @@ The margin comes from one run per engine. Thermal state and background activity 
 
 - **Walk.** It is quicker: clip rate 2.2 with ground speed 35% ahead of the stride, about 0.69 m/s, up from 0.33. A round trip now takes about a minute, at the cost of slight foot slide. A proper brisk walk or run clip would need separately authorized animation work.
 - **Menu buttons.** The founder reported that both engine buttons took "a little wrestling" to start, and a long press selected the button text instead. The cause is shared and is not an engine difference: the script that wires up the buttons sat after the 14.6 MB of packed data, so the menu was visible before it worked. In version `1796394166-651f`, build `planet-89d287e1bc`, the script comes before the data, and a tap during delivery shows "Still receiving the test…" and starts by itself. The buttons no longer select text. A test that delivered the page slowly confirmed this: a tap made mid-delivery started the engine with no error.
+- **Walk pace, second step.** After the second run the founder found the walk "still a little slow" and pointed to the earlier prototype as the preferred pace (D-008). In version `1796394870-6fa3`, build `planet-83c6eff0e2`, the clip rate is 2.8 and ground speed runs 55% ahead of the stride, about 1.0 m/s, a lap in about 45 s. Foot slide is now visible and is accepted for this test. The pace the founder wants needs a jog cycle authored for the doll.
 - **Camera gestures.** They are calmer: a 12 px dead zone before turning, an 8% threshold before zooming, and gentler response. In an automated check, a 7 px drag was ignored and an 80 px drag turned the camera.
 
 ### Measured locally
@@ -166,5 +181,5 @@ The founder's answers are recorded as founder-confirmed observations. The copied
 
 1. **Default next step.** Treat PlayCanvas as the lead candidate for the next Gate 2 step, and keep Babylon.js as the alternate. This is a research ordering, not a selection. The steadier frames matter more for a game you walk around in than the one-off 1.3 s difference in preparing the doll.
 2. Make one bounded stress variant to separate the engines more clearly on the same phone: a denser grove and two or three dolls on the planet. It stays within the single-page 16 MiB limit and needs no spending or infrastructure.
-3. Keep the slow-stride finding for animation planning. The doll needs a brisk walk, and probably a run or skip, authored to suit a small planet.
+3. Author a jog or skipping run cycle for the doll, to reach the pace the founder prefers (D-008). This is a Blender authoring task and needs its own assignment under the Blender safeguards.
 4. Refining the art direction of the doll and the world remains a later, separate stage.

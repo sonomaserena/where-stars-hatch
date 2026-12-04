@@ -19,7 +19,7 @@ Being written here is never permission to build something now. Production order,
 
 **Approved direction.**
 
-Where Stars Hatch is a cozy synastry game. Two birth charts meet, and from them hatches a small creature with its own personality, living in a round cottage with twelve rooms furnished by the two charts. Around the cottage is a little planet you can walk all the way around, full of residents with lives of their own.
+Where Stars Hatch is a cozy synastry game. Two birth charts meet, and from them hatches a small creature with its own personality, living in a round cottage furnished by the two charts. Around the cottage is a little planet you can walk all the way around, full of residents with lives of their own.
 
 > Every connection creates a different little universe.
 
@@ -55,6 +55,8 @@ The planet's size, movement, camera, layout and technical construction are open 
 - **The whole planet feels designed.** Ground cover, trees and features carry on through both hemispheres, including the far side and the stretches between destinations, at varying density. Someone who wanders off the path should still feel that someone designed the ground ahead.
 - **Places are out of sight of each other.** Each destination sits beyond the horizon of the last, revealed by a lure as you approach: a lantern, a silhouette, a line of trees.
 - **There is quiet walking space** between destinations, and clearings with nothing to do.
+
+**Walking pace: approved direction (founder, December 4, 2026).** Moving around the planet should feel brisk and light, like the earlier Astral Bloom prototype the founder prefers. There, the character covered about two body heights a second and a lap of the planet took about 22 seconds. A slow amble that makes the planet feel big and tiring is wrong for this game. The planet's size and the exact speed remain design decisions, but they are judged against that feel. The character needs a jog or skipping run made for that pace, not a sped-up walk.
 
 ### The backbone loop
 
@@ -96,6 +98,8 @@ Each hatchling belongs to one of four families, linked to the elements:
 | Bear | Earth | Honey tan, cream snout and belly, round ears | Broad soft paws, deliberate steps, big stretches |
 | Bunny | Air | Pearl white, pink blush and inner ears, puff tail | A compact shape, ear twitches, gentle hops |
 | Axolotl | Water | Soft rose, three hot-pink frills a side, tapered tail | An aquatic body, expressive frills, wiggles, splashes |
+
+The hatchling-phase creatures developed in the earlier Astral Bloom prototype are founder-favoured references for these families (founder, December 4, 2026). They guide new original work: they are not imported as code or assets.
 
 These movements are family tendencies. They never replace the creature's own chart-linked habits.
 
@@ -237,7 +241,7 @@ An ambient library of small events (a spontaneous picnic, residents sheltering t
 
 - **Follow a habit.** Hatchling habits are the main discovery on ordinary walks. Follow it to an object, see what it does, and tap **See the connection** to open the contact that triggered it.
 - **Tune the floats.** The Angler lends two painted floats. Turn one around a round tackle tin to match the angle of a contact between your charts; a square sits a quarter-turn apart. A visible snap invites you to check the real angle and orb in Our Chart.
-- **Deliver a Mercury letter.** Carry one person's Mercury letter to the room for the house it occupies in the other chart, then turn it over to see where the other Mercury lands. Offered only when both birth times are known; otherwise an aspect-based encounter takes its place.
+- **Deliver a Mercury letter.** Carry one person's Mercury letter to the corner of the home that belongs to the house it occupies in the other chart, then turn it over to see where the other Mercury lands. Offered only when both birth times are known; otherwise an aspect-based encounter takes its place.
 - **The first design test** for all of this: try two chart pairs at the same place (start with the dock, one pair with a square and one with a trine). The action, clue or outcome should change in a way a player notices, and Our Chart should explain why.
 
 ### The Garden Orrery
@@ -273,7 +277,11 @@ A working tabletop model in the cottage. Choose a real contact you care about, f
 
 ### The cottage
 
-The round cottage has two floors and twelve rooms, one for each house, furnished by the two charts. Planetary furniture and aspect threads stay readable as chart features, each planet in its own material: Mercury's wax seals and illustrated letters, Venus's hand-painted ceramics, Saturn's carved clock and brass, Neptune's dreamy aquatic bowl. Around them, personal objects make it feel lived in from the start: a favourite cushion for the hatchling, a keepsake shelf, and a vase where the first flower someone leaves can be displayed. Over time it gathers the certificate, the height marks, the Dressing Nook, the Orrery, the naturalist's plate and the wish jar.
+**Outside: approved direction.** The round cottage with its rose roof stays; the founder likes it.
+
+**Inside: rethink (founder, December 4, 2026).** The inside must feel like a real, cosy home you would want to live in, not a diagram. The earlier layout, a ring of wedge-shaped rooms meant to echo a synastry wheel, read as odd and off-putting. The concept behind it stays: the twelve houses of the two charts shape the home. They do it through ordinary rooms and corners, though, not through the floor plan. A kitchen, a sleeping loft, a reading nook, a hearth and a washroom are the kind of rooms meant. Each house belongs to a recognisable corner, shelf, window or piece of furniture in them. The chart wheel can still appear as a quiet motif, such as a round rug, a ceiling medallion or a window, but never as the walls.
+
+Planetary furniture and aspect threads stay readable as chart features, each planet in its own material: Mercury's wax seals and illustrated letters, Venus's hand-painted ceramics, Saturn's carved clock and brass, Neptune's dreamy aquatic bowl. Around them, personal objects make it feel lived in from the start: a favourite cushion for the hatchling, a keepsake shelf, and a vase where the first flower someone leaves can be displayed. Over time it gathers the certificate, the height marks, the Dressing Nook, the Orrery, the naturalist's plate and the wish jar.
 
 ### The Certificate of Hatching
 
@@ -303,6 +311,8 @@ Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy some
 ### Celestial Folkcraft
 
 A handcrafted storybook universe: intimate like an artisan's miniature diorama, wondrous like an ancient night sky. Rounded felt dolls, knit and yarn, hand-painted wood, smooth ceramic with restrained highlights, muted brass, gently translucent leaves, rounded mottled stone, warm fine-grained paper, feathered celestial light. Recurring shapes: circles, paired stars, arches, spirals, rounded teardrops and fine curved threads.
+
+**Founder reference (December 4, 2026).** The founder prefers the art style of the earlier Astral Bloom prototype, with room to improve. The test doll's quality was judged "fantastic", with refinement to come. The art-direction stage should start from both.
 
 **Palette anchors:** parchment cream `#FFF3DF`, mulberry ink `#4A3F5C`, dusty lavender `#A99BC9`, apple rose `#C96872`, moss sage `#91AA78`, honey amber `#E8BD77`, pond teal `#87BDBD`, twilight indigo `#34365F`, moon pearl `#E8E4F5`. Spring is powdery and floral, summer richer green, autumn a woodland folktale, winter pearl frost with lavender shadow. Light and saturation vary; uniform pastels are avoided.
 

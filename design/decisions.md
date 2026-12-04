@@ -38,3 +38,14 @@ This replaces the inherited Astral Bloom stance that the first version would be 
 ## D-007 · A light copy of the doll for phone testing
 
 **December 4, 2026. Founder authorization.** The first private test page took more than six minutes on the founder's iPhone and still had not finished, so the founder approved a lighter test copy of the doll. It is made by [light-doll.py](../experiments/phase-3/gate-2/planet-doll/light-doll.py) from the frozen doll, which stays unchanged. Geometry, rig, animation and materials are copied exactly. Only the texture pictures change: they become JPEG, the two 4096 px skin maps drop to 2048 px and the roughness maps to 1024 px. The file falls from 49.9 MB to 13.2 MB (SHA-256 `08640765…a1ace0`). Both engines get the same copy, so the comparison stays fair, and at phone size it looks the same as the full doll in local renders. This covers the private engine test only. Production optimization (issue #7) stays a separate, unauthorized question.
+
+## D-008 · Founder notes from the planet doll test
+
+**December 4, 2026. Founder direction, given after testing the planet doll on iPhone and comparing it with the earlier Astral Bloom prototype** (deployed at `astral-bloom.neptune-archives.workers.dev`; source archived at commit `f29d451` of the Astral Bloom repository).
+
+- **Walking pace.** The earlier prototype's brisk pace is preferred. Its character covered about two body heights a second, with a lap of about 22 s on a planet of radius 12 (prototype code: speed 3.4 units/s). The test doll's walk is too slow even when sped up. This is recorded in the design document, section 3. It needs a jog or run cycle authored for the character.
+- **Art style.** The earlier prototype's style is preferred, with room to improve, and the test doll's quality is judged fantastic. Both are inputs to the later art-direction stage (section 10).
+- **Hatchlings.** The creatures developed for the earlier prototype's hatchling phase are favoured references for the four families (section 4).
+- **The cottage.** The outside stays. The inside is rethought: the ring of wedge-shaped rooms echoing a synastry wheel did not feel like a real home. The twelve houses now live in the corners and furniture of ordinary rooms (section 9).
+
+None of this authorizes reusing the prototype's code or assets. It sets direction for new work.
