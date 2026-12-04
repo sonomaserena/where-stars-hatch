@@ -20,10 +20,23 @@ Start with [README.md](README.md) and the [research agenda](research/README.md).
 - Preserve founder observations as founder-confirmed evidence. Distinguish them from instrumented quantitative measurements, independently reproduced tests and unmeasured conditions. Record genuine remaining measurement obligations separately; do not use them to override functional acceptance. Only seek new testing when a specific material issue, a new test scope or an explicit owner instruction warrants it.
 - Acceptance applies to the assigned scope and does not silently authorize unrelated implementation, spending, production adoption or closure of other gates. Respect the owner's explicit approval and progression decisions.
 
-## Cross-agent Blender work
+## Shared agent operating model
 
-- For separately authorized Blender assignments, Codex and Claude Code may alternate author/reviewer roles. Use a single active writer for each editable master, immutable input revisions and isolated review branches or disposable copies. Preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.
-- Follow the [accepted Blender readiness qualifications](research/phase-3/01-technical-readiness/claude-code-blender/accepted-closeout.md). Record Blender build, embedded Python and standalone Python separately; verify frozen fixture hashes if regenerating with a different standalone interpreter. A suite command/output pass does not substitute for numerical and visual review. Do not change an active assignment simply because another agent has become available.
+- Codex and Claude Code are interchangeable contributors across authorized research, engineering, asset authoring, testing and review. The owner assigns work according to availability, remaining usage, capabilities and project needs. Neither has a permanent author or reviewer role.
+- Keep assignments and acceptance criteria agent-neutral where practical. Verify the actual environment, tools, dependencies and access to required private assets before starting or resuming work.
+- Either agent may resume another's assignment at the owner's direction. Preserve existing approvals, scope, acceptance and resource limits; do not repeat accepted work solely because the agent changes. Do not duplicate or interrupt active work merely because another agent becomes available.
+- Maintain a single active writer for each editable master or working artifact. Use immutable input revisions and isolated review branches or disposable copies. Independent review is encouraged when it adds material value and availability and scope permit it; it is not a universal prerequisite for progression.
+
+### Handoffs and interruptions
+
+- On completion, transfer or interruption of substantive work, record the branch and commit, completed and remaining work, decisions, evidence, known defects, source revisions and artifact checksums where applicable, remaining measurable resource allowances, authorization boundaries and exact continuation instructions.
+- Record private asset custody, dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
+- Keep shared guidance in this file and substantive project state in the repository, with restricted assets in authorized private storage. Preserve existing evidence and masters.
+
+### Blender-specific safeguards
+
+- For separately authorized Blender assignments, preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.
+- Follow the [accepted Blender readiness qualifications](research/phase-3/01-technical-readiness/claude-code-blender/accepted-closeout.md). Record Blender build, embedded Python and standalone Python separately; verify frozen fixture hashes if regenerating with a different standalone interpreter. A suite command/output pass does not substitute for numerical and visual review.
 
 ## Current phase boundaries
 
