@@ -1,0 +1,8 @@
+bare-face-neutral-rest.png                       eye  81.4 skin 107.8 | eye contrast  26.5 mouth  26.8
+face-neutral-rest.png                            eye  54.4 skin 100.8 | eye contrast  46.4 mouth  28.8
+bare-face-dusk-rest.png                          eye  37.4 skin  53.4 | eye contrast  16.0 mouth  14.1
+face-dusk-rest.png                               eye  23.1 skin  49.6 | eye contrast  26.5 mouth  15.3
+bare-game-neutral-rest.png                       eye  82.2 skin 107.6 | eye contrast  25.4 mouth   8.5
+game-neutral-rest.png                            eye  54.4 skin 101.0 | eye contrast  46.6 mouth  12.5
+bare-game-dusk-rest.png                          eye  38.2 skin  53.1 | eye contrast  14.9 mouth   3.8
+game-dusk-rest.png                               eye  23.4 skin  49.3 | eye contrast  26.0 mouth   6.5

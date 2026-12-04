@@ -1,0 +1,95 @@
+{
+ "face_basis_max_diff_m": 0.0,
+ "Blink | both lids": {
+  "moved": 3773,
+  "max_mm": 76.07278514818962
+ },
+ "Smile | corners and cheeks": {
+  "moved": 3480,
+  "max_mm": 11.056183058584175
+ },
+ "sweater_clearance_pushes": 6255,
+ "sweater_openings": {
+  "collar_vertices": 127,
+  "hem_vertices": 160,
+  "cuff_vertices": 242
+ },
+ "sweater": {
+  "shell_vertices": 12704,
+  "shell_triangles": 24883,
+  "collar_triangles": 3048,
+  "torso_vertices": 10275,
+  "sleeve_vertices": 2429,
+  "hem_z_m": 0.575,
+  "min_clearance_mm": [
+   4,
+   6
+  ]
+ },
+ "hair": {
+  "mass_triangles": 9672,
+  "clusters": 1682,
+  "cluster_triangles": 33640,
+  "total_triangles": 43312,
+  "hairline_deg": [
+   0,
+   35,
+   60,
+   80,
+   95,
+   115,
+   140,
+   165,
+   180
+  ],
+  "hairline_z_m": [
+   1.575,
+   1.56,
+   1.52,
+   1.455,
+   1.41,
+   1.36,
+   1.29,
+   1.235,
+   1.22
+  ]
+ },
+ "body_rest_max_change_m": 0.0,
+ "before": {
+  "verts": 75826,
+  "polys": 135364,
+  "keys": [
+   "Basis",
+   "Knee volume.L",
+   "Knee volume.R",
+   "Seat compression"
+  ],
+  "rig_tracks": [
+   "Idle",
+   "Walk",
+   "Greeting",
+   "Sit",
+   "Review | four clips"
+  ]
+ },
+ "after": {
+  "verts": 75826,
+  "polys": 135364,
+  "keys": [
+   "Basis",
+   "Knee volume.L",
+   "Knee volume.R",
+   "Seat compression",
+   "Blink | both lids",
+   "Smile | corners and cheeks"
+  ],
+  "rig_tracks": [
+   "Idle",
+   "Walk",
+   "Greeting",
+   "Sit",
+   "Review | four clips"
+  ]
+ },
+ "body_triangles": 135364
+}

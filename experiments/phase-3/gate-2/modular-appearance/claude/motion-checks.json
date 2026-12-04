@@ -1,0 +1,37 @@
+{
+    "evaluated_triangles": {
+        "Felt doll | original textured surface": 135364,
+        "Sweater | knit": 25941,
+        "Hair | coiled mass": 9672,
+        "Hair | coil clusters": 33640,
+        "Sweater | rolled collar": 3048
+    },
+    "rest": {
+        "frame": 1,
+        "shell_vertices_inside_body": 3379,
+        "shell_clearance_p1_mm": -4.244321871526182,
+        "shell_clearance_min_mm": -5.207050868193619,
+        "hand_joint_to_hair_min_mm": 696.9718501228117
+    },
+    "walk_mid": {
+        "frame": 70,
+        "shell_vertices_inside_body": 3376,
+        "shell_clearance_p1_mm": -4.240421490868584,
+        "shell_clearance_min_mm": -5.186634900383069,
+        "hand_joint_to_hair_min_mm": 672.6055304471264
+    },
+    "greet_peak": {
+        "frame": 116,
+        "shell_vertices_inside_body": 3266,
+        "shell_clearance_p1_mm": -4.024688167223758,
+        "shell_clearance_min_mm": -5.58344060118543,
+        "hand_joint_to_hair_min_mm": 387.4237138552988
+    },
+    "sit": {
+        "frame": 182,
+        "shell_vertices_inside_body": 3332,
+        "shell_clearance_p1_mm": -4.127478046466422,
+        "shell_clearance_min_mm": -5.052183064890414,
+        "hand_joint_to_hair_min_mm": 649.6695043899031
+    }
+}
