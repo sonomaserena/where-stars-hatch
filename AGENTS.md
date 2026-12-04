@@ -20,6 +20,17 @@ Start with [README.md](README.md) and the [research agenda](research/README.md).
 - Preserve founder observations as founder-confirmed evidence. Distinguish them from instrumented quantitative measurements, independently reproduced tests and unmeasured conditions. Record genuine remaining measurement obligations separately; do not use them to override functional acceptance. Only seek new testing when a specific material issue, a new test scope or an explicit owner instruction warrants it.
 - Acceptance applies to the assigned scope and does not silently authorize unrelated implementation, spending, production adoption or closure of other gates. Respect the owner's explicit approval and progression decisions.
 
+## Founder bandwidth and decision-making
+
+Founder direction, December 4, 2026, in force until the founder changes it:
+
+- Resolve routine, reversible decisions independently, using reasonable creative and technical judgment within the approved direction. When several reasonable options exist, choose the strongest supported one and proceed within the authorized scope.
+- Do not present menus of options, open-ended questions or requests for minor approvals. Consolidate genuinely consequential decisions rather than interrupting progress repeatedly.
+- Record consequential decisions and their rationale in GitHub: design and product decisions in [design/decisions.md](design/decisions.md), research decisions with their research records.
+- Escalate only substantial irreversible changes, actual spending, security or privacy risks, public deployment, or fundamental changes to the game's identity. Every escalation carries a clear recommendation and a default course of action.
+
+The current game design lives in [design/](design/README.md).
+
 ## Shared agent operating model
 
 - Codex and Claude Code are interchangeable contributors across authorized research, engineering, asset authoring, testing and review. The owner assigns work according to availability, remaining usage, capabilities and project needs. Neither has a permanent author or reviewer role.

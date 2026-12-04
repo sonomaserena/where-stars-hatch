@@ -1,6 +1,15 @@
 # Astral Bloom blueprint · sorting list
 
-**Working document, December 4, 2026. Not yet founder-sorted.** This is pass one of two. Every idea in the old Astral Bloom design documents is boiled down to one line and put in one of three piles. The founder skims it and moves anything that landed in the wrong pile. Pass two writes one fresh, standalone design document for Where Stars Hatch from whatever ends up in **Keep** and the reworked **Rethink** lines. Nothing here is copied into the new game yet, and nothing here approves a feature, a build step or any spending.
+**Founder-approved, December 4, 2026. Pass one is closed.** Every idea in the old Astral Bloom design documents was boiled down to one line and put in one of three piles. The founder approved the classifications on December 4, 2026, with the decisions recorded below, and delegated the remaining small ambiguities. Pass two is done: the result is the standalone [game design document](../../design/game-design.md). This list stays as the record of how the old ideas were sorted; the design document is what is current.
+
+## Founder decisions, December 4, 2026
+
+1. **The round planet is confirmed** as a fixed part of the game's identity. Dimensions, movement, camera and construction are open; the experience is not. ([D-001](../../design/decisions.md#d-001--the-round-planet-is-fixed))
+2. **The Resident Character Bible comes over whole**, as three canonical documents in [design/narrative](../../design/narrative/README.md). ([D-002](../../design/decisions.md#d-002--the-resident-character-bible-is-preserved-in-full))
+3. **The Observatory and more gardens stay planned premium offerings**, with $5.99 as the Observatory's provisional reference price, and monetization is now planned in preproduction. The line "the first version is a complete free game" is revised: the core experience is complete and freely accessible, and premium offerings may accompany the public release. ([D-003](../../design/decisions.md#d-003--commercial-sustainability-and-monetization), [commercial sustainability](../../design/commercial-sustainability.md))
+4. **Keep, Rethink and Leave behind are approved** as sorted, subject to the above. How the small ambiguities were resolved is in [D-004](../../design/decisions.md#d-004--sorting-of-the-astral-bloom-blueprint).
+
+The lines below are kept as originally sorted, with the money lines and the Observatory line updated to match decision 3.
 
 **Sources read**, all in `sonomaserena/astral-bloom` at commit `f29d4518f5477c657517b55b853785903fb47620`:
 
@@ -158,11 +167,12 @@
 - Free, understandable save and recovery across lost storage, new phones and version changes. Never silently overwrite a garden or recalculate its chart. (§19)
 - Shared-garden lifecycle: clear consent before another person's birth data goes anywhere; easy leave, revoke and delete; nobody trapped by a relationship change; deletion beats preservation. (§19)
 
-### Money principles (not prices)
+### Money principles
 
 - Growth stays free. Paid content adds to the game and never finishes something the free game started. (Release plan)
 - Recovery, privacy controls and ordinary keepsakes stay free. (§19, release plan)
-- The first version is a complete free game. (Release plan)
+- ~~The first version is a complete free game.~~ **Revised by the founder:** the core experience is complete and freely accessible, and commercially viable premium offerings may accompany the public release. (Release plan, decision 3)
+- The Observatory and more gardens are planned premium offerings. (Release plan, decision 3)
 
 ### Held for later and left out
 
@@ -193,7 +203,7 @@
 - **Character-sheet production standards.** The turnaround bands, gutters, empty hands and rig-friendly hems were built for one asset pipeline. They're useful if the new pipeline wants them. (CH, LM)
 - **"Current options stay supported."** The two buns, Afro puff, curls, short crop, long hair, six colours and six sweaters were the old game's options list. The range above replaces it. (CH)
 - **Meshy for buildings and props, and fresh captures of the live telescope and dock.** These were old-asset decisions. How new landmarks get made is open. (LM)
-- **The Observatory at $5.99 and paid extra gardens.** The ideas are lovely: making constellations from memories, and a shelf of little universes. The price and the timing need a fresh decision when the business plan comes up. (Release plan)
+- **The Observatory at $5.99 and paid extra gardens.** Both stay planned premium offerings (decision 3). What gets rethought is only their packaging, presentation, final price and release timing, through commercial research. $5.99 is the provisional reference price. (Release plan)
 - **Integrated experience validation.** Watching unfamiliar players, the Wandering Playtest timings and the two chart-pair comparison are good test methods. They belong in a test plan, not the design document. (§18, release plan, Synastry throughout the world)
 - **Name clearance.** The rebrand is done in name. The checks against app stores, domains and trademarks are still a real to-do. (Title)
 - **The optional shared-garden server.** Two phones sharing a garden stays. The old Worker and database were one implementation. (§17, Continue in another chat)
@@ -220,7 +230,4 @@
 
 ## Questions for the founder
 
-1. **The round planet.** Is a little globe you walk all the way around a fixed part of the game's identity, or open to what the engine tests find? This list assumes fixed.
-2. **The resident Bible.** Bring the three volumes over whole, as their own files in this repo, or leave them in the archive with a pinned link for now?
-3. **The Observatory and extra gardens.** Keep them in the design document as "later paid ideas, price undecided", or leave them out until there's a business plan?
-4. Anything in **Keep** you've changed your mind about since November.
+All four were answered on December 4, 2026; see the founder decisions at the top. On question 4, nothing in Keep was withdrawn.

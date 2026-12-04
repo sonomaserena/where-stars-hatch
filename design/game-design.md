@@ -1,0 +1,449 @@
+# Where Stars Hatch · Game design
+
+**Current design document, first edition, December 4, 2026.** This is the one source of truth for what Where Stars Hatch is and how it plays. It stands on its own: nothing here depends on reading the older Astral Bloom prototype or its blueprint. Characters' voices and lives are in the [Resident Character Bible](narrative/README.md). Money is in the [commercial sustainability principles](commercial-sustainability.md). Decisions and their reasons are in the [decision log](decisions.md).
+
+## How to read this document
+
+Every part carries one of four labels:
+
+- **Approved direction.** The founder has approved this as part of the game. It can still be refined in production, but its heart stays.
+- **Exploratory.** A promising idea to prototype and test. It may change shape or be dropped if testing says so.
+- **Deferred.** Approved in spirit, held until the game it depends on exists.
+- **Open technical decision.** Something the game needs that feasibility research has not settled yet: engines, renderers, file formats, servers, asset pipelines.
+
+Being written here is never permission to build something now. Production order, scope per release and technology are set separately, after feasibility work.
+
+---
+
+## 1 · The game in one breath
+
+**Approved direction.**
+
+Where Stars Hatch is a cozy synastry game. Two birth charts meet, and from them hatches a small creature with its own personality, living in a round cottage with twelve rooms furnished by the two charts. Around the cottage is a little planet you can walk all the way around, full of residents with lives of their own.
+
+> Every connection creates a different little universe.
+
+The game is a living keepsake of a connection. That connection can be romantic, a friendship, family, imagined or anything else that matters to the player. Solo play is complete. An optional invite lets the other person visit the same garden from their own phone.
+
+**Two layers of identity.** Each garden has a *celestial identity* that comes from the two charts and never changes: the creature's traits, the furniture, the aspect-linked encounters, the motifs, the music. It also has a *lived identity* that grows from what the players choose: clothes, favourite discoveries, keepsakes on display, photographs, dedications, plantings and memories. Two identical chart pairs can grow visibly different histories. Two different chart pairs should play differently in ways a player can notice.
+
+**Four pillars.** *Celestial Folkcraft*, the handcrafted look and feel. *The Living Little Universe*, a world that goes on without you. *Personal Astrology*, accurate charts that really shape play. *Quiet Companionship*, growth, affection and an emotionally safe shared life.
+
+**Priorities.** When things compete: emotional attachment first, compelling gameplay second, artistic quality third.
+
+## 2 · Design principles
+
+**Approved direction.**
+
+- **The creature welcomes you back after any absence.** Nothing wilts, nothing scolds, nothing counts days in a row. It was busy while you were away, and finding out what it got up to is the pull.
+- **Hard aspects give quirks, never penalties.** There are no relationship scores, compatibility verdicts, predictions, guilt or streaks.
+- **Low stimulation.** No constant markers, alert overload, dialogue spam or demanded attention. Quiet places stay quiet.
+- **Everything works silently.** Sound and voices add warmth, but every clue and conversation is readable with the sound off.
+- **Deepen before adding.** A new idea earns its place when it clearly improves emotional depth, gameplay depth or ease of use, and does it by reusing what the game already has. Big new systems wait for a deliberate decision.
+- **Affection is a pleasure, never upkeep.** No hunger, hygiene or happiness meters, and nothing that drops while the player is away.
+- **Privacy by default.** Birth data stays on the player's device unless they knowingly share it. Sharing is always optional and always previewed.
+- **Original work only.** Other games, films and books are touchstones for principles, never sources of designs, art or systems.
+
+## 3 · The little planet
+
+**Approved direction. The round planet is a fixed part of the game's identity** (founder decision, December 4, 2026).
+
+The world is a small spherical planet you can walk all the way around. Walking over its curve is the game's signature: home sinks behind the horizon, something new rises ahead, and keep going long enough and the cottage comes back into view from the other side. Every candidate engine is judged partly on how well it delivers this.
+
+The planet's size, movement, camera, layout and technical construction are open to design and research, as long as that experience survives. What has to be true:
+
+- **The whole planet feels designed.** Ground cover, trees and features carry on through both hemispheres, including the far side and the stretches between destinations, at varying density. Someone who wanders off the path should still feel that someone designed the ground ahead.
+- **Places are out of sight of each other.** Each destination sits beyond the horizon of the last, revealed by a lure as you approach: a lantern, a silhouette, a line of trees.
+- **There is quiet walking space** between destinations, and clearings with nothing to do.
+
+### The backbone loop
+
+The first four places form a loop: **cottage, fishing dock, stargazing hill, orchard, and home again.** The dock lantern appears as the player nears the pond. The telescope's silhouette draws them uphill. The orchard's rows make a recognisable way back.
+
+Each place has its own composition. The cottage has flowering trees, curved stone paths, painted shutters, climbing vines, a lantern, a doormat, pots and the pair's star emblem on the door. Its window glows warm, and sometimes a small silhouette shows inside, especially in rain or winter. The dock has reeds, lilies, weathered timber and reflected sky. The hill has open grass, wildflowers and the telescope against the sky. The orchard is cultivated abundance: four apple trees in two rows with wide, low crowns and stemmed apples, a woven basket, a modest bench, a few short fence pieces, clover, and a reserved spot for a music box. Between them are woodland, moss, mushroom clusters and clearings.
+
+Working names for the plants: cloudblossom trees (billowing pink and cream), lantern willows (drooping lavender by water), orchard apples, taller woodland trees, moonleaf shrubs with pale undersides. Ferns, clover, fungi, small flower colonies and mossy stones sit in composed clusters.
+
+### The first evening at the dock
+
+This scene is the first thing to make playable, because it holds the whole game in miniature. The player crests a rise and a little light on the dock draws them to the water. The Angler is fishing and untangling their line. Tap them at dusk and they pause: *"Hear that? Little fellow under the dock. He always starts before I've packed up."* The player can go and find the frog and make a field-journal discovery. The Angler shifts along the bench to make room for the hatchling. The test question is simple: would you walk back tomorrow to see what the Angler is doing?
+
+### More places
+
+**Approved direction; placement open.** As the community grows, new destinations join the loop. Working names: **Moon Garden** (beside the cottage), **Lanternwood** (moths and luminous plants), **Bramble's Workshop**, **Little Bakery**, **Whispering Grove**, **Mushroom Hollow**, **Far Meadow** (clouds, butterflies, picnics), **the Wandering Path** (chance meetings) and **Moonmirror Clearing** (night-time contemplation). Where each sits on the planet, and whether the planet grows to fit them, is decided by testing route spacing on the real globe.
+
+Settled rulings for these places:
+
+- Only two new buildings, the workshop and the bakery. Both are open-fronted, so residents can be seen working inside shallow alcoves, and neither can be entered. The cottage is the only interior in the game.
+- No resident has a house. Nettle's place is a gate, a hedge, a garden and one glimpsed wall with a window box.
+- The Moon Garden is a round bed of twelve plots that echoes the round cottage. It carries no zodiac glyphs, and the plots are visual only, with no planting limit.
+- Moonmirror Clearing's "mirror" is a ring of pale, moon-catching stones, not new water.
+- The whispering tree has no face. It leans sideways toward the light.
+- The tiny tree door never glows and shows no sign of anyone living there. It stays a mystery.
+- Rain shelter comes from tree canopies and the two porches.
+
+## 4 · The hatchling
+
+**Approved direction.**
+
+### Families
+
+Each hatchling belongs to one of four families, linked to the elements:
+
+| Family | Element | Coat | How it moves |
+| --- | --- | --- | --- |
+| Fox | Fire | Warm apricot, cream belly, white tail tip | Curious head tilts, pounces, a sweeping tail |
+| Bear | Earth | Honey tan, cream snout and belly, round ears | Broad soft paws, deliberate steps, big stretches |
+| Bunny | Air | Pearl white, pink blush and inner ears, puff tail | A compact shape, ear twitches, gentle hops |
+| Axolotl | Water | Soft rose, three hot-pink frills a side, tapered tail | An aquatic body, expressive frills, wiggles, splashes |
+
+These movements are family tendencies. They never replace the creature's own chart-linked habits.
+
+### What the charts change
+
+The two players' colours tint the coat. The Moon sets its markings (a crescent patch, freckle spots, a forehead mark, a belly star and so on). Mars sets its tail (short, curled, a long sweep). Its quirks come from the pair's hard aspects. Its favourite spot comes from their strongest contact. Whether Venus shapes anything visible is an open design question; any answer must sit naturally on the family shapes.
+
+### Expressions
+
+Eight states, shown through the eyes, posture, ears or frills, breathing and timing, never through text: curious, delighted, sleepy, surprised, content, affectionate, determined and mischievous. Each family also has its own sleepy stretch, which is the welcome-back moment.
+
+### The egg and the hatching
+
+Two stars, one in each person's colour, fall from the real sky over the garden by the cottage door. They spiral around each other, trails braiding, and land as one egg with a soft flash and a little bounce. The egg is felt and stitching, with the two colours braided or spiralled together and pale speckles. Its look never reveals which family is inside.
+
+The player warms it three times. First a faint inner glow and a wobble, then a stitched crack, then light leaking through the seams. On the third warming the felt shell opens like petals in soft light, and the hatchling is there. At that moment a constellation spells out its name.
+
+### "Why did my hatchling do that?"
+
+After a behaviour that comes from the charts, tapping the hatchling can bring up one warm line, such as *"There's that Mars streak again."* **See the connection** opens the actual aspect behind it in Our Chart. The explanation always uses the same information that caused the behaviour. Ordinary idle actions get ordinary responses. It should delight a first-time astrology player and stand up to someone who reads charts.
+
+### Affection
+
+Petting (each family reacts its own way), brushing, and sitting together, which outdoors becomes lying in the grass watching clouds. Tucking in and reading belong to the bedtime ritual. A creature that would rather chase a butterfly than be brushed is showing personality. Baths, tea and toys can come later.
+
+Optional pronouns for the creature, and free, reversible renaming, are part of its page (see 11). In a shared garden there is a clear way to agree on a name.
+
+## 5 · Growing up
+
+**Approved direction. Every growth stage is free.**
+
+The creature's life runs **egg, hatchling, budling, bloom**. First it grows, then it blooms into a small winged fairy version of its own family. Every stage is earned through play. Growth is never paid for, never timed and never lost, and the creature never shrinks back. The stage names follow a flower's life.
+
+### The doorframe
+
+From the first visit, a pencil mark on the cottage doorframe shows the hatchling's height, beside the Certificate of Hatching. Above it, two faint dotted lines show how tall it will get, and at the top a soft shadow of its future shape, with its family's ears and tail and, unmistakably, wings. The silhouettes are there to make players curious, and play is all it takes to reach them. Each stage adds a dated pencil mark. An unknown date is left off rather than guessed.
+
+### Budling
+
+The hatchling becomes a budling once the players have found the bond book pages for all its quirks (three in nearly every garden). Understanding it lets it grow into itself. Pages found by either player in a shared garden count. The growth happens off-screen: it falls asleep on its cushion, and on the next visit it wakes with its sleepy stretch and is bigger. Its ears come in fully (the bunny's flop all the way down, the bear's round out), its tail fills in and its markings come through. Its eyes, the way it moves and its own small sound now show its chart-made individuality. Two soft wing buds appear on its back, one in each player's colour, and they twitch when it's happy. Nothing explains them. The budling can now carry things.
+
+### The Bloom Day cake
+
+After the budling's first morning, the round cellar hatch with the glowing seam finally opens. Inside is a recipe card written in both players' colours. Every ingredient comes from the two charts and from somewhere on the planet:
+
+- **One for each person's Moon**, by element. Fire: honey from a hive on the stargazing hill. Earth: an apple from the orchard. Air: dandelion sugar from the clearings. Water: dew off the pink lily at the dock.
+- **Petals for each person's Venus**, picked from flower patches in the colour of that Venus's element: peach, sage, butter or lavender.
+- **A secret ingredient from the strongest contact**, the same contact behind the hatchling's favourite spot. The kind of contact decides how you get it. A trine or sextile: it lies on the trail where the hatchling stops. A conjunction: the hatchling has had it under its cushion all along. A square: it's tangled in the Angler's line, and you and the hatchling work it loose together. An opposition: it's split in two halves on opposite sides of the planet, and you walk to one while the budling carries the other home.
+
+Hard aspects make the fetching fussier, never the cake worse. Every ingredient is available in every season, though a seasonal version can be prettier. The recipe uses signs and aspects, not houses. When an unknown birth time makes a needed placement uncertain, a clearly labelled symbolic alternative keeps every garden able to finish. Found ingredients are saved, so players go at their own pace. **See the connection** on the secret ingredient opens the contact in Our Chart.
+
+### The party
+
+The players bake the cake in the cottage woodstove while the kettle goes. The Angler and Mrs. Birdsong come up the path. Two candles stand on top, one per person, in their colours. When the hatchling blows them out, the two flames rise and circle it the way the two stars fell together to make the egg, so the opening plays back. Petals close around it like a bud and open on the Bloom.
+
+In an active shared garden each person lights their own candle, and the hatchling waits until both are lit, even if a day apart. A solo player lights both. A garden that has properly become solo (see 14) follows the solo rule. Losing touch with the other person must never block growth forever.
+
+### The Bloom
+
+Each family blooms its own way. The fox gets dusky ember-moth wings, and its tail tip glows like a lit wick. The bear's wings look like pressed leaves, and it wears a small crown of clover. The bunny's wings are dandelion fluff that sheds a seed when it lands. The axolotl's frills stretch into see-through veils, so it drifts more than it flies.
+
+One wing carries each person's colour, and the strongest contact paints the pattern. For a conjunction, each wing holds half a spot, and the halves become one spot when the wings fold. The other contact types get patterns in the same spirit. After dark the Bloom glows softly and lights the player's walks to the far side. Its wings open a new layer of the field journal: high nests and branches it can now reach, and shooting stars it can follow. Wing silhouettes and patterns stay readable even when the glow is turned down.
+
+## 6 · Charts and astrology
+
+**Approved direction.**
+
+### Our Chart
+
+The game's main reference is always one tap away, indoors and out. **Wheel** is for exploring: tap a planet for its placement or an aspect line to light up both ends. **List** is for reading the full synastry: each person's planets, signs and degrees, houses where known, and aspects with their orbs. Every placement says whose it is. Both views use the same calculation, and anything that depends on an unknown birth time is marked. The full chart is available from the beginning; the bond book keeps its own pace of discovery.
+
+**Save chart image** and **Share** show a preview and let the player choose which names and birth details appear. A full chart can reveal birth information on its own, so the game explains that and distinguishes a decorative keepsake from a full chart export. Sharing a chart never grants access to the garden.
+
+### Accuracy and honesty
+
+- **Birthplace.** Any populated place worldwide, found by typing, shown with its region and country, accepting accents and alternate names. The player always picks a result explicitly, and the game never silently swaps in a nearby city. Each place resolves to its coordinates and time zone. Names, birth dates and times are never sent to an outside lookup service; if place search needs the network, the game says so and sends as little as possible.
+- **Time zones and daylight saving.** Ambiguous or non-existent local times get an explicit choice. Historical time-zone uncertainty is disclosed where relevant. The game never claims professional historical accuracy it hasn't verified.
+- **Unknown birth times** are always supported. Houses, angles, Moon signs and aspects that depend on the time are left out or labelled, never shown as known facts. Wherever a feature needs one of them, there is a playable, clearly labelled symbolic alternative.
+- **Today's sky and the pair's chart are different things.** Real-sky events (the Moon's sign today, retrogrades, full moons, meteor showers) and symbolic weather are labelled separately from the pair's lasting synastry, and presented as play, not prediction.
+- **A saved chart is never silently recalculated.** Any correction to birth data is explicit and previewed.
+
+### The pair's emblem
+
+Each garden has a celestial emblem of two star marks in the players' colours, made from the two charts' elements and aspect types, never from degrees or raw birth data. It is a decorative motif, not a promise of anonymity. It hangs on the cottage door, sits on the certificate, and grows into **the garden's handwriting**: related patterns on cushions, keepsakes, frames, the book and textiles. Every garden's identity is equally meaningful.
+
+## 7 · Residents and community
+
+**Approved direction.** The [Resident Character Bible](narrative/README.md) is canon for every resident's personality, voice, humour, daily life, relationships and conversation topics, and for the community's traditions and encounters. This section sets the systems and the cast; the Bible sets who they are.
+
+### The first three
+
+**The Angler** is a quiet regular at the dock, kindly and patient, in a wide straw hat with a teal band, a cardigan and a long reed rod. They move along the bench to make room for the hatchling.
+
+**Mrs. Birdsong** is grandmotherly, eccentric and observant, in oversized knits, round brass glasses, gardening boots and a hat that changes with the season. She lives on the stargazing hill with her telescope, her knitting and firm opinions about tea. Her talk is about seventy percent everyday stories and humour and thirty percent guidance, so her wisdom lands when nobody expects it. She knits the yarn from square aspects into clothes for the hatchling. Her question *"What did you notice about our charts?"* offers one observation from the pair's real synastry, and **Show me** opens the wheel with both placements lit. She notices patterns; the players decide what they mean.
+
+**Mr. Birdsong** is always "just around": a second teacup, enormous slippers, an unfinished crossword by her chair, with no labels and no explanation. His name appears in one place only, the player's question **Where is Mr. Birdsong?**, which may appear from time to time with no introduction. She never says his name and never brings him up herself. Nothing ever confirms whether he is magical, absent-minded, simply elsewhere or even there at all. No other resident resolves it. He has no required appearance, quest or reveal. Volume I of the Bible holds the exact rules and the response library.
+
+**Button** is her bird. He perches on her hat, interrupts conversations and steals shiny things lying around the world. In a shared garden he carries berries, flowers, shiny stones and letters between the two players. He never takes a gift one player left for the other.
+
+### The wider cast
+
+The community grows to about twelve to fifteen recurring residents, introduced gradually: **the Gardener** (the Moon Garden), **the Cartographer** (mapping the trails), **the Mothkeeper** (a nocturnal naturalist), **Juniper** (a cheerful, disorganised orchard keeper), **Bramble** (an elderly woodland woodworker), **Mallow** (a quiet, experimental baker), **Clover** (a young naturalist of about ten), **Peregrine** (a travelling musician collecting melodies), **Fern** (a peculiar mushroom enthusiast), **Nettle** (a prickly, lovable, secluded neighbour) and **Wisp** (a mysterious luminous being from the far side). The Gardener, Cartographer and Mothkeeper are known by their titles, as the Angler is.
+
+No resident is assigned a gender, pronouns or romantic status by design. Pronouns are a writing choice, and nothing is inferred from a name or a look. Their approved looks are on the concept sheets in [concept-art](../concept-art/README.md).
+
+### A world that goes on without you
+
+Residents have days of their own, shaped by time, weather, season, personality and place. Mrs. Birdsong might take morning tea, knit in the afternoon, set up the telescope at dusk, shelter with a book in the rain and visit the orchard now and then. Residents travel, sit, craft, gather, share tea, deliver things, talk to each other and notice wildlife. Some scenes are authored; others come from controlled combinations. Life happens whether or not the player is watching, and the player can join in or walk past.
+
+The returning-player rule: the world looks as though it carried on, without the game pretending it simulated every minute while closed.
+
+### Conversational Curiosity
+
+Residents speak in three ways: occasional ambient lines or gestures when you're near, ordinary tap-to-talk, and now and then an invitation to ask one or two questions. Most encounters have no question menu at all, and questions can always be dismissed. Each resident has their own rhythm: Mrs. Birdsong chats over tea but is distracted at the telescope, Nettle opens up slowly, Wisp depends on the sky. Important topics a player missed come round again naturally. Residents remember meaningful conversations and build on them. There is no friendship score, no grinding, no daily timer and no generative AI. Essential guidance never hides behind an intermittent question.
+
+### Curiosity in the world
+
+Five layers keep wandering rewarding: places, people, wildlife and objects, time and weather, and the surprises when they combine. A player can follow a sight or sound into another encounter without a quest. For example, Button with something shiny leads to Bramble's missing coat button, Bramble mentions music near the orchard, Peregrine is playing there, and the hatchling sits down to listen.
+
+Things to inspect: stump growth rings, odd mushrooms, an insect under a rock, funny signs, occupied birdhouses, wind chimes, feathers, benches, footprints, a mailbox note, a secluded garden gate. Some responses change with time, weather and season.
+
+Gentle wildlife: butterflies, bees, birds, squirrels, ladybirds, dragonflies, field mice, moths, fireflies, owls, luminous snails, moon-coloured beetles, bats and small night sprites, pollinating, gathering, carrying and resting. No predation, no deaths, nothing upsetting.
+
+An ambient library of small events (a spontaneous picnic, residents sheltering together from rain, an apple harvest, a moth evening, a misplaced object, a creature parade, first snowfall), gentle mysteries (a tiny tree door, a constellation carved in stone, a table set for an absent guest, an enormous footprint), some explained and some not, and local traditions such as telescope evenings, autumn apple pastries and music during meteor showers. Ordinary events come round again with variation. Nothing is a deadline.
+
+### Writing rules
+
+- Residents read a contact from their own lives, Mrs. Birdsong about time and the Angler about patience, and never as a verdict on the relationship.
+- Mrs. Birdsong's second sentence turns to something ordinary: *"My granddaughter brought her girlfriend over for tea last spring. Lovely girl. Terrible at baking, though."*
+- The whispering tree talks about its own life (weather, squirrels, birds) and the meaning arrives sideways: *"Some trees grow sideways toward the light. They are still growing."* Lines aimed straight at the player stay rare.
+- Residents can teach the game naturally (Mrs. Birdsong on stars and the bond book, the Angler on fishing and clues, Button on curiosity) but are never mandatory quest-givers.
+- Residents never sell anything or pitch a purchase (see 15).
+
+## 8 · Things to do and reasons to return
+
+**Approved direction unless marked.** Short things to do on a visit, a longer project to come back to, and nothing that punishes missing a day.
+
+### Synastry in the world
+
+- **Follow a habit.** Hatchling habits are the main discovery on ordinary walks. Follow it to an object, see what it does, and tap **See the connection** to open the contact that triggered it.
+- **Tune the floats.** The Angler lends two painted floats. Turn one around a round tackle tin to match the angle of a contact between your charts; a square sits a quarter-turn apart. A visible snap invites you to check the real angle and orb in Our Chart.
+- **Deliver a Mercury letter.** Carry one person's Mercury letter to the room for the house it occupies in the other chart, then turn it over to see where the other Mercury lands. Offered only when both birth times are known; otherwise an aspect-based encounter takes its place.
+- **The first design test** for all of this: try two chart pairs at the same place (start with the dock, one pair with a square and one with a trine). The action, clue or outcome should change in a way a player notices, and Our Chart should explain why.
+
+### The Garden Orrery
+
+A working tabletop model in the cottage. Choose a real contact you care about, find its two planet pieces through encounters, place them on separate rings and turn the rings to recreate the contact, replaying the garden memory attached to it. The first pair makes a working keepsake; further pairs add memories. Progress is saved, solo players can finish everything, and an invited player can contribute in their own time.
+
+### Small returns
+
+- **Real-sky days.** During Mercury retrograde the hatchling sometimes walks backwards, letters end up in the wrong nook and the radio picks up yesterday's song. A full moon sits in the pond. Real meteor showers fill the falling-star page. Always labelled as today's sky, and always play.
+- **The Moon Garden.** Whatever you plant blooms in the colour of the sign the Moon was in that day. Ordinary visits slowly fill a zodiac bed that doubles as a record of the days you came. When the Moon crosses either person's birth Moon, about once a month, the planting gives a rare double bloom. Growth takes a little real time, and nothing dies.
+- **Squares become sweaters.** Indoors, square aspects appear as a tangle of yarn. Untangle it a loop at a time with a short drag and wind it into yarn in the two planets' colours. Mrs. Birdsong knits scarves and tiny hats from it, and they hang in the Dressing Nook. A pair with lots of squares ends up with the best-dressed creature. Accessories stay on through every growth stage.
+- **What it did while you were gone.** Every return opens on a small scene chosen from the sky that passed: footprints in the snow leading to the pond, a half-eaten apple on the stairs, the hatchling asleep in the fishbowl nook after a misty Neptune morning. It can leave short diary lines in its own voice: *"Today I tried to catch the Moon in the pond. It would not fit in my pocket."* Scenes fit any length of absence and never suggest neglect.
+
+### Book endings
+
+- **Field journal.** Completing it earns a naturalist's wall plate, with favourite discoveries chosen for display.
+- **Bond book.** Completing it lets the player bind an illustrated edition, choose its cover contact and write a dedication.
+- **Bedtime.** At bedtime, choose one field discovery and one chart contact to weave into a story for the hatchling, and replay it with other combinations.
+
+### Exploratory prototypes
+
+**Exploratory.** Each to be prototyped and kept only if it earns its place.
+
+- **Our Song.** Each chart gets a short musical phrase; the two braid together over the egg and play in full at the Bloom party. Hard aspects sound different, never worse. (See 10 for where it recurs.)
+- **Photo Mode.** Hides the interface, offers a few original frames, saves chosen pictures to the books. Reduced-motion safe.
+- **A wish jar on the hill.** A shooting star can prompt an optional private wish, folded into a paper star in a jar in the cottage. Wishes are never granted or predicted.
+- **A message in a bottle at the dock.** One player writes a note and sets it on the pond; the other finds it. Solo, it washes back up on a later visit.
+- **A second layer of the field journal.** A rainbow snail in the rain, a mirror pond at the real full moon, the whispering tree on breezy days, a music box in the orchard.
+
+## 9 · Home, wardrobe and keepsakes
+
+**Approved direction.**
+
+### The cottage
+
+The round cottage has two floors and twelve rooms, one for each house, furnished by the two charts. Planetary furniture and aspect threads stay readable as chart features, each planet in its own material: Mercury's wax seals and illustrated letters, Venus's hand-painted ceramics, Saturn's carved clock and brass, Neptune's dreamy aquatic bowl. Around them, personal objects make it feel lived in from the start: a favourite cushion for the hatchling, a keepsake shelf, and a vase where the first flower someone leaves can be displayed. Over time it gathers the certificate, the height marks, the Dressing Nook, the Orrery, the naturalist's plate and the wish jar.
+
+### The Certificate of Hatching
+
+Name, hatch date, a portrait, the pair's two star marks and a tiny footprint signature. It lives in the bond book, can be downloaded, and hangs framed by the cottage door. An unknown hatch date is left off, never replaced with today.
+
+### The Dressing Nook
+
+In the hatchling's corner beside its cushion: a mirror, tiny hangers and a knitted rug. It isn't a thirteenth room. Any clothing fits any creature. Four first reactions: looking up to see its own hat, snuggling into a scarf, disappearing inside an oversized sweater, and greeting its reflection.
+
+### The player's look
+
+Appearance is independent of gender, and nothing is gated or labelled by it. Eight skin tones from light to deep, with blush tuned to each. Hair drawn with care for its real structure: Afros, Afro puffs, locs, box braids, twists, cornrows, coils, curls, bobs, waves, ponytails, fades, undercuts, shaved heads, buzz and crew cuts, pixies, quiffs, shags, top knots, bantu knots and more, so a player of any background finds hair that feels like theirs in any presentation. Clothing from sweaters, cardigans, blouses, overalls, waistcoats, shirts, trousers, skirts, shorts, dresses, hoodies, jumpsuits, pinafores, raincoats, winter coats and capes, plus glasses, scarves, bows, hats, clips, shoes and bags. Freckles, beauty marks, eyebrow shapes and optional facial hair. No logos, slogans, sexualised clothing, real uniforms or religious garments.
+
+### The spotlight stage
+
+One small lit stage, used two ways. The busy world softly dims and pauses, and a character steps onto a round felt rug in a warm pool of light against a plain backdrop, parchment by day and indigo at night. Drag to turn them all the way round, pinch from full body to face, with quick views for Face, Full and Back. No camera swoops under reduced motion. Each character's voice plays once on arrival, respecting the Voices mute.
+
+- **The Dressing Table** is where the player changes their look. Choices sit in a bottom tray (Skin, Face, Hair, Hair colour, Clothes, Accessories, Capes). Changes show instantly with small reactions: a twirl for a cape, a pat of new hair, a nudge of glasses. The hatchling sometimes wanders in to watch. **Done** walks the character back into the world dressed. It opens after the births on a first visit, from the settings, and from the Dressing Nook mirror, where it dresses the hatchling.
+- **Look Closer** is for simply admiring someone: the hatchling, the player, any resident, or the other player in a shared garden. A "Look closer" link on tap bubbles and speech cards, or press-and-hold on any character, opens it. Beside the character sits a page in the style of the naturalist's notebook. The hatchling's page has its name, family, stage, hatch date, its coat colours, markings and tail, each with a warm line about what in the charts made it and **See the connection**, plus its quirks, favourite spot, current mood, silhouettes of future stages, pronouns and renaming. A resident's page is a portrait in their own voice that fills in as you get to know them. A player's page shows appearance only, never anything private.
+
+Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy someone, not to score them. Later it can supply the certificate portrait and a starting frame for Photo Mode.
+
+## 10 · Look, sound and feel
+
+**Approved direction for the creative target. The technology that achieves it is an open technical decision.**
+
+### Celestial Folkcraft
+
+A handcrafted storybook universe: intimate like an artisan's miniature diorama, wondrous like an ancient night sky. Rounded felt dolls, knit and yarn, hand-painted wood, smooth ceramic with restrained highlights, muted brass, gently translucent leaves, rounded mottled stone, warm fine-grained paper, feathered celestial light. Recurring shapes: circles, paired stars, arches, spirals, rounded teardrops and fine curved threads.
+
+**Palette anchors:** parchment cream `#FFF3DF`, mulberry ink `#4A3F5C`, dusty lavender `#A99BC9`, apple rose `#C96872`, moss sage `#91AA78`, honey amber `#E8BD77`, pond teal `#87BDBD`, twilight indigo `#34365F`, moon pearl `#E8E4F5`. Spring is powdery and floral, summer richer green, autumn a woodland folktale, winter pearl frost with lavender shadow. Light and saturation vary; uniform pastels are avoided.
+
+**The visual target:** readable at ordinary phone distance, with more detail up close. Soft dimensional light, subtle contact shadows, discernible felt, knit and yarn, layered plants. Avoid plastic gloss, heavy outlines, flat colour, noisy fibres, heavy bloom, constant sparkle and photorealism. A high polygon count is not the same as quality.
+
+**Characters** keep rounded doll proportions with big round heads and one shared face language: dark oval eyes with a white highlight, soft blush tuned to skin tone, simple mouths. Sheets and designs show the range a system produces, never one fixed look that would make every garden the same. The approved concept sheets in [concept-art](../concept-art/README.md) are reference only: their pixels never enter the game, and they guide original 3D work.
+
+### Interface as objects
+
+Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field journal a naturalist's notebook, the map an illustrated folio with live markers, the weather an almanac, the certificate decorated parchment, customisation a dressing table. Small illustrations, stitched and pressed-flower accents, legible body text and sparing handwriting. No redundant journals and no currencies.
+
+### Three ways to look
+
+- **Wander**, the everyday view for walking and exploring.
+- **Look Closer**, intimate views of characters and objects (see 9).
+- **Little Universe**, the whole live planet framed against the cosmos with a thin atmospheric halo and its landmarks visible, gently turnable, and good for photographs.
+
+Trees and roofs that block the view fade selectively, the camera adjusts modestly, and paths stay clear.
+
+### Light, sky and sound
+
+Morning is pearl-blue and gold, afternoon warm and clear, dusk peach and lavender with lanterns, night indigo with moonlit foliage and enough light to see the path. The sun and moon follow the real sky; symbolic weather is labelled as such. Occasional meteors, auroras and full moons. **Astral Horizon**: a subtle warm dawn and pearl-violet night rim around the planet, strongest in Little Universe. Glow is local, never a heavy global bloom.
+
+Gentle motion everywhere (leaves and petals, chimney smoke, curtains, lanterns, pond ripples, insects, the telescope turning), all with a reduced-motion option. Each place has its own soundscape: orchard leaves and birds, pond water and frogs, the cottage fire, footsteps on wood and a clock, wind, stone, night crickets.
+
+**Original voices.** Tapping a resident, another player's character or the hatchling plays a brief invented phrase alongside readable text: low bubbly notes for the Angler, rising whistles for Mrs. Birdsong, a scolding chirp for Button, a sleepy trill or interrupted-puddle squeak for the hatchling. A separate **Voices** mute keeps music and garden sounds.
+
+**Our Song** (exploratory, see 8) recurs as a music-box at hatching, sparse during exploration, warm piano in the cottage, airy on the hill, full at the Bloom and as the bedtime lullaby. Hard aspects change its phrasing and harmony, never its worth.
+
+### Signature moments
+
+The **Little Universe Portrait** (the whole globe, warm cottage, landmarks visible). The **Meeting of Two Stars** (two trails fold into an egg with braided music). The **Cottage Window**. **When the Pond Holds the Moon** (a real full moon in a reflecting pond, with a quiet reaction from the creature). The **Birth of Wings** (candle flames echo the hatching, petals open, first flight, the full theme). Family-specific footprints in snow or soft ground go with the return scenes.
+
+**Share images.** Three flagship compositions: the Little Universe Portrait, the Birth of Wings and the **Inhabitable Chart**, a readable overhead view of the round cottage with its real furniture and chosen aspect threads. Each reads at phone and social-feed size, shows real play honestly, carries a discreet Where Stars Hatch mark, and can include an optional public make-your-own-garden link. Private details and invite links never appear by default (see 11).
+
+## 11 · Belonging
+
+**Approved direction.**
+
+Queer people exist in this world, are loved, have families and lead ordinary lives without explaining themselves. That belonging is part of the world, never an unlock or a campaign, and subtlety must not make anyone invisible. It shows the way it shows in life: dawns in pale blue, pink and white, wildflowers and butterflies in pride colours, resident couples and families of different shapes, Mrs. Birdsong mentioning that her grandson chose his own name.
+
+The systems back it up. Chart maths never asks for gender. Solo play is complete. Sharing is private by default. Appearance choices have no gender in them. The creature has optional pronouns. The bond has an optional label (friends, partners, family or anything else). Renaming is free and reversible. Gender and sexuality are never inferred from charts, names or looks.
+
+Exports and shared images leave out raw birth details, private relationship labels, names and invite links by default. Anything identifying can be included only through a preview and the consent of the people it identifies. Public discovery links and private invitations are always separate. Younger players get particular care. No one has to keep up a real-life relationship in order to keep playing.
+
+## 12 · Getting started and finding your way
+
+**Approved direction.**
+
+### The title screen
+
+A recognisable Where Stars Hatch logo, once the name has cleared its checks. Two stars trace the mark in a short, skippable animation. **Play** starts a first visit; **Return to garden** resumes a saved one. The first tap can start the lullaby if sound is on. A way back to the title keeps the garden safe. No long opening video.
+
+### The first minutes
+
+Before a newcomer enters a birth record, a brief skippable introduction shows the real miniature world, its hatchling and the premise, so they understand within seconds what two charts create. Play and a sample couple are easy to find. The form explains in plain words why each field is needed, and unknown birth times are fine. No mandatory tutorial, account, invite, autoplay audio or long cinematic. Returning players go straight back to their garden.
+
+### Learning through play
+
+The game teaches itself through short, optional hints as each thing becomes relevant, one at a time. Before hatching: the premise, the two charts, unknown times, the sample, the player's look, and how two stars become an egg, with the reveal left uninterrupted. First exploration: walking, the camera, tapping things and people, the door, the map. Companionship: petting, habits, Look Closer, the first bond book page, then planetary furniture, real chart connections, Our Chart and symbolic weather in plain language. The wider world: fishing, gathering, residents, landmarks, the field journal and keepsakes, each on first meeting. Budling and Bloom abilities are revealed when they arrive, without spoiling the transformations. Sharing and its privacy choices are taught only when a player goes looking for them.
+
+Aim for a first emotional connection with the hatchling within about five minutes where possible, but never rush anyone or interrupt the hatching to hit a timer. Protect the creature's name and the first affectionate moment. Every hint can be skipped, dismissed and replayed from a permanent help page. Hints remember they've been seen, across reloads and recovery, and never restart for an existing garden or an invited player. No constant markers, tutorial rewards, new currencies or checklists.
+
+### Core actions within reach
+
+Our Chart, the door, the bond book and the map are always one tap away and never hidden in a secondary menu. One door button in a fixed spot reads **Go inside** outside and **Go outside** inside; walking to the door or tapping it still works too. Notifications have their own space and never cover controls. When a book, chart or panel is open, the world's labels and notifications don't paint through it, and closing it puts everything back without moving the player. Actions that only make sense in a shared garden don't clutter the solo view. Comfortable touch targets, respect for the phone's safe areas, and as little screen as legibility allows.
+
+### The map
+
+An illustrated folio map of the planet with live markers: discovered destinations named, undiscovered ones as silhouettes, positions taken from where things really are, so the map follows the world as it changes. It stays separate from the Little Universe camera.
+
+## 13 · Playing together
+
+**Approved direction.**
+
+Two people can share one garden from their own phones. It is always optional, and solo play is never a lesser version. The other person can visit whenever they like, contribute asynchronously and find things the first player left. Button carries gifts (berries, flowers, shiny stones, letters) between them. Each person lights their own Bloom Day candle. Both players' discoveries count toward growth. Before another person's identifying birth data goes to any shared service, both people see a clear explanation and give consent. How the shared garden is hosted is an open technical decision.
+
+## 14 · Trust and continuity
+
+**Approved direction.**
+
+Players get a free, understandable way to keep and recover their garden across lost browser storage, a new phone and game updates. Solo play stays local-first and complete without an account. Recovery covers the chart identity and its uncertainty flags, the creature and its growth, appearance, discoveries, keepsakes and what's on display, photos and dedications, Orrery progress, choices, preferences, eligible shared state and any purchases. Save and restore are explicit and versioned, with safe checks, clear errors and a preview before anything replaces an active garden. A garden is never silently overwritten and a chart never silently recalculated.
+
+**The shared-garden lifecycle.** Leaving, revoking or replacing an invite, closing and deleting are all clear. A relationship change, absence or withdrawal must never trap either person. Where the other person's consent and deletion rights allow, a private continuation or archive is possible; otherwise the remaining player keeps only legitimately retainable, non-identifying mementos, or starts a fresh garden. The game never keeps another person's raw records, private messages, identifying artefacts or access against their wishes. Deletion and withdrawal win over preservation, and the game is honest about the limits of recalling copies already downloaded.
+
+## 15 · Premium offerings
+
+**Approved direction: both offerings below are planned paid content. Their exact shape, price and release timing are open to commercial research.** The full principles, protections and research plan are in [commercial sustainability](commercial-sustainability.md).
+
+The core experience is complete and freely accessible. Premium offerings can accompany the game's public release, and they add genuinely desirable experiences on top of that core.
+
+### The Observatory
+
+**Planned premium offering. Provisional reference price: $5.99 once per garden.** One purchase opens the Observatory for the garden's owner and their invited person. There, players choose a discovered encounter and a real chart contact, arrange the stars into a constellation and attach its story: draw the dusk frog in stars and pair it with your Mercury letter, say. Constellations stay in the garden's night sky, can be revisited together or separately, and export as an illustrated keepsake, the **Garden's Memory Constellation**, with luminous threads, engraved rings and illustrated memory. The chart data behind each creation is preserved. Once the creature has bloomed, it flies up into the Observatory's sky and perches among the constellations; before that it watches from the window and joins them when it has wings.
+
+A natural moment to introduce it: after a player places their first Orrery pair and enjoys its memory uninterrupted, the next time they look at the model a gentle optional preview shows what their own pair would become in the Observatory. Whether it is presented this way, at what point, and with what else in it, is for research and testing to refine.
+
+### More gardens
+
+**Planned premium offering. Price to be set by research.** One garden with the complete game is free. Players can keep more on one shelf, each with its own pair, hatchling and optional invite: a partner, a best friend, a sibling, a celebrity crush. The shelf is an illustrated collection of little universes, each shown as its own miniature globe with its hatchling, pair emblem, optional label and hatch date, without rendering several 3D worlds at once. Switching is simple and private, and gardens never mix birth data, memories, purchases or shared-garden permissions. Free backup and recovery of an existing garden is not the same thing and stays free.
+
+### Other offerings
+
+**Exploratory.** Further premium offerings are to be designed and evaluated proactively, within the protections. The candidates are listed in [commercial sustainability](commercial-sustainability.md#candidate-offerings).
+
+### What stays free, always
+
+Every growth stage. Privacy, accessibility, save recovery and security. A satisfying, complete core experience. Residents never sell anything or pitch a purchase, and nothing in the core is made inconvenient to push a sale.
+
+## 16 · Later, and left out on purpose
+
+**Deferred.** Approved in spirit; they wait until the core they depend on exists. Several are also strong candidates for premium content (see 15).
+
+- Shared activities: a picnic, a two-part melody, a friendship bracelet, a treasure trail, paper lanterns, flower arranging, a shared storybook.
+- Deeper planet decorating, which must keep the chart-generated furniture layout.
+- A formal Lantern Festival.
+- Mrs. Birdsong's Lost and Found, filled with whatever Button has stolen.
+- Knocks at the cottage door from visiting residents.
+- One scrapbook that absorbs the Book of Little Things, a garden time capsule and an anniversary retrospective on the real hatch date, rather than three new books.
+- Rare chart-pattern markings, with one rule: every pair gets one signature mark, so no creature is the plain one.
+- Companion widgets for a native app.
+- Baths, tea and toys for the hatchling.
+
+**Left out on purpose:** public garden showcases (moderation work and privacy risk for younger players); a wishing well (a second wish mechanic); a separate tailor, postmaster or travelling stargazer (Mrs. Birdsong and Button cover them); premium random rewards from travelling encounters; and "Astral Bloom" as an in-world term.
+
+## 17 · What this document does not decide
+
+**Open technical decisions**, settled by feasibility research and recorded as decisions when made:
+
+- The engine, renderer and platform (web, native or both). The current comparison is in [Phase 3 research](../research/phase-3/README.md), and it explicitly judges how each candidate handles the round planet.
+- How the planet is built and moved over: its size, gravity and movement model, camera, collision and how the far side is streamed or drawn.
+- How characters, clothes and hair are built, rigged and finished, and how chart-driven colours are applied.
+- How birthplace search, time zones and chart calculations are implemented, and what runs on the device.
+- How the shared garden is hosted, how saves are stored and recovered, and how purchases are verified and restored.
+- Performance budgets and quality settings for phones.
+- The name-clearance checks (app stores, domains, social handles, trademarks) before the logo is final.
+
+Production order, the contents of each release, and test plans (including watching unfamiliar players and the wandering-playtest targets) come later, in their own documents.
+
+---
+
+## Provenance
+
+This document was written fresh on December 4, 2026 from the founder's approved creative direction. It draws on the ideas sorted in [the sorting list](../research/design-intake/astral-bloom-sorting-list.md), whose sources are the Astral Bloom blueprint and concept briefs at archive commit [`f29d451`](https://github.com/sonomaserena/astral-bloom/tree/f29d4518f5477c657517b55b853785903fb47620/docs). That archive is history; this document is current.

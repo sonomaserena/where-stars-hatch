@@ -1,0 +1,36 @@
+# Design decision log
+
+Short records of consequential design and product decisions: what was decided, why, and what it does not settle. Newest last. Routine, reversible choices made within approved direction are not logged here; they live in the documents they shape.
+
+## D-001 · The round planet is fixed
+
+**December 4, 2026. Founder decision.** The small, fully walkable spherical planet is a fixed part of the game's creative identity and a non-negotiable design requirement. The engine comparison must evaluate how well each candidate supports it. Dimensions, movement, camera, coordinates, environmental composition and technical construction are left to design and research, provided the defining experience (walking over the curve until home sinks behind the horizon, and coming back round to it) survives.
+
+## D-002 · The Resident Character Bible is preserved in full
+
+**December 4, 2026. Founder decision.** All three narrative volumes are canonical documents in this repository, with their prose, characterisation, dialogue, relationships, mysteries, traditions and encounter scripts preserved. The design document refers to them rather than repeating them. Provenance and checksums are in [narrative/README.md](narrative/README.md). Only internal links to the old repository were repointed to the pinned archive, so they keep working.
+
+## D-003 · Commercial sustainability and monetization
+
+**December 4, 2026. Founder decision.** Income for the creator is a legitimate measure of success, and commercial planning happens in preproduction. The protections (free growth; free privacy, accessibility, recovery and security; no predatory mechanics; a complete core without purchase pressure) are firm, and they are not a ban on paid content. The core experience is complete and freely accessible, and premium offerings may accompany the public release. The Observatory stays a planned premium offering with $5.99 as its provisional reference price, and additional gardens stay a planned paid offering. Research refines their shape, price and timing but does not remove them or make them free. Details are in [commercial-sustainability.md](commercial-sustainability.md).
+
+This replaces the inherited Astral Bloom stance that the first version would be a complete free game, with paid content built only after free-game signals came in.
+
+## D-004 · Sorting of the Astral Bloom blueprint
+
+**December 4, 2026. Founder approved the Keep, Rethink and Leave behind classifications** in the [sorting list](../research/design-intake/astral-bloom-sorting-list.md), subject to D-001 to D-003, and delegated the remaining small ambiguities. How they were resolved:
+
+- **Venus and visible traits.** The old ear data never matched the family shapes. Left as an open design question in the design document (section 4), rather than inherited.
+- **Trait assignments.** The Moon-to-markings and Mars-to-tail mapping is kept as design. The old rules protecting existing Astral Bloom saves, names and invite links are dropped, because Where Stars Hatch has no existing players and no player data transfers.
+- **The pocket toolbar and globe map.** Kept as requirements (core actions always one tap away; a live illustrated map), not as the old layouts.
+- **Spotlight stage timing, production order and test methods.** Kept out of the design document. They belong to production planning and test plans.
+- **Visual-fidelity roadmap and the hair and garment workstream.** Treated as research questions for Phase 3, not design content.
+- **Deferred features.** Several deferred ideas (deeper decorating, shared activities, the Lantern Festival) are now also listed as premium candidates under D-003, without changing their deferred status.
+
+## D-005 · Private hosting for the engine demonstrations
+
+**December 4, 2026. Founder authorization.** The Babylon.js and PlayCanvas doll demonstrations may be published as private Claude-hosted pages for founder testing on iPhone, using non-sensitive test assets and data, with no real player information, birth records, credentials or unnecessary external services. This replaces the earlier public preview route, which stopped working when the repository became private. It authorizes private comparative prototypes only, not engine selection or production work.
+
+## D-006 · Working mode while founder bandwidth is limited
+
+**December 4, 2026. Founder direction, recorded in [AGENTS.md](../AGENTS.md).** Agents resolve routine, reversible decisions themselves, choose the strongest supported option when several are reasonable, record consequential decisions here with their reasons, and escalate only substantial irreversible changes, actual spending, security or privacy risks, public deployment, or fundamental changes to the game's identity. An escalation comes with a clear recommendation and a default.

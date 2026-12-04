@@ -12,6 +12,7 @@ The visual direction is **Celestial Folkcraft**: handcrafted storybook miniature
 
 Established November 30, 2026. **Preproduction — Phase 2 professional industry research complete; Phase 3 comparative feasibility planning underway.** Engine, renderer, target distribution, asset pipeline and development infrastructure are open decisions. No production implementation has begun.
 
+- [Game design](design/README.md): the design document, the Resident Character Bible, commercial principles and the decision log.
 - [Research agenda](research/README.md): questions, evidence standards, deliverables and feasibility handoff.
 - [Contributor and agent guidance](AGENTS.md): working principles and current boundaries.
 
