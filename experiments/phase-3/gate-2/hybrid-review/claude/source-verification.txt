@@ -1,0 +1,30 @@
+# Run 2026-12-04T07:10:10Z. Inputs extracted from astral-bloom 363728d90e2acae2f17d35a534fc8fa5656eb6f9 to private scratch; binaries not committed.
+86c802741d18e18514d82b2d30479b694388254aee892f0bea02c304552f39a0  untextured.glb
+bae4560be005db18602807b64c15c0bdaaaf225041cd31c2965f841b5f660ca0  textured.glb
+# python3 -I source_inventory.py untextured.glb textured.glb  (Python 3.13.18, NumPy 2.5.3)
+== untextured.glb meshes 1 prims 1 skins 0 anims 0 materials 1 images 0
+ records 67684 tris 135364 attrs ['NORMAL', 'POSITION']
+ distinct positions 67684
+ degenerate (welded) 0
+ physical edges 203046 boundary 0 nonmanifold(>2) 0
+ repeated directed edges (winding conflicts) 0
+ duplicate faces 0
+ components 1
+ bbox [-0.5749 -0.952  -0.3891] [0.574  0.9509 0.3887]
+== textured.glb meshes 1 prims 1 skins 0 anims 0 materials 1 images 3
+ records 75826 tris 135364 attrs ['NORMAL', 'POSITION', 'TEXCOORD_0']
+ distinct positions 67684
+ degenerate (welded) 0
+ physical edges 203046 boundary 0 nonmanifold(>2) 0
+ repeated directed edges (winding conflicts) 0
+ duplicate faces 0
+ components 1
+ bbox [-0.5749 -0.952  -0.3891] [0.574  0.9509 0.3887]
+ image image/jpeg 8680743
+ image png 2048 2048 1119882
+ image png 4096 4096 11005129
+# python3 -I material_channels.py textured.glb  (Pillow 13.0.0)
+roughness(G) mean 0.636 p5 0.620 p50 0.639 p95 0.651 max 0.733 frac>0.1 1.000
+metallic(B) mean 0.000 p5 0.000 p50 0.000 p95 0.000 max 0.392 frac>0.1 0.001
+# Blender: 4.3.2 32f5fdce0a0a 3.11.9
+ base color JPEG SOF reports 4096 x 4096 (read separately from the JPEG header); image payloads total 20,805,754 of 24,858,876 bytes
