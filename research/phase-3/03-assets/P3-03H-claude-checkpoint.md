@@ -150,3 +150,5 @@ The remaining overlaps are at the turn-ups behind the calf, where the cuffs touc
 **Working file.** `h-dressed-trousers.blend`, 60,281,246 bytes, SHA-256 `ff09d92e…51d4`. It is private, outside Git, and supersedes the earlier working copies. The founder's judgment is pending.
 
 **Resources.** About 15 minutes elapsed and about 6 active-machine minutes. USD 0, zero credits.
+
+**Founder review, 4 December 2026.** The founder judged the seated pose "still a bit off" and deferred further seated work to a future round, preferring to move on. Trousers and the gentler sit remain in the current working copy. Seated shape stays an open artistic qualification.
