@@ -1,6 +1,6 @@
 # P3-04C — Busy planet stress test: Babylon.js and PlayCanvas
 
-**Status:** built, checked locally and published, December 4, 2026. Waiting for the founder's iPhone runs. No phone results yet.
+**Status:** complete. The founder ran Busy planet in both engines on iPhone on December 4, 2026, PlayCanvas first, and reported "Done". Both engines ran with no errors. PlayCanvas was smoother again: more frames, and far fewer slow ones. Its lead in average frame rate narrowed under load, while its lead in steadiness widened. Babylon.js prepared the dolls faster again. No engine is selected, and Gate 2 stays open.
 **Authority:** the founder's assignment of December 4, 2026 ("do P3-04C, the busy-planet stress test"), within the [D-005](../../../design/decisions.md) authorization for private comparative prototypes. No spending, infrastructure or engine selection.
 **Baseline:** [P3-04A](P3-04A-planet-doll.md), accepted. The jog cycle, [P3-04B](P3-04B-jog-assignment.md), stays on hold.
 
@@ -37,7 +37,49 @@ Private artifact **Planet doll test**, slug `8315fdc5-e859-4836-b599-aeb4f0ecf52
 
 The baseline variant changed in only two ways: its results card gains the variant, count and triangle lines, and its menu buttons are relabelled. Its scene, timing and controls are the same as the accepted P3-04A build.
 
-## Evidence so far
+## Evidence
+
+### Founder iPhone run (December 4, 2026)
+
+The founder ran build `planet-0e9d43c690` (artifact version `1796412686-928d`) in the Claude iOS app (`Claude/1.261123.51`, iPhone OS 18.7), on the same phone and screen as P3-04A: 375 × 571 at 2×, drawn at 750 × 1142, on LTE. PlayCanvas ran first, at 2:28 PM, and Babylon.js second, at 2:30 PM. The figures are copied from the results cards in the founder's screenshots. Each engine was run once.
+
+| Busy planet | Babylon.js 9.38.0 | PlayCanvas 2.24.2 |
+| --- | --- | --- |
+| Average frame rate, 30-second test | 35.1 fps (1,054 frames) | 39.4 fps (1,184 frames) |
+| Typical frame (median) | 27.0 ms | 25.0 ms |
+| Slowest 5% of frames | 38.0 ms | 34.0 ms |
+| Worst frame | 142 ms | 82 ms |
+| Frames slower than 30 fps | 13.0% | 3.5% |
+| Draw calls per frame | 30 | 40 |
+| Engine start to world built | 204 ms | 149 ms |
+| Three dolls prepared in engine | 602 ms | 1,789 ms |
+| Doll unpacked from the page | 135 ms | 96 ms |
+| Doll fingerprint | matches | matches |
+| Errors | none | none |
+
+"Page open to first picture" (16.5 s for PlayCanvas, 8.2 s for Babylon.js) includes time on the menu, as in P3-04A, so it isn't a loading measurement. The two engines count draw calls differently, so those figures are not comparable with each other.
+
+**Founder report (founder-confirmed).** "Done", with the four screenshots. The founder gave no answers to the four questions about feel, so there are no founder observations of smoothness, liveliness, pop-in or warmth for this run. The battery went from 70% to 68% across the two runs.
+
+**Against the baseline.** The closest baseline is the third P3-04A run: build `planet-83c6eff0e2`, same phone and app, also PlayCanvas first.
+
+| | Babylon.js, baseline → busy | PlayCanvas, baseline → busy |
+| --- | --- | --- |
+| Average frame rate | 39.8 → 35.1 fps (−12%) | 52.0 → 39.4 fps (−24%) |
+| Typical frame | 25.0 → 27.0 ms | 18.0 → 25.0 ms |
+| Slowest 5% | 34.0 → 38.0 ms | 26.0 → 34.0 ms |
+| Worst frame | 41 → 142 ms | 51 → 82 ms |
+| Frames slower than 30 fps | 4.9% → 13.0% | 0.1% → 3.5% |
+| Doll(s) prepared | 423 → 602 ms | 648 → 1,789 ms |
+
+**Inference.** The scene carried 2.5 times the triangles of the baseline, and two more skinned, animated dolls. Under that load:
+
+- PlayCanvas still delivered more frames: 12% more, down from 31% in the baseline run. It lost more of its average than Babylon.js did. Part of its baseline lead in average frame rate therefore didn't hold once the scene got heavy.
+- On steadiness, which is what a player feels as stutter, the gap widened. Babylon.js had nearly four times PlayCanvas's share of slow frames (13.0% against 3.5%), and a worst frame of 142 ms against 82 ms.
+- Babylon.js prepared the three dolls about 1.2 s faster, continuing its lead on preparation from every P3-04A run.
+- Neither engine held 60 fps or 40 fps on this phone at this load. Both stayed above 30 fps on average, so the scene remained playable.
+
+This is one run per engine, with thermal state uncontrolled. Babylon.js ran second, on a phone warmed by the first test, which may account for part of its slow-frame share. In P3-04A, though, PlayCanvas kept its lead in steadiness when Babylon.js ran first, so running order is unlikely to reverse this result.
 
 ### Measured locally
 
@@ -58,10 +100,10 @@ The wanderers covered less ground in Babylon (1.3–2.1 m in 6 s, against 3.9–
 
 In the wander and planet views, both engines draw the denser groves and both wandering copies. One copy stood by the cottage door and one by the pond. Culling did not hide them. The copies' positions differed between the engines in these captures because of the frame-rate cap above.
 
-### Not yet checked
+### Not checked
 
-- Any phone run.
-- The page in the artifact viewer emulation. The delivery path is unchanged from the accepted build, but this version wasn't opened there.
+- The page in the artifact viewer emulation. The delivery path is unchanged from the accepted build, and the founder's run confirmed it on the phone.
+- A second founder run with Babylon.js first. It was offered as optional. It isn't needed for the result above, for the reason given there, and is not planned unless the founder wants it.
 
 ## Testing protocol (founder, iPhone)
 
@@ -79,6 +121,12 @@ Then four questions, answered in the founder's own words:
 - Did the planet feel livelier, or just busier?
 - Did anything stutter, pop in, go blank or reload?
 - Did the phone get warm?
+
+## Conclusion and next step
+
+PlayCanvas stays the lead candidate, and Babylon.js the alternate. Under a heavier scene, PlayCanvas's advantage shifted from raw frame rate toward steadiness, and steadiness matters more for a world the player walks around in. Babylon.js keeps its faster model preparation. This remains a research ordering: no engine is selected, and Gate 2 stays open.
+
+Neither engine came near 60 fps with three full-weight dolls. That points at the doll's weight more than at either engine. A slimmed doll would be the larger lever, and it stays with issue #7, unauthorized. Nothing further in this comparison is queued. The jog cycle, P3-04B, waits for the founder's go.
 
 ## Unresolved
 

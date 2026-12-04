@@ -1,23 +1,20 @@
 # Engine comparison handoff
 
-**Written:** December 4, 2026, by Claude Code, after publishing the Busy planet stress test. Branch `claude/hopeful-hamilton-7ljqh5`, started from `claude/relaxed-allen-okxr81` at `c0bbdb2`; read the branch head, which includes this file.
+**Written:** December 4, 2026, by Claude Code, after recording the founder's Busy planet run. Branch `claude/hopeful-hamilton-7ljqh5`, started from `claude/relaxed-allen-okxr81` at `c0bbdb2`; read the branch head, which includes this file.
 
 ## Where things stand
 
-- **P3-04A, planet doll test:** accepted by the founder after three iPhone runs. PlayCanvas was steadier every run (51.5–54.1 fps, 0.1% slow frames). Babylon.js ran at 39.8–47.1 fps with 0.4–4.9% slow frames, and readied the doll faster every run. PlayCanvas is the lead candidate and Babylon.js the alternate. That is a research ordering only: no engine is selected, and Gate 2 stays open. Record: [P3-04A](P3-04A-planet-doll.md).
-- **P3-04C, Busy planet stress test:** built, checked locally in headless Chromium and published. It awaits the founder's iPhone runs, PlayCanvas first. Record: [P3-04C](P3-04C-busy-planet.md).
+- **P3-04A, planet doll test:** accepted by the founder after three iPhone runs. PlayCanvas was steadier every run (51.5–54.1 fps, 0.1% slow frames). Babylon.js ran at 39.8–47.1 fps with 0.4–4.9% slow frames, and readied the doll faster every run. Record: [P3-04A](P3-04A-planet-doll.md).
+- **P3-04C, Busy planet stress test:** complete. The founder ran it once per engine, PlayCanvas first, and reported "Done". PlayCanvas: 39.4 fps, 3.5% slow frames, worst frame 82 ms. Babylon.js: 35.1 fps, 13.0% slow frames, worst frame 142 ms. Babylon.js prepared the three dolls about 1.2 s faster. Record: [P3-04C](P3-04C-busy-planet.md).
+- **Standing ordering:** PlayCanvas lead, Babylon.js alternate. This is a research ordering only: no engine is selected, and Gate 2 stays open.
 - **Private test page:** artifact slug `8315fdc5-e859-4836-b599-aeb4f0ecf52b` (<https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>), owner-only, live version `1796412686-928d`, build `planet-0e9d43c690`, page SHA-256 `42ca0e4d…bf3e9`, 14,651,520 bytes. The menu offers Busy planet and the baseline planet, each in both engines.
 - **Design notes in force:** D-008 (pace, art reference, hatchlings, cottage interior) and D-009 (soothing ambient music) in [design/decisions.md](../../../design/decisions.md).
 - **Held for the founder's go-ahead:** the jog cycle, [P3-04B](P3-04B-jog-assignment.md). The founder said on December 4 that it stays on hold until they say go.
 - **Not authorized:** production slimming (issue #7), engine selection, spending, deployment, and merging to main without the founder saying so.
 
-## Next task: record the founder's Busy planet results
+## Next task
 
-- When the founder sends the copied results cards, add them to P3-04C as tables, one per run, with running order, times and build, as in P3-04A. Keep their own words as founder-confirmed observations, apart from the numbers.
-- Compare against the baseline runs in P3-04A: did the PlayCanvas lead widen, hold or close under load? Say what the evidence supports and no more; thermal state is uncontrolled.
-- Update the P3-04C status line, the phase README and this handoff. If the founder judges the test done, record their acceptance in their words.
-- If something fails on the phone, the page shows the error on its loading panel. Fix it in the shared code where possible, rebuild, republish the same artifact and say what changed.
-- After that the default is to wait: P3-04B needs the founder's go, and nothing else in the comparison is queued.
+Nothing in the engine comparison is queued. Wait for the founder. When they say go on the jog cycle, follow [P3-04B](P3-04B-jog-assignment.md). The busy test suggests the doll's weight, not the engine, is what keeps three dolls well under 60 fps. If the founder later authorizes slimming (issue #7), the Busy planet variant is the ready-made before-and-after measure.
 
 ## The doll files
 
