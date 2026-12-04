@@ -1,0 +1,130 @@
+{
+    "foot_dominant_max_z": 0.1324733942747116,
+    "trousers": {
+        "vertices": 5574,
+        "faces": 10786,
+        "clearance_pushes": 119,
+        "waist_vertices": 128,
+        "cuff_vertices": 236,
+        "waist_z": 0.64,
+        "cuff_z": 0.19
+    },
+    "trouser_points_moved_from_foot_to_shin": 0,
+    "turn_up_triangles": 4720,
+    "sit_clearance_corrective": {
+        "points_pushed": 1243,
+        "max_push_mm": 15.97337816811775
+    },
+    "garment_key_transfer": {
+        "Sweater | knit": {
+            "vertices": 12704,
+            "source": "body",
+            "nearest_mm_p99": 15.121529949828975
+        },
+        "Trousers | corduroy": {
+            "vertices": 5574,
+            "source": "body",
+            "nearest_mm_p99": 8.520385790616274
+        },
+        "Sweater | rolled collar": {
+            "vertices": 1524,
+            "source": "Sweater | knit",
+            "nearest_mm_p99": 17.904396671801805
+        },
+        "Trousers | turn-ups": {
+            "vertices": 2360,
+            "source": "Trousers | corduroy",
+            "nearest_mm_p99": 16.650321949273348
+        }
+    },
+    "clearance": {
+        "Trousers | corduroy": {
+            "rest": {
+                "inside": 0,
+                "p1_mm": 2.5,
+                "min_mm": 2.5
+            },
+            "walk_mid": {
+                "inside": 31,
+                "p1_mm": 1.52,
+                "min_mm": -14.24
+            },
+            "greet_peak": {
+                "inside": 0,
+                "p1_mm": 2.5,
+                "min_mm": 2.5
+            },
+            "sit_mid": {
+                "inside": 12,
+                "p1_mm": 2.54,
+                "min_mm": -13.6
+            },
+            "sit": {
+                "inside": 17,
+                "p1_mm": 2.28,
+                "min_mm": -20.19
+            }
+        },
+        "Sweater | knit": {
+            "rest": {
+                "inside": 3379,
+                "p1_mm": -4.24,
+                "min_mm": -5.21
+            },
+            "walk_mid": {
+                "inside": 3376,
+                "p1_mm": -4.24,
+                "min_mm": -5.19
+            },
+            "greet_peak": {
+                "inside": 3266,
+                "p1_mm": -4.02,
+                "min_mm": -5.58
+            },
+            "sit_mid": {
+                "inside": 3338,
+                "p1_mm": -4.16,
+                "min_mm": -5.13
+            },
+            "sit": {
+                "inside": 3335,
+                "p1_mm": -4.13,
+                "min_mm": -5.05
+            }
+        }
+    },
+    "trousers_inside_at_walk70_rest_coords": {
+        "z_pct": [
+            0.19,
+            0.64,
+            0.64
+        ],
+        "absx_pct": [
+            0.032,
+            0.132,
+            0.231
+        ],
+        "y_pct": [
+            -0.238,
+            -0.173,
+            0.174
+        ]
+    },
+    "trousers_inside_at_sit_rest_coords": {
+        "z_pct": [
+            0.19,
+            0.19,
+            0.191
+        ],
+        "y_pct": [
+            0.14,
+            0.168,
+            0.177
+        ],
+        "absx_pct": [
+            0.094,
+            0.191,
+            0.253
+        ]
+    }
+}

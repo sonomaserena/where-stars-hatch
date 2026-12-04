@@ -104,3 +104,49 @@ The triangle-area figure got worse. The smoothing slides vertices into the folde
 **Founder acceptance, 4 December 2026.** "Yes I do like him overall I think you did good with the hair and clothes." The founder accepts the dressed appearance checkpoint: coiled hair, knit sweater and deep-skin finish, in the scope shown. They had no colour preference between green and rust ("I can't tell a difference"), so green stays the default. This acceptance does not cover GLB export, the underarm overlap, the seated shape, production character selection or Gate 2, which all remain open.
 
 **Seated shape, next question.** The founder identified the distracting element as the folded shape of the seated leg. From the side it reads as a Z, with a deep notch behind the knee at about 79° of knee bend. A throwaway mock-up scaled the Sit clip's knee bend to 72% and to 55%, kept the feet level, and moved the feet forward. In both versions the notch disappears; at 55% the feet float about 23 mm above the floor. The mock-up's own correctives were not refit and no clip was changed. The founder chooses whether to pursue it.
+
+## Trousers and gentler sit (founder-authorized, 4 December 2026, 08:55–09:10 UTC)
+
+**Founder observation.** The distracting element was a bulge or gap at the stomach, present at every knee angle. *Diagnosis:* a strip of bare lower belly and hip showed between the sweater hem and the thighs, and the round belly made a deep crease where the legs begin. Trousers cover exactly that band. The founder authorized trousers, garments that follow the body's correctives, and the 72% knee bend from the mock-up.
+
+**What was done.** A new working copy was built from the accepted dressed file. Four scripts ran in order: `sit_pose.py`, then `sit_fix.py` refit to the new pose, then `h_trousers.py`.
+
+- **Sit pose.**
+  - The Sit clip keeps 72% of its knee bend: 57° at the hold instead of 79°.
+  - Each thigh is eased 1.21° so the lowest sole point lands 0.3 mm above the floor.
+  - The feet keep their world pitch.
+  - The knee correctives were scaled by 0.72 in the Sit clip.
+  - Sole minima across the sit range: −0.54 to +0.31 mm.
+- **Corrective refit.** The knee smoothing and the seated corrective were recomputed for the new hold. Self-crossings stay at 0 on every other frame from 1 to 181 and at 182. The lowest point in the seat footprint is 247.0 mm against a 250 mm cushion top.
+- **Trousers.**
+  - Construction: original navy corduroy grown from the body's pelvis and legs. The waist sits at 0.64 m, tucked 65 mm under the sweater. Rolled turn-ups sit at 0.19 m above the feet.
+  - Size: 10,786-triangle shell and 4,720-triangle turn-ups.
+  - Weights:
+    - Weights are taken from the body, cleaned of foot influence and of opposite-leg influence.
+    - Below the knee the cloth follows the shin only.
+    - Light smoothing removes isolated outliers. The source weights carry up to 31% thigh influence at the inner ankle, which produced a cuff notch.
+  - Seated correction: at the hold, 1,243 cloth points were lifted to a 4 mm clearance, up to 16 mm. The lift was baked into the trousers' sit key in rest space. The cuffs were left free to rest on the feet.
+- **Garments follow the body's correctives.**
+  - All body shape keys were transferred to the sweater and trousers by barycentric mapping. The collar and turn-ups follow their own garment.
+  - The body's NLA tracks were mirrored onto each garment's shape keys.
+
+**Measured** (`trousers.json`, `sit-pose.json`, `sit-refinement-v2.json`):
+
+| Pose | Trouser points inside the body | Worst depth |
+| --- | --- | --- |
+| Rest and Greeting peak | 0 | — |
+| Walk frame 70 | 31 | 14 mm |
+| Sit, mid-descent | 12 | 14 mm |
+| Sit, hold | 17 | 20 mm |
+
+The remaining overlaps are at the turn-ups behind the calf, where the cuffs touch the feet, and at the waist under the sweater. Sweater clearance is unchanged, including the known underarm overlap.
+
+**Visual observation (assistant).**
+
+- *Standing:* the trousers read clearly. The stomach gap is gone and the silhouette is complete.
+- *Seated:* the lap reads as cloth over the legs, and the profile is a single slope from hip to foot. The cuffs show a soft wave.
+- *Game size:* the outfit is readable in neutral and dusk.
+
+**Working file.** `h-dressed-trousers.blend`, 60,281,246 bytes, SHA-256 `ff09d92e…51d4`. It is private, outside Git, and supersedes the earlier working copies. The founder's judgment is pending.
+
+**Resources.** About 15 minutes elapsed and about 6 active-machine minutes. USD 0, zero credits.

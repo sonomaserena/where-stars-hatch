@@ -5,7 +5,7 @@ from mathutils import Vector
 OUT=os.environ['H_OUT']; R=os.path.join(OUT,'renders'); os.makedirs(R,exist_ok=True)
 sc=bpy.context.scene
 rig=next(o for o in sc.objects if o.type=='ARMATURE'); body=next(o for o in rig.children if o.type=='MESH' and 'Felt doll' in o.name)
-dressed=[o for o in sc.objects if o.name.startswith(('Hair |','Sweater |'))]
+dressed=[o for o in sc.objects if o.name.startswith(('Hair |','Sweater |','Trousers |'))]
 chair=[o for o in sc.objects if o.users_collection and o.users_collection[0].name=='Contact fixture | chair']
 floor=sc.objects.get('Review floor')
 bare=os.environ.get('H_BARE')=='1'
