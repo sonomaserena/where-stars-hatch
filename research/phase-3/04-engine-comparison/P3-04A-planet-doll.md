@@ -1,6 +1,6 @@
 # P3-04A — Planet doll test: Babylon.js and PlayCanvas
 
-**Status:** built, published privately and checked locally. Founder iPhone testing pending. Gate 2 stays open, and no engine is selected.
+**Status:** founder iPhone test completed December 4, 2026, on build `planet-9a16375ede`. Both engines ran smoothly. PlayCanvas was steadier and Babylon.js readied the doll faster. Gate 2 stays open, and no engine is selected.
 **Date:** December 4, 2026.
 **Authority:** founder authorization of December 4, 2026, item 5 ([D-005](../../../design/decisions.md)). It covers private comparative prototypes on Claude-hosted pages with non-sensitive test data. It does not cover spending, production implementation or architectural commitment.
 
@@ -23,6 +23,44 @@ The page is published as a private artifact, **Planet doll test**, at <https://c
 ## Evidence so far
 
 The headings below separate what was measured, what was observed and what is inferred.
+
+### Founder iPhone test (December 4, 2026)
+
+The founder ran the full protocol on build `planet-9a16375ede` (artifact version `1796392480-4121`) in the Claude iOS app (`Claude/1.261123.51`, iPhone OS 18.7). The user-agent string doesn't name the model. Earlier records name the founder's test phone as an iPhone SE (2nd generation). The screen was 375 × 571 at 2× (drawn at 750 × 1142).
+
+These figures are copied from the page's results card. Each engine was run once.
+
+| | Babylon.js 9.38.0 | PlayCanvas 2.24.2 |
+| --- | --- | --- |
+| Average frame rate, 30-second test | 47.1 fps (1,415 frames) | 54.1 fps (1,623 frames) |
+| Typical frame (median) | 21.0 ms | 19.0 ms |
+| Slowest 5% of frames | 26.0 ms | 21.0 ms |
+| Worst frame | 110 ms | 40 ms |
+| Frames slower than 30 fps | 0.4% | 0.1% |
+| Draw calls per frame | 16 | 12 |
+| Engine start to world built | 104 ms | 115 ms |
+| Doll prepared in engine | 391 ms | 1,695 ms |
+| Doll unpacked from the page | 78 ms | 90 ms |
+| Doll fingerprint | matches | matches |
+| Errors | none | none |
+
+The card's "page open to first picture" (15.5 s and 37.8 s) includes the time spent on the menu before an engine was tapped, so it isn't a loading measurement.
+
+**Founder observations (founder-confirmed).**
+
+- Both engines worked, and the founder noticed no difference between them.
+- The walking is very slow in both. That comes from the shared design, not from either engine.
+- Camera drag and pinch are too sensitive in both: a slight shake turns or zooms the view. This is also shared.
+- The quality is "fantastic", with refinement expected later.
+
+**Inference.** On this phone and scene, PlayCanvas delivered about 15% more frames, a tighter slowest-5% figure and a much milder worst frame. Babylon.js prepared the doll about 1.3 s faster. Both stayed well above 30 fps. Neither held the display's 60 fps at 2× pixel ratio.
+
+The margin comes from one run per engine. Thermal state and background activity were not controlled, although PlayCanvas ran second, on a phone already warmed by the first test.
+
+**Changes after the test.** These are shared by both engines, in version `1796393861-dc0c`, build `planet-077d62ea64`:
+
+- **Walk.** It is quicker: clip rate 2.2 with ground speed 35% ahead of the stride, about 0.69 m/s, up from 0.33. A round trip now takes about a minute, at the cost of slight foot slide. A proper brisk walk or run clip would need separately authorized animation work.
+- **Camera gestures.** They are calmer: a 12 px dead zone before turning, an 8% threshold before zooming, and gentler response. In an automated check, a 7 px drag was ignored and an 80 px drag turned the camera.
 
 ### Measured locally
 
@@ -125,6 +163,7 @@ The founder's answers are recorded as founder-confirmed observations. The copied
 
 ## Recommended next actions
 
-1. The founder runs the protocol on the iPhone and sends the two result blocks with the answers to the four questions.
-2. Record those results here, compare frame-time stability and doll fidelity, and recommend which engine, if either, should carry the next Gate 2 step. That recommendation is not a final selection.
-3. Only if the results are close: add one bounded stress variant (more trees, or a second character) to separate the engines. This needs no new spending or infrastructure.
+1. **Default next step.** Treat PlayCanvas as the lead candidate for the next Gate 2 step, and keep Babylon.js as the alternate. This is a research ordering, not a selection. The steadier frames matter more for a game you walk around in than the one-off 1.3 s difference in preparing the doll.
+2. Make one bounded stress variant to separate the engines more clearly on the same phone: a denser grove and two or three dolls on the planet. It stays within the single-page 16 MiB limit and needs no spending or infrastructure.
+3. Keep the slow-stride finding for animation planning. The doll needs a brisk walk, and probably a run or skip, authored to suit a small planet.
+4. Refining the art direction of the doll and the world remains a later, separate stage.

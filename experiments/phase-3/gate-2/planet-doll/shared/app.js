@@ -161,21 +161,33 @@ export async function run(createAdapter) {
   const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = null; input.x = input.y = 0; knob.style.transform = ''; };
   stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
 
-  const touches = new Map(); let pinch = 0;
-  canvas.addEventListener('pointerdown', e => { touches.set(e.pointerId, [e.clientX, e.clientY]); canvas.setPointerCapture(e.pointerId); });
+  // Camera gestures are deliberately calm: a drag must travel 12 px before the camera turns, a
+  // pinch must change by 8% before it zooms, and both respond more gently than raw finger travel
+  // (founder test: the first version turned and zoomed at the slightest shake).
+  const touches = new Map(); let pinch = null;
+  const DEAD = 12, TURN = 0.0045, TILT = 0.003;
+  canvas.addEventListener('pointerdown', e => {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, live: false });
+    for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; } // a new finger restarts the dead zone
+    pinch = null; canvas.setPointerCapture(e.pointerId);
+  });
   canvas.addEventListener('pointermove', e => {
-    if (!touches.has(e.pointerId)) return;
-    const [px, py] = touches.get(e.pointerId); touches.set(e.pointerId, [e.clientX, e.clientY]);
+    const t = touches.get(e.pointerId); if (!t) return;
+    const px = t.x, py = t.y; t.x = e.clientX; t.y = e.clientY;
     if (touches.size === 1) {
-      cam.heading = rotate(tangent(cam.heading, w.n), w.n, (e.clientX - px) * 0.008);
-      views[view].pitch = Math.max(0.02, Math.min(view === 'planet' ? 1.5 : 1.25, views[view].pitch + (e.clientY - py) * 0.005));
+      if (!t.live) { if (Math.hypot(t.x - t.sx, t.y - t.sy) < DEAD) return; t.live = true; return; }
+      cam.heading = rotate(tangent(cam.heading, w.n), w.n, (t.x - px) * TURN);
+      views[view].pitch = Math.max(0.02, Math.min(view === 'planet' ? 1.5 : 1.25, views[view].pitch + (t.y - py) * TILT));
     } else if (touches.size === 2) {
-      const [a, b] = [...touches.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (pinch) { const lim = view === 'planet' ? [12, 40] : [1.2, 9]; views[view].distance = Math.max(lim[0], Math.min(lim[1], views[view].distance * pinch / d)); }
-      pinch = d;
+      const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (!pinch) { pinch = { start: d, last: d, live: false }; return; }
+      if (!pinch.live) { if (Math.abs(d / pinch.start - 1) < 0.08) return; pinch.live = true; pinch.last = d; return; }
+      const lim = view === 'planet' ? [12, 40] : [1.2, 9];
+      views[view].distance = Math.max(lim[0], Math.min(lim[1], views[view].distance * (pinch.last / d) ** 0.75));
+      pinch.last = d;
     }
   });
-  const end = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = 0; };
+  const end = e => { touches.delete(e.pointerId); pinch = null; for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; } };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('wheel', e => { const lim = view === 'planet' ? [12, 40] : [1.2, 9]; views[view].distance = Math.max(lim[0], Math.min(lim[1], views[view].distance * Math.exp(e.deltaY * 0.001))); e.preventDefault(); }, { passive: false });
   addEventListener('keydown', e => keys.add(e.key.toLowerCase()));
@@ -245,5 +257,5 @@ export async function run(createAdapter) {
 
   A.start(step);
   status.textContent = 'Ready';
-  window.__planetTest = { T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w };
+  window.__planetTest = { T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
 }

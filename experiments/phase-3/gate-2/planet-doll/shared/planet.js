@@ -2,9 +2,12 @@
 // Both engine adapters receive exactly these numbers, so the scenes match.
 
 export const RADIUS = 7;            // metres; the doll is 1.7 m tall
-export const WALK_RATE = 1.4;       // walk clip playback rate
+export const WALK_RATE = 2.2;       // walk clip playback rate: a quick, toddling cadence
 export const STRIDE_SPEED = 0.32 / 1.375; // metres per second at rate 1 (the clip's own root travel)
-export const WALK_SPEED = STRIDE_SPEED * WALK_RATE;
+// The doll's clip takes very short steps; matching it exactly made walking feel far too slow
+// (founder test, December 4, 2026). Ground speed runs 35% ahead of the stride: a little foot
+// slide in exchange for a round trip of about a minute instead of two and a half.
+export const WALK_SPEED = STRIDE_SPEED * WALK_RATE * 1.35;
 
 // ---------- small vector helpers (arrays of 3) ----------
 export const v = {
