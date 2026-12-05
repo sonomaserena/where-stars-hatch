@@ -9,6 +9,11 @@ export const STRIDE_SPEED = 0.32 / 1.375; // metres per second at rate 1 (the cl
 // body heights a second. Ground speed now runs 55% ahead of the stride (about 1 m/s, a lap in about
 // 45 s): visible foot slide, accepted for this test. The real fix is a jog cycle authored for the doll.
 export const WALK_SPEED = STRIDE_SPEED * WALK_RATE * 1.55;
+// P3-04B: the jog authored for the doll (h-doll-jog.glb). Its feet are planted for a ground speed of
+// 2.0 m/s at playback rate 1 (a 0.5 s cycle), so the doll moves at JOG_SPEED x rate and the feet hold
+// still. A lap of the planet (44 m) takes about 22 s at full stick.
+export const JOG_SPEED = 2.0;
+export const JOG_ON = 0.75, JOG_OFF = 0.65; // stick push that starts the jog, and the one that ends it
 
 // ---------- small vector helpers (arrays of 3) ----------
 export const v = {

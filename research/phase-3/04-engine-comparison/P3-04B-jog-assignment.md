@@ -1,6 +1,6 @@
-# P3-04B — A jog cycle for the planet doll (assignment, held)
+# P3-04B — A jog cycle for the planet doll (assignment)
 
-**Status:** drafted December 4, 2026, and held. Nothing in it starts until the founder says go. It is a separately authorized Blender assignment under the [Blender safeguards](../../../AGENTS.md#blender-specific-safeguards) and the [accepted Blender readiness qualifications](../01-technical-readiness/claude-code-blender/accepted-closeout.md).
+**Status:** drafted December 4, 2026; authorized by the founder ("Go") on December 5, 2026. Authored and published for the founder's check: see the [authoring record](P3-04B-jog.md). It is a separately authorized Blender assignment under the [Blender safeguards](../../../AGENTS.md#blender-specific-safeguards) and the [accepted Blender readiness qualifications](../01-technical-readiness/claude-code-blender/accepted-closeout.md).
 **Why:** the founder wants the brisk pace of the earlier prototype, about two body heights a second ([D-008](../../../design/decisions.md)). The doll's only travel clip is a slow walk. Played at 2.8 times its rate it reaches about 1 m/s, with visible foot slide, and the founder confirmed after the third run that a brisk walk or run is the next step for movement ([P3-04A](P3-04A-planet-doll.md)).
 
 ## What to make

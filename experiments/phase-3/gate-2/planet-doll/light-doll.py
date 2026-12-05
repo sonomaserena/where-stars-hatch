@@ -6,13 +6,15 @@ Geometry, rig, animation and materials are copied byte for byte. Only the textur
 PNG becomes JPEG, the two 4096 px skin maps drop to 2048 px and the roughness maps to 1024 px.
 Normal maps are renormalised after resizing.
 
-Usage: python3 -I light-doll.py <frozen doll.glb> <output.glb>
+Usage: python3 -I light-doll.py <frozen doll.glb or recorded candidate> <output.glb>
 """
 import hashlib, io, json, struct, sys
 import numpy as np
 from PIL import Image
 
-FROZEN_SHA = 'bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5'
+# the frozen doll, and the P3-04B candidate that adds the Jog clip to it (jog/splice_jog.py)
+FROZEN_SHA = {'bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5': 'h-doll.glb',
+              'dfce9343f318a879f98e94c48d51bafc7f90731b9dbec7ef1a7df65aa20a3277': 'h-doll-jog.glb'}
 # role -> (largest side in pixels, JPEG quality)
 PLAN = {'normal': (2048, 92), 'colour': (2048, 90), 'roughness': (1024, 88)}
 
@@ -40,7 +42,7 @@ def convert(data, kind):
 def main(src, dst):
     glb = open(src, 'rb').read()
     sha = hashlib.sha256(glb).hexdigest()
-    if sha != FROZEN_SHA: sys.exit('input is not the frozen doll: ' + sha)
+    if sha not in FROZEN_SHA: sys.exit('input is not a recorded doll: ' + sha)
     jlen = struct.unpack('<I', glb[12:16])[0]
     gltf = json.loads(glb[20:20 + jlen])
     bin_start = 20 + jlen + 8

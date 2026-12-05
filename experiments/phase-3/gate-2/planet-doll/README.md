@@ -37,6 +37,10 @@ The menu offers both engines in two variants. The page passes the choice to the 
 
 The walk clip plays at `WALK_RATE` times the stick's push, with a floor of half, and its pace follows the stick for the whole walk (`setRate` in each adapter). Until December 5 the pace was fixed when walking began, so a gentle first push left the legs at half pace. See P3-04C.
 
+## Jog (P3-04B)
+
+At a push of 75% or more the doll jogs (`JOG_ON`), and it stays jogging until the push falls below 65% (`JOG_OFF`). Speed eases toward its target over about a quarter second, and the Jog clip plays at speed ÷ `JOG_SPEED` (2.0 m/s), so its planted feet hold still at any push. The timed test and the keyboard run at full push, so they jog. The wandering dolls keep walking. If the doll file has no Jog clip, the page only walks. The jog was authored by the scripts in [jog/](jog/); see the [P3-04B record](../../../../research/phase-3/04-engine-comparison/P3-04B-jog.md).
+
 The doll is loaded from the same bytes in both. The Walk clip's root travel is zeroed in a working copy, again identically in both, so the code moves the doll.
 
 ## Engine-specific adapters
@@ -49,14 +53,16 @@ The doll is loaded from the same bytes in both. The Walk clip's root travel is z
 
 ## The doll files
 
-The doll files are in the repository, in [assets/doll](../../../../assets/doll/README.md) (decision D-010). The test uses a light copy made by `light-doll.py` (decision D-007) from the frozen doll. The frozen doll is never modified, and the script refuses to overwrite an existing file.
+The doll files are in the repository, in [assets/doll](../../../../assets/doll/README.md) (decision D-010). The test uses a light copy made by `light-doll.py` (decision D-007). Since P3-04B it is the light copy of the jog candidate, `h-doll-jog.glb`, which is the frozen doll with the Jog clip spliced in. The frozen doll is never modified, and the script refuses to overwrite an existing file.
 
 - Frozen doll: `h-doll.glb`, 49,905,296 bytes, SHA-256 `bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5`
-- Light copy: `h-doll-light.glb`, 13,235,220 bytes, SHA-256 `08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0`
+- Light copy of the frozen doll: `h-doll-light.glb`, 13,235,220 bytes, SHA-256 `08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0`
+- Jog candidate: `h-doll-jog.glb`, 49,954,748 bytes, SHA-256 `dfce9343f318a879f98e94c48d51bafc7f90731b9dbec7ef1a7df65aa20a3277`
+- Its light copy, used by the page: `h-doll-jog-light.glb`, 13,284,672 bytes, SHA-256 `160df0303c09aae9e3d39cb296f4d92ec20b574a77d0c5af50ef1d566ad5f010`
 
 In the light copy, geometry, rig, animation and materials are byte-identical. Textures become JPEG, the skin maps go from 4096 to 2048 px and the roughness maps to 1024 px, and normal maps are renormalised.
 
-`build.mjs` reads the light copy from `H_GLB`, or by default `assets/doll/h-doll-light.glb`, and refuses any other file. It writes ONE self-contained `dist/index.html` (about 14.6 MB, under the host's 16 MiB page limit) holding both engine bundles and the doll, each gzip-compressed and base64-encoded in a non-executing `<script type="text/plain">` block.
+`build.mjs` reads the light copy from `H_GLB`, or by default `assets/doll/h-doll-jog-light.glb`, and refuses any other file. It writes ONE self-contained `dist/index.html` (about 14.6 MB, under the host's 16 MiB page limit) holding both engine bundles and the doll, each gzip-compressed and base64-encoded in a non-executing `<script type="text/plain">` block.
 
 The page unpacks them with `DecompressionStream` and starts the engine as a blob module, falling back to an inline module. It checks the doll's full SHA-256 after unpacking.
 

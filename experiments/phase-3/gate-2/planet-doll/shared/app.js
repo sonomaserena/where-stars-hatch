@@ -1,6 +1,6 @@
 // Shared test harness: loading, controls, camera, the timed test and the results card.
 // Each engine supplies an adapter; everything the player touches is identical.
-import { RADIUS, WALK_RATE, WALK_SPEED, buildPlanet, buildDecor, createWalker, walk, turnToward,
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, buildPlanet, buildDecor, createWalker, walk, turnToward,
   cameraPose, basisQuat, tangent, rotate, v, PLACES, DECOR_COUNTS } from './planet.js';
 
 // Which variant the menu chose: the baseline planet, or the Busy planet stress test (P3-04C).
@@ -105,6 +105,7 @@ export async function run(createAdapter) {
   mark('worldReady');
   status.textContent = BUSY ? 'Preparing the three dolls…' : 'Preparing the doll…';
   const doll = await A.loadDoll(model.bytes, BUSY ? WANDERERS.length : 0);
+  const HAS_JOG = doll.clips.includes('Jog');
   mark('dollReady');
   const sceneTris = stageTris + dollTris * (1 + doll.copies.length);
 
@@ -146,7 +147,8 @@ export async function run(createAdapter) {
 
   // The walk clip's pace follows the stick for the whole walk. (Before December 5 it was fixed at the
   // moment walking began, so a gentle first push left the legs at half pace while the doll moved faster.)
-  let clipRate = 1;
+  let clipRate = 1, gait = 'Walk', speed = 0;
+  const gaitLog = { Walk: { t: 0, d: 0 }, Jog: { t: 0, d: 0 } }; // time and ground covered in each gait
   function setClip(name, rate = 1) {
     if (clip === name) { if (Math.abs(rate - clipRate) > 0.05) { clipRate = rate; A.setRate(rate); } return; }
     clip = name; clipRate = rate; A.play(name, rate);
@@ -182,14 +184,22 @@ export async function run(createAdapter) {
     if (dir) {
       if (view === 'closer') setView('wander');
       turnToward(w, dir, dt * 7);
-      walk(w, w.f, WALK_SPEED * mag * dt);
+      // Walk at a gentle push, Jog at a firm one (with a little overlap so the gait doesn't flicker).
+      // Speed eases toward its target over about a quarter second, matching the clip crossfade, and the
+      // jog's playback rate always follows the actual speed so its planted feet hold still.
+      if (gait === 'Walk' && mag >= JOG_ON && HAS_JOG) gait = 'Jog'; else if (gait === 'Jog' && mag < JOG_OFF) gait = 'Walk';
+      const target = (gait === 'Jog' ? JOG_SPEED : WALK_SPEED) * mag;
+      speed += (target - speed) * Math.min(1, dt * 10);
+      walk(w, w.f, speed * dt);
+      gaitLog[gait].t += dt; gaitLog[gait].d += speed * dt;
       cam.heading = tangent(cam.heading, w.n);
       // ease the camera round behind the doll while walking
       const behind = Math.atan2(v.dot(v.cross(tangent(cam.heading, w.n), w.f), w.n), v.dot(tangent(cam.heading, w.n), w.f));
       cam.heading = rotate(tangent(cam.heading, w.n), w.n, behind * Math.min(1, dt * 0.9 * mag));
       waveUntil = 0;
-      setClip('Walk', WALK_RATE * Math.max(0.5, mag));
-    } else if (time >= waveUntil) setClip('Idle');
+      if (gait === 'Jog') setClip('Jog', Math.max(0.5, speed / JOG_SPEED));
+      else setClip('Walk', WALK_RATE * Math.max(0.5, speed / WALK_SPEED));
+    } else { speed = 0; gait = 'Walk'; if (time >= waveUntil) setClip('Idle'); }
 
     // camera eases toward the chosen view
     const goal = views[view], k = Math.min(1, dt * 3.5);
@@ -308,6 +318,7 @@ export async function run(createAdapter) {
       'Doll prepared in engine: ' + f(T.dollReady - T.worldReady) + ' ms',
       'Page open to first picture: ' + f(T.firstFrame) + ' ms',
       'Draw calls per frame: ' + (s.drawCalls ?? 'n/a'),
+      'Gaits: ' + (HAS_JOG ? ['Jog', 'Walk'].map(g => g + ' ' + f(gaitLog[g].t) + ' s, ' + f(gaitLog[g].d) + ' m' + (gaitLog[g].t > 1 ? ' (' + (gaitLog[g].d / gaitLog[g].t).toFixed(1) + ' m/s)' : '')).join(' · ') + ' · a lap is ' + f(2 * Math.PI * RADIUS) + ' m' : 'this doll file has no jog'),
       r ? '30-second test: ' + r.frames + ' frames, average ' + r.fps.toFixed(1) + ' fps, typical frame ' + r.median.toFixed(1) + ' ms, slowest 5% ' + r.p95.toFixed(1) + ' ms, worst ' + r.worst.toFixed(1) + ' ms, ' + (r.slow * 100).toFixed(1) + '% of frames slower than 30 fps'
         : '30-second test: not run yet',
       'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
@@ -318,5 +329,5 @@ export async function run(createAdapter) {
 
   A.start(step);
   status.textContent = 'Ready';
-  window.__planetTest = { clipRate: () => clipRate, variant: VARIANT, sceneTris, wanderers, T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
+  window.__planetTest = { clipRate: () => clipRate, gait: () => gait, speed: () => speed, gaitLog, clip: () => clip, variant: VARIANT, sceneTris, wanderers, T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
 }
