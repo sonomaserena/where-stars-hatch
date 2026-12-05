@@ -28,28 +28,31 @@ addEventListener('unhandledrejection', e => { errors.push(String(e.reason?.messa
 function showError() { const el = $('error'); if (el) { el.hidden = false; el.textContent = 'Something went wrong: ' + errors.at(-1); } }
 
 // ---------- loading the doll ----------
-// The doll travels inside the page itself, gzip-compressed and base64-encoded, because the private
-// host serves a page's separate files through a cookie that iPhone browsers block in embedded pages.
-function fromBase64(s) {
-  if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
-  const bin = atob(s), b = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
-  return b;
-}
-export async function gunzip(bytes) {
-  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-}
+// The dolls travel inside the page itself, because the private host serves a page's separate files through
+// a cookie that iPhone browsers block in embedded pages. To fit two dolls in the page (issue #7), their
+// shared texture images travel once and the rest of each doll is byte-shuffled; see build.mjs. Here the
+// chosen doll is put back together and checked against the recorded file's SHA-256.
+const DOLL_KEY = window.__planetDoll === 'now' ? 'now' : 'slim';
 async function readModel() {
-  const el = document.getElementById('doll');
+  const el = document.getElementById('doll-' + DOLL_KEY);
   if (!el) throw new Error('the doll is missing from this page');
-  const out = await gunzip(fromBase64(el.textContent.trim()));
+  const [rest, textures] = await Promise.all([window.__unpack('doll-' + DOLL_KEY), window.__unpack('textures')]);
+  const m = Math.floor(rest.length / 4), cut = new Uint8Array(rest.length);
+  for (let k = 0; k < 4; k++) { const plane = rest.subarray(k * m, (k + 1) * m); for (let i = 0; i < m; i++) cut[i * 4 + k] = plane[i]; }
+  cut.set(rest.subarray(m * 4), m * 4);
+  const out = new Uint8Array(+el.dataset.bytes);
+  let from = 0, to = 0, tex = 0;
+  for (const [offset, length] of JSON.parse(el.dataset.images)) {
+    out.set(cut.subarray(from, from + offset - to), to); from += offset - to; to = offset;
+    out.set(textures.subarray(tex, tex + length), to); tex += length; to += length;
+  }
+  out.set(cut.subarray(from), to);
   let check = 'not checked';
   try {
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', out));
     const hexd = [...digest].map(b => b.toString(16).padStart(2, '0')).join('');
-    check = hexd === el.dataset.sha256 ? 'matches the frozen file' : 'DOES NOT MATCH (' + hexd.slice(0, 12) + ')';
+    check = hexd === el.dataset.sha256 ? 'matches the recorded file' : 'DOES NOT MATCH (' + hexd.slice(0, 12) + ')';
   } catch { check = 'could not be checked on this browser'; }
-  if (out.length !== +el.dataset.bytes) throw new Error('the doll unpacked to ' + out.length + ' bytes');
   return { bytes: out, check, total: out.length, name: el.dataset.name, source: 'inside the page' };
 }
 
@@ -306,9 +309,9 @@ export async function run(createAdapter) {
   function showResults() {
     const s = A.stats(), r = lastTest, f = n => Math.round(n);
     const lines = [
-      'Where Stars Hatch · planet doll test · ' + VARIANT,
+      'Where Stars Hatch · planet doll test · ' + VARIANT + ' · ' + (DOLL_KEY === 'slim' ? 'slimmer doll' : 'doll as now'),
       'Engine: ' + A.name + ' ' + A.version + ' · build ' + BUILD_ID,
-      'Variant: ' + VARIANT + ' · ' + (1 + doll.copies.length) + (doll.copies.length ? ' dolls' : ' doll') + ', ' + DECOR_COUNTS.trees + ' trees, ' + DECOR_COUNTS.bushes + ' bushes',
+      'Doll: ' + (DOLL_KEY === 'slim' ? 'slimmer (half the triangles)' : 'as now') + ' · Variant: ' + VARIANT + ' · ' + (1 + doll.copies.length) + (doll.copies.length ? ' dolls' : ' doll') + ', ' + DECOR_COUNTS.trees + ' trees, ' + DECOR_COUNTS.bushes + ' bushes',
       'Triangles in the scene: ' + sceneTris.toLocaleString('en-US') + ' (stage ' + stageTris.toLocaleString('en-US') + ', each doll ' + dollTris.toLocaleString('en-US') + ')',
       'Device: ' + navigator.userAgent,
       'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,

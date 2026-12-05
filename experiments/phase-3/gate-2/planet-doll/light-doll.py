@@ -12,9 +12,11 @@ import hashlib, io, json, struct, sys
 import numpy as np
 from PIL import Image
 
-# the frozen doll, and the P3-04B candidate that adds the Jog clip to it (jog/splice_jog.py)
+# the frozen doll and the recorded candidates made from it
 FROZEN_SHA = {'bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5': 'h-doll.glb',
-              'dfce9343f318a879f98e94c48d51bafc7f90731b9dbec7ef1a7df65aa20a3277': 'h-doll-jog.glb'}
+              'dfce9343f318a879f98e94c48d51bafc7f90731b9dbec7ef1a7df65aa20a3277': 'h-doll-jog.glb',
+              # issue #7 slimming candidate (slim/transplant.py)
+              'e49837c7211149278c9af7ea0ed30fd03206dba9db6c913c2aee6e6d328560fc': 'h-doll-slim-half.glb'}
 # role -> (largest side in pixels, JPEG quality)
 PLAN = {'normal': (2048, 92), 'colour': (2048, 90), 'roughness': (1024, 88)}
 

@@ -69,7 +69,7 @@ ol li{margin:0 0 12px}
 <body>
 <section id="menu">
   <h1>The planet doll test</h1>
-  <p class="lede">The same doll on the same little planet, built twice: once in PlayCanvas and once in Babylon.js. This round is the <b>Jog</b>: push the stick all the way and he breaks into a light, springy jog; ease off and he walks.</p>
+  <p class="lede">The same planet, built twice: once in PlayCanvas and once in Babylon.js. This round is the <b>slimmer doll</b>: the same boy, the same clothes and clips, with about half the triangles. Three of him jog and walk round the Busy planet, so you can see whether he looks any different, and whether the phone runs him more easily.</p>
   <svg class="planet" viewBox="0 0 400 220" role="img" aria-label="A small round planet with a pink-roofed cottage and a doll standing on top">
     <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#a5c07a"/><stop offset="1" stop-color="#5f8b55"/></radialGradient></defs>
     <circle cx="200" cy="300" r="190" fill="url(#g)"/>
@@ -80,25 +80,30 @@ ol li{margin:0 0 12px}
     <circle cx="318" cy="126" r="16" fill="#b8a6d6"/><rect x="315" y="138" width="6" height="12" fill="#8a5f43"/>
     <circle cx="60" cy="30" r="3" fill="#e8bd77"/><circle cx="340" cy="22" r="2.5" fill="#a99bc9"/><circle cx="300" cy="52" r="2" fill="#e8bd77"/>
   </svg>
-  <h2 class="pick">The jog</h2>
+  <h2 class="pick">Slimmer doll · Busy planet</h2>
   <div class="go">
-    <button data-engine="playcanvas">PlayCanvas<small>Jog · first</small></button>
-    <button data-engine="babylon">Babylon.js<small>Jog · second</small></button>
+    <button data-engine="playcanvas" data-variant="busy" data-doll="slim">PlayCanvas<small>Slimmer · 1st</small></button>
+    <button data-engine="babylon" data-variant="busy" data-doll="slim">Babylon.js<small>Slimmer · 3rd</small></button>
   </div>
-  <h2 class="pick">Busy planet</h2>
+  <h2 class="pick">Doll as now · Busy planet</h2>
+  <div class="go">
+    <button data-engine="playcanvas" data-variant="busy" data-doll="now">PlayCanvas<small>As now · 2nd</small></button>
+    <button data-engine="babylon" data-variant="busy" data-doll="now">Babylon.js<small>As now · 4th</small></button>
+  </div>
+  <h2 class="pick">One doll</h2>
   <div class="go calm">
-    <button data-engine="playcanvas" data-variant="busy">PlayCanvas<small>Three dolls</small></button>
-    <button data-engine="babylon" data-variant="busy">Babylon.js<small>Three dolls</small></button>
+    <button data-engine="playcanvas" data-doll="slim">PlayCanvas<small>Slimmer</small></button>
+    <button data-engine="playcanvas" data-doll="now">PlayCanvas<small>As now</small></button>
   </div>
   <div class="card">
-    <h2>What to do: the jog, PlayCanvas first</h2>
+    <h2>What to do: four short runs, in the order on the buttons</h2>
     <ol>
-      <li><b>Open the jog in PlayCanvas and wait for the doll.</b> The page is about 15 MB, so it can take a little while the first time.</li>
-      <li><b>Jog one lap.</b> Push the circle at the bottom left all the way and keep it there; he jogs. Follow the path right round the planet until you're back at the cottage, about 20 seconds.</li>
-      <li><b>Then play with it.</b> Ease the stick back and he drops to a walk; push again and he jogs. Stop, start, turn.</li>
-      <li><b>Tap Results.</b> The questions are on that card. Tap <b>Copy results</b>, paste them to me with your answers, then tap <b>‹ Tests</b> and do Babylon.js the same way.</li>
+      <li><b>Open the slimmer doll in PlayCanvas.</b> The page is about 16 MB, so it can take a little while the first time.</li>
+      <li><b>Look at him.</b> Tap <b>Closer</b> and take a good look at his face, hair and clothes, then jog about a bit.</li>
+      <li><b>Tap Run test</b> and leave the phone alone for 30 seconds.</li>
+      <li><b>Tap Copy results</b> and paste them to me, then tap <b>‹ Tests</b> and do the next button: doll as now in PlayCanvas, then slimmer in Babylon.js, then as now in Babylon.js.</li>
     </ol>
-    <p class="note">If <b>‹ Tests</b> ever does nothing, close this page and open it again. The doll is a test character; no personal information is used anywhere.</p>
+    <p class="note">The questions are on the results card. If <b>‹ Tests</b> ever does nothing, close this page and open it again. The doll is a test character; no personal information is used anywhere.</p>
   </div>
 </section>
 
@@ -122,7 +127,7 @@ ol li{margin:0 0 12px}
   <div id="loading"><strong id="status">Starting…</strong><div class="track"><div id="bar"></div></div><span class="note" style="color:#c9c0dc">Keep this page open while it loads.</span><span id="detail"></span></div>
   <div id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2>Results</h2>
-    <div class="ask"><b>Tell me, in your own words:</b><ol><li>Does the jog's pace feel right: too slow, right, or too fast?</li><li>Do his feet look planted, or do they slide?</li><li>Did the change between walking and jogging look smooth?</li><li>Anything else: stutter, pop, odd moment?</li></ol></div>
+    <div class="ask"><b>Tell me, in your own words:</b><ol><li>Does the slimmer doll look any different from the doll as now? If so, where?</li><li>Did one feel smoother than the other?</li><li>Anything else: stutter, pop, odd moment, a warm phone?</li></ol></div>
     <pre id="report"></pre>
     <div class="row"><button class="primary" id="copy">Copy results</button><button id="close">Back to the planet</button></div>
   </div></div>
@@ -139,27 +144,42 @@ ol li{margin:0 0 12px}
   addEventListener('unhandledrejection', e => { if (!window.__planetRunning) fail('Error: ' + (e.reason?.message || e.reason)); });
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const started = async ms => { for (let t = 0; t < ms; t += 100) { if (window.__planetRunning) return true; await wait(100); } return !!window.__planetRunning; };
-  const fromBase64 = s => { if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s); const bin = atob(s), b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
+  // The packed engines, textures and dolls are base85 text (5 characters per 4 bytes); build.mjs writes
+  // the alphabet in here. window.__unpack(id) returns the gunzipped bytes of one packed block.
+  const B85 = "%B85%", B85V = new Uint8Array(128);
+  for (let i = 0; i < 85; i++) B85V[B85.charCodeAt(i)] = i;
+  const fromBase85 = (s, length) => {
+    const n = Math.floor(s.length / 5), out = new Uint8Array(n * 4), dv = new DataView(out.buffer);
+    for (let i = 0, j = 0; i < n; i++, j += 5) {
+      dv.setUint32(i * 4, (((B85V[s.charCodeAt(j)] * 85 + B85V[s.charCodeAt(j + 1)]) * 85 + B85V[s.charCodeAt(j + 2)]) * 85 + B85V[s.charCodeAt(j + 3)]) * 85 + B85V[s.charCodeAt(j + 4)]);
+    }
+    return out.subarray(0, length);
+  };
+  window.__unpack = async id => {
+    const el = $(id);
+    if (!el) throw new Error(id + ' is missing from this page');
+    const packed = fromBase85(el.textContent.trim(), +el.dataset.gz);
+    return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  };
 
   // Everything travels inside this one page: the host serves a page's separate files through a
   // cookie that iPhone browsers block in embedded pages. The engine code is unpacked, then started
   // by the first way of running a module that this viewer allows.
-  const open = async (name, variant) => {
+  const open = async (name, variant, doll) => {
     window.__planetVariant = variant || 'planet'; // read by the engine code when it starts
+    window.__planetDoll = doll || 'slim';
     $('menu').hidden = true;
     $('view').classList.add('on');
     // The packed engines and doll follow this script in the page; wait for them if they are still arriving.
     if (document.readyState === 'loading') {
-      say('Still receiving the test (about 15 MB)…');
+      say('Still receiving the test (about 16 MB)…');
       await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
     }
     if (!$('code-' + name)) { fail('The page arrived without the ' + name + ' engine.'); return; }
     say('Unpacking the engine…');
     let code;
     try {
-      const packed = fromBase64($('code-' + name).textContent.trim());
-      const stream = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
-      code = await new Response(stream).text();
+      code = new TextDecoder().decode(await window.__unpack('code-' + name));
     } catch (e) { fail('Could not unpack the engine code: ' + e.message); return; }
     const tried = [];
     const ways = [
@@ -175,13 +195,13 @@ ol li{margin:0 0 12px}
     fail('The engine code would not start. ' + tried.join(' | '));
   };
   for (const b of document.querySelectorAll('[data-engine]')) b.onclick = () => {
-    const variant = b.dataset.variant || 'planet';
-    try { location.hash = b.dataset.engine + (variant === 'busy' ? '-busy' : ''); } catch {}
-    open(b.dataset.engine, variant);
+    const variant = b.dataset.variant || 'planet', doll = b.dataset.doll || 'slim';
+    try { location.hash = [b.dataset.engine, variant, doll].join('-'); } catch {}
+    open(b.dataset.engine, variant, doll);
   };
   $('back').onclick = () => { try { location.hash = ''; } catch {} location.reload(); };
-  const [start, variant] = location.hash.slice(1).split('-');
-  if (start === 'babylon' || start === 'playcanvas') open(start, variant === 'busy' ? 'busy' : 'planet');
+  const [start, variant, doll] = location.hash.slice(1).split('-');
+  if (start === 'babylon' || start === 'playcanvas') open(start, variant === 'busy' ? 'busy' : 'planet', doll === 'now' ? 'now' : 'slim');
 }
 </script>
 <!--EMBED-->

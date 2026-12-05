@@ -53,18 +53,20 @@ The doll is loaded from the same bytes in both. The Walk clip's root travel is z
 
 ## The doll files
 
-The doll files are in the repository, in [assets/doll](../../../../assets/doll/README.md) (decision D-010). The test uses a light copy made by `light-doll.py` (decision D-007). Since P3-04B it is the light copy of the jog candidate, `h-doll-jog.glb`, which is the frozen doll with the Jog clip spliced in. The frozen doll is never modified, and the script refuses to overwrite an existing file.
+The doll files are in the repository, in [assets/doll](../../../../assets/doll/README.md) (decision D-010). The test uses light copies made by `light-doll.py` (decision D-007). Since P3-04D the page carries two: the light copy of the jog candidate `h-doll-jog.glb` (the doll as now) and the light copy of the half-weight candidate `h-doll-slim-half.glb` (issue #7, scripts in [slim/](slim/)). The menu chooses between them. The frozen doll is never modified, and the script refuses to overwrite an existing file.
 
 - Frozen doll: `h-doll.glb`, 49,905,296 bytes, SHA-256 `bc65c7fd2d640311b5c4890f9bb27ed61082205db2b3c6600a420ef06dec4bb5`
 - Light copy of the frozen doll: `h-doll-light.glb`, 13,235,220 bytes, SHA-256 `08640765996d3462f6846490160b2ece0e426124ce14df460d8d0489bfa1ace0`
 - Jog candidate: `h-doll-jog.glb`, 49,954,748 bytes, SHA-256 `dfce9343f318a879f98e94c48d51bafc7f90731b9dbec7ef1a7df65aa20a3277`
 - Its light copy, used by the page: `h-doll-jog-light.glb`, 13,284,672 bytes, SHA-256 `160df0303c09aae9e3d39cb296f4d92ec20b574a77d0c5af50ef1d566ad5f010`
+- Half-weight candidate: `h-doll-slim-half.glb`, 46,247,088 bytes, SHA-256 `e49837c7211149278c9af7ea0ed30fd03206dba9db6c913c2aee6e6d328560fc`
+- Its light copy, used by the page: `h-doll-slim-half-light.glb`, 9,577,028 bytes, SHA-256 `f5411ee191bc6116589cf7b2eac1c015d2c85fb57e4c94e2b8b8f88effac6af2`
 
 In the light copy, geometry, rig, animation and materials are byte-identical. Textures become JPEG, the skin maps go from 4096 to 2048 px and the roughness maps to 1024 px, and normal maps are renormalised.
 
-`build.mjs` reads the light copy from `H_GLB`, or by default `assets/doll/h-doll-jog-light.glb`, and refuses any other file. It writes ONE self-contained `dist/index.html` (about 14.6 MB, under the host's 16 MiB page limit) holding both engine bundles and the doll, each gzip-compressed and base64-encoded in a non-executing `<script type="text/plain">` block.
+`build.mjs` reads both light copies from `assets/doll` and refuses any file whose hash differs from the recorded one. It writes ONE self-contained `dist/index.html` (16.25 MB, under the host's 16 MiB page limit of 16,777,216 bytes) holding both engine bundles and both dolls, each gzip-compressed and base85-encoded in a non-executing `<script type="text/plain">` block. The dolls' texture images are identical, so they travel once and are put back into each doll in the browser; the rest of each doll is byte-shuffled before gzip. Both steps are there only to fit two dolls in one page.
 
-The page unpacks them with `DecompressionStream` and starts the engine as a blob module, falling back to an inline module. It checks the doll's full SHA-256 after unpacking.
+The page unpacks them with `DecompressionStream` and starts the engine as a blob module, falling back to an inline module. It checks the reassembled doll's full SHA-256 against the recorded file.
 
 Everything is in one page because the private host authorizes a page's separate files with a cookie, and iPhone browsers block that cookie in the embedded frame, so any separate file returns HTTP 403 there. See P3-04A. `dist/` and `node_modules/` are ignored by Git.
 
@@ -75,7 +77,7 @@ npm install
 node build.mjs          # prints the build ID and the doll hash
 ```
 
-Open `dist/index.html` over HTTP, or `index.html#babylon` / `#playcanvas`. The query string `?sun=&ambient=&pcSun=&pcAmbient=` overrides the light values, for local calibration only.
+Open `dist/index.html` over HTTP, or `index.html#<engine>-<variant>-<doll>`, e.g. `#playcanvas-busy-slim` or `#babylon-planet-now`. The query string `?sun=&ambient=&pcSun=&pcAmbient=` overrides the light values, for local calibration only.
 
 ## Versions
 
