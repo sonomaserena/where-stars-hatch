@@ -1,6 +1,6 @@
 # P3-04C — Busy planet stress test: Babylon.js and PlayCanvas
 
-**Status:** complete. The founder ran Busy planet in both engines on iPhone on December 4, 2026, PlayCanvas first, and reported "Done". Both engines ran with no errors. PlayCanvas was smoother again: more frames, and far fewer slow ones. Its lead in average frame rate narrowed under load, while its lead in steadiness widened. Babylon.js prepared the dolls faster again. No engine is selected, and Gate 2 stays open.
+**Status:** complete. The founder ran Busy planet in both engines on iPhone on December 4, 2026, PlayCanvas first, and reported "Done". Both engines ran with no errors. The instruments and the founder disagree. By measurement PlayCanvas was smoother again, with more frames and far fewer slow ones. To the founder's eye, Babylon.js felt smoother with the crowd about. Babylon.js prepared the dolls faster again. No engine is selected, and Gate 2 stays open.
 **Authority:** the founder's assignment of December 4, 2026 ("do P3-04C, the busy-planet stress test"), within the [D-005](../../../design/decisions.md) authorization for private comparative prototypes. No spending, infrastructure or engine selection.
 **Baseline:** [P3-04A](P3-04A-planet-doll.md), accepted. The jog cycle, [P3-04B](P3-04B-jog-assignment.md), stays on hold.
 
@@ -59,7 +59,20 @@ The founder ran build `planet-0e9d43c690` (artifact version `1796412686-928d`) i
 
 "Page open to first picture" (16.5 s for PlayCanvas, 8.2 s for Babylon.js) includes time on the menu, as in P3-04A, so it isn't a loading measurement. The two engines count draw calls differently, so those figures are not comparable with each other.
 
-**Founder report (founder-confirmed).** "Done", with the four screenshots. The four questions about feel were not answered at the time. The founder didn't see them: they sit on the menu below the engine buttons, so on a phone the test starts before they come into view, and the message announcing the test didn't repeat them. They were asked in chat afterwards on December 5. Any answers will be added here as founder observations. The battery went from 70% to 68% across the two runs.
+**Founder report (founder-confirmed).** "Done", with the four screenshots. The battery went from 70% to 68% across the two runs.
+
+The four questions about feel were not answered at the time. The founder didn't see them: they sit on the menu below the engine buttons, so on a phone the test starts before they come into view, and the message announcing the test didn't repeat them. They were asked in chat on December 5, and the founder answered:
+
+- **Which felt smoother with the crowd about?** "Babylon".
+- **Livelier, or just busier?** "Busier but only because they're the same person doing the same thing, will probably be livelier with the residents and wildlife and other things".
+- **Anything stutter, pop in, go blank or reload?** "No".
+- **Did the phone get warm?** "Yes".
+
+**Instruments against the founder's eye.** The cards rank PlayCanvas smoother on every frame measure; the founder found Babylon.js smoother. Both are evidence, and they measure different things. In P3-04A the founder noticed no difference between the engines. The hypotheses below are untested:
+
+- The cards time only the scripted 30-second test. During that test the camera circles the doll and then pulls back to show the whole planet, with all three dolls and both groves in view. The founder's impression comes mostly from walking freely, which the page does not record. Babylon.js's slow frames may cluster in the scripted views.
+- What reads as smoothness may depend on more than frame timing. Babylon.js blends between animation clips differently from PlayCanvas, and the founder may have been responding to motion quality rather than frame delivery.
+- Thermal state is unlikely to explain it. Babylon.js ran second, on a phone the founder reports was warm, and still felt smoother.
 
 **Against the baseline.** The closest baseline is the third P3-04A run: build `planet-83c6eff0e2`, same phone and app, also PlayCanvas first.
 
@@ -124,7 +137,16 @@ Then four questions, answered in the founder's own words:
 
 ## Conclusion and next step
 
-PlayCanvas stays the lead candidate, and Babylon.js the alternate. Under a heavier scene, PlayCanvas's advantage shifted from raw frame rate toward steadiness, and steadiness matters more for a world the player walks around in. Babylon.js keeps its faster model preparation. This remains a research ordering: no engine is selected, and Gate 2 stays open.
+**Decision on the research ordering (December 5, 2026).** PlayCanvas no longer counts as the clear lead. Both engines stay in contention as equals:
+
+- PlayCanvas leads on measured frame delivery, in four of four runs.
+- Babylon.js leads on model preparation in every run, and on the founder's feel under load.
+
+The founder's experience is what the game is for, so one clear preference from the founder outweighs a measured margin the founder couldn't feel before. A single run doesn't settle it either way. No engine is selected, and Gate 2 stays open.
+
+**What would settle it.** The page should time free play as well as the scripted test, so that the numbers cover what the founder actually feels. That change is cheap and shared by both engines. It belongs in the next test page built for the comparison, and it is not queued on its own.
+
+**On the crowd.** The founder found the planet busier rather than livelier, because the wanderers are copies of one person doing one thing. They expect residents, wildlife and other varied life to make it feel lively. That is a design observation, not an engine result. It fits the game's planned cast.
 
 Neither engine came near 60 fps with three full-weight dolls. That points at the doll's weight more than at either engine. A slimmed doll would be the larger lever, and it stays with issue #7, unauthorized. Nothing further in this comparison is queued. The jog cycle, P3-04B, waits for the founder's go.
 

@@ -5,8 +5,8 @@
 ## Where things stand
 
 - **P3-04A, planet doll test:** accepted by the founder after three iPhone runs. PlayCanvas was steadier every run (51.5–54.1 fps, 0.1% slow frames). Babylon.js ran at 39.8–47.1 fps with 0.4–4.9% slow frames, and readied the doll faster every run. Record: [P3-04A](P3-04A-planet-doll.md).
-- **P3-04C, Busy planet stress test:** complete. The founder ran it once per engine, PlayCanvas first, and reported "Done". PlayCanvas: 39.4 fps, 3.5% slow frames, worst frame 82 ms. Babylon.js: 35.1 fps, 13.0% slow frames, worst frame 142 ms. Babylon.js prepared the three dolls about 1.2 s faster. Record: [P3-04C](P3-04C-busy-planet.md).
-- **Standing ordering:** PlayCanvas lead, Babylon.js alternate. This is a research ordering only: no engine is selected, and Gate 2 stays open.
+- **P3-04C, Busy planet stress test:** complete. The founder ran it once per engine, PlayCanvas first, and reported "Done". PlayCanvas: 39.4 fps, 3.5% slow frames, worst frame 82 ms. Babylon.js: 35.1 fps, 13.0% slow frames, worst frame 142 ms. Babylon.js prepared the three dolls about 1.2 s faster. Asked afterwards, the founder found Babylon.js smoother, against the measurements. Nothing stuttered or reloaded, and the phone got warm. Record: [P3-04C](P3-04C-busy-planet.md).
+- **Standing ordering:** since December 5, both engines are in contention as equals. PlayCanvas leads on measured frame delivery, and Babylon.js on the founder's feel under load and on preparation time. No engine is selected, and Gate 2 stays open.
 - **Private test page:** artifact slug `8315fdc5-e859-4836-b599-aeb4f0ecf52b` (<https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>), owner-only, live version `1796412686-928d`, build `planet-0e9d43c690`, page SHA-256 `42ca0e4d…bf3e9`, 14,651,520 bytes. The menu offers Busy planet and the baseline planet, each in both engines.
 - **Design notes in force:** D-008 (pace, art reference, hatchlings, cottage interior) and D-009 (soothing ambient music) in [design/decisions.md](../../../design/decisions.md).
 - **Held for the founder's go-ahead:** the jog cycle, [P3-04B](P3-04B-jog-assignment.md). The founder said on December 4 that it stays on hold until they say go.
@@ -14,7 +14,7 @@
 
 ## Next task
 
-The founder didn't see the four feel questions for P3-04C. They were asked in chat on December 5. Add any answers to P3-04C as founder observations. In any later test page, put the questions on the results card, and repeat them in the message announcing the test.
+For any later comparison page, make three changes: time free play as well as the scripted test, put the feel questions on the results card, and repeat the questions in the message announcing the test. The founder never saw the P3-04C questions until asked in chat.
 
 Nothing in the engine comparison is queued. Wait for the founder. When they say go on the jog cycle, follow [P3-04B](P3-04B-jog-assignment.md). The busy test suggests the doll's weight, not the engine, is what keeps three dolls well under 60 fps. If the founder later authorizes slimming (issue #7), the Busy planet variant is the ready-made before-and-after measure.
 
