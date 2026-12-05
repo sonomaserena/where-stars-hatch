@@ -27,3 +27,7 @@ The build refuses a doll that doesn't match the recorded file, `assets/doll/h-do
 ## Stand-ins
 
 The Angler is a second copy of the doll, recoloured, with a straw hat and rod. The hatchling is a placeholder pearl bunny, and the frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
+
+## Published
+
+Build `game-b931b79007` (commit after `9321112`), `dist/index.html` SHA-256 `1e1bf6a0d7dfff9c3f7bd7464c9b09c2257d73fd5a7eeb1ec414c332d878975a`, is on the private test page as version `1796471689-4256`, owner-only, with the host's downloads feature declared for saving a garden copy. Founder testing on iPhone is pending.

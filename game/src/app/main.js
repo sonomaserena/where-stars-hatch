@@ -269,11 +269,15 @@ function writeSave() {
     : r.ok ? 'Your garden is saved on this device.' : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
   return r;
 }
+// the private host can offer the file as a download; ask once, early, and fall back to copying the text
+let downloadsP = null;
+const downloads = () => downloadsP || (downloadsP = (async () => { try { return (await window.claude?.use?.('downloads')) || null; } catch { return null; } })());
+setTimeout(downloads, 0);
 async function exportGarden() {
   writeSave();
   const text = store.exportText(garden), name = 'where-stars-hatch-garden-' + new Date().toLocaleDateString('en-CA') + '.json';
   try {
-    const dl = await Promise.race([window.claude?.use?.('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]);
+    const dl = await Promise.race([downloads(), new Promise(r => setTimeout(() => r(null), 1500))]);
     if (dl) { await dl.save({ filename: name, data: text }); return; }
   } catch { /* fall back to copying the text */ }
   $('export-box').hidden = false; $('export-text').value = text;
