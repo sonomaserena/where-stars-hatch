@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Where Stars Hatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and warm, a storybook read at dusk; instructions sound like a friend
+   IDEA: a felt-and-paper diorama: parchment cards stitched over a small night planet
+   PICTURE: the live planet fills the screen; the title shows a drawn planet with the dock lantern lit
+   COLOUR and TYPE: twilight indigo and lavender sky, parchment cards, mulberry ink, honey lantern accent; Fraunces for names, Nunito for reading
+   LAYOUT: phone first; the world fills the screen, thumbs at the corners, cards rise from the bottom */
+:root{color-scheme:light dark;--ink:#4a3f5c;--soft:#6f6485;--paper:#fff8ec;--paper2:#fff3df;--line:#e3d3b8;--honey:#e8bd77;--rose:#c96872;--night:#34365f;--deep:#25284f;--lav:#a99bc9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--deep);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.name{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:.005em}
+[hidden]{display:none!important}
+/* title */
+#title{position:fixed;inset:0;overflow:auto;background:linear-gradient(180deg,#25284f 0%,#3b3e74 38%,#9f86b5 78%,#d69fa8 100%);color:#fff3df;padding:calc(env(safe-area-inset-top) + 20px) max(6vw,20px) calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;align-items:center}
+#title .wrap{width:min(100%,520px);display:flex;flex-direction:column;flex:1}
+#title svg{width:100%;height:auto;max-height:42vh;margin:4px 0 6px}
+#title h1{font-size:clamp(38px,11vw,52px);line-height:1.02;margin:0 0 6px;text-wrap:balance}
+#title .lede{margin:0 0 20px;color:#f3e5ee;font-size:17px;max-width:34em}
+.big{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--paper2);color:var(--ink);font-weight:800;font-size:19px;margin:0 0 10px;box-shadow:0 3px 0 rgba(37,40,79,.35)}
+.big small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.big.quiet{background:transparent;color:#fff3df;border:2px solid rgba(255,243,223,.6);box-shadow:none;min-height:50px;font-size:17px}
+.big:active{transform:translateY(1px)}
+#title .note{font-size:13px;color:#e9dcef;margin:auto 0 0;padding-top:14px}
+#title .bar{height:8px;border-radius:99px;background:rgba(255,243,223,.2);overflow:hidden;margin:6px 0 8px}#title .bar i{display:block;height:100%;width:0;background:var(--honey);transition:width .25s}
+#loading-text{font-size:15px;color:#fff3df;min-height:1.5em}
+/* game */
+#game{position:fixed;inset:0;display:none;touch-action:none;-webkit-user-select:none;user-select:none;background:var(--sky,linear-gradient(180deg,#9fb0e0,#c3cdee 40%,#ecdfe6 70%,#fbead6))}
+#game.on{display:block}
+#stars{position:absolute;inset:0;opacity:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 28% 8%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 47% 22%,#fff8e0 60%,transparent 61%),radial-gradient(1px 1px at 63% 12%,#fff 60%,transparent 61%),radial-gradient(1.6px 1.6px at 81% 26%,#ffeec8 60%,transparent 61%),radial-gradient(1px 1px at 91% 7%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 37% 34%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 7% 40%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 72% 40%,#fff 60%,transparent 61%),radial-gradient(1.3px 1.3px at 55% 4%,#fff 60%,transparent 61%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px calc(env(safe-area-inset-left) + 10px);pointer-events:none}
+.top>*{pointer-events:auto}.top .grow{flex:1}
+.pill{background:rgba(255,248,236,.9);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:800;min-height:40px;box-shadow:0 2px 6px rgba(37,40,79,.2)}
+#fps{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;padding:6px 10px;min-height:0;background:rgba(255,248,236,.6)}
+#stick{position:absolute;left:calc(env(safe-area-inset-left) + 22px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:128px;height:128px;border-radius:50%;background:rgba(255,248,236,.3);border:2px solid rgba(255,248,236,.8);touch-action:none}
+#knob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#fff8ec;box-shadow:0 2px 6px rgba(37,40,79,.35);pointer-events:none}
+.pad{position:absolute;right:calc(env(safe-area-inset-right) + 14px);bottom:calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.pad .views{display:flex;gap:8px}
+.pad .views button{min-width:72px;min-height:42px;border-radius:14px;border:0;background:rgba(255,248,236,.85);font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(37,40,79,.2)}
+.pad .views button.on{background:var(--ink);color:var(--paper2)}
+#action{min-width:150px;min-height:58px;border-radius:20px;border:0;background:var(--honey);color:#3b2f4a;font-weight:800;font-size:18px;padding:0 20px;box-shadow:0 3px 0 rgba(74,63,92,.4)}
+#action:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(74,63,92,.4)}
+/* cards rise from the bottom, between the thumbs */
+.dock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 168px);width:min(92vw,460px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
+@media (min-width:700px){.dock{bottom:calc(env(safe-area-inset-bottom) + 28px);width:min(52vw,480px)}}
+.card{pointer-events:auto;background:var(--paper);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(37,40,79,.3);border:1px solid var(--line);animation:rise .35s ease-out}
+.card .who{font-size:15px;color:var(--rose);margin:0 0 2px}
+.card p{margin:0;font-size:17px}
+.card .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card .row button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:15px}
+.card .row button.primary{background:var(--ink);color:var(--paper2)}
+.card.hint{background:rgba(255,248,236,.94);border-style:dashed}
+.card.diary{background:#fffdf6;font-style:italic}
+#caption{align-self:center;max-width:100%;text-align:center;color:#fff8ec;font-style:italic;font-size:15px;text-shadow:0 1px 3px rgba(37,40,79,.8);opacity:0;transition:opacity .6s}
+#caption.on{opacity:1}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* sheets: journal, garden menu, results */
+.veil{position:absolute;inset:0;background:rgba(37,40,79,.55);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);z-index:5}
+.sheet{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;width:min(100%,540px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.sheet h2{margin:0 0 6px;font-size:26px;line-height:1.1}
+.sheet h3{margin:16px 0 6px;font-size:17px}
+.sheet p{margin:0 0 10px}
+.sheet .soft{color:var(--soft);font-size:14px}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.sheet .row button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:15px}
+.sheet .row button.primary{background:var(--ink);color:var(--paper2)}
+.entry{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;border-top:1px dashed var(--line);padding:12px 0}
+.entry svg{width:120px;height:auto;background:var(--paper2);border-radius:12px}
+.entry h3{margin:0 0 2px}.entry .meta{font-size:13px;color:var(--soft);margin:0 0 6px}
+@media (max-width:420px){.entry{grid-template-columns:1fr}.entry svg{width:100%;max-width:220px}}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.toggle input{width:24px;height:24px;accent-color:var(--ink)}
+textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fffdf7;color:var(--ink)}
+#report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--paper2);border-radius:10px;padding:10px;margin:0 0 10px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.ask{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.ask ol{margin:6px 0 0;padding-left:22px}.ask li{margin:0 0 6px}
+#fade{position:absolute;inset:0;background:var(--deep);opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:4}
+#fade.on{opacity:.82}
+#error{position:absolute;z-index:9;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 58px);background:var(--rose);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+@media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#caption,#title .bar i{transition:none}}
+</style>
+</head>
+<body>
+<section id="title" aria-label="Where Stars Hatch">
+  <div class="wrap">
+    <svg viewBox="0 0 400 260" role="img" aria-label="A small round planet at dusk: a cottage with a glowing window, and a lantern by a pond">
+      <defs>
+        <radialGradient id="pg" cx="42%" cy="30%" r="75%"><stop offset="0" stop-color="#9dbb7a"/><stop offset=".7" stop-color="#5f8b5c"/><stop offset="1" stop-color="#3f5f55"/></radialGradient>
+        <radialGradient id="lg" r=".5"><stop offset="0" stop-color="#ffd68a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd68a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#fff3df"><circle cx="40" cy="30" r="1.6"/><circle cx="96" cy="58" r="1.1"/><circle cx="168" cy="18" r="1.4"/><circle cx="250" cy="40" r="1"/><circle cx="318" cy="22" r="1.7"/><circle cx="370" cy="64" r="1.1"/><circle cx="214" cy="70" r="1"/></g>
+      <circle cx="306" cy="52" r="13" fill="#f3ecd7" opacity=".9"/><circle cx="312" cy="48" r="12" fill="#3b3e74"/>
+      <circle cx="200" cy="330" r="220" fill="url(#pg)"/>
+      <path d="M60 196 Q200 100 340 196" fill="none" stroke="#e5cf9f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+      <g transform="translate(136 92)"><rect x="0" y="22" width="44" height="40" rx="6" fill="#f4e4c8"/><path d="M-8 26 Q22 -18 52 26 Z" fill="#d98c9c"/><rect x="16" y="40" width="12" height="22" rx="6" fill="#6b4f7a"/><circle cx="8" cy="36" r="5" fill="#ffc982"/><circle cx="36" cy="36" r="5" fill="#ffc982"/></g>
+      <ellipse cx="282" cy="168" rx="34" ry="9" fill="#7fb4b8"/>
+      <rect x="262" y="150" width="3" height="20" fill="#a07a55"/><circle cx="264" cy="147" r="20" fill="url(#lg)"/><circle cx="264" cy="148" r="4" fill="#ffd68a"/>
+      <g transform="translate(296 138)"><rect x="-14" y="16" width="30" height="4" rx="2" fill="#a07a55"/><path d="M-6 0 Q2 -12 10 0 Z" fill="#f1dcae"/><rect x="-5" y="2" width="12" height="14" rx="4" fill="#91aa78"/></g>
+      <g transform="translate(206 112)"><circle cx="0" cy="18" r="9" fill="#f7f1f2"/><ellipse cx="-4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><ellipse cx="4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><circle cx="-3" cy="17" r="1.2" fill="#2d2535"/><circle cx="3" cy="17" r="1.2" fill="#2d2535"/></g>
+    </svg>
+    <h1 class="name">Where Stars Hatch</h1>
+    <p class="lede">The first evening at the dock. The lantern by the pond is lit, and someone is fishing.</p>
+    <div id="start">
+      <button class="big" id="play">Play<small id="play-sub">A new evening</small></button>
+      <button class="big quiet" id="return" hidden>Return to garden<small id="return-sub" style="color:#f3e5ee"></small></button>
+    </div>
+    <div id="loading" hidden><div class="bar"><i id="bar"></i></div><div id="loading-text">Unpacking…</div></div>
+    <p class="note">A private test build. The boy is the test character; the bunny is a stand-in for the hatchling families. No personal information is used, and your garden is saved only on this device.</p>
+  </div>
+</section>
+
+<section id="game" aria-label="The planet">
+  <div id="stars"></div>
+  <canvas id="scene"></canvas>
+  <div id="fade"></div>
+  <div class="top">
+    <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
+    <span class="grow"></span>
+    <span class="pill" id="fps" hidden>– fps</span>
+    <button class="pill" id="journal-btn">Journal</button>
+  </div>
+  <div class="dock" id="cards"><div id="caption" aria-live="polite"></div></div>
+  <div id="stick" aria-label="Walk: drag in this circle"><div id="knob"></div></div>
+  <div class="pad">
+    <div class="views"><button data-view="closer">Closer</button><button data-view="planet">Planet</button></div>
+    <button id="action" hidden></button>
+  </div>
+  <div id="error" hidden></div>
+
+  <div class="veil" id="journal" hidden><div class="sheet" role="dialog" aria-label="Field journal">
+    <h2 class="name">Field journal</h2>
+    <p class="soft">Small lives noticed on the planet.</p>
+    <div id="entries"></div>
+    <div class="row"><button class="primary" data-close>Close</button></div>
+  </div></div>
+
+  <div class="veil" id="menu" hidden><div class="sheet" role="dialog" aria-label="Garden">
+    <h2 class="name">Garden</h2>
+    <p class="soft" id="save-status"></p>
+    <h3>Sound</h3>
+    <label class="toggle">Music<input type="checkbox" data-set="music"></label>
+    <label class="toggle">Sounds<input type="checkbox" data-set="sounds"></label>
+    <label class="toggle">Voices<input type="checkbox" data-set="voices"></label>
+    <label class="toggle">Reduce motion<input type="checkbox" data-set="reducedMotion"></label>
+    <h3>Keep a copy of your garden</h3>
+    <p class="soft">Phones can clear a site’s saved data after a while. A copy keeps your garden safe; bring it back here any time.</p>
+    <div class="row"><button id="export">Save a copy</button><button id="import-btn">Bring back a copy</button></div>
+    <div id="export-box" hidden><p class="soft">Copy this text somewhere safe, such as a note.</p><textarea id="export-text" readonly></textarea><div class="row"><button id="export-copy">Copy</button></div></div>
+    <div id="import-box" hidden>
+      <p class="soft">Choose a garden file, or paste the copied text.</p>
+      <input type="file" id="import-file" accept=".json,application/json,text/plain">
+      <textarea id="import-text" placeholder="Paste a garden here"></textarea>
+      <div class="row"><button id="import-check">Check it</button></div>
+      <div id="import-preview"></div>
+    </div>
+    <h3>For the founder</h3>
+    <div class="row"><button id="results-btn">Results and questions</button><button id="test-btn">Run the 30-second test</button></div>
+    <div class="row"><button id="title-btn">Back to the title</button><button class="primary" data-close>Close</button></div>
+  </div></div>
+
+  <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
+    <h2 class="name">Results</h2>
+    <div class="ask"><b>Tell me, in your own words:</b><ol>
+      <li>Did the lantern draw you over the rise to the dock?</li>
+      <li>When the Angler shifted along the bench and the little one hopped up beside them, did you feel anything?</li>
+      <li>Would you walk back tomorrow to see what the Angler is doing?</li>
+      <li>Anything that felt off: hard to tap, too dark, too slow, a stutter, a warm phone?</li>
+    </ol></div>
+    <pre id="report"></pre>
+    <div class="row"><button class="primary" id="copy">Copy results</button><button data-close>Back to the planet</button></div>
+  </div></div>
+</section>
+
+<script>
+{
+  // Everything travels inside this page (the private host can't serve separate files to iPhones).
+  // The packed blocks are base85 text, 5 characters per 4 bytes; build.mjs writes the alphabet in here.
+  const B85 = "%B85%", B85V = new Uint8Array(128);
+  for (let i = 0; i < 85; i++) B85V[B85.charCodeAt(i)] = i;
+  const fromBase85 = (s, length) => {
+    const n = Math.floor(s.length / 5), out = new Uint8Array(n * 4), dv = new DataView(out.buffer);
+    for (let i = 0, j = 0; i < n; i++, j += 5) dv.setUint32(i * 4, (((B85V[s.charCodeAt(j)] * 85 + B85V[s.charCodeAt(j + 1)]) * 85 + B85V[s.charCodeAt(j + 2)]) * 85 + B85V[s.charCodeAt(j + 3)]) * 85 + B85V[s.charCodeAt(j + 4)]);
+    return out.subarray(0, length);
+  };
+  window.__unpack = async id => {
+    const el = document.getElementById(id);
+    if (!el) throw new Error(id + ' is missing from this page');
+    const packed = fromBase85(el.textContent.trim(), +el.dataset.gz);
+    return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  };
+  const fail = text => { const e = document.getElementById('error'); e.hidden = false; e.textContent = text; document.getElementById('loading-text').textContent = 'This did not start: ' + text; };
+  addEventListener('error', e => { if (!window.__wshRunning) fail(String(e.message || e.error)); });
+  // the game code is unpacked and started as a module; it waits for the page's packed blocks
+  const boot = async () => {
+    try {
+      const code = new TextDecoder().decode(await window.__unpack('code-game'));
+      try { await import(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); }
+      catch (e) { const s = document.createElement('script'); s.type = 'module'; s.textContent = code; document.head.append(s); }
+    } catch (e) { fail('Could not unpack the game: ' + e.message); }
+  };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot, { once: true }) : boot();
+}
+</script>
+<!--EMBED-->
+</body>
+</html>

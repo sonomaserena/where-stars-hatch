@@ -1,0 +1,473 @@
+// The first evening at the dock: the game's rules, with no engine in them (D-014).
+//
+// The loop (design 3): set out from the cottage in late-afternoon light, follow the dock lantern over
+// the rise, find the Angler on the bench, who shifts over to make room for the hatchling, hear about the
+// frog as dusk falls, find him on the pink lily for the field journal, sit and watch the light go, and
+// walk home for the night. A returning player is welcomed back and finds the world carried on.
+//
+// The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
+// player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
+import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
+import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
+import { EVENING, skyAt, frogTime } from './sky.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END } from './content.js';
+import { place } from './mesh.js';
+
+const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
+const VIEWS = {
+  wander: { distance: 4.2, pitch: 0.38, lift: 1.0 },
+  closer: { distance: 2.3, pitch: 0.1, lift: 1.1 },
+  look: { distance: 2.1, pitch: 0.42, lift: 0.7 },
+  planet: { distance: 26, pitch: 1.05, lift: 0 },
+};
+const D = DOCK;
+const at = (x, z) => D.at(x, z);
+const surface = (n, h = 0) => v.mul(n, RADIUS + h);
+const dockFwd = n => tangent(D.frame.f, n);              // toward the bench side
+const facePond = n => v.mul(dockFwd(n), -1);
+
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7 }) {
+  const rand = rng(seed + garden.visits);
+  const events = [];
+  const emit = (type, data = {}) => events.push({ type, ...data });
+  const returning = garden.visits > 0;
+  garden.visits += 1;
+  garden.lastVisitAt = new Date(now).toISOString();
+  emit('save');
+
+  // ---------- state ----------
+  // the evening starts a few steps down the path from the door, facing the way to the dock
+  const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
+  const player = { w: walker(doorStep, tangent(v.sub(PLACES.dock, doorStep), doorStep)), speed: 0, gait: 'Walk',
+    mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
+  const hatch = { w: walker(v.norm(v.add(doorStep, v.mul(COTTAGE_FRAME.r, 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
+    jump: null, squish: 0, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
+  const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0 };
+  const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false };
+  // the camera starts a little to one side, so the path and the lantern show past the player
+  const cam = { heading: rotate(player.w.f, player.w.n, -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
+  const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: false,
+    frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0 };
+  let pendingAct = null;
+
+  // ---------- hints: each one once per garden, one at a time ----------
+  function hint(id, delay = 0) {
+    if (garden.hints.includes(id)) return;
+    garden.hints.push(id);
+    emit('hint', { id, text: HINTS[id], delay });
+    emit('save');
+  }
+  if (!returning) { hint('start', 1.2); }
+  else {
+    const i = garden.hatchling.diaryCursor % HATCHLING.diary.length;
+    garden.hatchling.diaryCursor++;
+    emit('diary', { text: HATCHLING.diary[i] });
+    emit('save');
+  }
+
+  // ---------- helpers ----------
+  const seatPoint = s => at(s[0], s[1]);
+  const anglerHead = () => surface(seatPoint(angler.seat), 1.05);
+  const benchFront = () => at(D.seats.player[0] + 0.1, D.seats.player[1] - 0.28);
+  const near = (p, r) => dist(player.w.n, p) < r;
+
+  function say(who, text, opts = {}) { emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
+  function caption(text) { emit('caption', { text }); }
+
+  function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
+  function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
+  function walkTo(point, then, arrive = 0.35) { player.auto = { point, then, arrive }; if (player.mode === 'sitting') standUp(); }
+
+  // ---------- the Angler ----------
+  function makeRoom() {
+    if (angler.madeRoom) return;
+    angler.madeRoom = true;
+    angler.shift = { from: [...angler.seat], to: [...D.seats.anglerEnd], t: 0 };
+    caption(ANGLER.makeRoom);
+    emit('sound', { name: 'shuffle' });
+  }
+  function talk() {
+    turnToward(player.w, toward(player.w, seatPoint(angler.seat)), Math.PI);
+    visit.talkCount++;
+    const a = garden.angler;
+    if (!visit.metAngler) wave();
+    if (frog.visible && !visit.heardFrog) {
+      const before = a.heardFrog;
+      visit.heardFrog = true; a.heardFrog = true; a.met = true; visit.metAngler = true;
+      say(ANGLER.name, before ? ANGLER.frogAgain : ANGLER.frog, { voice: 'angler', choices: [{ id: 'look', label: ANGLER.lookAction }, { id: 'later', label: 'Not now' }] });
+    } else if (!visit.metAngler) {
+      visit.metAngler = true;
+      say(ANGLER.name, a.met ? ANGLER.welcomeFamiliar : ANGLER.welcomeFirst, { voice: 'angler' });
+      a.met = true;
+    } else {
+      // ordinary lines in turn, never the same one twice running
+      let i = a.lineCursor % ANGLER.ordinary.length;
+      if (i === a.lastLine) i = (i + 1) % ANGLER.ordinary.length;
+      a.lineCursor = i + 1; a.lastLine = i;
+      const line = ANGLER.ordinary[i];
+      if (line.aside) caption(line.aside);
+      say(ANGLER.name, line.text, { voice: 'angler' });
+    }
+    makeRoom();
+    emit('save');
+  }
+
+  // ---------- the frog ----------
+  function lookAtFrog() {
+    if (!frog.visible) { caption(visit.heardFrog ? ANGLER.emptyPad : FROG.notYet); return; }
+    walkTo(at(D.lookSpot[0], D.lookSpot[1]), 'inspect', 0.2);
+  }
+  function inspectFrog() {
+    const lily = at(D.lily[0], D.lily[1]);
+    turnToward(player.w, toward(player.w, lily), Math.PI);
+    cam.heading = toward(player.w, lily); cam.view = 'look'; cam.override = 'frog';
+    frog.puff = 1; frog.ripples.push(0);
+    emit('sound', { name: 'croak' });
+    if (!garden.journal.pondFrog) {
+      garden.journal.pondFrog = { foundAt: new Date(Date.now()).toISOString(), visit: garden.visits };
+      visit.frogFoundThisVisit = true;
+      caption(FROG.first);
+      emit('discovery', { id: 'pondFrog', entry: JOURNAL.pondFrog, delay: 1.6 });
+      emit('sound', { name: 'chime', delay: 1.4 });
+      emit('save');
+    } else caption(FROG.again);
+  }
+
+  // ---------- sitting ----------
+  function sit() {
+    if (player.mode === 'sitting') return;
+    makeRoom();
+    walkTo(benchFront(), 'sitdown', 0.18);
+  }
+  function sitDown() {
+    const seat = seatPoint(D.seats.player);
+    player.mode = 'sitting'; player.seatT = 0; player.from = player.w.n; player.to = seat;
+    setPlayerClip('Sit', 1, false);
+    visit.satTogether = true;
+    if (!garden.flags.satTogether) { garden.flags.satTogether = true; emit('save'); }
+    cam.override = 'bench';
+    emit('sound', { name: 'tap' });
+  }
+  function standUp() {
+    if (player.mode !== 'sitting') return;
+    player.mode = 'standing'; player.seatT = 0; player.from = player.w.n; player.to = benchFront();
+    setPlayerClip('Idle');
+    cam.override = null;
+    cam.heading = facePond(player.w.n);
+  }
+
+  // ---------- the hatchling ----------
+  function pet() {
+    hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25];
+    emit('sound', { name: 'trill' });
+    if (hatch.mode === 'follow') hatch.look = 1.5;
+  }
+
+  // ---------- ending the evening ----------
+  function goInside() {
+    garden.flags.eveningsEnded++;
+    visit.ended = true;
+    emit('save');
+    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether }) });
+  }
+
+  // ---------- what can be tapped ----------
+  function targets() {
+    const list = [
+      { id: 'angler', centre: surface(seatPoint(angler.seat), 0.8), radius: 0.55 },
+      { id: 'hatchling', centre: surface(hatch.w.n, hatch.lift + 0.3), radius: 0.32 },
+      { id: 'frog', centre: surface(at(D.lily[0], D.lily[1]), 0.12), radius: 0.3 },
+      { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
+      { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
+    ];
+    return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
+  }
+  function tap(id) {
+    emit('sound', { name: 'tap' });
+    if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
+    if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
+    if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
+    if (id === 'bench') { sit(); return; }
+    if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
+  }
+  // the one action the big button offers here, if any
+  function action() {
+    if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
+    if (player.auto) return null;
+    if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
+    if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
+    if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
+    if (near(COTTAGE_DOOR, 1.7) && visit.beenOut) return { id: 'door', label: 'Go in for the night' };
+    return null;
+  }
+  function act(id) {
+    if (id === 'stand') return standUp();
+    if (id === 'look') return lookAtFrog();
+    if (id === 'later') return;
+    tap(id);
+  }
+
+  // ---------- per-frame update ----------
+  function update(dt, input) {
+    dt = Math.min(dt, 0.1);
+    visit.time += dt;
+    const rate = EVENING.rate * (player.mode === 'sitting' ? EVENING.sittingRate : 1);
+    visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
+    const sky = skyAt(visit.hour);
+
+    // the frog sits on the lily from dusk, croaking now and then
+    const wasVisible = frog.visible;
+    frog.visible = frogTime(visit.hour);
+    if (frog.visible) {
+      frog.croakT += dt;
+      if (frog.croakT > frog.nextCroak) {
+        frog.croakT = 0; frog.nextCroak = 6 + rand() * 5; frog.puff = 1; frog.ripples.push(0);
+        const close = dist(player.w.n, PLACES.dock) < 6;
+        emit('sound', { name: 'croak', gain: close ? 1 : 0.35 });
+        if (!frog.heardThisVisit && close) { frog.heardThisVisit = true; caption(FROG.croak); }
+      }
+    }
+    if (!wasVisible && frog.visible) frog.nextCroak = 1.5;
+    frog.puff = Math.max(0, frog.puff - dt * 1.6);
+    frog.ripples = frog.ripples.map(r => r + dt).filter(r => r < 2.2);
+
+    // ---- player movement ----
+    let ix = input.x || 0, iy = input.y || 0;
+    let mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
+    if (mag > 0.15 && (player.auto || player.mode === 'sitting')) { player.auto = null; if (player.mode === 'sitting') standUp(); }
+    if (player.mode === 'sitting' || player.mode === 'standing') {
+      player.seatT = Math.min(1, player.seatT + dt / 0.45);
+      const t = smooth(player.seatT);
+      player.w.n = v.norm(v.lerp(player.from, player.to, t));
+      turnToward(player.w, player.mode === 'sitting' ? facePond(player.w.n) : player.w.f, dt * 8);
+      if (player.mode === 'sitting') visit.sitTime += dt;
+      if (player.mode === 'standing' && player.seatT >= 1) player.mode = 'free';
+      mag = 0;
+    } else if (player.auto) {
+      const a = player.auto, d = dist(player.w.n, a.point);
+      if (d < a.arrive) {
+        player.auto = null; player.speed = 0;
+        if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
+        else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside();
+      } else {
+        // the jetty is reached from its land end (two waypoints); elsewhere head straight for the
+        // point, and if the pond or the bench is in the way and no progress is made, veer round it
+        if (a.way === undefined) {
+          const foot = at(D.jetty.x, D.jetty.from + 0.5), entry = at(D.jetty.x, D.jetty.from - 0.25);
+          const on = onWalkway(player.w.n), there = onWalkway(a.point);
+          a.way = on === there ? [] : on ? [entry, foot] : [foot, entry];
+        }
+        while (a.way.length && dist(player.w.n, a.way[0]) < 0.22) { a.way.shift(); a.best = Infinity; a.stall = 0; a.veer = 0; }
+        const goal = a.way[0] || a.point, gd = dist(player.w.n, goal);
+        const careful = onWalkway(player.w.n) || a.way.length > 0;
+        if (gd < (a.best ?? Infinity) - 0.02) { a.best = gd; a.stall = 0; }
+        else if ((a.stall = (a.stall || 0) + dt) > 0.4 && !(a.veer > 0) && !careful) { a.veer = 0.9; a.side = a.side ? -a.side : 1; }
+        dir = toward(player.w, goal);
+        if (a.veer > 0) { a.veer -= dt; dir = rotate(dir, player.w.n, 1.2 * a.side); if (a.veer <= 0) { a.stall = 0; a.best = gd; a.tries = (a.tries || 0) + 1; } }
+        if (a.tries > 6 || a.stall > 2.5) player.auto = null; // truly blocked: stop rather than push forever
+        mag = d > 2.5 ? 1 : 0.7;
+      }
+    } else if (input.dir) { dir = tangent(input.dir, player.w.n); mag = 1;
+    } else if (mag > 0.15) {
+      const h = tangent(cam.heading, player.w.n), right = v.cross(h, player.w.n);
+      dir = v.norm(v.add(v.mul(h, iy), v.mul(right, ix)));
+    }
+    if (dir) {
+      if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
+      if (cam.override === 'frog') cam.override = null;
+      turnToward(player.w, dir, dt * 7);
+      if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
+      const target = (player.gait === 'Jog' ? JOG_SPEED : WALK_SPEED) * mag;
+      player.speed += (target - player.speed) * Math.min(1, dt * 10);
+      walk(player.w, player.w.f, player.speed * dt);
+      cam.heading = tangent(cam.heading, player.w.n);
+      const behind = signedAngle(tangent(cam.heading, player.w.n), player.w.f, player.w.n);
+      cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, behind * Math.min(1, dt * 0.9 * mag));
+      if (player.gait === 'Jog') setPlayerClip('Jog', Math.max(0.5, player.speed / JOG_SPEED));
+      else setPlayerClip('Walk', WALK_RATE * Math.max(0.5, player.speed / WALK_SPEED));
+    } else if (player.mode === 'free') { player.speed = 0; player.gait = 'Walk'; if (visit.time >= (player.waveUntil || 0)) setPlayerClip('Idle'); }
+    if (!visit.beenOut && dist(player.w.n, COTTAGE_DOOR) > 6) visit.beenOut = true;
+    const lift = onWalkway(player.w.n) ? JETTY_LIFT : 0;
+    player.lift += (lift - player.lift) * Math.min(1, dt * 12);
+
+    // ---- the Angler makes room when the hatchling comes near ----
+    const nearBench = dist(player.w.n, at(D.bench.x, D.bench.z)) < 3.4;
+    // close enough to see it happen: the Angler shifts along once the player is nearly at the bench
+    if (!angler.madeRoom && visit.time > 1 && dist(player.w.n, at(D.bench.x, D.bench.z)) < 2.4) makeRoom();
+    if (angler.shift) {
+      angler.shift.t = Math.min(1, angler.shift.t + dt / 1.3);
+      const t = smooth(angler.shift.t);
+      angler.seat = [angler.shift.from[0] + (angler.shift.to[0] - angler.shift.from[0]) * t, angler.shift.from[1]];
+      if (angler.shift.t >= 1) angler.shift = null;
+    }
+    angler.bob += dt; angler.tip = Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
+    if (nearBench) {
+      if (visit.nearDockSince < 0) visit.nearDockSince = visit.time;
+      if (!visit.metAngler && visit.time - visit.nearDockSince > 5) hint('tap');
+      if (!visit.ambientShown && visit.time - visit.nearDockSince > 9 && !visit.metAngler) { visit.ambientShown = true; caption(ANGLER.ambient[garden.visits % ANGLER.ambient.length]); }
+      if (garden.journal.pondFrog && !visit.satTogether && player.mode === 'free') hint('sit');
+    } else visit.nearDockSince = -1;
+    if (visit.sitTime > 25 || (visit.hour > 19.7 && visit.metAngler)) hint('home');
+
+    // ---- the hatchling ----
+    updateHatchling(dt, nearBench);
+
+    // ---- camera ----
+    const goal = VIEWS[cam.view], k = Math.min(1, dt * 3.5);
+    for (const key of ['distance', 'pitch', 'lift']) cam[key] += (goal[key] - cam[key]) * k;
+    if (cam.view === 'closer') { const front = v.mul(player.w.f, -1), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, front, player.w.n) * k); }
+    if (cam.view === 'look') { const lily = at(D.lily[0], D.lily[1]), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, toward(player.w, lily), player.w.n) * k); }
+    cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : 1.6));
+    const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
+    let pose = follow;
+    if (cam.blend > 0.001) {
+      if (cam.override) cam.held = cam.override;
+      const b = cam.held === 'frog' ? frogPose() : benchPose(), t = smooth(cam.blend);
+      pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
+    }
+    cam.lastPose = pose;
+
+    buildFrame(sky, pose);
+    return frame;
+  }
+
+  // the three of them on the bench, seen from behind, with the pond and the lily beyond
+  function benchPose() {
+    const fr = D.frame, up = at(-0.6, 0.6);
+    return { pos: place(fr, -0.8, 3.1, 5.3), target: place(fr, -0.95, 0.2, -0.6), up };
+  }
+  // low over the water past the frog, with the bench beyond him
+  function frogPose() {
+    const fr = D.frame, up = at(0.8, -1.2);
+    return { pos: place(fr, 1.4, 0.75, -1.5), target: place(fr, 0.0, -0.3, -0.75), up };
+  }
+
+  function updateHatchling(dt, nearBench) {
+    const h = hatch, slow = reducedMotion ? 0.35 : 1;
+    h.stretch = Math.max(0, h.stretch - dt);
+    h.squish = Math.max(0, h.squish - dt * 2.2);
+    h.look = Math.max(0, h.look - dt);
+    // ears flick now and then
+    for (let i = 0; i < 2; i++) {
+      if (h.earT[i] > 0) { h.earT[i] += dt; if (h.earT[i] > 0.45) h.earT[i] = 0; }
+      else if (rand() < dt * 0.12) h.earT[i] = 0.01;
+    }
+    const benchSeat = seatPoint(D.seats.hatchling);
+    const wantsBench = nearBench && angler.madeRoom && !angler.shift && player.mode !== 'standing' && !player.auto;
+    if (h.jump) {
+      h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
+      const t = smooth(h.jump.t);
+      h.w.n = v.norm(v.lerp(h.jump.from, h.jump.to, t));
+      h.lift = h.jump.h0 + (h.jump.h1 - h.jump.h0) * t + Math.sin(Math.PI * h.jump.t) * 0.35 * slow;
+      turnToward(h.w, h.jump.face, dt * 10);
+      if (h.jump.t >= 1) { h.mode = h.jump.mode; h.jump = null; if (h.mode === 'bench' && !h.firstHop) { caption(HATCHLING.hopUp); h.firstHop = true; } }
+      return;
+    }
+    if (h.mode === 'follow' && wantsBench && dist(player.w.n, benchSeat) < 2.0) {
+      const front = at(D.seats.hatchling[0], D.seats.hatchling[1] - 0.45);
+      if (dist(h.w.n, front) > 0.2) { stepToward(front, Math.max(1.4, player.speed * 1.1), dt); return; }
+      h.jump = { from: h.w.n, to: benchSeat, h0: 0, h1: D.bench.seatHeight + 0.01, t: 0, mode: 'bench', face: facePond(benchSeat) };
+      emit('sound', { name: 'hop' });
+      return;
+    }
+    if (h.mode === 'bench') {
+      turnToward(h.w, player.mode === 'sitting' || !nearBench ? facePond(h.w.n) : toward(h.w, player.w.n), dt * 3);
+      h.lift = D.bench.seatHeight + 0.01; h.hop = 0;
+      if (!nearBench || player.mode === 'free' && dist(player.w.n, benchSeat) > 2.6) {
+        const down = at(D.seats.hatchling[0], D.seats.hatchling[1] - 0.5);
+        h.jump = { from: h.w.n, to: down, h0: h.lift, h1: 0, t: 0, mode: 'follow', face: facePond(down) };
+        emit('sound', { name: 'hop' });
+      }
+      return;
+    }
+    // follow: keep a little behind and to the side of the player, hopping as it goes
+    const side = v.cross(player.w.n, player.w.f);
+    const goal = v.norm(v.add(player.w.n, v.mul(v.add(v.mul(player.w.f, -0.75), v.mul(side, -0.55)), 1 / RADIUS)));
+    const d = dist(h.w.n, goal);
+    if (d > 0.25) stepToward(goal, clamp(d * 1.6, 0.6, Math.max(2.3, player.speed * 1.15)), dt);
+    else {
+      h.speed = 0; h.hop = Math.max(0, h.hop - dt * 4);
+      turnToward(h.w, h.look > 0 ? toward(h.w, player.w.n) : player.w.f, dt * 2.5);
+      h.lift = 0;
+    }
+    if (d > 9) { h.w.n = goal; h.w.f = player.w.f; } // never lose it on the far side of the planet
+    function stepToward(p, speed, dt) {
+      h.speed = speed;
+      turnToward(h.w, toward(h.w, p), dt * 8);
+      walk(h.w, h.w.f, Math.min(speed * dt, dist(h.w.n, p)));
+      h.hopT += dt * (3.2 + speed * 1.3);
+      h.hop = 1;
+      h.lift = Math.abs(Math.sin(h.hopT)) * 0.09 * slow;
+    }
+  }
+
+  // ---------- what to draw ----------
+  const frame = { player: {}, hatchling: {}, angler: {}, frog: {}, rod: {}, fireflies: [], sky: null, camera: null };
+  const flies = Array.from({ length: 9 }, (_, i) => ({ a: rand() * 6.28, r: 0.6 + rand() * 2.4, h: 0.4 + rand() * 1.1, s: 0.15 + rand() * 0.25, c: [-0.6 + rand() * 1.8, -1.0 + rand() * 1.8] }));
+  function buildFrame(sky, pose) {
+    const P = frame.player;
+    P.pos = surface(player.w.n, player.lift);
+    // seated: the Sit clip moves the body 0.22 m back, so the feet stay in front of the seat
+    P.quat = basisQuat(player.w.n, player.w.f);
+    P.clip = player.clip; P.rate = player.rate; P.loop = player.loop;
+    const H = frame.hatchling, squash = 1 - Math.sin(hatch.squish * Math.PI) * 0.12, stretch = Math.sin(Math.min(1, hatch.stretch / 1.6) * Math.PI);
+    H.pos = surface(hatch.w.n, hatch.lift);
+    H.quat = basisQuat(hatch.w.n, hatch.w.f);
+    H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
+    const closed = visit.time < hatch.eyesClosedUntil || stretch > 0.4;
+    hatch.eyes += ((closed ? 0.12 : 1) - hatch.eyes) * 0.3;
+    if (!closed && rand() < 0.004) hatch.eyes = 0.15; // a blink
+    H.eyes = hatch.eyes;
+    H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0));
+    const A = frame.angler, seat = seatPoint(angler.seat);
+    A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));
+    // the rod: held at the lap, reaching out over the water to the float
+    const fr = D.frame, grip = surface(at(angler.seat[0] + 0.12, angler.seat[1] - 0.32), 0.42);
+    const floatN = at(D.float[0], D.float[1]), floatP = surface(floatN, 0.03 + Math.sin(angler.bob * 1.7) * 0.008);
+    const out = tangent(v.sub(floatP, grip), seat), reach = v.norm(v.add(out, v.mul(seat, 0.62 + angler.tip * 2)));
+    const tip = v.add(grip, v.mul(reach, 1.65));
+    frame.rod = { grip, quat: quatFromY(reach), length: 1.65, tip, float: floatP, floatQuat: basisQuat(floatN, fr.f),
+      line: { pos: floatP, quat: quatFromY(v.norm(v.sub(tip, floatP))), length: v.len(v.sub(tip, floatP)) } };
+    const lily = at(D.lily[0], D.lily[1]);
+    frame.frog = { visible: frog.visible, pos: surface(lily, 0.05), quat: basisQuat(lily, tangent(v.sub(D.at(D.lookSpot[0], D.lookSpot[1]), lily), lily)),
+      puff: 1 + Math.sin((1 - frog.puff) * Math.PI) * (frog.puff > 0 ? 0.9 : 0),
+      ripples: frog.ripples.map(r => ({ pos: surface(lily, 0.045), quat: basisQuat(lily, fr.f), scale: 0.15 + r * 0.35, alpha: 1 - r / 2.2 })) };
+    const fl = clamp((visit.hour - 18.2) / 0.5, 0, 1);
+    frame.fireflies = fl <= 0 ? [] : flies.map(f => {
+      const a = f.a + visit.time * f.s, x = f.c[0] + Math.cos(a) * f.r * 0.5, z = f.c[1] + Math.sin(a * 1.3) * f.r * 0.4;
+      return { pos: surface(at(x, z), f.h + Math.sin(visit.time * 0.9 + f.a) * 0.15), bright: fl * (0.55 + 0.45 * Math.sin(visit.time * 2.1 + f.a * 3)) };
+    });
+    frame.sky = sky;
+    frame.camera = pose;
+    // light: from the low sun (or the moon) behind and to one side of the camera
+    const hcam = tangent(v.sub(pose.target, pose.pos), player.w.n), right = v.cross(hcam, player.w.n);
+    const el = sky.elevation, flat = v.norm(v.add(v.mul(hcam, -0.75), v.mul(right, sky.moonlight ? 0.6 : -0.65)));
+    frame.lightDir = v.mul(v.norm(v.add(v.mul(player.w.n, Math.sin(el)), v.mul(flat, Math.cos(el)))), -1);
+    frame.focus = surface(player.w.n, 0);
+    frame.halos = [
+      { pos: surface(D.at(D.lantern[0] - 0.24, D.lantern[1]), D.lantern[2] - 0.12), size: 0.55 },
+      { pos: place(COTTAGE_FRAME, 0.72, 1.82, 1.74), size: 0.45 },
+    ];
+    frame.action = action();
+    frame.hour = visit.hour;
+  }
+
+  return {
+    update, tap, act, targets, events, garden,
+    get frame() { return frame; },
+    get visit() { return visit; },
+    get player() { return player; },
+    get camera() { return cam; },
+    setView(name) { if (player.mode !== 'sitting') cam.view = cam.view === name ? 'wander' : name; return cam.view; },
+    turnCamera(dx, dy) {
+      if (player.mode === 'sitting') return;
+      cam.heading = rotate(tangent(cam.heading, player.w.n), player.w.n, dx);
+      VIEWS[cam.view].pitch = clamp(VIEWS[cam.view].pitch + dy, 0.02, cam.view === 'planet' ? 1.5 : 1.25);
+    },
+    zoom(f) { const lim = cam.view === 'planet' ? [12, 40] : [1.2, 9]; VIEWS[cam.view].distance = clamp(VIEWS[cam.view].distance * f, lim[0], lim[1]); },
+    // for the scripted performance test: walk toward a place at full push
+    testHeading: () => toward(player.w, dist(player.w.n, PLACES.dock) > 3 ? PLACES.dock : PLACES.hill),
+    debug: { player, hatch, angler, frog, visit, cam, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+  };
+}

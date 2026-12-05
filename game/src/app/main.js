@@ -1,0 +1,431 @@
+// The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
+// core (src/core) to the drawing layer (src/render) and the browser (src/platform).
+import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
+import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK } from '../core/world.js';
+import { place } from '../core/mesh.js';
+import { createGame } from '../core/game.js';
+import { screenRay, pick } from '../core/movement.js';
+import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh } from '../core/props.js';
+import { createStore, localBackend, newGarden, summary } from '../core/save.js';
+import { JOURNAL } from '../core/content.js';
+import { clockText } from '../core/sky.js';
+import { createRenderer } from '../render/playcanvas.js';
+import { createAudio } from '../platform/audio.js';
+import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
+
+window.__wshRunning = true;
+const $ = id => document.getElementById(id);
+const T = { nav: 0 }; const mark = k => { T[k] = Math.round(performance.now()); };
+const errors = [];
+addEventListener('error', e => { errors.push(String(e.message || e.error)); showError(); });
+addEventListener('unhandledrejection', e => { errors.push(String(e.reason?.message || e.reason)); showError(); });
+function showError() { const el = $('error'); el.hidden = false; el.textContent = 'Something went wrong: ' + errors.at(-1); }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---------- the garden on this device ----------
+const store = createStore(localBackend(globalThis.localStorage));
+let loaded = store.load();
+let garden = loaded.data;
+const audio = createAudio();
+function titleState() {
+  if (garden) {
+    $('return').hidden = false;
+    $('return-sub').textContent = summary(garden).text;
+    $('play-sub').textContent = 'Start a fresh garden';
+  }
+  if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read; bring back a copy from the Garden menu';
+}
+titleState();
+
+// the doll is unpacked in the background while the title shows
+const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
+mark('titleShown');
+
+$('play').onclick = () => {
+  if (garden && !confirmFresh()) return;
+  begin(newGarden());
+};
+$('return').onclick = () => begin(garden);
+let freshArmed = false;
+function confirmFresh() {
+  // a garden is never silently replaced: the first tap asks, the second starts afresh
+  if (freshArmed) return true;
+  freshArmed = true;
+  $('play-sub').textContent = 'Tap again to start over. Your current garden will be replaced.';
+  setTimeout(() => { freshArmed = false; titleState(); }, 5000);
+  return false;
+}
+
+// ---------- starting the evening ----------
+let R, game, parts = {};
+async function begin(g) {
+  garden = g;
+  audio.start();
+  for (const [k, on] of Object.entries(garden.settings)) if (k !== 'reducedMotion') audio.set(k, on);
+  $('start').hidden = true; $('loading').hidden = false;
+  const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
+  say('Unpacking the doll…', 30);
+  const doll = await dollReady;
+  walkInPlace(doll.bytes);
+  say('Building the planet…', 55);
+  mark('engineStart');
+  $('game').classList.add('on');
+  R = createRenderer($('scene'));
+  const decor = buildDecor();
+  R.addStatic(buildPlanet(), 'lit');
+  R.addStatic(decor.lit, 'lit');
+  R.addStatic(decor.water, 'water');
+  R.addStatic(decor.glow, 'glow');
+  mark('worldReady');
+  say('Waking everyone up…', 80);
+  const [player, angler] = await R.loadDolls(doll.bytes, 2, { Sit: false, Greeting: false });
+  mark('dollReady');
+  // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
+  // a stand-in until residents have their own models
+  angler.tint('Knit sweater', [0.55, 0.72, 0.5]);
+  angler.tint('Corduroy', [0.62, 0.48, 0.36]);
+  const hat = R.node(hatMesh(), 'prop');
+  angler.attach('Head', hat, [0, 0.53, -0.05], quatAxis([1, 0, 0], -0.12));
+  angler.play('Sit', 1, 1, 0);
+  parts = makeProps();
+  parts.player = player; parts.angler = angler;
+  game = createGame({ garden, reducedMotion: reduced() });
+  bindInput();
+  $('title').hidden = true;
+  $('fps').hidden = !/[?&#]fps/.test(location.href);
+  R.start(step);
+  sceneTris = buildPlanet().indices.length / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length) / 3;
+  dollTris = dollTriangles(doll.bytes);
+  dollInfo = doll;
+}
+let sceneTris = 0, dollTris = 0, dollInfo = null;
+const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function makeProps() {
+  const H = hatchlingParts(), F = frogParts();
+  const hatch = R.node(null), body = R.node(H.body, 'prop', hatch), eyes = R.node(H.eyes, 'prop', hatch);
+  const earL = R.node(H.ear, 'prop', hatch), earR = R.node(H.ear, 'prop', hatch);
+  body.entity.render.castShadows = true;
+  const frog = R.node(null), frogBody = R.node(F.body, 'prop', frog), throat = R.node(F.throat, 'prop', frog);
+  throat.local(F.throatAt);
+  const ripples = [0, 1, 2].map(() => R.node(rippleMesh(), 'ripple'));
+  const rod = R.node(rodMesh(), 'prop'), line = R.node(lineMesh(), 'prop'), float = R.node(floatMesh(), 'prop');
+  const halos = [0, 1].map(() => R.node(haloMesh(), 'halo'));
+  const flies = Array.from({ length: 9 }, () => R.node(fireflyMesh(), 'firefly'));
+  return { H, F, hatch, body, eyes, earL, earR, frog, frogBody, throat, ripples, rod, line, float, halos, flies };
+}
+
+// ---------- each frame ----------
+const input = { x: 0, y: 0 }, keys = new Set();
+const frames = []; let stamp = 0, firstFrame = true, fpsAcc = [], fpsShown = 0, clock = 0;
+let test = null, lastTest = null, savePending = 0;
+function step(dt) {
+  const now = performance.now(), real = stamp ? (now - stamp) / 1000 : dt; stamp = now;
+  clock += dt;
+  if (firstFrame) { firstFrame = false; mark('firstFrame'); }
+  else if (!document.hidden) frames.push(real);
+  fpsAcc.push(real);
+  if (clock - fpsShown > 0.5) { $('fps').textContent = Math.round(fpsAcc.length / fpsAcc.reduce((a, b) => a + b, 0)) + ' fps'; fpsAcc = []; fpsShown = clock; }
+
+  let ix = input.x, iy = input.y;
+  if (keys.size) { ix = (keys.has('d') || keys.has('arrowright')) - (keys.has('a') || keys.has('arrowleft')); iy = (keys.has('w') || keys.has('arrowup')) - (keys.has('s') || keys.has('arrowdown')); }
+  const inp = { x: ix, y: iy };
+  if (test) test.tick(dt, inp);
+  const f = game.update(dt, inp);
+  draw(f);
+  handleEvents();
+  if (savePending && clock > savePending) { savePending = 0; writeSave(); }
+}
+
+function draw(f) {
+  const P = parts;
+  P.player.set(f.player.pos, f.player.quat);
+  P.player.play(f.player.clip, f.player.rate);
+  P.angler.set(f.angler.pos, f.angler.quat);
+  // hatchling: the group carries position, turn and squash; ears and eyes move inside it
+  const H = f.hatchling;
+  P.hatch.set(H.pos, H.quat, H.scale);
+  P.eyes.local(P.H.eyesAt, null, [1, Math.max(0.1, H.eyes), 1]);
+  P.earL.local([-P.H.earAt[0], P.H.earAt[1], P.H.earAt[2]], quatMul(quatAxis([0, 0, 1], 0.22 + H.ears[0] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[0] * 0.3)));
+  P.earR.local(P.H.earAt, quatMul(quatAxis([0, 0, 1], -0.22 - H.ears[1] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[1] * 0.3)));
+  // frog, ripples, rod and line
+  P.frog.show(f.frog.visible);
+  if (f.frog.visible) { P.frog.set(f.frog.pos, f.frog.quat); P.throat.local(P.F.throatAt, null, [f.frog.puff, f.frog.puff, f.frog.puff]); }
+  P.ripples.forEach((r, i) => { const x = f.frog.ripples[i]; r.show(!!x && f.frog.visible); if (x && f.frog.visible) { r.set(x.pos, x.quat, [x.scale, 1, x.scale]); r.brightness(x.alpha * 0.8); } });
+  P.rod.set(f.rod.grip, f.rod.quat, [1, f.rod.length, 1]);
+  P.line.set(f.rod.line.pos, f.rod.line.quat, [1, f.rod.line.length, 1]);
+  P.float.set(f.rod.float, f.rod.floatQuat);
+  // glows face the camera and grow toward dusk
+  f.halos.forEach((h, i) => {
+    const toCam = v.norm(v.sub(f.camera.pos, h.pos)), side = Math.abs(toCam[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+    const s = h.size * (0.4 + f.sky.glow * 0.7);
+    P.halos[i].set(h.pos, basisQuat(toCam, tangent(side, toCam)), [s, 1, s]);
+    P.halos[i].brightness(0.25 + f.sky.glow * 0.55);
+  });
+  P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
+  const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
+  R.setCamera(c.pos, c.target, c.up);
+  const s = f.sky;
+  R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow });
+  skyCss(s);
+  audio.night((s.hour - 18.4) / 2);
+  actionButton(f.action);
+}
+let lastSky = '';
+function skyCss(s) {
+  const key = s.sky.join() + Math.round(s.stars * 20);
+  if (key === lastSky) return; lastSky = key;
+  $('game').style.setProperty('--sky', `linear-gradient(180deg,${s.sky[0]} 0%,${s.sky[1]} 36%,${s.sky[2]} 66%,${s.sky[3]} 100%)`);
+  $('stars').style.opacity = s.stars;
+}
+let lastAction = '';
+function actionButton(a) {
+  const key = a ? a.id + a.label : '';
+  if (key === lastAction) return; lastAction = key;
+  $('action').hidden = !a;
+  if (a) { $('action').textContent = a.label; $('action').dataset.id = a.id; }
+}
+
+// ---------- events from the game: cards, captions, sounds, saves ----------
+let speech = null, hintCard = null, captionTimer = 0;
+function handleEvents() {
+  const evs = game.events.splice(0);
+  for (const e of evs) {
+    if (e.type === 'save') savePending = clock + 0.3;
+    else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
+    else if (e.type === 'say') showSpeech(e);
+    else if (e.type === 'caption') showCaption(e.text);
+    else if (e.type === 'hint') setTimeout(() => showHint(e.text), (e.delay || 0) * 1000);
+    else if (e.type === 'discovery') setTimeout(() => showDiscovery(e), (e.delay || 0) * 1000);
+    else if (e.type === 'diary') setTimeout(() => showDiary(e.text), 1600);
+    else if (e.type === 'end') showEnd(e);
+  }
+}
+function card(cls, html) {
+  const el = document.createElement('div');
+  el.className = 'card ' + cls; el.innerHTML = html;
+  $('cards').append(el);
+  return el;
+}
+function showSpeech(e) {
+  speech?.remove();
+  const choices = e.choices.map(c => `<button data-choice="${esc(c.id)}"${c.id === 'look' ? ' class="primary"' : ''}>${esc(c.label)}</button>`).join('');
+  speech = card('speech', `<div class="who name">${esc(e.who)}</div><p>${esc(e.text)}</p>${choices ? `<div class="row">${choices}</div>` : ''}`);
+  if (e.voice) audio.play(e.voice);
+  const el = speech;
+  el.onclick = ev => {
+    const b = ev.target.closest('[data-choice]');
+    if (b) game.act(b.dataset.choice);
+    el.remove(); if (speech === el) speech = null;
+  };
+  if (!choices) setTimeout(() => { if (speech === el) { el.remove(); speech = null; } }, 4200 + e.text.length * 45);
+}
+function showCaption(text) {
+  if (!text) return;
+  const c = $('caption'); c.textContent = text; c.classList.add('on');
+  clearTimeout(captionTimer); captionTimer = setTimeout(() => c.classList.remove('on'), 3200 + text.length * 40);
+}
+function showHint(text) {
+  hintCard?.remove();
+  const el = hintCard = card('hint', `<p>${esc(text)}</p>`);
+  el.onclick = () => el.remove();
+  setTimeout(() => el.remove(), 9000);
+}
+function showDiary(text) {
+  const el = card('diary', `<div class="who name">Left on your doorstep</div><p>“${esc(text)}”</p><div class="row"><button class="primary">Smile</button></div>`);
+  el.onclick = () => el.remove();
+}
+function showDiscovery(e) {
+  const el = card('discovery', `<div class="who name">New in your field journal</div><p><b>${esc(e.entry.title)}</b>. ${esc(e.entry.note)}</p><div class="row"><button class="primary" data-j>Open the journal</button><button>Lovely</button></div>`);
+  el.onclick = ev => { if (ev.target.closest('[data-j]')) openJournal(); el.remove(); };
+}
+function showEnd(e) {
+  $('fade').classList.add('on');
+  speech?.remove();
+  const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-stay>Stay out a little longer</button></div>`);
+  el.onclick = ev => {
+    if (ev.target.closest('[data-title]')) { writeSave(); location.reload(); }
+    else if (ev.target.closest('[data-stay]')) { $('fade').classList.remove('on'); el.remove(); }
+  };
+}
+
+// ---------- the field journal ----------
+const FROG_SVG = `<svg viewBox="0 0 120 90" aria-label="A drawing of a small frog on a pink lily pad"><ellipse cx="60" cy="68" rx="46" ry="14" fill="#8cba7c"/><path d="M60 68 L104 60" stroke="#fff3df" stroke-width="3"/><g transform="translate(88 58)"><ellipse rx="9" ry="5" fill="#ef9fb8" transform="rotate(-30)"/><ellipse rx="9" ry="5" fill="#ef9fb8" transform="rotate(30)"/><ellipse rx="9" ry="5" fill="#f2b3c6" transform="rotate(90)"/><circle r="3.5" fill="#ffe3a0"/></g><ellipse cx="54" cy="56" rx="20" ry="13" fill="#7dab58"/><ellipse cx="54" cy="62" rx="9" ry="5" fill="#efe6a6"/><circle cx="45" cy="45" r="6" fill="#94bf68"/><circle cx="63" cy="45" r="6" fill="#94bf68"/><circle cx="46" cy="44" r="2.4" fill="#2d2535"/><circle cx="62" cy="44" r="2.4" fill="#2d2535"/><path d="M48 54 Q54 57 60 54" fill="none" stroke="#4a3f5c" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="36" cy="66" rx="9" ry="4" fill="#7dab58"/><ellipse cx="72" cy="66" rx="9" ry="4" fill="#7dab58"/></svg>`;
+function openJournal() {
+  const found = Object.entries(garden.journal);
+  $('entries').innerHTML = found.length ? found.map(([id, e]) => {
+    const j = JOURNAL[id]; if (!j) return '';
+    const date = new Date(e.foundAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+    return `<div class="entry">${id === 'pondFrog' ? FROG_SVG : ''}<div><h3 class="name">${esc(j.title)}</h3><p class="meta">${esc(j.place)} · ${esc(j.when)} · noted ${esc(date)}</p><p>${esc(j.note)}</p><p class="soft">${esc(j.angler)}</p></div></div>`;
+  }).join('') : `<p>Nothing noted yet. The planet is full of small lives; there’s no hurry.</p>`;
+  $('journal').hidden = false;
+}
+
+// ---------- saves ----------
+let lastSaveNote = '';
+function writeSave() {
+  const r = store.save(garden);
+  lastSaveNote = !store.persistent ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'
+    : r.ok ? 'Your garden is saved on this device.' : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
+  return r;
+}
+async function exportGarden() {
+  writeSave();
+  const text = store.exportText(garden), name = 'where-stars-hatch-garden-' + new Date().toLocaleDateString('en-CA') + '.json';
+  try {
+    const dl = await Promise.race([window.claude?.use?.('downloads'), new Promise(r => setTimeout(() => r(null), 1500))]);
+    if (dl) { await dl.save({ filename: name, data: text }); return; }
+  } catch { /* fall back to copying the text */ }
+  $('export-box').hidden = false; $('export-text').value = text;
+}
+
+// ---------- input ----------
+function bindInput() {
+  const stick = $('stick'), knob = $('knob'), canvas = $('scene');
+  let stickId = null;
+  const stickMove = e => {
+    const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, max = r.width / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy; const d = Math.hypot(dx, dy);
+    if (d > max) { dx *= max / d; dy *= max / d; }
+    knob.style.transform = `translate(${dx}px, ${dy}px)`;
+    input.x = dx / max; input.y = -dy / max;
+  };
+  stick.addEventListener('pointerdown', e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); e.preventDefault(); });
+  stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
+  const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = null; input.x = input.y = 0; knob.style.transform = ''; };
+  stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
+
+  // calm camera gestures (founder test, P3-04A): a 12 px dead zone, an 8% pinch threshold; a short
+  // touch that barely moves is a tap on whatever is under the finger
+  const touches = new Map(); let pinch = null;
+  const DEAD = 12, TURN = 0.0045, TILT = 0.003;
+  canvas.addEventListener('pointerdown', e => {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), live: false, tap: touches.size === 0 });
+    for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; if (touches.size > 1) t.tap = false; }
+    pinch = null; canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    const t = touches.get(e.pointerId); if (!t) return;
+    const px = t.x, py = t.y; t.x = e.clientX; t.y = e.clientY;
+    if (touches.size === 1) {
+      if (!t.live) { if (Math.hypot(t.x - t.sx, t.y - t.sy) < DEAD) return; t.live = true; t.tap = false; return; }
+      game.turnCamera((t.x - px) * TURN, (t.y - py) * TILT);
+    } else if (touches.size === 2) {
+      const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (!pinch) { pinch = { start: d, last: d, live: false }; return; }
+      if (!pinch.live) { if (Math.abs(d / pinch.start - 1) < 0.08) return; pinch.live = true; pinch.last = d; return; }
+      game.zoom((pinch.last / d) ** 0.75); pinch.last = d;
+    }
+  });
+  const end = e => {
+    const t = touches.get(e.pointerId);
+    touches.delete(e.pointerId); pinch = null;
+    for (const o of touches.values()) { o.sx = o.x; o.sy = o.y; o.live = false; }
+    if (t?.tap && e.type === 'pointerup' && performance.now() - t.t < 450) tapAt(e.clientX, e.clientY);
+  };
+  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('wheel', e => { game.zoom(Math.exp(e.deltaY * 0.001)); e.preventDefault(); }, { passive: false });
+  addEventListener('keydown', e => { if (e.target.tagName !== 'TEXTAREA') keys.add(e.key.toLowerCase()); });
+  addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+  addEventListener('blur', () => keys.clear());
+
+  $('action').onclick = () => { const id = $('action').dataset.id; if (id) game.act(id); };
+  for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
+    const view = game.setView(b.dataset.view);
+    for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
+  };
+  $('journal-btn').onclick = openJournal;
+  $('menu-btn').onclick = openMenu;
+  for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => { b.closest('.veil').hidden = true; };
+  for (const el of document.querySelectorAll('.veil')) el.addEventListener('click', e => { if (e.target === el) el.hidden = true; });
+  for (const box of document.querySelectorAll('[data-set]')) box.onchange = () => {
+    const k = box.dataset.set; garden.settings[k] = box.checked;
+    if (k !== 'reducedMotion') audio.set(k, box.checked);
+    savePending = clock + 0.1;
+  };
+  $('export').onclick = exportGarden;
+  $('export-copy').onclick = async () => { try { await navigator.clipboard.writeText($('export-text').value); $('export-copy').textContent = 'Copied'; } catch { $('export-text').select(); $('export-copy').textContent = 'Selected: copy it'; } };
+  $('import-btn').onclick = () => { $('import-box').hidden = false; };
+  $('import-file').onchange = async e => { const f = e.target.files[0]; if (f) { $('import-text').value = await f.text(); checkImport(); } };
+  $('import-check').onclick = checkImport;
+  $('title-btn').onclick = () => { writeSave(); location.reload(); };
+  $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
+  $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
+    catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
+    setTimeout(() => { $('copy').textContent = 'Copy results'; }, 2500);
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
+  addEventListener('pagehide', () => writeSave());
+}
+function tapAt(x, y) {
+  const c = $('scene').getBoundingClientRect(), pose = game.frame.camera;
+  const ray = screenRay(pose, R.fov, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height);
+  const hit = pick(ray, game.targets());
+  if (hit) game.tap(hit.id);
+}
+function openMenu() {
+  writeSave();
+  $('save-status').textContent = lastSaveNote + ' ' + summary(garden).text + '.';
+  for (const box of document.querySelectorAll('[data-set]')) box.checked = box.dataset.set === 'reducedMotion' ? reduced() : !!garden.settings[box.dataset.set];
+  $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
+  $('menu').hidden = false;
+}
+function checkImport() {
+  const p = store.preview($('import-text').value), out = $('import-preview');
+  if (!p.ok) { out.innerHTML = `<p style="color:#a2394a">${esc(p.error)}</p>`; return; }
+  const when = p.savedAt ? new Date(p.savedAt).toLocaleString() : 'an unknown time';
+  out.innerHTML = `<p><b>This copy:</b> ${esc(p.summary.text)}, saved ${esc(when)}.</p><p class="soft">Bringing it back replaces the garden you’re playing now (${esc(summary(garden).text)}).</p><div class="row"><button class="primary" id="adopt">Replace my garden with this copy</button></div>`;
+  $('adopt').onclick = () => {
+    const r = store.adopt(p.data);
+    out.innerHTML = r.ok ? '<p>Done. The page will reopen with that garden.</p>' : `<p style="color:#a2394a">It didn’t save: ${esc(r.error)}. Nothing was changed.</p>`;
+    if (r.ok) setTimeout(() => location.reload(), 1200);
+  };
+}
+
+// ---------- timing: free play and the scripted 30-second test ----------
+function stats(list) {
+  const dts = list.map(d => d * 1000).sort((a, b) => a - b);
+  if (!dts.length) return null;
+  const q = p => dts[Math.min(dts.length - 1, Math.floor(p * dts.length))], sum = dts.reduce((a, b) => a + b, 0);
+  return { frames: dts.length, seconds: sum / 1000, fps: dts.length / (sum / 1000), median: q(0.5), p95: q(0.95), worst: dts.at(-1), slow: dts.filter(d => d > 34).length / dts.length };
+}
+const line = (label, r) => r ? `${label}: ${r.frames} frames over ${Math.round(r.seconds)} s, average ${r.fps.toFixed(1)} fps, typical frame ${r.median.toFixed(1)} ms, slowest 5% ${r.p95.toFixed(1)} ms, worst ${r.worst.toFixed(1)} ms, ${(r.slow * 100).toFixed(1)}% of frames slower than 30 fps` : label + ': not run yet';
+function startTest() {
+  if (test) return;
+  const start = frames.length; let t = 0;
+  // 0–12 s jog toward the dock, 12–20 s the camera circles, 20–25 s close-up, 25–30 s whole planet
+  test = {
+    tick(dt, inp) {
+      t += dt;
+      if (t < 12) inp.dir = game.testHeading();
+      else if (t < 20) game.turnCamera(dt * Math.PI * 2 / 8, 0);
+      if (t >= 20 && t < 25 && game.camera.view !== 'closer') game.setView('closer');
+      if (t >= 25 && game.camera.view !== 'planet') game.setView('planet');
+      if (t >= 30) { game.setView('planet'); lastTest = stats(frames.slice(start)); test = null; showResults(); }
+    },
+  };
+}
+function showResults() {
+  const s = R.stats(), f = n => Math.round(n), vis = game.visit;
+  const lines = [
+    'Where Stars Hatch · first playable slice · the first evening at the dock',
+    'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
+    'Device: ' + navigator.userAgent,
+    'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
+    'Scene: 2 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
+    'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
+    line('Free play', stats(frames)),
+    line('30-second test', lastTest),
+    'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
+    'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not available in this viewer'),
+    'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
+  ];
+  $('report').textContent = lines.join('\n');
+  $('results').hidden = false;
+}
+// local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
+const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
+window.__wsh = { lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, get garden() { return garden; } };

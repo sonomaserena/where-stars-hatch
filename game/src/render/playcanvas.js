@@ -1,0 +1,156 @@
+// The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
+// arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
+// statistics. Changing engines means rewriting this file and nothing in src/core.
+import {
+  Application, Asset, Color, Entity, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
+  FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, version,
+} from 'playcanvas';
+
+export const FOV = 50;
+
+export function createRenderer(canvas) {
+  const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
+  app.graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio || 1, 2);
+  app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
+  app.setCanvasResolution(RESOLUTION_AUTO);
+  addEventListener('resize', () => app.resizeCanvas());
+
+  const camera = new Entity('camera');
+  camera.addComponent('camera', { clearColor: new Color(0, 0, 0, 0), fov: FOV, nearClip: 0.05, farClip: 200, toneMapping: TONEMAP_ACES, gammaCorrection: GAMMA_SRGB });
+  app.root.addChild(camera);
+  const sun = new Entity('sun');
+  sun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 1024,
+    shadowDistance: 8, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05 });
+  app.root.addChild(sun);
+
+  // ---------- materials ----------
+  const glowMats = [];
+  function material(kind) {
+    const m = new StandardMaterial();
+    m.useMetalness = true; m.metalness = 0;
+    if (kind === 'lit' || kind === 'prop') {
+      m.gloss = 0.08; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
+      if (kind === 'prop') m.cull = CULLFACE_NONE;
+    } else if (kind === 'water') {
+      m.gloss = 0.55; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
+    } else if (kind === 'glow' || kind === 'firefly') {
+      m.diffuse = new Color(0, 0, 0); m.emissive = new Color(1, 1, 1); m.emissiveVertexColor = true; m.vertexColorGamma = false;
+      m.useLighting = false; m.useSkybox = false; m.emissiveIntensity = 1;
+      if (kind === 'glow') glowMats.push(m);
+    } else if (kind === 'halo' || kind === 'ripple') {
+      m.diffuse = new Color(0, 0, 0); m.emissive = new Color(1, 1, 1); m.emissiveVertexColor = true; m.vertexColorGamma = false;
+      m.useLighting = false; m.useSkybox = false; m.opacityVertexColor = true; m.opacityVertexColorChannel = 'a';
+      m.blendType = kind === 'halo' ? BLEND_ADDITIVEALPHA : BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE;
+    }
+    m.update();
+    return m;
+  }
+  function meshOf(d) {
+    const mesh = new Mesh(app.graphicsDevice);
+    mesh.setPositions(d.positions); mesh.setNormals(d.normals); mesh.setColors(d.colors, 4); mesh.setIndices(d.indices);
+    mesh.update(PRIMITIVE_TRIANGLES);
+    return mesh;
+  }
+  const q = new Quat(), shadowKinds = { prop: true };
+  function wrap(e, mat) {
+    return {
+      entity: e, material: mat,
+      set(p, r, s) { if (p) e.setPosition(p[0], p[1], p[2]); if (r) e.setRotation(q.set(r[0], r[1], r[2], r[3])); if (s) e.setLocalScale(s[0], s[1], s[2]); },
+      local(p, r, s) { if (p) e.setLocalPosition(p[0], p[1], p[2]); if (r) e.setLocalRotation(q.set(r[0], r[1], r[2], r[3])); if (s) e.setLocalScale(s[0], s[1], s[2]); },
+      show(b) { if (e.enabled !== b) e.enabled = b; },
+      brightness(k) { if (mat) { if (mat.blendType === BLEND_NORMAL && mat.opacityVertexColor) mat.opacity = k; else mat.emissiveIntensity = k; mat.update(); } },
+    };
+  }
+
+  app.start();
+  let dolls = [];
+
+  return {
+    name: 'PlayCanvas', version, fov: FOV,
+    addStatic(d, kind) {
+      const mat = material(kind), e = new Entity(kind);
+      e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow' });
+      app.root.addChild(e);
+    },
+    // a movable mesh (or an empty group when d is null), optionally inside a parent node
+    node(d, kind = 'prop', parent = null) {
+      const e = new Entity('node');
+      let mat = null;
+      if (d) {
+        mat = material(kind);
+        e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: !!shadowKinds[kind], receiveShadows: kind === 'prop' });
+      }
+      (parent ? parent.entity : app.root).addChild(e);
+      return wrap(e, mat);
+    },
+    // copies of the doll from one file: each its own skeleton and clips, sharing mesh and textures
+    async loadDolls(bytes, count, loops = {}) {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' });
+      app.assets.add(asset);
+      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
+      URL.revokeObjectURL(url);
+      const durations = {};
+      for (const a of asset.resource.animations) durations[a.resource.name] = a.resource.duration;
+      dolls = Array.from({ length: count }, (_, i) => {
+        const holder = new Entity('doll' + i), e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+        e.addComponent('anim', { activate: true });
+        for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, loops[a.resource.name] ?? true);
+        holder.addChild(e); app.root.addChild(holder);
+        let current = '', rot = new Quat();
+        return {
+          clips: Object.keys(durations), durations,
+          play(name, rate = 1, phase = null, fade = 0.25) {
+            e.anim.speed = rate;
+            if (current !== name) { e.anim.baseLayer.transition(name, fade); current = name; }
+            if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
+          },
+          rate(r) { e.anim.speed = r; },
+          set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
+          // hang a node on a bone, with a local offset in the bone's space
+          attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
+            const b = e.findByName(bone); if (!b) return false;
+            b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true;
+          },
+          // give this copy its own colour on the materials whose names contain `match`
+          tint(match, rgb) {
+            for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+              if (!mi.material.name.includes(match)) continue;
+              const m = mi.material.clone(); m.diffuse = new Color(rgb[0], rgb[1], rgb[2]); m.update(); mi.material = m;
+            }
+          },
+          shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
+        };
+      });
+      return dolls;
+    },
+    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
+    // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
+    setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow }) {
+      sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
+      sun.light.intensity = intensity;
+      app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
+      const up = [-dir[0], -dir[1], -dir[2]], side = Math.abs(up[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const f = norm(cross(side, up)), r = cross(up, f);
+      sun.setRotation(quatFromBasis(r, up, f));
+      sun.setPosition(focus[0], focus[1], focus[2]);
+      for (const m of glowMats) if (Math.abs(m.emissiveIntensity - glow) > 0.01) { m.emissiveIntensity = glow; m.update(); }
+    },
+    start(step) { app.on('update', dt => step(dt)); },
+    stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },
+    get aspect() { return app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height); },
+  };
+}
+
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+function quatFromBasis(r, u, f) {
+  const m00 = r[0], m01 = u[0], m02 = f[0], m10 = r[1], m11 = u[1], m12 = f[1], m20 = r[2], m21 = u[2], m22 = f[2], tr = m00 + m11 + m22;
+  let x, y, z, w;
+  if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); w = 0.25 / s; x = (m21 - m12) * s; y = (m02 - m20) * s; z = (m10 - m01) * s; }
+  else if (m00 > m11 && m00 > m22) { const s = 2 * Math.sqrt(1 + m00 - m11 - m22); w = (m21 - m12) / s; x = 0.25 * s; y = (m01 + m10) / s; z = (m02 + m20) / s; }
+  else if (m11 > m22) { const s = 2 * Math.sqrt(1 + m11 - m00 - m22); w = (m02 - m20) / s; x = (m01 + m10) / s; y = 0.25 * s; z = (m12 + m21) / s; }
+  else { const s = 2 * Math.sqrt(1 + m22 - m00 - m11); w = (m10 - m01) / s; x = (m02 + m20) / s; y = (m12 + m21) / s; z = 0.25 * s; }
+  return new Quat(x, y, z, w);
+}

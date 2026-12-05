@@ -1,0 +1,315 @@
+// The little planet: its size, places, scenery and the spots the game needs to know about.
+// Engine-independent: it produces plain mesh arrays and positions. The planet and the four places
+// come from the planet test (P3-04A), which the founder walked on an iPhone; the dock is rebuilt
+// here for the first evening scene: a longer bench, a pink lily, reeds and a jetty lantern.
+import { v, rotate, tangent, rng, mix, hex, fromLatLon } from './math.js';
+import { MeshBuilder, place, dirOf, subFrame, lathe, ball, ellipsoid, box, disc, tube } from './mesh.js';
+
+export const RADIUS = 7;            // metres; the doll is 1.7 m tall
+// Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
+export const WALK_RATE = 2.8;
+export const WALK_SPEED = 0.32 / 1.375 * WALK_RATE * 1.55;
+export const JOG_SPEED = 2.0;
+export const JOG_ON = 0.75, JOG_OFF = 0.65;
+
+export const PLACES = {
+  cottage: fromLatLon(90, 0),
+  dock: fromLatLon(12, 0),
+  hill: fromLatLon(-48, 115),
+  orchard: fromLatLon(8, 235),
+};
+const LOOP = ['cottage', 'dock', 'hill', 'orchard', 'cottage'];
+
+export const dist = (p, q) => Math.acos(Math.min(1, v.dot(p, q))) * RADIUS;
+function arcDistance(p, a, b) {
+  const nrm = v.norm(v.cross(a, b)), proj = tangent(p, nrm);
+  const ang = Math.acos(Math.min(1, Math.max(-1, v.dot(a, b))));
+  const ta = Math.acos(Math.min(1, Math.max(-1, v.dot(a, proj)))), tb = Math.acos(Math.min(1, Math.max(-1, v.dot(b, proj))));
+  if (Math.abs(ta + tb - ang) < 1e-3) return Math.asin(Math.min(1, Math.abs(v.dot(p, nrm))));
+  return Math.min(Math.acos(Math.min(1, v.dot(p, a))), Math.acos(Math.min(1, v.dot(p, b))));
+}
+export function pathDistance(p) {
+  let d = Infinity;
+  for (let i = 0; i < LOOP.length - 1; i++) d = Math.min(d, arcDistance(p, PLACES[LOOP[i]], PLACES[LOOP[i + 1]]));
+  return d * RADIUS;
+}
+const placeDistance = p => Math.min(...Object.values(PLACES).map(q => dist(p, q)));
+
+// a frame standing on the planet at unit point n, turned by heading
+export function frameAt(n, heading = 0) {
+  const ref = Math.abs(n[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0];
+  let f = tangent(ref, n); f = rotate(f, n, heading);
+  return { o: v.mul(n, RADIUS), r: v.cross(n, f), u: n, f };
+}
+// a frame standing on the planet under a point given in another frame's local coordinates
+export function groundFrame(fr, x, z, heading = 0) {
+  const n = v.norm(place(fr, x, 0, z)), f = tangent(rotate(fr.f, fr.u, heading), n);
+  return { o: v.mul(n, RADIUS), r: v.cross(n, f), u: n, f };
+}
+
+// ---------- palette (Celestial Folkcraft anchors) ----------
+export const P = {
+  grass: hex('#94b876'), grass2: hex('#a9c483'), moss: hex('#7fa66a'), path: hex('#ead8b0'),
+  trunk: hex('#8a6448'), blossom: hex('#f0bccb'), cream: hex('#fff3df'), lavender: hex('#b9a9d8'),
+  leaf: hex('#6e9a5e'), leaf2: hex('#86ad6b'), fir: hex('#5e8a68'),
+  roof: hex('#d98c9c'), wall: hex('#f6e8cf'), stone: hex('#cbbba6'), door: hex('#6b4f7a'),
+  water: hex('#7fb4b8'), lily: hex('#7fae73'), pink: hex('#ef9fb8'), timber: hex('#a07a55'), plank: hex('#b58c63'),
+  lantern: hex('#ffd68a'), window: hex('#ffc982'), brass: hex('#c9a45c'), brick: hex('#c08a74'), apple: hex('#cf6f78'),
+  reed: hex('#9aa86a'), cattail: hex('#7a5a3e'),
+  flowers: [hex('#cf6f78'), hex('#e8bd77'), hex('#a99bc9'), hex('#fff3df'), hex('#f0bccb')],
+};
+
+// ---------- the planet ----------
+export function buildPlanet() {
+  const t = (1 + Math.sqrt(5)) / 2;
+  let verts = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(v.norm);
+  let faces = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+  for (let k = 0; k < 5; k++) {
+    const cache = new Map(), next = [];
+    const mid = (a, b) => { const key = a < b ? a + '_' + b : b + '_' + a; if (!cache.has(key)) { cache.set(key, verts.length); verts.push(v.norm(v.mul(v.add(verts[a], verts[b]), 0.5))); } return cache.get(key); };
+    for (const [a, b, c] of faces) { const ab = mid(a, b), bc = mid(b, c), ca = mid(c, a); next.push([a, ab, ca], [b, bc, ab], [c, ca, bc], [ab, bc, ca]); }
+    faces = next;
+  }
+  const mb = new MeshBuilder();
+  for (const p of verts) {
+    const pd = pathDistance(p);
+    const n1 = 0.5 + 0.5 * Math.sin(p[0] * 3.1 + p[1] * 1.7) * Math.cos(p[2] * 2.6 - p[0] * 1.3);
+    let c = mix(P.moss, P.grass2, n1 * 0.8 + 0.1);
+    if (pd < 0.6) c = mix(P.path, c, Math.max(0, (pd - 0.38) / 0.22));
+    mb.vertex(v.mul(p, RADIUS), p, c);
+  }
+  for (const [a, b, c] of faces) mb.tri(a, b, c);
+  return mb.finish();
+}
+
+// a disc that follows the planet's curve (the pond), lifted slightly above the ground
+function cap(mb, centre, radius, lift, color, rings = 6, seg = 28) {
+  const fr = frameAt(centre, 0), start = mb.count;
+  for (let i = 0; i <= rings; i++) for (let s = 0; s < (i ? seg : 1); s++) {
+    const rr = radius * i / rings, a = s / seg * Math.PI * 2;
+    const n = v.norm(v.add(v.mul(centre, RADIUS), v.add(v.mul(fr.r, Math.cos(a) * rr), v.mul(fr.f, Math.sin(a) * rr))));
+    const edge = i / rings;
+    mb.vertex(v.mul(n, RADIUS + lift), n, typeof color === 'function' ? color(edge) : color);
+  }
+  for (let s = 0; s < seg; s++) mb.tri(start, start + 1 + (s + 1) % seg, start + 1 + s);
+  for (let i = 1; i < rings; i++) for (let s = 0; s < seg; s++) {
+    const a = start + 1 + (i - 1) * seg + s, b = start + 1 + (i - 1) * seg + (s + 1) % seg, c = a + seg, d = b + seg;
+    mb.tri(a, b, c); mb.tri(b, d, c);
+  }
+}
+
+// ---------- the dock, in its own frame (x right, z toward the bench, -z out over the pond) ----------
+export const DOCK = (() => {
+  const fr = frameAt(PLACES.dock, Math.PI / 2);
+  const at = (x, z) => v.norm(place(fr, x, 0, z));
+  return {
+    frame: fr,
+    at,
+    pond: { centre: at(0, -1.9), radius: 2.35 },
+    // the bench faces the pond (-z). Seats are where a sitter's feet stand (the Sit clip moves the
+    // body 0.22 m back onto the seat). The Angler starts in the middle and shifts to the dry end.
+    bench: { x: -0.85, z: 1.3, halfWidth: 0.98, seatHeight: 0.3 },
+    seats: { anglerStart: [-0.95, 1.08], anglerEnd: [-1.55, 1.08], hatchling: [-0.85, 1.3], player: [-0.15, 1.08] },
+    lily: [0.15, -0.95],        // the pink lily the frog uses, just off the jetty
+    float: [-1.5, -1.45],       // where the Angler's float rests
+    lookSpot: [0.82, -0.9],     // on the jetty, beside the lily
+    jetty: { x: 0.95, from: 0.95, to: -1.53, halfWidth: 0.42 },
+    lantern: [1.55, 1.15, 2.0], // x, z, height of the lantern globe
+  };
+})();
+export const dockPoint = (x, z) => DOCK.at(x, z);
+export const COTTAGE_DOOR = (() => { const fr = frameAt(PLACES.cottage, 0); return v.norm(place(fr, 0, 0, 2.6)); })();
+export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
+
+export const OBSTACLES = [];  // [unit point, radius in metres, camera height limit, is water]
+// The jetty is a walkway over the water: on it, the pond does not push the walker back to shore.
+export function onWalkway(n) {
+  const fr = DOCK.frame, d = v.sub(v.mul(n, RADIUS), fr.o), x = v.dot(d, fr.r), z = v.dot(d, fr.f), J = DOCK.jetty;
+  return Math.abs(x - J.x) < J.halfWidth - 0.12 && z < J.from + 0.25 && z > J.to + 0.12 && v.dot(n, fr.u) > 0.9;
+}
+export const DECOR_COUNTS = {};
+
+// The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
+// toward dusk) and water (the pond, drawn with a soft sheen).
+export function buildDecor() {
+  const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
+  OBSTACLES.length = 0;
+
+  // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
+  // three round windows (which glow), a chimney, and the pair's star on the door
+  {
+    const fr = COTTAGE_FRAME;
+    lathe(mb, fr, [[1.72, -0.3], [1.72, 0.32], [1.62, 0.4]], P.stone, 36);
+    lathe(mb, fr, [[1.6, 0.38], [1.6, 2.5]], P.wall, 36);
+    lathe(mb, fr, [[1.55, 2.46], [2.1, 2.3], [1.85, 2.72], [1.45, 3.3], [1.0, 3.95], [0.55, 4.6], [0.22, 5.15], [0.02, 5.45]], P.roof, 36);
+    lathe(mb, fr, [[0.24, 3.4], [0.24, 4.75], [0.3, 4.8], [0.3, 4.95], [0.001, 4.95]], P.brick, 12, [0.75, 0, -0.55]);
+    box(mb, fr, [0, 1.3, 1.56], [0.52, 0.98, 0.1], P.timber);
+    box(mb, fr, [0, 1.26, 1.6], [0.43, 0.9, 0.1], P.door);
+    box(mb, fr, [0, 0.12, 1.95], [0.6, 0.1, 0.32], P.stone);
+    ball(mb, fr, 0.28, 1.25, 1.72, 0.05, P.brass, 8);
+    // two little stars on the door, in two colours: the pair's emblem, kept simple for now
+    for (const [x, y, c] of [[-0.1, 1.75, hex('#e8bd77')], [0.1, 1.62, hex('#a99bc9')]]) ellipsoid(mb, fr, [x, y, 1.71], [0.06, 0.06, 0.015], c, 10);
+    box(mb, fr, [0.72, 2.0, 1.55], [0.05, 0.05, 0.22], P.timber);
+    ball(glow, fr, 0.72, 1.82, 1.74, 0.13, P.lantern, 12);
+    for (const hd of [1.05, -1.05, 2.4]) {
+      const fw = { o: fr.o, u: fr.u, f: rotate(fr.f, fr.u, hd), r: null }; fw.r = v.cross(fw.u, fw.f);
+      lathe(mb, fw, [[0.36, 0], [0.36, 0.16], [0.001, 0.16]], P.timber, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
+      lathe(glow, fw, [[0.27, 0], [0.27, 0.2], [0.001, 0.2]], P.window, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
+    }
+    // pots beside the door
+    for (const x of [-0.85, 0.85]) {
+      lathe(mb, fr, [[0.001, 0], [0.16, 0], [0.2, 0.26], [0.18, 0.28], [0.001, 0.24]], P.brick, 12, [x, 0, 1.95]);
+      ball(mb, fr, x, 0.38, 1.95, 0.17, P.leaf2, 10);
+      for (let k = 0; k < 4; k++) ball(mb, fr, x + (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, 1.95 + (rand() - 0.5) * 0.2, 0.045, P.flowers[k % 5], 8);
+    }
+    OBSTACLES.push([PLACES.cottage, 2.0, 5.6]);
+  }
+
+  // the dock: a round pond, a plank jetty, a long bench, reeds, lily pads and one pink lily.
+  // Each piece stands on its own patch of ground (groundFrame): over two metres the planet curves
+  // away by about 20 cm, so a flat layout would leave the jetty's far end floating.
+  {
+    const D = DOCK, fr = D.frame, gf = (x, z, h = 0) => groundFrame(fr, x, z, h);
+    cap(water, D.pond.centre, D.pond.radius, 0.03, e => mix(hex('#6aa3ab'), hex('#9ccac7'), e * e), 8, 48);
+    const fp = frameAt(D.pond.centre, 0);
+    const jetty = D.at(D.jetty.x, -0.2);
+    for (let i = 0; i < 44; i++) {
+      const a = i / 44 * Math.PI * 2, sp = v.norm(place(fp, Math.cos(a) * 2.4, 0, Math.sin(a) * 2.4));
+      if (dist(sp, jetty) < 0.75) continue;
+      ball(mb, frameAt(sp, 0), 0, 0.02, 0, 0.1 + rand() * 0.06, mix(P.stone, P.moss, rand() * 0.3), 10);
+    }
+    for (const [x, z] of [[-1.1, -0.2], [-0.55, 0.55], [0.45, -2.6], [-1.75, -1.4], [-0.3, -2.9]]) cap(mb, D.at(x, z), 0.22, 0.05, P.lily, 2, 14);
+    {
+      const lp = D.at(D.lily[0], D.lily[1]);
+      cap(mb, lp, 0.3, 0.05, hex('#8cba7c'), 2, 16);
+      const g = frameAt(lp, 0.7);
+      for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; ellipsoid(mb, g, [Math.cos(a) * 0.08 - 0.16, 0.1, Math.sin(a) * 0.08 + 0.08], [0.06, 0.03, 0.035], P.pink, 8, [[0, 1, 0], -a]); }
+      ball(mb, g, -0.16, 0.13, 0.08, 0.04, hex('#ffe3a0'), 8);
+    }
+    // jetty: planks on posts reaching over the water, each plank on its own patch of curve
+    const J = D.jetty, planks = 9;
+    for (let k = 0; k < planks; k++) {
+      const z = J.from - k * (J.from - J.to) / (planks - 1);
+      box(mb, gf(J.x, z), [0, 0.15, 0], [J.halfWidth, 0.04, 0.145], k % 2 ? P.plank : mix(P.plank, P.timber, 0.4));
+    }
+    for (const [x, z] of [[J.x - 0.37, J.to], [J.x + 0.37, J.to], [J.x - 0.37, J.to + 1.1], [J.x + 0.37, J.to + 1.1], [J.x - 0.37, J.from - 0.4], [J.x + 0.37, J.from - 0.4]]) lathe(mb, gf(x, z), [[0.06, -0.25], [0.06, 0.3], [0.001, 0.3]], P.timber, 8);
+    // the bench: a seat, a back rail and legs
+    const B = D.bench, bf = gf(B.x, B.z);
+    box(mb, bf, [0, B.seatHeight - 0.03, 0], [B.halfWidth, 0.04, 0.2], P.timber);
+    box(mb, bf, [0, B.seatHeight + 0.3, 0.22], [B.halfWidth, 0.11, 0.035], mix(P.timber, P.plank, 0.5));
+    for (const x of [-B.halfWidth + 0.08, 0, B.halfWidth - 0.08]) box(mb, bf, [x, B.seatHeight / 2 - 0.05, 0], [0.04, B.seatHeight / 2 + 0.02, 0.16], P.timber);
+    for (const x of [-B.halfWidth + 0.08, B.halfWidth - 0.08]) box(mb, bf, [x, B.seatHeight + 0.15, 0.22], [0.035, 0.18, 0.03], P.timber);
+    // a tackle tin at the dry end
+    box(mb, gf(B.x - B.halfWidth - 0.22, B.z - 0.05), [0, 0.08, 0], [0.13, 0.08, 0.09], hex('#87bdbd'));
+    // lantern post at the land end of the jetty: the light that draws the player over the rise
+    const [lx, lz, lh] = D.lantern, lf = gf(lx, lz);
+    lathe(mb, lf, [[0.07, 0], [0.055, lh - 0.12], [0.001, lh - 0.12]], P.timber, 8);
+    box(mb, lf, [-0.12, lh + 0.02, 0], [0.15, 0.025, 0.025], P.timber);
+    tube(mb, lf, [[-0.24, lh + 0.02, 0], [-0.24, lh - 0.04, 0]], 0.01, P.brass, 4);
+    lathe(mb, lf, [[0.001, 0.08], [0.11, 0.09], [0.03, 0.15], [0.001, 0.15]], P.brass, 10, [-0.24, lh - 0.12, 0]);
+    ball(glow, lf, -0.24, lh - 0.12, 0, 0.13, P.lantern, 14);
+    // reeds and cattails round the far side of the pond
+    for (let k = 0; k < 16; k++) {
+      const a = -Math.PI / 2 + (rand() - 0.5) * Math.PI * 1.5, r = 2.25 + rand() * 0.35;
+      const g = frameAt(D.at(Math.cos(a) * r, -1.9 + Math.sin(a) * r), rand() * 6);
+      for (let s = 0; s < 4; s++) {
+        const h = 0.55 + rand() * 0.55, lean = (rand() - 0.5) * 0.25, x = (rand() - 0.5) * 0.25, z = (rand() - 0.5) * 0.25;
+        tube(mb, g, [[x, 0, z], [x + lean * 0.4, h * 0.5, z], [x + lean, h, z]], t => 0.014 * (1 - t * 0.6), P.reed, 4);
+        if (s === 0) ellipsoid(mb, g, [x + lean, h - 0.05, z], [0.03, 0.09, 0.03], P.cattail, 6);
+      }
+    }
+    // a lantern willow leaning over the far bank
+    {
+      const g = gf(-2.3, -4.2, 0.4);
+      lathe(mb, g, [[0.2, -0.1], [0.15, 1.3], [0.1, 1.9]], P.trunk, 10);
+      ball(mb, g, 0, 2.2, 0, 0.95, hex('#a493c8'), 18);
+      // drooping fronds hang round the crown like a curtain
+      for (let k = 0; k < 14; k++) {
+        const a = k / 14 * Math.PI * 2 + rand() * 0.2, r = 0.82 + rand() * 0.1, len = 0.42 + rand() * 0.18;
+        ellipsoid(mb, g, [Math.cos(a) * r, 1.75 - len * 0.6, Math.sin(a) * r], [0.13, len, 0.1], mix(hex('#b4a3d6'), hex('#9d8cc4'), rand()), 10, [[0, 1, 0], -a]);
+      }
+      OBSTACLES.push([v.norm(g.o), 0.35]);
+    }
+    OBSTACLES.push([D.pond.centre, 2.25, 0, true]); // water: the jetty walkway crosses it
+    for (const x of [-0.55, 0.55]) OBSTACLES.push([D.at(B.x + x, B.z + 0.12), 0.36]);
+    OBSTACLES.push([D.at(lx, lz), 0.1]);
+  }
+
+  // stargazing hill: a brass telescope on a tripod, and a folded blanket
+  {
+    const fr = frameAt(PLACES.hill, 0.6);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; lathe(mb, fr, [[0.035, 0], [0.03, 1.15]], P.timber, 8, [Math.cos(a) * 0.28, 0, Math.sin(a) * 0.28]); }
+    lathe(mb, fr, [[0.001, -0.65], [0.1, -0.65], [0.13, 0.6], [0.15, 0.62], [0.15, 0.68], [0.001, 0.68]], P.brass, 18, [0, 1.2, 0], [[1, 0, 0], -0.9]);
+    box(mb, fr, [0.9, 0.04, 0.6], [0.55, 0.05, 0.45], P.lavender);
+    OBSTACLES.push([PLACES.hill, 0.5]);
+  }
+
+  const roundTree = (fr, s, color, fruit) => {
+    lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
+    ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, color, 18);
+    ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(color, P.cream, 0.06), 14);
+    ball(mb, fr, -0.5 * s, 1.95 * s, -0.35 * s, 0.72 * s, mix(color, P.moss, 0.12), 14);
+    if (fruit) for (let k = 0; k < 9; k++) {
+      const a = rand() * 6.28, y = 1.6 + rand() * 1.0;
+      ball(mb, fr, Math.cos(a) * 0.98 * s, y * s, Math.sin(a) * 0.98 * s, 0.09, P.apple, 8);
+    }
+  };
+  const spire = (fr, s, color) => {
+    lathe(mb, fr, [[0.15 * s, -0.1], [0.11 * s, 0.8 * s]], P.trunk, 10);
+    const prof = Array.from({ length: 15 }, (_, i) => { const t = i / 14; return [Math.max(0.001, 0.9 * s * (1 - t ** 1.7) ** 0.75 * Math.min(1, t / 0.12) ** 0.5), 0.55 * s + t * 3.1 * s]; });
+    lathe(mb, fr, prof, color, 20);
+  };
+
+  // orchard: four apple trees in two rows, with a basket
+  {
+    const fr = frameAt(PLACES.orchard, 0.3);
+    for (const [x, z] of [[-1.8, -1.5], [1.8, -1.5], [-1.8, 1.5], [1.8, 1.5]]) {
+      roundTree(frameAt(v.norm(place(fr, x, 0, z)), rand() * 6.28), 0.85, P.leaf2, true);
+      OBSTACLES.push([v.norm(place(fr, x, 0, z)), 0.35]);
+    }
+    lathe(mb, fr, [[0.001, 0], [0.3, 0], [0.38, 0.32], [0.34, 0.32], [0.001, 0.08]], P.timber, 16, [0, 0, 2.6]);
+    for (let k = 0; k < 4; k++) ball(mb, fr, (rand() - 0.5) * 0.3, 0.3, 2.6 + (rand() - 0.5) * 0.3, 0.09, P.apple, 8);
+  }
+
+  // woodland groves, kept off the paths and away from the places
+  const randomPoint = () => { const z = rand() * 2 - 1, a = rand() * Math.PI * 2, r = Math.sqrt(1 - z * z); return [r * Math.cos(a), z, r * Math.sin(a)]; };
+  const grove = p => Math.sin(p[0] * 2.3 + 1.1) * Math.cos(p[1] * 2.1 - p[2] * 1.7);
+  const trees = [], bushSpots = [];
+  let guard = 0;
+  while (trees.length < 34 && guard++ < 20000) {
+    const p = randomPoint();
+    if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
+    if (trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
+    const fr = frameAt(p, rand() * 6.28), kind = rand(), s = 0.85 + rand() * 0.35;
+    if (kind < 0.45) roundTree(fr, s, mix(P.leaf, P.leaf2, rand()), false);
+    else if (kind < 0.7) roundTree(fr, s * 0.9, mix(P.blossom, P.cream, rand() * 0.3), false);
+    else spire(fr, s, rand() < 0.5 ? P.lavender : P.fir);
+    trees.push(p);
+    OBSTACLES.push([p, 0.35 * s]);
+  }
+  guard = 0;
+  while (bushSpots.length < 46 && guard++ < 20000) {
+    const p = randomPoint();
+    if (pathDistance(p) < 1.0 || placeDistance(p) < 2.6 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.6)) continue;
+    const fr = frameAt(p, rand() * 6.28), c = mix(P.moss, P.leaf2, rand());
+    ball(mb, fr, 0, 0.3, 0, 0.36, c, 14);
+    ball(mb, fr, 0.33, 0.22, 0.1, 0.26, mix(c, P.grass2, 0.3), 12);
+    bushSpots.push(p);
+  }
+  let patches = 0; guard = 0;
+  while (patches < 26 && guard++ < 20000) {
+    const p = randomPoint(), pd = pathDistance(p);
+    if (pd < 0.7 || pd > 1.3 || placeDistance(p) < 2.4 || OBSTACLES.some(([q, r]) => dist(p, q) < r + 0.3)) continue;
+    const fr = frameAt(p, rand() * 6.28), col = P.flowers[(rand() * P.flowers.length) | 0];
+    for (let k = 0; k < 6; k++) {
+      const x = (rand() - 0.5) * 0.7, z = (rand() - 0.5) * 0.7, h = 0.22 + rand() * 0.12;
+      lathe(mb, fr, [[0.012, 0], [0.01, h]], P.moss, 4, [x, 0, z]);
+      ball(mb, fr, x, h + 0.03, z, 0.055, col, 8);
+    }
+    patches++;
+  }
+  DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
+  return { lit: mb.finish(), glow: glow.finish(), water: water.finish() };
+}
+
+export { place, dirOf, subFrame, disc };

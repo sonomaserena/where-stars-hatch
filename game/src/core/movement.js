@@ -1,0 +1,68 @@
+// Walking on a sphere, the follow camera and tap picking. Engine-independent.
+import { v, rotate, tangent, signedAngle } from './math.js';
+import { RADIUS, OBSTACLES, onWalkway, dist } from './world.js';
+
+// a walker is a unit surface point n and a facing tangent f
+export const walker = (n, f) => ({ n: v.norm(n), f: tangent(f, v.norm(n)) });
+
+// move along the surface by a tangent direction d (unit) for a distance in metres
+export function walk(w, d, metres) {
+  const axis = v.norm(v.cross(w.n, d)), ang = metres / RADIUS;
+  let n = v.norm(rotate(w.n, axis, ang));
+  const wasOnWalkway = onWalkway(w.n), nowOnWalkway = onWalkway(n);
+  for (const [q, r, , water] of OBSTACLES) {
+    const sep = dist(n, q), min = r + 0.3;
+    if (sep >= min) continue;
+    if (water) {
+      if (nowOnWalkway) continue;
+      if (wasOnWalkway) { n = w.n; continue; } // stepping off the side of the jetty: stay put
+    }
+    const away = tangent(v.sub(n, q), q);
+    n = v.norm(rotate(q, v.norm(v.cross(q, away)), min / RADIUS));
+  }
+  w.f = tangent(rotate(w.f, axis, ang), n);
+  w.n = n;
+}
+export function turnToward(w, d, maxAngle) {
+  const target = tangent(d, w.n), ang = signedAngle(w.f, target, w.n);
+  w.f = tangent(rotate(w.f, w.n, Math.max(-maxAngle, Math.min(maxAngle, ang))), w.n);
+  return Math.abs(ang);
+}
+// heading from a walker toward a surface point
+export const toward = (w, p) => tangent(v.sub(p, w.n), w.n);
+
+// The camera keeps its own heading on the tangent plane, carried along as the player walks.
+// It never enters the cottage: it swings round it, nearest side first.
+export function cameraPose(w, cam) {
+  const h = tangent(cam.heading, w.n);
+  const tgt = v.add(v.mul(w.n, RADIUS + cam.lift), cam.shift || [0, 0, 0]);
+  const back = v.mul(h, -Math.cos(cam.pitch)), up = v.mul(w.n, Math.sin(cam.pitch));
+  let pos = v.add(tgt, v.mul(v.add(back, up), cam.distance));
+  const blocked = p => { const n = v.norm(p), ht = v.len(p) - RADIUS; return OBSTACLES.some(([q, r, top]) => top && ht < top && dist(n, q) < r + 0.4); };
+  for (let i = 1; i <= 12 && blocked(pos); i++) {
+    const a = Math.ceil(i / 2) * 0.26 * (i % 2 ? 1 : -1);
+    const hb = v.mul(rotate(h, w.n, a), -Math.cos(cam.pitch));
+    pos = v.add(tgt, v.mul(v.add(hb, up), cam.distance));
+  }
+  return { pos, target: tgt, up: w.n };
+}
+
+// A ray from the camera through a screen point (x, y in 0..1 from the top left), for picking.
+export function screenRay(pose, fovDeg, aspect, x, y) {
+  const f = v.norm(v.sub(pose.target, pose.pos)), r = v.norm(v.cross(f, pose.up)), u = v.cross(r, f);
+  const t = Math.tan(fovDeg * Math.PI / 360);
+  const d = v.norm(v.add(f, v.add(v.mul(r, (x * 2 - 1) * t * aspect), v.mul(u, (1 - y * 2) * t))));
+  return { o: pose.pos, d };
+}
+// nearest target sphere hit by the ray, with a little forgiveness for fingers
+export function pick(ray, targets, slack = 0.12) {
+  let best = null, bt = Infinity;
+  for (const t of targets) {
+    const oc = v.sub(t.centre, ray.o), along = v.dot(oc, ray.d);
+    if (along <= 0) continue;
+    const miss = Math.sqrt(Math.max(0, v.dot(oc, oc) - along * along));
+    const r = t.radius + slack * along / 4;
+    if (miss <= r && along < bt) { bt = along; best = t; }
+  }
+  return best;
+}
