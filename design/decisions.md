@@ -69,3 +69,12 @@ None of this authorizes reusing the prototype's code or assets. It sets directio
 ## D-013 · Start building the game
 
 **December 5, 2026. Founder direction.** Feasibility is closed and development starts now: build the foundational playable slice in PlayCanvas, one small complete loop of the game, made to keep and grow. The roadmap's separate architecture and standards steps fold into the build; decide them as the work needs and record only what matters. No more experiment rounds unless a real blocker calls for one. The game stays private; release to players, spending and public deployment each still need the founder's go.
+
+## D-014 · PlayCanvas as the production engine, browser first
+
+**December 5, 2026. Founder decision.** PlayCanvas is the production engine, not only the prototype engine. The game targets the browser first, tested on the founder's iPhone through the private page, and an App Store app is the later route, by packaging the browser game as a complete, offline-capable app. Apple's acceptance is not guaranteed. Native engines (Godot, Unity) were never ruled out on merit: they need Mac and Apple build infrastructure this project doesn't have, and the web loop already works.
+
+Two rules apply from the first build, so the Astral Bloom mistake of being locked into one engine can't repeat:
+
+- **Engine-independent core.** Game logic and content (residents, schedules, dialogue, astrology, progression, saves) live in plain code and data with no PlayCanvas imports. PlayCanvas only draws, animates and plays sound, behind a thin layer. Changing engines would mean rewriting that layer, not the game.
+- **Robust saves from day one.** Versioned saves, written safely so a failed write can't corrupt the last good one, with export and import so a player can keep a copy. iPhone browsers can clear data from sites that haven't been used in a while; saves must survive that through export and, later, the packaged app.
