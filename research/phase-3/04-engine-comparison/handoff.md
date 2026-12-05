@@ -14,6 +14,8 @@
 
 ## Next task
 
+The founder didn't see the four feel questions for P3-04C. They were asked in chat on December 5. Add any answers to P3-04C as founder observations. In any later test page, put the questions on the results card, and repeat them in the message announcing the test.
+
 Nothing in the engine comparison is queued. Wait for the founder. When they say go on the jog cycle, follow [P3-04B](P3-04B-jog-assignment.md). The busy test suggests the doll's weight, not the engine, is what keeps three dolls well under 60 fps. If the founder later authorizes slimming (issue #7), the Busy planet variant is the ready-made before-and-after measure.
 
 ## The doll files

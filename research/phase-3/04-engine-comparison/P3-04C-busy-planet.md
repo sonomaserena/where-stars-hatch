@@ -59,7 +59,7 @@ The founder ran build `planet-0e9d43c690` (artifact version `1796412686-928d`) i
 
 "Page open to first picture" (16.5 s for PlayCanvas, 8.2 s for Babylon.js) includes time on the menu, as in P3-04A, so it isn't a loading measurement. The two engines count draw calls differently, so those figures are not comparable with each other.
 
-**Founder report (founder-confirmed).** "Done", with the four screenshots. The founder gave no answers to the four questions about feel, so there are no founder observations of smoothness, liveliness, pop-in or warmth for this run. The battery went from 70% to 68% across the two runs.
+**Founder report (founder-confirmed).** "Done", with the four screenshots. The four questions about feel were not answered at the time. The founder didn't see them: they sit on the menu below the engine buttons, so on a phone the test starts before they come into view, and the message announcing the test didn't repeat them. They were asked in chat afterwards on December 5. Any answers will be added here as founder observations. The battery went from 70% to 68% across the two runs.
 
 **Against the baseline.** The closest baseline is the third P3-04A run: build `planet-83c6eff0e2`, same phone and app, also PlayCanvas first.
 
