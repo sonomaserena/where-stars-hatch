@@ -65,3 +65,7 @@ None of this authorizes reusing the prototype's code or assets. It sets directio
 ## D-012 · The doll is the test character; the next stage builds
 
 **December 5, 2026. Founder direction.** The dressed doll from P3-03H, used in every engine test, is the shared representative character; its half-weight copy is the test doll from now on. The next stage builds the first PlayCanvas prototype slice directly: a one-page plan written alongside the work, not a separate approval round, and the founder tests the result on their iPhone. Production release, spending and public deployment still need their own go-ahead. Records stay lean: no write-up longer than it needs to be.
+
+## D-013 · Start building the game
+
+**December 5, 2026. Founder direction.** Feasibility is closed and development starts now: build the foundational playable slice in PlayCanvas, one small complete loop of the game, made to keep and grow. The roadmap's separate architecture and standards steps fold into the build; decide them as the work needs and record only what matters. No more experiment rounds unless a real blocker calls for one. The game stays private; release to players, spending and public deployment each still need the founder's go.
