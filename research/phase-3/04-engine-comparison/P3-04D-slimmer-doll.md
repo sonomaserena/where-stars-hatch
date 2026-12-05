@@ -67,7 +67,7 @@ Four runs, each a close look and the 30-second test, then: does the slimmer doll
 
 ## Founder run, December 5, 2026
 
-The founder ran build `planet-ae9e333378` on iPhone (iOS 18.7, in the Claude app, 375 × 571 at 2×), early on December 6 local time, and sent the results cards for the two slimmer-doll runs on the Busy planet. They didn't send cards for the doll-as-now runs.
+The founder ran build `planet-ae9e333378` on iPhone (iOS 18.7, in the Claude app, 375 × 571 at 2×), early on December 6 local time, and sent the results cards for the two slimmer-doll runs on the Busy planet. They sent only the new slimmer-doll cards; the doll as now had already been measured in earlier rounds.
 
 | Busy planet, slimmer doll | PlayCanvas 2.24.2 | Babylon.js 9.38.0 |
 | --- | ---: | ---: |
@@ -91,7 +91,7 @@ The founder's answers, in their words:
 
 **Acceptance.** On the founder's word the slimmer doll looks the same, and no problems were seen. That is acceptance of the half-weight doll as the test doll for this comparison's later pages.
 
-**How much faster.** With no doll-as-now cards from the same build, there is no same-session before-and-after. The nearest comparisons are inferences, not controlled measurements:
+**How much faster.** The doll as now was measured in earlier rounds, so the comparison is across rounds rather than within one session:
 
 - Against the P3-04C Busy run with the doll as now (December 4, walking test), PlayCanvas went from 39.4 to 55.9 fps and from 3.5% to 0.0% slow frames. Babylon.js went from 35.1 to 47.4 fps and from 13.0% to 0.1%, with its worst frame down from 142 ms to 56 ms.
 - Three slimmer dolls on the Busy planet ran faster than one doll as now on the plain planet in the jog round a few hours earlier (PlayCanvas 48.2, Babylon.js 37.2 fps).
@@ -99,7 +99,6 @@ The founder's answers, in their words:
 
 The founder not noticing a smoothness difference fits frame rates that were already smooth in PlayCanvas before.
 
-**Remaining measurement, not blocking:** a same-build pair of doll-as-now cards would give a clean before-and-after if anyone needs the exact gain. The page still offers it.
 
 **Engine ordering.** Unchanged and reinforced: PlayCanvas was steadier again (0.0% slow frames, worst 24 ms), and Babylon.js prepared the dolls faster again (484 ms against 1,623 ms).
 

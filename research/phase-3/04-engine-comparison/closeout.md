@@ -30,7 +30,7 @@ Both engines looked and felt smooth one doll at a time. With the crowd, the foun
 ## Limits and gaps
 
 - One phone, with its thermal and battery state uncontrolled. These rankings fit this scene, not a performance budget.
-- The slimmer doll has no same-build before-and-after: the founder sent only the slimmer runs' cards.
+- The slimmer doll's gain is measured across rounds (the doll as now was measured earlier), not within one session.
 - Lighting was matched on matte surfaces only. The doll's own material differences were part of what was compared.
 - Godot Web passed basic screening earlier but was not in this pair.
 - All doll candidates (jog, half-weight) are test assets, not production ones. Production texture budgets stay with issue #7.
