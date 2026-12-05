@@ -1,6 +1,6 @@
 # P3-04B — The jog: authoring record
 
-**Status:** authored, exported and published for the founder's iPhone check on December 5, 2026. Awaiting the founder's word on the pace. The founder said "Go" on December 5, which authorized the [assignment](P3-04B-jog-assignment.md) as written.
+**Status:** accepted by the founder on December 5, 2026, after an iPhone run in each engine: pace about right, feet planted, walk–jog change smooth, nothing odd. The founder said "Go" on December 5, which authorized the [assignment](P3-04B-jog-assignment.md) as written.
 **Branch:** `claude/hopeful-hamilton-7ljqh5`. Tools: Blender 4.3.2 (build hash `32f5fdce0a0a`) with its embedded Python 3.11.9, and standalone Python 3.13.18 for the GLB work.
 
 ## What was made
@@ -66,9 +66,40 @@ Both engines get the jog the same way, from the shared harness:
 
 Jog a lap in each engine with the stick held all the way, then play with walking and jogging, and say: does the pace feel right; do his feet look planted; did the change between walk and jog look smooth; anything else odd.
 
+## Founder run, December 5, 2026
+
+The founder ran build `planet-784ff7c7e3` on iPhone (iOS 18.7, in the Claude app, 375 × 571 at 2×), PlayCanvas first, one doll each, and sent screenshots of both results cards.
+
+| | PlayCanvas 2.24.2 | Babylon.js 9.38.0 |
+| --- | ---: | ---: |
+| 30-second test, average | 48.2 fps | 37.2 fps |
+| Typical frame | 21.0 ms | 24.0 ms |
+| Slowest 5% | 26.0 ms | 35.0 ms |
+| Worst frame | 62 ms | 990 ms |
+| Frames slower than 30 fps | 0.1% | 6.1% |
+| Draw calls per frame | 9 | 16 |
+| Doll prepared in engine | 1,551 ms | 803 ms |
+| Page open to first picture | 12,171 ms | 14,135 ms |
+| Jogging | 43 s, 84 m (1.9 m/s) | 15 s, 30 m (2.0 m/s) |
+| Walking | 8 s, 4 m (0.5 m/s) | 0 s |
+| Errors | none | none |
+
+The founder's answers, in their words:
+
+1. Pace: "About right".
+2. Feet: "Planted".
+3. Walk–jog change: "Yes" (smooth).
+4. Anything else: "No, looks good."
+
+This is founder acceptance of the jog for this test scope. Observations, not further claims:
+
+- The jog speeds on the cards (1.9–2.0 m/s) match the design speed. PlayCanvas reads 1.9 because the average includes the quarter-second speed-ups.
+- In Babylon.js the founder did not walk at all, so the walk–jog change was seen in PlayCanvas only. The founder's "smooth" answer covers what they saw.
+- Babylon.js had one 990 ms frame during the timed test. The founder noticed no stutter. Its cause is unmeasured; a one-off hitch like this has not appeared in earlier Babylon.js runs at this size, and nothing else on the card points to it.
+- Both engines ran a little slower than in P3-04A (PlayCanvas 51.5–54.1 fps then, Babylon.js 39.8–47.1). The timed test now jogs instead of walks, so the doll covers more ground in the same 12 s and more of the planet passes the camera. The comparison is therefore not exact. The ordering is unchanged: PlayCanvas steadier, Babylon.js faster to prepare the doll.
+
 ## Limits and what's next
 
 - The candidate is a test file for this comparison. It is not accepted as a production asset, and the frozen doll stays the reference.
 - No spending, no Meshy, no new services were used.
-- If the founder finds the pace off, the cheap adjustment is in the page (the jog's playback rate and ground speed together), not a new authoring pass. A different gait character would be a new assignment.
 - The hem clash at peak knee lift belongs with the garment fit, outside this assignment.
