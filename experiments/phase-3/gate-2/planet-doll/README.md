@@ -33,6 +33,10 @@ The menu offers both engines in two variants. The page passes the choice to the 
 - **Matched choices.** The copies receive shadows but cast none, in both engines. They use each engine's normal culling.
 - **Results card.** It names the variant and gives the triangle count of the scene, worked out from the shared geometry and the doll file.
 
+## Walk pace
+
+The walk clip plays at `WALK_RATE` times the stick's push, with a floor of half, and its pace follows the stick for the whole walk (`setRate` in each adapter). Until December 5 the pace was fixed when walking began, so a gentle first push left the legs at half pace. See P3-04C.
+
 The doll is loaded from the same bytes in both. The Walk clip's root travel is zeroed in a working copy, again identically in both, so the code moves the doll.
 
 ## Engine-specific adapters

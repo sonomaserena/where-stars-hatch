@@ -144,7 +144,13 @@ export async function run(createAdapter) {
   const input = { x: 0, y: 0 }, keys = new Set();
   const frames = []; let test = null, firstFrame = true, fpsAcc = [], fpsShown = 0;
 
-  function setClip(name, rate = 1) { if (clip === name) return; clip = name; A.play(name, rate); }
+  // The walk clip's pace follows the stick for the whole walk. (Before December 5 it was fixed at the
+  // moment walking began, so a gentle first push left the legs at half pace while the doll moved faster.)
+  let clipRate = 1;
+  function setClip(name, rate = 1) {
+    if (clip === name) { if (Math.abs(rate - clipRate) > 0.05) { clipRate = rate; A.setRate(rate); } return; }
+    clip = name; clipRate = rate; A.play(name, rate);
+  }
   setClip('Idle');
 
   function setView(name) {
@@ -312,5 +318,5 @@ export async function run(createAdapter) {
 
   A.start(step);
   status.textContent = 'Ready';
-  window.__planetTest = { variant: VARIANT, sceneTris, wanderers, T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
+  window.__planetTest = { clipRate: () => clipRate, variant: VARIANT, sceneTris, wanderers, T, frames, stats: () => A.stats(), startTest, setView, wave, input, showResults, lastTest: () => lastTest, w, cam };
 }

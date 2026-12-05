@@ -1,6 +1,6 @@
 # P3-04C — Busy planet stress test: Babylon.js and PlayCanvas
 
-**Status:** complete. The founder ran Busy planet in both engines on iPhone on December 4, 2026, PlayCanvas first, and reported "Done". Both engines ran with no errors. The instruments and the founder disagree. By measurement PlayCanvas was smoother again, with more frames and far fewer slow ones. To the founder's eye, Babylon.js felt smoother with the crowd about. Babylon.js prepared the dolls faster again. No engine is selected, and Gate 2 stays open.
+**Status:** complete. The founder ran Busy planet in both engines on iPhone on December 4, 2026, PlayCanvas first, and reported "Done". Both engines ran with no errors. By measurement PlayCanvas was smoother again, with more frames and far fewer slow ones. Asked afterwards, the founder first named Babylon.js as smoother, then clarified that they weren't sure: walking simply felt easier in it. The engines move the doll at the same speed. A shared defect, fixed on December 5, could make walking look slow on one run and not another. Babylon.js prepared the dolls faster again. PlayCanvas stays the lead candidate. No engine is selected, and Gate 2 stays open.
 **Authority:** the founder's assignment of December 4, 2026 ("do P3-04C, the busy-planet stress test"), within the [D-005](../../../design/decisions.md) authorization for private comparative prototypes. No spending, infrastructure or engine selection.
 **Baseline:** [P3-04A](P3-04A-planet-doll.md), accepted. The jog cycle, [P3-04B](P3-04B-jog-assignment.md), stays on hold.
 
@@ -31,7 +31,8 @@ The source is in [experiments/phase-3/gate-2/planet-doll](../../../experiments/p
 
 Private artifact **Planet doll test**, slug `8315fdc5-e859-4836-b599-aeb4f0ecf52b`, <https://claude.ai/artifact/HBrDxkhA4sDxmf67K1MQCJ>, owner-only.
 
-- Version `1796412686-928d`, build `planet-0e9d43c690`, replacing `1796394870-6fa3` (build `planet-83c6eff0e2`).
+- Version `1796412686-928d`, build `planet-0e9d43c690`, replacing `1796394870-6fa3` (build `planet-83c6eff0e2`). This is the build the founder tested.
+- Version `1796430278-58ff`, build `planet-5509e6be09`, published December 5 with the leg-pace fix only. Page 14,651,636 bytes, SHA-256 `b80cbb2fdebea8cf38e434945b91f7b787a9e3af18bd46d150bd93f974b70632`, confirmed on the server.
 - One self-contained page, 14,651,520 bytes (under the 16 MiB limit), SHA-256 `42ca0e4d4806c276badf63a613d6e00f45b275a76512833aef7eef53830bf3e9`. After publishing, the server listed that size and hash for the live file.
 - Doll: `h-doll-light.glb`, SHA-256 `08640765…a1ace0`, verified before building. All five files in `assets/doll` matched their recorded hashes.
 
@@ -68,11 +69,23 @@ The four questions about feel were not answered at the time. The founder didn't 
 - **Anything stutter, pop in, go blank or reload?** "No".
 - **Did the phone get warm?** "Yes".
 
-**Instruments against the founder's eye.** The cards rank PlayCanvas smoother on every frame measure; the founder found Babylon.js smoother. Both are evidence, and they measure different things. In P3-04A the founder noticed no difference between the engines. The hypotheses below are untested:
+**The founder's clarification (December 5).** "Idk if it was actually smoother but walking was a lot easier it's slower in the Play one." The founder is not sure Babylon.js was smoother. The difference they noticed was in walking: it felt easier in Babylon.js, and slower in PlayCanvas.
 
-- The cards time only the scripted 30-second test. During that test the camera circles the doll and then pulls back to show the whole planet, with all three dolls and both groves in view. The founder's impression comes mostly from walking freely, which the page does not record. Babylon.js's slow frames may cluster in the scripted views.
-- What reads as smoothness may depend on more than frame timing. Babylon.js blends between animation clips differently from PlayCanvas, and the founder may have been responding to motion quality rather than frame delivery.
-- Thermal state is unlikely to explain it. Babylon.js ran second, on a phone the founder reports was warm, and still felt smoother.
+**Walking speed checked against the code.** The two engines move the doll at the same speed:
+
+- Both hand the shared walking code the real time between frames, capped at 0.1 s. Babylon.js's step comes from the page clock in its adapter. PlayCanvas's comes from its application tick (`playcanvas` 2.24.2: the frame time, clamped to `maxDeltaTime` 0.1, times a `timeScale` of 1).
+- At the phone's 35–40 fps the cap never applies, so the doll covers about 1.0 m/s at full stick in both.
+
+An attempt to confirm this with a timed walk in headless Chromium failed. Software rendering ran at 4–7 fps, below the cap, which made the two engines equal for the wrong reason, and a controlled-clock version did not hold page time steady. The equal speed is established by code inspection, not by measurement.
+
+**A shared defect found on the way.** The walk clip's pace was fixed at the moment walking began: 2.8 times the clip's own speed at a full push, and half that for a push of half or less. A thumb that starts gently, as it usually does, left the legs at half pace for the whole walk while the doll moved at full speed. Whether that happened depended on the first touch, not on the engine, so it can make one run look sluggish and the next look normal.
+
+This was fixed on December 5: the clip's pace now follows the stick throughout. In a headless check, both engines and both variants played 1.4 at a gentle push, 2.8 after a full push and 1.0 once stopped, with no errors. The engines' own speed calls (`speedRatio` in Babylon.js, `anim.speed` in PlayCanvas) were checked by code inspection.
+
+**What remains unexplained.** The founder's sense that walking was easier in Babylon.js is not explained by the engines' walking speed. Two hypotheses, both untested:
+
+- The leg-pace defect struck the PlayCanvas run and not the Babylon.js one.
+- PlayCanvas ran first, while the founder was still finding their way through the denser groves, where trees push the doll back.
 
 **Against the baseline.** The closest baseline is the third P3-04A run: build `planet-83c6eff0e2`, same phone and app, also PlayCanvas first.
 
@@ -137,14 +150,14 @@ Then four questions, answered in the founder's own words:
 
 ## Conclusion and next step
 
-**Decision on the research ordering (December 5, 2026).** PlayCanvas no longer counts as the clear lead. Both engines stay in contention as equals:
+**Research ordering.** PlayCanvas stays the lead candidate and Babylon.js the alternate.
 
-- PlayCanvas leads on measured frame delivery, in four of four runs.
-- Babylon.js leads on model preparation in every run, and on the founder's feel under load.
+- PlayCanvas led on measured frame delivery in all four runs, and on steadiness under load.
+- Babylon.js led on model preparation in every run.
 
-The founder's experience is what the game is for, so one clear preference from the founder outweighs a measured margin the founder couldn't feel before. A single run doesn't settle it either way. No engine is selected, and Gate 2 stays open.
+On December 5, after the founder's first answer, this record briefly treated the two engines as equals. The founder's clarification removed the reason: they are not sure Babylon.js was smoother, and the walking difference they noticed does not come from the engines. This remains a research ordering. No engine is selected, and Gate 2 stays open.
 
-**What would settle it.** The page should time free play as well as the scripted test, so that the numbers cover what the founder actually feels. That change is cheap and shared by both engines. It belongs in the next test page built for the comparison, and it is not queued on its own.
+**For the next comparison page.** Time free play as well as the scripted test, so that the numbers cover what the founder actually feels. That change is cheap and shared by both engines. It belongs in the next test page built for the comparison, and it is not queued on its own.
 
 **On the crowd.** The founder found the planet busier rather than livelier, because the wanderers are copies of one person doing one thing. They expect residents, wildlife and other varied life to make it feel lively. That is a design observation, not an engine result. It fits the game's planned cast.
 

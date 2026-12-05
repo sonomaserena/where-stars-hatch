@@ -121,6 +121,7 @@ run(async canvas => {
       g.start(true, rate, g.from, g.to, false);
       current = g;
     },
+    setRate(rate) { if (current) current.speedRatio = rate; },
     setDoll(p, q) { dollRoot.position.set(p[0], p[1], p[2]); dollRoot.rotationQuaternion.set(q[0], q[1], q[2], q[3]); },
     setCamera(p, t, up) {
       camera.position.set(p[0], p[1], p[2]);

@@ -91,6 +91,7 @@ run(async canvas => {
       doll.anim.speed = rate;
       doll.anim.baseLayer.transition(name, 0.25);
     },
+    setRate(rate) { if (doll?.anim) doll.anim.speed = rate; },
     setDoll(p, r) { dollRoot.setPosition(p[0], p[1], p[2]); dollRoot.setRotation(q.set(r[0], r[1], r[2], r[3])); },
     setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
     setSun(dir, focus) {
