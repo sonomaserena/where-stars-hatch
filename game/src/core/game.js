@@ -10,6 +10,7 @@
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
+import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, frogTime } from './sky.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END } from './content.js';
 import { place } from './mesh.js';
@@ -409,6 +410,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     cam.lastPose = pose;
 
+    // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
+    const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
+    if (seen.length && dist(hatch.w.n, player.w.n) < 6) seen.push(surface(hatch.w.n, 0.3));
+    frame.treesChanged = stepFades(frame.trees, treesInTheWay(player.w.n, pose.pos, seen), dt, reducedMotion);
+
     buildFrame(sky, pose);
     return frame;
   }
@@ -492,7 +498,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // ---------- what to draw ----------
-  const frame = { player: {}, hatchling: {}, angler: {}, frog: {}, rod: {}, fireflies: [], sky: null, camera: null };
+  const frame = { player: {}, hatchling: {}, angler: {}, frog: {}, rod: {}, fireflies: [], sky: null, camera: null, trees: [], treesChanged: false };
   const flies = Array.from({ length: 9 }, (_, i) => ({ a: rand() * 6.28, r: 0.6 + rand() * 2.4, h: 0.4 + rand() * 1.1, s: 0.15 + rand() * 0.25, c: [-0.6 + rand() * 1.8, -1.0 + rand() * 1.8] }));
   function buildFrame(sky, pose) {
     const P = frame.player;

@@ -4,7 +4,7 @@
 import {
   Application, Asset, Color, Entity, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, version,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version,
 } from 'playcanvas';
 
 export const FOV = 50;
@@ -72,6 +72,15 @@ export function createRenderer(canvas) {
       const mat = material(kind), e = new Entity(kind);
       e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow' });
       app.root.addChild(e);
+    },
+    // trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
+    addTrees(list) {
+      const mat = material('lit');
+      mat.opacityDither = DITHER_BAYER8; mat.update();
+      const e = new Entity('trees'), mis = list.map(d => new MeshInstance(meshOf(d), mat));
+      e.addComponent('render', { meshInstances: mis, castShadows: false, receiveShadows: true });
+      app.root.addChild(e);
+      return { fade(i, k) { mis[i].setParameter('material_opacity', k); } };
     },
     // a movable mesh (or an empty group when d is null), optionally inside a parent node
     node(d, kind = 'prop', parent = null) {

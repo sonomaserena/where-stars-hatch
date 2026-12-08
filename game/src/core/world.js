@@ -121,7 +121,10 @@ export const dockPoint = (x, z) => DOCK.at(x, z);
 export const COTTAGE_DOOR = (() => { const fr = frameAt(PLACES.cottage, 0); return v.norm(place(fr, 0, 0, 2.6)); })();
 export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
 
-export const OBSTACLES = [];  // [unit point, radius in metres, camera height limit, is water]
+export const OBSTACLES = [];  // [unit point, radius in metres, camera height limit, is water, passable]
+// Trees: each has its own mesh so it can fade away when it would hide the player (D-017). You walk
+// through them; they still keep bushes and flowers from growing under them.
+export const TREES = [];      // { n: unit point, crown: height of the crown's centre, reach: crown radius }
 // The jetty is a walkway over the water: on it, the pond does not push the walker back to shore.
 export function onWalkway(n) {
   const fr = DOCK.frame, d = v.sub(v.mul(n, RADIUS), fr.o), x = v.dot(d, fr.r), z = v.dot(d, fr.f), J = DOCK.jetty;
@@ -133,7 +136,8 @@ export const DECOR_COUNTS = {};
 // toward dusk) and water (the pond, drawn with a soft sheen).
 export function buildDecor() {
   const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
-  OBSTACLES.length = 0;
+  OBSTACLES.length = 0; TREES.length = 0;
+  const treeMeshes = [];
 
   // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
   // three round windows (which glow), a chimney, and the pair's star on the door
@@ -244,7 +248,14 @@ export function buildDecor() {
     OBSTACLES.push([PLACES.hill, 0.5]);
   }
 
-  const roundTree = (fr, s, color, fruit) => {
+  const plant = (n, crown, reach, base, build) => {
+    const tb = new MeshBuilder();
+    build(tb);
+    TREES.push({ n, crown, reach });
+    treeMeshes.push(tb.finish());
+    OBSTACLES.push([n, base, 0, false, true]);
+  };
+  const roundTree = (mb, fr, s, color, fruit) => {
     lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
     ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, color, 18);
     ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(color, P.cream, 0.06), 14);
@@ -254,7 +265,7 @@ export function buildDecor() {
       ball(mb, fr, Math.cos(a) * 0.98 * s, y * s, Math.sin(a) * 0.98 * s, 0.09, P.apple, 8);
     }
   };
-  const spire = (fr, s, color) => {
+  const spire = (mb, fr, s, color) => {
     lathe(mb, fr, [[0.15 * s, -0.1], [0.11 * s, 0.8 * s]], P.trunk, 10);
     const prof = Array.from({ length: 15 }, (_, i) => { const t = i / 14; return [Math.max(0.001, 0.9 * s * (1 - t ** 1.7) ** 0.75 * Math.min(1, t / 0.12) ** 0.5), 0.55 * s + t * 3.1 * s]; });
     lathe(mb, fr, prof, color, 20);
@@ -264,8 +275,8 @@ export function buildDecor() {
   {
     const fr = frameAt(PLACES.orchard, 0.3);
     for (const [x, z] of [[-1.8, -1.5], [1.8, -1.5], [-1.8, 1.5], [1.8, 1.5]]) {
-      roundTree(frameAt(v.norm(place(fr, x, 0, z)), rand() * 6.28), 0.85, P.leaf2, true);
-      OBSTACLES.push([v.norm(place(fr, x, 0, z)), 0.35]);
+      const n = v.norm(place(fr, x, 0, z)), tf = frameAt(n, rand() * 6.28);
+      plant(n, 2.1 * 0.85, 1.35 * 0.85, 0.35, tb => roundTree(tb, tf, 0.85, P.leaf2, true));
     }
     lathe(mb, fr, [[0.001, 0], [0.3, 0], [0.38, 0.32], [0.34, 0.32], [0.001, 0.08]], P.timber, 16, [0, 0, 2.6]);
     for (let k = 0; k < 4; k++) ball(mb, fr, (rand() - 0.5) * 0.3, 0.3, 2.6 + (rand() - 0.5) * 0.3, 0.09, P.apple, 8);
@@ -281,11 +292,10 @@ export function buildDecor() {
     if (grove(p) < -0.05 || pathDistance(p) < 1.9 || placeDistance(p) < 4.0) continue;
     if (trees.some(q => dist(p, q) < 2.3) || OBSTACLES.some(([q, r]) => dist(p, q) < r + 1.4)) continue;
     const fr = frameAt(p, rand() * 6.28), kind = rand(), s = 0.85 + rand() * 0.35;
-    if (kind < 0.45) roundTree(fr, s, mix(P.leaf, P.leaf2, rand()), false);
-    else if (kind < 0.7) roundTree(fr, s * 0.9, mix(P.blossom, P.cream, rand() * 0.3), false);
-    else spire(fr, s, rand() < 0.5 ? P.lavender : P.fir);
+    if (kind < 0.45) { const c = mix(P.leaf, P.leaf2, rand()); plant(p, 2.1 * s, 1.35 * s, 0.35 * s, tb => roundTree(tb, fr, s, c, false)); }
+    else if (kind < 0.7) { const c = mix(P.blossom, P.cream, rand() * 0.3); plant(p, 1.9 * s, 1.2 * s, 0.35 * s, tb => roundTree(tb, fr, s * 0.9, c, false)); }
+    else { const c = rand() < 0.5 ? P.lavender : P.fir; plant(p, 1.9 * s, 1.2 * s, 0.35 * s, tb => spire(tb, fr, s, c)); }
     trees.push(p);
-    OBSTACLES.push([p, 0.35 * s]);
   }
   guard = 0;
   while (bushSpots.length < 46 && guard++ < 20000) {
@@ -309,7 +319,7 @@ export function buildDecor() {
     patches++;
   }
   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
-  return { lit: mb.finish(), glow: glow.finish(), water: water.finish() };
+  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes };
 }
 
 export { place, dirOf, subFrame, disc };

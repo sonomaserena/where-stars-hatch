@@ -58,7 +58,7 @@ function confirmFresh() {
 }
 
 // ---------- starting the evening ----------
-let R, game, parts = {};
+let R, game, trees, parts = {};
 async function begin(g) {
   garden = g;
   audio.start();
@@ -77,6 +77,7 @@ async function begin(g) {
   R.addStatic(decor.lit, 'lit');
   R.addStatic(decor.water, 'water');
   R.addStatic(decor.glow, 'glow');
+  trees = R.addTrees(decor.trees);
   mark('worldReady');
   say('Waking everyone up…', 80);
   const [player, angler] = await R.loadDolls(doll.bytes, 2, { Sit: false, Greeting: false });
@@ -105,7 +106,7 @@ async function begin(g) {
   $('title').hidden = true;
   $('fps').hidden = !/[?&#]fps/.test(location.href);
   R.start(step);
-  sceneTris = buildPlanet().indices.length / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length) / 3;
+  sceneTris = buildPlanet().indices.length / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
   dollTris = dollTriangles(doll.bytes);
   dollInfo = doll;
 }
@@ -180,6 +181,7 @@ function draw(f) {
     P.halos[i].brightness(0.25 + f.sky.glow * 0.55);
   });
   P.flies.forEach((n, i) => { const x = f.fireflies[i]; n.show(!!x); if (x) { n.set(x.pos); n.brightness(x.bright * 1.6); } });
+  if (f.treesChanged) f.trees.forEach((k, i) => trees.fade(i, k));
   const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up);
   const s = f.sky;

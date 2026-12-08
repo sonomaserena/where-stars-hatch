@@ -4,6 +4,8 @@ The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), 
 
 **Coming back.** Every later evening opens on what the hatchling was doing while you were away, in turn: asleep on the doormat (it wakes with a stretch when you come to it, and its diary line follows), already on the Angler's bench keeping your spot, or down by the reeds watching the lily. On even evenings the Angler is working a snag out of their sleeve first; once the line is free they settle into a receptive pause, and one personal question can sit under an ordinary line. The questions and answers are Volume I's Conversational Curiosity: the hat they once caught, the tune they hum, and on a later evening the tune's ending. What you've heard is saved with the garden, one personal opening per evening, never during a snag, and "Just sitting" uses nothing up.
 
+**Trees step aside** ([D-017](../design/decisions.md)). You walk straight through trees. Any tree you walk into, that brushes the camera, or that hides you or the hatchling melts away and comes back once it's clear.
+
 ## Layout
 
 - `src/core/` holds the game: world, movement, sky clock, residents' lines, the evening's rules and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
@@ -52,4 +54,8 @@ Measured: free play 3,966 frames over 72 s, 55.1 fps average, typical frame 17.0
 
 ## Published, December 8, 2026: the sculpted bunny
 
-Build `game-3810c9c108` (commit `33372db`), `dist/index.html` SHA-256 `48fe80158f2a8d2dab2364c7c534c667f2c09083c3b37d311581333a43e37473` (10.2 MB), is on the private test page as version `1796724733-be84`. Founder testing is pending.
+Build `game-3810c9c108` (commit `33372db`), `dist/index.html` SHA-256 `48fe80158f2a8d2dab2364c7c534c667f2c09083c3b37d311581333a43e37473` (10.2 MB), is on the private test page as version `1796724733-be84`.
+
+## Founder test, December 8, 2026: the sculpted bunny accepted
+
+The founder checked the bunny on iPhone: "it's there and adorable," and they loved the little sound it makes when you tap it. Their one note was about the trees, which stopped you when you walked into them. They asked for trees that disappear as you walk into them, as Astral Bloom's did. That is D-017, below.

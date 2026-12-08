@@ -10,7 +10,8 @@ export function walk(w, d, metres) {
   const axis = v.norm(v.cross(w.n, d)), ang = metres / RADIUS;
   let n = v.norm(rotate(w.n, axis, ang));
   const wasOnWalkway = onWalkway(w.n), nowOnWalkway = onWalkway(n);
-  for (const [q, r, , water] of OBSTACLES) {
+  for (const [q, r, , water, passable] of OBSTACLES) {
+    if (passable) continue; // trees: you walk through, and they fade (foliage.js)
     const sep = dist(n, q), min = r + 0.3;
     if (sep >= min) continue;
     if (water) {
