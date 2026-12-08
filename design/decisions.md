@@ -184,3 +184,20 @@ Checks: 49 tests pass, five of them new for the hatching. Headless run-throughs 
 
 **Founder acceptance, December 8, 2026.** The founder started a new game on iPhone and accepted round two. The title's stars and the lullaby were "lovely". The stars, the warmings, the meeting and the name all landed. The one issue was that the egg came down in a bush beside the path, in the same place every time. At the founder's suggestion it now lands on the path in front of the cottage steps, and the player turns to watch it with the lit door behind (page version `1796749668-8894`). The change is within the accepted scope and needs no second test.
 
+## D-022 · Mrs. Birdsong's chart question
+
+December 8, 2026. Her stable chart action from Volume I ("Stable chart action") and design 3, now that the chart engine exists (D-020). It replaces the gap left in D-019.
+
+- **Where it is.** "What did you notice about our charts?" is the first choice whenever you talk to her and the garden has charts. That includes evenings with no personal question and evenings after one has been asked. She doesn't offer it while she's at the telescope, which keeps her rule of no questions there.
+- **What she says.**
+  - One observation from the pair's real synastry, in her voice: the two names, the two placements, the aspect told plainly, and how close it is in words. For example: "Wren's Mercury sits straight across the sky from Rowan's Venus, almost exactly. I like to look from both ends of the telescope stand before I settle on anything."
+  - The canon line "Those two make a corner. Shall we look?" is said only of a real square, and a test holds it to that.
+  - No line claims destiny or judges the relationship, and a test checks every answer against that too.
+  - The first time a garden asks, she adds: "What it means is yours to decide. I only notice things."
+  - If there is no contact, she says so honestly.
+- **Which contact.** She works through the eight strongest contacts in turn, one each time she's asked. The cursor is saved, so a later evening brings the next one. Contacts that depend on an unknown birth time come last, and when she gives one she says to "hold that one loosely". Astral Bloom always showed the single strongest contact; turning through them gives a returning pair something new.
+- **Show me** opens Our chart on the wheel at the same contact, with both placements and the line between them lit and the exact degrees and orb beneath.
+- **Not yet:** the yarn from square aspects that she knits into clothes for the hatchling, and the household hints the narrative volumes hold for later.
+
+Checks: 53 tests pass, three of them new for the chart question. A headless run had the question, her answer and Show me opening the wheel at the matching contact, with no page errors.
+

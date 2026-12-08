@@ -166,3 +166,64 @@ test('an older garden with no hill record starts with nothing heard', () => {
   assert.deepEqual(g.birdsong.heard, {});
   assert.equal(g.birdsong.met, false);
 });
+
+// ---- the stable chart question (D-022), with two synthetic births ----
+import { natal, synastry } from '../src/core/chart.js';
+import { chartOrder } from '../src/core/hill.js';
+const WREN = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } };
+const ROWAN = { name: 'Rowan', date: '1990-10-09', time: null, place: { lat: 43.65, lon: -79.38, tz: 'America/Toronto' } };
+const charted = (visitsBefore = 1) => {
+  const garden = newGarden(DEC8); garden.visits = visitsBefore; garden.angler.met = true;
+  garden.birth = { a: WREN, b: ROWAN }; garden.charts = { a: natal(WREN), b: natal(ROWAN) };
+  garden.hatched = { name: 'Baku', family: 'bunny', element: 'air', colours: ['#ad94ea', '#ffd866'], at: new Date(DEC8).toISOString() };
+  return createGame({ garden, now: DEC8, seed: 5 });
+};
+
+test('her chart question is always first on offer, names a real contact, and Show me opens it', () => {
+  const g = charted(), asp = synastry(g.garden.charts.a, g.garden.charts.b);
+  toHill(g); run(g, 3);
+  g.tap('birdsong');
+  const hello = says(run(g, 1))[0];
+  assert.equal(hello.choices[0].id, 'bird:chart');
+  assert.equal(hello.choices[0].label, 'What did you notice about our charts?');
+  g.act('bird:chart');
+  const order = chartOrder(g.garden.charts), obs = says(run(g, 0.5))[0], x = asp[order[0]];
+  assert.ok(!x.timeDependent, 'certain contacts first');
+  assert.ok(obs.text.includes('Wren’s') && obs.text.includes('Rowan’s'), obs.text);
+  assert.match(obs.text, /yours to decide/, 'the first time, the meaning is left to them');
+  assert.equal(obs.choices[0].id, 'chart:show:' + order[0]);
+  if (x.type === 'square') assert.match(obs.text, /make a corner/);
+  else assert.doesNotMatch(obs.text, /corner/, 'the corner line only for a real square');
+  g.act('chart:show:' + order[0]);
+  assert.deepEqual(g.events.splice(0).filter(e => e.type === 'chart'), [{ type: 'chart', aspect: order[0] }]);
+  // asked again, the next contact in turn; the personal question is still there, and still once
+  g.tap('birdsong');
+  const next = says(run(g, 1))[0];
+  assert.equal(next.choices[0].id, 'bird:chart');
+  g.act('bird:chart');
+  const obs2 = says(run(g, 0.5))[0];
+  assert.equal(obs2.choices[0].id, 'chart:show:' + order[1]);
+  assert.doesNotMatch(obs2.text, /yours to decide/);
+  assert.equal(g.garden.birdsong.chartCursor, 2);
+});
+
+test('the corner line is said only of squares, and a Moon from an unknown time is held loosely', () => {
+  const g = charted(), asp = synastry(g.garden.charts.a, g.garden.charts.b), order = chartOrder(g.garden.charts), n = order.length;
+  toHill(g); run(g, 3);
+  for (let k = 0; k < n * 2; k++) {
+    g.act('bird:chart');
+    const o = says(run(g, 0.2))[0], x = asp[order[k % n]];
+    assert.equal(/corner/.test(o.text), x.type === 'square', o.text);
+    assert.equal(/hold that one loosely/.test(o.text), x.timeDependent, o.text);
+    assert.doesNotMatch(o.text, /destin|meant to be|soulmate|compatib|good match|bad match/i);
+  }
+});
+
+test('no charts, no chart question; at the telescope, no questions at all', () => {
+  const g = evening(1);
+  toHill(g); run(g, 3); g.tap('birdsong');
+  assert.ok(!says(run(g, 1))[0].choices.some(c => c.id === 'bird:chart'));
+  const h = charted(); h.debug.setHour(18.45); run(h, 5); toHill(h, -1.2, 0.3); run(h, 1);
+  h.tap('birdsong');
+  assert.equal(says(run(h, 0.5))[0].choices.length, 0);
+});

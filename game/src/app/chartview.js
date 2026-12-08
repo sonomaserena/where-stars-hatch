@@ -16,7 +16,7 @@ const aspColour = t => FLOW.has(t) ? '#4f8f88' : TENSE.has(t) ? '#c96872' : '#4a
 const aspGlyph = t => ASPECTS.find(a => a.type === t).glyph;
 
 let bound = false;
-export function openChart({ birth, charts }) {
+export function openChart({ birth, charts }, { aspect = null } = {}) {
   const names = { a: birth.a.name, b: birth.b.name }, C = { a: charts.a, b: charts.b };
   const asp = synastry(C.a, C.b);
   $('chart-title').textContent = names.a + ' and ' + names.b;
@@ -34,6 +34,8 @@ export function openChart({ birth, charts }) {
     else if (ln) readAspect(+ln.dataset.asp);
     else $('wheel-read').textContent = 'Tap a planet, or a line between two of them.';
   });
+  // Show me (Mrs. Birdsong, D-022): open at her contact, both placements and the line between them lit
+  if (aspect != null && asp[aspect]) readAspect(aspect);
   if (!bound) {
     bound = true;
     for (const b of veil.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);

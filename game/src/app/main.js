@@ -368,6 +368,7 @@ function handleEvents() {
     else if (e.type === 'end') showEnd(e);
     else if (e.type === 'eyepiece') showEyepiece(e);
     else if (e.type === 'meet') setTimeout(() => showMeet(e), (e.delay || 0) * 1000);
+    else if (e.type === 'chart') { if (garden.charts && garden.birth) openChart(garden, { aspect: e.aspect }); }
   }
 }
 function card(cls, html) {
@@ -636,7 +637,7 @@ function showResults() {
   noteEvening();
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
-    'Where Stars Hatch · first playable slice · two births, the chart, the dock and the hill',
+    'Where Stars Hatch · first playable slice · two births, the hatching, the dock and the hill',
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
@@ -647,7 +648,7 @@ function showResults() {
     line('Free play', stats(frames)),
     line('30-second test', lastTest),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
-    'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
+    'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + (vis.birdsong.chartAsked ? ', chart question ' + vis.birdsong.chartAsked + '× (last: ' + vis.birdsong.lastContact + ')' : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
     'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not on this device') + (mirror.state.written ? ' and with your account' : ''),
     'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' || loaded.status === 'account' ? (loaded.status === 'account' ? 'the account copy,' : loaded.status) + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),

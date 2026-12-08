@@ -11,12 +11,20 @@ import { RADIUS, HILL, dist } from './world.js';
 import { EVENING, telescopeTarget } from './sky.js';
 import { BIRDSONG, EYEPIECE } from './content.js';
 import { place } from './mesh.js';
+import { synastry, NAME } from './chart.js';
 
 const H = HILL;
 const at = (p) => H.at(p[0], p[1]);
 const viewDir = n => tangent(v.mul(H.frame.f, -1), n);   // the way her chairs and the telescope face
 const surface = (n, h = 0) => v.mul(n, RADIUS + h);
 const RECENT_MYSTERY = 6;
+
+const CONTACTS = 8;
+// which contacts she points out, in order: indices into synastry(), the strongest eight, certain ones first
+export function chartOrder(C) {
+  const asp = synastry(C.a, C.b).slice(0, CONTACTS).map((x, i) => [x, i]);
+  return [...asp.filter(([x]) => !x.timeDependent), ...asp.filter(([x]) => x.timeDependent)].map(([, i]) => i);
+}
 
 export function createBirdsong({ garden, visit, emit, rand, now }) {
   const B = BIRDSONG, mem = garden.birdsong;
@@ -69,6 +77,26 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
     }
     return B.welcomeFamiliar.knit;
   }
+  // the stable chart question goes first, whenever there are charts and she isn't at the telescope
+  function withChart(list) {
+    if (!garden.charts) return list;
+    return [{ id: 'bird:chart', label: B.chart.ask }, ...(list || [{ id: 'later', label: B.notNowTopic }])];
+  }
+  // the strongest contacts, in turn across evenings; those a missing birth time could move come last
+  function chartObservation() {
+    const C = garden.charts, order = chartOrder(C), n = order.length;
+    if (!n) return { text: B.chart.none, index: -1 };
+    const k = mem.chartCursor || 0, i = order[k % n], x = synastry(C.a, C.b)[i];
+    mem.chartCursor = k + 1;
+    const who = { a: garden.birth?.a?.name || 'One of you', b: garden.birth?.b?.name || 'the other' };
+    const lines = B.chart.lines[x.type], r = Math.round(x.orb);
+    let text = lines[Math.floor(k / n) % lines.length]
+      .replace('{A}', who.a).replace('{pa}', NAME[x.a]).replace('{B}', who.b).replace('{pb}', NAME[x.b])
+      .replace('{orb}', x.orb < 0.5 ? B.chart.exact : B.chart.within(Math.min(8, Math.max(1, r))));
+    if (x.timeDependent) text += ' ' + B.chart.unsure.replace('{X}', !C.a.timeKnown && x.a === 'moon' ? who.a : who.b);
+    if (k === 0) text += ' ' + B.chart.yours;
+    return { text, index: i, contact: x };
+  }
   function talk() {
     night.talkCount++; bird.lastTalk = visit.time;
     if (bird.state === 'scope' || bird.state === 'rising') {
@@ -83,14 +111,22 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
       const familiar = mem.met;
       mem.met = true;
       if (familiar && occ === 'read') caption(B.welcomeFamiliar.readAside, 1.5);
-      say(familiar ? B.welcomeFamiliar[occ] : B.welcomeFirst[occ], personalChoices());
+      say(familiar ? B.welcomeFamiliar[occ] : B.welcomeFirst[occ], withChart(personalChoices()));
     } else if (occ === 'knit' && mem.heard.cuff && mem.heard.cuff < garden.visits && !mem.heard.cuffLater) {
       mem.heard.cuffLater = garden.visits;
-      say(B.cuffLater, personalChoices());
-    } else say(ordinary(), personalChoices());
+      say(B.cuffLater, withChart(personalChoices()));
+    } else say(ordinary(), withChart(personalChoices()));
     emit('save');
   }
   function answer(t) {
+    if (t === 'chart') {
+      if (!garden.charts) return;
+      const o = chartObservation();
+      night.chartAsked = (night.chartAsked || 0) + 1; night.lastContact = o.contact ? o.contact.a + ' ' + o.contact.type + ' ' + o.contact.b : 'none';
+      say(o.text, o.index >= 0 ? [{ id: 'chart:show:' + o.index, label: B.chart.show }, { id: 'later', label: B.notNow }] : []);
+      emit('save');
+      return;
+    }
     if (night.personalDone || !night.offers?.includes(t)) return;
     night.personalDone = true; night.asked.push(t);
     if (t === 'mystery') {

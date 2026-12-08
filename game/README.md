@@ -201,3 +201,21 @@ Yes, the egg landed in the same place every time: beside the path, against the s
 
 A new test checks that the spot is on the path and clear of trees. 50 tests pass. A headless run-through had the egg, the lotus and the meeting all in clear view, with no page errors.
 
+## Published, December 8, 2026: Mrs. Birdsong's chart question
+
+Build `game-86003567f2`, `dist/index.html` SHA-256 `ec709fba1e99c5f0c0f5c1c1eb26f656a8275c5c3fa6e41e28e1aeb2039e9c81` (12.85 MB), is private page version `1796751337-1f3e`. The SHA-256 was confirmed with list_files. An earlier publish the same minute, `1796751321-6d73`, still had round two's results-card questions and was replaced at once.
+
+- "What did you notice about our charts?" is the first choice when you talk to Mrs. Birdsong in a garden with charts, except while she's at the telescope (D-022).
+- She gives one real contact in her own words. **Show me** opens Our chart at that contact.
+- She works through the eight strongest contacts across evenings, certain ones first.
+
+Checks:
+
+- 53 tests pass.
+- Headless run with the sample couple:
+  - the question was on offer;
+  - she answered "Wren's Mercury sits straight across the sky from Rowan's Venus, almost exactly…";
+  - Show me opened the wheel on Mercury opposition Venus, 0°03′ from exact;
+  - no page errors.
+- The results card's hill line now counts the chart questions and names the last contact by planets and aspect only, never names or degrees.
+

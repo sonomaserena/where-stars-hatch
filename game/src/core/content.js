@@ -103,7 +103,7 @@ export const EVENING_END = {
 
 // Mrs. Birdsong on the stargazing hill. Lines are canon from Volume I ("Mrs. Birdsong", sections B–E and
 // the household mystery) unless marked new; new lines follow her voice rules. Her ordinary pool keeps
-// her rough 70/30 everyday-to-guidance rhythm. The chart question waits for the chart engine (D-016).
+// her rough 70/30 everyday-to-guidance rhythm. The chart question (D-022) is always on offer once there are charts.
 export const BIRDSONG = {
   name: 'Mrs. Birdsong',
   voice: 'birdsong',
@@ -170,6 +170,32 @@ export const BIRDSONG = {
     'I expect he’ll remember what he went for before I do.',
   ],
   notNowTopic: 'Just visiting',
+  // the stable chart question (Volume I, "Stable chart action"; D-022): one observation from the pair's
+  // real synastry, the strongest contacts in turn, and Show me opens the wheel at it. She notices; the
+  // players decide what it means. Never destiny, never a verdict on the two of them. "Those two make a
+  // corner. Shall we look?" is canon and only ever said of a real square. The rest are new.
+  chart: {
+    ask: 'What did you notice about our charts?',
+    show: 'Show me',
+    // {A} {pa} {B} {pb}: the two people and their placements; {orb}: how close, in words
+    lines: {
+      conjunction: ['{A}’s {pa} and {B}’s {pb} sit nearly on top of each other, {orb}. Two lights that close always make me look twice.',
+        '{A}’s {pa} is right up beside {B}’s {pb}, {orb}. Like two buttons sewn on the same card.'],
+      opposition: ['{A}’s {pa} sits straight across the sky from {B}’s {pb}, {orb}. I like to look from both ends of the telescope stand before I settle on anything.',
+        '{A}’s {pa} and {B}’s {pb} are on opposite sides of the wheel, {orb}. Like two chairs either side of a fire.'],
+      square: ['Those two make a corner. {A}’s {pa} and {B}’s {pb}, {orb}. Shall we look?',
+        '{A}’s {pa} and {B}’s {pb} make a corner, {orb}. My knitting turns one just like it at every heel. Shall we look?'],
+      trine: ['{A}’s {pa} and {B}’s {pb} are a third of the way round from each other, {orb}. Some evenings the telescope settles with hardly any fuss.',
+        '{A}’s {pa} and {B}’s {pb} make a trine, {orb}. Even spacing, like stitches that come out right without counting.'],
+      sextile: ['{A}’s {pa} and {B}’s {pb} are a sixth of the way round, {orb}. A small gap in the clouds is worth a second look.',
+        '{A}’s {pa} and {B}’s {pb} make a sextile, {orb}. Not much of a gap. Room enough for a look, though.'],
+    },
+    exact: 'almost exactly',
+    within: n => 'about ' + ['', 'a degree', 'two degrees', 'three degrees', 'four degrees', 'five degrees', 'six degrees', 'seven degrees', 'eight degrees'][n] + ' apart from exact',
+    unsure: '{X}’s Moon moves with the time of birth, so hold that one loosely.',
+    yours: 'What it means is yours to decide. I only notice things.',
+    none: 'I’ve looked, and I can’t find a line between your two charts I’d stand behind. The chart’s still yours to read.',
+  },
 };
 
 // what the telescope shows (new). Real sky only: tonight's Moon when it is up in the evening, otherwise

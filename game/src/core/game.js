@@ -325,6 +325,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'later') return;
     if (id === 'scope:look') return birdsong.canLook() ? lookThrough() : undefined;
     if (id === 'scope:later') return birdsong.toChair();
+    if (id.startsWith('chart:show:')) return emit('chart', { aspect: +id.slice(11) });
     if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
     tap(id);
