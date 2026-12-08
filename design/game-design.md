@@ -119,6 +119,8 @@ Two stars, one in each person's colour, fall from the real sky over the garden b
 
 The player warms it three times. First a faint inner glow and a wobble, then a stitched crack, then light leaking through the seams. On the third warming the felt shell opens like petals in soft light, and the hatchling is there. At that moment a constellation spells out its name.
 
+**The opening of the game (founder, December 8, 2026).** On a first play, once the two births are entered, the hatching is the first thing that happens: it is how every garden begins. The Astral Bloom prototype's version is one of the best things to carry forward: the two stars falling from the real sky, the felt egg with eight plush bands in the two star colours, the three warmings and the eight petals folding open into a lotus, which the founder approved and accepted on iPhone on November 28, 2026 ([D-016](decisions.md)). It starts from there and should become more fun. **Exploratory, needs brainstorming:** more for the player to do and feel during the warmings, small reactions from the egg that hint at personality without giving away the family, and a bigger, more delightful first moment with the creature once it is out.
+
 ### "Why did my hatchling do that?"
 
 After a behaviour that comes from the charts, tapping the hatchling can bring up one warm line, such as *"There's that Mars streak again."* **See the connection** opens the actual aspect behind it in Our Chart. The explanation always uses the same information that caused the behaviour. Ordinary idle actions get ordinary responses. It should delight a first-time astrology player and stand up to someone who reads charts.
