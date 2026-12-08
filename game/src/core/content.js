@@ -89,6 +89,30 @@ export const HINTS = {
   sit: 'There’s room on the bench. Sitting lets the evening go by.',
   home: 'When you’re ready, the cottage door takes you in for the night.',
   hill: 'A lamp has come on up the hill, along the path past the pond. Somebody is setting up a telescope.',
+  orchard: 'The path home runs through the orchard. Give a tree a shake, or take an apple from the basket.',
+};
+
+// the orchard (new, D-023): what a shake brings down in each real season, the stored apples, and the
+// hatchling with an apple. Like the hatchling's other lines, these say what it does, not what it feels.
+export const ORCHARD_TEXT = {
+  shake: {
+    spring: ['Blossom comes down all round you. Your hatchling sneezes.', 'A shower of petals. A few stay caught on your hatchling.', 'The whole tree lets go of a little blossom, and keeps the rest.'],
+    summer: ['The leaves hush. The little green apples hold on; they aren’t ready yet.', 'A few leaves come down, and nothing else. The apples are still small and hard.'],
+    autumn: ['Thump. An apple lets go and rolls.', 'Leaves, then an apple, bouncing off a root.', 'Something drops through the branches and rolls off into the clover.'],
+    winter: ['Frost comes down in a glitter. Your hatchling sneezes.', 'The branches are bare. A little frost sifts down and catches the light.', 'A twig shrugs off its frost, then holds still again.'],
+  },
+  autumnKept: 'Only leaves this time. The tree is keeping the rest.',
+  basket: {
+    take: ['You take an apple from the basket.', 'You pick out a red one from near the top.'],
+    winter: 'You take one of the stored apples from under the little roof.',
+  },
+  pickUp: 'You pick up the apple.',
+  sniff: 'Your hatchling hops over to the apple and sniffs it all over.',
+  give: {
+    first: 'Your hatchling turns the apple round twice, then takes a very serious bite.',
+    again: ['Your hatchling settles down with the apple between its front feet.', 'Your hatchling sniffs the apple, then gets on with it.'],
+    done: 'It finishes the apple, core and all, and looks over at the basket.',
+  },
 };
 
 export const EVENING_END = {
@@ -97,6 +121,7 @@ export const EVENING_END = {
     s.frogFound ? 'The pond frog is in your field journal.' : 'The frog will be on his lily again at dusk.',
     s.satTogether ? 'You watched the light go from the Angler’s bench.' : 'The Angler’s bench has room, when you want it.',
     s.looked ? 'You looked through Mrs. Birdsong’s telescope.' : s.metBirdsong ? 'Mrs. Birdsong was up on the hill with her telescope.' : null,
+    s.apple ? 'Your hatchling had an apple in the orchard.' : null,
     'The Angler will be at the dock tomorrow.',
   ].filter(Boolean),
 };

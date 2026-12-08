@@ -56,6 +56,7 @@ export const P = {
   water: hex('#7fb4b8'), lily: hex('#7fae73'), pink: hex('#ef9fb8'), timber: hex('#a07a55'), plank: hex('#b58c63'),
   lantern: hex('#ffd68a'), window: hex('#ffc982'), brass: hex('#c9a45c'), brick: hex('#c08a74'), apple: hex('#cf6f78'),
   reed: hex('#9aa86a'), cattail: hex('#7a5a3e'),
+  gold: hex('#e7b857'), appleGreen: hex('#a8c46a'), frost: hex('#f4f7fb'), wicker: hex('#c9a46e'), clover: hex('#6f9e5c'),
   flowers: [hex('#cf6f78'), hex('#e8bd77'), hex('#a99bc9'), hex('#fff3df'), hex('#f0bccb')],
 };
 
@@ -132,6 +133,23 @@ export const HILL = (() => {
     talkSpot: [0.85, 1.55],             // a step back from her, either at the telescope or in her chair
   };
 })();
+// The orchard (design 3: "cultivated abundance"): four apple trees in two rows either side of the path
+// home, so the rows make a recognisable way back; a sheltered basket and a modest bench face each other
+// across the path, with a few short fence pieces and clover. Its frame looks along the path toward the
+// cottage (+z); the path from the hill comes in behind, on the +x side. x, z in metres.
+export const ORCHARD = (() => {
+  const n = PLACES.orchard, f = v.norm(tangent(v.sub(PLACES.cottage, n), n));
+  const fr = { o: v.mul(n, RADIUS), u: n, f, r: v.cross(n, f) };
+  const at = (x, z) => v.norm(place(fr, x, 0, z));
+  return {
+    frame: fr, at,
+    trees: [[-1.75, 0.55], [1.75, 0.55], [-1.75, 2.65], [1.75, 2.65]],
+    basket: [-1.0, 1.6], bench: [1.05, 1.6], benchSeatHeight: 0.34,
+    fences: [[-2.55, -0.15, 0.25], [-2.6, 3.35, -0.2], [2.55, 3.35, 0.2]],   // x, z, turn
+    musicBox: [-2.35, 1.6],      // reserved for the music box (design 9); nothing stands here yet
+    shake: 0.95,                 // how far from a trunk you stand to shake it, toward the path
+  };
+})();
 export const dockPoint = (x, z) => DOCK.at(x, z);
 export const COTTAGE_DOOR = (() => { const fr = frameAt(PLACES.cottage, 0); return v.norm(place(fr, 0, 0, 2.6)); })();
 export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
@@ -149,7 +167,7 @@ export const DECOR_COUNTS = {};
 
 // The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
 // toward dusk) and water (the pond, drawn with a soft sheen).
-export function buildDecor() {
+export function buildDecor({ season = 'autumn' } = {}) {
   const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
   OBSTACLES.length = 0; TREES.length = 0;
   const treeMeshes = [];
@@ -343,15 +361,95 @@ export function buildDecor() {
     lathe(mb, fr, prof, color, 20);
   };
 
-  // orchard: four apple trees in two rows, with a basket
+  // the orchard (ORCHARD), dressed for the real season: blossom in spring, small green fruit in summer,
+  // crimson and gold apples in autumn, frosted bare branches in winter. The basket is under a little roof
+  // and always holds stored apples, so there's an apple in every season.
+  // It draws on its own random sequence and adds its obstacles only after the woodland is placed, so the
+  // woods and bushes stand exactly where they did before the orchard was rebuilt (and in every season).
+  const late = [];
+  for (let k = 0; k < 84; k++) rand();   // what the old orchard drew from the woodland's sequence
+  // and the old trees' footprints, held while the woodland is placed, then swapped for the real ones
+  const oldFr = frameAt(PLACES.orchard, 0.3), held = [[-1.8, -1.5], [1.8, -1.5], [-1.8, 1.5], [1.8, 1.5]].map(([x, z]) => [v.norm(place(oldFr, x, 0, z)), 0.35, 0, false, true]);
+  OBSTACLES.push(...held);
   {
-    const fr = frameAt(PLACES.orchard, 0.3);
-    for (const [x, z] of [[-1.8, -1.5], [1.8, -1.5], [-1.8, 1.5], [1.8, 1.5]]) {
-      const n = v.norm(place(fr, x, 0, z)), tf = frameAt(n, rand() * 6.28);
-      plant(n, 2.1 * 0.85, 1.35 * 0.85, 0.35, tb => roundTree(tb, tf, 0.85, P.leaf2, true));
+    const O = ORCHARD, fr = O.frame, g = (x, z, h = 0) => groundFrame(fr, x, z, h);
+    const rand = rng(235), plant = (n, crown, reach, base, build) => { const tb = new MeshBuilder(); build(tb); TREES.push({ n, crown, reach }); treeMeshes.push(tb.finish()); late.push([n, base, 0, false, true]); };
+    const apple = (tb, tf, x, y, z, r, col) => {
+      ball(tb, tf, x, y, z, r, col, 9);
+      lathe(tb, tf, [[0.012, 0], [0.008, 0.07]], P.trunk, 4, [x, y + r * 0.85, z]);
+      ellipsoid(tb, tf, [x + 0.035, y + r + 0.035, z], [0.035, 0.008, 0.018], P.leaf, 6);
+    };
+    O.treeInfo = [];
+    O.trees.forEach(([x, z], i) => {
+      const n = v.norm(place(fr, x, 0, z)), tf = frameAt(n, rand() * 6.28), s = 0.9;
+      const crown = 1.72 * s, reach = 1.3 * s;
+      O.treeInfo.push({ n, crown, reach });
+      plant(n, crown, reach, 0.3, tb => {
+        // a short, sturdy trunk that forks low, as pruned fruit trees do
+        lathe(tb, tf, [[0.19 * s, -0.1], [0.15 * s, 0.75 * s], [0.12 * s, 1.0 * s]], P.trunk, 10);
+        for (let k = 0; k < 5; k++) {
+          const a = k / 5 * 6.28 + rand() * 0.6, out = 0.85 + rand() * 0.25;
+          tube(tb, tf, [[0, 0.9 * s, 0], [Math.cos(a) * 0.45 * s, 1.35 * s, Math.sin(a) * 0.45 * s], [Math.cos(a) * out * s, 1.75 * s + rand() * 0.2, Math.sin(a) * out * s]], 0.05 * s, P.trunk, 5);
+          if (season === 'winter') {
+            // bare: thin twigs, and frost along the tips
+            const tip = [Math.cos(a) * out * s, 1.75 * s, Math.sin(a) * out * s];
+            for (let j = 0; j < 3; j++) { const b = a + (j - 1) * 0.6, e = [tip[0] + Math.cos(b) * 0.3, tip[1] + 0.2 + rand() * 0.15, tip[2] + Math.sin(b) * 0.3]; tube(tb, tf, [tip, e], 0.018, P.trunk, 4); ball(tb, tf, e[0], e[1], e[2], 0.035, P.frost, 6); }
+            ball(tb, tf, tip[0], tip[1] + 0.02, tip[2], 0.05, P.frost, 6);
+          }
+        }
+        if (season !== 'winter') {
+          // a wide, low crown in three soft lobes
+          const leaf = season === 'spring' ? mix(mix(P.blossom, P.cream, 0.3), P.leaf2, 0.12) : season === 'autumn' ? mix(P.leaf2, P.gold, 0.35) : P.leaf2;
+          ellipsoid(tb, tf, [0, crown, 0], [1.2 * s, 0.72 * s, 1.2 * s], leaf, 18);
+          ellipsoid(tb, tf, [0.55 * s, crown - 0.15, 0.25 * s], [0.7 * s, 0.5 * s, 0.7 * s], mix(leaf, P.cream, 0.08), 14);
+          ellipsoid(tb, tf, [-0.5 * s, crown - 0.1, -0.35 * s], [0.75 * s, 0.5 * s, 0.75 * s], mix(leaf, P.moss, 0.15), 14);
+          const count = season === 'spring' ? 22 : season === 'summer' ? 10 : 14;
+          for (let k = 0; k < count; k++) {
+            const a = rand() * 6.28, y = crown - 0.35 + rand() * 0.55, rr = 1.1 * s * Math.sqrt(1 - ((y - crown) / (0.72 * s)) ** 2) + 0.02;
+            const x0 = Math.cos(a) * rr, z0 = Math.sin(a) * rr;
+            if (season === 'spring') ball(tb, tf, x0, y, z0, 0.06, k % 3 ? P.cream : mix(P.blossom, P.apple, 0.25), 6);
+            else if (season === 'summer') apple(tb, tf, x0, y - 0.05, z0, 0.065, P.appleGreen);
+            else apple(tb, tf, x0, y - 0.08, z0, 0.11, k % 3 ? P.apple : P.gold);
+          }
+        }
+      });
+      // windfalls under the autumn trees
+      if (season === 'autumn') for (let k = 0; k < 2; k++) { const gf = g(x + (rand() - 0.5) * 1.2, z + (rand() - 0.5) * 1.2); apple(mb, gf, 0, 0.1, 0, 0.1, k ? P.apple : P.gold); }
+    });
+    // the basket under its little roof: woven bands, a handle, a heap of stored apples
+    {
+      const b = g(O.basket[0], O.basket[1], Math.PI / 2);
+      for (const sx of [-0.32, 0.32]) for (const sz of [-0.26, 0.26]) lathe(mb, b, [[0.03, -0.05], [0.03, 0.82]], P.timber, 6, [sx, 0, sz]);
+      box(mb, subFrame(b, 0, 0.86, 0, 0), [0, 0, 0], [0.44, 0.03, 0.36], P.plank);
+      const weave = [[0.24, 0], [0.27, 0.06], [0.29, 0.12], [0.3, 0.18], [0.3, 0.24]];
+      for (let k = 0; k < weave.length - 1; k++) lathe(mb, b, [weave[k], weave[k + 1]], k % 2 ? P.timber : P.wicker, 18);
+      lathe(mb, b, [[0.3, 0.24], [0.32, 0.26], [0.001, 0.26]], P.timber, 18, [0, 0, 0], null, [1, 1, 1]);
+      tube(mb, b, [[-0.29, 0.25, 0], [-0.2, 0.44, 0], [0, 0.5, 0], [0.2, 0.44, 0], [0.29, 0.25, 0]], 0.018, P.wicker, 5);
+      for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + 0.3, r = k ? 0.13 : 0; apple(mb, b, Math.cos(a) * r, 0.3 + (k ? 0 : 0.06), Math.sin(a) * r, 0.085, k % 3 === 1 ? P.gold : P.apple); }
+      late.push([O.at(O.basket[0], O.basket[1]), 0.3]);
     }
-    lathe(mb, fr, [[0.001, 0], [0.3, 0], [0.38, 0.32], [0.34, 0.32], [0.001, 0.08]], P.timber, 16, [0, 0, 2.6]);
-    for (let k = 0; k < 4; k++) ball(mb, fr, (rand() - 0.5) * 0.3, 0.3, 2.6 + (rand() - 0.5) * 0.3, 0.09, P.apple, 8);
+    // a modest bench facing the basket across the path
+    {
+      const b = g(O.bench[0], O.bench[1], -Math.PI / 2), H = O.benchSeatHeight;
+      box(mb, subFrame(b, 0, H, 0), [0, 0, 0], [0.55, 0.04, 0.2], P.plank);
+      box(mb, subFrame(b, 0, H + 0.3, 0.2), [0, 0, 0], [0.55, 0.05, 0.025], P.plank);
+      for (const sx of [-0.45, 0.45]) { box(mb, subFrame(b, sx, H / 2 - 0.05, 0), [0, 0, 0], [0.04, H / 2 + 0.05, 0.17], P.timber); box(mb, subFrame(b, sx, H + 0.16, 0.2), [0, 0, 0], [0.03, 0.16, 0.025], P.timber); }
+      late.push([O.at(O.bench[0], O.bench[1]), 0.45]);
+    }
+    // short fence pieces: two posts and two rails each
+    for (const [x, z, h] of O.fences) {
+      const f = g(x, z, h);
+      for (const sx of [-0.55, 0.55]) lathe(mb, f, [[0.035, -0.1], [0.035, 0.55], [0.001, 0.6]], P.timber, 6, [sx, 0, 0]);
+      for (const y of [0.22, 0.42]) box(mb, subFrame(f, 0, y, 0), [0, 0, 0], [0.62, 0.025, 0.02], P.plank);
+    }
+    // clover in the grass between the rows and round the edges (short, so the trees stay the subject)
+    for (let k = 0; k < 40; k++) {
+      const x = (rand() < 0.5 ? -1 : 1) * (1.0 + rand() * 1.9), z = -0.6 + rand() * 4.0;
+      if (Math.hypot(x - O.musicBox[0], z - O.musicBox[1]) < 0.45 || Math.hypot(x - O.basket[0], z - O.basket[1]) < 0.45 || Math.hypot(x - O.bench[0], z - O.bench[1]) < 0.6) continue;
+      const c = g(x, z, rand() * 6.28), col = season === 'winter' ? mix(P.clover, P.frost, 0.35) : P.clover;
+      for (let j = 0; j < 3; j++) { const a = j / 3 * 6.28; ellipsoid(mb, c, [Math.cos(a) * 0.035, 0.04, Math.sin(a) * 0.035], [0.035, 0.008, 0.035], col, 6); }
+      if (season !== 'winter' && k % 4 === 0) ball(mb, c, 0, 0.09, 0, 0.022, P.cream, 6);
+    }
   }
 
   // woodland groves, kept off the paths and away from the places
@@ -390,6 +488,8 @@ export function buildDecor() {
     }
     patches++;
   }
+  for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
+  OBSTACLES.push(...late);
   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
   return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes };
 }

@@ -228,3 +228,17 @@ The founder played `game-86003567f2` on iPhone and accepted it, answering each q
 - Asked several times, each answer sounded like her, and none read as a verdict on the two of them.
 - Nothing felt off.
 
+
+## Published, December 8, 2026: the orchard
+
+Build `game-72e61ca1b3`, `dist/index.html` SHA-256 `8e523c437e9e65e2ee5a5ea38c9ae4593c62369ef304c8090876c2182398fada` (12.86 MB), is private page version `1796753621-ece3`. The SHA-256 was confirmed with list_files. An earlier publish two minutes before, `1796753470-9748` (build `game-fe26c1286e`), had the orchard without its sounds and was replaced.
+
+- The orchard on the path home is rebuilt as the design describes and dresses for the real season (D-023). In December it is winter: bare branches, frost and stored apples under the basket's roof.
+- Shake a tree; take an apple from the basket (or, in autumn, one a shaken tree drops); give it to your hatchling.
+- The results card has an orchard line: the season, this evening's shakes and apples shared, and the running totals.
+
+Checks:
+
+- 57 tests pass.
+- Headless run-throughs in spring, autumn and winter (and a layout look in all four seasons) had the shake, the falls, the apple in the hand, the gift eaten and no page errors. The autumn run had an apple fall, bounce and get sniffed, and confirmed the rustle and thump sounds play.
+- The opening, the chart question and the return evenings were run again with no change.

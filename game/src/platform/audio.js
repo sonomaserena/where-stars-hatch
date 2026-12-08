@@ -49,6 +49,16 @@ export function createAudio() {
     o.start(at); o.stop(at + attack + hold + release + 0.05);
   }
 
+  // a soft breath of filtered noise: leaves, a scuff in the grass
+  let noiseBuf = null;
+  function hush(dur, { gain = 0.05, centre = 2800, q = 0.8, when = 0 } = {}) {
+    if (!noiseBuf) { noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const at = t0() + when, src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf; f.type = 'bandpass'; f.frequency.value = centre; f.Q.value = q;
+    g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(gain, at + dur * 0.3); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    src.connect(f); f.connect(g); g.connect(sfxBus); src.start(at, Math.random() * 0.5); src.stop(at + dur + 0.05);
+  }
+
   // ---------- music: long pad chords and sparse plucks, sparser and darker toward night ----------
   // a music-box note: a bright sine with a quieter octave above, a quick fall, into the echo
   function box(m, when, gain = 0.055) {
@@ -102,6 +112,11 @@ export function createAudio() {
     knock: () => { for (let i = 0; i < 2; i++) voice(190 - i * 20, { type: 'sine', attack: 0.004, release: 0.12, gain: 0.13, bus: sfxBus, cutoff: 600, when: i * 0.12, glide: 140 }); },
     warm: () => [0, 4, 7, 11].forEach((s, i) => voice(hz(62 + s), { type: 'triangle', attack: 0.5, hold: 0.4, release: 1.4, gain: 0.035, bus: sfxBus, cutoff: 1500, when: i * 0.08 })),
     sparkle: () => { for (let i = 0; i < 9; i++) voice(hz(81 + PENT[(Math.random() * 5) | 0] + (i > 4 ? 12 : 0)), { type: 'sine', attack: 0.003, release: 0.7, gain: 0.04, bus: sfxBus, when: 0.9 + i * 0.11, toDelay: 0.5 }); },
+    // the orchard (D-023): a shaken tree, an apple landing, small bites, birds in the branches
+    rustle: () => { for (let i = 0; i < 3; i++) hush(0.45, { gain: 0.045, centre: 2600 + i * 700, when: i * 0.12 }); },
+    thump: () => { voice(85, { type: 'sine', attack: 0.005, release: 0.25, gain: 0.16, bus: sfxBus, cutoff: 260, glide: 55 }); hush(0.12, { gain: 0.03, centre: 700, when: 0.01 }); },
+    nibble: () => { for (let i = 0; i < 3; i++) voice(1250 + Math.random() * 300, { type: 'triangle', attack: 0.002, release: 0.035, gain: 0.03, bus: sfxBus, cutoff: 3000, when: i * 0.08 }); },
+    chirp: () => { const n = 2 + (Math.random() * 2 | 0), f0 = 2300 + Math.random() * 500; for (let i = 0; i < n; i++) voice(f0, { type: 'sine', attack: 0.006, release: 0.07, gain: 0.018, bus: sfxBus, cutoff: 5000, when: i * 0.11, glide: f0 * 1.25, toDelay: 0.2 }); },
     shuffle: () => { for (let i = 0; i < 2; i++) voice(110, { type: 'triangle', attack: 0.03, release: 0.2, gain: 0.04, bus: sfxBus, cutoff: 400, when: i * 0.25 }); },
   };
   const VOICES = {

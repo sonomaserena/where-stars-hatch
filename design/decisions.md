@@ -203,3 +203,18 @@ Checks: 53 tests pass, three of them new for the chart question. A headless run 
 
 **Founder acceptance, December 8, 2026.** The founder tested the chart question on iPhone and accepted it. The question was easy to find, her observations matched their real charts, and Show me opened on the same two planets. Every answer sounded like her, and none read as a verdict on the pair.
 
+
+## D-023 · The orchard
+
+December 8, 2026. The fourth place on the loop (design 3), rebuilt from the stand-in trees into the composition the design describes: four apple trees in two rows with wide, low crowns, a woven basket, a modest bench, a few short fence pieces, clover, and a reserved spot for the music box.
+
+- **The real season.** The orchard dresses for the player's actual date: blossom in spring, small green apples in summer, crimson and gold apples with windfalls in autumn, bare branches touched with frost in winter. The season is read on the device and goes nowhere. For now it assumes the northern hemisphere; a southern-hemisphere player sees the opposite season. Choosing the hemisphere without asking for a location is open.
+- **An apple in every season.** The basket sits under a little roof and always holds stored apples, so a winter evening still has an apple to give. The design ties apples to the earth Moon's comfort food (design 5); this gives that a real source.
+- **Shaking a tree.** Stand by a trunk and shake it. What comes down follows the season: petals, leaves, a glitter of frost. In autumn a shaken tree can let go of an apple that falls, bounces and rolls, up to three an evening; after that the tree "is keeping the rest". The hatchling hops over to sniff a fallen apple, and you can pick it up.
+- **Giving an apple.** Carry it in your hand to the hatchling and give it. The hatchling turns it round and eats it in three bites, and the evening's goodnight card remembers it. The lines say what the hatchling does, never what it feels, as its other lines do.
+- **Sound.** A rustle when you shake, a thump when an apple lands, small bites, and birds in the branches until dusk.
+- **The woodland stays put.** The orchard draws on its own random sequence and adds its obstacles after the woodland is placed, so every existing tree, bush and flower stands exactly where it did, in every season. A layout test checks this.
+- **The save** gains an orchard record (shakes, apples taken, apples shared), filled in for existing gardens.
+- **Not yet:** Juniper, the orchard keeper; the music box; sitting on the bench; apples for the Moon comfort-food meals.
+
+Checks: 57 tests pass, four of them new for the orchard. Headless run-throughs in all four seasons had the shake, the falls, taking an apple, the apple in the hand, the gift eaten and the goodnight line, with no page errors.

@@ -163,3 +163,19 @@ export function bookMesh() {
   }
   return mb.finish();
 }
+
+// ---------- the orchard (D-023) ----------
+// an apple round its own centre: red, a short stem and one leaf
+export function appleMesh(colour = '#cf6f78') {
+  const mb = new MeshBuilder();
+  ball(mb, LOCAL, 0, 0, 0, 0.1, hex(colour), 12);
+  lathe(mb, LOCAL, [[0.011, 0.08], [0.008, 0.15]], hex('#8a6448'), 5);
+  ellipsoid(mb, LOCAL, [0.035, 0.13, 0], [0.04, 0.008, 0.02], hex('#6e9a5e'), 6);
+  return mb.finish();
+}
+// something a shaken tree lets go of: a blossom petal or a leaf, flat in its own xz plane
+export function flakeMesh(colour, size = 0.035) {
+  const mb = new MeshBuilder();
+  ellipsoid(mb, LOCAL, [0, 0, 0], [size, size * 0.18, size * 0.7], hex(colour), 8);
+  return mb.finish();
+}

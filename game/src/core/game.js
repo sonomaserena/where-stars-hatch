@@ -8,13 +8,14 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
-import { EVENING, skyAt, frogTime } from './sky.js';
+import { EVENING, skyAt, frogTime, season as seasonOf } from './sky.js';
+import { createOrchard } from './orchard.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG } from './content.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
@@ -33,7 +34,7 @@ const surface = (n, h = 0) => v.mul(n, RADIUS + h);
 const dockFwd = n => tangent(D.frame.f, n);              // toward the bench side
 const facePond = n => v.mul(dockFwd(n), -1);
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7 }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)) }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   const emit = (type, data = {}) => events.push({ type, ...data });
@@ -105,6 +106,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   let pendingAct = null;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
   const birdsong = createBirdsong({ garden, visit, emit, rand, now: () => now + visit.time * 1000 });
+  // the orchard on the path home, in the real season (D-023)
+  const orchard = createOrchard({ garden, visit, emit, rand, season });
   let hill = { close: false, idleNearChair: false }, knitIdle = 0;
 
   // ---------- hints: each one once per garden, one at a time ----------
@@ -267,7 +270,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     garden.flags.eveningsEnded++;
     visit.ended = true;
     emit('save');
-    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked }) });
+    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked, apple: orchard.st.given > 0 }) });
   }
 
   // ---------- what can be tapped ----------
@@ -280,12 +283,14 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
-    list.push(...birdsong.targets());
+    list.push(...birdsong.targets(), ...orchard.targets());
     return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
   }
   function tap(id) {
     if (opening) { if (id === 'egg') warmEgg(); return; }
     emit('sound', { name: 'tap' });
+    if (id.startsWith('orchard:')) { orchardTap(id); return; }
+    if (id === 'hatchling' && orchard.held && dist(player.w.n, hatch.w.n) < 2.5) { orchardTap('orchard:give'); return; }
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
@@ -294,6 +299,22 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'telescope') { if (birdsong.telescopeTap() === 'look') lookThrough(); else caption(BIRDSONG_CAPPED); return; }
     if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
   }
+  // ---------- the orchard ----------
+  function orchardTap(id, arrived = false) {
+    const [, what, k] = id.split(':');
+    if (what === 'give') { if (orchard.give(hatch.w.n, player.w.n)) { hatch.mode = 'apple'; hatch.look = 1; } return; }
+    if (what === 'apple') {
+      const a = orchard.appleAt(+k); if (!a || a.state !== 'resting') return;
+      if (arrived || near(a.n, 0.5)) orchard.takeApple(a); else walkTo(a.n, id, 0.4);
+      return;
+    }
+    const spot = what === 'tree' ? orchard.shakeSpot(+k) : orchard.basketSpot();
+    if (!arrived && !near(spot, 0.6)) { walkTo(spot, id, 0.25); return; }
+    const faces = what === 'tree' ? orchard.trunks[+k] : ORCHARD.at(ORCHARD.basket[0], ORCHARD.basket[1]);
+    turnToward(player.w, toward(player.w, faces), Math.PI);
+    if (what === 'tree') orchard.shake(+k); else orchard.takeApple();
+  }
+
   // ---------- the hill ----------
   const BIRDSONG_CAPPED = 'The cap is still on the lens. It isn’t dark enough yet.';
   function faceBird() { turnToward(player.w, toward(player.w, birdsong.bird.n), Math.PI); }
@@ -312,6 +333,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
     const b = birdsong.action(player.w.n); if (b) return b;
+    const o = orchard.action(player.w.n, hatch.w.n); if (o) return o;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
     if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
     if (near(COTTAGE_DOOR, 1.7) && visit.beenOut) return { id: 'door', label: 'Go in for the night' };
@@ -439,6 +461,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece();
+        else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true);
       } else {
         // the jetty is reached from its land end (two waypoints); elsewhere head straight for the
         // point, and if the pond or the bench is in the way and no progress is made, veer round it
@@ -515,6 +538,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (visit.time > visit.hillAfter && player.mode !== 'sitting') { hint('hill'); if (hatch.mode === 'follow') { hatch.mode = 'lead'; hatch.leadT = 0; } }
     }
 
+    // ---- the orchard ----
+    const byOrchard = dist(player.w.n, PLACES.orchard) < 5;
+    orchard.update(dt, { playerN: player.w.n, hour: visit.hour, near: byOrchard });
+    if (byOrchard && dist(player.w.n, PLACES.orchard) < 3.5 && player.mode === 'free') hint('orchard');
+
     // ---- the hatchling ----
     updateHatchling(dt, nearBench);
 
@@ -586,6 +614,19 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       turnToward(h.w, h.leadT % 5 < 2.5 ? toward(h.w, player.w.n) : hillward, dt * 2.5);  // looks back, then on up the path
       if (near(h.w.n, 1.4) || h.leadT > 30) h.mode = 'follow';
       return;
+    }
+    // the orchard: an apple it's been given, or a windfall to sniff (D-023)
+    if (h.mode === 'follow' && orchard.wanted(player.w.n)) { h.mode = 'apple'; }
+    if (h.mode === 'apple') {
+      const w = orchard.wanted(player.w.n);
+      if (!w) { h.mode = 'follow'; }
+      else {
+        if (dist(h.w.n, w.stand) > 0.1 && !w.gift) { stepToward(w.stand, 1.9, dt); return; }
+        h.speed = 0; h.hop = 0; h.lift = 0;
+        turnToward(h.w, toward(h.w, w.n), dt * 6);
+        if (orchard.attend(w, dt)) { h.squish = 0.55; h.eyesClosedUntil = visit.time + 0.35; }
+        return;
+      }
     }
     if (h.mode === 'knitting') {
       const chair = HILL.at(HILL.chair[0], HILL.chair[1]), spot = HILL.at(HILL.chair[0] + 0.05, HILL.chair[1] - 0.42);
@@ -700,6 +741,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     const wide = cam.view === 'planet';
     frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
     frame.birdsong.show = wide || dist(player.w.n, PLACES.hill) < 9;
+    frame.orchard = orchard.frame(); frame.player.holding = orchard.held ? 'apple' : null;
     frame.action = action();
     frame.hour = visit.hour;
   }
@@ -727,7 +769,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (visit.testLeg === 'shore' && dist(player.w.n, shore) < 0.6) visit.testLeg = 'hill';
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
-    birdsong,
+    birdsong, orchard,
     debug: { OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

@@ -1,6 +1,8 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 8, 2026, latest: Mrs. Birdsong's chart question (D-022), page version `1796751337-1f3e`, build `game-86003567f2`, was accepted by the founder on iPhone. Next: the orchard. Hosting outside the private page is an open founder decision; see the founder conversation of December 8.**
+> **Update, December 8, 2026, latest: the orchard (D-023) is published as page version `1796753621-ece3`, build `game-72e61ca1b3`, awaiting the founder's test.** After their answers: the fox, bear and axolotl hatchling families. **Hosting:** the founder already has a free Cloudflare account (they hosted Astral Bloom on it). When the real character models push the page past the 16 MiB private-page limit, write a migration plan to a private Cloudflare deployment starting from that account, and get the founder's approval before deploying anything.
+>
+> **Update, December 8, 2026, earlier: Mrs. Birdsong's chart question (D-022), page version `1796751337-1f3e`, build `game-86003567f2`, was accepted by the founder on iPhone. Next: the orchard. Hosting outside the private page is an open founder decision; see the founder conversation of December 8.**
 >
 > **Update, December 8, 2026, later: front door round two (the egg and the hatching, D-021) was accepted by the founder on iPhone.** The egg now lands in front of the cottage steps instead of in a bush (page version `1796749668-8894`, build `game-96ac6ace48`). Next, after their answers: Mrs. Birdsong's chart question, then the orchard. The fox, bear and axolotl models come later, with a page-size plan.
 >

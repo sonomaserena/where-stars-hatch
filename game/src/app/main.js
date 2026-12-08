@@ -1,12 +1,12 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
-import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES } from '../core/world.js';
+import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
-import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
 import { clockText, season } from '../core/sky.js';
@@ -118,7 +118,7 @@ async function begin(g) {
   mark('engineStart');
   $('game').classList.add('on');
   R = createRenderer($('scene'));
-  const decor = buildDecor();
+  const decor = buildDecor({ season: SEASON });
   R.addStatic(buildPlanet(), 'lit');
   R.addStatic(decor.lit, 'lit');
   R.addStatic(decor.water, 'water');
@@ -148,6 +148,12 @@ async function begin(g) {
   parts.knitting = R.node(knittingMesh(), 'prop'); parts.book = R.node(bookMesh(), 'prop');
   bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
   bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
+  // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
+  const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
+  parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
+  parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
+  parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
+  player.attach('Hand.R', parts.heldApple, [0, 0.09, 0.05]);
   parts.telescope = R.node(telescopeMesh(), 'prop');
   // the sculpted bunny (D-016); if anything about it fails, the placeholder stays
   try {
@@ -159,7 +165,7 @@ async function begin(g) {
     parts.creature = c; parts.creatureBones = prep.bones; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
     for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
   } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push('bunny: ' + (err.message || err)); }
-  game = createGame({ garden, reducedMotion: reduced() });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON });
   audio.mode(game.opening ? 'lullaby' : 'garden');
   if (game.opening) setupOpening();
   bindInput();
@@ -171,6 +177,8 @@ async function begin(g) {
   dollInfo = doll;
 }
 let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
+// the real season (northern hemisphere for now); a local-only override exists for layout checks
+const SEASON = (() => { try { return localStorage.getItem('wsh-season') || season(new Date()); } catch { return season(new Date()); } })();
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function makeProps() {
@@ -185,6 +193,21 @@ function makeProps() {
   const halos = [0, 1, 2, 3].map(() => R.node(haloMesh(), 'halo'));
   const flies = Array.from({ length: 9 }, () => R.node(fireflyMesh(), 'firefly'));
   return { H, F, hatch, body, eyes, earL, earR, frog, frogBody, throat, ripples, rod, line, float, halos, flies };
+}
+
+// ---------- the orchard (D-023) ----------
+function drawOrchard(f) {
+  const P = parts, O = f.orchard, cam = window.__wsh.debugCam || f.camera;
+  if (!O || !P.falls) return;
+  P.falls.forEach((n, i) => {
+    const q = O.falls[i];
+    if (!q) { n.show(false); return; }
+    if (q.kind === 'frost') { glow(n, q.pos, 0.07, q.alpha * 1.2, cam); return; }
+    const up = v.norm(q.pos), f0 = tangent([Math.cos(q.spin), 0.3, Math.sin(q.spin)], up);
+    n.show(true); n.set(q.pos, quatMul(basisQuat(up, f0), quatAxis([1, 0, 0], q.spin * 1.3)), [q.alpha, q.alpha, q.alpha]);
+  });
+  P.apples.forEach((n, i) => { const a = O.apples[i]; n.show(!!a); if (a) n.set(a.pos, a.quat, [a.scale, a.scale, a.scale]); });
+  P.heldApple.show(f.player.holding === 'apple');
 }
 
 // ---------- the opening: the falling stars, the felt egg and the hatching (D-021) ----------
@@ -303,6 +326,7 @@ function draw(f) {
   P.hatch.set(H.pos, H.quat, H.scale);
   if (P.creature) P.creature.show(!H.hidden); else P.hatch.show(!H.hidden);
   drawOpening(f);
+  drawOrchard(f);
   if (P.creature) {
     P.creature.set(H.pos, H.quat, H.scale);
     const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced() });
@@ -656,6 +680,7 @@ function showResults() {
     'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
     'Births: ' + birthsLine() + ' · chart engine ' + CHART_VERSION,
     'Hatching: ' + hatchLine(),
+    'Orchard: ' + SEASON + ' · this evening ' + game.orchard.st.shakes + ' shakes, ' + game.orchard.st.given + ' apples shared · in all ' + garden.orchard.shakes + ' shakes, ' + garden.orchard.apples + ' from the basket, ' + garden.orchard.shared + ' shared',
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
   $('report').textContent = lines.join('\n');
@@ -675,4 +700,4 @@ function birthsLine() {
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
-window.__wsh = { get parts() { return parts; }, dock: DOCK, hill: PLACES.hill, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { get parts() { return parts; }, dock: DOCK, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

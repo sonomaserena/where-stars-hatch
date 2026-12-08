@@ -32,6 +32,7 @@ export function newGarden(now = Date.now()) {
     journal: {},                                  // id -> { foundAt, visit }
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
     hatchling: { diaryCursor: 0, returnCursor: 0 },
+    orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
     birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false }, // heard: topic -> visit
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
@@ -79,7 +80,7 @@ export function migrate(version, data) {
   // fill anything a hand-made or partial save left out, without touching what is there
   const base = newGarden(Date.parse(d?.createdAt) || Date.now());
   for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-  for (const k of ['angler', 'hatchling', 'birdsong', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
+  for (const k of ['angler', 'hatchling', 'birdsong', 'orchard', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
   return d;
 }
 
