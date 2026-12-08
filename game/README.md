@@ -42,4 +42,10 @@ The results card measured: free play 8,478 frames over 163 s, 51.9 fps average, 
 
 ## Published, December 8, 2026: the second evening
 
-Build `game-aedd976fa8` (commit `4a0c997`), `dist/index.html` SHA-256 `6af32fac23c90136fbd575b5e3374a6cecfe60c0c1b305bec45aeaede654ad3a`, is on the private test page as version `1796723409-7806`. It loads the founder's existing garden, so their next visit is the second evening. Founder testing is pending.
+Build `game-aedd976fa8` (commit `4a0c997`), `dist/index.html` SHA-256 `6af32fac23c90136fbd575b5e3374a6cecfe60c0c1b305bec45aeaede654ad3a`, is on the private test page as version `1796723409-7806`. It loads the founder's existing garden, so their next visit is the second evening.
+
+## Founder test, December 8, 2026: second evening accepted
+
+The founder played build `game-aedd976fa8` on the same iPhone and confirmed it works. Their answers: coming back felt as if the place had carried on without them; the hatchling asleep on the doormat made them smile; the Angler feels like someone they're getting to know; nothing felt off. The results card recorded evening 2, the doorstep return, the Angler's line freed into the pause, and 70 s played. In that session the Angler wasn't spoken to, so the personal questions and their memory weren't exercised on the phone; they are covered by the automated tests and remain open for a later visit, not a condition of acceptance.
+
+Measured: free play 3,966 frames over 72 s, 55.1 fps average, typical frame 17.0 ms, slowest 5% 23.0 ms, worst 894 ms, 0.6% of frames slower than 30 fps; the 30-second test 57.0 fps average, slowest 5% 24.0 ms, worst 79 ms, 0.4% slower than 30 fps. Page open to title 4,652 ms, Play to first picture 1,739 ms. The card reported "Failed to start the audio device"; the founder attributes it to their phone and asked for it to be ignored.
