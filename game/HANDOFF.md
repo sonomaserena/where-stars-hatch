@@ -1,5 +1,13 @@
 # Handoff: the hill and Mrs. Birdsong
 
+> **Update, December 8, 2026: this assignment is built and published; it waits for the founder's iPhone test.** Branch `claude/trusting-cerf-yxvfun`. The save carry-over fix is D-018 and the hill is D-019. Build `game-db064f4979` is private page version `1796728034-7273` (see [the game README](README.md#published-december-8-2026-the-hill-and-mrs-birdsong)). Next steps:
+>
+> 1. Record the founder's answers and results card in `game/README.md` and under D-018 and D-019.
+> 2. On the next build, confirm that the "Account copy" line shows the garden carried over (`opened the account copy`). That is the first real test of D-018 across a new build.
+> 3. Then the orchard.
+>
+> The text below is the original handoff, kept as it was.
+
 December 8, 2026. Repository `sonomaserena/where-stars-hatch`, branch `claude/engine-comparison-handoff-k20yx9`, from the commit that adds this file. Read [AGENTS.md](../AGENTS.md), then [the game README](README.md), then this.
 
 ## Where things stand

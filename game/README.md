@@ -73,3 +73,14 @@ Build `game-ae707b58b2` (commit `8fe0f64`), `dist/index.html` SHA-256 `2a2501b55
 The founder played the tree build (`game-ae707b58b2`) on iPhone. Trees got out of the way the way Astral Bloom's did, and they "kind of melted". The founder never lost sight of themself or the bunny, and nothing felt off. Results card: free play 55.6 fps average over 77 s, 0.3% of frames slower than 30 fps; 30-second run 51.8 fps, worst frame 33 ms; 82 draw calls, 32 trees.
 
 **Open, not blocking: saves did not carry over.** The card read "Saves: opened new" and "Evenings: 1" on a phone that had played earlier evenings. The likeliest cause is that the host gives each published version fresh page storage, so local saves don't survive a new build. That is an inference and hasn't been tested. It fits the earlier oddity (evening 2 with nothing heard). See the handoff.
+
+## Published, December 8, 2026: the hill and Mrs. Birdsong
+
+Build `game-db064f4979` (commit `c6296ae`), `dist/index.html` SHA-256 `3c1edf32b7e27dbeb2ea0f984047629ef899b0b11177388474f74806176e0d80` (10.2 MB), is on the private test page as version `1796728034-7273`. The page now declares the host's `db` and `user` capabilities beside `downloads`, for the account copy of the garden (D-018). Checked headless, with the results below. Nothing here has been tested on a phone yet.
+
+- 36 tests pass.
+- Carry-over: three openings with fresh page storage and a simulated account store came back as evenings 1, 2 and 3, each opening the account copy.
+- The hill: a whole scripted evening ran cottage, dock, frog, hill, telescope and home with no page errors. The eyepiece showed the Seven Sisters, because the Moon is new tonight.
+- Draw calls: 62, down from 82.
+
+This build starts the founder's garden afresh once more, because the earlier builds' saves live in their own page storage. From this build on, the next build should find the garden. The results card's "Account copy" line will show whether it did.
