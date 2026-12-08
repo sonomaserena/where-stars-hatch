@@ -125,6 +125,37 @@ export function createRenderer(canvas) {
       });
       return dolls;
     },
+    // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame
+    async loadCreature(bytes, fit) {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      const asset = new Asset('creature', 'container', { url, filename: 'creature.glb' });
+      app.assets.add(asset);
+      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
+      URL.revokeObjectURL(url);
+      const holder = new Entity('creature'), inner = new Entity('fit'), e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+      inner.setLocalScale(fit.scale, fit.scale, fit.scale); inner.setLocalPosition(0, fit.floor, 0);
+      inner.addChild(e); holder.addChild(inner); app.root.addChild(holder);
+      for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+        const m = mi.material; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; m.update();
+      }
+      const bones = {}, rest = {}, restScale = {};
+      e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
+      const rot = new Quat(), q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat();
+      return {
+        set(p, r, s = [1, 1, 1]) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); holder.setLocalScale(s[0], s[1], s[2]); },
+        attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) { const b = bones[bone]; if (!b) return false; b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true; },
+        // turns: bone -> [x, y, z] radians after the rest turn; chest: [bone, scale]
+        pose(turns, chest) {
+          for (const name in turns) {
+            const b = bones[name]; if (!b) continue; const [x, y, z] = turns[name];
+            qx.setFromAxisAngle(Vec3.RIGHT, x * 57.29578); qy.setFromAxisAngle(Vec3.UP, y * 57.29578); qz.setFromAxisAngle(Vec3.BACK, z * 57.29578);
+            q.copy(rest[name]).mul(qx).mul(qy).mul(qz); b.setLocalRotation(q);
+          }
+          if (chest && bones[chest[0]]) { const k = chest[1], s0 = restScale[chest[0]]; bones[chest[0]].setLocalScale(s0.x * k[0], s0.y * k[1], s0.z * k[2]); }
+        },
+        show(on) { holder.enabled = on; },
+      };
+    },
     setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
     setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow }) {

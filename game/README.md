@@ -28,7 +28,7 @@ The build refuses a doll that doesn't match the recorded file, `assets/doll/h-do
 
 ## Stand-ins
 
-The Angler is a second copy of the doll, recoloured, with a straw hat and rod. The hatchling is a placeholder pearl bunny, and the frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
+The hatchling is the sculpted CH-06 bunny from Astral Bloom ([assets/hatchlings](../assets/hatchlings/README.md), D-016), its felt colours, face and movement painted and posed in code by `src/core/creatures.js`; the older built-in placeholder bunny remains only as a fallback if the sculpt fails to load. The Angler is a second copy of the doll, recoloured, with a straw hat and rod. The frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
 
 ## Published
 

@@ -509,6 +509,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     hatch.eyes += ((closed ? 0.12 : 1) - hatch.eyes) * 0.3;
     if (!closed && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
+    H.t = visit.time; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0));
     const A = frame.angler, seat = seatPoint(angler.seat);
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));

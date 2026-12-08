@@ -5,6 +5,7 @@ import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK } from '../core/wor
 import { place } from '../core/mesh.js';
 import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
+import { prepareCreature, creaturePose } from '../core/creatures.js';
 import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
@@ -89,6 +90,16 @@ async function begin(g) {
   angler.play('Sit', 1, 1, 0);
   parts = makeProps();
   parts.player = player; parts.angler = angler;
+  // the sculpted bunny (D-016); if anything about it fails, the placeholder stays
+  try {
+    const b = await readDoll('bunny');
+    if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the bunny file ' + b.check);
+    const prep = prepareCreature(b.bytes, 'bunny');
+    const c = await R.loadCreature(prep.glb, prep);
+    for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') (parts.creatureEyes ||= []).push([n, pin]); }
+    parts.creature = c; parts.creatureBones = prep.bones; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
+    for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
+  } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push('bunny: ' + (err.message || err)); }
   game = createGame({ garden, reducedMotion: reduced() });
   bindInput();
   $('title').hidden = true;
@@ -98,7 +109,7 @@ async function begin(g) {
   dollTris = dollTriangles(doll.bytes);
   dollInfo = doll;
 }
-let sceneTris = 0, dollTris = 0, dollInfo = null;
+let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function makeProps() {
@@ -145,6 +156,12 @@ function draw(f) {
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling;
   P.hatch.set(H.pos, H.quat, H.scale);
+  if (P.creature) {
+    P.creature.set(H.pos, H.quat, H.scale);
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced() });
+    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+    for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
+  }
   P.eyes.local(P.H.eyesAt, null, [1, Math.max(0.1, H.eyes), 1]);
   P.earL.local([-P.H.earAt[0], P.H.earAt[1], P.H.earAt[2]], quatMul(quatAxis([0, 0, 1], 0.22 + H.ears[0] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[0] * 0.3)));
   P.earR.local(P.H.earAt, quatMul(quatAxis([0, 0, 1], -0.22 - H.ears[1] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[1] * 0.3)));
@@ -431,6 +448,7 @@ function showResults() {
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
     'Scene: 2 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Hatchling: ' + creatureInfo,
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play', stats(frames)),
