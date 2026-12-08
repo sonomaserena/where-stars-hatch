@@ -125,3 +125,5 @@ Build `game-f4724c2efd`, `dist/index.html` SHA-256 `9db7db7e00e86bd051f68d0e58cb
 The door step was one flat block on the cottage's flat frame. The planet falls away 20 to 40 cm under it, so it hung in the air. It is now two stone steps that reach into the ground. The pots beside the door had the same fault and now stand on the ground itself. This was checked headless from three angles, and 36 tests pass.
 
 This is also the first new build since D-018. Opening it should bring back the founder's garden from the hill build, and the card should read "opened the account copy".
+
+The founder opened the step build on iPhone and confirmed the step looks fine (accepted, December 8, 2026).
