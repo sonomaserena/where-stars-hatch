@@ -1,6 +1,6 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 8, 2026: built, published and accepted by the founder on iPhone.** The cottage-step fix is live as page version `1796729602-f287`; its first opening carried the founder's three evenings across the new build, confirming D-018. Next: the front door (title, both births, chart engine, then the egg and hatching), in two rounds, then the orchard.
+> **Update, December 8, 2026: built, published and accepted by the founder on iPhone.** The cottage-step fix is live as page version `1796729602-f287`; its first opening carried the founder's three evenings across the new build, confirming D-018. Front door round one (two births and Our chart, D-020) is published as page version `1796730879-4031` and waits for the founder's iPhone test. Next is round two: the title's falling stars and lullaby, the egg and the hatching from the Astral Bloom scene (D-016). After that come Mrs. Birdsong's chart question and then the orchard.
 >
 > Earlier note: Branch `claude/trusting-cerf-yxvfun`. The save carry-over fix is D-018 and the hill is D-019. Build `game-db064f4979` is private page version `1796728034-7273` (see [the game README](README.md#published-december-8-2026-the-hill-and-mrs-birdsong)). Next steps:
 >

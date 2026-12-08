@@ -13,8 +13,10 @@ The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), 
 - `src/core/` holds the game: world, movement, sky clock and the real sky for the telescope, residents' lines, the evening's rules (`game.js`, with Mrs. Birdsong's in `hill.js`) and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
 - `src/render/playcanvas.js` is the only file that imports PlayCanvas. It draws what the core describes each frame. Changing engines means rewriting this file.
 - `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, unpacking the doll, and the account copy of the garden (`account.js`).
-- `src/app/main.js` joins them: input, the HUD and cards, saving, the results card.
-- `index.html` is the page shell. `build.mjs` writes `dist/index.html`, one self-contained page (code and doll embedded, gzip and base85), because iPhone browsers can't fetch a private page's separate files.
+- `src/core/chart.js` is the chart engine (two natal charts and their synastry), `birth.js` turns a local birth time into an exact instant, and `places.js` searches the birthplace list. All three run in Node too (D-020).
+- `src/app/main.js` joins them: input, the HUD and cards, saving, the results card. `births.js` is the birth form and `chartview.js` is Our chart (wheel and list).
+- `tools/build-places.mjs` makes `assets/places/places.bin` from GeoNames, and `tools/chart-reference.py` makes the chart tests' reference positions from JPL DE440s (Skyfield). Neither runs in the build.
+- `index.html` is the page shell. `build.mjs` writes `dist/index.html`, one self-contained page (code, doll, bunny and the birthplace list embedded, gzip and base85; the code comes first so the title shows while the rest arrives), because iPhone browsers can't fetch a private page's separate files.
 
 ## Saves
 
@@ -128,3 +130,26 @@ This is also the first new build since D-018. Opening it should bring back the f
 
 The founder opened the step build on iPhone and confirmed the step looks fine (accepted, December 8, 2026).
 The founder confirmed that this new build brought back the three evenings from the hill build. This is the first carry-over across builds, and it confirms D-018 on the real host.
+
+## Published, December 8, 2026: two births and the chart
+
+Build `game-33e5623805`, `dist/index.html` SHA-256 `cd60b9b3c1b275d177d4653037cf3b9e35ab1a341f2e65137447a94bd8fd1317` (12.8 MB, under the 16 MiB cap), is private page version `1796730879-4031`. This is round one of the front door (D-020):
+
+- **Play** now opens the births. Each person gets a name, a birth date, a birth time or "I don't know the time", and a birthplace. Then both charts are shown, with the choice to keep the births with the account too (off by default, D-018).
+- **Return to garden**, for a garden from before the charts, asks for the births and offers **Later**.
+- **Our chart** sits in the top bar, with a wheel to tap and a full list.
+- **Try a sample couple** fills in two made-up people.
+
+Round two is the stars falling, the egg and the hatching.
+
+Checks:
+
+- 44 tests pass.
+- Chart engine against JPL DE440s: the eight reference births agree within 18″ for every planet and 0.4″ for the Ascendant and Midheaven.
+- Time zones: daylight saving, Britain's 1968–71 offset, India, Nepal and Samoa's skipped day, plus times that happened twice and times that never happened.
+- Place search: 237,731 places, all 394 time zones known to the device.
+- Headless run-throughs: a new player entering two births by hand (one in a fall-back hour), the sample couple, and an existing three-evening garden choosing Later, then entering births with one unknown time and ticking the account copy. No page errors. The garden's evenings carried through, and the births and the account choice survived reloading.
+- Locally, the title showed 0.8 s after the page opened, with the code now first in the page. On the phone, the account lookup still holds the buttons for up to 7 s.
+- The results card reports only whether births were entered, whether times are known and where they're kept. It never shows names, dates, times or places.
+
+Credits: places from GeoNames (geonames.org), CC BY 4.0, credited under the birthplace field. Positions from astronomy-engine 2.1.19, MIT.

@@ -5,20 +5,23 @@
 // only then does the head move. A failed or interrupted write therefore leaves the last good save in
 // place. Loading tries the head's slot, then the other one. Export gives the same envelope as text; import
 // checks it, migrates it and returns a preview, and nothing replaces the active garden until the player
-// confirms. No birth data exists in this slice; when it does, it stays in these local saves.
+// confirms. Birth records and charts are kept in these local saves (D-018, D-020).
 //
 // The account copy. The private host gives each published version of the page its own storage, so a
 // garden kept only on the device would start over with every new build. The same envelope is therefore
 // mirrored to the host's per-person store (a private document only this player can read), and on opening
 // the page the newer of the two, by seq, is the one played. Anything named in LOCAL_ONLY never leaves the
-// device: it is stripped before mirroring and kept from the device copy when the account copy wins.
+// device unless the player chose to keep their births with their account (birthSync): it is stripped
+// before mirroring and kept from the device copy when the account copy wins.
 
 export const FORMAT = 'where-stars-hatch/garden';
 export const VERSION = 1;
 const KEYS = { a: 'wsh.garden.a', b: 'wsh.garden.b', head: 'wsh.garden.head' };
 
-// Fields that stay on this device and are never mirrored to the account copy. Birth data goes here when
-// charts arrive (AGENTS.md: local-first, shared only with an informed opt-in). Nothing uses them yet.
+// Fields that stay on this device: the two birth records and the charts made from them (AGENTS.md:
+// local-first, shared only with an informed opt-in). They go into the account copy only when the player
+// has ticked "keep our births with my account" (birthSync), which they can untick at any time; the next
+// save then rewrites the account copy without them.
 export const LOCAL_ONLY = ['birth', 'charts'];
 
 export function newGarden(now = Date.now()) {
@@ -34,6 +37,8 @@ export function newGarden(now = Date.now()) {
     hints: [],                                    // hint ids already shown
     history: [],                                  // the last few evenings, briefly, for the results card
     settings: { music: true, sounds: true, voices: true, reducedMotion: null }, // null: follow the device
+    birthSync: false,                             // the player's choice: births go with the account copy too
+    // birth: { a, b, enteredAt } and charts: { a, b, choice } arrive when the two births are entered
   };
 }
 
@@ -57,6 +62,8 @@ export function validate(d) {
   if (!isObj(d.flags)) p.push('flags are missing');
   if (!Array.isArray(d.hints)) p.push('hints are missing');
   if (!isObj(d.settings)) p.push('settings are missing');
+  if (d.birth !== undefined && !(isObj(d.birth) && isObj(d.birth.a) && isObj(d.birth.b))) p.push('the birth records are damaged');
+  if (d.charts !== undefined && !(isObj(d.charts) && isObj(d.charts.a) && isObj(d.charts.b))) p.push('the charts are damaged');
   return p;
 }
 
@@ -169,10 +176,15 @@ export function localBackend(storage) {
 
 // ---------- the account copy ----------
 const clone = x => JSON.parse(JSON.stringify(x));
-export function forMirror(data) { const d = clone(data); for (const k of LOCAL_ONLY) delete d[k]; return d; }
+export function forMirror(data) { const d = clone(data); if (!d.birthSync) for (const k of LOCAL_ONLY) delete d[k]; return d; }
+// The account copy won (it is newer). Its births are used only if the player chose to keep them with the
+// account; otherwise this device's own are kept (or none, on a new device).
 export function withLocalOnly(remote, local) {
   const d = clone(remote);
-  for (const k of LOCAL_ONLY) { delete d[k]; if (local && local[k] !== undefined) d[k] = clone(local[k]); }
+  for (const k of LOCAL_ONLY) {
+    if (d.birthSync && d[k] !== undefined) continue;
+    delete d[k]; if (local && local[k] !== undefined) d[k] = clone(local[k]);
+  }
   return d;
 }
 

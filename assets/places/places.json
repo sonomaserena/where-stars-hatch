@@ -1,0 +1,19 @@
+{
+ "file": "places.bin",
+ "bytes": 5295310,
+ "sha256": "a9ba12239db249e3b418731a41eed4d1c017950e9ee5e25d8e85743027536eaa",
+ "places": 237731,
+ "otherSpellings": 60380,
+ "countries": 246,
+ "timeZones": 394,
+ "source": {
+  "url": "https://download.geonames.org/export/dump/",
+  "files": {
+   "cities500.txt": "d3fbb5e3872571cd2214820ac9f60b59ed8127cd2ee63b16efa64927b4d78d46",
+   "admin1CodesASCII.txt": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+   "countryInfo.txt": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+  },
+  "downloaded": "2026-12-08"
+ },
+ "license": "Creative Commons Attribution 4.0 (CC BY 4.0). Credit: GeoNames, www.geonames.org. Shown in the game beside the birthplace search."
+}

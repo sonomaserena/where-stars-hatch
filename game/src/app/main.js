@@ -14,6 +14,9 @@ import { createRenderer } from '../render/playcanvas.js';
 import { createAudio } from '../platform/audio.js';
 import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
 import { accountBackend } from '../platform/account.js';
+import { createBirths } from './births.js';
+import { openChart } from './chartview.js';
+import { CHART_VERSION } from '../core/chart.js';
 
 window.__wshRunning = true;
 const $ = id => document.getElementById(id);
@@ -52,10 +55,10 @@ $('play').disabled = $('return').disabled = true;
 $('play-sub').textContent = 'Looking for your garden…';
 titleWait.then(() => { $('play').disabled = $('return').disabled = false; titleState(); });
 function titleState() {
-  $('play-sub').textContent = 'A new evening';
+  $('play-sub').textContent = 'Start a garden: enter two births';
   if (garden) {
     $('return').hidden = false;
-    $('return-sub').textContent = summary(garden).text;
+    $('return-sub').textContent = (garden.birth ? garden.birth.a.name + ' and ' + garden.birth.b.name + ' · ' : '') + summary(garden).text;
     $('play-sub').textContent = 'Start a fresh garden';
   }
   if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read; bring back a copy from the Garden menu';
@@ -66,11 +69,21 @@ titleState();
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
 mark('titleShown');
 
+// the births come first: a new garden starts from them, and a garden from before the charts is asked
+// for them (and can say "later")
+const births = createBirths({ openChart });
 $('play').onclick = () => {
   if (garden && !confirmFresh()) return;
-  begin(newGarden());
+  births.open({ mode: 'new', onBack: () => {}, onDone: r => { const g = newGarden(); withBirths(g, r); begin(g); } });
 };
-$('return').onclick = () => begin(garden);
+$('return').onclick = () => {
+  if (garden.birth) return begin(garden);
+  births.open({ mode: 'existing', onLater: () => begin(garden), onDone: r => { withBirths(garden, r); begin(garden); } });
+};
+function withBirths(g, r) {
+  g.birth = r.birth; g.charts = r.charts; g.birthSync = r.birthSync;
+  garden = g; writeSave();   // kept on the device straight away; with the account only if chosen
+}
 let freshArmed = false;
 function confirmFresh() {
   // a garden is never silently replaced: the first tap asks, the second starts afresh
@@ -85,6 +98,7 @@ function confirmFresh() {
 let R, game, trees, parts = {};
 async function begin(g) {
   garden = g; started = true;
+  $('births').hidden = true;
   audio.start();
   for (const [k, on] of Object.entries(garden.settings)) if (k !== 'reducedMotion') audio.set(k, on);
   $('start').hidden = true; $('loading').hidden = false;
@@ -452,6 +466,9 @@ function bindInput() {
     for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
   };
   $('journal-btn').onclick = openJournal;
+  $('chart-btn').hidden = !garden.charts;
+  $('chart-btn').onclick = () => openChart(garden);
+  $('birth-sync').onchange = e => { garden.birthSync = e.target.checked; savePending = clock + 0.1; };
   $('menu-btn').onclick = openMenu;
   for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => { b.closest('.veil').hidden = true; };
   for (const el of document.querySelectorAll('.veil')) el.addEventListener('click', e => { if (e.target === el) el.hidden = true; });
@@ -487,6 +504,7 @@ function openMenu() {
   $('save-status').textContent = lastSaveNote + ' ' + summary(garden).text + '.';
   for (const box of document.querySelectorAll('[data-set]')) box.checked = box.dataset.set === 'reducedMotion' ? reduced() : !!garden.settings[box.dataset.set];
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
+  $('births-menu').hidden = !garden.birth; $('birth-sync').checked = !!garden.birthSync;
   $('menu').hidden = false;
 }
 function checkImport() {
@@ -529,7 +547,7 @@ function showResults() {
   noteEvening();
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
-    'Where Stars Hatch · first playable slice · evenings at the dock and the hill',
+    'Where Stars Hatch · first playable slice · two births, the chart, the dock and the hill',
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
@@ -546,10 +564,17 @@ function showResults() {
     'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' || loaded.status === 'account' ? (loaded.status === 'account' ? 'the account copy,' : loaded.status) + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),
     'Account copy: ' + account.status + (account.seq ? ' (save #' + account.seq + ')' : '') + (account.why ? ', ' + account.why : '') + ' · ' + mirror.state.written + ' written' + (mirror.state.failed ? ', ' + mirror.state.failed + ' failed: ' + mirror.state.lastError : ''),
     'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
+    'Births: ' + birthsLine() + ' · chart engine ' + CHART_VERSION,
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
   $('report').textContent = lines.join('\n');
   $('results').hidden = false;
+}
+// what the card says about the births: never the names, dates, times or places themselves
+function birthsLine() {
+  if (!garden.birth) return 'not entered yet';
+  const t = ['a', 'b'].map(k => garden.birth[k].time ? 'time known' : 'time unknown').join(' and ');
+  return (garden.birth.sample ? 'the sample couple' : 'two entered') + ' (' + t + '), ' + (garden.birthSync ? 'kept with the account too' : 'kept on this phone only');
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };

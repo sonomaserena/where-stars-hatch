@@ -1,0 +1,189 @@
+{
+ "source": "Skyfield 1.55 with JPL DE440s, instants as UT1; zoneinfo for local time; asc and mc found numerically from the horizon and meridian",
+ "births": [
+  {
+   "label": "Chicago 1990",
+   "date": "1990-04-12",
+   "time": "07:45",
+   "lat": 41.85,
+   "lon": -87.65,
+   "tz": "America/Chicago",
+   "utc": "1990-04-12T12:45:00Z",
+   "lonDeg": {
+    "sun": 22.3486,
+    "moon": 228.606,
+    "mercury": 41.7319,
+    "venus": 336.3991,
+    "mars": 323.7239,
+    "jupiter": 94.1417,
+    "saturn": 294.9283,
+    "uranus": 279.5883,
+    "neptune": 284.57,
+    "pluto": 227.0646,
+    "asc": 54.2128,
+    "mc": 301.8091
+   }
+  },
+  {
+   "label": "London 1987",
+   "date": "1987-11-23",
+   "time": "23:10",
+   "lat": 51.50853,
+   "lon": -0.12574,
+   "tz": "Europe/London",
+   "utc": "1987-11-23T23:10:00Z",
+   "lonDeg": {
+    "sun": 241.1238,
+    "moon": 277.0331,
+    "mercury": 225.3002,
+    "venus": 264.8881,
+    "mars": 209.8869,
+    "jupiter": 20.5579,
+    "saturn": 261.0111,
+    "uranus": 265.3956,
+    "neptune": 276.414,
+    "pluto": 220.7446,
+    "asc": 151.7185,
+    "mc": 52.1746
+   }
+  },
+  {
+   "label": "Mumbai 2001",
+   "date": "2001-08-30",
+   "time": "14:05",
+   "lat": 19.07283,
+   "lon": 72.88261,
+   "tz": "Asia/Kolkata",
+   "utc": "2001-08-30T08:35:00Z",
+   "lonDeg": {
+    "sun": 157.0436,
+    "moon": 298.4086,
+    "mercury": 177.4955,
+    "venus": 123.788,
+    "mars": 265.4898,
+    "jupiter": 99.6714,
+    "saturn": 74.2831,
+    "uranus": 322.2798,
+    "neptune": 306.5911,
+    "pluto": 252.552,
+    "asc": 262.3824,
+    "mc": 180.258
+   }
+  },
+  {
+   "label": "Sydney 1975",
+   "date": "1975-02-02",
+   "time": "03:20",
+   "lat": -33.86785,
+   "lon": 151.20732,
+   "tz": "Australia/Sydney",
+   "utc": "1975-02-01T16:20:00Z",
+   "lonDeg": {
+    "sun": 312.1826,
+    "moon": 202.174,
+    "mercury": 324.9739,
+    "venus": 333.0266,
+    "mars": 277.992,
+    "jupiter": 349.4859,
+    "saturn": 103.398,
+    "uranus": 212.4658,
+    "neptune": 251.3354,
+    "pluto": 189.1306,
+    "asc": 273.9722,
+    "mc": 166.3716
+   }
+  },
+  {
+   "label": "Reykjavik 1963",
+   "date": "1963-06-18",
+   "time": "12:00",
+   "lat": 64.13548,
+   "lon": -21.89541,
+   "tz": "Atlantic/Reykjavik",
+   "utc": "1963-06-18T12:00:00Z",
+   "lonDeg": {
+    "sun": 86.5366,
+    "moon": 45.3727,
+    "mercury": 64.0501,
+    "venus": 66.8869,
+    "mars": 157.8925,
+    "jupiter": 15.368,
+    "saturn": 322.9274,
+    "uranus": 151.8489,
+    "neptune": 223.2403,
+    "pluto": 159.7341,
+    "asc": 165.1436,
+    "mc": 65.9981
+   }
+  },
+  {
+   "label": "Los Angeles 1999",
+   "date": "1999-12-31",
+   "time": "18:30",
+   "lat": 34.05223,
+   "lon": -118.24368,
+   "tz": "America/Los_Angeles",
+   "utc": "2000-01-01T02:30:00Z",
+   "lonDeg": {
+    "sun": 279.9654,
+    "moon": 218.5531,
+    "mercury": 271.2737,
+    "venus": 241.0873,
+    "mars": 327.6563,
+    "jupiter": 25.2372,
+    "saturn": 40.4037,
+    "uranus": 314.7893,
+    "neptune": 303.179,
+    "pluto": 251.4408,
+    "asc": 121.2402,
+    "mc": 20.916
+   }
+  },
+  {
+   "label": "Nairobi 1958",
+   "date": "1958-09-03",
+   "time": "05:55",
+   "lat": -1.28333,
+   "lon": 36.81667,
+   "tz": "Africa/Nairobi",
+   "utc": "1958-09-03T02:55:00Z",
+   "lonDeg": {
+    "sun": 160.1082,
+    "moon": 33.6903,
+    "mercury": 144.7237,
+    "venus": 142.1076,
+    "mars": 53.8214,
+    "jupiter": 209.2437,
+    "saturn": 259.178,
+    "uranus": 133.7412,
+    "neptune": 212.6774,
+    "pluto": 152.3041,
+    "asc": 149.9565,
+    "mc": 64.2898
+   }
+  },
+  {
+   "label": "Sao Paulo 2010",
+   "date": "2010-01-20",
+   "time": "21:40",
+   "lat": -23.5475,
+   "lon": -46.63611,
+   "tz": "America/Sao_Paulo",
+   "utc": "2010-01-20T23:40:00Z",
+   "lonDeg": {
+    "sun": 300.8145,
+    "moon": 2.5583,
+    "mercury": 277.2707,
+    "venus": 302.9905,
+    "mars": 133.2677,
+    "jupiter": 330.6483,
+    "saturn": 184.6035,
+    "uranus": 353.7408,
+    "neptune": 325.2323,
+    "pluto": 274.0072,
+    "asc": 151.8202,
+    "mc": 70.2283
+   }
+  }
+ ]
+}

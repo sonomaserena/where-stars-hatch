@@ -153,3 +153,28 @@ test('an account copy that fails or never answers leaves the device garden in ch
   const damaged = createMirror({ get: async () => '{"format":"where-stars-hatch/garden","version":1,"checksum":"0","data":{}}', set: async () => {} });
   assert.equal((await damaged.load()).status, 'damaged');
 });
+
+test('births stay on the device unless the player chose to keep them with the account', async () => {
+  const { newGarden, forMirror, withLocalOnly, validate } = await import('../src/core/save.js');
+  const g = newGarden();
+  g.birth = { a: { name: 'A', date: '1990-01-01', time: null, place: { lat: 1, lon: 1, tz: 'UTC' } }, b: { name: 'B', date: '1991-01-01', time: '10:00', place: { lat: 1, lon: 1, tz: 'UTC' } } };
+  g.charts = { a: { lon: {} }, b: { lon: {} } };
+  assert.deepEqual(validate(g), []);
+  assert.equal(g.birthSync, false);
+  const out = forMirror(g);
+  assert.equal(out.birth, undefined); assert.equal(out.charts, undefined); assert.equal(out.birthSync, false);
+  // a new device gets the account copy without births
+  assert.equal(withLocalOnly(out, null).birth, undefined);
+  // ticked: the births travel, and a new device takes them from the account copy
+  g.birthSync = true;
+  const synced = forMirror(g);
+  assert.equal(synced.birth.a.name, 'A');
+  assert.equal(withLocalOnly(synced, null).birth.b.time, '10:00');
+  // unticked again: the next account copy has none, and this device keeps its own
+  g.birthSync = false;
+  const again = withLocalOnly(forMirror(g), g);
+  assert.equal(again.birth.a.name, 'A');
+  assert.equal(forMirror(g).birth, undefined);
+  g.birth = { a: 'broken' };
+  assert.ok(validate(g).length);
+});

@@ -89,6 +89,59 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 #fade{position:absolute;inset:0;background:var(--deep);opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:4}
 #fade.on{opacity:.82}
 #error{position:absolute;z-index:9;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 58px);background:var(--rose);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+/* births: the two birth records, on parchment over the evening sky */
+#births{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#25284f 0%,#3b3e74 45%,#8f7aab 100%);padding:calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 18px);z-index:3}
+#births .page{width:min(100%,540px);margin:0 auto;background:var(--paper);border-radius:22px;padding:18px 18px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#births h2{margin:0 0 4px;font-size:27px;line-height:1.1}
+#births .step{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin:0 0 4px}
+#births p{margin:0 0 10px}
+#births .soft,.chart .soft{color:var(--soft);font-size:14px}
+.field{display:block;margin:14px 0 0}
+.field>span{display:block;font-weight:800;font-size:16px}
+.field>small{display:block;color:var(--soft);font-size:13.5px;line-height:1.35;margin:1px 0 6px}
+.field input[type=text],.field input[type=date],.field input[type=time]{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:17px Nunito,system-ui,sans-serif;color:var(--ink);background:#fffdf7;-webkit-appearance:none;appearance:none}
+.field input:disabled{opacity:.45}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.check input{width:24px;height:24px;accent-color:var(--ink);flex:none}
+.results{list-style:none;margin:6px 0 0;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.results li button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fffdf7;padding:10px 12px;min-height:48px;font-size:16px}
+.results li:last-child button{border-bottom:0}
+.results li button small{display:block;color:var(--soft);font-size:13px}
+.results li button.on{background:var(--paper2);box-shadow:inset 4px 0 0 var(--honey)}
+.chosen{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper2);border-radius:12px;padding:10px 12px;margin-top:6px}
+.chosen button{border:2px solid var(--ink);background:transparent;border-radius:10px;min-height:40px;padding:0 12px;font-weight:800}
+.notice{background:#fff;border:1px dashed var(--rose);border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:15px}
+.notice .row{margin-top:8px}
+.problems{color:#a2394a;font-size:15px;margin:12px 0 0}
+.credit{font-size:12px;color:var(--soft);margin:6px 0 0}
+#births .row,.chart .row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+#births .row button,.chart .row button,.notice .row button{min-height:48px;padding:0 18px;border-radius:14px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:16px}
+#births .row button.primary,.chart .row button.primary{background:var(--ink);color:var(--paper2)}
+#births .row .grow{flex:1}
+.pair{display:grid;gap:10px;margin:12px 0}
+.who-card{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fffdf7}
+.who-card h3{margin:0 0 2px;font-size:19px}
+.who-card p{margin:0;font-size:15px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.optin{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0 0;background:#fffdf7}
+.optin p{font-size:14px;color:var(--soft);margin:4px 0 0}
+/* our chart */
+.chart{z-index:8;position:fixed}
+.chart .sheet{padding:16px}
+.tabs{display:flex;gap:6px;margin:6px 0 10px}
+.tabs button{flex:1;min-height:42px;border-radius:12px;border:2px solid var(--ink);background:var(--paper2);font-weight:800}
+.tabs button.on{background:var(--ink);color:var(--paper2)}
+#wheel svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;touch-action:manipulation}
+#wheel text{font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',Nunito,sans-serif}
+#wheel .pt{cursor:pointer}
+#wheel-read{min-height:4.5em;background:var(--paper2);border-radius:12px;padding:10px 12px;margin:8px 0 0;font-size:15px}
+#chart-list h3{margin:14px 0 4px;font-size:18px}
+#chart-list table{width:100%;border-collapse:collapse;font-size:15px}
+#chart-list td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+#chart-list td.g{width:1.6em;font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2',sans-serif;font-size:17px}
+#chart-list td.n{text-align:right;color:var(--soft);white-space:nowrap}
+#chart-list .asp td{font-size:14.5px}
+.flag{display:inline-block;font-size:12px;font-weight:800;color:var(--rose);border:1px solid var(--rose);border-radius:8px;padding:0 6px;margin-left:4px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#caption,#title .bar i{transition:none}}
 </style>
 </head>
@@ -111,15 +164,25 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <g transform="translate(206 112)"><circle cx="0" cy="18" r="9" fill="#f7f1f2"/><ellipse cx="-4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><ellipse cx="4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><circle cx="-3" cy="17" r="1.2" fill="#2d2535"/><circle cx="3" cy="17" r="1.2" fill="#2d2535"/></g>
     </svg>
     <h1 class="name">Where Stars Hatch</h1>
-    <p class="lede">The first evening at the dock. The lantern by the pond is lit, and someone is fishing.</p>
+    <p class="lede">Two births make a garden. Enter both, and step out onto your small planet at dusk.</p>
     <div id="start">
       <button class="big" id="play">Play<small id="play-sub">A new evening</small></button>
       <button class="big quiet" id="return" hidden>Return to garden<small id="return-sub" style="color:#f3e5ee"></small></button>
     </div>
     <div id="loading" hidden><div class="bar"><i id="bar"></i></div><div id="loading-text">Unpacking…</div></div>
-    <p class="note">A private test build. The boy is the test character; the bunny is a stand-in for the hatchling families. No personal information is used, and your garden is saved only on this device.</p>
+    <p class="note">A private test build. The boy is the test character; the bunny is a stand-in for the hatchling families. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
   </div>
 </section>
+
+<section id="births" aria-label="Two births" hidden><div class="page" id="births-page"></div></section>
+
+<section class="veil chart" id="chart" hidden><div class="sheet" role="dialog" aria-label="Our chart">
+  <h2 class="name" id="chart-title">Our chart</h2>
+  <div class="tabs"><button data-tab="wheel" class="on">Wheel</button><button data-tab="list">List</button></div>
+  <div id="wheel"></div>
+  <div id="chart-list" hidden></div>
+  <div class="row"><button class="primary" data-close>Close</button></div>
+</div></section>
 
 <section id="game" aria-label="The planet">
   <div id="stars"></div>
@@ -127,6 +190,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="fade"></div>
   <div class="top">
     <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
+    <button class="pill" id="chart-btn" hidden>Our chart</button>
     <span class="grow"></span>
     <span class="pill" id="fps" hidden>– fps</span>
     <button class="pill" id="journal-btn">Journal</button>
@@ -154,6 +218,11 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <label class="toggle">Sounds<input type="checkbox" data-set="sounds"></label>
     <label class="toggle">Voices<input type="checkbox" data-set="voices"></label>
     <label class="toggle">Reduce motion<input type="checkbox" data-set="reducedMotion"></label>
+    <div id="births-menu" hidden>
+    <h3>Your two births</h3>
+    <label class="toggle">Keep our births with my account<input type="checkbox" id="birth-sync"></label>
+    <p class="soft">Off: the births stay on this phone, and a new phone or a fresh start asks for them again. On: they’re kept with your garden in your account, where only you can open them. Turning it off removes them from your account at the next save.</p>
+    </div>
     <h3>Keep a copy of your garden</h3>
     <p class="soft">Phones can clear a site’s saved data after a while. A copy keeps your garden safe; bring it back here any time.</p>
     <div class="row"><button id="export">Save a copy</button><button id="import-btn">Bring back a copy</button></div>
@@ -173,22 +242,25 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>After the frog, did the lamp on the hill draw you up there? Was it clear which way to go?</li>
-      <li>Did Mrs. Birdsong feel like someone in the middle of her own evening? Was there a line you liked, or one that rang false?</li>
-      <li>Looking through her telescope: was that a nice moment, or did it fall flat?</li>
-      <li>Was there anything on the hill that made you curious?</li>
-      <li>Close the page and open it again. Did your garden come back?</li>
-      <li>Anything that felt off: hard to tap, too dark, too slow, a stutter, a warm phone?</li>
+      <li>Entering the two births: was anything confusing, fiddly or slow? Did the birthplace search find your places?</li>
+      <li>Open Our chart and compare it with a chart site you trust. Do the planets’ signs and degrees match? (Houses here are whole-sign, so they can differ from a site that uses Placidus.)</li>
+      <li>Did the wheel and the list make sense to you? Was there anything you wanted to tap that did nothing?</li>
+      <li>Did the choice about keeping births with your account read clearly?</li>
+      <li>Anything that felt off: hard to tap, too slow to open, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>
     <div class="row"><button class="primary" id="copy">Copy results</button><button data-close>Back to the planet</button></div>
   </div></div>
 </section>
 
+<!--CODE-->
 <script>
 {
   // Everything travels inside this page (the private host can't serve separate files to iPhones).
   // The packed blocks are base85 text, 5 characters per 4 bytes; build.mjs writes the alphabet in here.
+  // The game's code comes first and starts at once, so the title shows while the larger blocks (the
+  // doll, the bunny, the list of birthplaces) are still arriving; each block is followed by a small
+  // marker, and unpacking a block waits for its marker.
   const B85 = "%B85%", B85V = new Uint8Array(128);
   for (let i = 0; i < 85; i++) B85V[B85.charCodeAt(i)] = i;
   const fromBase85 = (s, length) => {
@@ -196,23 +268,31 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     for (let i = 0, j = 0; i < n; i++, j += 5) dv.setUint32(i * 4, (((B85V[s.charCodeAt(j)] * 85 + B85V[s.charCodeAt(j + 1)]) * 85 + B85V[s.charCodeAt(j + 2)]) * 85 + B85V[s.charCodeAt(j + 3)]) * 85 + B85V[s.charCodeAt(j + 4)]);
     return out.subarray(0, length);
   };
+  const arrived = id => new Promise((ok, no) => {
+    const check = () => {
+      if (document.getElementById(id + '-end')) return ok(document.getElementById(id)), true;
+      if (document.readyState !== 'loading') return no(new Error(id + ' is missing from this page')), true;
+      return false;
+    };
+    if (check()) return;
+    const t = setInterval(() => { if (check()) clearInterval(t); }, 40);
+  });
+  window.__arrived = arrived;
   window.__unpack = async id => {
-    const el = document.getElementById(id);
-    if (!el) throw new Error(id + ' is missing from this page');
+    const el = await arrived(id);
     const packed = fromBase85(el.textContent.trim(), +el.dataset.gz);
     return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
   };
   const fail = text => { const e = document.getElementById('error'); e.hidden = false; e.textContent = text; document.getElementById('loading-text').textContent = 'This did not start: ' + text; };
   addEventListener('error', e => { if (!window.__wshRunning) fail(String(e.message || e.error)); });
-  // the game code is unpacked and started as a module; it waits for the page's packed blocks
-  const boot = async () => {
+  // the game code is unpacked and started as a module
+  (async () => {
     try {
       const code = new TextDecoder().decode(await window.__unpack('code-game'));
       try { await import(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); }
       catch (e) { const s = document.createElement('script'); s.type = 'module'; s.textContent = code; document.head.append(s); }
     } catch (e) { fail('Could not unpack the game: ' + e.message); }
-  };
-  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot, { once: true }) : boot();
+  })();
 }
 </script>
 <!--EMBED-->

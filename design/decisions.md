@@ -114,3 +114,40 @@ Two rules apply from the first build, so the Astral Bloom mistake of being locke
 - **Stand-ins.** She is the test doll again, recoloured, with round brass glasses, two honey-silver buns, the season's hat, needles or a book, and the doll's own clips. Her raised finger, the cup and the look over her glasses are carried by captions until she has her own model and gestures. Her chairs, table and telescope are simple built shapes for the art pass to remake.
 
 **Founder acceptance, December 8, 2026.** The founder played the hill build on iPhone and accepted it: the lamp drew them up the hill, Mrs. Birdsong felt like someone in the middle of her own evening, every line landed, and the telescope was "nice and interactive". Her body is a stand-in (the player's doll, retinted) until she has her own model.
+
+## D-020 · The front door: two births and the chart
+
+**December 8, 2026.** The founder's direction is that the game is reached through the births: title, then both people's births, then the hatching. Round one builds the births and the chart. The egg and the hatching follow in round two, then the orchard.
+
+- **Chart engine.** Rebuilt from the Astral Bloom engine (D-016) as plain code in `game/src/core/chart.js`.
+  - Inputs and outputs:
+    - Apparent positions on the true ecliptic of date (tropical), from astronomy-engine 2.1.19 (MIT).
+    - The Ascendant and Midheaven, from apparent sidereal time and the true obliquity.
+    - Whole-sign houses.
+  - Accuracy, against JPL DE440s through Skyfield on eight synthetic births from 1958 to 2010: within 18″ for every planet and 0.4″ for the angles. The reference instants are UT1, because birth clocks before 1972 kept civil time.
+  - A saved chart carries its engine version, `chart-1`, and is never silently recalculated.
+- **Unknown times.**
+  - The chart is cast for local noon, with no angles or houses.
+  - Planets that change sign that day are marked.
+  - Aspects to the Moon are marked as depending on the time.
+- **Time zones.**
+  - The birthplace's IANA zone history, as shipped on the device, turns local clock time into an instant.
+  - A time that happened twice asks which it was.
+  - A time that never happened offers what a running clock would have shown.
+- **Birthplaces.**
+  - All 237,731 GeoNames populated places (cities500, CC BY 4.0, credited in the form) are built into a 5.3 MB list, 2.1 MB gzipped, that travels inside the page.
+  - The list is searched on the phone, so nothing typed is sent anywhere. Other spellings are included for places of 100,000 or more people.
+  - Coordinates are rounded to 0.01°, which moves the angles by under a minute of arc.
+  - This was chosen over an online lookup for privacy, and over the per-prefix files Astral Bloom fetched because the private host can't serve separate files to iPhones.
+- **Synastry.** Aspects with orbs: conjunction and opposition 7°, square and trine 6°, sextile 4°, plus 1° when the Sun or Moon is involved and minus 2° for an angle. Pairs of outer planets and pairs of angles are left out.
+- **Privacy and records.**
+  - Births and charts stay on the device unless the player ticks "Also keep our births with my account" (D-018). Unticking removes them from the account copy at the next save.
+  - The form asks the player to check with the other person before using their details.
+  - The results card never shows birth details.
+- **Page loading.** The game's code now comes first in the page and starts at once. The doll, bunny and place list follow, and each is waited for when needed. The page grew from 10.2 to 12.8 MB.
+- **Not yet:**
+  - the title's stars and lullaby, the egg and the hatching (round two);
+  - Mrs. Birdsong's chart question;
+  - correcting a birth after the garden has begun;
+  - hatchling traits drawn from the charts.
+

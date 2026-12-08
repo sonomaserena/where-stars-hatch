@@ -11,6 +11,8 @@ import { join } from 'node:path';
 
 const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-slim-half-light.glb', sha: 'f5411ee191bc6116589cf7b2eac1c015d2c85fb57e4c94e2b8b8f88effac6af2' };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
+// the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
+const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
 const BUNNY = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, file: 'hatchling-bunny.glb', sha: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da' };
 const LIMIT = 16 * 1024 * 1024; // the host's page limit
 const sha256 = b => createHash('sha256').update(b).digest('hex');
@@ -31,7 +33,7 @@ function shuffle(bytes) {
 const walkFiles = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walkFiles(p) : [p]; });
 
 // the build ID covers every source file, so a changed byte means a new ID
-const sources = ['package.json', 'package-lock.json', 'build.mjs', 'index.html', ...walkFiles('src').sort()];
+const sources = ['package.json', 'package-lock.json', 'build.mjs', 'index.html', ...walkFiles('src').sort(), '../assets/places/places.json'];
 const digest = createHash('sha256');
 for (const f of sources) digest.update(f + '\0').update(readFileSync(f));
 const id = 'game-' + digest.digest('hex').slice(0, 10);
@@ -39,19 +41,24 @@ const id = 'game-' + digest.digest('hex').slice(0, 10);
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist', { recursive: true });
 const blocks = [];
+const end = id => `<i id="${id}-end" hidden></i>`;
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
   target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id) } });
 const code = pack(Buffer.from(r.outputFiles[0].contents));
-blocks.push(`<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>`);
+const codeBlock = `<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>` + end('code-game');
 const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
 const doll = pack(shuffle(glb));
-blocks.push(`<script type="text/plain" id="doll" data-name="${DOLL.file}" data-bytes="${glb.length}" data-sha256="${sum}" data-gz="${doll.length}">${doll.text}</script>`);
+blocks.push(`<script type="text/plain" id="doll" data-name="${DOLL.file}" data-bytes="${glb.length}" data-sha256="${sum}" data-gz="${doll.length}">${doll.text}</script>` + end('doll'));
 const bunnyBytes = readFileSync(BUNNY.dir + BUNNY.file), bunnySum = sha256(bunnyBytes);
 if (bunnySum !== BUNNY.sha) throw new Error(BUNNY.file + ' does not match the recorded file: ' + bunnySum);
 const bunny = pack(shuffle(bunnyBytes));
-blocks.push(`<script type="text/plain" id="bunny" data-name="${BUNNY.file}" data-bytes="${bunnyBytes.length}" data-sha256="${bunnySum}" data-gz="${bunny.length}">${bunny.text}</script>`);
-const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--EMBED-->', () => blocks.join('\n'));
+blocks.push(`<script type="text/plain" id="bunny" data-name="${BUNNY.file}" data-bytes="${bunnyBytes.length}" data-sha256="${bunnySum}" data-gz="${bunny.length}">${bunny.text}</script>` + end('bunny'));
+const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
+if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
+const places = pack(placesBytes);
+blocks.push(`<script type="text/plain" id="places" data-sha256="${placesMeta.sha256}" data-count="${placesMeta.places}" data-gz="${places.length}">${places.text}</script>` + end('places'));
+const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
 if (Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
 writeFileSync('dist/index.html', page);
 console.log(id, 'doll ' + sum.slice(0, 12), 'code ' + r.outputFiles[0].contents.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');

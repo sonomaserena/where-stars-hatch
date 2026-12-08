@@ -2,8 +2,7 @@
 // Here it is unpacked, checked against the recorded file's SHA-256, and readied for the game.
 
 export async function readDoll(id) {
-  const el = document.getElementById(id);
-  if (!el) throw new Error('the doll is missing from this page');
+  const el = await window.__arrived(id);    // the page may still be arriving
   const shuffled = await window.__unpack(id);
   // undo the byte-plane shuffle build.mjs applied before compressing
   const m = Math.floor(shuffled.length / 4), out = new Uint8Array(shuffled.length);
