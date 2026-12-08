@@ -20,7 +20,7 @@ const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
 const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
-const OPENING_VIEW = { angle: Math.PI / 2, reach: 2.0, back: 3.3, side: 2.0, up: 2.4 };
+export const OPENING_VIEW = { fromDoor: 0.55, playerFromDoor: 2.6, back: 3.3, side: 2.6, up: 2.4 };
 const VIEWS = {
   wander: { distance: 4.2, pitch: 0.38, lift: 1.0 },
   closer: { distance: 2.3, pitch: 0.1, lift: 1.1 },
@@ -63,8 +63,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   if (garden.charts && !garden.hatched) {
     kin = inherit(garden.charts);
     egg = buildEgg(kin.colours);
-    // beside the path rather than along it, so the camera can stand behind the player without the cottage in the way
-    const f = player.w.f, a = OPENING_VIEW.angle, dir = rotate(f, player.w.n, a), spot = v.norm(v.add(player.w.n, v.mul(dir, OPENING_VIEW.reach / RADIUS)));
+    // on the path just in front of the cottage steps, where nothing grows (founder test: beside the path it
+    // landed in a bush). The player turns round to it, so the camera stands down the open path with the
+    // lit door and windows behind the egg.
+    const spot = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, OPENING_VIEW.fromDoor / RADIUS)));
+    player.w.n = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, OPENING_VIEW.playerFromDoor / RADIUS)));
     opening = createOpening({ spot, facing: v.sub(player.w.n, spot), eggHeight: egg.height, seamToward: egg.seamToward, emit, reducedMotion });
     player.w.f = tangent(v.sub(spot, player.w.n), player.w.n);
     cam.heading = player.w.f; cam.openF = player.w.f;

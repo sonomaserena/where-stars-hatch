@@ -5,6 +5,7 @@ import { natal } from '../src/core/chart.js';
 import { inherit, STAR_COLOURS, FAMILIES } from '../src/core/hatching.js';
 import { buildEgg } from '../src/core/egg.js';
 import { createGame } from '../src/core/game.js';
+import { pathDistance, COTTAGE_DOOR, dist, buildDecor, TREES } from '../src/core/world.js';
 import { newGarden } from '../src/core/save.js';
 
 // synthetic births only
@@ -81,4 +82,14 @@ test('with reduced motion the egg is waiting on the path at once', () => {
   const garden = newGarden(); garden.charts = charts();
   const game = createGame({ garden, reducedMotion: true });
   assert.equal(game.opening.phase, 'egg');
+});
+
+test('the egg lands on the path in front of the cottage steps, clear of trees', () => {
+  buildDecor();
+  const garden = newGarden(); garden.charts = charts();
+  const game = createGame({ garden }), spot = game.opening.spot;
+  assert.ok(pathDistance(spot) < 0.3, 'on the path');
+  const d = dist(spot, COTTAGE_DOOR);
+  assert.ok(d > 0.4 && d < 0.8, 'just in front of the steps: ' + d);
+  for (const t of TREES) assert.ok(dist(spot, t.n) > t.reach + 0.5);
 });

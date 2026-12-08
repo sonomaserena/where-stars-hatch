@@ -181,3 +181,6 @@ December 8, 2026. Round two of the front door the founder approved (D-020). A ga
 - **Reduced motion.** The egg is already waiting on the path, with no stars falling.
 
 Checks: 49 tests pass, five of them new for the hatching. Headless run-throughs with no page errors covered a new garden through to meeting the hatchling, a reload with no second hatching, and a three-evening garden without a hatchling getting the opening.
+
+**Founder acceptance, December 8, 2026.** The founder started a new game on iPhone and accepted round two. The title's stars and the lullaby were "lovely". The stars, the warmings, the meeting and the name all landed. The one issue was that the egg came down in a bush beside the path, in the same place every time. At the founder's suggestion it now lands on the path in front of the cottage steps, and the player turns to watch it with the lit door behind (page version `1796749668-8894`). The change is within the accepted scope and needs no second test.
+

@@ -183,3 +183,21 @@ Checks:
   - a three-evening garden without a hatchling getting the opening in place of its return scene.
 - The results card has a new "Hatching" line with the name, the family, the elements and when it hatched. It shows no birth details.
 
+### Founder test, December 8, 2026: the egg and the hatching accepted
+
+The founder started a new game on iPhone with `game-05ce56b79e` and accepted round two, answering each question:
+
+- They saw the two stars meet on the title, and the lullaby started at their touch. "It was lovely."
+- They could follow the stars down. The only issue: the egg landed in a bush, which hid it.
+- It was clear what to do with the egg, and the warmings seemed to build. The opening was partly hidden by the same bush. They asked whether the egg always lands in the same place and suggested in front of the cottage.
+- The hop, the name in stars and the card landed the meeting, and the name suited the hatchling.
+- Nothing felt off: length, tapping, stutter and heat were all fine.
+
+## Published, December 8, 2026: the egg lands before the cottage steps
+
+Build `game-96ac6ace48`, `dist/index.html` SHA-256 `4c2ed661acbab968b7f23b588385c2fba9510c14f5758f6865b14294668135f2`, is private page version `1796749668-8894`. The SHA-256 was confirmed with list_files.
+
+Yes, the egg landed in the same place every time: beside the path, against the same bush. It now lands on the path 0.55 m in front of the cottage steps, where bushes and flowers never grow. For the opening the player stands 2.6 m down the path and turns to face it, with the camera down the open path and the lit door behind the egg.
+
+A new test checks that the spot is on the path and clear of trees. 50 tests pass. A headless run-through had the egg, the lotus and the meeting all in clear view, with no page errors.
+

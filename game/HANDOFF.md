@@ -1,6 +1,6 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 8, 2026, later: front door round two (the egg and the hatching, D-021) is published as page version `1796747270-1b6a`, build `game-05ce56b79e`, and awaits the founder's test.** Next, after their answers: Mrs. Birdsong's chart question, then the orchard. The fox, bear and axolotl models come later, with a page-size plan.
+> **Update, December 8, 2026, later: front door round two (the egg and the hatching, D-021) was accepted by the founder on iPhone.** The egg now lands in front of the cottage steps instead of in a bush (page version `1796749668-8894`, build `game-96ac6ace48`). Next, after their answers: Mrs. Birdsong's chart question, then the orchard. The fox, bear and axolotl models come later, with a page-size plan.
 >
 > **Update, December 8, 2026: built, published and accepted by the founder on iPhone.** The cottage-step fix is live as page version `1796729602-f287`; its first opening carried the founder's three evenings across the new build, confirming D-018. Front door round one (two births and Our chart, D-020) is published as page version `1796730879-4031` and was accepted by the founder on iPhone. Next is round two: the title's falling stars and lullaby, the egg and the hatching from the Astral Bloom scene (D-016). After that come Mrs. Birdsong's chart question and then the orchard.
 >
