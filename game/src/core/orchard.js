@@ -3,13 +3,13 @@
 // leaves, an apple, a glitter of frost), and take a stored apple from the basket to hand to your
 // hatchling. Plain rules and numbers only; game.js moves the hatchling, the drawing layer shows frame().
 import { v, tangent, basisQuat, quatAxis, quatMul } from './math.js';
-import { RADIUS, ORCHARD, dist } from './world.js';
+import { RADIUS, ORCHARD, TREES, dist } from './world.js';
 import { ORCHARD_TEXT } from './content.js';
 
 const O = ORCHARD;
 const surface = (n, h = 0) => v.mul(n, RADIUS + h);
 const along = (n, dir, m) => v.norm(v.add(n, v.mul(dir, m / RADIUS)));
-const APPLE_R = 0.1, DROPS_PER_EVENING = 3, FALLS = 18;
+const APPLE_R = 0.1, DROPS_PER_EVENING = 3, FALLS = 18, SWAY_TIME = 1.8;
 
 export function createOrchard({ garden, visit, emit, rand, season }) {
   const mem = garden.orchard || (garden.orchard = { shakes: 0, apples: 0, shared: 0, lines: {} });
@@ -25,7 +25,7 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
   const basketSpot = () => O.at(O.basket[0] + 0.55, O.basket[1]);
 
   function shake(i) {
-    st.shakes++; mem.shakes++;
+    st.shakes++; mem.shakes++; st.shook = { i, age: 0 };
     emit('sound', { name: 'rustle' });
     const n = trunks[i], up = n, f = O.frame.f, r = v.cross(up, f), crown = O.treeInfo?.[i]?.crown ?? 1.55;
     const kind = season === 'spring' ? 'petal' : season === 'winter' ? 'frost' : 'leaf';
@@ -97,6 +97,7 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
   }
 
   function update(dt, { playerN, hour, near }) {
+    if (st.shook) { st.shook.age += dt; if (st.shook.age > SWAY_TIME) st.shook.done = true; }
     for (let i = st.falls.length - 1; i >= 0; i--) {
       const q = st.falls[i];
       q.age += dt;
@@ -128,12 +129,24 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     }
   }
 
+  // a shaken tree rocks about the foot of its trunk, away from and back toward whoever shook it, and settles
+  function sway() {
+    const k = st.shook; if (!k) return null;
+    const n = trunks[k.i], tree = TREES.findIndex(t => t.n === O.treeInfo?.[k.i]?.n);
+    if (tree < 0) return null;
+    const a = k.done ? 0 : 0.07 * Math.sin(k.age * 16) * Math.exp(-k.age * 2.6);
+    const toPath = tangent(v.sub(shakeSpot(k.i), n), n), axis = v.cross(n, toPath);
+    if (k.done) st.shook = null;
+    return { tree, quat: quatAxis(axis, a) };
+  }
+
   function frame() {
     return {
       falls: st.falls.filter(q => q.age >= 0).map(q => ({ pos: q.p, kind: q.kind, spin: q.spin + q.age * 2.4, alpha: Math.min(1, (q.life - q.age) / 0.6) })),
       apples: [...st.apples.map(a => ({ pos: surface(a.n, a.lift), quat: quatMul(basisQuat(a.n, a.dir), quatAxis([1, 0, 0], a.turn)), scale: 1 })),
         ...(st.gift ? [{ pos: surface(st.gift.n, APPLE_R * (1 - st.gift.bites * 0.22)), quat: basisQuat(st.gift.n, st.gift.dir), scale: 1 - st.gift.bites * 0.22 }] : [])],
       held: st.held,
+      sway: sway(),
     };
   }
 

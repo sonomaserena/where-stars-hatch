@@ -3,8 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGame } from '../src/core/game.js';
 import { newGarden } from '../src/core/save.js';
-import { buildDecor, ORCHARD, TREES, pathDistance, dist, PLACES } from '../src/core/world.js';
+import { buildDecor, ORCHARD, TREES, RADIUS, pathDistance, dist, PLACES } from '../src/core/world.js';
 import { ORCHARD_TEXT } from '../src/core/content.js';
+import { v } from '../src/core/math.js';
 
 const run = (g, seconds) => { const out = []; for (let i = 0; i < seconds * 30; i++) { g.update(1 / 30, {}); out.push(...g.events.splice(0)); } return out; };
 const caps = evs => evs.filter(e => e.type === 'caption').map(e => e.text);
@@ -85,4 +86,28 @@ test('the orchard is remembered with the garden, and an old save gains it', asyn
   const old = newGarden(DEC8); delete old.orchard;
   const d = migrate(1, old);
   assert.deepEqual(d.orchard, { shakes: 0, apples: 0, shared: 0, lines: {} });
+});
+
+test('a shaken tree stays in sight: the camera steps back up the row, the tree stays solid and sways, then all goes back', () => {
+  for (const i of [0, 3]) {
+    const g = evening('winter');
+    at(g, 0, 1.0); run(g, 0.5);
+    const tree = TREES.findIndex(t => t.n === ORCHARD.treeInfo[i].n);
+    g.tap('orchard:tree:' + i);
+    const evs = [];
+    for (let k = 0; k < 300 && !g.orchard.st.shakes; k++) evs.push(...run(g, 1 / 30));
+    assert.ok(caps(evs).some(t => ORCHARD_TEXT.shake.winter.includes(t)), 'walked over and shook it');
+    // standing at the trunk would fade it (D-017); while it is being shaken it stays
+    assert.equal(g.debug.cam.override, 'shake');
+    let swayed = false;
+    for (let k = 0; k < 45; k++) { run(g, 1 / 30); swayed ||= !!g.frame.orchard.sway && Math.abs(g.frame.orchard.sway.quat[3]) < 0.99999; }
+    assert.ok(swayed, 'the tree rocks');
+    assert.equal(g.frame.trees[tree] ?? 1, 1, 'the shaken tree is solid');
+    const cam = g.frame.camera.pos, player = v.mul(g.debug.player.w.n, RADIUS);
+    assert.ok(Math.hypot(...v.sub(cam, player)) > 4, 'far enough back to see the whole tree');
+    // a little later the camera goes back to following, and the tree is let go
+    run(g, 4);
+    assert.equal(g.debug.cam.override, null);
+    assert.equal(g.frame.orchard.sway, null);
+  }
 });

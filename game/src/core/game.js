@@ -8,7 +8,7 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, ORCHARD, COTTAGE_DOOR, COTTAGE_FRAME, TREES, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
 import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
@@ -300,6 +300,17 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
   }
   // ---------- the orchard ----------
+  // while a tree is being shaken, the camera steps back down the avenue to see the whole tree, you and
+  // the little one, and that tree stays solid instead of fading (the founder couldn't see the shake, D-023)
+  let shakeView = null;
+  function shakePose() {
+    // looking up the row from the avenue's mouth, so you and the tree stand side by side (from the cottage
+    // end the cottage's own trees, which never fade, would be in the way); for the far row, the near tree
+    // in the same row steps aside as any tree in the way does
+    const [x, z] = ORCHARD.trees[shakeView.i];
+    const eye = ORCHARD.at(x * 0.55, z - 5.0), look = ORCHARD.at(x * 0.58, z);
+    return { pos: surface(eye, 2.0), target: surface(look, 1.1), up: eye };
+  }
   function orchardTap(id, arrived = false) {
     const [, what, k] = id.split(':');
     if (what === 'give') { if (orchard.give(hatch.w.n, player.w.n)) { hatch.mode = 'apple'; hatch.look = 1; } return; }
@@ -312,7 +323,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (!arrived && !near(spot, 0.6)) { walkTo(spot, id, 0.25); return; }
     const faces = what === 'tree' ? orchard.trunks[+k] : ORCHARD.at(ORCHARD.basket[0], ORCHARD.basket[1]);
     turnToward(player.w, toward(player.w, faces), Math.PI);
-    if (what === 'tree') orchard.shake(+k); else orchard.takeApple();
+    if (what === 'tree') { orchard.shake(+k); shakeView = { i: +k, until: visit.time + 3.2 }; cam.override = 'shake'; } else orchard.takeApple();
   }
 
   // ---------- the hill ----------
@@ -487,7 +498,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (cam.override === 'frog') cam.override = null;
+      if (cam.override === 'frog' || cam.override === 'shake') cam.override = null;
       turnToward(player.w, dir, dt * 7);
       if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
       const target = (player.gait === 'Jog' ? JOG_SPEED : WALK_SPEED) * mag;
@@ -551,12 +562,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     for (const key of ['distance', 'pitch', 'lift']) cam[key] += (goal[key] - cam[key]) * k;
     if (cam.view === 'closer') { const front = v.mul(player.w.f, -1), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, front, player.w.n) * k); }
     if (cam.view === 'look') { const lily = at(D.lily[0], D.lily[1]), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, toward(player.w, lily), player.w.n) * k); }
-    cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : 1.6));
+    if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
+    cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
     const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     cam.lastPose = pose;
@@ -564,7 +576,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // trees step aside: anything you walk into, or that hides you or the little one, fades (D-017)
     const seen = cam.view === 'planet' ? [] : [surface(player.w.n, player.lift + 1.0)];
     if (seen.length && dist(hatch.w.n, player.w.n) < 6) seen.push(surface(hatch.w.n, 0.3));
-    frame.treesChanged = stepFades(frame.trees, treesInTheWay(player.w.n, pose.pos, seen), dt, reducedMotion);
+    const shaken = cam.held === 'shake' && cam.blend > 0.15 ? TREES.findIndex(t => t.n === ORCHARD.treeInfo?.[shakeView.i]?.n) : -1;
+    if (shaken >= 0 && seen.length) seen.push(surface(TREES[shaken].n, TREES[shaken].crown));   // and whatever hides the tree itself
+    const hidden = treesInTheWay(player.w.n, pose.pos, seen);
+    hidden.delete(shaken);
+    frame.treesChanged = stepFades(frame.trees, hidden, dt, reducedMotion);
 
     buildFrame(sky, pose);
     return frame;

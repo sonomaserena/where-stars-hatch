@@ -218,3 +218,10 @@ December 8, 2026. The fourth place on the loop (design 3), rebuilt from the stan
 - **Not yet:** Juniper, the orchard keeper; the music box; sitting on the bench; apples for the Moon comfort-food meals.
 
 Checks: 57 tests pass, four of them new for the orchard. Headless run-throughs in all four seasons had the shake, the falls, taking an apple, the apple in the hand, the gift eaten and the goodnight line, with no page errors.
+
+**After the founder's first test, December 8, 2026.** The orchard read rightly as winter. Two things were fixed:
+
+- **The shake couldn't be seen.** Standing at the trunk faded the tree (D-017). Now a shake takes the camera up the row for about three seconds and keeps the shaken tree solid. Trees hiding it step aside, and the tree itself rocks about the foot of its trunk.
+- **The apple didn't sit in the hand.** He now holds it out in front of him on his right hand. The pose is solved from the doll's skeleton, because the doll has no carrying clip. When the real characters arrive, a carrying clip should replace it.
+
+That is page version `1796756051-45ec`.

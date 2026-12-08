@@ -242,3 +242,25 @@ Checks:
 - 57 tests pass.
 - Headless run-throughs in spring, autumn and winter (and a layout look in all four seasons) had the shake, the falls, the apple in the hand, the gift eaten and no page errors. The autumn run had an apple fall, bounce and get sniffed, and confirmed the rustle and thump sounds play.
 - The opening, the chart question and the return evenings were run again with no change.
+
+### Founder test, December 8, 2026: the orchard, first look
+
+The founder played `game-72e61ca1b3` on iPhone:
+
+- The orchard read as an orchard in winter: bare branches touched with frost, stored apples under the basket's roof.
+- **Shaking a tree showed nothing.** Standing at the trunk to shake it faded the tree away (D-017), so the shake couldn't be seen.
+- **The apple didn't sit in the hand properly**, but giving it was "an adorable gesture" and the hatchling ate it.
+- The fourth question (anything off) wasn't answered.
+
+## Published, December 8, 2026: the orchard, the shake in view and the apple held out
+
+Build `game-e7d084ddfe`, `dist/index.html` SHA-256 `c2e8e065cc08be5add56f3b9645311e05c6417d57b2f97f35b3e182437f75552` (12.86 MB), is private page version `1796756051-45ec`. The SHA-256 was confirmed with list_files.
+
+- **The shake.** Shaking a tree now brings the camera up the row from the avenue's mouth for about three seconds, with you and the tree side by side. The shaken tree stays solid, and any tree hiding it steps aside. Trees now hang from a pivot at the foot of the trunk, so the shaken tree rocks and settles. Walking off ends the shot at once.
+- **The apple.** The doll has no carrying clip, so his right arm is turned after each animation frame into a held-out pose, solved from the skeleton by two-bone IK. The apple rests on top of his hand in front of him. Cupping it in both hands was tried first: his short arms can't reach clear of the thick sweater, and the apple vanished into it.
+
+Checks:
+
+- 58 tests pass. The new one checks that a shaken tree in either row stays solid, sways, is seen from more than 4 m back, and is let go afterwards.
+- Headless shots in winter and autumn showed the shake in full view. The carried apple was photographed from the front, the side and the game camera.
+- The opening, the chart question and the orchard sounds were run again, with no page errors.

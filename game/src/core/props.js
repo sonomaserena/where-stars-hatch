@@ -166,6 +166,13 @@ export function bookMesh() {
 
 // ---------- the orchard (D-023) ----------
 // an apple round its own centre: red, a short stem and one leaf
+// carrying something precious: the right hand held out in front, the apple resting on it, as if showing it
+// off (the orchard's apple, D-023). Local bone turns for the test doll, solved from its rest skeleton by
+// two-bone IK; its short arms and thick sweater rule out cupping it in both hands.
+export const CARRY = {
+  bones: { 'UpperArm.R': [-0.7398, 0.2589, 0.5013, -0.3666], 'Forearm.R': [-0.3628, 0.0495, 0.1531, 0.9178] },
+  apple: { bone: 'Hand.R', at: [-0.078, 0.023, -0.054], scale: 0.6 },
+};
 export function appleMesh(colour = '#cf6f78') {
   const mb = new MeshBuilder();
   ball(mb, LOCAL, 0, 0, 0, 0.1, hex(colour), 12);

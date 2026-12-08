@@ -76,13 +76,21 @@ export function createRenderer(canvas) {
       app.root.addChild(e);
     },
     // trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
-    addTrees(list) {
+    addTrees(list, at = []) {
       const mat = material('lit');
       mat.opacityDither = DITHER_BAYER8; mat.update();
-      const e = new Entity('trees'), mis = list.map(d => new MeshInstance(meshOf(d), mat));
-      e.addComponent('render', { meshInstances: mis, castShadows: false, receiveShadows: true });
-      app.root.addChild(e);
-      return { fade(i, k) { mis[i].setParameter('material_opacity', k); } };
+      // each tree hangs from a pivot at the foot of its trunk, so a shaken tree can sway (D-023)
+      const mis = [], pivots = [], q = new Quat();
+      list.forEach((d, i) => {
+        const p = at[i] || [0, 0, 0], pivot = new Entity('tree'), e = new Entity('treeMesh'), mi = new MeshInstance(meshOf(d), mat);
+        e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true });
+        pivot.setPosition(p[0], p[1], p[2]); e.setLocalPosition(-p[0], -p[1], -p[2]);
+        pivot.addChild(e); app.root.addChild(pivot); mis.push(mi); pivots.push(pivot);
+      });
+      return {
+        fade(i, k) { mis[i].setParameter('material_opacity', k); },
+        turn(i, r) { pivots[i]?.setRotation(q.set(r[0], r[1], r[2], r[3])); },
+      };
     },
     // a movable mesh (or an empty group when d is null), optionally inside a parent node
     node(d, kind = 'prop', parent = null) {
@@ -124,6 +132,7 @@ export function createRenderer(canvas) {
         for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, loops[a.resource.name] ?? true);
         holder.addChild(e); app.root.addChild(holder);
         let current = '', rot = new Quat();
+        const boneCache = {}, tq = new Quat(), hq = new Quat();
         return {
           clips: Object.keys(durations), durations,
           play(name, rate = 1, phase = null, fade = 0.25) {
@@ -132,6 +141,15 @@ export function createRenderer(canvas) {
             if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
           },
           rate(r) { e.anim.speed = r; },
+          // after the clip has posed the bones, turn some of them toward a held pose: bone -> local quaternion,
+          // blended by k (0 leaves the clip alone, 1 is the held pose)
+          hold(pose, k) {
+            for (const name in pose) {
+              const b = boneCache[name] ??= e.findByName(name); if (!b) continue;
+              const t = pose[name]; tq.set(t[0], t[1], t[2], t[3]);
+              b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
+            }
+          },
           get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
           set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
           // hang a node on a bone, with a local offset in the bone's space

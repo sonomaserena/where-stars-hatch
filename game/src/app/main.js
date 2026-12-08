@@ -1,12 +1,12 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
-import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD } from '../core/world.js';
+import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
-import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
 import { clockText, season } from '../core/sky.js';
@@ -123,7 +123,7 @@ async function begin(g) {
   R.addStatic(decor.lit, 'lit');
   R.addStatic(decor.water, 'water');
   R.addStatic(decor.glow, 'glow');
-  trees = R.addTrees(decor.trees);
+  trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)));
   mark('worldReady');
   say('Waking everyone up…', 80);
   const [player, angler, bird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
@@ -153,7 +153,7 @@ async function begin(g) {
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
   parts.apples = Array.from({ length: 4 }, () => { const n = R.node(appleMesh(), 'prop'); n.show(false); return n; });
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
-  player.attach('Hand.R', parts.heldApple, [0, 0.09, 0.05]);
+  player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
   // the sculpted bunny (D-016); if anything about it fails, the placeholder stays
   try {
@@ -206,6 +206,8 @@ function drawOrchard(f) {
     const up = v.norm(q.pos), f0 = tangent([Math.cos(q.spin), 0.3, Math.sin(q.spin)], up);
     n.show(true); n.set(q.pos, quatMul(basisQuat(up, f0), quatAxis([1, 0, 0], q.spin * 1.3)), [q.alpha, q.alpha, q.alpha]);
   });
+  // the shaken tree sways about the foot of its trunk and settles
+  if (O.sway) trees.turn(O.sway.tree, O.sway.quat);
   P.apples.forEach((n, i) => { const a = O.apples[i]; n.show(!!a); if (a) n.set(a.pos, a.quat, [a.scale, a.scale, a.scale]); });
   P.heldApple.show(f.player.holding === 'apple');
 }
@@ -303,15 +305,18 @@ function step(dt) {
   const inp = { x: ix, y: iy };
   if (test) test.tick(dt, inp);
   const f = game.update(dt, inp);
-  draw(f);
+  draw(f, dt);
   handleEvents();
   if (savePending && clock > savePending) { savePending = 0; writeSave(); }
 }
 
-function draw(f) {
+function draw(f, dt = 1 / 60) {
   const P = parts;
   P.player.set(f.player.pos, f.player.quat);
   P.player.play(f.player.clip, f.player.rate);
+  // both hands come up round the apple while it is carried (D-023)
+  P.carry += ((f.player.holding === 'apple' ? 1 : 0) - P.carry) * Math.min(1, dt * 7);
+  if (P.carry > 0.01) P.player.hold(CARRY.bones, P.carry * P.carry * (3 - 2 * P.carry));
   P.angler.set(f.angler.pos, f.angler.quat);
   P.angler.show(f.angler.show);
   const Bd = f.birdsong;
