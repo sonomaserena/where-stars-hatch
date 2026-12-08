@@ -48,7 +48,7 @@ This replaces the inherited Astral Bloom stance that the first version would be 
 - **Hatchlings.** The creatures developed for the earlier prototype's hatchling phase are favoured references for the four families (section 4).
 - **The cottage.** The outside stays. The inside is rethought: the ring of wedge-shaped rooms echoing a synastry wheel did not feel like a real home. The twelve houses now live in the corners and furniture of ordinary rooms (section 9).
 
-None of this authorizes reusing the prototype's code or assets. It sets direction for new work.
+None of this authorizes reusing the prototype's code or assets. It sets direction for new work. (For the hatchling creatures, this is superseded by D-016: they come in.)
 
 ## D-009 · Soothing ambient music and gentle sound
 
