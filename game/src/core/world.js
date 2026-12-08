@@ -164,7 +164,10 @@ export function buildDecor() {
     lathe(mb, fr, [[0.24, 3.4], [0.24, 4.75], [0.3, 4.8], [0.3, 4.95], [0.001, 4.95]], P.brick, 12, [0.75, 0, -0.55]);
     box(mb, fr, [0, 1.3, 1.56], [0.52, 0.98, 0.1], P.timber);
     box(mb, fr, [0, 1.26, 1.6], [0.43, 0.9, 0.1], P.door);
-    box(mb, fr, [0, 0.12, 1.95], [0.6, 0.1, 0.32], P.stone);
+    // two stone steps down from the door; the planet falls away about 40 cm over their depth,
+    // so each block reaches down into the ground instead of standing on the flat frame
+    box(mb, fr, [0, -0.115, 1.88], [0.6, 0.335, 0.22], P.stone);
+    box(mb, fr, [0, -0.305, 2.26], [0.64, 0.245, 0.16], P.stone);
     ball(mb, fr, 0.28, 1.25, 1.72, 0.05, P.brass, 8);
     // two little stars on the door, in two colours: the pair's emblem, kept simple for now
     for (const [x, y, c] of [[-0.1, 1.75, hex('#e8bd77')], [0.1, 1.62, hex('#a99bc9')]]) ellipsoid(mb, fr, [x, y, 1.71], [0.06, 0.06, 0.015], c, 10);
@@ -177,9 +180,10 @@ export function buildDecor() {
     }
     // pots beside the door
     for (const x of [-0.85, 0.85]) {
-      lathe(mb, fr, [[0.001, 0], [0.16, 0], [0.2, 0.26], [0.18, 0.28], [0.001, 0.24]], P.brick, 12, [x, 0, 1.95]);
-      ball(mb, fr, x, 0.38, 1.95, 0.17, P.leaf2, 10);
-      for (let k = 0; k < 4; k++) ball(mb, fr, x + (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, 1.95 + (rand() - 0.5) * 0.2, 0.045, P.flowers[k % 5], 8);
+      const g = groundFrame(fr, x, 1.95);   // on the ground itself, which has dropped ~30 cm here
+      lathe(mb, g, [[0.001, -0.04], [0.16, -0.04], [0.2, 0.26], [0.18, 0.28], [0.001, 0.24]], P.brick, 12);
+      ball(mb, g, 0, 0.38, 0, 0.17, P.leaf2, 10);
+      for (let k = 0; k < 4; k++) ball(mb, g, (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, (rand() - 0.5) * 0.2, 0.045, P.flowers[k % 5], 8);
     }
     OBSTACLES.push([PLACES.cottage, 2.0, 5.6]);
   }

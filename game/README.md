@@ -84,3 +84,44 @@ Build `game-db064f4979` (commit `c6296ae`), `dist/index.html` SHA-256 `3c1edf32b
 - Draw calls: 62, down from 82.
 
 This build starts the founder's garden afresh once more, because the earlier builds' saves live in their own page storage. From this build on, the next build should find the garden. The results card's "Account copy" line will show whether it did.
+
+### Founder test, December 8, 2026: the hill build
+
+The founder played `game-db064f4979` on iPhone (iOS 18.7, over LTE) and **accepted the hill and Mrs. Birdsong**. They gave these answers:
+
+- After the frog, the lamp drew them up the hill, and the way was clear.
+- Mrs. Birdsong felt like someone in the middle of her own evening, and they liked all of her lines.
+- Looking through the telescope was "nice and interactive".
+- "All of it" on the hill made them curious.
+- After closing and reopening the page, the garden came back.
+- Nothing felt off: taps, darkness, speed, stutter and heat were all fine.
+
+That reopen was within the same build. It is the first real use of the account copy: "opened the account copy, save #68", evenings 1 to 3 intact. The test across a new build comes with the next publish.
+
+They noticed two things:
+
+- The stone step at the cottage door floated. Fixed below.
+- The stand-in for Mrs. Birdsong looks bad. She is the player's doll, retinted, with the hat, buns and glasses added, so this is expected until she has her own character model.
+
+Results card, as reported:
+
+- Free play: 1,603 frames over 34 s, 47.2 fps average, typical frame 20.0 ms, slowest 5% 30.0 ms, worst 408 ms, 0.9% of frames slower than 30 fps.
+- 30-second test: 48.1 fps average, worst 70 ms, 0.8% of frames slower than 30 fps.
+- Scene: 91 draw calls at the cottage door.
+- Timing: page open to title 12,651 ms; Play to first picture 2,209 ms.
+- Errors: none.
+
+Measured but not explained:
+
+- The frame rate is about 8 fps lower than the tree build's 55.6. A third doll is the likeliest cost, but this hasn't been profiled.
+- The 12.7 s to the title is more than twice the earlier 4.7 to 5.3 s. It may be LTE, or the account lookup now holding the title's buttons for up to 7 s, but that hasn't been separated yet.
+
+The founder noticed no slowness.
+
+## Published, December 8, 2026: the cottage step
+
+Build `game-f4724c2efd`, `dist/index.html` SHA-256 `9db7db7e00e86bd051f68d0e58cb1201f7f3fb99fc7045c5abb39d7c94114ca8` (10.2 MB), is private page version `1796729602-f287`.
+
+The door step was one flat block on the cottage's flat frame. The planet falls away 20 to 40 cm under it, so it hung in the air. It is now two stone steps that reach into the ground. The pots beside the door had the same fault and now stand on the ground itself. This was checked headless from three angles, and 36 tests pass.
+
+This is also the first new build since D-018. Opening it should bring back the founder's garden from the hill build, and the card should read "opened the account copy".
