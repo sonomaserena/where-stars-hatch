@@ -7,12 +7,13 @@ import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
 import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh } from '../core/props.js';
-import { createStore, localBackend, newGarden, summary } from '../core/save.js';
+import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
 import { clockText } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createAudio } from '../platform/audio.js';
 import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
+import { accountBackend } from '../platform/account.js';
 
 window.__wshRunning = true;
 const $ = id => document.getElementById(id);
@@ -28,7 +29,30 @@ const store = createStore(localBackend(globalThis.localStorage));
 let loaded = store.load();
 let garden = loaded.data;
 const audio = createAudio();
+// the account copy: each new build gets fresh page storage, so the garden is also kept with the player's
+// account and the newer of the two is played. The title waits for it (a few seconds at most).
+let mirror = createMirror(null), started = false, mirrorHeld = false;
+const account = { status: 'checking', why: '' };
+const accountReady = (async () => {
+  const { backend, why } = await accountBackend();
+  account.why = why;
+  mirror = createMirror(backend, { timeout: 6000 });
+  const r = await mirror.load();
+  account.status = r.status; account.seq = r.result?.seq; account.savedAt = r.result?.savedAt;
+  if (r.status === 'unavailable' && !account.why) account.why = mirror.state.lastError;
+  if (chooseGarden(loaded, r.result) !== 'remote') return;
+  if (started) { mirrorHeld = true; account.status = 'newer with the account, kept as it was'; return; } // never overwrite it with an older garden
+  const data = withLocalOnly(r.result.data, garden);
+  store.adoptFrom(data, r.result.seq);
+  garden = data; account.used = true;
+  loaded = { ...loaded, data, status: 'account', seq: r.result.seq, savedAt: r.result.savedAt };
+})();
+const titleWait = Promise.race([accountReady, new Promise(r => setTimeout(r, 7000))]);
+$('play').disabled = $('return').disabled = true;
+$('play-sub').textContent = 'Looking for your garden…';
+titleWait.then(() => { $('play').disabled = $('return').disabled = false; titleState(); });
 function titleState() {
+  $('play-sub').textContent = 'A new evening';
   if (garden) {
     $('return').hidden = false;
     $('return-sub').textContent = summary(garden).text;
@@ -60,7 +84,7 @@ function confirmFresh() {
 // ---------- starting the evening ----------
 let R, game, trees, parts = {};
 async function begin(g) {
-  garden = g;
+  garden = g; started = true;
   audio.start();
   for (const [k, on] of Object.entries(garden.settings)) if (k !== 'reducedMotion') audio.set(k, on);
   $('start').hidden = true; $('loading').hidden = false;
@@ -263,7 +287,7 @@ function showEnd(e) {
   speech?.remove();
   const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-stay>Stay out a little longer</button></div>`);
   el.onclick = ev => {
-    if (ev.target.closest('[data-title]')) { writeSave(); location.reload(); }
+    if (ev.target.closest('[data-title]')) reopen();
     else if (ev.target.closest('[data-stay]')) { $('fade').classList.remove('on'); el.remove(); }
   };
 }
@@ -282,7 +306,9 @@ function openJournal() {
 
 // ---------- saves ----------
 let lastSaveNote = '';
-let saves = { ok: 0, failed: 0 };
+let saves = { ok: 0, failed: 0 }, lastPush = Promise.resolve();
+// reopen the page once the account copy has the latest garden (or after three seconds)
+const reopen = () => { writeSave(); Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload()); };
 // a short note of each evening, kept with the garden, so the results card can show what carried over
 function noteEvening() {
   if (!game || !garden) return;
@@ -295,8 +321,11 @@ function writeSave() {
   noteEvening();
   const r = store.save(garden);
   if (r.ok) saves.ok++; else saves.failed++;
-  lastSaveNote = !store.persistent ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'
-    : r.ok ? 'Your garden is saved on this device.' : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
+  const withAccount = account.status === 'none' || account.status === 'found' || account.status === 'damaged';
+  if (r.ok && withAccount && !mirrorHeld) lastPush = mirror.push(encode(forMirror(garden), store.seq));
+  lastSaveNote = !store.persistent && !withAccount ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'
+    : r.ok || withAccount ? 'Your garden is saved' + (withAccount ? (store.persistent ? ' on this device and with your account.' : ' with your account.') : ' on this device.')
+    : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
   return r;
 }
 // the private host can offer the file as a download; ask once, early, and fall back to copying the text
@@ -382,7 +411,7 @@ function bindInput() {
   $('import-btn').onclick = () => { $('import-box').hidden = false; };
   $('import-file').onchange = async e => { const f = e.target.files[0]; if (f) { $('import-text').value = await f.text(); checkImport(); } };
   $('import-check').onclick = checkImport;
-  $('title-btn').onclick = () => { writeSave(); location.reload(); };
+  $('title-btn').onclick = reopen;
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
   $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
   $('copy').onclick = async () => {
@@ -413,8 +442,9 @@ function checkImport() {
   out.innerHTML = `<p><b>This copy:</b> ${esc(p.summary.text)}, saved ${esc(when)}.</p><p class="soft">Bringing it back replaces the garden you’re playing now (${esc(summary(garden).text)}).</p><div class="row"><button class="primary" id="adopt">Replace my garden with this copy</button></div>`;
   $('adopt').onclick = () => {
     const r = store.adopt(p.data);
+    if (r.ok && !mirrorHeld) lastPush = mirror.push(encode(forMirror(p.data), store.seq));
     out.innerHTML = r.ok ? '<p>Done. The page will reopen with that garden.</p>' : `<p style="color:#a2394a">It didn’t save: ${esc(r.error)}. Nothing was changed.</p>`;
-    if (r.ok) setTimeout(() => location.reload(), 1200);
+    if (r.ok) Promise.all([lastPush, new Promise(r => setTimeout(r, 1200))]).then(() => location.reload());
   };
 }
 
@@ -457,8 +487,9 @@ function showResults() {
     line('30-second test', lastTest),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
-    'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not available in this viewer'),
-    'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' ? loaded.status + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),
+    'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not on this device') + (mirror.state.written ? ' and with your account' : ''),
+    'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' || loaded.status === 'account' ? (loaded.status === 'account' ? 'the account copy,' : loaded.status) + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),
+    'Account copy: ' + account.status + (account.seq ? ' (save #' + account.seq + ')' : '') + (account.why ? ', ' + account.why : '') + ' · ' + mirror.state.written + ' written' + (mirror.state.failed ? ', ' + mirror.state.failed + ' failed: ' + mirror.state.lastError : ''),
     'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
@@ -467,4 +498,4 @@ function showResults() {
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
-window.__wsh = { lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, get garden() { return garden; } };
+window.__wsh = { lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

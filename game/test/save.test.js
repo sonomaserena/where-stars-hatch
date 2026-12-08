@@ -95,3 +95,61 @@ test('migration fills fields a partial save left out without touching the rest',
   assert.deepEqual(d.hints, []);
   assert.equal(d.settings.music, true);
 });
+
+// ---------- the account copy (garden carried across builds) ----------
+import { chooseGarden, createMirror, forMirror, withLocalOnly, LOCAL_ONLY } from '../src/core/save.js';
+const account = () => { let doc = null; const calls = []; return { calls, get doc() { return doc; }, get: async () => doc, set: async t => { calls.push(t); await new Promise(r => setTimeout(r, 5)); doc = t; } }; };
+
+test('a new build with empty page storage picks up the garden from the account copy', async () => {
+  // the earlier build: plays, saves on the device and mirrors
+  const acct = account(), mirror = createMirror(acct), oldDevice = memory(), store = createStore(oldDevice), g = garden();
+  store.save(g); await mirror.push(encode(forMirror(g), store.seq));
+  // the new build: the host gave it fresh storage
+  const fresh = createStore(memory()), local = fresh.load(), remote = await createMirror(acct).load();
+  assert.equal(local.status, 'new');
+  assert.equal(remote.status, 'found');
+  assert.equal(chooseGarden(local, remote.result), 'remote');
+  assert.equal(fresh.adoptFrom(remote.result.data, remote.result.seq).ok, true);
+  assert.equal(fresh.seq, remote.result.seq + 1, 'numbering carries on from the account copy');
+  assert.deepEqual(fresh.load().data, g);
+});
+
+test('the newer garden wins, by seq and then by time', () => {
+  const L = { data: {}, seq: 4, savedAt: '2026-12-08T10:00:00Z' };
+  assert.equal(chooseGarden(L, { ok: true, data: {}, seq: 5, savedAt: '2026-12-01T00:00:00Z' }), 'remote');
+  assert.equal(chooseGarden(L, { ok: true, data: {}, seq: 3, savedAt: '2026-12-09T00:00:00Z' }), 'local');
+  assert.equal(chooseGarden(L, { ok: true, data: {}, seq: 4, savedAt: '2026-12-08T11:00:00Z' }), 'remote');
+  assert.equal(chooseGarden(L, { ok: false }), 'local');
+  assert.equal(chooseGarden({ data: null, status: 'new' }, null), null);
+});
+
+test('local-only fields never reach the account copy and survive taking it up', () => {
+  assert.ok(LOCAL_ONLY.includes('birth'));
+  const g = garden(); g.birth = { date: '2000-01-01', place: 'synthetic' };
+  const sent = forMirror(g);
+  assert.equal(sent.birth, undefined);
+  assert.equal(g.birth.place, 'synthetic', 'the device copy keeps it');
+  const back = withLocalOnly({ ...sent, birth: { date: 'forged' } }, g);
+  assert.deepEqual(back.birth, g.birth, 'the device copy of local-only data is the one kept');
+});
+
+test('mirror writes go one at a time, collapse a burst and skip an unchanged garden', async () => {
+  const acct = account(), m = createMirror(acct);
+  m.push('a'); m.push('b'); await m.push('c');
+  assert.deepEqual(acct.calls, ['a', 'c']);
+  await m.push('c');
+  assert.equal(acct.calls.length, 2);
+  assert.equal(m.state.written, 2);
+});
+
+test('an account copy that fails or never answers leaves the device garden in charge', async () => {
+  const failing = createMirror({ get: () => Promise.reject(new Error('revoked')), set: () => Promise.reject(new Error('revoked')) });
+  assert.equal((await failing.load()).status, 'unavailable');
+  await failing.push('x');
+  assert.equal(failing.state.failed, 1);
+  const silent = createMirror({ get: () => new Promise(() => {}), set: () => new Promise(() => {}) }, { timeout: 30 });
+  assert.equal((await silent.load()).status, 'unavailable');
+  assert.equal((await createMirror(null).load()).status, 'unavailable');
+  const damaged = createMirror({ get: async () => '{"format":"where-stars-hatch/garden","version":1,"checksum":"0","data":{}}', set: async () => {} });
+  assert.equal((await damaged.load()).status, 'damaged');
+});

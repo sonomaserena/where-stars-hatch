@@ -6,10 +6,20 @@
 // place. Loading tries the head's slot, then the other one. Export gives the same envelope as text; import
 // checks it, migrates it and returns a preview, and nothing replaces the active garden until the player
 // confirms. No birth data exists in this slice; when it does, it stays in these local saves.
+//
+// The account copy. The private host gives each published version of the page its own storage, so a
+// garden kept only on the device would start over with every new build. The same envelope is therefore
+// mirrored to the host's per-person store (a private document only this player can read), and on opening
+// the page the newer of the two, by seq, is the one played. Anything named in LOCAL_ONLY never leaves the
+// device: it is stripped before mirroring and kept from the device copy when the account copy wins.
 
 export const FORMAT = 'where-stars-hatch/garden';
 export const VERSION = 1;
 const KEYS = { a: 'wsh.garden.a', b: 'wsh.garden.b', head: 'wsh.garden.head' };
+
+// Fields that stay on this device and are never mirrored to the account copy. Birth data goes here when
+// charts arrive (AGENTS.md: local-first, shared only with an informed opt-in). Nothing uses them yet.
+export const LOCAL_ONLY = ['birth', 'charts'];
 
 export function newGarden(now = Date.now()) {
   return {
@@ -19,6 +29,7 @@ export function newGarden(now = Date.now()) {
     journal: {},                                  // id -> { foundAt, visit }
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
     hatchling: { diaryCursor: 0, returnCursor: 0 },
+    birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false }, // heard: topic -> visit
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
     history: [],                                  // the last few evenings, briefly, for the results card
@@ -60,7 +71,7 @@ export function migrate(version, data) {
   // fill anything a hand-made or partial save left out, without touching what is there
   const base = newGarden(Date.parse(d?.createdAt) || Date.now());
   for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-  for (const k of ['angler', 'hatchling', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
+  for (const k of ['angler', 'hatchling', 'birdsong', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
   return d;
 }
 
@@ -135,7 +146,10 @@ export function createStore(backend) {
         return { ok: true };
       } catch (e) { return { ok: false, error: e.message || String(e) }; }
     },
+    get seq() { return seq; },
     exportText(data) { return encode(data, seq); },
+    // take up a garden that came from the account copy: later saves continue its numbering
+    adoptFrom(data, fromSeq) { seq = Math.max(seq, fromSeq || 0); return this.save(data); },
     // check an imported file and return a preview; adopt() replaces the garden only when called
     preview(text) { const r = decode(String(text).trim()); return r.ok ? { ok: true, data: r.data, summary: summary(r.data), savedAt: r.savedAt } : r; },
     adopt(data) { return this.save(data); },
@@ -151,4 +165,57 @@ export function localBackend(storage) {
     storage.setItem(probe, '1'); storage.removeItem(probe);
     return { get: k => storage.getItem(k), set: (k, v) => storage.setItem(k, v), remove: k => storage.removeItem(k) };
   } catch { return null; }
+}
+
+// ---------- the account copy ----------
+const clone = x => JSON.parse(JSON.stringify(x));
+export function forMirror(data) { const d = clone(data); for (const k of LOCAL_ONLY) delete d[k]; return d; }
+export function withLocalOnly(remote, local) {
+  const d = clone(remote);
+  for (const k of LOCAL_ONLY) { delete d[k]; if (local && local[k] !== undefined) d[k] = clone(local[k]); }
+  return d;
+}
+
+// Which garden to play: the device's (a store.load() result) or the account copy (a decode() result).
+// The higher seq wins; on a tie, the later save. Returns 'local', 'remote' or null for neither.
+export function chooseGarden(local, remote) {
+  const L = local && local.data ? local : null, A = remote && remote.ok ? remote : null;
+  if (!A) return L ? 'local' : null;
+  if (!L) return 'remote';
+  if (A.seq !== L.seq) return A.seq > L.seq ? 'remote' : 'local';
+  return (Date.parse(A.savedAt) || 0) > (Date.parse(L.savedAt) || 0) ? 'remote' : 'local';
+}
+
+// The account copy over an async backend ({ get(): Promise<text|null>, set(text): Promise }), which may
+// reject or never answer. Writes go one at a time; a burst collapses into the latest, and an unchanged
+// garden is not written again.
+export function createMirror(backend, { timeout = 8000 } = {}) {
+  const st = { written: 0, failed: 0, lastError: '', status: backend ? 'waiting' : 'unavailable' };
+  let busy = null, pending = null, last = null;
+  const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('no answer')), ms))]);
+  async function drain() {
+    while (pending !== null) {
+      const text = pending; pending = null;
+      if (text === last) continue;
+      try { await within(backend.set(text), timeout); last = text; st.written++; st.lastError = ''; }
+      catch (e) { st.failed++; st.lastError = e?.message || e?.code || String(e); }
+    }
+    busy = null;
+  }
+  return {
+    state: st,
+    // { status: 'none' | 'found' | 'damaged' | 'unavailable', result } where result is a decode() result
+    async load() {
+      if (!backend) return { status: 'unavailable' };
+      try {
+        const text = await within(backend.get(), timeout);
+        if (!text) { st.status = 'none'; return { status: 'none' }; }
+        const r = decode(text);
+        st.status = r.ok ? 'found' : 'damaged';
+        if (r.ok) last = text;
+        return { status: st.status, result: r };
+      } catch (e) { st.status = 'unavailable'; st.lastError = e?.message || e?.code || String(e); return { status: 'unavailable' }; }
+    },
+    push(text) { if (!backend) return Promise.resolve(); pending = text; return busy || (busy = drain()); },
+  };
 }
