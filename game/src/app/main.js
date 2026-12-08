@@ -1,15 +1,15 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
-import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK } from '../core/world.js';
+import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
-import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh } from '../core/props.js';
+import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
-import { clockText } from '../core/sky.js';
+import { clockText, season } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createAudio } from '../platform/audio.js';
 import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
@@ -104,7 +104,7 @@ async function begin(g) {
   trees = R.addTrees(decor.trees);
   mark('worldReady');
   say('Waking everyone up…', 80);
-  const [player, angler] = await R.loadDolls(doll.bytes, 2, { Sit: false, Greeting: false });
+  const [player, angler, bird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
   // a stand-in until residents have their own models
@@ -113,8 +113,20 @@ async function begin(g) {
   const hat = R.node(hatMesh(), 'prop');
   angler.attach('Head', hat, [0, 0.53, -0.05], quatAxis([1, 0, 0], -0.12));
   angler.play('Sit', 1, 1, 0);
+  // Mrs. Birdsong: the same doll again, a stand-in for CH-02 (Volume I, A): an oversized lavender knit, sage
+  // trousers, honey hair going silver in two buns, round brass glasses and the season's hat
+  bird.tint('Knit sweater', [0.7, 0.62, 0.86]);
+  bird.tint('Corduroy', [0.56, 0.66, 0.5]);
+  bird.tint('Coiled hair', [0.86, 0.78, 0.62]);
+  bird.attach('Head', R.node(birdsongHat(season(new Date())), 'prop'), [0, 0.5, -0.04], quatAxis([1, 0, 0], -0.1));
+  bird.attach('Head', R.node(bunsMesh(), 'prop'), [0, 0.3, -0.3]);
+  bird.attach('Head', R.node(glassesMesh(), 'prop'), [0, 0.3, 0.36]);
   parts = makeProps();
-  parts.player = player; parts.angler = angler;
+  parts.player = player; parts.angler = angler; parts.bird = bird;
+  parts.knitting = R.node(knittingMesh(), 'prop'); parts.book = R.node(bookMesh(), 'prop');
+  bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
+  bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
+  parts.telescope = R.node(telescopeMesh(), 'prop');
   // the sculpted bunny (D-016); if anything about it fails, the placeholder stays
   try {
     const b = await readDoll('bunny');
@@ -146,7 +158,7 @@ function makeProps() {
   throat.local(F.throatAt);
   const ripples = [0, 1, 2].map(() => R.node(rippleMesh(), 'ripple'));
   const rod = R.node(rodMesh(), 'prop'), line = R.node(lineMesh(), 'prop'), float = R.node(floatMesh(), 'prop');
-  const halos = [0, 1].map(() => R.node(haloMesh(), 'halo'));
+  const halos = [0, 1, 2, 3].map(() => R.node(haloMesh(), 'halo'));
   const flies = Array.from({ length: 9 }, () => R.node(fireflyMesh(), 'firefly'));
   return { H, F, hatch, body, eyes, earL, earR, frog, frogBody, throat, ripples, rod, line, float, halos, flies };
 }
@@ -178,6 +190,14 @@ function draw(f) {
   P.player.set(f.player.pos, f.player.quat);
   P.player.play(f.player.clip, f.player.rate);
   P.angler.set(f.angler.pos, f.angler.quat);
+  P.angler.show(f.angler.show);
+  const Bd = f.birdsong;
+  P.bird.show(Bd.show);
+  // coming into view she is already in her pose; seen, she sits down or gets up as it happens
+  if (Bd.show) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
+  P.birdSeen = Bd.show;
+  P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
+  P.telescope.set(f.telescope.pos, f.telescope.quat);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling;
   P.hatch.set(H.pos, H.quat, H.scale);
@@ -201,6 +221,8 @@ function draw(f) {
   f.halos.forEach((h, i) => {
     const toCam = v.norm(v.sub(f.camera.pos, h.pos)), side = Math.abs(toCam[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
     const s = h.size * (0.4 + f.sky.glow * 0.7);
+    P.halos[i].show(s > 0);
+    if (s <= 0) return;
     P.halos[i].set(h.pos, basisQuat(toCam, tangent(side, toCam)), [s, 1, s]);
     P.halos[i].brightness(0.25 + f.sky.glow * 0.55);
   });
@@ -242,6 +264,7 @@ function handleEvents() {
     else if (e.type === 'discovery') setTimeout(() => showDiscovery(e), (e.delay || 0) * 1000);
     else if (e.type === 'diary') setTimeout(() => showDiary(e.text), (e.delay ?? 1.6) * 1000);
     else if (e.type === 'end') showEnd(e);
+    else if (e.type === 'eyepiece') showEyepiece(e);
   }
 }
 function card(cls, html) {
@@ -290,6 +313,37 @@ function showEnd(e) {
     if (ev.target.closest('[data-title]')) reopen();
     else if (ev.target.closest('[data-stay]')) { $('fade').classList.remove('on'); el.remove(); }
   };
+}
+
+// ---------- the telescope's eyepiece: the real sky tonight, drawn as a round view ----------
+const PLEIADES = [[0, 0, 2.9], [-22.8, 3, 3.6], [-23.3, -2, 5.1], [35.8, 0, 3.7], [22.8, -16, 3.9], [16, 10, 4.2], [31.3, -22, 4.3], [36.7, -11, 5.4], [21.7, -27, 5.8]];
+function eyepieceSvg(t) {
+  const field = (n, seed) => { let x = seed, out = ''; const r = () => (x = (x * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * 92; out += `<circle cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" r="${(0.4 + r() * 0.7).toFixed(2)}" fill="#e9e6ff" opacity="${(0.35 + r() * 0.5).toFixed(2)}"/>`; } return out; };
+  const star = (x, y, mag, c = '#f2f4ff') => { const r = Math.max(0.9, 4.2 - (mag - 2.9) * 0.95); return `<circle cx="${x}" cy="${y}" r="${(r * 2.6).toFixed(1)}" fill="${c}" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r.toFixed(1)}" fill="${c}"/>`; };
+  let body = '';
+  if (t.kind === 'moon') {
+    const m = t.moon, R = 62, k = m.lit, rx = Math.abs(1 - 2 * k) * R, right = m.waxing ? 1 : 0;
+    // the lit limb is a half circle on the sun's side; the terminator is a half ellipse
+    const limb = `M100 ${100 - R} A${R} ${R} 0 0 ${right} 100 ${100 + R}`;
+    const term = `A${rx.toFixed(1)} ${R} 0 0 ${k > 0.5 ? right : 1 - right} 100 ${100 - R}`;
+    body = field(40, 7) + `<circle cx="100" cy="100" r="${R}" fill="#2e2c48"/><path d="${limb} ${term} Z" fill="#f3ead2"/>` +
+      `<circle cx="${m.waxing ? 118 : 82}" cy="86" r="7" fill="#d9cfb4" opacity=".55"/><circle cx="${m.waxing ? 108 : 92}" cy="122" r="10" fill="#d9cfb4" opacity=".45"/>`;
+  } else if (t.star === 'pleiades') {
+    body = field(70, 11) + `<g fill="#bcd2ff" opacity=".08"><ellipse cx="88" cy="104" rx="46" ry="30"/></g>` + PLEIADES.map(([x, y, mg]) => star((88 + x * 1.5).toFixed(1), (104 + y * 1.5).toFixed(1), mg, '#e4ecff')).join('');
+  } else if (t.star === 'mizar') {
+    body = field(60, 13) + star(92, 104, 2.2) + star(99, 99, 3.9) + star(150, 70, 4.0);
+  } else {
+    body = field(80, 17) + star(94, 108, 3.1, '#ffd38a') + star(112, 98, 5.1, '#9fb8ff');
+  }
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(t.label)}"><defs><clipPath id="ep"><circle cx="100" cy="100" r="96"/></clipPath><radialGradient id="eg"><stop offset=".7" stop-color="#0d0e22" stop-opacity="0"/><stop offset="1" stop-color="#0d0e22"/></radialGradient></defs><circle cx="100" cy="100" r="98" fill="#14152e"/><g clip-path="url(#ep)">${body}<circle cx="100" cy="100" r="97" fill="url(#eg)"/></g><circle cx="100" cy="100" r="97" fill="none" stroke="#c9a45c" stroke-width="4"/></svg>`;
+}
+function showEyepiece(e) {
+  speech?.remove();
+  const label = e.target.kind === 'moon' ? 'Tonight’s Moon through the telescope, ' + Math.round(e.target.moon.lit * 100) + '% lit' : e.title + ' through the telescope';
+  const el = card('eyepiece', `<div class="who name">${esc(e.title)}</div>${eyepieceSvg({ ...e.target, label })}<p><span class="name">${esc(e.who)}:</span> “${esc(e.line)}”</p><div class="row"><button class="primary">Lovely</button></div>`);
+  if (e.voice) setTimeout(() => audio.play(e.voice), 700);
+  el.onclick = () => el.remove();
 }
 
 // ---------- the field journal ----------
@@ -475,17 +529,18 @@ function showResults() {
   noteEvening();
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
-    'Where Stars Hatch · first playable slice · evenings at the dock',
+    'Where Stars Hatch · first playable slice · evenings at the dock and the hill',
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
-    'Scene: 2 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
+    'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
     'Hatchling: ' + creatureInfo,
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play', stats(frames)),
     line('30-second test', lastTest),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
+    'The hill: ' + (vis.birdsong ? 'Mrs. Birdsong ' + (vis.birdsong.metBirdsong ? 'met' : 'not met') + ', ' + (game.birdsong.occ === 'knit' ? 'knitting' : 'reading') + ' night, now ' + game.birdsong.bird.state + ', telescope ' + (vis.birdsong.looked ? 'looked through' : 'not looked through') + (vis.birdsong.asked.length ? ', asked: ' + vis.birdsong.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.birdsong?.heard || {}).join(', ') || 'nothing yet') : 'not reached'),
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
     'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not on this device') + (mirror.state.written ? ' and with your account' : ''),
     'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' || loaded.status === 'account' ? (loaded.status === 'account' ? 'the account copy,' : loaded.status) + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),
@@ -498,4 +553,4 @@ function showResults() {
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
-window.__wsh = { lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { get parts() { return parts; }, dock: DOCK, hill: PLACES.hill, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

@@ -62,6 +62,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .card .row button.primary{background:var(--ink);color:var(--paper2)}
 .card.hint{background:rgba(255,248,236,.94);border-style:dashed}
 .card.diary{background:#fffdf6;font-style:italic}
+.card.eyepiece{background:#fffdf6;text-align:center}.card.eyepiece svg{display:block;width:min(62vw,230px);height:auto;margin:6px auto 8px}.card.eyepiece p{text-align:left}
 #caption{align-self:center;max-width:100%;text-align:center;color:#fff8ec;font-style:italic;font-size:15px;text-shadow:0 1px 3px rgba(37,40,79,.8);background:rgba(52,54,95,.5);padding:5px 12px;border-radius:14px;opacity:0;transition:opacity .6s}
 #caption.on{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -171,9 +172,11 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Walk into a few trees on the way. Did they get out of your way the way Astral Bloom's did?</li>
-      <li>When a tree went, did it melt away gently, or did it pop?</li>
-      <li>Did you ever lose sight of yourself or your bunny behind something that stayed?</li>
+      <li>After the frog, did the lamp on the hill draw you up there? Was it clear which way to go?</li>
+      <li>Did Mrs. Birdsong feel like someone in the middle of her own evening? Was there a line you liked, or one that rang false?</li>
+      <li>Looking through her telescope: was that a nice moment, or did it fall flat?</li>
+      <li>Was there anything on the hill that made you curious?</li>
+      <li>Close the page and open it again. Did your garden come back?</li>
       <li>Anything that felt off: hard to tap, too dark, too slow, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>

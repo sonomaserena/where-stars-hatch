@@ -65,6 +65,8 @@ export const HATCHLING = {
   // never text for its feelings: these describe what it does, for readers with sound off
   pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks; it nudges your knee.'],
   hopUp: 'Your hatchling hops up into the space beside the Angler.',
+  // new: when the hill lamp comes on, it goes a little way along the path and looks back for you
+  lead: 'Your hatchling’s ears go up. It hops a little way along the path past the pond, then looks back for you.',
   // what it was doing when you came back (design 8, "What it did while you were gone"), in turn
   returns: [
     { id: 'doorstep', text: 'Your hatchling has fallen asleep on the doormat, waiting for you.', wake: 'It stretches all the way to its toes and comes to find you.' },
@@ -86,6 +88,7 @@ export const HINTS = {
   tap: 'Tap people and things to say hello.',
   sit: 'There’s room on the bench. Sitting lets the evening go by.',
   home: 'When you’re ready, the cottage door takes you in for the night.',
+  hill: 'A lamp has come on up the hill, along the path past the pond. Somebody is setting up a telescope.',
 };
 
 export const EVENING_END = {
@@ -93,6 +96,90 @@ export const EVENING_END = {
   lines: (s) => [
     s.frogFound ? 'The pond frog is in your field journal.' : 'The frog will be on his lily again at dusk.',
     s.satTogether ? 'You watched the light go from the Angler’s bench.' : 'The Angler’s bench has room, when you want it.',
+    s.looked ? 'You looked through Mrs. Birdsong’s telescope.' : s.metBirdsong ? 'Mrs. Birdsong was up on the hill with her telescope.' : null,
     'The Angler will be at the dock tomorrow.',
+  ].filter(Boolean),
+};
+
+// Mrs. Birdsong on the stargazing hill. Lines are canon from Volume I ("Mrs. Birdsong", sections B–E and
+// the household mystery) unless marked new; new lines follow her voice rules. Her ordinary pool keeps
+// her rough 70/30 everyday-to-guidance rhythm. The chart question waits for the chart engine (D-016).
+export const BIRDSONG = {
+  name: 'Mrs. Birdsong',
+  voice: 'birdsong',
+  // first meeting and later ones (B: affection, unfamiliar visitor / familiar company)
+  welcomeFirst: { knit: 'Come where I can see you. There. It’s lovely to have a face above the knitting.', read: 'Oh, I’m glad you came up.' },
+  welcomeFamiliar: { knit: 'Oh, I’m glad you came up.', read: 'I’ve been wanting to tell you this bit.', readAside: 'She finds her place.' },
+  // at the telescope (B: concentrating), then the look she offers once it's clear (new, guidance)
+  scope: 'A moment. It’s just coming clear.',
+  scopeSeen: 'Mrs. Birdsong has one eye to the telescope. Her other hand turns a brass knob, a hair at a time.',
+  scopeDone: 'She straightens from the eyepiece, pleased with something.',
+  invite: 'There. Come and have a look. Mind the brass, it’s cold.',
+  inviteAction: 'Have a look',
+  notNow: 'Not now',
+  lookAction: 'Look through the telescope',
+  sitsDown: 'She settles back into her chair and picks up where she left off.',
+  // ordinary lines, in turn and never the same one twice running; `with` limits a line to what she's
+  // holding. Seven everyday, two guidance (new, true sky tips); the telescope invitation is the third.
+  ordinary: [
+    { text: 'Would you look at the back of that seam? Quite pleased with it.', with: 'knit' },
+    { text: 'This cup cools quicker if I’ve a story to tell. I timed it twice. Both times I forgot to drink it.' },
+    { text: 'The first star out is very often a planet. It’s the one that doesn’t twinkle.', guide: true },
+    { text: 'I tried knitting a pocket big enough for a book. It pulled my cardigan down on one side. Excellent bookmark, though.' },
+    { text: 'My granddaughter’s girlfriend asked for my bad baking recipe. Said it was the only cake that travelled in the post. Sensible girl.' },
+    { text: 'I saw the fish come up. What it made of the evening is its own business.' },
+    { text: 'For the faint ones, look a little to one side. They come out when you stop staring.', guide: true },
+    { text: 'I like this light for mending. I can see which bit of the hole is my fault.', with: 'knit' },
+    { text: 'My grandson chose his own name. Took him most of a summer and two library cards. He got it exactly right.' }, // new
+    { text: 'I had a theory the left sleeve wears out first, being the one under the book. Switched arms for an afternoon. It was the chair all along. I owe the book an apology. I have very little to say to the chair.' }, // new setup, canon ending
   ],
+  // what she's doing when you come near, by what she has in her lap (E: ambient; D: the day goes on)
+  ambient: {
+    knit: { aside: 'She turns the cuff over.', text: 'Oh, that came out nicely.', after: 'She carries on.' },
+    read: { aside: 'She’s reading a mystery aloud to herself, and doing the dog’s part in a growl.' },
+    interrupt: { aside: 'Halfway through a sentence her finger goes up to dispute the evidence. Then she backs up a sentence and does both voices again.' },
+    letFinish: { aside: 'Her finger goes up mid-sentence, then slowly folds back down. She reads on.' },
+  },
+  hatchling: { look: 'She tilts her knitting so the little one can see.', done: 'When it loses interest, she quietly turns it back.' },
+  // Conversational Curiosity (E): one opening per visit, two only in a quiet tea break, none at the telescope
+  topics: {
+    cuff: { ask: 'Why turn the cuff inside out?', answer: 'That’s where all the work is. The outside looks very fine for something that contributed so little.' },
+    dog: { ask: 'Why are you doing that voice?', answer: 'It’s the dog’s evidence. Perfectly good evidence. You’ll have to excuse the growl.' },
+    dogFirst: { ask: 'Who did the voice first?', answer: 'My granddaughter. Had us all growling by supper. Pass the butter sounded quite menacing.' },
+    finish: { ask: 'Do you ever let anybody finish a story?', answer: 'My granddaughter got through a whole chapter once. I had a row of buttonholes to count.' },
+    mystery: { ask: 'Where is Mr. Birdsong?' },
+  },
+  // volunteered once on a later visit after the cuff answer, with the cuff in view (E)
+  cuffLater: 'Wore it the other way this morning. Thought the stitches deserved an outing.',
+  // the household mystery (Volume I, "exact exception"): one line on selection, no immediate repeats
+  mystery: [
+    'Oh, somewhere about. Would you like the good chair?',
+    'I meant to ask him that myself. Then the kettle boiled.',
+    'He went to fetch the Moon. I told him we already had one.',
+    'Around somewhere, I imagine. He usually is.',
+    'Well, his tea’s getting cold.',
+    'Did you want him for anything in particular? I’ve got the scissors, if it’s those.',
+    'I’d have to get up to tell you, dear. I’ve only just sat down.',
+    'He said he’d be a minute. I’ve put the little pot on.',
+    'If he took the shortcut, there’s time for another biscuit.',
+    'Oh, goodness. Was I meant to keep him for you?',
+    'If you happen to see him, tell him I’ve turned his toast over.',
+    'I usually leave that to him. He knows where his feet are.',
+    'I did ask. I had a knitting needle in my mouth, so goodness knows what he heard.',
+    'Couldn’t say, dear. Help yourself to the marmalade.',
+    'I expect he’ll remember what he went for before I do.',
+  ],
+  notNowTopic: 'Just visiting',
+};
+
+// what the telescope shows (new). Real sky only: tonight's Moon when it is up in the evening, otherwise
+// a target that really is well placed on evenings in that month (northern hemisphere for now).
+export const EYEPIECE = {
+  moonWaxing: 'See the edge where the light stops? It’s sunrise there. The mountains throw long shadows along it.',
+  moonFull: 'Full, or near enough. It looks flattest like this. Nothing up there has a shadow to speak of.',
+  moonWaning: 'Just up. The shadow edge is sunset there now, the other side of full.',
+  pleiades: { title: 'The Seven Sisters', line: 'The Seven Sisters. Most people count six. I’ve had nine on a good night, and I don’t believe a word of it.' },
+  mizar: { title: 'Mizar and Alcor', line: 'The bend in the Plough’s handle. Two stars, if you look properly. Three, through this.' },
+  albireo: { title: 'Albireo', line: 'One gold, one blue. They’ve been keeping each other company longer than anybody’s been looking.' },
+  noMoon: 'No Moon tonight. ',
 };

@@ -117,6 +117,21 @@ export const DOCK = (() => {
     lantern: [1.55, 1.15, 2.0], // x, z, height of the lantern globe
   };
 })();
+// ---------- the hill, in its own frame (x right, -z toward the view the telescope looks at) ----------
+export const HILL = (() => {
+  const fr = frameAt(PLACES.hill, 0.6);
+  const at = (x, z) => v.norm(place(fr, x, 0, z));
+  return {
+    frame: fr, at,
+    telescope: [0, 0], pivot: 1.72,     // the tube turns about this height above the tripod's feet
+    tubeTilt: 1.18,                     // from straight up toward -z: about 22 degrees above level
+    eyepiece: [0, 0.72],                // where someone stands to look (feet), facing -z
+    chair: [1.35, 0.75], otherChair: [2.7, 0.75], seatHeight: 0.3,  // feet positions, as on the bench
+    table: [2.02, 0.95],
+    lamp: [-1.05, 0.9, 2.7],            // x, z, height of the lamp globe
+    talkSpot: [0.85, 1.55],             // a step back from her, either at the telescope or in her chair
+  };
+})();
 export const dockPoint = (x, z) => DOCK.at(x, z);
 export const COTTAGE_DOOR = (() => { const fr = frameAt(PLACES.cottage, 0); return v.norm(place(fr, 0, 0, 2.6)); })();
 export const COTTAGE_FRAME = frameAt(PLACES.cottage, 0);
@@ -239,13 +254,66 @@ export function buildDecor() {
     OBSTACLES.push([D.at(lx, lz), 0.1]);
   }
 
-  // stargazing hill: a brass telescope on a tripod, and a folded blanket
+  // stargazing hill: Mrs. Birdsong's telescope on a tall tripod (its brass tube is a separate prop so it
+  // can turn), her chair and a second one, a little table with two cups and a folded crossword, a pair of
+  // enormous slippers, a basket of yarn, a tall lamp that lights at dusk, and wildflowers in the grass.
+  // The second cup, the slippers and the crossword are never labelled (Volume I, the household mystery).
   {
-    const fr = frameAt(PLACES.hill, 0.6);
-    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; lathe(mb, fr, [[0.035, 0], [0.03, 1.15]], P.timber, 8, [Math.cos(a) * 0.28, 0, Math.sin(a) * 0.28]); }
-    lathe(mb, fr, [[0.001, -0.65], [0.1, -0.65], [0.13, 0.6], [0.15, 0.62], [0.15, 0.68], [0.001, 0.68]], P.brass, 18, [0, 1.2, 0], [[1, 0, 0], -0.9]);
-    box(mb, fr, [0.9, 0.04, 0.6], [0.55, 0.05, 0.45], P.lavender);
-    OBSTACLES.push([PLACES.hill, 0.5]);
+    const H = HILL, fr = H.frame, gf = (x, z, h = 0) => groundFrame(fr, x, z, h);
+    const tf = gf(H.telescope[0], H.telescope[1]), top = H.pivot - 0.06;
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; tube(mb, tf, [[Math.cos(a) * 0.42, -0.05, Math.sin(a) * 0.42], [Math.cos(a) * 0.2, top * 0.55, Math.sin(a) * 0.2], [0, top, 0]], 0.028, P.timber, 5); }
+    lathe(mb, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
+    // chairs: a seat on four legs and a back, facing the view (-z); seats are where a sitter's feet stand
+    const chair = (x, z, c) => {
+      const cf = gf(x, z + 0.22);
+      box(mb, cf, [0, H.seatHeight - 0.03, 0], [0.24, 0.035, 0.22], c);
+      box(mb, cf, [0, H.seatHeight + 0.32, 0.2], [0.24, 0.16, 0.03], c);
+      for (const [lx, lz] of [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18], [0.2, 0.18]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
+      OBSTACLES.push([v.norm(cf.o), 0.3]);
+    };
+    chair(H.chair[0], H.chair[1], hex('#b98fb8'));
+    chair(H.otherChair[0], H.otherChair[1], hex('#8fa9b9'));
+    // the table, two cups, a folded paper with a half-filled grid
+    const tb = gf(H.table[0], H.table[1]);
+    lathe(mb, tb, [[0.001, 0.5], [0.3, 0.5], [0.3, 0.54], [0.001, 0.54]], P.timber, 18);
+    lathe(mb, tb, [[0.04, 0], [0.04, 0.5]], P.timber, 8);
+    lathe(mb, tb, [[0.001, 0], [0.16, 0], [0.16, 0.03], [0.001, 0.03]], P.timber, 12);
+    for (const [cx, cz, c] of [[-0.14, -0.05, hex('#f6e8cf')], [0.15, -0.08, hex('#cfe0e6')]]) {
+      lathe(mb, tb, [[0.001, 0.54], [0.07, 0.545], [0.075, 0.555], [0.001, 0.555]], c, 12, [cx, 0, cz]);
+      lathe(mb, tb, [[0.001, 0.555], [0.032, 0.555], [0.042, 0.62], [0.036, 0.62], [0.001, 0.6]], c, 12, [cx, 0, cz]);
+    }
+    box(mb, tb, [0.04, 0.548, 0.14], [0.11, 0.006, 0.08], hex('#f4efe4'));
+    for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) if ((i + k) % 3 !== 1) box(mb, tb, [-0.03 + i * 0.035, 0.555, 0.1 + k * 0.025], [0.012, 0.002, 0.009], (i * 7 + k) % 4 ? hex('#3b3550') : hex('#f4efe4'));
+    OBSTACLES.push([v.norm(tb.o), 0.36]);
+    // enormous slippers, in front of the other chair
+    for (const sx of [-0.13, 0.13]) {
+      const sf = gf(H.otherChair[0] + sx, H.otherChair[1] - 0.28, 0.08 * Math.sign(sx));
+      ellipsoid(mb, sf, [0, 0.045, 0], [0.085, 0.055, 0.2], hex('#9a7a9e'), 12);
+      ellipsoid(mb, sf, [0, 0.085, -0.05], [0.07, 0.03, 0.09], hex('#f2e6d8'), 10);
+    }
+    // a basket of yarn beside her chair, two colours
+    const bk = gf(H.chair[0] - 0.42, H.chair[1] + 0.25);
+    lathe(mb, bk, [[0.001, 0], [0.15, 0], [0.19, 0.16], [0.17, 0.17], [0.001, 0.05]], P.timber, 14);
+    ball(mb, bk, -0.05, 0.17, 0, 0.08, P.lavender, 10); ball(mb, bk, 0.06, 0.16, 0.03, 0.075, hex('#e8bd77'), 10);
+    // the tall lamp: lit at dusk, it is what shows over the curve of the planet from the dock path
+    const lf = gf(H.lamp[0], H.lamp[1]), lh = H.lamp[2];
+    lathe(mb, lf, [[0.06, 0], [0.045, lh - 0.1], [0.001, lh - 0.1]], P.timber, 8);
+    box(mb, lf, [0.14, lh + 0.02, 0], [0.17, 0.025, 0.025], P.timber);
+    tube(mb, lf, [[0.28, lh + 0.02, 0], [0.28, lh - 0.05, 0]], 0.01, P.brass, 4);
+    lathe(mb, lf, [[0.001, 0.08], [0.12, 0.09], [0.03, 0.16], [0.001, 0.16]], P.brass, 10, [0.28, lh - 0.13, 0]);
+    ball(glow, lf, 0.28, lh - 0.13, 0, 0.14, P.lantern, 14);
+    OBSTACLES.push([v.norm(lf.o), 0.12]);
+    OBSTACLES.push([v.norm(tf.o), 0.42]);
+    // wildflowers in the open grass round the hilltop
+    const hr = rng(115); let n = 0, g = 0;
+    while (n < 34 && g++ < 2000) {
+      const a = hr() * Math.PI * 2, r = 1.4 + hr() * 2.2, x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (OBSTACLES.some(([q, rr]) => dist(H.at(x, z), q) < rr + 0.25)) continue;
+      const ff = gf(x, z), col = P.flowers[(hr() * P.flowers.length) | 0], h = 0.16 + hr() * 0.14;
+      lathe(mb, ff, [[0.01, 0], [0.008, h]], P.moss, 4);
+      ball(mb, ff, 0, h + 0.025, 0, 0.045, col, 7);
+      n++;
+    }
   }
 
   const plant = (n, crown, reach, base, build) => {

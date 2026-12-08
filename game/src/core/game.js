@@ -8,11 +8,13 @@
 // The game reads input and time, changes its state, and describes what to draw in `frame`. Anything the
 // player should be told goes out as events (say, caption, discovery, hint, sound, save, end).
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
-import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
+import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
+import { createBirdsong } from './hill.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, frogTime } from './sky.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END } from './content.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG } from './content.js';
+const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
 const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
@@ -80,6 +82,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     emit('caption', { text: sc.text, delay: 0.6 });
   }
   let pendingAct = null;
+  // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
+  const birdsong = createBirdsong({ garden, visit, emit, rand, now: () => now + visit.time * 1000 });
+  let hill = { close: false, idleNearChair: false }, knitIdle = 0;
 
   // ---------- hints: each one once per garden, one at a time ----------
   function hint(id, delay = 0) {
@@ -241,7 +246,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     garden.flags.eveningsEnded++;
     visit.ended = true;
     emit('save');
-    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether }) });
+    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked }) });
   }
 
   // ---------- what can be tapped ----------
@@ -253,6 +258,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
     ];
+    list.push(...birdsong.targets());
     return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
   }
   function tap(id) {
@@ -261,13 +267,27 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
     if (id === 'bench') { sit(); return; }
+    if (id === 'birdsong' || id === 'telescope' && birdsong.telescopeTap() === 'talk') { if (near(birdsong.bird.n, 1.9)) { faceBird(); birdsong.talk(); } else walkTo(birdsong.talkSpot(), 'birdsong', 0.3); return; }
+    if (id === 'telescope') { if (birdsong.telescopeTap() === 'look') lookThrough(); else caption(BIRDSONG_CAPPED); return; }
     if (id === 'door') { if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); }
   }
+  // ---------- the hill ----------
+  const BIRDSONG_CAPPED = 'The cap is still on the lens. It isn’t dark enough yet.';
+  function faceBird() { turnToward(player.w, toward(player.w, birdsong.bird.n), Math.PI); }
+  function lookThrough() {
+    if (near(birdsong.lookSpot(), 0.35)) atEyepiece(); else walkTo(birdsong.lookSpot(), 'eyepiece', 0.22);
+  }
+  function atEyepiece() {
+    turnToward(player.w, tangent(v.mul(HILL.frame.f, -1), player.w.n), Math.PI);
+    birdsong.eyepiece();
+  }
+
   // the one action the big button offers here, if any
   function action() {
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
+    const b = birdsong.action(player.w.n); if (b) return b;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
     if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
     if (near(COTTAGE_DOOR, 1.7) && visit.beenOut) return { id: 'door', label: 'Go in for the night' };
@@ -277,6 +297,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'stand') return standUp();
     if (id === 'look') return lookAtFrog();
     if (id === 'later') return;
+    if (id === 'scope:look') return birdsong.canLook() ? lookThrough() : undefined;
+    if (id === 'scope:later') return birdsong.toChair();
+    if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
     tap(id);
   }
@@ -323,6 +346,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         player.auto = null; player.speed = 0;
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
         else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside();
+        else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece();
       } else {
         // the jetty is reached from its land end (two waypoints); elsewhere head straight for the
         // point, and if the pond or the bench is in the way and no progress is made, veer round it
@@ -392,6 +416,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     } else visit.nearDockSince = -1;
     if (visit.sitTime > 25 || (visit.hour > 19.7 && visit.metAngler)) hint('home');
 
+    // ---- the hill: Mrs. Birdsong's evening, and the lamp that draws you up once the frog is found ----
+    hill = birdsong.update(dt, { playerN: player.w.n, playerIdle: player.mode === 'free' && !player.auto && player.speed < 0.05 });
+    if (garden.journal.pondFrog && frogTime(visit.hour) && !garden.hints.includes('hill') && !birdsong.night.metBirdsong && dist(player.w.n, PLACES.hill) > 6) {
+      visit.hillAfter = visit.hillAfter ?? visit.time + (visit.frogFoundThisVisit ? 7 : 2);
+      if (visit.time > visit.hillAfter && player.mode !== 'sitting') { hint('hill'); if (hatch.mode === 'follow') { hatch.mode = 'lead'; hatch.leadT = 0; } }
+    }
+
     // ---- the hatchling ----
     updateHatchling(dt, nearBench);
 
@@ -449,6 +480,31 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return;
     }
     if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) h.mode = 'follow'; return; }
+    // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
+    knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
+    if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }
+    // the hill lamp has come on: it goes a little way along the path round the pond and waits for you
+    if (h.mode === 'lead') {
+      const spot = at(3.1, -2.3), hillward = toward(h.w, PLACES.hill);
+      h.leadT += dt;
+      if (h.leadT < 0.8) { h.speed = 0; h.hop = 0; h.lift = 0; turnToward(h.w, hillward, dt * 3); return; }
+      if (!h.leadSaid) { h.leadSaid = true; h.earT = [0.01, 0.01]; caption(HATCHLING.lead); emit('sound', { name: 'trill' }); }
+      if (dist(h.w.n, spot) > 0.15 && h.leadT < 12) { stepToward(spot, 1.5, dt); return; }
+      h.speed = 0; h.hop = 0; h.lift = 0;
+      turnToward(h.w, h.leadT % 5 < 2.5 ? toward(h.w, player.w.n) : hillward, dt * 2.5);  // looks back, then on up the path
+      if (near(h.w.n, 1.4) || h.leadT > 30) h.mode = 'follow';
+      return;
+    }
+    if (h.mode === 'knitting') {
+      const chair = HILL.at(HILL.chair[0], HILL.chair[1]), spot = HILL.at(HILL.chair[0] + 0.05, HILL.chair[1] - 0.42);
+      if (!h.visitT && dist(h.w.n, spot) > 0.12) { stepToward(spot, 1.2, dt); return; }
+      if (!h.visitT) { caption(BIRDSONG_LOOK.look); emit('sound', { name: 'trill' }); }
+      h.visitT += dt; h.speed = 0; h.hop = 0; h.lift = 0;
+      turnToward(h.w, toward(h.w, chair), dt * 4);
+      if (h.visitT > 4.5) { caption(BIRDSONG_LOOK.done); h.mode = 'follow'; }
+      if (!player.auto && player.speed > 0.5) h.mode = 'follow';
+      return;
+    }
     const wantsBench = nearBench && angler.madeRoom && !angler.shift && player.mode !== 'standing' && !player.auto;
     if (h.jump) {
       h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
@@ -546,6 +602,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       { pos: surface(D.at(D.lantern[0] - 0.24, D.lantern[1]), D.lantern[2] - 0.12), size: 0.55 },
       { pos: place(COTTAGE_FRAME, 0.72, 1.82, 1.74), size: 0.45 },
     ];
+    Object.assign(frame, birdsong.frame());
+    frame.halos.push(frame.lamp, frame.haze);
+    // only the residents near enough to matter are drawn and animated (the planet view shows everyone)
+    const wide = cam.view === 'planet';
+    frame.angler.show = wide || dist(player.w.n, PLACES.dock) < 9;
+    frame.birdsong.show = wide || dist(player.w.n, PLACES.hill) < 9;
     frame.action = action();
     frame.hour = visit.hour;
   }
@@ -564,7 +626,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     },
     zoom(f) { const lim = cam.view === 'planet' ? [12, 40] : [1.2, 9]; VIEWS[cam.view].distance = clamp(VIEWS[cam.view].distance * f, lim[0], lim[1]); },
     // for the scripted performance test: walk toward a place at full push
-    testHeading: () => toward(player.w, dist(player.w.n, PLACES.dock) > 3 ? PLACES.dock : PLACES.hill),
-    debug: { player, hatch, angler, frog, visit, cam, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    // (once at the dock, on round the jetty-side shore, where the path meets the pond, and up to the hill)
+    testHeading: () => {
+      if (!visit.testLeg) visit.testLeg = 'dock';
+      const shore = at(2.95, -1.9);
+      if (visit.testLeg === 'dock' && dist(player.w.n, PLACES.dock) < 3) visit.testLeg = 'shore';
+      if (visit.testLeg === 'shore' && dist(player.w.n, shore) < 0.6) visit.testLeg = 'hill';
+      return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
+    },
+    birdsong,
+    debug: { player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

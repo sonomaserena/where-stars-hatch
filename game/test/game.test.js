@@ -11,7 +11,7 @@ const types = evs => evs.map(e => e.type);
 
 test('the first evening: dock, welcome, frog, bench, home', () => {
   const g = createGame({ garden: newGarden(Date.UTC(2026, 11, 5)), seed: 7 });
-  run(g, 14, () => ({ dir: g.testHeading() }));
+  run(g, 14, () => dist(g.player.w.n, PLACES.dock) > 2 ? { dir: g.testHeading() } : {});
   assert.ok(dist(g.player.w.n, PLACES.dock) < 3, 'walked over the rise to the dock');
   assert.equal(g.debug.angler.madeRoom, true, 'the Angler made room');
 

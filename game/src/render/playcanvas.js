@@ -116,6 +116,7 @@ export function createRenderer(canvas) {
             if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
           },
           rate(r) { e.anim.speed = r; },
+          get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
           set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
           // hang a node on a bone, with a local offset in the bone's space
           attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
@@ -130,6 +131,8 @@ export function createRenderer(canvas) {
             }
           },
           shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
+          // a resident out of sight is switched off, which also stops its skinning and animation
+          show(on) { if (holder.enabled !== on) holder.enabled = on; },
         };
       });
       return dolls;

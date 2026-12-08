@@ -42,3 +42,32 @@ export function skyAt(hour) {
 }
 export const frogTime = hour => hour >= EVENING.frog;
 export const clockText = hour => { const h = Math.floor(hour), m = Math.floor((hour - h) * 60); return (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0') + ' pm'; };
+
+// ---------- the real sky, for the telescope (no chart engine needed) ----------
+// The Moon's age in days since new, from a mean new moon (2000-01-06 18:14 UTC) and the mean synodic
+// month. Good to about half a day, which is plenty for which side is lit and whether it is up.
+const SYNODIC = 29.530588853, NEW_MOON_JD = 2451550.26;
+export function moonAge(date) {
+  const jd = date.getTime() / 86400000 + 2440587.5;
+  return ((jd - NEW_MOON_JD) % SYNODIC + SYNODIC) % SYNODIC;
+}
+// Is the Moon up during this game's evening (about 5 to 9 pm)? A waxing Moon from a thin crescent sits
+// in the evening sky; a full one rises at sunset; one more than a couple of days past full rises later.
+export function moonTonight(date) {
+  const age = moonAge(date), lit = (1 - Math.cos(age / SYNODIC * Math.PI * 2)) / 2;
+  const up = age >= 2 && age <= 17;
+  const stage = age < 14 ? 'waxing' : age < 16 ? 'full' : 'waning';
+  return { age, lit, up, stage, waxing: age < SYNODIC / 2 };
+}
+// What the telescope shows: the Moon when it's up, otherwise a target well placed on that month's evenings
+export function telescopeTarget(date) {
+  const moon = moonTonight(date), m = date.getMonth();
+  if (moon.up) return { kind: 'moon', moon };
+  const star = m >= 9 || m <= 2 ? 'pleiades' : m <= 4 ? 'mizar' : 'albireo';
+  return { kind: 'stars', star, moon };
+}
+// the season, for Mrs. Birdsong's hat (Volume I, A); northern hemisphere until the player's is known
+export function season(date, south = false) {
+  const m = (date.getMonth() + (south ? 6 : 0)) % 12;
+  return m <= 1 || m === 11 ? 'winter' : m <= 4 ? 'spring' : m <= 7 ? 'summer' : 'autumn';
+}

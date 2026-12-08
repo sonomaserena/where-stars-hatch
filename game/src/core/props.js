@@ -5,7 +5,7 @@
 // The hatchling here is a placeholder: a bunny (the Air family, design 4) made of soft shapes, standing
 // in until the art stage makes the real families. It is not a design for the creature.
 import { hex, mix } from './math.js';
-import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc } from './mesh.js';
+import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc, box } from './mesh.js';
 
 const C = {
   pearl: hex('#f7f1f2'), pearl2: hex('#eee3ea'), pink: hex('#f2a7bd'), blush: hex('#f19aa9'), eye: hex('#2d2535'), white: hex('#ffffff'),
@@ -91,5 +91,75 @@ export function rippleMesh() {
     mb.vertex([Math.cos(a), 0, Math.sin(a)], n, c, 0.7);
   }
   for (let s = 0; s < seg; s++) { const a = start + s * 2, b = start + ((s + 1) % seg) * 2; mb.tri(a, b, a + 1); mb.tri(b, b + 1, a + 1); }
+  return mb.finish();
+}
+
+// ---------- Mrs. Birdsong's things (stand-ins on the test doll until her own character exists) ----------
+const B = { brass: hex('#c9a45c'), brass2: hex('#a8843f'), lens: hex('#dfe8ef'), honey: hex('#d9b98a'), silver: hex('#d8d2c8'),
+  lavender: hex('#b9a9d8'), honeyYarn: hex('#e8bd77'), needle: hex('#8a6448'), paper: hex('#f4efe4'), cover: hex('#6b4f7a') };
+// the telescope's brass tube, 1.33 m along +y with its eyepiece at the -y end, turned about its middle
+export function telescopeMesh() {
+  const mb = new MeshBuilder();
+  lathe(mb, LOCAL, [[0.001, -0.72], [0.035, -0.72], [0.035, -0.62], [0.085, -0.6], [0.1, 0.55], [0.125, 0.58], [0.125, 0.68], [0.11, 0.68], [0.001, 0.66]], (t, s) => mix(B.brass, B.brass2, s % 6 === 0 ? 0.6 : 0), 20);
+  lathe(mb, LOCAL, [[0.1, -0.1], [0.11, -0.1], [0.11, 0.0], [0.1, 0.0]], B.brass2, 20);
+  ellipsoid(mb, LOCAL, [0, 0.672, 0], [0.1, 0.01, 0.1], B.lens, 14);
+  // the finder scope alongside
+  lathe(mb, LOCAL, [[0.001, -0.2], [0.025, -0.2], [0.028, 0.22], [0.001, 0.22]], B.brass2, 10, [0.13, 0, 0]);
+  return mb.finish();
+}
+// round brass-rimmed glasses, in the head bone's space (fitted against the doll in the page)
+export function glassesMesh() {
+  const mb = new MeshBuilder(), ring = (cx) => {
+    const seg = 20, start = mb.count;
+    for (let s = 0; s <= seg; s++) {
+      const a = s / seg * Math.PI * 2;
+      for (const r of [0.085, 0.104]) mb.vertex([cx + Math.cos(a) * r, Math.sin(a) * r, 0], [0, 0, 1], B.brass);
+    }
+    for (let s = 0; s < seg; s++) { const a = start + s * 2; mb.tri(a, a + 2, a + 1); mb.tri(a + 1, a + 2, a + 3); }
+  };
+  ring(-0.13); ring(0.13);
+  tube(mb, LOCAL, [[-0.03, 0.02, 0], [0, 0.035, 0.01], [0.03, 0.02, 0]], 0.009, B.brass, 4);
+  return mb.finish();
+}
+// the seasonal hat (Volume I, A): rose felt with a flower, honey straw with a green bow, mulberry beret,
+// slate-blue pompom
+export function birdsongHat(season) {
+  const mb = new MeshBuilder();
+  if (season === 'winter') {
+    lathe(mb, LOCAL, [[0.46, -0.02], [0.47, 0.08], [0.45, 0.12]], hex('#8fa2bf'), 28);
+    lathe(mb, LOCAL, [[0.45, 0.1], [0.44, 0.24], [0.38, 0.38], [0.24, 0.48], [0.001, 0.52]], hex('#7186a8'), 28);
+    ball(mb, LOCAL, 0, 0.6, 0, 0.13, hex('#eef0f4'), 14);
+  } else if (season === 'autumn') {
+    lathe(mb, LOCAL, [[0.42, 0.0], [0.5, 0.08], [0.48, 0.16], [0.3, 0.24], [0.001, 0.26]], hex('#8a3f63'), 28, [0.06, 0, 0]);
+    ball(mb, LOCAL, 0.06, 0.27, 0, 0.04, hex('#8a3f63'), 8);
+  } else if (season === 'summer') {
+    lathe(mb, LOCAL, [[0.001, 0.0], [0.62, 0.0], [0.6, 0.025], [0.4, 0.03], [0.38, 0.22], [0.2, 0.3], [0.001, 0.31]], hex('#e8c98a'), 28);
+    lathe(mb, LOCAL, [[0.392, 0.03], [0.39, 0.1], [0.385, 0.1]], hex('#6e9a5e'), 28);
+  } else {
+    lathe(mb, LOCAL, [[0.001, 0.0], [0.56, 0.0], [0.55, 0.03], [0.38, 0.04], [0.37, 0.2], [0.25, 0.3], [0.001, 0.32]], hex('#d98c9c'), 28);
+    for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; ellipsoid(mb, LOCAL, [0.39 + Math.cos(a) * 0.05, 0.14 + Math.sin(a) * 0.05, 0.05], [0.04, 0.04, 0.015], hex('#fff3df'), 8); }
+  }
+  return mb.finish();
+}
+// two yarn buns of honey hair going silver
+export function bunsMesh() {
+  const mb = new MeshBuilder();
+  for (const s of [-1, 1]) { ball(mb, LOCAL, s * 0.2, 0, 0, 0.13, mix(B.honey, B.silver, 0.45), 14); ball(mb, LOCAL, s * 0.23, 0.05, -0.05, 0.06, B.silver, 8); }
+  return mb.finish();
+}
+// a piece of two-colour knitting on two needles, held flat
+export function knittingMesh() {
+  const mb = new MeshBuilder();
+  for (let i = 0; i < 6; i++) box(mb, LOCAL, [0, 0, -0.07 + i * 0.028], [0.11, 0.012, 0.014], i % 2 ? B.lavender : B.honeyYarn);
+  for (const s of [-1, 1]) tube(mb, LOCAL, [[-0.17, 0.015, 0.1 + s * 0.01], [0.17, 0.015, 0.1 - s * 0.01]], 0.006, B.needle, 4);
+  return mb.finish();
+}
+// a small mystery novel, open
+export function bookMesh() {
+  const mb = new MeshBuilder();
+  for (const s of [-1, 1]) {
+    box(mb, LOCAL, [s * 0.065, 0, 0], [0.065, 0.006, 0.09], B.cover);
+    box(mb, LOCAL, [s * 0.062, 0.012, 0], [0.058, 0.008, 0.085], B.paper);
+  }
   return mb.finish();
 }

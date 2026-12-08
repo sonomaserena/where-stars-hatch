@@ -4,19 +4,23 @@ The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), 
 
 **Coming back.** Every later evening opens on what the hatchling was doing while you were away, in turn: asleep on the doormat (it wakes with a stretch when you come to it, and its diary line follows), already on the Angler's bench keeping your spot, or down by the reeds watching the lily. On even evenings the Angler is working a snag out of their sleeve first; once the line is free they settle into a receptive pause, and one personal question can sit under an ordinary line. The questions and answers are Volume I's Conversational Curiosity: the hat they once caught, the tune they hum, and on a later evening the tune's ending. What you've heard is saved with the garden, one personal opening per evening, never during a snag, and "Just sitting" uses nothing up.
 
+**Up the hill** ([D-019](../design/decisions.md)). Once the frog is found and dusk has come, a lamp lights on the stargazing hill and the hatchling sets off along the path past the pond. Mrs. Birdsong is up there. Before dusk she is in her chair knitting or reading a mystery aloud. At dusk she sets her telescope and, once it's clear, offers you a look at the real sky tonight. Her lines and her Conversational Curiosity are Volume I's, the household mystery included.
+
 **Trees step aside** ([D-017](../design/decisions.md)). You walk straight through trees. Any tree you walk into, that brushes the camera, or that hides you or the hatchling melts away and comes back once it's clear.
 
 ## Layout
 
-- `src/core/` holds the game: world, movement, sky clock, residents' lines, the evening's rules and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
+- `src/core/` holds the game: world, movement, sky clock and the real sky for the telescope, residents' lines, the evening's rules (`game.js`, with Mrs. Birdsong's in `hill.js`) and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).
 - `src/render/playcanvas.js` is the only file that imports PlayCanvas. It draws what the core describes each frame. Changing engines means rewriting this file.
-- `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, and unpacking the doll.
+- `src/platform/` holds the browser pieces: Web Audio music, sounds and voices, unpacking the doll, and the account copy of the garden (`account.js`).
 - `src/app/main.js` joins them: input, the HUD and cards, saving, the results card.
 - `index.html` is the page shell. `build.mjs` writes `dist/index.html`, one self-contained page (code and doll embedded, gzip and base85), because iPhone browsers can't fetch a private page's separate files.
 
 ## Saves
 
-A garden save is a versioned envelope (`where-stars-hatch/garden`, version 1) with a checksum. It's written to whichever of two slots the head pointer doesn't name, read back and checked, and only then does the head move, so a failed write leaves the last good save in place. Loading falls back to the other slot if the newest is damaged. The Garden menu exports a copy as a file and imports one, showing a preview before anything is replaced. Saves live only on the device. Nothing is sent anywhere.
+A garden save is a versioned envelope (`where-stars-hatch/garden`, version 1) with a checksum. It's written to whichever of two slots the head pointer doesn't name, read back and checked, and only then does the head move, so a failed write leaves the last good save in place. Loading falls back to the other slot if the newest is damaged. The Garden menu exports a copy as a file and imports one, showing a preview before anything is replaced.
+
+Each save is also mirrored to the player's own private document in the private host's store (D-018), because the host gives every published version fresh page storage. On opening, the title waits a few seconds for it, then plays the newer copy by save number. Only that player can read it. Anything named in `LOCAL_ONLY` (birth data, when charts arrive) never leaves the device. Outside the host, the game saves on the device only, as before.
 
 ## Build and test
 
@@ -30,7 +34,7 @@ The build refuses a doll that doesn't match the recorded file, `assets/doll/h-do
 
 ## Stand-ins
 
-The hatchling is the sculpted CH-06 bunny from Astral Bloom ([assets/hatchlings](../assets/hatchlings/README.md), D-016), its felt colours, face and movement painted and posed in code by `src/core/creatures.js`; the older built-in placeholder bunny remains only as a fallback if the sculpt fails to load. The player and the Angler are both the test doll (D-012); the Angler is a second copy, recoloured, with a straw hat and rod. Their real characters are still to be made. The frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
+The hatchling is the sculpted CH-06 bunny from Astral Bloom ([assets/hatchlings](../assets/hatchlings/README.md), D-016), its felt colours, face and movement painted and posed in code by `src/core/creatures.js`; the older built-in placeholder bunny remains only as a fallback if the sculpt fails to load. The player, the Angler and Mrs. Birdsong are all the test doll (D-012). The Angler is a second copy, recoloured, with a straw hat and rod. Mrs. Birdsong is a third, in lavender and sage, with round brass glasses, honey-silver buns and the season's hat. Their real characters are still to be made. The frog, dock, cottage, trees, telescope and hill furniture are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
 
 ## Published
 
