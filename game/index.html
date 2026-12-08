@@ -142,7 +142,26 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 #chart-list td.n{text-align:right;color:var(--soft);white-space:nowrap}
 #chart-list .asp td{font-size:14.5px}
 .flag{display:inline-block;font-size:12px;font-weight:800;color:var(--rose);border:1px solid var(--rose);border-radius:8px;padding:0 6px;margin-left:4px}
-@media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#caption,#title .bar i{transition:none}}
+/* the opening (D-021): no walking while the egg is on the path; the name written in stars */
+#game.opening #stick,#game.opening .views{visibility:hidden}
+#named{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 58px);display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.2s}
+#named.on{opacity:1}
+#named svg{width:min(88vw,520px);height:auto;filter:drop-shadow(0 0 6px rgba(255,226,170,.75))}
+#named circle{fill:#fff6dc;opacity:0;animation:twinkle 1s ease-out forwards}
+#named line{stroke:#ffe8b8;stroke-width:1.4;stroke-linecap:round;opacity:0;animation:faint 1.4s ease-out forwards}
+@keyframes twinkle{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:.95;transform:none}}
+@keyframes faint{to{opacity:.42}}
+#named circle{transform-box:fill-box;transform-origin:center}
+.card.meet{background:#fffdf6;text-align:center}.card.meet .who{font-size:21px}
+/* the title's two stars, honey and lavender, falling to meet over the planet */
+#title .fall{animation:fallA 9s cubic-bezier(.45,.05,.4,1) infinite}
+#title .fall.b{animation-name:fallB}
+#title .meet{animation:meetGlow 9s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fallA{0%{transform:translate(-150px,-96px);opacity:0}8%{opacity:1}40%{transform:translate(-78px,-34px)}62%{transform:translate(-22px,-26px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
+@keyframes fallB{0%{transform:translate(140px,-100px);opacity:0}8%{opacity:1}40%{transform:translate(70px,-62px)}62%{transform:translate(24px,-8px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
+@keyframes meetGlow{0%,72%{opacity:0;transform:scale(.3)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#caption,#title .bar i,#named{transition:none}#named circle,#named line{animation:none;opacity:.95}#named line{opacity:.42}
+  #title .fall,#title .meet{animation:none}#title .fall.a{transform:translate(-9px,-4px)}#title .fall.b{transform:translate(9px,-2px)}#title .meet{opacity:0}}
 </style>
 </head>
 <body>
@@ -161,6 +180,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <ellipse cx="282" cy="168" rx="34" ry="9" fill="#7fb4b8"/>
       <rect x="262" y="150" width="3" height="20" fill="#a07a55"/><circle cx="264" cy="147" r="20" fill="url(#lg)"/><circle cx="264" cy="148" r="4" fill="#ffd68a"/>
       <g transform="translate(296 138)"><rect x="-14" y="16" width="30" height="4" rx="2" fill="#a07a55"/><path d="M-6 0 Q2 -12 10 0 Z" fill="#f1dcae"/><rect x="-5" y="2" width="12" height="14" rx="4" fill="#91aa78"/></g>
+      <g aria-hidden="true"><circle class="meet" cx="206" cy="92" r="16" fill="url(#lg)"/>
+        <g class="fall a"><circle cx="206" cy="92" r="7" fill="#ffd866" opacity=".35"/><circle cx="206" cy="92" r="2.6" fill="#fff3c8"/></g>
+        <g class="fall b"><circle cx="206" cy="92" r="7" fill="#ad94ea" opacity=".4"/><circle cx="206" cy="92" r="2.6" fill="#f1eaff"/></g></g>
       <g transform="translate(206 112)"><circle cx="0" cy="18" r="9" fill="#f7f1f2"/><ellipse cx="-4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><ellipse cx="4" cy="5" rx="2.5" ry="7" fill="#f7f1f2"/><circle cx="-3" cy="17" r="1.2" fill="#2d2535"/><circle cx="3" cy="17" r="1.2" fill="#2d2535"/></g>
     </svg>
     <h1 class="name">Where Stars Hatch</h1>
@@ -195,6 +217,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <span class="pill" id="fps" hidden>– fps</span>
     <button class="pill" id="journal-btn">Journal</button>
   </div>
+  <div id="named" hidden></div>
   <div class="dock" id="cards"><div id="caption" aria-live="polite"></div></div>
   <div id="stick" aria-label="Walk: drag in this circle"><div id="knob"></div></div>
   <div class="pad">
@@ -242,11 +265,11 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Entering the two births: was anything confusing, fiddly or slow? Did the birthplace search find your places?</li>
-      <li>Open Our chart and compare it with a chart site you trust. Do the planets’ signs and degrees match? (Houses here are whole-sign, so they can differ from a site that uses Placidus.)</li>
-      <li>Did the wheel and the list make sense to you? Was there anything you wanted to tap that did nothing?</li>
-      <li>Did the choice about keeping births with your account read clearly?</li>
-      <li>Anything that felt off: hard to tap, too slow to open, a stutter, a warm phone?</li>
+      <li>The title: did you see the two stars meet over the planet, and did the lullaby start when you touched the screen? Does the tune suit the game?</li>
+      <li>The falling stars and the landing: could you follow them down, and did the egg feel like it came from them?</li>
+      <li>Warming the egg: was it clear what to do? Did the three warmings build, and did the opening feel like a reward?</li>
+      <li>Meeting your hatchling: did the hop to you, the name in stars and the card land the moment? Does the name suit it?</li>
+      <li>Anything that felt off: too long, too short, hard to tap, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>
     <div class="row"><button class="primary" id="copy">Copy results</button><button data-close>Back to the planet</button></div>

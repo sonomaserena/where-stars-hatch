@@ -64,6 +64,7 @@ export function validate(d) {
   if (!isObj(d.settings)) p.push('settings are missing');
   if (d.birth !== undefined && !(isObj(d.birth) && isObj(d.birth.a) && isObj(d.birth.b))) p.push('the birth records are damaged');
   if (d.charts !== undefined && !(isObj(d.charts) && isObj(d.charts.a) && isObj(d.charts.b))) p.push('the charts are damaged');
+  if (d.hatched !== undefined && !(isObj(d.hatched) && typeof d.hatched.name === 'string')) p.push('the hatchling record is damaged');
   return p;
 }
 

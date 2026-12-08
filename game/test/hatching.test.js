@@ -1,0 +1,84 @@
+// The opening (D-021): what the two charts pass on, the egg's shape, and the egg-to-meeting sequence.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { natal } from '../src/core/chart.js';
+import { inherit, STAR_COLOURS, FAMILIES } from '../src/core/hatching.js';
+import { buildEgg } from '../src/core/egg.js';
+import { createGame } from '../src/core/game.js';
+import { newGarden } from '../src/core/save.js';
+
+// synthetic births only
+const A = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } };
+const B = { name: 'Rowan', date: '1990-10-09', time: null, place: { lat: 43.65, lon: -79.38, tz: 'America/Toronto' } };
+const charts = () => ({ a: natal(A), b: natal(B), choice: {} });
+
+test('the pair passes on a family, two star colours and a name, the same every time', () => {
+  const x = inherit(charts()), y = inherit(charts());
+  assert.deepEqual(x, y);
+  assert.equal(FAMILIES[x.element], x.family);
+  assert.deepEqual(x.colours, [STAR_COLOURS[x.elements.a], STAR_COLOURS[x.elements.b]]);
+  assert.match(x.name, /^[A-Z][a-z]{3,8}$/);
+});
+
+test('the felt egg is closed at rest, opens into a lotus, and only re-poses when asked to change', () => {
+  const egg = buildEgg(['#ffd866', '#ad94ea']);
+  assert.ok(Math.abs(egg.height / egg.width - 1.24) < 1e-9);
+  const top = () => { let m = -1; for (let i = 1; i < egg.mesh.positions.length; i += 3) m = Math.max(m, egg.mesh.positions[i]); return m; };
+  const closed = top();
+  assert.deepEqual(egg.pose(new Array(8).fill(0), new Array(8).fill(0)), { moved: true, lit: true });
+  assert.deepEqual(egg.pose(new Array(8).fill(0), new Array(8).fill(0)), { moved: false, lit: false });
+  egg.pose(new Array(8).fill(1), new Array(8).fill(0));
+  assert.ok(top() < closed * 0.9, 'open petals fold out and down');
+  assert.ok(egg.seamToward(0, 1) >= 0 && egg.seamToward(0, 1) < 8);
+});
+
+function run(game, seconds, dt = 1 / 30) { for (let t = 0; t < seconds; t += dt) game.update(dt, { x: 0, y: 0 }); }
+
+test('a garden with births and no hatchling opens with the egg; three warmings hatch it; meeting it saves', () => {
+  const garden = newGarden(Date.parse('2026-12-08T18:00:00Z'));
+  garden.charts = charts();
+  const game = createGame({ garden, now: Date.parse('2026-12-08T18:00:00Z') });
+  assert.ok(game.opening);
+  assert.equal(game.opening.phase, 'fall');
+  const hour = game.visit.hour, start = [...game.player.w.n];
+  run(game, 4.5);
+  assert.equal(game.opening.phase, 'egg');
+  assert.ok(game.events.some(e => e.type === 'egg'));
+  assert.equal(game.frame.action.label, 'Warm the egg');
+  assert.ok(game.frame.hatchling.hidden);
+  for (let i = 0; i < 3; i++) { game.act('egg'); run(game, 0.6); }
+  run(game, 5);
+  assert.equal(game.opening.phase, 'out');
+  run(game, 3, 1 / 30);
+  const meet = game.events.find(e => e.type === 'meet');
+  assert.ok(meet && meet.name === game.kin.name);
+  assert.equal(game.visit.hour, hour, 'the hour waits');
+  // the player was held still, even pushed
+  game.update(0.1, { x: 0, y: 1 });
+  assert.deepEqual(game.player.w.n, start);
+  game.act('meet:done');
+  assert.equal(game.opening, null);
+  assert.equal(garden.hatched.name, game.kin.name);
+  assert.equal(garden.hatched.family, game.kin.family);
+  assert.ok(!game.frame.hatchling.hidden);
+  run(game, 1, 1 / 30);
+  game.update(0.1, { x: 0, y: 1 });
+  assert.notDeepEqual(game.player.w.n, start, 'and free to walk after');
+});
+
+test('a returning garden with births but no hatchling gets the opening instead of its return scene', () => {
+  const garden = newGarden(Date.parse('2026-12-01T18:00:00Z'));
+  garden.visits = 3; garden.charts = charts();
+  const game = createGame({ garden });
+  assert.ok(game.opening);
+  assert.equal(game.visit.scene, null);
+  assert.ok(!game.events.some(e => e.type === 'diary'));
+  const g2 = newGarden(); g2.visits = 3; g2.charts = charts(); g2.hatched = { name: 'Mochi', family: 'bunny', element: 'air', colours: ['#ffd866', '#ffd866'], at: new Date().toISOString() };
+  assert.equal(createGame({ garden: g2 }).opening, null);
+});
+
+test('with reduced motion the egg is waiting on the path at once', () => {
+  const garden = newGarden(); garden.charts = charts();
+  const game = createGame({ garden, reducedMotion: true });
+  assert.equal(game.opening.phase, 'egg');
+});

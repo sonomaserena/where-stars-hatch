@@ -10,6 +10,8 @@
 import { v, rotate, tangent, basisQuat, quatFromY, signedAngle, clamp, smooth, rng } from './math.js';
 import { RADIUS, WALK_RATE, WALK_SPEED, JOG_SPEED, JOG_ON, JOG_OFF, PLACES, DOCK, HILL, COTTAGE_DOOR, COTTAGE_FRAME, dist, onWalkway } from './world.js';
 import { createBirdsong } from './hill.js';
+import { createOpening, inherit } from './hatching.js';
+import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, frogTime } from './sky.js';
@@ -18,6 +20,7 @@ const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
 const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
+const OPENING_VIEW = { angle: Math.PI / 2, reach: 2.0, back: 3.3, side: 2.0, up: 2.4 };
 const VIEWS = {
   wander: { distance: 4.2, pitch: 0.38, lift: 1.0 },
   closer: { distance: 2.3, pitch: 0.1, lift: 1.1 },
@@ -54,12 +57,27 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [] };
 
+  // the opening (D-021): a garden with its two charts and no hatchling yet begins with the egg. The egg
+  // lands on the path a few steps ahead, toward the dock, and the player stands watching it.
+  let opening = null, egg = null, kin = null;
+  if (garden.charts && !garden.hatched) {
+    kin = inherit(garden.charts);
+    egg = buildEgg(kin.colours);
+    // beside the path rather than along it, so the camera can stand behind the player without the cottage in the way
+    const f = player.w.f, a = OPENING_VIEW.angle, dir = rotate(f, player.w.n, a), spot = v.norm(v.add(player.w.n, v.mul(dir, OPENING_VIEW.reach / RADIUS)));
+    opening = createOpening({ spot, facing: v.sub(player.w.n, spot), eggHeight: egg.height, seamToward: egg.seamToward, emit, reducedMotion });
+    player.w.f = tangent(v.sub(spot, player.w.n), player.w.n);
+    cam.heading = player.w.f; cam.openF = player.w.f;
+    hatch.mode = 'unhatched'; hatch.w.n = spot; hatch.w.f = tangent(v.sub(player.w.n, spot), spot); hatch.stretch = 0; hatch.asleep = false;
+    visit.opening = true;
+  }
+
   // later evenings: the Angler is busy with a snag on even visits, and in a receptive pause otherwise
   angler.activity = !returning ? 'cast' : garden.visits % 2 === 0 ? 'snag' : 'pause';
   angler.snagT = 0; angler.snagSaid = false; angler.pauseT = 0;
 
   // what the hatchling was doing when you came back: one scene in turn, staged before the first frame
-  if (returning) {
+  if (returning && !opening) {
     const sc = HATCHLING.returns[(garden.hatchling.returnCursor || 0) % HATCHLING.returns.length];
     garden.hatchling.returnCursor = (garden.hatchling.returnCursor || 0) + 1;
     visit.scene = sc.id;
@@ -93,7 +111,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     emit('hint', { id, text: HINTS[id], delay });
     emit('save');
   }
-  if (!returning) { hint('start', 1.2); }
+  if (!returning && !opening) { hint('start', 1.2); }
   // the diary line waits until the return scene has been seen (for the sleeper, until it wakes)
   function diary(delay) {
     const i = garden.hatchling.diaryCursor % HATCHLING.diary.length;
@@ -101,7 +119,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     emit('diary', { text: HATCHLING.diary[i], delay });
     emit('save');
   }
-  if (returning && visit.scene !== 'doorstep') diary(5);
+  if (returning && !opening && visit.scene !== 'doorstep') diary(5);
 
   // ---------- helpers ----------
   const seatPoint = s => at(s[0], s[1]);
@@ -251,6 +269,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   // ---------- what can be tapped ----------
   function targets() {
+    if (opening) return opening.phase === 'egg' ? [{ id: 'egg', centre: opening.at(egg.height * 0.5), radius: 0.45 }] : [];
     const list = [
       { id: 'angler', centre: surface(seatPoint(angler.seat), 0.8), radius: 0.55 },
       { id: 'hatchling', centre: surface(hatch.w.n, hatch.lift + 0.3), radius: 0.32 },
@@ -262,6 +281,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     return player.mode === 'sitting' ? list.filter(t => t.id !== 'bench') : list;
   }
   function tap(id) {
+    if (opening) { if (id === 'egg') warmEgg(); return; }
     emit('sound', { name: 'tap' });
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
@@ -284,6 +304,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   // the one action the big button offers here, if any
   function action() {
+    if (opening) return opening.phase === 'egg' ? { id: 'egg', label: 'Warm the egg' } : null;
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
@@ -294,6 +315,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     return null;
   }
   function act(id) {
+    if (id === 'meet:done') return finishOpening();
+    if (opening) { if (id === 'egg') warmEgg(); return; }
     if (id === 'stand') return standUp();
     if (id === 'look') return lookAtFrog();
     if (id === 'later') return;
@@ -304,9 +327,74 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     tap(id);
   }
 
+  // ---------- the opening ----------
+  function warmEgg() {
+    // which seam faces the camera, in the egg's own space
+    const o = opening.at(0), d = v.sub(cam.lastPose?.pos || surface(player.w.n, 1.5), o), up = opening.spot;
+    const fwd = tangent(v.sub(player.w.n, opening.spot), up), right = v.cross(up, fwd);   // the egg's local x (basisQuat)
+    if (opening.warm([v.dot(d, right), 0, v.dot(d, fwd)])) hatch.look = 0.6;
+  }
+  // it comes round to the player's camera side, so the meeting is in view
+  const meetPoint = () => v.norm(v.add(player.w.n, v.add(v.mul(cam.openF, 0.45 / RADIUS), v.mul(v.cross(cam.openF, player.w.n), 0.5 / RADIUS))));
+  function updateOpening(dt) {
+    visit.time += dt;
+    const sky = skyAt(visit.hour), o = opening.update(dt);
+    frame.eggChange = egg.pose(o.egg.open, o.egg.seam);
+    frame.opening = o;
+    player.clip = player.waveUntil > visit.time ? 'Greeting' : 'Idle'; player.rate = 1; player.loop = true;
+    if (o.phase === 'out') turnToward(player.w, toward(player.w, hatch.w.n), dt * 2.5);
+    // the hatchling: in the lotus, then out to meet the player with two little hops
+    const h = hatch;
+    h.squish = Math.max(0, h.squish - dt * 2.2);
+    if (o.phase === 'burst') h.lift = 0.05 * o.creature;
+    if (o.phase === 'out') {
+      h.meetT = (h.meetT || 0) + dt;
+      const t = h.meetT, from = opening.spot, to = meetPoint();
+      if (t < 0.9) { h.w.f = rotate(tangent(v.sub(to, from), from), from, Math.sin(t * 7) * 0.6 * (1 - t / 0.9)); }   // a look round
+      else if (t < 2.1) {
+        const k = (t - 0.9) / 1.2, hop = (k * 2) % 1;
+        h.w.n = v.norm(v.add(v.mul(from, 1 - smooth(k)), v.mul(to, smooth(k))));
+        h.w.f = tangent(v.sub(player.w.n, h.w.n), h.w.n);
+        h.lift = Math.sin(hop * Math.PI) * 0.16; if (hop < 0.08) h.squish = 0.25;
+        if (!h.hopSound || k - h.hopSound > 0.45) { h.hopSound = k; emit('sound', { name: 'hop' }); }
+      } else {
+        h.lift = 0; h.w.f = tangent(v.sub(player.w.n, h.w.n), h.w.n);
+        if (!h.met) {
+          h.met = true; h.squish = 1; h.earT = [0.45, 0.45];
+          emit('sound', { name: 'trill' }); player.waveUntil = visit.time + 2;
+          emit('meet', { name: kin.name, delay: 0.5 });
+        }
+      }
+    }
+    for (let i = 0; i < 2; i++) h.earT[i] = Math.max(0, h.earT[i] - dt);
+    hatch.speed = 0;
+    // the camera: behind the player's shoulder, looking past them at the egg, tilted up to the stars while they fall
+    const n = player.w.n, f = cam.openF, side = v.cross(f, n), sh = o.starHeight || 0, mid = v.norm(v.add(n, v.mul(f, 1.2 / RADIUS)));
+    // once they have met, it eases in and down, so the two of them sit above the card
+    const k = smooth(clamp(((hatch.meetT || 0) - 2.1) / 1.4, 0, 1)), aim = v.norm(v.lerp(mid, hatch.w.n, k * 0.6));
+    const pose = { pos: v.add(surface(n, OPENING_VIEW.up - 0.8 * k + Math.min(1.2, sh * 0.14)), v.add(v.mul(side, OPENING_VIEW.side - 0.5 * k), v.mul(f, -OPENING_VIEW.back + 0.9 * k))),
+      target: surface(aim, 0.5 + sh * 0.6 - 0.45 * k), up: n };
+    cam.lastPose = pose;
+    frame.treesChanged = stepFades(frame.trees, treesInTheWay(n, pose.pos, [surface(n, 1), opening.at(0.3)]), dt, reducedMotion);
+    buildFrame(sky, pose);
+    frame.hatchling.hidden = o.creature < 0.01;
+    frame.hatchling.scale = frame.hatchling.scale.map(x => x * Math.max(0.001, o.creature));
+    return frame;
+  }
+  function finishOpening() {
+    if (!opening) return;
+    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours };
+    opening = null; frame.opening = null; frame.hatchling.hidden = false; visit.opening = false; visit.hatchedTonight = true;
+    hatch.mode = 'follow'; hatch.lift = 0;
+    cam.heading = rotate(player.w.f, player.w.n, -0.38);
+    emit('save');
+    hint('start', 1.5);
+  }
+
   // ---------- per-frame update ----------
   function update(dt, input) {
     dt = Math.min(dt, 0.1);
+    if (opening) return updateOpening(dt);
     visit.time += dt;
     const rate = EVENING.rate * (player.mode === 'sitting' ? EVENING.sittingRate : 1);
     visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
@@ -614,6 +702,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   return {
     update, tap, act, targets, events, garden,
+    get opening() { return opening; }, get egg() { return egg; }, get kin() { return kin; },
     get frame() { return frame; },
     get visit() { return visit; },
     get player() { return player; },
@@ -635,6 +724,6 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
     birdsong,
-    debug: { player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    debug: { OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

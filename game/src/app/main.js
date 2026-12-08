@@ -65,6 +65,14 @@ function titleState() {
 }
 titleState();
 
+// the lullaby begins with the first touch on the title (browsers allow sound only after one), and plays
+// through the births and the egg (D-021)
+document.addEventListener('pointerdown', () => {
+  if (started) return;
+  if (garden?.settings?.music === false) audio.set('music', false);
+  audio.mode('lullaby'); audio.start();
+}, { once: true });
+
 // the doll is unpacked in the background while the title shows
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
 mark('titleShown');
@@ -152,6 +160,8 @@ async function begin(g) {
     for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
   } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push('bunny: ' + (err.message || err)); }
   game = createGame({ garden, reducedMotion: reduced() });
+  audio.mode(game.opening ? 'lullaby' : 'garden');
+  if (game.opening) setupOpening();
   bindInput();
   $('title').hidden = true;
   $('fps').hidden = !/[?&#]fps/.test(location.href);
@@ -175,6 +185,82 @@ function makeProps() {
   const halos = [0, 1, 2, 3].map(() => R.node(haloMesh(), 'halo'));
   const flies = Array.from({ length: 9 }, () => R.node(fireflyMesh(), 'firefly'));
   return { H, F, hatch, body, eyes, earL, earR, frog, frogBody, throat, ripples, rod, line, float, halos, flies };
+}
+
+// ---------- the opening: the falling stars, the felt egg and the hatching (D-021) ----------
+function setupOpening() {
+  const [a, b] = game.kin.colours, gold = '#ffd58a';
+  parts.egg = R.morph(game.egg.mesh, 'felt');
+  parts.op = {
+    stars: [a, b].map(c => R.node(haloMesh(c), 'halo')),
+    hearts: [0, 1].map(() => R.node(haloMesh('#fffaf0'), 'halo')),
+    sparks: [a, b].map(c => Array.from({ length: 26 }, () => R.node(haloMesh(c), 'halo'))),
+    flash: R.node(haloMesh('#fff4dc'), 'halo'), core: R.node(haloMesh(gold), 'halo'), aura: R.node(haloMesh(gold), 'halo'),
+  };
+  $('game').classList.add('opening');
+}
+// a glow disc turned to face the camera; hidden when too small or too faint to see
+function glow(node, pos, size, k, cam) {
+  if (!pos || size < 0.005 || k < 0.01) { node.show(false); return; }
+  const toCam = v.norm(v.sub(cam.pos, pos)), side = Math.abs(toCam[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+  node.show(true);
+  node.set(pos, basisQuat(toCam, tangent(side, toCam)), [size, 1, size]);
+  node.brightness(k);
+}
+function drawOpening(f) {
+  const P = parts, O = P.op;
+  if (!O) return;
+  const o = f.opening, cam = window.__wsh.debugCam || f.camera;
+  if (!o) {   // over: put it all away
+    P.egg.destroy(); for (const n of [...O.stars, ...O.hearts, ...O.sparks.flat(), O.flash, O.core, O.aura]) n.entity.destroy();
+    P.egg = P.op = null; $('game').classList.remove('opening');
+    return;
+  }
+  const E = o.egg;
+  P.egg.show(E.show);
+  if (E.show) { P.egg.set(E.pos, E.quat, [E.scale, E.scale, E.scale]); if (f.eggChange) P.egg.update(f.eggChange); }
+  O.stars.forEach((n, i) => { const s = o.stars[i]; glow(n, s?.pos, s ? s.size : 0, 0.85, cam); glow(O.hearts[i], s?.pos, s ? s.size * 0.22 : 0, 0.9, cam); });
+  const by = [[], []]; for (const s of o.sparks) by[s.who].push(s);
+  O.sparks.forEach((list, w) => list.forEach((n, i) => { const s = by[w][by[w].length - 1 - i]; glow(n, s?.pos, s ? s.size : 0, s ? s.alpha * 0.9 : 0, cam); }));
+  glow(O.flash, o.flash?.pos, o.flash?.size || 0, (o.flash?.alpha || 0) * 1.3, cam);
+  glow(O.core, o.core.pos, o.core.size, o.core.alpha * 1.2, cam);
+  glow(O.aura, o.aura.pos, o.aura.size, o.aura.alpha, cam);
+}
+// the name written in stars: the letters drawn on a hidden canvas, sampled into dots, joined by faint lines
+function constellation(name) {
+  const W = 640, Hh = 190, c = document.createElement('canvas'); c.width = W; c.height = Hh;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  let size = 150; do { g.font = `700 ${size}px Georgia, 'Times New Roman', serif`; size -= 6; } while (g.measureText(name).width > W - 40 && size > 40);
+  g.fillText(name, W / 2, Hh / 2 + 6);
+  const px = g.getImageData(0, 0, W, Hh).data, pts = [], gap = 11;
+  let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  for (let y = 4; y < Hh; y += 5) for (let x = 4; x < W; x += 5) {
+    if (px[(y * W + x) * 4 + 3] < 128 || rnd() > 0.6) continue;
+    if (pts.every(p => Math.hypot(p[0] - x, p[1] - y) > gap)) pts.push([x, y]);
+  }
+  pts.sort((a, b) => a[0] - b[0]);
+  // each star joins its nearest neighbour to the right, if it is close: strokes of light along the letters
+  const lines = [];
+  pts.forEach((p, i) => { let best = null, bd = gap * 1.9; for (let j = i + 1; j < pts.length && pts[j][0] - p[0] < bd; j++) { const d = Math.hypot(pts[j][0] - p[0], pts[j][1] - p[1]); if (d < bd) { bd = d; best = pts[j]; } } if (best) lines.push([p, best]); });
+  const dots = pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${(1.7 + rnd() * 2).toFixed(1)}" style="animation-delay:${(p[0] / W * 1.6 + rnd() * 0.3).toFixed(2)}s"/>`).join('');
+  const ls = lines.map(([a, b]) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="animation-delay:${(a[0] / W * 1.6 + 0.4).toFixed(2)}s"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><g class="ls">${ls}</g><g class="dots">${dots}</g></svg>`;
+}
+function showMeet(e) {
+  const sky = $('named'); sky.innerHTML = constellation(e.name); sky.hidden = false;
+  requestAnimationFrame(() => sky.classList.add('on'));
+  audio.play('chime', { delay: 0.6 });
+  const b = garden.birth, k = game.kin, el = x => x[0].toUpperCase() + x.slice(1);
+  const from = b ? `${esc(b.a.name)}’s ${esc(k.elements.a)} and ${esc(b.b.name)}’s ${esc(k.elements.b)}` : '';
+  setTimeout(() => {
+    const c = card('meet', `<div class="who name">Meet ${esc(e.name)}!</div><p>Hatched from two stars${from ? ': ' + from : ''}. ${el(k.element)} runs strongest through you both.</p><div class="row"><button class="primary">Hello, ${esc(e.name)}</button></div>`);
+    c.onclick = ev => {
+      if (!ev.target.closest('button')) return;
+      c.remove(); sky.classList.remove('on'); setTimeout(() => { sky.hidden = true; sky.innerHTML = ''; }, 1200);
+      audio.mode('garden');
+      game.act('meet:done');
+    };
+  }, reduced() ? 300 : 2200);
 }
 
 // ---------- each frame ----------
@@ -215,6 +301,8 @@ function draw(f) {
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
   const H = f.hatchling;
   P.hatch.set(H.pos, H.quat, H.scale);
+  if (P.creature) P.creature.show(!H.hidden); else P.hatch.show(!H.hidden);
+  drawOpening(f);
   if (P.creature) {
     P.creature.set(H.pos, H.quat, H.scale);
     const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced() });
@@ -279,6 +367,7 @@ function handleEvents() {
     else if (e.type === 'diary') setTimeout(() => showDiary(e.text), (e.delay ?? 1.6) * 1000);
     else if (e.type === 'end') showEnd(e);
     else if (e.type === 'eyepiece') showEyepiece(e);
+    else if (e.type === 'meet') setTimeout(() => showMeet(e), (e.delay || 0) * 1000);
   }
 }
 function card(cls, html) {
@@ -565,10 +654,17 @@ function showResults() {
     'Account copy: ' + account.status + (account.seq ? ' (save #' + account.seq + ')' : '') + (account.why ? ', ' + account.why : '') + ' · ' + mirror.state.written + ' written' + (mirror.state.failed ? ', ' + mirror.state.failed + ' failed: ' + mirror.state.lastError : ''),
     'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
     'Births: ' + birthsLine() + ' · chart engine ' + CHART_VERSION,
+    'Hatching: ' + hatchLine(),
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
   $('report').textContent = lines.join('\n');
   $('results').hidden = false;
+}
+// the hatchling the two charts made, and whether the opening played tonight
+function hatchLine() {
+  const h = garden.hatched;
+  if (!h) return game.opening ? 'the egg is still on the path (' + game.opening.phase + ')' : 'not yet: no births entered';
+  return h.name + ', the ' + h.family + ' family (' + h.element + ' strongest across both charts; star colours ' + (h.elements ? h.elements.a + ' and ' + h.elements.b : h.colours.join(' and ')) + '), hatched ' + new Date(h.at).toLocaleString('en-US') + (game.visit.hatchedTonight ? ' this evening' : '') + (h.family !== 'bunny' ? ' · shown as the bunny stand-in until the ' + h.family + ' is in the game' : '');
 }
 // what the card says about the births: never the names, dates, times or places themselves
 function birthsLine() {

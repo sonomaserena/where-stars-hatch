@@ -164,3 +164,22 @@ The founder played `game-33e5623805` on iPhone and accepted it, answering each q
 - The wheel and list made sense, and nothing they tapped failed to respond.
 - The choice to keep births with the account read clearly.
 - Nothing felt off: tapping, opening speed, stutter and heat were all fine.
+
+## Published, December 8, 2026: the egg and the hatching
+
+Build `game-05ce56b79e`, `dist/index.html` SHA-256 `6a67d76f435df39d16f4d7c7fa1c0d11cd2134501cbbc02a080914f61a453424` (12.85 MB), is private page version `1796747270-1b6a`. The SHA-256 was confirmed with list_files. This is round two of the front door (D-021):
+
+- The title has two falling stars and a lullaby that starts at the first touch.
+- A garden with births and no hatchling begins with the stars falling, the felt egg, three warmings, the lotus opening and the hatchling hopping out to meet the player.
+- The name is written in stars, with a card saying who it hatched from.
+- The founder's existing garden has births but no hatchling, so it plays the hatching once on their next return.
+
+Checks:
+
+- 49 tests pass.
+- Headless run-throughs with no page errors:
+  - the sample couple through to meeting the hatchling ("Baku": air strongest, water and air stars);
+  - a reload with no second hatching;
+  - a three-evening garden without a hatchling getting the opening in place of its return scene.
+- The results card has a new "Hatching" line with the name, the family, the elements and when it hatched. It shows no birth details.
+

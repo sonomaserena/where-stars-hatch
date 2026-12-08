@@ -80,7 +80,7 @@ export function floatMesh() {
   return mb.finish();
 }
 // a soft round glow, facing +y; turned to face the camera each frame
-export function haloMesh() { const mb = new MeshBuilder(); disc(mb, LOCAL, [0, 0, 0], 1, C.lantern, 28, 0, 0.5); return mb.finish(); }
+export function haloMesh(colour = null) { const mb = new MeshBuilder(); disc(mb, LOCAL, [0, 0, 0], 1, colour ? hex(colour) : C.lantern, 28, 0, 0.5); return mb.finish(); }
 export function fireflyMesh() { const mb = new MeshBuilder(); ball(mb, LOCAL, 0, 0, 0, 0.022, C.firefly, 8); return mb.finish(); }
 // a ring of ripple on the water, facing +y
 export function rippleMesh() {

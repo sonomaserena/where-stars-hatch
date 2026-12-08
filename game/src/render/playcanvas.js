@@ -29,9 +29,11 @@ export function createRenderer(canvas) {
   function material(kind) {
     const m = new StandardMaterial();
     m.useMetalness = true; m.metalness = 0;
-    if (kind === 'lit' || kind === 'prop') {
+    if (kind === 'lit' || kind === 'prop' || kind === 'felt') {
       m.gloss = 0.08; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
-      if (kind === 'prop') m.cull = CULLFACE_NONE;
+      if (kind !== 'lit') m.cull = CULLFACE_NONE;
+      // felt: the same soft sheen as the hatchlings' coats
+      if (kind === 'felt') { m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; }
     } else if (kind === 'water') {
       m.gloss = 0.55; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
     } else if (kind === 'glow' || kind === 'firefly') {
@@ -52,7 +54,7 @@ export function createRenderer(canvas) {
     mesh.update(PRIMITIVE_TRIANGLES);
     return mesh;
   }
-  const q = new Quat(), shadowKinds = { prop: true };
+  const q = new Quat(), shadowKinds = { prop: true, felt: true };
   function wrap(e, mat) {
     return {
       entity: e, material: mat,
@@ -92,6 +94,20 @@ export function createRenderer(canvas) {
       }
       (parent ? parent.entity : app.root).addChild(e);
       return wrap(e, mat);
+    },
+    // a mesh whose vertices the core changes (the egg's petals): update() uploads the new arrays
+    morph(d, kind = 'felt') {
+      const mesh = meshOf(d), mat = material(kind), e = new Entity('morph');
+      e.addComponent('render', { meshInstances: [new MeshInstance(mesh, mat)], castShadows: !!shadowKinds[kind], receiveShadows: true });
+      app.root.addChild(e);
+      const w = wrap(e, mat);
+      w.update = ({ moved, lit }) => {
+        if (moved) { mesh.setPositions(d.positions); mesh.setNormals(d.normals); }
+        if (lit) mesh.setColors(d.colors, 4);
+        if (moved || lit) mesh.update(PRIMITIVE_TRIANGLES);
+      };
+      w.destroy = () => { e.destroy(); mesh.destroy(); };
+      return w;
     },
     // copies of the doll from one file: each its own skeleton and clips, sharing mesh and textures
     async loadDolls(bytes, count, loops = {}) {

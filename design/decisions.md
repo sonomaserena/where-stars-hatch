@@ -153,3 +153,31 @@ Two rules apply from the first build, so the Astral Bloom mistake of being locke
 
 **Founder acceptance, December 8, 2026.** The founder entered two births on iPhone and accepted round one. Entering them was easy and the birthplace search found their places. Our chart's signs and degrees matched the chart site they trust. The wheel and list made sense, and the choice to keep births with the account read clearly.
 
+
+## D-021 · The front door, round two: the falling stars, the egg and the hatching
+
+December 8, 2026. Round two of the front door the founder approved (D-020). A garden that has both charts and no hatchling now opens with the hatching, rebuilt from the Astral Bloom scene and its approved egg (CH-13, D-016).
+
+- **The scene.**
+  - Two stars, one in each person's colour, spiral down over the garden with sparkling trails.
+  - They land beside the path as one felt egg, with a flash and a bounce.
+  - Three warmings bring a glow and a wiggle, then a stitched crack of light along the seam facing the camera, then light through every seam.
+  - The petals fold open into a lotus. The hatchling rises out of it, the egg sparkles away, and the hatchling hops round to meet the player, who turns and waves.
+  - Its name is written in stars, and a card says who it hatched from: "Wren's water and Rowan's air."
+  - While the egg is on the path the player stands still, the clock waits and the walking controls are hidden.
+- **What the charts pass on** (`src/core/hatching.js`). Elements are weighted as in Our chart.
+  - The family comes from the element strongest across both charts: fire for the fox, earth for the bear, air for the bunny, water for the axolotl.
+  - Each egg and star colour comes from one person's own strongest element.
+  - The name is two or three soft syllables, seeded by one person's Moon and the other's Venus. The same births always give the same name.
+  - All of this is saved as `garden.hatched` and shown on the results card. That record is game state, not birth data, so it goes to the account copy.
+- **Stand-in.** The bunny hatches whatever the family is. The fox, bear and axolotl models would add about 3 MB to a 12.8 MB page with a 16 MiB cap, and each needs its own preparation. They come in a later round with a size plan. The results card says when a garden's family is not yet the bunny.
+- **The egg** (`src/core/egg.js`). It is the CH-13 spec rebuilt as plain geometry: eight felt bands in a 0.46-turn spiral, braided cords on every seam, and seed stitches. The petals hinge at 23% of the height and open to 72°, untwisting as they go. Positions are re-uploaded only when the petals move.
+- **The camera.** It stands behind the player's shoulder with the egg beside the path, because the cottage sits behind the player. A view from the side was tried and didn't fit a portrait phone. When they meet, it eases in so the two of them sit above the card.
+- **Gardens from before.** A returning garden that has births but no hatchling gets the hatching in place of its return scene and diary card. The founder's own garden will play it once on their next visit.
+- **Title and sound.**
+  - Two small stars, honey and lavender, fall to meet over the planet on the title. They stay still under reduced motion.
+  - An original music-box lullaby, in D major and in three, starts at the first touch on the title. It plays through the births and the egg, then gives way to the garden music.
+  - New sounds: the stars falling, the landing, knocks on felt, a warm swell and a sparkle.
+- **Reduced motion.** The egg is already waiting on the path, with no stars falling.
+
+Checks: 49 tests pass, five of them new for the hatching. Headless run-throughs with no page errors covered a new garden through to meeting the hatchling, a reload with no second hatching, and a three-evening garden without a hatchling getting the opening.

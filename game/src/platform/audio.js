@@ -6,11 +6,16 @@
 const PENT = [0, 2, 4, 7, 9];                       // major pentatonic steps
 const CHORDS = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]; // D, Bm, G, A (MIDI)
 const hz = m => 440 * 2 ** ((m - 69) / 12);
+// the lullaby for the title, the births and the egg (D-021): an original music-box tune in D major, in
+// three, over a slow bass. [MIDI note, beats]; one bar of three beats per chord.
+const LULLABY = [[[66, 1], [69, 1], [74, 1]], [[73, 2], [71, 1]], [[71, 1], [67, 1], [74, 1]], [[73, 3]],
+  [[66, 1], [69, 1], [78, 1]], [[76, 1.5], [74, 0.5], [71, 1]], [[71, 1], [73, 1], [76, 1]], [[74, 3]]];
+const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 
 export function createAudio() {
   let ctx = null, master, musicBus, sfxBus, voiceBus, delay, started = false;
   const on = { music: true, sounds: true, voices: true };
-  let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null;
+  let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0;
 
   function init() {
     if (ctx) return true;
@@ -45,9 +50,25 @@ export function createAudio() {
   }
 
   // ---------- music: long pad chords and sparse plucks, sparser and darker toward night ----------
+  // a music-box note: a bright sine with a quieter octave above, a quick fall, into the echo
+  function box(m, when, gain = 0.055) {
+    voice(hz(m), { type: 'sine', attack: 0.004, release: 1.9, gain, bus: musicBus, cutoff: 3400, when, toDelay: 0.35 });
+    voice(hz(m + 12), { type: 'sine', attack: 0.003, release: 0.5, gain: gain * 0.28, bus: musicBus, cutoff: 5000, when });
+  }
+  function lullaby(now) {
+    while (nextBar < now + 0.8) {
+      const i = bar % LULLABY.length, start = Math.max(nextBar, now);
+      let b = 0;
+      for (const [m, len] of LULLABY[i]) { box(m, start - now + b * BEAT); b += len; }
+      voice(hz(LULLABY_BASS[i]), { type: 'triangle', attack: 0.05, hold: BEAT * 1.5, release: BEAT * 2, gain: 0.05, bus: musicBus, cutoff: 500, when: start - now });
+      // a pause of one bar after every eight, so the tune breathes
+      nextBar = start + BEAT * 3 * (i === LULLABY.length - 1 ? 2 : 1); bar++;
+    }
+  }
   function tick() {
     if (!ctx || !on.music) return;
     const now = t0();
+    if (mode === 'lullaby') return lullaby(now);
     if (now >= nextChord) {
       const c = CHORDS[chord % CHORDS.length]; chord++;
       const len = 9;
@@ -73,6 +94,14 @@ export function createAudio() {
     chime: () => [0, 4, 7, 12].forEach((s, i) => voice(hz(74 + s), { type: 'sine', attack: 0.01, release: 2.2, gain: 0.07, bus: sfxBus, when: i * 0.13, toDelay: 0.3 })),
     croak: (k = 1) => { for (let i = 0; i < 3; i++) voice(150 + i * 6, { type: 'sawtooth', attack: 0.015, hold: 0.04, release: 0.09, gain: 0.05 * k, bus: sfxBus, cutoff: 520, when: i * 0.09, glide: 120 }); },
     hop: () => voice(520, { type: 'sine', attack: 0.01, release: 0.18, gain: 0.05, bus: sfxBus, glide: 760 }),
+    // the opening: two stars falling, a soft landing, knocks on felt, a warm swell, a sparkle as it opens
+    starfall: () => { voice(1500, { type: 'sine', attack: 0.4, hold: 1.6, release: 1.6, gain: 0.025, bus: sfxBus, cutoff: 3000, glide: 520, toDelay: 0.2 });
+      [0, 4, 7, 9, 12, 7, 4].forEach((s, i) => voice(hz(86 - s), { type: 'sine', attack: 0.005, release: 0.6, gain: 0.03, bus: sfxBus, when: 0.3 + i * 0.45, toDelay: 0.4 })); },
+    land: () => { voice(90, { type: 'sine', attack: 0.01, release: 0.4, gain: 0.16, bus: sfxBus, cutoff: 300, glide: 60 });
+      [0, 7, 12].forEach((s, i) => voice(hz(74 + s), { type: 'sine', attack: 0.01, release: 1.6, gain: 0.05, bus: sfxBus, when: 0.05 + i * 0.09, toDelay: 0.4 })); },
+    knock: () => { for (let i = 0; i < 2; i++) voice(190 - i * 20, { type: 'sine', attack: 0.004, release: 0.12, gain: 0.13, bus: sfxBus, cutoff: 600, when: i * 0.12, glide: 140 }); },
+    warm: () => [0, 4, 7, 11].forEach((s, i) => voice(hz(62 + s), { type: 'triangle', attack: 0.5, hold: 0.4, release: 1.4, gain: 0.035, bus: sfxBus, cutoff: 1500, when: i * 0.08 })),
+    sparkle: () => { for (let i = 0; i < 9; i++) voice(hz(81 + PENT[(Math.random() * 5) | 0] + (i > 4 ? 12 : 0)), { type: 'sine', attack: 0.003, release: 0.7, gain: 0.04, bus: sfxBus, when: 0.9 + i * 0.11, toDelay: 0.5 }); },
     shuffle: () => { for (let i = 0; i < 2; i++) voice(110, { type: 'triangle', attack: 0.03, release: 0.2, gain: 0.04, bus: sfxBus, cutoff: 400, when: i * 0.25 }); },
   };
   const VOICES = {
@@ -98,6 +127,8 @@ export function createAudio() {
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? 0.9 : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
+    // 'lullaby' (title, births, egg) or 'garden' (the evening's pads and plucks)
+    mode(m) { if (m === mode) return; mode = m; if (ctx) { nextBar = t0() + 0.3; nextChord = nextPluck = t0() + (m === 'garden' ? 2.5 : 0); } },
     play(name, opts = {}) {
       if (!ctx || ctx.state !== 'running') return;
       const go = () => {
