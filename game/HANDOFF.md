@@ -1,6 +1,6 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 8, 2026, latest: Mrs. Birdsong's chart question (D-022) is published as page version `1796751337-1f3e`, build `game-86003567f2`, and awaits the founder's test. Next: the orchard.**
+> **Update, December 8, 2026, latest: Mrs. Birdsong's chart question (D-022), page version `1796751337-1f3e`, build `game-86003567f2`, was accepted by the founder on iPhone. Next: the orchard. Hosting outside the private page is an open founder decision; see the founder conversation of December 8.**
 >
 > **Update, December 8, 2026, later: front door round two (the egg and the hatching, D-021) was accepted by the founder on iPhone.** The egg now lands in front of the cottage steps instead of in a bush (page version `1796749668-8894`, build `game-96ac6ace48`). Next, after their answers: Mrs. Birdsong's chart question, then the orchard. The fox, bear and axolotl models come later, with a page-size plan.
 >

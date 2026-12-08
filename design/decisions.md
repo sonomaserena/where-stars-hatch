@@ -201,3 +201,5 @@ December 8, 2026. Her stable chart action from Volume I ("Stable chart action") 
 
 Checks: 53 tests pass, three of them new for the chart question. A headless run had the question, her answer and Show me opening the wheel at the matching contact, with no page errors.
 
+**Founder acceptance, December 8, 2026.** The founder tested the chart question on iPhone and accepted it. The question was easy to find, her observations matched their real charts, and Show me opened on the same two planets. Every answer sounded like her, and none read as a verdict on the pair.
+

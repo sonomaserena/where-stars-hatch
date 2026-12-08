@@ -219,3 +219,12 @@ Checks:
   - no page errors.
 - The results card's hill line now counts the chart questions and names the last contact by planets and aspect only, never names or degrees.
 
+### Founder test, December 8, 2026: the chart question accepted
+
+The founder played `game-86003567f2` on iPhone and accepted it, answering each question:
+
+- The question was easy to find.
+- What she noticed matched their real charts, and Show me opened the wheel on the same two planets.
+- Asked several times, each answer sounded like her, and none read as a verdict on the two of them.
+- Nothing felt off.
+
