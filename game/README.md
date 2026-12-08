@@ -127,3 +127,4 @@ The door step was one flat block on the cottage's flat frame. The planet falls a
 This is also the first new build since D-018. Opening it should bring back the founder's garden from the hill build, and the card should read "opened the account copy".
 
 The founder opened the step build on iPhone and confirmed the step looks fine (accepted, December 8, 2026).
+The founder confirmed that this new build brought back the three evenings from the hill build. This is the first carry-over across builds, and it confirms D-018 on the real host.

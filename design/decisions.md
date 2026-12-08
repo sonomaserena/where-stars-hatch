@@ -99,6 +99,8 @@ Two rules apply from the first build, so the Astral Bloom mistake of being locke
 
 **Privacy rule, recommended to the founder.** This is only about where a copy of the birth data is kept, not about whether players give it. Entering both births is how every new game begins (design sections 4, 6 and 12). No birth data exists yet. When charts arrive, birth data stays on the device by default: the save names it as local-only (`LOCAL_ONLY` in `game/src/core/save.js`), it is stripped before mirroring, and the device's copy is kept when the account copy wins. Putting it in the account copy needs the player's informed opt-in, offered when they enter their birth details, with an explanation of where it goes and who can read it. The recommendation is to keep this default and add the opt-in with the chart work. Unless the founder says otherwise, that is what happens. **Founder decision, December 8, 2026:** adopted. The opt-in is built together with birth entry, so a player who agreed never has to re-enter births on a new build or phone.
 
+**Confirmed across a new build, December 8, 2026.** The founder opened the cottage-step build (`game-f4724c2efd`, a new published version) on iPhone, and the three evenings from the hill build came back. The account copy carries the garden across builds as intended.
+
 ## D-019 · The stargazing hill and Mrs. Birdsong
 
 **December 8, 2026.** The evening now runs from the dock up to the hill, where Mrs. Birdsong keeps her telescope (design 3 and 7, Volume I). Her logic is in `game/src/core/hill.js`, outside the engine.
