@@ -21,6 +21,7 @@ export function newGarden(now = Date.now()) {
     hatchling: { diaryCursor: 0, returnCursor: 0 },
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
+    history: [],                                  // the last few evenings, briefly, for the results card
     settings: { music: true, sounds: true, voices: true, reducedMotion: null }, // null: follow the device
   };
 }
@@ -116,7 +117,8 @@ export function createStore(backend) {
       const pick = head && results[0].r.ok ? good[0] : good.sort((a, b) => b.r.seq - a.r.seq)[0];
       seq = pick.r.seq;
       const recovered = !(head && pick.slot === head.slot);
-      return { data: pick.r.data, status: recovered && head ? 'recovered' : 'loaded', note: recovered && head ? 'The last save was damaged, so the one before it was used.' : '' };
+      return { data: pick.r.data, status: recovered && head ? 'recovered' : 'loaded', note: recovered && head ? 'The last save was damaged, so the one before it was used.' : '',
+        seq: pick.r.seq, savedAt: pick.r.savedAt, slot: pick.slot };
     },
     // returns { ok, error }
     save(data) {

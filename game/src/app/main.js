@@ -263,8 +263,19 @@ function openJournal() {
 
 // ---------- saves ----------
 let lastSaveNote = '';
+let saves = { ok: 0, failed: 0 };
+// a short note of each evening, kept with the garden, so the results card can show what carried over
+function noteEvening() {
+  if (!game || !garden) return;
+  const vis = game.visit, h = garden.history || (garden.history = []);
+  let e = h.find(x => x.evening === garden.visits);
+  if (!e) { e = { evening: garden.visits, startedAt: new Date().toISOString() }; h.push(e); while (h.length > 8) h.shift(); }
+  Object.assign(e, { played: Math.round(vis.time), scene: vis.scene || 'first', talked: vis.talkCount, asked: [...vis.asked], frog: vis.frogFoundThisVisit, sat: Math.round(vis.sitTime) });
+}
 function writeSave() {
+  noteEvening();
   const r = store.save(garden);
+  if (r.ok) saves.ok++; else saves.failed++;
   lastSaveNote = !store.persistent ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'
     : r.ok ? 'Your garden is saved on this device.' : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
   return r;
@@ -412,9 +423,10 @@ function startTest() {
   };
 }
 function showResults() {
+  noteEvening();
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
-    'Where Stars Hatch · first playable slice · the first evening at the dock',
+    'Where Stars Hatch · first playable slice · evenings at the dock',
     'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
@@ -426,6 +438,8 @@ function showResults() {
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
     'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
     'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not available in this viewer'),
+    'Saves: opened ' + (loaded.status === 'loaded' || loaded.status === 'recovered' ? loaded.status + ' save #' + loaded.seq + ' from ' + (loaded.savedAt ? new Date(loaded.savedAt).toLocaleString('en-US') : '?') : loaded.status) + ' · this session ' + saves.ok + ' written' + (saves.failed ? ', ' + saves.failed + ' failed: ' + lastSaveNote : ''),
+    'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
   $('report').textContent = lines.join('\n');
