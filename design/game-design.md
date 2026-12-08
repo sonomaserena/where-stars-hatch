@@ -88,6 +88,8 @@ Settled rulings for these places:
 
 **Approved direction.**
 
+**The heart of the game (founder, December 8, 2026).** The hatchlings are what players will love most and what will draw them to the game, so they get the most care of anything in it. Each one is the pair's own creature, inherited from both charts the way a child inherits from two parents: the family, colours, markings, tail, quirks and favourite spot all come from the synastry, so no two pairs' hatchlings look or behave alike, and every trait can be traced back to the real contact that made it (**See the connection**). The sections below set out that inheritance.
+
 ### Families
 
 Each hatchling belongs to one of four families, linked to the elements:
@@ -105,7 +107,7 @@ These movements are family tendencies. They never replace the creature's own cha
 
 ### What the charts change
 
-The two players' colours tint the coat. The Moon sets its markings (a crescent patch, freckle spots, a forehead mark, a belly star and so on). Mars sets its tail (short, curled, a long sweep). Its quirks come from the pair's hard aspects. Its favourite spot comes from their strongest contact. Whether Venus shapes anything visible is an open design question; any answer must sit naturally on the family shapes.
+The family comes from the pair together: the element strongest across both charts combined picks fox, bear, bunny or axolotl. The coat takes one colour from each person, from each one's own strongest element, felted together. The Moon sets its markings (a crescent patch, freckle spots, a forehead mark, a belly star and so on). Mars sets its tail (short, curled, a long sweep). Its quirks come from the pair's hard aspects. Its favourite spot comes from their strongest contact. Whether Venus shapes anything visible is an open design question; any answer must sit naturally on the family shapes. These rules start from the Astral Bloom prototype's chart engine, which already worked them out this way ([D-016](decisions.md)); its exact tables for markings and tails are a starting point to refine, not a final ruling.
 
 ### Expressions
 
