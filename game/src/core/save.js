@@ -17,8 +17,8 @@ export function newGarden(now = Date.now()) {
     visits: 0,
     lastVisitAt: null,
     journal: {},                                  // id -> { foundAt, visit }
-    angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1 },
-    hatchling: { diaryCursor: 0 },
+    angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
+    hatchling: { diaryCursor: 0, returnCursor: 0 },
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
     settings: { music: true, sounds: true, voices: true, reducedMotion: null }, // null: follow the device

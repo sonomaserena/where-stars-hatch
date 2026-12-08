@@ -24,6 +24,24 @@ export const ANGLER = {
   makeRoom: 'The Angler shifts along the bench, making room.',
   ambient: ['Other sleeve now.', 'The float bobs, and settles.', 'Their free hand keeps time against a knee.'],
   voice: 'low',
+  // later evenings: a snag first, then a receptive pause (Volume I, B, D and H)
+  snag: {
+    seen: 'The Angler is working the line free of a cardigan button.',
+    line: 'Oh, come on. I had that sleeve free a minute ago.',
+    freed: 'The line comes free. They settle back and watch the cork.',
+  },
+  knee: 'Their free hand keeps time against a knee.',
+  // Conversational Curiosity (Volume I, E): one personal opening per visit, never during a snag,
+  // two only when both fit. Dismissing one neither uses it up nor swaps it for another.
+  topics: {
+    hat: { ask: 'What’s the strangest thing you’ve caught?', answer: 'My hat. Put it straight back on, too. Wet ears all the way home.' },
+    sameHat: { ask: 'Is that the same hat?', answer: 'Same hat. Second band.' },
+    tune: { ask: 'What were you humming?', answer: 'One of mine. I can do the first bit looking straight at you. For the rest I have to look at my shoes.', after: 'They look down and go back to fishing.' },
+    tuneEnd: { ask: 'Can I hear the end?', answer: 'I hoped you’d ask. Keep looking over there a minute.', after: 'Their free hand taps twice, rests, then taps once more. They glance over.' },
+  },
+  notNow: 'Just sitting',
+  // volunteered once, on a later visit after the tune's ending (Volume I, D)
+  breathe: 'Took two notes out. I can breathe now.',
 };
 
 export const JOURNAL = {
@@ -47,6 +65,12 @@ export const HATCHLING = {
   // never text for its feelings: these describe what it does, for readers with sound off
   pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks; it nudges your knee.'],
   hopUp: 'Your hatchling hops up into the space beside the Angler.',
+  // what it was doing when you came back (design 8, "What it did while you were gone"), in turn
+  returns: [
+    { id: 'doorstep', text: 'Your hatchling has fallen asleep on the doormat, waiting for you.', wake: 'It stretches all the way to its toes and comes to find you.' },
+    { id: 'bench', text: 'Your hatchling went on ahead. It’s on the Angler’s bench, keeping your spot.' },
+    { id: 'reeds', text: 'Your hatchling is down by the reeds, watching the pink lily.' },
+  ],
   // short lines in its own voice, one waiting for you on each return (design 8, "What it did while you were gone")
   diary: [
     'Today I sat in the Angler’s spot. It was still warm.',

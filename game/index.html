@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .card .row button.primary{background:var(--ink);color:var(--paper2)}
 .card.hint{background:rgba(255,248,236,.94);border-style:dashed}
 .card.diary{background:#fffdf6;font-style:italic}
-#caption{align-self:center;max-width:100%;text-align:center;color:#fff8ec;font-style:italic;font-size:15px;text-shadow:0 1px 3px rgba(37,40,79,.8);opacity:0;transition:opacity .6s}
+#caption{align-self:center;max-width:100%;text-align:center;color:#fff8ec;font-style:italic;font-size:15px;text-shadow:0 1px 3px rgba(37,40,79,.8);background:rgba(52,54,95,.5);padding:5px 12px;border-radius:14px;opacity:0;transition:opacity .6s}
 #caption.on{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* sheets: journal, garden menu, results */
@@ -171,9 +171,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Did the lantern draw you over the rise to the dock?</li>
-      <li>When the Angler shifted along the bench and the little one hopped up beside them, did you feel anything?</li>
-      <li>Would you walk back tomorrow to see what the Angler is doing?</li>
+      <li>When you came back, did it feel as if the place had carried on without you?</li>
+      <li>What your hatchling was up to when you arrived: did it make you smile?</li>
+      <li>Does the Angler feel like someone you're getting to know?</li>
       <li>Anything that felt off: hard to tap, too dark, too slow, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>

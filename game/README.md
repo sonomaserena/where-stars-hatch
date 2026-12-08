@@ -2,6 +2,8 @@
 
 The first playable slice of Where Stars Hatch ([D-013](../design/decisions.md), [D-015](../design/decisions.md)): **the first evening at the dock.** Your hatchling and you walk from the cottage over the rise to the pond, where the Angler is fishing. The Angler shifts along the bench to make room, the little one hops up beside them, the frog under the dock starts singing at dusk, and if you go and look he goes into your field journal. Then you sit for a while and walk home in the dark.
 
+**Coming back.** Every later evening opens on what the hatchling was doing while you were away, in turn: asleep on the doormat (it wakes with a stretch when you come to it, and its diary line follows), already on the Angler's bench keeping your spot, or down by the reeds watching the lily. On even evenings the Angler is working a snag out of their sleeve first; once the line is free they settle into a receptive pause, and one personal question can sit under an ordinary line. The questions and answers are Volume I's Conversational Curiosity: the hat they once caught, the tune they hum, and on a later evening the tune's ending. What you've heard is saved with the garden, one personal opening per evening, never during a snag, and "Just sitting" uses nothing up.
+
 ## Layout
 
 - `src/core/` holds the game: world, movement, sky clock, residents' lines, the evening's rules and saves. It is plain JavaScript with no PlayCanvas and no browser calls, so it runs and is tested in Node (D-014).

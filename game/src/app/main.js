@@ -194,10 +194,10 @@ function handleEvents() {
     if (e.type === 'save') savePending = clock + 0.3;
     else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
     else if (e.type === 'say') showSpeech(e);
-    else if (e.type === 'caption') showCaption(e.text);
+    else if (e.type === 'caption') { if (e.delay) setTimeout(() => showCaption(e.text), e.delay * 1000); else showCaption(e.text); }
     else if (e.type === 'hint') setTimeout(() => showHint(e.text), (e.delay || 0) * 1000);
     else if (e.type === 'discovery') setTimeout(() => showDiscovery(e), (e.delay || 0) * 1000);
-    else if (e.type === 'diary') setTimeout(() => showDiary(e.text), 1600);
+    else if (e.type === 'diary') setTimeout(() => showDiary(e.text), (e.delay ?? 1.6) * 1000);
     else if (e.type === 'end') showEnd(e);
   }
 }
@@ -424,6 +424,7 @@ function showResults() {
     line('Free play', stats(frames)),
     line('30-second test', lastTest),
     'This evening: ' + Math.round(vis.time) + ' s played, clock at ' + clockText(vis.hour) + ', Angler ' + (vis.metAngler ? 'met' : 'not met') + ', frog ' + (vis.frogFoundThisVisit ? 'found tonight' : garden.journal.pondFrog ? 'already in the journal' : 'not found') + ', sat on the bench ' + Math.round(vis.sitTime) + ' s',
+    'Evening ' + garden.visits + (vis.scene ? ' · came back to: ' + vis.scene : '') + ' · the Angler: ' + game.debug.angler.activity + (vis.asked.length ? ', asked: ' + vis.asked.join(', ') : '') + ' · heard so far: ' + (Object.keys(garden.angler.heard || {}).join(', ') || 'nothing yet'),
     'Garden: ' + summary(garden).text + ' · saving ' + (store.persistent ? 'on this device' : 'not available in this viewer'),
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
