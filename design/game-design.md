@@ -99,7 +99,7 @@ Each hatchling belongs to one of four families, linked to the elements:
 | Bunny | Air | Pearl white, pink blush and inner ears, puff tail | A compact shape, ear twitches, gentle hops |
 | Axolotl | Water | Soft rose, three hot-pink frills a side, tapered tail | An aquatic body, expressive frills, wiggles, splashes |
 
-The hatchling-phase creatures developed in the earlier Astral Bloom prototype are founder-favoured references for these families (founder, December 4, 2026). They guide new original work: they are not imported as code or assets.
+The hatchling-phase creatures developed in the earlier Astral Bloom prototype are founder-favoured for these families (founder, December 4, 2026). On December 8, 2026 the founder asked for the creatures themselves to come into this game, not only as references ([D-016](decisions.md)).
 
 These movements are family tendencies. They never replace the creature's own chart-linked habits.
 
@@ -211,6 +211,8 @@ Residents have days of their own, shaped by time, weather, season, personality a
 
 The returning-player rule: the world looks as though it carried on, without the game pretending it simulated every minute while closed.
 
+**Comings and goings: exploratory, needs brainstorming (founder, December 8, 2026).** Residents are not always out and available. Zooming out to the whole planet and finding the same people standing in the same places every time would get old fast. Depending on who they are, residents go out of sight at certain times or on certain days: off on a trip, away somewhere for the afternoon, tucked in for the evening. While they're gone the game doesn't simulate where they are; they simply aren't on the planet, and they come back with something to show for it, a story, a souvenir, news. How often and for how long depends on the resident. Some are nearly always there: the Angler's dock is the place you can count on. Others are often away. Since no resident has a house (section 3), "going home" means passing out of sight: behind Nettle's gate, over the horizon, round to the far side. An absence never leaves the player locked out of something they need, and a resident's absence can be part of the pleasure: a note on the dock, an empty chair with a teacup, Button reporting back. Who goes where, how the player can tell, and how it reads from the whole-planet view are for the brainstorm.
+
 ### Conversational Curiosity
 
 Residents speak in three ways: occasional ambient lines or gestures when you're near, ordinary tap-to-talk, and now and then an invitation to ask one or two questions. Most encounters have no question menu at all, and questions can always be dismissed. Each resident has their own rhythm: Mrs. Birdsong chats over tea but is distracted at the telescope, Nettle opens up slowly, Wisp depends on the sky. Important topics a player missed come round again naturally. Residents remember meaningful conversations and build on them. There is no friendship score, no grinding, no daily timer and no generative AI. Essential guidance never hides behind an intermittent question.
@@ -302,6 +304,8 @@ One small lit stage, used two ways. The busy world softly dims and pauses, and a
 - **The Dressing Table** is where the player changes their look. Choices sit in a bottom tray (Skin, Face, Hair, Hair colour, Clothes, Accessories, Capes). Changes show instantly with small reactions: a twirl for a cape, a pat of new hair, a nudge of glasses. The hatchling sometimes wanders in to watch. **Done** walks the character back into the world dressed. It opens after the births on a first visit, from the settings, and from the Dressing Nook mirror, where it dresses the hatchling.
 - **Look Closer** is for simply admiring someone: the hatchling, the player, any resident, or the other player in a shared garden. A "Look closer" link on tap bubbles and speech cards, or press-and-hold on any character, opens it. Beside the character sits a page in the style of the naturalist's notebook. The hatchling's page has its name, family, stage, hatch date, its coat colours, markings and tail, each with a warm line about what in the charts made it and **See the connection**, plus its quirks, favourite spot, current mood, silhouettes of future stages, pronouns and renaming. A resident's page is a portrait in their own voice that fills in as you get to know them. A player's page shows appearance only, never anything private.
 
+The Astral Bloom prototype's **Field notes** page, opened by tapping the creature and zooming in, is the founder-favoured reference for the hatchling's page and is being brought over ([D-016](decisions.md)).
+
 Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy someone, not to score them. Later it can supply the certificate portrait and a starting frame for Photo Mode.
 
 ## 10 · Look, sound and feel
@@ -317,6 +321,8 @@ A handcrafted storybook universe: intimate like an artisan's miniature diorama, 
 **Palette anchors:** parchment cream `#FFF3DF`, mulberry ink `#4A3F5C`, dusty lavender `#A99BC9`, apple rose `#C96872`, moss sage `#91AA78`, honey amber `#E8BD77`, pond teal `#87BDBD`, twilight indigo `#34365F`, moon pearl `#E8E4F5`. Spring is powdery and floral, summer richer green, autumn a woodland folktale, winter pearl frost with lavender shadow. Light and saturation vary; uniform pastels are avoided.
 
 **The visual target:** readable at ordinary phone distance, with more detail up close. Soft dimensional light, subtle contact shadows, discernible felt, knit and yarn, layered plants. Avoid plastic gloss, heavy outlines, flat colour, noisy fibres, heavy bloom, constant sparkle and photorealism. A high polygon count is not the same as quality.
+
+**A look you know at a glance: exploratory, needs brainstorming (founder, December 8, 2026).** Celestial Folkcraft describes the materials and mood. It does not yet give the game a look so distinct that someone seeing one screenshot, or a few seconds of play, knows straight away that it's Where Stars Hatch and not another cosy game. Finding that signature is its own creative task for the art-direction stage: a few things only this game does, carried through the planet, the characters, the light and the interface, and tested by whether people recognise it.
 
 **Characters** keep rounded doll proportions with big round heads and one shared face language: dark oval eyes with a white highlight, soft blush tuned to skin tone, simple mouths. Sheets and designs show the range a system produces, never one fixed look that would make every garden the same. The approved concept sheets in [concept-art](../concept-art/README.md) are reference only: their pixels never enter the game, and they guide original 3D work.
 
@@ -335,6 +341,8 @@ Trees and roofs that block the view fade selectively, the camera adjusts modestl
 ### Light, sky and sound
 
 Morning is pearl-blue and gold, afternoon warm and clear, dusk peach and lavender with lanterns, night indigo with moonlit foliage and enough light to see the path. The sun and moon follow the real sky; symbolic weather is labelled as such. Occasional meteors, auroras and full moons. **Astral Horizon**: a subtle warm dawn and pearl-violet night rim around the planet, strongest in Little Universe. Glow is local, never a heavy global bloom.
+
+**Seasonal nights: exploratory, needs brainstorming (founder, December 8, 2026).** Night should look beautiful and a little hypnotic, and each season gets its own night. Fireflies belong to spring and summer evenings, not autumn or winter. Autumn nights might have fairy lights strung through the trees. Winter has snow, and perhaps strings of lights on the trees (the founder's example is Christmas lights; whether anything is tied to a named holiday is part of the brainstorm) and a snowman or two. The seasons follow the real date and the player's hemisphere. Each season's night needs its own signature, worked out at the art-direction stage alongside the distinct look above.
 
 Gentle motion everywhere (leaves and petals, chimney smoke, curtains, lanterns, pond ripples, insects, the telescope turning), all with a reduced-motion option. Each place has its own soundscape: orchard leaves and birds, pond water and frogs, the cottage fire, footsteps on wood and a clock, wind, stone, night crickets.
 
@@ -456,7 +464,7 @@ Every growth stage. Privacy, accessibility, save recovery and security. A satisf
 - The engine, renderer and platform (web, native or both). The current comparison is in [Phase 3 research](../research/phase-3/README.md), and it explicitly judges how each candidate handles the round planet.
 - How the planet is built and moved over: its size, gravity and movement model, camera, collision and how the far side is streamed or drawn.
 - How characters, clothes and hair are built, rigged and finished, and how chart-driven colours are applied.
-- How birthplace search, time zones and chart calculations are implemented, and what runs on the device.
+- How birthplace search and time zones are implemented, and what runs on the device. The chart calculation starts from the Astral Bloom prototype's engine ([D-016](decisions.md)).
 - How the shared garden is hosted, how saves are stored and recovered, and how purchases are verified and restored.
 - Performance budgets and quality settings for phones.
 - The name-clearance checks (app stores, domains, social handles, trademarks) before the logo is final.
