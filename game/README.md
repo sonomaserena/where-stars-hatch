@@ -30,4 +30,10 @@ The Angler is a second copy of the doll, recoloured, with a straw hat and rod. T
 
 ## Published
 
-Build `game-b931b79007` (commit after `9321112`), `dist/index.html` SHA-256 `1e1bf6a0d7dfff9c3f7bd7464c9b09c2257d73fd5a7eeb1ec414c332d878975a`, is on the private test page as version `1796471689-4256`, owner-only, with the host's downloads feature declared for saving a garden copy. Founder testing on iPhone is pending.
+Build `game-b931b79007` (commit after `9321112`), `dist/index.html` SHA-256 `1e1bf6a0d7dfff9c3f7bd7464c9b09c2257d73fd5a7eeb1ec414c332d878975a`, is on the private test page as version `1796471689-4256`, owner-only, with the host's downloads feature declared for saving a garden copy.
+
+## Founder test, December 8, 2026: accepted
+
+The founder played build `game-b931b79007` on their iPhone (iOS 18.7, in the Claude app, 375 × 571 at 2×, over LTE) and confirmed the slice works. Their answers: the lantern drew them over the rise to the dock; the Angler making room and the little one hopping up was "very cute"; they would walk back tomorrow; nothing felt off (tapping, darkness, speed, stutter, heat). They met the Angler, found the frog, and sat on the bench for 25 s in a 161 s evening.
+
+The results card measured: free play 8,478 frames over 163 s, 51.9 fps average, typical frame 18.0 ms, slowest 5% 24.0 ms, 0.4% of frames slower than 30 fps; the 30-second test 53.1 fps average, slowest 5% 25.0 ms, worst 31.0 ms, none slower than 30 fps. Page open to title 5,341 ms, Play to first picture 1,984 ms, no errors. Two things are measured but not explained: one 1,558 ms frame during free play (cause unknown: a card opening, a save or the app pausing are all possible, and the founder noticed no stutter), and the 5.3 s to the title screen, most likely the 9.6 MB page arriving over LTE.
