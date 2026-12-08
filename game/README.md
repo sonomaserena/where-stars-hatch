@@ -39,3 +39,7 @@ Build `game-b931b79007` (commit after `9321112`), `dist/index.html` SHA-256 `1e1
 The founder played build `game-b931b79007` on their iPhone (iOS 18.7, in the Claude app, 375 × 571 at 2×, over LTE) and confirmed the slice works. Their answers: the lantern drew them over the rise to the dock; the Angler making room and the little one hopping up was "very cute"; they would walk back tomorrow; nothing felt off (tapping, darkness, speed, stutter, heat). They met the Angler, found the frog, and sat on the bench for 25 s in a 161 s evening.
 
 The results card measured: free play 8,478 frames over 163 s, 51.9 fps average, typical frame 18.0 ms, slowest 5% 24.0 ms, 0.4% of frames slower than 30 fps; the 30-second test 53.1 fps average, slowest 5% 25.0 ms, worst 31.0 ms, none slower than 30 fps. Page open to title 5,341 ms, Play to first picture 1,984 ms, no errors. Two things are measured but not explained: one 1,558 ms frame during free play (cause unknown: a card opening, a save or the app pausing are all possible, and the founder noticed no stutter), and the 5.3 s to the title screen, most likely the 9.6 MB page arriving over LTE.
+
+## Published, December 8, 2026: the second evening
+
+Build `game-aedd976fa8` (commit `4a0c997`), `dist/index.html` SHA-256 `6af32fac23c90136fbd575b5e3374a6cecfe60c0c1b305bec45aeaede654ad3a`, is on the private test page as version `1796723409-7806`. It loads the founder's existing garden, so their next visit is the second evening. Founder testing is pending.
