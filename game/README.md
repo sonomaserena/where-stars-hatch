@@ -59,3 +59,7 @@ Build `game-3810c9c108` (commit `33372db`), `dist/index.html` SHA-256 `48fe80158
 ## Founder test, December 8, 2026: the sculpted bunny accepted
 
 The founder checked the bunny on iPhone: "it's there and adorable," and they loved the little sound it makes when you tap it. Their one note was about the trees, which stopped you when you walked into them. They asked for trees that disappear as you walk into them, as Astral Bloom's did. That is D-017, below.
+
+## Published, December 8, 2026: trees step aside
+
+Build `game-ae707b58b2` (commit `8fe0f64`), `dist/index.html` SHA-256 `2a2501b55d9b4862c97a1b8dec301185ae760e3cacb9a60c268e5ac41789d32f` (10.2 MB), is on the private test page as version `1796725960-6a61`. Checked headless: 23 tests pass, and walking with the keyboard straight at a tree carried the player 7.4 m through and past it. Trees in front of the camera melted away and came back once clear. Founder testing is pending.
