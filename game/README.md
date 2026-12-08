@@ -153,3 +153,14 @@ Checks:
 - The results card reports only whether births were entered, whether times are known and where they're kept. It never shows names, dates, times or places.
 
 Credits: places from GeoNames (geonames.org), CC BY 4.0, credited under the birthplace field. Positions from astronomy-engine 2.1.19, MIT.
+
+### Founder test, December 8, 2026: two births and the chart accepted
+
+The founder played `game-33e5623805` on iPhone and accepted it, answering each question:
+
+- Entering the births was neither confusing, fiddly nor slow.
+- The birthplace search found their places.
+- Our chart's signs and degrees matched the chart site they trust.
+- The wheel and list made sense, and nothing they tapped failed to respond.
+- The choice to keep births with the account read clearly.
+- Nothing felt off: tapping, opening speed, stutter and heat were all fine.

@@ -151,3 +151,5 @@ Two rules apply from the first build, so the Astral Bloom mistake of being locke
   - correcting a birth after the garden has begun;
   - hatchling traits drawn from the charts.
 
+**Founder acceptance, December 8, 2026.** The founder entered two births on iPhone and accepted round one. Entering them was easy and the birthplace search found their places. Our chart's signs and degrees matched the chart site they trust. The wheel and list made sense, and the choice to keep births with the account read clearly.
+
