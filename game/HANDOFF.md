@@ -1,0 +1,76 @@
+# Handoff: the hill and Mrs. Birdsong
+
+December 8, 2026. Repository `sonomaserena/where-stars-hatch`, branch `claude/engine-comparison-handoff-k20yx9`, from the commit that adds this file. Read [AGENTS.md](../AGENTS.md), then [the game README](README.md), then this.
+
+## Where things stand
+
+The first playable slice is an evening at the dock, built in PlayCanvas 2.24.2 (D-011, D-013, D-015). The founder has accepted four rounds on iPhone, all at about 52–56 fps:
+
+- the first evening;
+- coming back on a later evening (doorstep, bench and reeds scenes; the Angler's snag; Conversational Curiosity);
+- the sculpted CH-06 bunny hatchling (D-016);
+- trees you walk through that melt away when they are in the way (D-017).
+
+Each acceptance is recorded in `game/README.md` and under its decision in `design/decisions.md`.
+
+The live private test page is artifact `8315fdc5-e859-4836-b599-aeb4f0ecf52b`, version `1796725960-6a61`, build `game-ae707b58b2`. Its `dist/index.html` SHA-256 is `2a2501b55d9b4862c97a1b8dec301185ae760e3cacb9a60c268e5ac41789d32f`.
+
+## The assignment
+
+Build the next pass: **the stargazing hill and Mrs. Birdsong.** Extend the loop from the dock up to the hill at dusk, where Mrs. Birdsong sets up her telescope. The founder tests it on iPhone and answers the results-card questions.
+
+Read these first:
+
+- [Volume I](../design/narrative/Volume-I-Founding-Residents.md), "Mrs. Birdsong · The woman who wants the next chapter", sections A–H. It is canon for her voice, her roughly 70/30 everyday-to-guidance rhythm, her Conversational Curiosity, and the Mr. Birdsong rules.
+- The Angler's section of Volume I, for their standing debate with her about whether fish appreciate the stars.
+- [The game design](../design/game-design.md), sections 3 (the loop: cottage, dock, hill, orchard; the telescope's silhouette draws you uphill), 7 (residents, her day, three ways of speaking) and 10 (look and sound, including her rising-whistle voice).
+
+What already exists:
+
+- `PLACES.hill` is at `fromLatLon(-48, 115)`, on the far side of the planet. It has a stand-in telescope and an obstacle in `game/src/core/world.js`.
+- The path loop already runs dock → hill → orchard.
+
+Sensible defaults, to change if the work shows better:
+
+- **Her model.** She is a stand-in built from the test doll, the way the Angler is: recoloured, with round brass glasses, an oversized knit and a hat. Her real character comes later.
+- **The lure.** Once the frog is found, the telescope silhouette and something lit on the hill draw you on from the dock.
+- **Her lines.** One ambient line or gesture as you approach. She is distracted at the telescope, as section 7 says. Tap her for ordinary talk; after that, follow her Curiosity rules.
+- **What waits for charts.** Her chart question ("What did you notice about our charts?") needs the chart engine (D-016), which isn't in yet. Leave it out. Don't fake it.
+- **Mr. Birdsong** shows only through objects: a second teacup, enormous slippers, a crossword. The player's question about him follows Volume I exactly, if it fits this pass.
+- **Tests.** Keep everything in `src/core` engine-independent and covered by `node --test`, as the existing tests are.
+
+## How to build, check and publish
+
+- In `game/`, run `npm install`, `npm test` (23 pass at handoff) and `npm run build`. The build writes `dist/index.html`, one self-contained page of about 10.2 MB (the host limit is 16 MiB). It checks the doll and bunny files against their recorded SHA-256s.
+- Check headless with the pre-installed Playwright Chromium.
+  - Serve `dist/` with `python3 -m http.server 8765 --bind 127.0.0.1`. Stop the server afterwards.
+  - `window.__wsh.game` exposes the game for scripted placement. `player.w.n` is the position, `player.w.f` the facing, and `camera.heading` the camera direction; set `player.auto = null` first.
+  - Seeding `localStorage` with an init script reproduces a returning player.
+- Publish with `publish_files` to the artifact above:
+  - pass `base_version` (the live version) and `index.html` pointing at `game/dist/index.html`;
+  - then confirm the SHA-256 with `list_files`;
+  - the `downloads` capability is already declared (for exporting a garden copy). Don't redeclare it unless the capabilities change.
+- Put the pass's questions on the results card in `game/index.html` (the `<ol>` under "Tell me, in your own words"), and ask the same questions in the message.
+- Record each publish and each founder test in `game/README.md`. Record decisions as short entries in `design/decisions.md`. Commit with only the `Claude-Session:` trailer: no model names in commits or files. Push only to this branch, with `git push -u origin`, retrying with backoff. No pull request unless asked.
+
+## Open items
+
+1. **Saves don't survive a new build. Recommend fixing this pass.** The last results card read "Saves: opened new" on a phone that had played earlier evenings. The likeliest cause is that the host gives each published version fresh `localStorage`. That is an inference and hasn't been tested.
+   - The host's `db` capability keeps per-person state between visits (see `describe_capabilities`). The recommended fix is to mirror the garden save to `db` per-person state and keep `localStorage` as the local copy. Load whichever is newer by `seq`.
+   - The save holds no birth data today. Before charts arrive, birth data must stay local-first (AGENTS.md): it must not go into `db` without an informed opt-in. That is a privacy decision to bring to the founder with a recommendation.
+   - Without the fix, every new build resets the founder's garden.
+2. **Stand-ins.** The player and the Angler are the test doll (D-012). Their real characters, and Mrs. Birdsong's, are still to be made. Trees, cottage, dock, frog and bench are simple built shapes. The art-direction pass remakes them in the game's own look (design section 10). Don't polish them now.
+3. **The bunny's chart tint isn't applied**, because there are no charts yet. The bunny wears its own cream felt.
+
+## Later, in order
+
+- The orchard.
+- Bringing in the chart engine, the other sculpted families and the Field notes page (D-016).
+- The egg-hatching opening, made more fun (design section 4).
+- The seasonal nights, residents' comings and goings, and the distinct look (design sections 7 and 10), each of which still needs brainstorming.
+
+## Boundaries
+
+Keep the game private: the founder plays through the private test page. Ask the founder before releasing to players, spending money, buying assets or deploying publicly. Never overwrite the doll or hatchling files in `assets/`. Use synthetic data only.
+
+Founder bandwidth (AGENTS.md): decide routine things yourself. Don't send menus of options. Escalate only real money, privacy, public release or identity, each with a recommendation and a default. Write to the founder in conversational prose; use they/them for the founder, and "he" for the doll.

@@ -30,7 +30,7 @@ The build refuses a doll that doesn't match the recorded file, `assets/doll/h-do
 
 ## Stand-ins
 
-The hatchling is the sculpted CH-06 bunny from Astral Bloom ([assets/hatchlings](../assets/hatchlings/README.md), D-016), its felt colours, face and movement painted and posed in code by `src/core/creatures.js`; the older built-in placeholder bunny remains only as a fallback if the sculpt fails to load. The Angler is a second copy of the doll, recoloured, with a straw hat and rod. The frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
+The hatchling is the sculpted CH-06 bunny from Astral Bloom ([assets/hatchlings](../assets/hatchlings/README.md), D-016), its felt colours, face and movement painted and posed in code by `src/core/creatures.js`; the older built-in placeholder bunny remains only as a fallback if the sculpt fails to load. The player and the Angler are both the test doll (D-012); the Angler is a second copy, recoloured, with a straw hat and rod. Their real characters are still to be made. The frog, dock, cottage and trees are simple built shapes. The lines come from [Volume I](../design/narrative/Volume-I-Founding-Residents.md). Music, sounds and voices are generated in the browser and can each be turned off.
 
 ## Published
 
@@ -62,4 +62,10 @@ The founder checked the bunny on iPhone: "it's there and adorable," and they lov
 
 ## Published, December 8, 2026: trees step aside
 
-Build `game-ae707b58b2` (commit `8fe0f64`), `dist/index.html` SHA-256 `2a2501b55d9b4862c97a1b8dec301185ae760e3cacb9a60c268e5ac41789d32f` (10.2 MB), is on the private test page as version `1796725960-6a61`. Checked headless: 23 tests pass, and walking with the keyboard straight at a tree carried the player 7.4 m through and past it. Trees in front of the camera melted away and came back once clear. Founder testing is pending.
+Build `game-ae707b58b2` (commit `8fe0f64`), `dist/index.html` SHA-256 `2a2501b55d9b4862c97a1b8dec301185ae760e3cacb9a60c268e5ac41789d32f` (10.2 MB), is on the private test page as version `1796725960-6a61`. Checked headless: 23 tests pass, and walking with the keyboard straight at a tree carried the player 7.4 m through and past it. Trees in front of the camera melted away and came back once clear.
+
+## Founder test, December 8, 2026: trees accepted
+
+The founder played the tree build (`game-ae707b58b2`) on iPhone. Trees got out of the way the way Astral Bloom's did, and they "kind of melted". The founder never lost sight of themself or the bunny, and nothing felt off. Results card: free play 55.6 fps average over 77 s, 0.3% of frames slower than 30 fps; 30-second run 51.8 fps, worst frame 33 ms; 82 draw calls, 32 trees.
+
+**Open, not blocking: saves did not carry over.** The card read "Saves: opened new" and "Evenings: 1" on a phone that had played earlier evenings. The likeliest cause is that the host gives each published version fresh page storage, so local saves don't survive a new build. That is an inference and hasn't been tested. It fits the earlier oddity (evening 2 with nothing heard). See the handoff.
