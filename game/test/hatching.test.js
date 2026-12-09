@@ -127,24 +127,16 @@ test('a hatchling from before the charts coloured it is noticed once in its new 
   assert.ok(!run(fresh).some(t => /felt has taken on/.test(t)));
 });
 
-test('petting offers a closer look; looking closer holds it still in front of the camera, and closing lets it go', () => {
+test('petting offers a closer look, which only opens once it has hatched and is awake', () => {
   const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
   garden.visits = 5; garden.charts = charts(); garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', shownAs: 'bear', felt: true };
   const g = createGame({ garden, now, seed: 3 }), h = g.debug.hatch;
+  assert.equal(g.act('closer:open'), false, 'asleep on the doormat, waiting');
   for (let i = 0; i < 40; i++) g.update(1 / 30, {});
   h.mode = 'follow'; h.asleep = false; h.w.n = g.debug.player.w.n.map((x, k) => x + [0.08, 0.02, 0][k]); h.w.n = h.w.n.map(x => x / Math.hypot(...h.w.n));
   g.act('hatchling'); g.update(1 / 30, {});
   assert.ok(g.events.splice(0).some(e => e.type === 'pet'));
-  assert.ok(g.act('closer:open'));
-  const at = [...h.w.n];
-  for (let i = 0; i < 120; i++) g.update(1 / 30, {});
-  assert.equal(h.mode, 'posing'); assert.equal(g.debug.cam.override, 'closer');
-  assert.ok(dist(h.w.n, at) < 1e-9, 'it stays where it sat');
-  const P = g.debug.cam.lastPose, d = Math.hypot(...P.pos.map((x, k) => x - h.w.n[k] * 7.3));
-  assert.ok(d > 1.4 && d < 2.2, 'the camera is close but sees all of it: ' + d);
-  g.act('closer:close');
-  for (let i = 0; i < 30; i++) g.update(1 / 30, {});
-  assert.equal(h.mode, 'follow'); assert.equal(g.debug.cam.override, null);
+  assert.equal(g.act('closer:open'), true);
   // no charts: no offer
   const plain = newGarden(now); plain.visits = 5; plain.hatched = { ...garden.hatched };
   const g2 = createGame({ garden: plain, now, seed: 3 }); for (let i = 0; i < 40; i++) g2.update(1 / 30, {});

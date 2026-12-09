@@ -343,28 +343,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (what === 'tree') { orchard.shake(+k); shakeView = { i: +k, until: visit.time + 3.2 }; cam.override = 'shake'; } else orchard.takeApple();
   }
 
-  // ---------- looking closer (design 9) ----------
-  // the little one sits still and the camera comes down in front of it, framed in the top of the screen
-  // above the Look Closer sheet
-  let closerView = null, feltAfter = 4;
-  function closerPose() {
-    const { n, f } = closerView, eye = walkPoint(n, f, 1.75);
-    return { pos: surface(eye, 0.55), target: surface(n, -0.12), up: eye };
-  }
-  const walkPoint = (n, f, d) => v.norm(rotate(n, v.norm(v.cross(n, f)), d / RADIUS));   // along the surface, through anything
-  function openCloser() {
-    if (!garden.hatched || hatch.mode === 'waiting' || hatch.mode === 'waking') return false;
-    hatch.mode = 'posing'; hatch.speed = 0; hatch.hop = 0; hatch.lift = groundLift(hatch.w.n);
-    // it turns to face well to one side of you, so you stand at the edge of the picture, not in front of it
-    const toYou = tangent(toward(hatch.w, player.w.n), hatch.w.n), side = signedAngle(toYou, tangent(cam.heading, hatch.w.n), hatch.w.n) > 0 ? 1 : -1;
-    closerView = { n: [...hatch.w.n], f: rotate(toYou, hatch.w.n, side * 1.35) };
-    hatch.w.f = closerView.f; cam.override = 'closer';
-    return true;
-  }
-  function closeCloser() {
-    if (cam.override === 'closer') cam.override = null;
-    if (hatch.mode === 'posing') hatch.mode = player.mode === 'sitting' && visit.scene === 'bench' ? 'bench' : 'follow';
-  }
+  // ---------- looking closer (design 9, D-031) ----------
+  // Look Closer is the app's own stage: the evening pauses while it is open (the app stops updating the
+  // game), so here it only says whether the little one is there to be looked at.
+  let feltAfter = 4;
+  function openCloser() { return !!garden.hatched && !opening && hatch.mode !== 'waiting' && hatch.mode !== 'waking'; }
+  function closeCloser() {}
 
   // ---------- the hill ----------
   const BIRDSONG_CAPPED = 'The cap is still on the lens. It isn’t dark enough yet.';
@@ -622,7 +606,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'closer' && closerView ? closerPose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     cam.lastPose = pose;
@@ -670,7 +654,6 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return;
     }
     if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) h.mode = 'follow'; return; }
-    if (h.mode === 'posing') { h.speed = 0; h.hop = 0; turnToward(h.w, closerView.f, dt * 4); return; }
     // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
     knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
     if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }
@@ -794,7 +777,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     hatch.eyes += ((closed ? 0.12 : 1) - hatch.eyes) * 0.3;
     if (!closed && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
-    H.t = visit.time; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish;
+    H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0));
     const A = frame.angler, seat = seatPoint(angler.seat);
     A.pos = surface(seat); A.quat = basisQuat(seat, facePond(seat));

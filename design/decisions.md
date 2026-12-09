@@ -342,3 +342,25 @@ Checks: 77 tests pass, five of them new. They cover:
 - the ornament anchors on all four families.
 
 Headless renders show both ornaments on all four families and the hatchling settled at the end of the jetty. A run-through of Look Closer checked both Venus links and the spot's link. The browser regressions (opening, chart question, orchard, tree fade, older garden) pass.
+
+**Founder acceptance, December 9, 2026.** The founder tested page version `1796790776-488f` on iPhone and accepted D-030: both ornaments show and read, the new lines ring true, See the connection opens the right Venus or contact, the hatchling settles in its favourite spot and it feels like its own place, and nothing felt off.
+
+## D-031 · Look Closer becomes a stage
+
+December 9, 2026. The founder asked for Look Closer to work like a character creator or a creature index, the way Astral Bloom's did, rather than as a moment in the live game. Astral Bloom's had one fault, which they named: its growth silhouettes showed the axolotl line for every family.
+
+- **The stage.** Opening Look Closer pauses the evening. The garden gives way to a pool of light, parchment by day and indigo after dark, and the hatchling sits on a round felt rug with a blanket stitch round its edge. Drag turns it all the way round. A pinch, the scroll wheel or the Face, Full and Back views go from the whole of it to its face. A tap without a drag gets a happy wiggle and a trill. It blinks and flicks its ears while you look. Arrow keys turn it, + and − zoom, and Escape closes the page.
+- **How it's built.** The stage is a separate render layer that only Look Closer's camera draws, with its own warm key light, a soft fill and a shadow on the rug. The hatchling is the same model as in the garden, drawn on both layers, so there's no second copy to load. When the page closes, the evening carries on exactly where it paused.
+- **The field notes.** Beside the stage (below it on a phone held upright, to the right when held sideways) is a ruled notebook page. It gives the name, family and stage, the hatch date, and the felt, markings, tail, ears or frills and favourite spot, each with what in the charts made it and See the connection. Our chart opens above the page, so closing it returns you there. There's also a "Right now" line saying what the little one was doing, and Growing up: its family's own Hatchling, Budling and Bloom silhouettes.
+- **Silhouettes per family.** Each family's outlines follow its own Budling and Bloom sheets (CH-28 to CH-35):
+  - the bunny's ears lengthen and fall, then dandelion wings and a flower crown;
+  - the fox gets wing buds, then butterfly wings round its tail;
+  - the bear gets leaf buds, then leaf wings and a clover crown;
+  - the axolotl's frills fill out, then come long fin-wings and a longer tail.
+
+  They grow by the design's height targets (100%, 125%, 150%). The current stage is drawn in the hatchling's own colour and the others faintly.
+- **Name and pronouns.** Both can be changed from the page at any time, and "Use its star name" puts the name back. The new name is used everywhere in the game. Pronouns are shown on the page only for now; the game's own lines still say "it" until they are written to follow the choice.
+- **Ways in.** Petting still offers the card, and pressing and holding on the hatchling opens the page too.
+- **Not yet:** quirks (next round), and a Budling or Bloom to see on the stage.
+
+Checks: 80 tests pass, three of them new: every family has its own three outlines, they grow by the targets with wings only at Bloom, and the rug is checked. Headless renders cover all four families from the front, turned, from behind and at face distance, in portrait and landscape. A run-through checked that the evening pauses, See the connection opens Our chart on the right Venus above the page, rename, reset, Escape and close all work, and the evening resumes. The browser regressions pass. The in-world "closer" camera that the last version of Look Closer used is gone.

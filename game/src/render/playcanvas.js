@@ -2,7 +2,7 @@
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  Application, Asset, Color, Entity, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
+  Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version,
 } from 'playcanvas';
@@ -64,6 +64,20 @@ export function createRenderer(canvas) {
       brightness(k) { if (mat) { if (mat.blendType === BLEND_NORMAL && mat.opacityVertexColor) mat.opacity = k; else mat.emissiveIntensity = k; mat.update(); } },
     };
   }
+
+  // Look Closer's stage (D-031): its own layer, which only the camera in stage mode draws, with its own
+  // warm key light and a soft fill. The world stays where it is, unseen, while the stage is up.
+  const stageLayer = new Layer({ name: 'Stage' });
+  app.scene.layers.push(stageLayer);
+  const worldLayers = camera.camera.layers.slice();
+  const stageKey = new Entity('stageKey'), stageFill = new Entity('stageFill');
+  stageKey.addComponent('light', { type: 'directional', color: new Color(1, 0.94, 0.86), intensity: 1.15, castShadows: true, shadowResolution: 1024,
+    shadowDistance: 4, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [stageLayer.id] });
+  stageFill.addComponent('light', { type: 'directional', color: new Color(0.92, 0.93, 1), intensity: 0.45, castShadows: false, layers: [stageLayer.id] });
+  stageKey.setEulerAngles(-58, 28, 0); stageFill.setEulerAngles(-20, 200, 0);
+  stageKey.enabled = stageFill.enabled = false;
+  app.root.addChild(stageKey); app.root.addChild(stageFill);
+  const onStage = e => { for (const r of e.findComponents('render')) if (!r.layers.includes(stageLayer.id)) r.layers = [...r.layers, stageLayer.id]; };
 
   app.start();
   let dolls = [];
@@ -200,6 +214,7 @@ export function createRenderer(canvas) {
           if (chest && bones[chest[0]]) { const k = chest[1], s0 = restScale[chest[0]]; bones[chest[0]].setLocalScale(s0.x * k[0], s0.y * k[1], s0.z * k[2]); }
         },
         show(on) { holder.enabled = on; },
+        entity: holder,
       };
     },
     setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
@@ -213,6 +228,16 @@ export function createRenderer(canvas) {
       sun.setRotation(quatFromBasis(r, up, f));
       sun.setPosition(focus[0], focus[1], focus[2]);
       for (const m of glowMats) if (Math.abs(m.emissiveIntensity - glow) > 0.01) { m.emissiveIntensity = glow; m.update(); }
+    },
+    // stage mode: draw only the stage layer, lit by its own lights and a soft ambient
+    stage: {
+      add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
+      include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
+      show(on, ambient = [0.62, 0.58, 0.66]) {
+        camera.camera.layers = on ? [stageLayer.id] : worldLayers;
+        stageKey.enabled = stageFill.enabled = on; sun.enabled = !on;
+        if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
+      },
     },
     start(step) { app.on('update', dt => step(dt)); },
     stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },

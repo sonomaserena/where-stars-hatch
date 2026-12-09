@@ -69,11 +69,30 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* sheets: journal, garden menu, results */
 /* Look Closer: a sheet in the lower part of the screen, the little one framed above it */
-.veil.closer{background:none;align-items:end}
-.veil.closer .sheet{max-height:56%}
-.veil.closer h3{display:flex;align-items:center;gap:4px}
+/* Look Closer (D-031): the stage over a pool of light, and a field-notes page beside it */
+#game.spot{background:var(--spotbg,radial-gradient(ellipse 70% 46% at 50% 30%,#fff7e6 0%,#f3e7cf 58%,#e3d2b6 100%))}
+#game.spot :is(#stars,.top,#stick,.pad,#cards,#named,#fade){visibility:hidden;pointer-events:none}
+#spotlight{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.spot-stage{position:relative;flex:0 0 52%;touch-action:none;outline:none;cursor:grab}
+.spot-stage:focus-visible{box-shadow:inset 0 0 0 3px #8f6ee0}
+.spot-close{position:absolute;top:10px;right:10px;min-height:44px}
+.spot-views{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:6px}
+.spot-views button{min-height:44px;min-width:64px;border-radius:999px;border:2px solid #eadff7;background:rgba(255,252,245,.92);color:var(--ink);font-weight:800;font-size:15px}
+.spot-views button.on{border-color:#8f6ee0;color:#5b3f8a}
+.spot-notes{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#fffaf0;background-image:repeating-linear-gradient(#fffaf0 0 27px,#eee3d3 27px 28px);border-top:3px dashed #e2cfe0;border-radius:18px 18px 0 0;padding:14px 18px 24px;line-height:1.45;color:var(--ink);box-shadow:0 -6px 18px rgba(37,40,79,.12)}
+.spot-notes .kicker{margin:0;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a17b52}
+.spot-notes h2{font-size:30px;margin:0;line-height:1.1}
+.spot-notes .sub{margin:2px 0 8px;color:#6e5a80;font-weight:700}
+.spot-notes dl{margin:0}.spot-notes dt{font-weight:800;font-size:13px;color:#a17b52;margin-top:10px;display:flex;align-items:center;gap:4px}.spot-notes dd{margin:0}.spot-notes dd p{margin:0 0 2px}
+.spot-notes button.see{display:block;margin:0 0 6px;padding:4px 0;min-height:36px;border:0;background:none;color:var(--rose);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .swatch{display:inline-block;width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(74,63,92,.35);margin-right:2px}
-.sheet button.see{display:block;margin:-4px 0 12px;padding:6px 0;min-height:36px;border:0;background:none;color:var(--rose);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.spot-stages{display:flex;gap:12px;align-items:flex-end;margin-top:4px}.spot-stages figure{margin:0;text-align:center;font-size:13px;color:#8b7d99}
+.spot-stages svg{display:block;width:76px;height:76px;fill:#d8cde6;opacity:.6}.spot-stages .now svg{fill:var(--now,#c98fa6);opacity:1}
+.spot-name{margin-top:14px;border-top:1px dashed #e2cfe0;padding-top:8px}.spot-name summary{font-weight:800;min-height:40px;line-height:40px;cursor:pointer}
+.spot-name label{display:flex;flex-direction:column;font-weight:700;font-size:14px;margin:6px 0}.spot-name input{min-height:42px;border-radius:12px;border:2px solid #eadff7;padding:0 10px;font:600 16px Nunito,system-ui,sans-serif;background:#fff}
+.spot-name .hint{font-size:13px;color:#6e5a80;margin:4px 0}.spot-name .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.spot-name .row button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--ink);background:var(--paper2);font-weight:800;font-size:15px}
+#chart{z-index:7}
+@media (min-aspect-ratio:1/1){#spotlight{flex-direction:row}.spot-stage{flex:1 1 58%}.spot-notes{flex:0 0 min(420px,42%);border-top:0;border-left:3px dashed #e2cfe0;border-radius:18px 0 0 18px}}
 .card.closer-offer{background:#fffdf6}
 .veil{position:absolute;inset:0;background:rgba(37,40,79,.55);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);z-index:5}
 .sheet{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;width:min(100%,540px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 10px 30px rgba(0,0,0,.3)}
@@ -233,10 +252,13 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   </div>
   <div id="error" hidden></div>
 
-  <div class="veil closer" id="closer" hidden><div class="sheet" role="dialog" aria-label="Look closer">
-    <div id="closer-body"></div>
-    <div class="row"><button class="primary" data-close>Back to the garden</button></div>
-  </div></div>
+  <div id="spotlight" hidden role="dialog" aria-modal="true" aria-labelledby="spot-name">
+    <div class="spot-stage" id="spot-stage" role="img" tabindex="0" aria-label="Your hatchling on its rug. Drag to turn it round; pinch, scroll or use the views to come closer.">
+      <button class="pill spot-close" data-close aria-label="Close Look closer">Close ✕</button>
+      <div class="spot-views" role="group" aria-label="Views"><button data-spot="face">Face</button><button data-spot="full" class="on">Full</button><button data-spot="back">Back</button></div>
+    </div>
+    <article class="spot-notes" id="closer-body" aria-live="polite"></article>
+  </div>
 
   <div class="veil" id="journal" hidden><div class="sheet" role="dialog" aria-label="Field journal">
     <h2 class="name">Field journal</h2>
@@ -277,9 +299,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Walk up to your hatchling and look at its ears (or an axolotl’s frills). Is there a little embroidered ornament on each side, each in one of your colours, and can you make out its shape?</li>
-      <li>Pet it and tap Look closer. Do the new lines about its ears and its favourite spot ring true, and does See the connection open the right Venus or contact?</li>
-      <li>Walk to the favourite spot Look closer names and stand still nearby for a little while. Does your hatchling trot over and settle there, and does it feel like its own place?</li>
+      <li>Pet your hatchling and tap Look closer (or press and hold on it). Does it feel like the stage you wanted: the little one on its rug, the evening paused behind it, its field notes beside it?</li>
+      <li>Drag to turn it all the way round, then try Face, Full and Back, and a pinch. Does it turn and zoom the way you expect, and does anything look wrong from any side?</li>
+      <li>Under Growing up, do the Budling and Bloom outlines look like your family’s own line? Try a See the connection and the Name and pronouns box too.</li>
       <li>Anything that felt off: hard to tap, too slow, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>

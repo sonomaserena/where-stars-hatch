@@ -387,3 +387,16 @@ Questions for the founder:
 2. Pet it and tap Look closer. Do the new lines about its ears and its favourite spot ring true, and does See the connection open the right Venus or contact?
 3. Walk to the favourite spot Look closer names and stand still nearby for a little while. Does your hatchling trot over and settle there, and does it feel like its own place?
 4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: Venus ornaments, favourite spot and saved profile accepted
+
+The founder played page version `1796790776-488f` on iPhone and accepted it, answering each question:
+
+- Each side shows a small embroidered ornament in one of their colours, and its shape is readable.
+- The new Look Closer lines about the ears and the favourite spot ring true, and See the connection opened the right Venus or contact.
+- At the favourite spot Look Closer named, the hatchling trotted over and settled there, and it felt like its own place.
+- Nothing felt off.
+
+**Founder acceptance, December 9, 2026.** D-030 is accepted on iPhone.
+
+Founder note for the next round: Look Closer should be a viewer rather than a live-game moment, like a character creator or a creature index. The hatchling should sit on its own stage where you can zoom in and turn it to see every side, beside a field-notebook page. Astral Bloom's Look Closer is the reference. Its one fault was showing the axolotl line's growth silhouettes for every species; each family's silhouettes should be its own.

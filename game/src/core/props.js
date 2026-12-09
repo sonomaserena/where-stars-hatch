@@ -186,3 +186,15 @@ export function flakeMesh(colour, size = 0.035) {
   ellipsoid(mb, LOCAL, [0, 0, 0], [size, size * 0.18, size * 0.7], hex(colour), 8);
   return mb.finish();
 }
+
+// Look Closer's stage (D-031): a round felt rug with a paler middle and a blanket stitch round its edge
+export function rugMesh() {
+  const mb = new MeshBuilder(), rose = hex('#c98fa6'), pale = hex('#e8c0cb'), thread = hex('#fff4e6');
+  lathe(mb, LOCAL, [[0.001, 0], [0.55, 0], [0.565, 0.016], [0.55, 0.032], [0.001, 0.032]], rose, 56);
+  lathe(mb, LOCAL, [[0.001, 0.031], [0.43, 0.031], [0.44, 0.037], [0.43, 0.042], [0.001, 0.042]], pale, 56);
+  for (let i = 0; i < 44; i++) {
+    const a = i / 44 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), fr = { o: [c * 0.5, 0.034, s * 0.5], r: [-s, 0, c], u: [0, 1, 0], f: [c, 0, s] };
+    box(mb, fr, [0, 0, 0], [0.006, 0.004, 0.028], thread);
+  }
+  return mb.finish();
+}
