@@ -321,3 +321,31 @@ Results card:
 
 **Founder acceptance, December 9, 2026.** The four hatchling families (D-024) are accepted on iPhone.
 
+
+### Published December 9, 2026: the genetics pass (D-025)
+
+Page version `1796782787-6c20`, build `game-9dcb69ad33`, `dist/index.html` 14,699,665 bytes, SHA-256 `eabdc13a9ace4870ede690cbbd2768f7132c4d0e6ca5c205e1acc79d1d8e6648` (confirmed on the host after publishing).
+
+What's new:
+
+- The hatchling's felt leans toward both people's element colours.
+- Each Moon leaves a mark: rosy cheeks, freckles, crown spots or a gold crescent.
+- The closest Mars contact shapes the tail: a curl, a sweep or a short tail.
+- Petting offers Look Closer: a close view above a sheet that traces each trait to its placement, with See the connection into Our chart.
+- A hatchling that hatched before this pass is noticed once in its new felt.
+
+Checks:
+
+- 72 tests pass.
+- Headless renders of all four families with every kind of mark and tail.
+- A run-through of pet, offer, Look Closer, both kinds of See the connection, and closing.
+- The opening, chart question, orchard, shake and founder-case (Rimi) runs again.
+- No page errors in any run.
+- Limit: with the sheet open, the headless browser's screenshot lagged behind the canvas. Reading the canvas directly showed the hatchling framed above the sheet. The founder's phone is the real check.
+
+Questions for the founder:
+
+1. Open your garden and walk up to your hatchling. Has its felt taken on a little of each of your colours, and did the line about it land?
+2. Pet it, then tap Look closer. Can you see all of it above the sheet, and do the lines about its felt, markings and tail ring true to your charts?
+3. Tap a See the connection. Does Our chart open on the right Moon or contact?
+4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
