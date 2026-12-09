@@ -79,3 +79,61 @@ test('every family has a place for its two wing buds and for something carried',
   }
   for (const d of [budMesh('#d99258'), cushionMesh(), cushionMesh(['#ff0000', '#00ff00']), blanketMesh(), blanketMesh(['#ff0000', '#00ff00'])]) assert.ok(d.indices.length > 300);
 });
+
+// The Fox Budling (D-036): the fox hatchling's own head on a grown body. Its face must be the hatchling's,
+// lifted with the head; its felt, rig and buds as the game expects; and only a family with a made budling
+// draws one (the others stand in with their hatchling).
+test('the fox budling: its recorded file, the hatchling\'s face lifted with its head, felt, rig and buds', async () => {
+  const { BUDLINGS, modelFor } = await import('../src/core/creatures.js');
+  const spec = BUDLINGS.fox, file = new Uint8Array(readFileSync(new URL('../../assets/budlings/' + spec.file, import.meta.url)));
+  assert.equal(createHash('sha256').update(file).digest('hex'), spec.sha256);
+  const report = JSON.parse(readFileSync(new URL('../../assets/budlings/fox/budling-fox.json', import.meta.url), 'utf8'));
+  assert.deepEqual(report.head.offset, spec.lift);
+  assert.ok(Math.abs(report.bounds.min[1] - spec.bounds.floor) < 0.001 && Math.abs(report.bounds.max[1] - spec.bounds.top) < 0.001);
+  assert.ok(report.triangles <= 16000);
+  const look = { coat: ['#e8bd77', '#a99bc9'], tail: 'short' };
+  const prep = prepareCreature(file.slice(), 'fox', look, 'budling'), hatch = prepareCreature(new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-fox.glb', import.meta.url))), 'fox', look);
+  assert.equal(prep.stage, 'budling'); assert.equal(hatch.stage, 'hatchling');
+  assert.ok(Math.abs(prep.scale * (spec.bounds.top - spec.bounds.floor) - spec.height) < 1e-9 && spec.height > FAMILIES.fox.height);
+  const g = readGlb(prep.glb), names = new Set(g.json.nodes.map(n => n.name));
+  for (const b of [spec.bones.nub, spec.bones.head, spec.bones.chest, ...spec.bones.tail, ...spec.bones.sway.left, ...spec.bones.sway.right, ...spec.bones.legs.map(([b]) => b)]) assert.ok(names.has(b), 'no bone ' + b);
+  assert.deepEqual(g.json.nodes.find(n => n.name === spec.bones.nub).scale, [0.62, 0.62, 0.62]);   // a short tail shrinks here
+  // where each face pin sits in the world, from its bone's inverse bind matrix (a turn and a shift)
+  const world = (p, g2, bone) => {
+    const skin = g2.json.skins[0], j = skin.joints.findIndex(i => g2.json.nodes[i].name === bone), a = g2.json.accessors[skin.inverseBindMatrices], bv = g2.json.bufferViews[a.bufferView];
+    const m = new Float32Array(g2.bin.buffer.slice(g2.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64, g2.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64 + 64));
+    const q = [p[0] - m[12], p[1] - m[13], p[2] - m[14]];
+    return [0, 1, 2].map(r => m[r * 4] * q[0] + m[r * 4 + 1] * q[1] + m[r * 4 + 2] * q[2]);
+  };
+  const gh = readGlb(hatch.glb);
+  for (const name of ['eyeL', 'eyeR', 'mouth']) {
+    const b = world(prep.pins.find(p => p.name === name).p, g, spec.bones.head), h = world(hatch.pins.find(p => p.name === name).p, gh, FAMILIES.fox.bones.head);
+    const d = Math.hypot(b[0] - h[0], b[1] - spec.lift[1] - h[1], b[2] - spec.lift[2] - h[2]);
+    assert.ok(d < 0.03, `${name} moved ${d.toFixed(3)} from the hatchling's`);
+  }
+  // the felt: each of its zones colours some of the coat, the paws included
+  const prim = g.json.meshes[0].primitives[0], acc = g.json.accessors[prim.attributes.COLOR_0], bv = g.json.bufferViews[acc.bufferView], colours = new Set();
+  for (let i = 0; i < acc.count; i++) { const o = bv.byteOffset + i * 4; colours.add(g.bin[o] + ',' + g.bin[o + 1] + ',' + g.bin[o + 2]); }
+  assert.ok(colours.size > spec.zones.length);
+  assert.deepEqual(spec.zones.map(z => z.color), ['belly', 'tip', 'muzzle', 'inner', 'nose', 'paw']);
+  // the buds on its upper back, either side of the spine and behind it, below the head's own felt
+  const [A, B] = prep.buds.map(d => world(d.p, g, spec.bones.chest));
+  assert.ok(A[0] > 0.1 && B[0] < -0.1 && A[2] < 0 && B[2] < 0 && A[1] > 0.6 && A[1] < spec.lift[1] - 0.2, 'buds at ' + A.map(x => x.toFixed(2)));
+  // it trots on its front legs; its tail sways; asleep, its ear tips droop
+  const walk = creaturePose(spec.bones, { t: 0.2, moving: true, eyes: 1 }), sleep = creaturePose(spec.bones, { t: 0.2, asleep: true, eyes: 1 });
+  for (const [b] of spec.bones.legs) assert.notEqual(walk.turns[b][0], 0);
+  assert.notEqual(walk.turns[spec.bones.tail[0]][1], 0);
+  assert.ok(sleep.turns['ear.L'][2] !== 0 && sleep.turns['ear.R'][2] !== 0);
+  // which model a family draws at each stage
+  assert.deepEqual([modelFor('fox', 'budling').key, modelFor('fox').key, modelFor('fox', 'hatchling').key, modelFor('bunny', 'budling').key, modelFor('bear', 'bloom').key],
+    ['budling-fox', 'hatchling-fox', 'hatchling-fox', 'hatchling-bunny', 'hatchling-bear']);
+});
+
+test('lifting the hatchling\'s head felt and face onto a budling moves them up and back with the head, never across', async () => {
+  const { lifted, liftedFace } = await import('../src/core/creatures.js');
+  assert.deepEqual(lifted([['y', 0.1, 0.2], ['-y', -0.3, -0.2], ['z', 0, 0.1], ['-z', 0.5, 0.6], ['x', -0.3, -0.2], ['ax', 0.3, 0.4], ['ell', 1, 0.8, [0, 0, 0], [1, 1, 1]]], [0, 1, -0.5]),
+    [['y', 1.1, 1.2], ['-y', -1.3, -1.2], ['z', -0.5, -0.4], ['-z', 1, 1.1], ['x', -0.3, -0.2], ['ax', 0.3, 0.4], ['ell', 1, 0.8, [0, 1, -0.5], [1, 1, 1]]]);
+  const H = FAMILIES.bunny.face, F = liftedFace(H, [0, 1, 0.5]);
+  assert.deepEqual([F.eyes, F.nose, F.brow, F.spots[0]], [[H.eyes[0], H.eyes[1] + 1], [H.nose[0], H.nose[1] + 1], H.brow + 1, [H.spots[0][0], H.spots[0][1] + 0.5, H.spots[0][2]]]);
+  assert.equal(liftedFace(FAMILIES.fox.face, [0, 1, 0]).nose, undefined);
+});

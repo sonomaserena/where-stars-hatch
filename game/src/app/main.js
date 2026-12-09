@@ -5,7 +5,7 @@ import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, T
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
-import { prepareCreature, creaturePose } from '../core/creatures.js';
+import { prepareCreature, creaturePose, modelFor } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
@@ -160,26 +160,16 @@ async function begin(g) {
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
   player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
-  // the sculpted hatchling of the family the two charts chose (D-016, D-024); if anything about it fails,
-  // the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
+  // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
+  // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
+  // The game comes first: waking bigger on this visit is what sets its stage.
   const family = (localStorage.getItem('wsh-family') || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  try {
-    const b = await readDoll('hatchling-' + family);
-    if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + family + ' file ' + b.check);
-    const prep = prepareCreature(b.bytes, family, lookNow());
-    const c = await R.loadCreature(prep.glb, prep);
-    for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') (parts.creatureEyes ||= []).push([n, pin]); }
-    // growing up (design 5): two wing buds, one in each person's colour, riding its chest until it is a
-    // budling; and at its mouth, the apple it carries once it can
-    const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
-    parts.buds = prep.buds.map((b, i) => { const n = R.node(budMesh(coat[i] || coat[0]), 'prop'); c.attach(b.bone, n, b.p, b.r); n.show(false); return [n, b, i ? -1 : 1]; });
-    if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
-    parts.creature = c; parts.creatureFamily = family; parts.creatureBones = prep.bones; parts.creatureTail = prep.tail; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
-    // Look Closer's stage (D-031): the same hatchling also draws on the stage layer, on its own rug
-    R.stage.include(c); parts.rug = R.node(rugMesh(), 'prop'); parts.rug.entity.render.castShadows = false; R.stage.add(parts.rug); parts.rug.set(SPOT.at);
-    for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
-  } catch (err) { console.error(err); creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push(family + ': ' + (err.message || err)); }
   game = createGame({ garden, reducedMotion: reduced(), season: SEASON });
+  try {
+    showCreature(await readyCreature(family, garden.hatched?.stage));
+    // Look Closer's stage (D-031): the same creature also draws on the stage layer, on its own rug
+    parts.rug = R.node(rugMesh(), 'prop'); parts.rug.entity.render.castShadows = false; R.stage.add(parts.rug); parts.rug.set(SPOT.at);
+  } catch (err) { console.error(err); creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push(family + ': ' + (err.message || err)); }
   audio.mode(game.opening ? 'lullaby' : 'garden');
   if (game.opening) setupOpening();
   bindInput();
@@ -191,6 +181,32 @@ async function begin(g) {
   dollInfo = doll;
 }
 let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
+// The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
+// in. Fetched, checked, painted and loaded out of sight; showCreature puts it in place of the one before.
+async function readyCreature(family, stage) {
+  const m = modelFor(family, stage), b = await readDoll(m.key);
+  if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + m.key + ' file ' + b.check);
+  const prep = prepareCreature(b.bytes, family, lookNow(), m.stage);
+  const c = await R.loadCreature(prep.glb, prep); c.show(false);
+  return { c, prep, b, family };
+}
+function showCreature({ c, prep, b, family }) {
+  const old = parts.creature, eyes = [];
+  for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); }
+  // growing up (design 5): two wing buds, one in each person's colour, riding its chest from the budling on;
+  // and at its mouth, the apple it carries once it can
+  const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
+  parts.buds = prep.buds.map((d, i) => { const n = R.node(budMesh(coat[i] || coat[0]), 'prop'); c.attach(d.bone, n, d.p, d.r); n.show(false); return [n, d, i ? -1 : 1]; });
+  parts.mouthApple = null;
+  if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
+  Object.assign(parts, { creature: c, creatureEyes: eyes, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
+  creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
+  R.stage.include(c);
+  old?.entity.destroy();
+  for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
+}
+// how much bigger than its model to draw it: 1 with its stage's own model, more while one stands in
+const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { return localStorage.getItem('wsh-season') || season(new Date()); } catch { return season(new Date()); } })();
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -257,7 +273,7 @@ function takePortrait(stage) {
   const H = garden.hatched, P = parts;
   if (!H || !P.creature) return;
   try {
-    const S = STAGE_SCALE[stage] || 1, floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
+    const S = standIn(stage), floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
     R.stage.show(true, [0.6, 0.59, 0.57]);
     // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
     P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
@@ -293,11 +309,16 @@ function showNight(e) {
   $('night-text').textContent = 'Goodnight, ' + e.name;
   veil.hidden = false; requestAnimationFrame(() => veil.classList.add('on'));
   writeSave();
-  setTimeout(() => {
+  // its budling model, where one is made, readied in the dark and put in its place before the morning shows
+  const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
+    ? readyCreature(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
+  setTimeout(async () => {
     game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true });
     lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;
     audio.mode('garden');
     $('night-text').textContent = 'Morning';
+    const ready = next && await next;
+    if (ready && garden.hatched?.stage === 'budling') showCreature(ready); else ready?.c.entity.destroy();
     setTimeout(() => { veil.classList.remove('on'); setTimeout(() => { veil.hidden = true; }, quick ? 0 : 1500); }, quick ? 600 : 1600);
   }, quick ? 900 : 3200);
 }
@@ -442,7 +463,7 @@ function draw(f, dt = 1 / 60) {
   P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
-  const H = f.hatchling, S = STAGE_SCALE[H.stage] || 1, hs = H.scale.map(x => x * S);   // a budling is the stand-in hatchling, a quarter bigger
+  const H = f.hatchling, S = standIn(H.stage), hs = H.scale.map(x => x * S);   // a stand-in hatchling is drawn bigger for the stage it stands in for
   P.hatch.set(H.pos, H.quat, hs);
   if (P.creature) P.creature.show(!H.hidden); else P.hatch.show(!H.hidden);
   drawOpening(f);
@@ -590,9 +611,9 @@ function spotTick(dt) {
   const ears = spot.earT.map(t => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0));
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
-  const S = STAGE_SCALE[garden.hatched?.stage] || 1;
-  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * S, sq * S, (1 + (1 - sq) * 0.6) * S]); P.creature.show(true);
-  drawBuds(S > 1, spot.t, spot.wiggle); P.mouthApple?.show(false);
+  const stage = garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, k = standIn(stage);   // S frames it; k draws it
+  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * k, sq * k, (1 + (1 - sq) * 0.6) * k]); P.creature.show(true);
+  drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
   const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
@@ -618,7 +639,7 @@ function renderNotes(formOpen = false) {
   const stage = H.stage && STAGES.includes(H.stage) ? H.stage : 'hatchling', nowAt = STAGES.indexOf(stage);
   const stages = STAGES.map((s, i) => `<figure class="${i === nowAt ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${STAGE_NAME[s]}, ${i === nowAt ? 'now' : i < nowAt ? 'before' : 'someday'}</figcaption></figure>`).join('');
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(H.name)}</h2>
-    <p class="sub">${esc(Fam)} family · ${STAGE_NAME[stage]}${stage === 'hatchling' ? '' : ' (a stand-in until its own model is made)'}${H.pronouns ? ' · ' + esc(H.pronouns) : ''}</p>
+    <p class="sub">${esc(Fam)} family · ${STAGE_NAME[stage]}${stage === 'hatchling' || parts.creatureStage === stage ? '' : ' (a stand-in until its own model is made)'}${H.pronouns ? ' · ' + esc(H.pronouns) : ''}</p>
     <dl>
     <dt>Hatched</dt><dd>${esc(when)}</dd>
     <dt>${sw(t.coat.a.colour)}${t.coat.a.element === t.coat.b.element ? '' : sw(t.coat.b.colour)}Felt</dt><dd><p>${esc(L.coat)}</p></dd>
@@ -1056,7 +1077,7 @@ function growLine() {
   const G = H.growth || {}, t = iso => (iso ? new Date(iso).toLocaleString('en-US') : null);
   const steps = [['sleepy', 'sleepy'], ['tucked', 'tucked in'], ['grew', 'grew'], ['woke', 'measured']].filter(([k]) => G[k]).map(([k, l]) => l + ' ' + t(G[k]));
   const kept = Object.keys(H.portraits || {});
-  return (H.stage || 'hatchling') + (H.stage === 'budling' ? ' (stand-in: the ' + (parts.creatureFamily || H.family) + ' hatchling a quarter bigger, with two code-built buds)' : '')
+  return (H.stage || 'hatchling') + (H.stage === 'budling' ? (parts.creatureStage === 'budling' ? ' (its own model, with two code-built buds)' : ' (stand-in: the ' + (parts.creatureFamily || H.family) + ' hatchling a quarter bigger, with two code-built buds)') : '')
     + (steps.length ? ' · ' + steps.join(', ') : ' · not started') + (G.test ? ' · started from the founder menu' : '')
     + ' · marks: ' + doorMarks(H).filter(m => m.reached).map(m => m.stage + (m.date ? ' ' + new Date(m.date).toLocaleDateString('en-CA') : ' (no date)')).join(', ')
     + ' · portraits: ' + (kept.join(', ') || 'none yet') + (game.visit.morning != null && game.visit.scene === 'cushion' ? ' · this visit began in the morning' : '');

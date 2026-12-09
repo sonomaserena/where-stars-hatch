@@ -84,6 +84,46 @@ export const FAMILIES = {
 // what its ears are called, for the lines that mention them
 export const EARS = { bunny: 'ears', fox: 'ears', bear: 'ears', axolotl: 'frills' };
 
+// ---------- budlings (design 5, D-036) ----------
+// A budling's model keeps its hatchling's own head, lifted onto a grown body (assets/budlings/<family>/
+// scripts/build_budling.py), so its face and the felt on its head are the hatchling's, moved by that same
+// lift. The head is never moved across, so nothing measured from the middle ('ax', 'x') changes.
+export function lifted(mask, [, dy, dz]) {
+  const d = { y: dy, z: dz };
+  return mask.map(([axis, e0, e1, ...rest]) => {
+    if (axis === 'ell') return ['ell', e0, e1, [rest[0][0], rest[0][1] + dy, rest[0][2] + dz], rest[1]];
+    const k = d[axis.replace('-', '')] ?? 0;
+    return axis[0] === '-' ? [axis, e0 - k, e1 - k] : [axis, e0 + k, e1 + k];
+  });
+}
+export function liftedFace(F, [, dy, dz]) {
+  const up = ([x, y]) => [x, y + dy];
+  return { ...F, eyes: up(F.eyes), cheeks: up(F.cheeks), mouth: up(F.mouth), ...(F.nose ? { nose: up(F.nose) } : {}),
+    spots: F.spots.map(([x, z, k]) => [x, z + dz, k]), brow: F.brow + dy };
+}
+function budlingOf(family, { lift, head, body, ...rest }) {
+  const H = FAMILIES[family], zones = H.zones.filter(z => head.includes(z.color)).map(z => ({ ...z, mask: lifted(z.mask, lift) }));
+  return { ...rest, lift, coat: { ...H.coat, ...rest.coat }, tint: { ...H.tint, ...rest.tint }, ornament: H.ornament,
+    zones: [...body.slice(0, -1), ...zones, body[body.length - 1]], face: liftedFace(H.face, lift) };
+}
+export const BUDLINGS = {
+  fox: budlingOf('fox', { // CH-34: the hatchling's head on a grown body, with a cream ruff, a cream-capped tail and cocoa paws
+    file: 'budling-fox.glb', sha256: '4ed22eaba549a37a1a216eef766225b53dd683bdf01c16da139c04640da1ab21',
+    height: 0.775, bounds: { floor: 0.0006, top: 2.1535 }, lift: [0, 1.12, -0.0096],
+    coat: { paw: '#6f4636' }, tint: {},
+    head: ['muzzle', 'inner', 'nose'],
+    body: [   // (the last one goes on after the head's own felt)
+      { color: 'belly', amount: 0.93, mask: [['z', 0.24, 0.4], ['y', 0.44, 0.56], ['-y', -0.98, -0.88], ['x', -0.42, -0.28], ['-x', -0.42, -0.28]] },
+      { color: 'tip', amount: 0.95, mask: [['-z', 0.52, 0.66], ['y', 0.5, 0.7]] },
+      { color: 'paw', amount: 0.9, mask: [['-y', -0.2, -0.11], ['z', 0.05, 0.2]] },
+    ],
+    bud: [0.26, 0.8, -0.3],
+    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
+  }),
+};
+// the model drawn for a family at a stage: its own, or the hatchling standing in for one not yet made
+export const modelFor = (family, stage = 'hatchling') => (stage === 'budling' && BUDLINGS[family] ? { stage: 'budling', spec: BUDLINGS[family], key: 'budling-' + family } : { stage: 'hatchling', spec: FAMILIES[family], key: 'hatchling-' + family });
+
 // ---------- GLB in and out ----------
 export function readGlb(bytes) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -266,8 +306,9 @@ function ornamentPiece(C, o, size = 1) {
 // look (traits.js profileOf): { coat: [A, B] colours, markings: [{ kind, colour, both }], tail: 'short' | 'curl' | 'sweep',
 // venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
-export function prepareCreature(bytes, family = 'bunny', look = null) {
-  const spec = FAMILIES[family], g = readGlb(bytes), { json } = g;
+// stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
+export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
+  const model = modelFor(family, stage), spec = model.spec, g = readGlb(bytes), { json } = g;
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
   const C = feltColours(spec, look);
@@ -349,7 +390,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null) {
   const mouth = frontHit(positions, indices, 0, F.mouth[1] - 0.05);
   const hold = mouth && { bone: spec.bones.head, p: mat4Point(inv, v.add(mouth.p, [0, -0.02, 0.1])) };
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
-  return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C };
+  return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C, stage: model.stage };
 }
 
 // ---------- movement ----------

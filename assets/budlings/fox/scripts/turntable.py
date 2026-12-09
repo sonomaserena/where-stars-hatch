@@ -4,6 +4,7 @@
 import bpy, sys, math, mathutils
 argv = sys.argv[sys.argv.index('--') + 1:]
 out, models = argv[0], [a for a in argv[1:] if a.endswith('.glb')]
+PAINT = '--paint' in argv
 heights = [float(x) for x in next((a.split('=')[1] for a in argv if a.startswith('--heights=')), '').split(',') if x] or [1.0] * len(models)
 views = next((a.split('=')[1] for a in argv if a.startswith('--views=')), 'front,threequarter,side,back').split(',')
 res = int(next((a.split('=')[1] for a in argv if a.startswith('--res=')), '420'))
@@ -20,10 +21,17 @@ for i, path in enumerate(models):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=path)
     new = [o for o in bpy.data.objects if o not in before]
-    meshes = [o for o in new if o.type == 'MESH']
+    # (the glTF importer adds a little sphere to draw bones with; it is not part of the model)
+    meshes = [o for o in new if o.type == 'MESH' and not o.name.startswith('Icosphere')]
+    for o in new:
+        if o.type == 'MESH' and o not in meshes: o.hide_render = True
     for m in meshes:
-        if not m.data.vertex_colors and not m.data.color_attributes: pass
-        m.data.materials.clear(); m.data.materials.append(mat)
+        use = mat
+        if PAINT and m.data.color_attributes:   # --paint: the felt colours the game painted in, on the same matte felt
+            use = bpy.data.materials.new('felt'); use.use_nodes = True; nt = use.node_tree; b = nt.nodes['Principled BSDF']
+            ca = nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name = m.data.color_attributes[0].name
+            nt.links.new(ca.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.85
+        m.data.materials.clear(); m.data.materials.append(use)
     bpy.context.view_layer.update()
     pts = [m.matrix_world @ v.co for m in meshes for v in m.data.vertices]
     lo = mathutils.Vector([min(p[k] for p in pts) for k in range(3)]); hi = mathutils.Vector([max(p[k] for p in pts) for k in range(3)])

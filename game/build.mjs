@@ -20,6 +20,9 @@ const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, fi
 const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
   bunny: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
   bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
+// the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
+const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
+  fox: '4ed22eaba549a37a1a216eef766225b53dd683bdf01c16da139c04640da1ab21' } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -82,6 +85,11 @@ for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
   const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
+}
+for (const [family, sha] of Object.entries(BUDLINGS.files)) {
+  const file = 'budling-' + family + '.glb', bytes = readFileSync(BUDLINGS.dir + file), got = sha256(bytes);
+  if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
+  asset('budling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
