@@ -428,3 +428,5 @@ December 9, 2026. Two notes from the founder's test of D-032: the card that appe
 - **Not yet.** A "Go to bed" choice on the tap card late at night, roughly 9 PM to 6 AM, when the little one would trot into the cottage and curl up on its own mat in your bedroom. That needs the bedroom, so it comes with the cottage interior. Astral Bloom also had a collapsible Controls drawer above its toolbar, which this game doesn't need yet.
 
 Published as page version `1796799016-063a`, build `game-f9dc44aecf`. Checks: 93 tests pass; the toolbar, joystick, buttons and tap card were measured clear of each other at 375×667, 390×844 and 667×375; Admire was rendered in portrait and landscape; six browser regressions pass.
+
+**Founder test, December 9, 2026.** The founder played page version `1796799016-063a` on iPhone and confirmed every question: the tap card closes as expected, Admire reads as the little one showing itself off with lines that are true of it, and the bottom bar is easy to use and clear of the other controls. Nothing felt off. D-033 is accepted.

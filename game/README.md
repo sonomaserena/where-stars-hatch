@@ -509,3 +509,7 @@ Questions for the founder:
 1. Tap the little one, then tap anywhere else on the screen. Does the card go away the way you'd expect? Tap it again and choose Admire. Do you see it sit up, turn all the way round for you and look back pleased, and does the line underneath notice something that's really true of it (its ears or frills, its coat, its markings, the little ornament it wears)? Try it four or five times.
 2. The books and the door now live in one bar along the bottom: Our chart, Bond book (with its count), Journal and Go inside. Is everything easy to find and easy to tap with your thumb, and does it stay out of the way of the joystick and the buttons above it?
 3. Anything that felt off: a button that's hard to reach, the camera swinging somewhere odd, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: Admire, the tap card and the pocket toolbar accepted
+
+The founder played page version `1796799016-063a` on iPhone. A tap anywhere else closes the card. Admire shows the little one sitting up, turning all the way round and looking back pleased, and its lines notice things that are really true of it. The bottom bar is easy to find and to tap with a thumb, and it stays clear of the joystick and the buttons above it. Nothing felt off. **D-033 is accepted.**
