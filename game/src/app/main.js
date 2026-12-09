@@ -9,7 +9,7 @@ import { prepareCreature, creaturePose } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
-import { quirkPage } from '../core/quirks.js';
+import { quirkPage, WHERE } from '../core/quirks.js';
 import { rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL, BOND } from '../core/content.js';
@@ -397,7 +397,7 @@ let speech = null, hintCard = null, captionTimer = 0;
 function handleEvents() {
   const evs = game.events.splice(0);
   for (const e of evs) {
-    if (e.type === 'save') { savePending = clock + 0.3; $('bond-btn').hidden = !garden.hatched?.quirks; }
+    if (e.type === 'save') { savePending = clock + 0.3; $('bond-btn').hidden = $('habit-row').hidden = !garden.hatched?.quirks; }
     else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
     else if (e.type === 'say') showSpeech(e);
     else if (e.type === 'caption') { if (e.delay) setTimeout(() => showCaption(e.text), e.delay * 1000); else showCaption(e.text); }
@@ -810,6 +810,15 @@ function bindInput() {
   $('title-btn').onclick = reopen;
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
   $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
+  // for the founder's tests only: the Bond Book's pace takes evenings, so this lets the next habit show now
+  $('habit-row').hidden = !garden.hatched?.quirks;
+  $('habit-btn').onclick = () => {
+    $('menu').hidden = true;
+    const kind = game.act('quirk:test'), name = garden.hatched?.name || 'Your hatchling';
+    const how = { anywhere: 'stop anywhere out in the open for a moment', 'after a cuddle': 'give it a cuddle', 'the frog at dusk': 'stand by the dock at dusk, when the frog is out',
+      'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
+    showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
+  };
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }

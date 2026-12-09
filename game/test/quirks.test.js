@@ -70,6 +70,8 @@ function garden1(quirks) {
   if (quirks) garden.hatched.quirks = quirks;
   g.debug.visit.scene = null;
   Object.assign(g.debug.hatch, { mode: 'follow', asleep: false, stretch: 0 });
+  // a while into the evening, after plenty of time together (the pace has its own test)
+  g.debug.visit.time = PACE.intoEvening + 1; garden.bond.together = 5000;
   return { g, garden, h: g.debug.hatch };
 }
 const run = (g, s, input = {}) => { const ev = []; for (let i = 0; i < s * 30; i++) { g.update(1 / 30, input); ev.push(...g.events.splice(0)); } return ev; };
@@ -127,22 +129,38 @@ test('a habit of one place waits for that place: it goes to the pond’s edge an
   assert.ok(garden.bond.pages.staring);
 });
 import { DOCK, PLACES } from '../src/core/world.js';
-import { FAVOURITE } from '../src/core/game.js';
+import { FAVOURITE, PACE } from '../src/core/game.js';
 const FAV_POND = () => DOCK.at(-2.6, 0.4);
 
-test('two pages an evening at most; the third waits for another evening', () => {
+test('getting to know it takes evenings: one page an evening, never the night it hatched, after time together', () => {
   const { g, garden, h } = garden1([{ kind: 'circles', symbolic: true }, { kind: 'showoff', symbolic: true }, { kind: 'pounce', symbolic: true }]);
-  for (let k = 0; k < 3; k++) {
-    h.w.n = [...g.debug.player.w.n];
-    run(g, 60);
-    if (h.mode === 'quirk') { g.act('quirk'); run(g, 6); }
-  }
+  const stand = (game, s) => { game.debug.hatch.w.n = [...game.debug.player.w.n]; return run(game, s); };
+  stand(g, 30); assert.equal(h.mode, 'quirk'); g.act('quirk'); run(g, 6);
+  stand(g, 200);
+  assert.equal(Object.keys(garden.bond.pages).length, 1, 'one page this evening');
+  assert.equal(garden.bond.pages.circles.together, Math.round(garden.bond.pages.circles.together));
+  // another evening, but not long enough together since that page: nothing yet
+  const evening = (seed, together) => {
+    const g2 = createGame({ garden, now: Date.UTC(2026, 11, 10 + seed, 23), seed });
+    Object.assign(g2.debug.hatch, { mode: 'follow', asleep: false }); g2.debug.visit.scene = null;
+    if (together != null) garden.bond.together = together;
+    return g2;
+  };
+  const last = garden.bond.pages.circles.together;
+  let g2 = evening(1, last + PACE.between - 300);
+  stand(g2, PACE.intoEvening + 60); assert.notEqual(g2.debug.hatch.mode, 'quirk', 'too soon after the last page');
+  // that evening has carried the time on past the mark: now it shows the next one, after a while out
+  g2 = evening(2, last + PACE.between + 10);
+  stand(g2, 60); assert.notEqual(g2.debug.hatch.mode, 'quirk', 'not at the very start of an evening');
+  stand(g2, PACE.intoEvening); assert.equal(g2.debug.hatch.mode, 'quirk'); g2.act('quirk'); run(g2, 6);
   assert.equal(Object.keys(garden.bond.pages).length, 2);
-  const g2 = createGame({ garden, now: Date.UTC(2026, 11, 10, 23), seed: 4 });
-  Object.assign(g2.debug.hatch, { mode: 'follow', asleep: false }); g2.debug.visit.scene = null;
-  g2.debug.hatch.w.n = [...g2.debug.player.w.n];
-  run(g2, 40); assert.equal(g2.debug.hatch.mode, 'quirk'); g2.act('quirk'); run(g2, 5);
-  assert.equal(Object.keys(garden.bond.pages).length, 3);
+  // the night it hatched: never, however long
+  const fresh = garden1([{ kind: 'circles', symbolic: true }]);
+  fresh.g.debug.visit.hatchedTonight = true;
+  stand(fresh.g, 120); assert.notEqual(fresh.h.mode, 'quirk');
+  // the founder's test button lets the next one show now
+  assert.equal(fresh.g.act('quirk:test'), 'circles');
+  stand(fresh.g, 10); assert.equal(fresh.h.mode, 'quirk');
 });
 
 test('every habit plays through to its page', () => {
@@ -155,6 +173,17 @@ test('every habit plays through to its page', () => {
     g.debug.quirk(kind);
     run(g, 12);
     if (h.mode !== 'quirk' || h.q.phase !== 'do') { h.w.n = [...g.debug.player.w.n]; g.debug.quirk(kind); run(g, 2); }
+    // you can see it doing it (founder, December 9: the habits read only in the captions): it holds a
+    // posture of its own, and all but the two still ones keep moving
+    const P = h.pose; assert.ok(Math.abs(P.pitch) + Math.abs(P.roll) + Math.abs(P.ears) + Math.abs(P.tall) > 0.3, kind + ' posture ' + JSON.stringify(P));
+    let moved = 0, prev = null;
+    for (let i = 0; i < 90; i++) {
+      g.update(1 / 30, {}); g.events.length = 0;
+      const F = g.frame.hatchling, cur = [...F.pos, ...F.quat, ...F.scale];
+      if (prev) moved += cur.reduce((m, x, j) => m + Math.abs(x - prev[j]), 0);
+      prev = cur;
+    }
+    if (kind !== 'stillness' && kind !== 'staring') assert.ok(moved > 1, kind + ' moves: ' + moved.toFixed(2));
     g.debug.respond();
     const ev = run(g, 6);
     assert.ok(garden.bond.pages[kind], kind);
@@ -176,6 +205,6 @@ test('the quirks are kept with the hatchling, saved and checked, and the account
   assert.doesNotMatch(m, /Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|1992|1990|Lisbon|Toronto|"lon"|"birth"/);
   // an older save gains an empty Bond Book; a damaged one is caught
   const old = JSON.parse(JSON.stringify(garden)); delete old.bond;
-  assert.deepEqual(migrate(1, old).bond, { pages: {} });
+  assert.deepEqual(migrate(1, old).bond, { pages: {}, together: 0 });
   assert.ok(validate({ ...garden, bond: { pages: { circles: 3 } } }).some(p => /Bond Book/.test(p)));
 });

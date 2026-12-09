@@ -454,3 +454,34 @@ Questions for the founder:
 2. Open the Bond Book from the top of the screen or from the card. Does it feel like a scrapbook of getting to know it? Does the line about where each quirk came from ring true for the two of you? Try See the connection.
 3. You can find two pages an evening, so the third waits for another evening (go in for the night and come back). Does that pace feel right, too slow or too fast?
 4. Anything that felt off: a habit you couldn't see, a button hard to tap, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: quirks and the Bond Book, with two changes asked for
+
+The founder played page version `1796794908-a248` on iPhone and answered:
+
+- When the hatchling does one of its habits, it doesn't seem to do anything physically; the habit shows only in the caption. Responding feels like a warm moment.
+- The Bond Book feels like a scrapbook of getting to know it, the lines about where each quirk came from ring true, and See the connection works.
+- Two pages an evening is too fast. If the Bond Book leads to the next growth phase, players should spend a good deal of time with the little one between phases. The Bond Book, like everything else, may need more pages as the world grows (more residents, more astrology), possibly in a later pass.
+- Nothing else felt off.
+
+**Founder acceptance, December 9, 2026.** The Bond Book's pages, their wording and See the connection are accepted. The habits' visibility and the pace are revised in D-032's revision below.
+
+### Published December 9, 2026: habits you can see, and a slower Bond Book (D-032, revised)
+
+Page version `1796797300-42ef`, build `game-ee9a45a1a4`, `index.html` SHA-256 `ca29305dce8418e16a9cd6d1d8bd0b5ff314dc16c5f182d6eeecbdb47f67b4ba`, 14,724,424 bytes, confirmed on the page after publishing.
+
+- Body language for the hatchling, used by every habit: it leans forward or back, tilts to one side, holds its ears up or flat and stands taller. The hops and circles are bigger.
+- One page an evening, never on the evening it hatches, from two and a half minutes into an evening. The first page needs 10 minutes together and each later page 20 minutes more.
+- For testing, the Garden menu's "Show me a habit now" lets the next habit show at once and says where to find it.
+
+Checks:
+
+- 90 tests pass. The every-habit test now also requires each habit to hold a posture and all but the two still ones to keep moving, and the pace has its own test.
+- Browser renders of the quieter habits with their postures.
+- The opening, Rimi, Look Closer and orchard regressions pass, with no page errors.
+
+Questions for the founder:
+
+1. Open the Garden menu and tap "Show me a habit now". It tells you where to go; go there and wait a moment. Can you see the little one doing its habit now, in its body (leaning, digging, preening, staring, stretching up), without needing the caption? Try it a few times to see different habits.
+2. Without the shortcut, a page now takes its time: one an evening at most, never on the evening it hatches, a couple of minutes into an evening, and only after about ten minutes together for the first page and twenty more for each after that. That's close to an hour over at least four evenings before all three pages are found. Does that feel like the right amount of time with it before it grows, or should it be longer still?
+3. Anything that felt off: a habit you still couldn't see, a button hard to tap, a stutter, a warm phone?

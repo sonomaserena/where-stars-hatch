@@ -390,3 +390,28 @@ Checks: 90 tests pass, ten of them new:
 - the quirks are fixed and kept, the account copy holds no births, and old and damaged saves are handled.
 
 In the browser, each of the ten habits was rendered from first caption to page card, then the Bond Book and its See the connection.
+
+**Founder test, December 9, 2026.** The founder tested page version `1796794908-a248` on iPhone. They accepted the Bond Book: it feels like a scrapbook of getting to know the hatchling, the lines about where each quirk came from ring true, and See the connection works. Responding to a habit feels warm. They asked for two changes. First, the habits showed only in the captions, and the little one didn't seem to do anything physically. Second, two pages an evening was too fast, because the Bond Book leads to the Budling and players should have a good deal of time with the little one between growth phases. They also noted that the Bond Book, like the rest of the game, will grow as more residents and more astrology arrive, perhaps in a later pass.
+
+**Revision, December 9, 2026.**
+
+- **Habits you can see.** The hatchling now has body language: it can lean forward or back from its feet, tilt to one side, hold its ears up or flat, and stand taller. Every habit uses it.
+  - Digging puts its nose right down and scrabbles.
+  - Preening tips its head to one side, eyes shut, smoothing one ear and then the other.
+  - Staring leans out over the water.
+  - Keeping still sits up very straight with its ears pricked toward the float.
+  - The habit at the top of the hill stretches tall and gazes up.
+  - The tail-chase crouches and then wobbles, dizzy.
+  - The zoomies lean into the turn with ears flat.
+  - Showing off ends chin up, standing tall.
+  - The circles are wider and nose-down, and the flop is deeper.
+  - The hops are bigger throughout.
+  - A test now checks that every habit holds a posture of its own and that all but the two still ones keep moving.
+- **A slower pace.**
+  - One page an evening at most, and never on the evening it hatched.
+  - A habit shows only after two and a half minutes out together that evening.
+  - The first page needs ten minutes of time together, counted across evenings. Each later page needs twenty minutes more since the last one.
+  - The three pages, and so the Budling, therefore take at least four evenings and close to an hour with the little one. A habit you walk away from still comes back later the same evening.
+  - The founder's menu has "Show me a habit now", which lets the next habit show at once for testing and says where to find it.
+- **The Bond Book grows with the world.** It will gain pages beyond quirks as residents, encounters and more of the astrology arrive, as the design already plans. That's for later rounds.
+
