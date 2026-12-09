@@ -492,7 +492,7 @@ The founder played page version `1796797300-42ef` on iPhone. The habits now show
 
 ### Published December 9, 2026: Admire, a tap card you can dismiss, and the pocket toolbar (D-033)
 
-Page version `@VERSION@`, build `@BUILD@`, `index.html` SHA-256 `@SHA@`, @BYTES@ bytes, confirmed on the page after publishing.
+Page version `1796799016-063a`, build `game-f9dc44aecf`, `index.html` SHA-256 `bd9f608965c1dbecf31588237100fd85461184540cec4d917cfadb5f612252dd`, 14,728,498 bytes, confirmed on the page after publishing.
 
 - Tapping the little one offers Look closer and Admire. A tap anywhere else closes the card.
 - Admire: the camera comes round in front of it, it sits up, turns slowly all the way round and looks back, beaming. A line notices its coat, markings or ornaments. There are five lines, given in turn.
@@ -502,7 +502,7 @@ Checks:
 
 - 93 tests pass. The three new ones cover Admire's posture, its five different lines (frills, not ears, for an axolotl) and its return to following, Admire being refused in the middle of a habit, and Go inside walking you to the door and ending the evening.
 - In the browser at 375×667, 390×844 and 667×375: the toolbar, joystick, action buttons, captions and tap card measured with no overlaps. An outside tap closes the card. Admire was rendered through its turn in portrait and landscape, and the camera returns afterwards.
-- @REGRESSIONS@
+- The opening, chart question, orchard, tree shake, Rimi and Look Closer regressions pass, with no page errors.
 
 Questions for the founder:
 
