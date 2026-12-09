@@ -516,4 +516,16 @@ The founder played page version `1796799016-063a` on iPhone. A tap anywhere else
 
 ## The private Cloudflare deployment (D-034)
 
-`node build.mjs --host` builds `dist-host/` (page, code and packed assets as separate, content-named files). `wrangler.jsonc` deploys it as static files with `npx wrangler@4.172.1 deploy`, on the founder's account only, with their approval. Before anyone opens it, the workers.dev address must be behind Cloudflare Access (one-time code to the founder's email); preview addresses are off. The garden lives only in the browser's storage there; there is no account copy. Checked locally (not yet on Cloudflare): title ready in under a second, place search, the doll and hatchling match their recorded SHA-256, Save a copy downloads a file, the garden survives a reload, and the opening regression passes with no page errors.
+Live at `https://where-stars-hatch.neptune-archives.workers.dev`, behind a private-link gate. The address alone gives a 404, and the founder has the link with its key. Built from source revision `game-38d093a10b` (hosted page `index.html` SHA-256 begins `6cb282d829287c65`, matching the live page). Cloudflare version `9baef2f0-0852-4d95-abdf-550456de16cc`.
+
+- Build: `node build.mjs --host` writes `dist-host/`: the page, the code and the packed assets as separate, content-named files.
+- Deploy: `CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler@4.172.1 deploy` from `game/`, with the founder's approval. `wrangler.jsonc` serves `dist-host/` through `worker/gate.js`. Version addresses are off.
+- The link's key is the Worker secret `GATE_KEY`. To change it, run `npx wrangler@4.172.1 secret put GATE_KEY` with a new random value of 32 bytes or more, then give the founder the new link. The old link and every old cookie stop working.
+- The garden lives only in the browser's storage there. There is no account copy.
+- Checks on December 9: locally through `wrangler dev`, then against the live address. Without the key, every path returns 404; a wrong key or a forged cookie also returns 404. The key sets the cookie and redirects to a clean address. The page, code and models then load: the title is ready in about a second, place search works, the doll and hatchling match their recorded SHA-256, Save a copy downloads a file, and the garden survives a reload. No page errors.
+
+Questions for the founder:
+
+1. Open your private link on your iPhone. Does the game open, and does it feel as quick to start as the old test page, or quicker? Start a fresh garden and play a little: does everything behave as before?
+2. Close Safari, then come back to the same address later (from your history or a bookmark). Does it open straight into your garden, without asking for anything?
+3. Anything that felt off: a slow load, a missing picture or sound, a stutter, a warm phone?
