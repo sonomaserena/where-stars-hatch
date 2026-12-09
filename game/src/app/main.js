@@ -727,7 +727,7 @@ function writeSave() {
 }
 // the private host can offer the file as a download; ask once, early, and fall back to copying the text
 let downloadsP = null;
-const downloads = () => downloadsP || (downloadsP = (async () => { try { return (await window.claude?.use?.('downloads')) || null; } catch { return null; } })());
+const downloads = () => downloadsP || (downloadsP = (async () => { if (HOST !== 'claude') return null; try { return (await window.claude?.use?.('downloads')) || null; } catch { return null; } })());
 setTimeout(downloads, 0);
 async function exportGarden() {
   writeSave();
@@ -735,6 +735,10 @@ async function exportGarden() {
   try {
     const dl = await Promise.race([downloads(), new Promise(r => setTimeout(() => r(null), 1500))]);
     if (dl) { await dl.save({ filename: name, data: text }); return; }
+    if (HOST !== 'claude') {   // an ordinary browser saves the file itself
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return;
+    }
   } catch { /* fall back to copying the text */ }
   $('export-box').hidden = false; $('export-text').value = text;
 }
@@ -892,7 +896,7 @@ function showResults() {
   const s = R.stats(), f = n => Math.round(n), vis = game.visit;
   const lines = [
     'Where Stars Hatch · first playable slice · two births, the hatching, the dock and the hill',
-    'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID,
+    'Engine: ' + R.name + ' ' + R.version + ' · build ' + BUILD_ID + (HOST === 'claude' ? '' : ' (' + HOST + ')'),
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
     'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),

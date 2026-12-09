@@ -2,19 +2,14 @@
 // Here it is unpacked, checked against the recorded file's SHA-256, and readied for the game.
 
 export async function readDoll(id) {
-  const el = await window.__arrived(id);    // the page may still be arriving
-  const shuffled = await window.__unpack(id);
-  // undo the byte-plane shuffle build.mjs applied before compressing
-  const m = Math.floor(shuffled.length / 4), out = new Uint8Array(shuffled.length);
-  for (let k = 0; k < 4; k++) { const plane = shuffled.subarray(k * m, (k + 1) * m); for (let i = 0; i < m; i++) out[i * 4 + k] = plane[i]; }
-  out.set(shuffled.subarray(m * 4), m * 4);
+  const { bytes: out, meta } = await window.__asset(id);   // waits for the page, or fetches the file
   let check = 'not checked';
   try {
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', out));
     const hex = [...digest].map(b => b.toString(16).padStart(2, '0')).join('');
-    check = hex === el.dataset.sha256 ? 'matches the recorded file' : 'DOES NOT MATCH (' + hex.slice(0, 12) + ')';
+    check = hex === meta.sha256 ? 'matches the recorded file' : 'DOES NOT MATCH (' + hex.slice(0, 12) + ')';
   } catch { check = 'could not be checked in this browser'; }
-  return { bytes: out, check, total: out.length, name: el.dataset.name };
+  return { bytes: out, check, total: out.length, name: meta.name };
 }
 
 // The Walk clip carries the doll forward by itself; the game moves the doll in code, so the clip's

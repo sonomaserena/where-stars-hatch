@@ -1,5 +1,8 @@
-// Builds the game into ONE self-contained page, dist/index.html, for the private test page: on iPhone the
-// private host cannot serve a page's separate files, so the game code and the doll travel inside it.
+// Builds the game two ways (D-034). By default, into ONE self-contained page, dist/index.html, for the private
+// test page: on iPhone the private host cannot serve a page's separate files, so the game code and the doll
+// travel inside it. With --host, into dist-host/ for the private Cloudflare deployment: the same page, with the
+// code and each packed asset as its own file (named by its content, so a new build never serves a stale one),
+// and no page-size ceiling.
 // The doll comes from assets/doll and must match its recorded SHA-256. Code and doll are gzip-compressed
 // and base85-encoded (an alphabet with no '<', so the text can never close its script element); the
 // doll's bytes are split into byte planes before gzip, which compresses its geometry better.
@@ -17,7 +20,9 @@ const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, fi
 const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
   bunny: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
   bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
-const LIMIT = 16 * 1024 * 1024; // the host's page limit
+const LIMIT = 16 * 1024 * 1024; // the private test page's limit
+const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
+const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 export const B85 = [...Array(94)].map((_, i) => String.fromCharCode(33 + i)).filter(c => !'<>&"\'`\\'.includes(c)).slice(0, 85).join('');
 function b85(bytes) {
@@ -41,29 +46,48 @@ const digest = createHash('sha256');
 for (const f of sources) digest.update(f + '\0').update(readFileSync(f));
 const id = 'game-' + digest.digest('hex').slice(0, 10);
 
-rmSync('dist', { recursive: true, force: true });
-mkdirSync('dist', { recursive: true });
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT + '/a', { recursive: true });
+const manifest = { assets: {} };
 const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
-  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id) } });
-const code = pack(Buffer.from(r.outputFiles[0].contents));
-const codeBlock = `<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>` + end('code-game');
+  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude') } });
+const codeBytes = Buffer.from(r.outputFiles[0].contents);
+// each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
+function asset(key, bytes, meta, shuffled) {
+  const z = gzipSync(shuffled ? shuffle(bytes) : bytes, { level: 9 });
+  if (HOSTED) {
+    if (z.length > FILE_LIMIT) throw new Error(key + ' is over the 25 MiB file limit: ' + z.length);
+    const url = 'a/' + key + '.' + sha256(z).slice(0, 12) + '.gz.bin';
+    writeFileSync(OUT + '/' + url, z);
+    manifest.assets[key] = { url, gz: z.length, shuffled: shuffled ? 1 : 0, ...meta };
+    return;
+  }
+  const attrs = Object.entries(meta).map(([k, v]) => ` data-${k}="${v}"`).join('');
+  blocks.push(`<script type="text/plain" id="${key}"${attrs}${shuffled ? ' data-shuffled="1"' : ''} data-gz="${z.length}">${b85(z)}</script>` + end(key));
+}
+let codeBlock;
+if (HOSTED) {
+  manifest.code = 'game.' + sha256(codeBytes).slice(0, 12) + '.js';
+  writeFileSync(OUT + '/' + manifest.code, codeBytes);
+} else {
+  const code = pack(codeBytes);
+  codeBlock = `<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>` + end('code-game');
+}
 const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
-const doll = pack(shuffle(glb));
-blocks.push(`<script type="text/plain" id="doll" data-name="${DOLL.file}" data-bytes="${glb.length}" data-sha256="${sum}" data-gz="${doll.length}">${doll.text}</script>` + end('doll'));
+asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, true);
 for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
   const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
-  const z = pack(shuffle(bytes));
-  blocks.push(`<script type="text/plain" id="hatchling-${family}" data-name="${file}" data-bytes="${bytes.length}" data-sha256="${got}" data-gz="${z.length}">${z.text}</script>` + end('hatchling-' + family));
+  asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
-const places = pack(placesBytes);
-blocks.push(`<script type="text/plain" id="places" data-sha256="${placesMeta.sha256}" data-count="${placesMeta.places}" data-gz="${places.length}">${places.text}</script>` + end('places'));
+asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
+if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.stringify(manifest)}</script>`;
 const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
-if (Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
-writeFileSync('dist/index.html', page);
-console.log(id, 'doll ' + sum.slice(0, 12), 'code ' + r.outputFiles[0].contents.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');
+if (!HOSTED && Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
+writeFileSync(OUT + '/index.html', page);
+console.log(id, HOSTED ? 'hosted' : 'single page', 'doll ' + sum.slice(0, 12), 'code ' + codeBytes.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');

@@ -347,7 +347,8 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 <!--CODE-->
 <script>
 {
-  // Everything travels inside this page (the private host can't serve separate files to iPhones).
+  // On the private test page everything travels inside this page (that host can't serve separate files to
+  // iPhones); the hosted build (D-034) puts a manifest here instead and fetches each file.
   // The packed blocks are base85 text, 5 characters per 4 bytes; build.mjs writes the alphabet in here.
   // The game's code comes first and starts at once, so the title shows while the larger blocks (the
   // doll, the bunny, the list of birthplaces) are still arriving; each block is followed by a small
@@ -368,18 +369,40 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     if (check()) return;
     const t = setInterval(() => { if (check()) clearInterval(t); }, 40);
   });
-  window.__arrived = arrived;
-  window.__unpack = async id => {
-    const el = await arrived(id);
-    const packed = fromBase85(el.textContent.trim(), +el.dataset.gz);
-    return new Uint8Array(await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  // one way to read every asset, wherever it travels: inside this page (the private test page) or as its
+  // own file beside it (the hosted build, D-034). Gives the bytes as they were before packing.
+  const manifestEl = document.getElementById('manifest'), manifest = manifestEl && JSON.parse(manifestEl.textContent);
+  const gunzip = async bytes => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const unshuffle = s => {   // undo the byte-plane shuffle build.mjs applies to models before compressing
+    const m = Math.floor(s.length / 4), out = new Uint8Array(s.length);
+    for (let k = 0; k < 4; k++) { const plane = s.subarray(k * m, (k + 1) * m); for (let i = 0; i < m; i++) out[i * 4 + k] = plane[i]; }
+    out.set(s.subarray(m * 4), m * 4);
+    return out;
+  };
+  window.__asset = async id => {
+    let meta, gz;
+    if (manifest) {
+      meta = manifest.assets[id];
+      if (!meta) throw new Error(id + ' is missing from this build');
+      const r = await fetch(meta.url);
+      if (!r.ok) throw new Error(id + ' could not be fetched (' + r.status + ')');
+      gz = new Uint8Array(await r.arrayBuffer());
+    } else {
+      const el = await arrived(id);
+      meta = { ...el.dataset };
+      gz = fromBase85(el.textContent.trim(), +el.dataset.gz);
+    }
+    const bytes = await gunzip(gz);
+    return { bytes: +meta.shuffled ? unshuffle(bytes) : bytes, meta };
   };
   const fail = text => { const e = document.getElementById('error'); e.hidden = false; e.textContent = text; document.getElementById('loading-text').textContent = 'This did not start: ' + text; };
   addEventListener('error', e => { if (!window.__wshRunning) fail(String(e.message || e.error)); });
   // the game code is unpacked and started as a module
   (async () => {
     try {
-      const code = new TextDecoder().decode(await window.__unpack('code-game'));
+      if (manifest) { await import(new URL(manifest.code, location.href).href); return; }
+      const el = await arrived('code-game');
+      const code = new TextDecoder().decode(await gunzip(fromBase85(el.textContent.trim(), +el.dataset.gz)));
       try { await import(URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))); }
       catch (e) { const s = document.createElement('script'); s.type = 'module'; s.textContent = code; document.head.append(s); }
     } catch (e) { fail('Could not unpack the game: ' + e.message); }

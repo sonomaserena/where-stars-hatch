@@ -430,3 +430,13 @@ December 9, 2026. Two notes from the founder's test of D-032: the card that appe
 Published as page version `1796799016-063a`, build `game-f9dc44aecf`. Checks: 93 tests pass; the toolbar, joystick, buttons and tap card were measured clear of each other at 375×667, 390×844 and 667×375; Admire was rendered in portrait and landscape; six browser regressions pass.
 
 **Founder test, December 9, 2026.** The founder played page version `1796799016-063a` on iPhone and confirmed every question: the tap card closes as expected, Admire reads as the little one showing itself off with lines that are true of it, and the bottom bar is easy to use and clear of the other controls. Nothing felt off. D-033 is accepted.
+
+## D-034 · A private Cloudflare home for the game
+
+December 9, 2026. The next growth stage, the Budling, needs four new models, and the private test page carries everything inside one file with a 16 MiB ceiling; it is at 14.7 MB. The founder agreed to move the game to their existing free Cloudflare account, where Astral Bloom was hosted, and said they're happy to start a fresh garden there, so nothing needs carrying over.
+
+- **Two builds from one source.** `npm run build` still makes the single page for the private test page. `node build.mjs --host` makes `dist-host/`: a 40 KB page, the game code as its own file, and each packed model and the birthplace list as its own file, named by its contents so a new build never serves a stale copy. Only the hatched family's model is fetched. There's no page ceiling, and Cloudflare's limit is 25 MiB per file; the largest, the doll, is 7.1 MB packed.
+- **Static files only.** No server code and no database. Births and the garden stay in the phone's own storage, as they do now. The hosted build skips the private page's account copy without waiting for it, and Save a copy downloads an ordinary file. Keeping a garden on Cloudflare's side would be a separate privacy decision.
+- **Private.** The address is a workers.dev one, locked behind Cloudflare Access, which emails a one-time code to the founder before the page opens. Preview addresses are turned off, so no unlocked copy exists. Access is free at this size, and nothing is spent.
+- **The test page stays** until the Cloudflare version is confirmed on the founder's iPhone.
+- **Deploying** needs the founder's go-ahead at the moment of deployment, a Cloudflare API token entered through the secure credential form, and Access switched on once in the dashboard. Nothing has been deployed.

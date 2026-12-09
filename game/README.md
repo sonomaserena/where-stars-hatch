@@ -513,3 +513,7 @@ Questions for the founder:
 ### Founder test, December 9, 2026: Admire, the tap card and the pocket toolbar accepted
 
 The founder played page version `1796799016-063a` on iPhone. A tap anywhere else closes the card. Admire shows the little one sitting up, turning all the way round and looking back pleased, and its lines notice things that are really true of it. The bottom bar is easy to find and to tap with a thumb, and it stays clear of the joystick and the buttons above it. Nothing felt off. **D-033 is accepted.**
+
+## The private Cloudflare deployment (D-034)
+
+`node build.mjs --host` builds `dist-host/` (page, code and packed assets as separate, content-named files). `wrangler.jsonc` deploys it as static files with `npx wrangler@4.172.1 deploy`, on the founder's account only, with their approval. Before anyone opens it, the workers.dev address must be behind Cloudflare Access (one-time code to the founder's email); preview addresses are off. The garden lives only in the browser's storage there; there is no account copy. Checked locally (not yet on Cloudflare): title ready in under a second, place search, the doll and hatchling match their recorded SHA-256, Save a copy downloads a file, the garden survives a reload, and the opening regression passes with no page errors.

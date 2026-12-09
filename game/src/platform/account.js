@@ -3,6 +3,8 @@
 // page's owner. Resolves { backend, why }: backend is { get, set } over that document, or null with the
 // reason it isn't available (outside the host, signed out, or the host didn't answer).
 export async function accountBackend(wait = 6000) {
+  // the hosted build (D-034) keeps the garden on this device only: no account copy, and no waiting for one
+  if (HOST !== 'claude') return { backend: null, why: 'kept on this device only' };
   const until = Date.now() + wait;
   const left = () => Math.max(0, until - Date.now());
   const race = p => Promise.race([p, new Promise(r => setTimeout(() => r(undefined), left()))]);
