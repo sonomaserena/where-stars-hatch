@@ -68,6 +68,7 @@ export function validate(d) {
   if (d.charts !== undefined && !(isObj(d.charts) && isObj(d.charts.a) && isObj(d.charts.b))) p.push('the charts are damaged');
   if (d.hatched !== undefined && !(isObj(d.hatched) && typeof d.hatched.name === 'string')) p.push('the hatchling record is damaged');
   else if (d.hatched?.profile !== undefined && !(isObj(d.hatched.profile) && Number.isInteger(d.hatched.profile.v) && Array.isArray(d.hatched.profile.coat))) p.push('the hatchling’s profile is damaged');
+  if (d.hatched?.stage !== undefined && !['hatchling', 'budling', 'bloom'].includes(d.hatched.stage)) p.push('the hatchling’s stage is damaged');
   if (d.hatched?.quirks !== undefined && !(Array.isArray(d.hatched.quirks) && d.hatched.quirks.every(q => isObj(q) && typeof q.kind === 'string'))) p.push('the hatchling’s quirks are damaged');
   if (d.bond !== undefined && !(isObj(d.bond) && isObj(d.bond.pages) && Object.values(d.bond.pages).every(e => isObj(e) && typeof e.foundAt === 'string'))) p.push('the Bond Book is damaged');
   return p;

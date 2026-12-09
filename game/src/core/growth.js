@@ -2,7 +2,7 @@
 // the player home to its cushion by the cottage door and is tucked in, and it wakes a budling, the next
 // morning or on the next visit. Its stage, the dates and the doorframe's pencil marks are kept with the
 // garden. Growth is never lost and never goes back. Engine-free.
-import { v, tangent } from './math.js';
+import { v, tangent, rotate } from './math.js';
 import { RADIUS, DOCK, COTTAGE_FRAME, dist } from './world.js';
 import { place } from './mesh.js';
 
@@ -51,10 +51,14 @@ export function grow(H, iso) {
 }
 
 // ---------- the way home ----------
-// Round the pond: the cottage side first (W), then the gap between the water and the bench, the jetty's
-// land end, the east shore, the far side, the west shore. Dock coordinates, metres.
+// Round the pond: its cottage side first (W), the gap between the water and the bench, the jetty's land
+// end, the east shore, then round the far side at a little distance, clear of the reeds and the rock.
 const POND = DOCK.pond.centre;
-const RING = [[-2.9, 0.3], [-0.7, 0.72], [0.95, 0.95], [2.5, 0.8], [3.15, -1.9], [0, -5.1], [-3.15, -1.9]].map(([x, z]) => DOCK.at(x, z));
+const far = (deg, m) => {
+  const a = deg * Math.PI / 180, d = v.norm(v.add(v.mul(tangent(DOCK.frame.r, POND), Math.cos(a)), v.mul(tangent(DOCK.frame.f, POND), Math.sin(a))));
+  return v.norm(rotate(POND, v.norm(v.cross(POND, d)), m / RADIUS));
+};
+const RING = [DOCK.at(-2.9, 0.3), DOCK.at(-0.7, 0.7), DOCK.at(0.95, 0.78), DOCK.at(2.6, 0.5), far(-20, 3.3), far(-60, 3.5), far(-100, 3.5), far(-140, 3.7), far(-180, 3.3)];
 const NEAR_POND = 5.6, CLEAR = 2.6;
 // how close the short way from p to q comes to c, in metres
 export function passes(p, q, c) {
@@ -76,9 +80,10 @@ export function homeRoute(from, { onJetty = false } = {}) {
   const route = [];
   let at = from;
   const home = fr.u;
-  if (dist(from, POND) < NEAR_POND || onJetty || (dist(from, home) > COTTAGE_RING + 1 && passes(from, home, POND) < CLEAR + 1)) {
+  const entry = ringPoint(angleAt(from), COTTAGE_RING);   // where the straight way meets the ring round the cottage
+  if (dist(from, POND) < NEAR_POND || onJetty || (dist(from, home) > COTTAGE_RING + 1 && passes(from, entry, POND) < CLEAR + 1)) {
     // join the ring round the pond at the nearest point that can be reached without crossing the water
-    let i = onJetty ? 2 : -1, best = Infinity;
+    let i = onJetty ? 2 : -1, best = Infinity;   // (2: the jetty's land end)
     if (i < 0) RING.forEach((p, k) => { const d = dist(from, p); if (d < best && passes(from, p, POND) >= CLEAR - 0.35) { best = d; i = k; } });
     if (i < 0) i = RING.reduce((m, p, k) => (dist(from, p) < dist(from, RING[m]) ? k : m), 0);
     // and go round it the shorter way to its cottage side
@@ -96,8 +101,8 @@ export function homeRoute(from, { onJetty = false } = {}) {
   const steps = Math.floor(Math.abs(turn) / STEP);
   for (let k = 1; k <= steps; k++) route.push(ringPoint(a + Math.sign(turn) * STEP * k, COTTAGE_RING));
   route.push(APPROACH);
-  // drop any waypoint already behind us (the first one, if we're past it)
-  while (route.length > 1 && dist(from, route[1]) < dist(route[0], route[1]) && dist(from, route[0]) < 1.2) route.shift();
+  // drop any waypoint already behind us (the first one, if we're past it; off the jetty only by its land end)
+  while (!onJetty && route.length > 1 && dist(from, route[1]) < dist(route[0], route[1]) && dist(from, route[0]) < 1.2) route.shift();
   return route;
 }
 
