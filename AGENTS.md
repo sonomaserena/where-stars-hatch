@@ -44,6 +44,10 @@ The current game design lives in [design/](design/README.md).
 - Commit project masters and working files, including Meshy-derived meshes, blends and GLBs, to this private repository so every session can reach them (D-010). Files over 100 MB need a separate plan. Record dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
 - Keep shared guidance in this file and substantive project state in the repository, including character masters and game files. Preserve existing evidence and masters.
 
+### Hybrid asset production
+
+- For companion, resident, wardrobe, architectural, vegetation, furniture and prop assignments, consult the [game-wide Meshy–Blender asset production plan](research/hybrid-asset-production-plan.md). It is a proposed, milestone-driven workflow: select the simplest suitable method per asset, verify actual capabilities, preserve editable masters and existing acceptances, and obtain founder authorization before credit-consuming generation or restricted external transfers. Do not interrupt existing assignments or treat the proposed pilots as authorized production.
+
 ### Blender-specific safeguards
 
 - For separately authorized Blender assignments, preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.
