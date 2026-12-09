@@ -422,3 +422,14 @@ Questions for the founder:
 2. Drag to turn it all the way round, then try Face, Full and Back, and a pinch. Does it turn and zoom the way you expect, and does anything look wrong from any side?
 3. Under Growing up, do the Budling and Bloom outlines look like your family's own line? Try a See the connection and the Name and pronouns box too.
 4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: Look Closer as a stage accepted
+
+The founder played page version `1796792406-eb2d` on iPhone and accepted it, answering each question:
+
+- It feels like the stage they wanted: the little one on its rug, the evening paused behind it, its field notes beside it.
+- It turns and zooms the way they wanted, and nothing looks wrong from any side.
+- The Budling and Bloom outlines look like their family's own line, and See the connection and the Name and pronouns box work.
+- Nothing felt off.
+
+**Founder acceptance, December 9, 2026.** D-031 is accepted on iPhone.

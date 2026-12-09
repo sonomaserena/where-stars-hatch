@@ -364,3 +364,5 @@ December 9, 2026. The founder asked for Look Closer to work like a character cre
 - **Not yet:** quirks (next round), and a Budling or Bloom to see on the stage.
 
 Checks: 80 tests pass, three of them new: every family has its own three outlines, they grow by the targets with wings only at Bloom, and the rug is checked. Headless renders cover all four families from the front, turned, from behind and at face distance, in portrait and landscape. A run-through checked that the evening pauses, See the connection opens Our chart on the right Venus above the page, rename, reset, Escape and close all work, and the evening resumes. The browser regressions pass. The in-world "closer" camera that the last version of Look Closer used is gone.
+
+**Founder acceptance, December 9, 2026.** The founder tested page version `1796792406-eb2d` on iPhone and accepted D-031: the stage, rug, pause and field notes are what they wanted; it turns and zooms as expected and looks right from every side; the growth outlines follow their family's own line; See the connection and Name and pronouns work; and nothing felt off.
