@@ -400,3 +400,25 @@ The founder played page version `1796790776-488f` on iPhone and accepted it, ans
 **Founder acceptance, December 9, 2026.** D-030 is accepted on iPhone.
 
 Founder note for the next round: Look Closer should be a viewer rather than a live-game moment, like a character creator or a creature index. The hatchling should sit on its own stage where you can zoom in and turn it to see every side, beside a field-notebook page. Astral Bloom's Look Closer is the reference. Its one fault was showing the axolotl line's growth silhouettes for every species; each family's silhouettes should be its own.
+
+### Published December 9, 2026: Look Closer becomes a stage (D-031)
+
+Page version `1796792406-eb2d`, build `game-fcd9df1bc1`, `index.html` SHA-256 `c9eca519eff7b622510a49ecd6540dfc62c62a36d4c950ff697a30596f19e6ee`, 14,712,143 bytes, confirmed on the page after publishing.
+
+- Look Closer pauses the evening and shows the hatchling on a felt rug in a pool of light. Drag to turn it, pinch or use Face, Full and Back to zoom, and tap for a wiggle.
+- Field notes beside it: every trait with See the connection, what it's doing right now, its family's own Hatchling, Budling and Bloom silhouettes, and name and pronouns.
+- Press and hold on the hatchling opens it too.
+
+Checks:
+
+- 80 tests pass.
+- Headless renders of all four families on the stage, in portrait and landscape.
+- A run-through of pause, See the connection, rename, reset, Escape and close.
+- The browser regressions pass, with no page errors.
+
+Questions for the founder:
+
+1. Pet your hatchling and tap Look closer (or press and hold on it). Does it feel like the stage you wanted: the little one on its rug, the evening paused behind it, its field notes beside it?
+2. Drag to turn it all the way round, then try Face, Full and Back, and a pinch. Does it turn and zoom the way you expect, and does anything look wrong from any side?
+3. Under Growing up, do the Budling and Bloom outlines look like your family's own line? Try a See the connection and the Name and pronouns box too.
+4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
