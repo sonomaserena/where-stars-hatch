@@ -116,6 +116,23 @@ test('the fox budling: its recorded file, the hatchling\'s face lifted with its 
   for (let i = 0; i < acc.count; i++) { const o = bv.byteOffset + i * 4; colours.add(g.bin[o] + ',' + g.bin[o + 1] + ',' + g.bin[o + 2]); }
   assert.ok(colours.size > spec.zones.length);
   assert.deepEqual(spec.zones.map(z => z.color), ['belly', 'tip', 'muzzle', 'inner', 'nose', 'paw']);
+  // its brush, the hatchling's tail grown: the point is cream like the hatchling's tip, and nothing behind the
+  // rump follows the head, though the brush rises as high as the neck
+  const view = (a, n, T) => { const A = g.json.accessors[a], v = g.json.bufferViews[A.bufferView], o = g.bin.byteOffset + (v.byteOffset || 0) + (A.byteOffset || 0);
+    return new T(g.bin.buffer.slice(o, o + A.count * n * T.BYTES_PER_ELEMENT)); };
+  const P = view(prim.attributes.POSITION, 3, Float32Array), Jn = view(prim.attributes.JOINTS_0, 4, Uint16Array), Wn = view(prim.attributes.WEIGHTS_0, 4, Float32Array);
+  const headJoint = g.json.skins[0].joints.findIndex(i => g.json.nodes[i].name === spec.bones.head);
+  let point = -1, behind = 0;
+  for (let i = 0; i < acc.count; i++) {
+    if (P[i * 3 + 2] < -0.9 && (point < 0 || P[i * 3 + 1] > P[point * 3 + 1])) point = i;
+    if (P[i * 3 + 2] < -0.62) { behind++; for (let k = 0; k < 4; k++) if (Jn[i * 4 + k] === headJoint) assert.ok(Wn[i * 4 + k] < 1e-6, 'the head moves the brush at ' + i); }
+  }
+  assert.ok(behind > 500 && P[point * 3 + 1] > 1.0, 'the brush rises to ' + P[point * 3 + 1]);
+  const tipRGB = [0, 1, 2].map(k => g.bin[bv.byteOffset + point * 4 + k]), baseRGB = [0, 1, 2].map(k => g.bin[bv.byteOffset + 0 * 4 + k]);
+  assert.ok(tipRGB.reduce((s, x) => s + x, 0) > 600, 'the tip is ' + tipRGB + ' (the base ' + baseRGB + ')');
+  // and a curl tips it over the back more gently than a hatchling's lying tail
+  const curled = creaturePose(spec.bones, { t: 0, tail: 'curl', reduced: true }), hatchCurl = creaturePose(FAMILIES.fox.bones, { t: 0, tail: 'curl', reduced: true });
+  assert.ok(Math.abs(curled.turns.tail3[0] - hatchCurl.turns[FAMILIES.fox.bones.tail[2]][0] * spec.bones.curl) < 1e-9 && spec.bones.curl < 1);
   // the buds on its upper back, either side of the spine and behind it, below the head's own felt
   const [A, B] = prep.buds.map(d => world(d.p, g, spec.bones.chest));
   assert.ok(A[0] > 0.1 && B[0] < -0.1 && A[2] < 0 && B[2] < 0 && A[1] > 0.6 && A[1] < spec.lift[1] - 0.2, 'buds at ' + A.map(x => x.toFixed(2)));

@@ -108,17 +108,17 @@ function budlingOf(family, { lift, head, body, ...rest }) {
 }
 export const BUDLINGS = {
   fox: budlingOf('fox', { // CH-34: the hatchling's head on a grown body, with a cream ruff, a cream-capped tail and cocoa paws
-    file: 'budling-fox.glb', sha256: '4ed22eaba549a37a1a216eef766225b53dd683bdf01c16da139c04640da1ab21',
-    height: 0.775, bounds: { floor: 0.0006, top: 2.1535 }, lift: [0, 1.12, -0.0096],
+    file: 'budling-fox.glb', sha256: '062ff7da0f14d96648053c3e3172b785bf7f2c6c1940091cfec20b0c18b45d14',
+    height: 0.775, bounds: { floor: 0.0007, top: 2.1546 }, lift: [0, 1.12, -0.0096],
     coat: { paw: '#6f4636' }, tint: {},
     head: ['muzzle', 'inner', 'nose'],
     body: [   // (the last one goes on after the head's own felt)
       { color: 'belly', amount: 0.93, mask: [['z', 0.24, 0.4], ['y', 0.44, 0.56], ['-y', -0.98, -0.88], ['x', -0.42, -0.28], ['-x', -0.42, -0.28]] },
-      { color: 'tip', amount: 0.95, mask: [['-z', 0.52, 0.66], ['y', 0.5, 0.7]] },
+      { color: 'tip', amount: 0.95, mask: [['ell', 1.0, 0.86, [0, 1.0, -1.35], [0.5, 0.5, 0.45]]] },   // the end of the brush
       { color: 'paw', amount: 0.9, mask: [['-y', -0.2, -0.11], ['z', 0.05, 0.2]] },
     ],
     bud: [0.26, 0.8, -0.3],
-    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
+    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
   }),
 };
 // the model drawn for a family at a stage: its own, or the hatchling standing in for one not yet made
@@ -403,7 +403,7 @@ export function creaturePose(bones, s) {
   const turns = {};
   const br = Math.sin(t * (sleep ? 1.3 : 2.1)) * (still ? 0.008 : sleep ? 0.03 : 0.02);
   turns[bones.head] = [sleep ? 0.22 : 0, still ? 0 : Math.sin(t * 0.7) * 0.06 + Math.sin(t * 14) * 0.14 * wig, still ? 0 : Math.sin(t * 0.9) * 0.05 + Math.sin(t * 11) * 0.1 * wig];
-  const curl = s.tail === 'curl' ? 0.32 : 0, swing = s.tail === 'sweep' ? 1.7 : 1;
+  const curl = s.tail === 'curl' ? 0.32 * (bones.curl ?? 1) : 0, swing = s.tail === 'sweep' ? 1.7 : 1;   // (bones.curl: less, for a tail that already rises)
   bones.tail.forEach((b, i) => { turns[b] = [(i < 4 ? curl * (i + 1) * 0.5 : 0) + (sleep ? 0.05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2) * swing, 0]; });
   const sway = [...bones.sway.left.map(b => [b, -1, 0]), ...bones.sway.right.map(b => [b, 1, 1])];
   sway.forEach(([b, side, k], i) => { turns[b] = [0, 0, side * ((sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35)]; });

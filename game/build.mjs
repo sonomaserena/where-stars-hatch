@@ -22,7 +22,7 @@ const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).path
   bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
-  fox: '4ed22eaba549a37a1a216eef766225b53dd683bdf01c16da139c04640da1ab21' } };
+  fox: '062ff7da0f14d96648053c3e3172b785bf7f2c6c1940091cfec20b0c18b45d14' } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';

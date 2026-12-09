@@ -1,11 +1,13 @@
 # The Fox Budling (CH-34), built in Blender: the fox hatchling's own head, so its face cannot drift, on a
 # grown body.
 #
-#   blender -b --factory-startup -P build_budling.py -- <hatchling-fox.glb> <meshy body.glb> <out dir> [--body=soft]
+#   blender -b --factory-startup -P build_budling.py -- <hatchling-fox.glb> <meshy body.glb> <out dir> [--body=soft] [--tail=draft]
 #
 # The grown body is the Meshy draft (task 01a25a05, made from the four CH-34 views) cut away below the neck,
 # with the wing buds it fused to the shoulders taken off: the game grows its own buds in each person's colour.
-# --body=soft builds the body from soft shapes instead (the comparison kept in the pilot record).
+# The draft's tail is a round puff, so it goes too, and a fox's brush is laid in its place: the hatchling's
+# brush, grown into CH-34's plume. --tail=draft keeps the puff; --body=soft builds the whole body from soft
+# shapes instead (both are comparisons kept in the pilot record).
 #
 # Writes budling-fox.blend (the editable master: the head, the body, the fused felt and the rig),
 # budling-fox.glb (the runtime model, in the hatchlings' own form: one skinned mesh, joints with no turn of
@@ -21,6 +23,7 @@ argv = sys.argv[sys.argv.index('--') + 1:]
 opts = [a for a in argv if a.startswith('--')]; argv = [a for a in argv if not a.startswith('--')]
 SRC, BODY_SRC, OUT = argv
 SOFT = '--body=soft' in opts
+BRUSH = not SOFT and '--tail=draft' not in opts
 os.makedirs(OUT, exist_ok=True)
 B = lambda x, y, z: Vector((x, -z, y))           # game -> Blender
 G = lambda p: (p[0], p[2], -p[1])                # Blender -> game
@@ -115,6 +118,8 @@ if not SOFT:
     SMOOTH = 48                                                   # passes of smoothing the body's weights
     DOME_FROM, DOME = 0.6, ((0, 0.6, 0.18), (0.6, 0.36, 0.68))   # from this height up, the body keeps inside this egg
     TAIL_Z = -0.44                                                # (behind this, the tail)
+    TAIL_W = TAIL_Z                                               # (and behind this, the tail bones take the felt)
+    TAIL_CUT = -0.47                                              # (and behind this, the draft's puff, when the brush replaces it)
     BUD, BUD_R = (0.48, 0.78, -0.08), (0.24, 0.2, 0.28)      # the draft's own buds, on its shoulder blades
     SHOULDER = ((0.2, 0.7, 0.02), (0.24, 0.2, 0.3))               # and the smooth shoulder laid back under each
     bpy.ops.import_scene.gltf(filepath=BODY_SRC)
@@ -147,6 +152,8 @@ if not SOFT:
     block = shape((0, (lo + hi) / 2, (TAIL_Z + 2) / 2), (2, (hi - lo) / 2, (2 - TAIL_Z) / 2), False)
     cut(block, shape(*DOME, True))
     for c, r in BUDS: cut(block, shape(c, r, True), 'UNION')   # (one cut through the body: the draft takes it better)
+    if BRUSH:   # and everything behind the rump, which is the puff
+        cut(block, shape((0, 1.0, (TAIL_CUT - 3) / 2), (2, 2.5, (TAIL_CUT + 3) / 2), False), 'UNION')
     cut(body, block)
     for sd in (1, -1):
         o = shape((sd * SHOULDER[0][0], SHOULDER[0][1], SHOULDER[0][2]), SHOULDER[1], True); o.name = 'Shoulder'
@@ -155,6 +162,30 @@ if not SOFT:
     for o in [o for o in bpy.data.objects if o not in (head, body) and not o.name.startswith('Shoulder')]: bpy.data.objects.remove(o)
     SHAPES = {'body': 'meshy 01a25a05', 'scale': S_BODY, 'dome_from': DOME_FROM, 'dome': DOME, 'buds_removed': BUDS, 'shoulders': SHOULDER}
     TAIL = [(0, 0.22, -0.4), (0, 0.24, -0.76), (0, 0.5, -0.9), (0, 0.8, -0.7)]
+    if BRUSH:
+        # The brush: a plume that rests on the floor behind the rump, swells, and lifts to a point, as in CH-34's
+        # side view. Soft balls along its line, then the felt's grain pressed into it, so it is the same cloth.
+        # (a broad root, as wide as the haunches it leaves, so the cut never shows; then balls, tapering to a point)
+        BRUSH_BALLS = [((0, 0.39, -0.52), (0.42, 0.34, 0.22)), ((0, 0.43, -0.74), 0.34), ((0, 0.5, -0.94), 0.36),
+                       ((0, 0.68, -1.08), 0.32), ((0, 0.87, -1.17), 0.24), ((0, 1.02, -1.21), 0.15), ((0, 1.12, -1.22), 0.07)]
+        tb = bpy.data.metaballs.new('brush'); tb.resolution = 0.008; tb.render_resolution = 0.008; tb.threshold = 0.6
+        to = bpy.data.objects.new('Tail (brush)', tb); sc.collection.objects.link(to)
+        for c, r in BRUSH_BALLS:
+            if isinstance(r, tuple):
+                e = tb.elements.new(type='ELLIPSOID'); e.radius = 1 / 0.575; e.size_x, e.size_y, e.size_z = r[0], r[2], r[1]
+            else:
+                e = tb.elements.new(type='BALL'); e.radius = r / 0.575
+            e.co = B(*c); e.stiffness = 2.0
+        for o in bpy.context.selected_objects: o.select_set(False)
+        bpy.context.view_layer.objects.active = to; to.select_set(True)
+        bpy.ops.object.convert(target='MESH'); to = bpy.context.view_layer.objects.active; to.name = 'Tail (brush)'
+        tex = bpy.data.textures.new('felt grain', 'CLOUDS'); tex.noise_scale = 0.035; tex.noise_depth = 2
+        dm = to.modifiers.new('grain', 'DISPLACE'); dm.texture = tex; dm.strength = 0.03; dm.mid_level = 0.5
+        bpy.ops.object.modifier_apply(modifier='grain')
+        SHAPES['brush'] = [{'at': list(c), 'r': r} for c, r in BRUSH_BALLS]
+        # (it swings from behind its broad root, which stays with the rump as a fox's does)
+        TAIL = [(0, 0.42, -0.66), (0, 0.52, -0.94), (0, 0.7, -1.1), (0, 1.02, -1.21)]
+        TAIL_W = -0.6
     LEG_X, LEG_TOP, LEG_FOOT = 0.12, (0.6, 0.4), (0.04, 0.55)    # front legs: across; top (y, z); foot (y, z)
 else:
     mb = bpy.data.metaballs.new('body'); mb.resolution = 0.016; mb.render_resolution = 0.016; mb.threshold = 0.6
@@ -175,12 +206,12 @@ else:
     bpy.ops.object.convert(target='MESH'); body = bpy.context.view_layer.objects.active
     TAIL = [(-0.05, 0.26, -0.44), (-0.22, 0.4, -0.84), (-0.31, 0.86, -0.96), (-0.21, 1.2, -0.74)]
     LEG_X, LEG_TOP, LEG_FOOT = 0.17, (0.8, 0.26), (0.08, 0.33)
-    TAIL_Z = -0.3
+    TAIL_Z = TAIL_W = -0.3
     SMOOTH = 24
 
 # ---------- one felt surface ----------
 for o in bpy.context.selected_objects: o.select_set(False)
-extra = [o for o in bpy.data.objects if o.name.startswith('Shoulder')]
+extra = [o for o in bpy.data.objects if o.name.startswith(('Shoulder', 'Tail'))]
 for o in [body, head] + extra: o.select_set(True)
 bpy.context.view_layer.objects.active = body
 bpy.ops.object.duplicate()
@@ -260,7 +291,7 @@ def seg_dist(a, b):
     ab = b - a; t = np.clip(((Pv - a) @ ab) / max(1e-9, ab @ ab), 0, 1)
     return np.linalg.norm(Pv - (a + t[:, None] * ab), axis=1)
 leg = lambda s: ss(LEG_TOP[0] + 0.06, LEG_TOP[0] - 0.08, Y) * ss(LEG_TOP[1] - 0.2, LEG_TOP[1] - 0.08, Z) * ss(LEG_X + 0.2, LEG_X + 0.1, np.abs(X)) * ss(-0.02, 0.04, s * X)
-tail = ss(TAIL_Z + 0.08, TAIL_Z - 0.1, Z)
+tail = ss(TAIL_W + 0.08, TAIL_W - 0.1, Z)
 mask = {'root': 1 - tail * 0.7, 'chest': 1 - tail, 'leg.L': leg(1), 'leg.R': leg(-1), 'tail1': tail, 'tail2': tail, 'tail3': tail}
 Wb = np.zeros((nv, len(names)))
 for n, m in mask.items(): Wb[:, ix[n]] = m / (seg_dist(*segs[n]) + 0.05) ** 4
@@ -277,7 +308,8 @@ for i in range(nv):
     near = kd.find_n(Pv[i], 4); k = sum(1 / (d + 1e-4) for _, _, d in near)
     l = sum(EAR_FELT[j][1] / (d + 1e-4) for _, j, d in near) / k; r = sum(EAR_FELT[j][2] / (d + 1e-4) for _, j, d in near) / k
     Wh[i, ix['ear.L']] = l; Wh[i, ix['ear.R']] = r; Wh[i, ix['head']] = max(0.0, 1 - l - r)
-over = ss(NECK_AT - 0.04, NECK_AT + 0.14, Y)[:, None]
+# (the brush rises as high as the neck, far behind it: it stays the tail's)
+over = (ss(NECK_AT - 0.04, NECK_AT + 0.14, Y) * ss(-0.62, -0.5, Z))[:, None]
 Wt = (1 - over) * Wb + over * Wh
 vg = {n: fused.vertex_groups[n] for n in names}
 for i in range(nv):

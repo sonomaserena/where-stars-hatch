@@ -611,8 +611,8 @@ function spotTick(dt) {
   const ears = spot.earT.map(t => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0));
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
-  const stage = garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, k = standIn(stage);   // S frames it; k draws it
-  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * k, sq * k, (1 + (1 - sq) * 0.6) * k]); P.creature.show(true);
+  const stage = garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
+  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
   const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);

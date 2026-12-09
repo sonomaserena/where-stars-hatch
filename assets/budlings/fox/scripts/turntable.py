@@ -5,6 +5,7 @@ import bpy, sys, math, mathutils
 argv = sys.argv[sys.argv.index('--') + 1:]
 out, models = argv[0], [a for a in argv[1:] if a.endswith('.glb')]
 PAINT = '--paint' in argv
+SIL = '--silhouette' in argv   # flat dark shapes on a pale ground: the outline alone (D-028)
 heights = [float(x) for x in next((a.split('=')[1] for a in argv if a.startswith('--heights=')), '').split(',') if x] or [1.0] * len(models)
 views = next((a.split('=')[1] for a in argv if a.startswith('--views=')), 'front,threequarter,side,back').split(',')
 res = int(next((a.split('=')[1] for a in argv if a.startswith('--res=')), '420'))
@@ -31,6 +32,12 @@ for i, path in enumerate(models):
             use = bpy.data.materials.new('felt'); use.use_nodes = True; nt = use.node_tree; b = nt.nodes['Principled BSDF']
             ca = nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name = m.data.color_attributes[0].name
             nt.links.new(ca.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = 0.85
+        if SIL:
+            use = bpy.data.materials.get('ink') or bpy.data.materials.new('ink'); use.use_nodes = True; nt = use.node_tree
+            for n in list(nt.nodes):
+                if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
+            em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.08, 0.07, 0.1, 1)
+            nt.links.new(em.outputs['Emission'], nt.nodes['Material Output'].inputs['Surface'])
         m.data.materials.clear(); m.data.materials.append(use)
     bpy.context.view_layer.update()
     pts = [m.matrix_world @ v.co for m in meshes for v in m.data.vertices]
