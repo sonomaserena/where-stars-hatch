@@ -1,6 +1,8 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 9, 2026, latest: growing up to Budling (D-036) is live as Cloudflare version `53f7fc1e-18da-4954-b8fb-fb7ff2be4db1`, build `game-bfbf44d99c` (hosted page SHA-256 `a263d9a7…1a722d39`, matching the deployed Worker), awaiting the founder's test.** Branch `claude/hatchling-to-budling-kmcarq`.
+> **Update, December 9, 2026, latest: deploys now go through GitHub (D-037).** `.github/workflows/deploy.yml` deploys any push that changes the game, provided its history includes the live build (tag `deployed`; until the first run, `f81aa70`). It waits on the founder adding the repository secret `CLOUDFLARE_API_TOKEN`; until then, runs stop without changing anything, and `deploy-bundle.mjs` remains the fallback from a session. Sessions push, then check the run in the Actions tab.
+>
+> **Update, December 9, 2026: growing up to Budling (D-036) is live as Cloudflare version `53f7fc1e-18da-4954-b8fb-fb7ff2be4db1`, build `game-bfbf44d99c` (hosted page SHA-256 `a263d9a7…1a722d39`, matching the deployed Worker), awaiting the founder's test.** Branch `claude/hatchling-to-budling-kmcarq`.
 >
 > - **What's in it.** The growth moment: sleepy after the last Bond Book page, home to the cushion, tucked in, waking bigger with two buds; then the doorframe mark, the portraits and the apple carried in its mouth. It lives in `src/core/growth.js` and `game.js`, with the drawing in `src/app/main.js`. Gate B's Fox Budling, `assets/budlings/budling-fox.glb`, SHA-256 `ae740535…2dac8b`, is built by `assets/budlings/fox/scripts/build_budling.py`. The founder menu has "See the fox budling" for founders whose own companion is another family.
 > - **Spend.** One Meshy task, `01a25a05`, cost 20 credits, taking the balance from 845 to 825. Nothing else was spent. The record is in `research/budlings/fox-budling-pilot.md`.

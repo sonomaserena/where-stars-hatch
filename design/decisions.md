@@ -456,3 +456,13 @@ December 9, 2026. The Hatchling-to-Budling milestone (design section 5).
 - **The Fox Budling is a hybrid.** It uses the fox hatchling's own head, so the face cannot drift, on the body of a 20-credit Meshy draft made from CH-34. Its brush tail is built in Blender, and Blender does all the cleanup, rigging and export ([pilot record](../research/budlings/fox-budling-pilot.md)). The Blender-only control was free, but too plain below the neck for D-028's anatomy test. The draft gave developed legs, paws, haunches and a ruff, but its tail was a round puff, which broke the fox's continuity with its hatchling, so a brush replaced it. Meshy's texturing and rigging weren't used. The game paints the felt from genetics, and its creatures need their own joints. The real spend was 20 credits, and the balance read 845 before the task and 825 after.
 - **The founder's view.** The founder's companion may be any family (their first, Rimi, is a bear), so the founder menu has "See the fox budling". It puts the fox budling, in the garden's own colours, on Look Closer's stage. Nothing in the garden changes.
 - **Next (Gate D),** after the founder has looked: the same recipe for the bunny, bear and axolotl, about 20 credits each.
+
+## D-037 · Deploys go through GitHub
+
+December 9, 2026. **Founder direction:** set GitHub up to deploy the game to Cloudflare automatically. The cloud sessions' network replaces wrangler's upload ticket with the account token, so new files can't be uploaded from a session (D-036's workaround carries them inside the Worker, up to 3 MB). GitHub has no such proxy.
+
+- **What runs.** `.github/workflows/deploy.yml` runs on any push that changes `game/` or the models the build packs. It tests, builds the hosted copy, deploys with wrangler 4.172.1, checks the address answers 404 without the key, and marks the commit with the tag `deployed`.
+- **Only forward.** A push is deployed only if its history includes the live build, so a stale or parallel branch can't overwrite newer work. Until the tag exists, the live build is `f81aa70`.
+- **Credential.** The token lives in one more place: the repository secret `CLOUDFLARE_API_TOKEN`, which the founder adds once. GitHub keeps it encrypted and hides it in logs. The account ID isn't a secret and is in the workflow. `GATE_KEY` stays a Worker secret that deploys leave alone.
+- **Cost.** GitHub's free minutes for private repositories cover this (a run takes a few minutes), and nothing is billed past them unless a spending limit is raised.
+
