@@ -63,6 +63,8 @@ export const FROG = {
 
 export const HATCHLING = {
   // once, for a garden whose hatchling first showed as the bunny stand-in and now has its own felt (D-024)
+  // once, for one that hatched before the charts coloured its felt and marked it (D-025)
+  felt: name => `${name}’s felt has taken on a little of each of you tonight. Pet it, then look closer to see where each part came from.`,
   becomes: (name, family) => `${name} looks more like itself tonight: a little felt ${family}, the way your stars said.`,
   // never text for its feelings: these describe what it does, for readers with sound off
   pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks; it nudges your knee.'],

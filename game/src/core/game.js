@@ -266,6 +266,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25];
     emit('sound', { name: 'trill' });
     if (hatch.mode === 'follow') hatch.look = 1.5;
+    if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
   }
 
   // ---------- ending the evening ----------
@@ -329,6 +330,29 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (what === 'tree') { orchard.shake(+k); shakeView = { i: +k, until: visit.time + 3.2 }; cam.override = 'shake'; } else orchard.takeApple();
   }
 
+  // ---------- looking closer (design 9) ----------
+  // the little one sits still and the camera comes down in front of it, framed in the top of the screen
+  // above the Look Closer sheet
+  let closerView = null, feltAfter = 4;
+  function closerPose() {
+    const { n, f } = closerView, eye = walkPoint(n, f, 1.75);
+    return { pos: surface(eye, 0.55), target: surface(n, -0.12), up: eye };
+  }
+  const walkPoint = (n, f, d) => v.norm(rotate(n, v.norm(v.cross(n, f)), d / RADIUS));   // along the surface, through anything
+  function openCloser() {
+    if (!garden.hatched || hatch.mode === 'waiting' || hatch.mode === 'waking') return false;
+    hatch.mode = 'posing'; hatch.speed = 0; hatch.hop = 0; hatch.lift = 0;
+    // it turns to face well to one side of you, so you stand at the edge of the picture, not in front of it
+    const toYou = tangent(toward(hatch.w, player.w.n), hatch.w.n), side = signedAngle(toYou, tangent(cam.heading, hatch.w.n), hatch.w.n) > 0 ? 1 : -1;
+    closerView = { n: [...hatch.w.n], f: rotate(toYou, hatch.w.n, side * 1.35) };
+    hatch.w.f = closerView.f; cam.override = 'closer';
+    return true;
+  }
+  function closeCloser() {
+    if (cam.override === 'closer') cam.override = null;
+    if (hatch.mode === 'posing') hatch.mode = player.mode === 'sitting' && visit.scene === 'bench' ? 'bench' : 'follow';
+  }
+
   // ---------- the hill ----------
   const BIRDSONG_CAPPED = 'The cap is still on the lens. It isn’t dark enough yet.';
   function faceBird() { turnToward(player.w, toward(player.w, birdsong.bird.n), Math.PI); }
@@ -362,6 +386,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'scope:look') return birdsong.canLook() ? lookThrough() : undefined;
     if (id === 'scope:later') return birdsong.toChair();
     if (id.startsWith('chart:show:')) return emit('chart', { aspect: +id.slice(11) });
+    if (id === 'closer:open') return openCloser();
+    if (id === 'closer:close') return closeCloser();
     if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
     tap(id);
@@ -423,7 +449,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function finishOpening() {
     if (!opening) return;
-    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family };
+    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family, felt: true };
     opening = null; frame.opening = null; frame.hatchling.hidden = false; visit.opening = false; visit.hatchedTonight = true;
     hatch.mode = 'follow'; hatch.lift = 0;
     cam.heading = rotate(player.w.f, player.w.n, -0.38);
@@ -439,9 +465,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // a hatchling that hatched before its family's model was in the game shows its own felt now (D-024)
     const H = garden.hatched;
     // it waits until the little one is awake and beside you, after any return scene's own line
-    if (H && H.shownAs !== H.family && visit.time > 4 && (hatch.mode === 'follow' || hatch.mode === 'bench') && dist(hatch.w.n, player.w.n) < 2.5) {
-      if (H.family !== 'bunny') caption(HATCHLING.becomes(H.name, H.family));
+    const close = visit.time > feltAfter && (hatch.mode === 'follow' || hatch.mode === 'bench') && dist(hatch.w.n, player.w.n) < 2.5;
+    if (H && H.shownAs !== H.family && close) {
+      if (H.family !== 'bunny') { caption(HATCHLING.becomes(H.name, H.family)); feltAfter = visit.time + 9; }
       H.shownAs = H.family; emit('save');
+    } else if (H && !H.felt && garden.charts && close) {
+      // and, once, one that hatched before the charts coloured its felt (D-025)
+      caption(HATCHLING.felt(H.name)); H.felt = true; emit('save');
     }
     const rate = EVENING.rate * (player.mode === 'sitting' ? EVENING.sittingRate : 1);
     visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
@@ -578,7 +608,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'closer' && closerView ? closerPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     cam.lastPose = pose;
@@ -626,6 +656,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return;
     }
     if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) h.mode = 'follow'; return; }
+    if (h.mode === 'posing') { h.speed = 0; h.hop = 0; turnToward(h.w, closerView.f, dt * 4); return; }
     // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
     knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
     if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }

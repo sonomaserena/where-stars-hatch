@@ -16,7 +16,7 @@ const aspColour = t => FLOW.has(t) ? '#4f8f88' : TENSE.has(t) ? '#c96872' : '#4a
 const aspGlyph = t => ASPECTS.find(a => a.type === t).glyph;
 
 let bound = false;
-export function openChart({ birth, charts }, { aspect = null } = {}) {
+export function openChart({ birth, charts }, { aspect = null, moon = null } = {}) {
   const names = { a: birth.a.name, b: birth.b.name }, C = { a: charts.a, b: charts.b };
   const asp = synastry(C.a, C.b);
   $('chart-title').textContent = names.a + ' and ' + names.b;
@@ -36,6 +36,12 @@ export function openChart({ birth, charts }, { aspect = null } = {}) {
   });
   // Show me (Mrs. Birdsong, D-022): open at her contact, both placements and the line between them lit
   if (aspect != null && asp[aspect]) readAspect(aspect);
+  // Look Closer's markings (D-025): the Moon that made the mark, or both when they share one
+  if (moon === 'a' || moon === 'b') readPoint(moon, 'moon');
+  if (moon === 'both') {
+    light('[data-pt="a:moon"]'); light('[data-pt="b:moon"]');
+    $('wheel-read').innerHTML = ['a', 'b'].map(w => `<b>${esc(poss(names[w]))} Moon</b> · ${degText(C[w].lon.moon)}${C[w].uncertain?.moon ? ` <span class="flag">could be ${SIGNS[C[w].uncertain.moon[1]]}</span>` : ''}`).join('<br>');
+  }
   if (!bound) {
     bound = true;
     for (const b of veil.querySelectorAll('[data-tab]')) b.onclick = () => setTab(b.dataset.tab);

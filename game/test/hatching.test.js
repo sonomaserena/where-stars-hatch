@@ -110,3 +110,42 @@ test('a hatchling first shown as the bunny stand-in is noticed once in its own f
   assert.equal(garden.hatched.shownAs, 'bear');
   assert.ok(!caps(createGame({ garden, now: now + 864e5, seed: 3 })).some(t => /looks more like itself/.test(t)));
 });
+
+test('a hatchling from before the charts coloured it is noticed once in its new felt; a new one never is', async () => {
+  const now = Date.UTC(2026, 11, 9, 23);
+  const run = garden => { const g = createGame({ garden, now, seed: 3 }), out = []; for (let i = 0; i < 300; i++) { if (i === 30) { const h = g.debug.hatch; h.mode = 'follow'; h.asleep = false; h.w.n = g.debug.player.w.n.map((x, k) => x + [0.05, 0.05, 0][k]); } g.update(1 / 30, {}); out.push(...g.events.splice(0).filter(e => e.type === 'caption').map(e => e.text)); } return out; };
+  const older = newGarden(now); older.visits = 5; older.charts = charts();
+  older.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', shownAs: 'bear' };
+  assert.ok(run(older).some(t => /Rimi’s felt has taken on a little of each of you/.test(t)));
+  assert.equal(older.hatched.felt, true);
+  assert.ok(!run(older).some(t => /felt has taken on/.test(t)));
+  const fresh = newGarden(now); fresh.visits = 5; fresh.charts = charts();
+  fresh.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', shownAs: 'bear', felt: true };
+  assert.ok(!run(fresh).some(t => /felt has taken on/.test(t)));
+});
+
+test('petting offers a closer look; looking closer holds it still in front of the camera, and closing lets it go', () => {
+  const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
+  garden.visits = 5; garden.charts = charts(); garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', shownAs: 'bear', felt: true };
+  const g = createGame({ garden, now, seed: 3 }), h = g.debug.hatch;
+  for (let i = 0; i < 40; i++) g.update(1 / 30, {});
+  h.mode = 'follow'; h.asleep = false; h.w.n = g.debug.player.w.n.map((x, k) => x + [0.08, 0.02, 0][k]); h.w.n = h.w.n.map(x => x / Math.hypot(...h.w.n));
+  g.act('hatchling'); g.update(1 / 30, {});
+  assert.ok(g.events.splice(0).some(e => e.type === 'pet'));
+  assert.ok(g.act('closer:open'));
+  const at = [...h.w.n];
+  for (let i = 0; i < 120; i++) g.update(1 / 30, {});
+  assert.equal(h.mode, 'posing'); assert.equal(g.debug.cam.override, 'closer');
+  assert.ok(dist(h.w.n, at) < 1e-9, 'it stays where it sat');
+  const P = g.debug.cam.lastPose, d = Math.hypot(...P.pos.map((x, k) => x - h.w.n[k] * 7.3));
+  assert.ok(d > 1.4 && d < 2.2, 'the camera is close but sees all of it: ' + d);
+  g.act('closer:close');
+  for (let i = 0; i < 30; i++) g.update(1 / 30, {});
+  assert.equal(h.mode, 'follow'); assert.equal(g.debug.cam.override, null);
+  // no charts: no offer
+  const plain = newGarden(now); plain.visits = 5; plain.hatched = { ...garden.hatched };
+  const g2 = createGame({ garden: plain, now, seed: 3 }); for (let i = 0; i < 40; i++) g2.update(1 / 30, {});
+  Object.assign(g2.debug.hatch, { mode: 'follow', asleep: false }); g2.debug.hatch.w.n = [...h.w.n];
+  g2.act('hatchling'); g2.update(1 / 30, {});
+  assert.ok(!g2.events.some(e => e.type === 'pet'));
+});

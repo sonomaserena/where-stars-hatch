@@ -10,26 +10,29 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
 // zones: colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask multiplies
 // factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, 'ax' for |x|, '-y' and similar).
-// face: front-ray x, y for the eyes, cheeks, mouth and nose. bones: the rig's names.
+// face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
+// [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
 export const FAMILIES = {
   bunny: { // CH-06: cream felt with pink inner ears; the middle ear joints sway, never the roots
     file: 'hatchling-bunny.glb', sha256: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da',
     height: 0.62,                     // metres from floor to ear tips in the game
     bounds: { floor: -0.952, top: 0.951 },
-    coat: { base: '#F2E7D5', belly: '#FFF5E7', inner: '#E9AAA9', tip: '#FFF8EE', nose: '#C77F85', blush: '#ED9BA2', eye: '#3b2f4a' },
+    coat: { base: '#F2E7D5', belly: '#FFF5E7', inner: '#E9AAA9', tip: '#FFF8EE', nose: '#C77F85', blush: '#ED9BA2', eye: '#3b2f4a', freckle: '#B88076' },
+    tint: { base: ['A', 0.3], belly: ['B', 0.28], inner: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
     zones: [
       { color: 'belly', amount: 0.93, mask: [['z', 0.18, 0.38], ['-y', 0.43, 0.54], ['x', -0.3, -0.15], ['-x', -0.3, -0.15]] },
       { color: 'inner', amount: 0.9, mask: [['ax', 0.27, 0.39], ['x', -0.68, -0.59], ['-x', -0.68, -0.59], ['y', 0.29, 0.47], ['z', -0.1, 0.035]] },
       { color: 'tip', amount: 1, mask: [['-z', 0.65, 0.76], ['-y', 0.5, 0.66]] },
     ],
-    face: { eyes: [0.28, 0.045], cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03] },
-    bones: { head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
+    face: { eyes: [0.28, 0.045], cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
+    bones: { nub: 'joint_05', head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
       legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
   },
   fox: { // CH-04: russet felt with a cream belly, muzzle and tail tip; a seated rig with no legs, so only the ear tips sway
     file: 'hatchling-fox.glb', sha256: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
     height: 0.62, bounds: { floor: -0.9519, top: 0.9507 },
-    coat: { base: '#D99258', belly: '#F4DEBA', muzzle: '#F6DCB9', inner: '#E8B38C', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a' },
+    coat: { base: '#D99258', belly: '#F4DEBA', muzzle: '#F6DCB9', inner: '#E8B38C', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a', freckle: '#A95B49' },
+    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
     zones: [
       { color: 'belly', amount: 0.93, mask: [['z', 0.16, 0.37], ['-y', 0.27, 0.4], ['x', -0.33, -0.2], ['-x', -0.33, -0.2]] },
       { color: 'muzzle', amount: 0.92, mask: [['z', 0.39, 0.68], ['y', -0.28, -0.14], ['-y', -0.23, -0.1]] },
@@ -37,13 +40,14 @@ export const FAMILIES = {
       { color: 'tip', amount: 1, mask: [['-z', 0.68, 0.84], ['-y', 0.2, 0.35]] },
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.944], ['x', -0.078, -0.047], ['-x', -0.078, -0.047], ['y', 0.065, 0.1], ['-y', -0.18, -0.14]] },
     ],
-    face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015] },
-    bones: { head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
+    face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
+    bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
   },
   bear: { // CH-05: honey felt with a cream belly and muzzle; the hind feet step, the ears stay still
     file: 'hatchling-bear.glb', sha256: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277',
     height: 0.62, bounds: { floor: -0.9524, top: 0.9488 },
-    coat: { base: '#C6955B', belly: '#F3DFBB', muzzle: '#F4DBB7', inner: '#96623E', tip: '#F5DEBD', nose: '#604038', blush: '#E58D8D', eye: '#3b2f4a' },
+    coat: { base: '#C6955B', belly: '#F3DFBB', muzzle: '#F4DBB7', inner: '#96623E', tip: '#F5DEBD', nose: '#604038', blush: '#E58D8D', eye: '#3b2f4a', freckle: '#9A6043' },
+    tint: { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.25] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
     zones: [
       { color: 'belly', amount: 0.95, mask: [['z', 0.2, 0.43], ['-y', 0.18, 0.32], ['x', -0.32, -0.2], ['-x', -0.32, -0.2]] },
       { color: 'muzzle', amount: 0.94, mask: [['z', 0.64, 0.79], ['x', -0.29, -0.2], ['-x', -0.29, -0.2], ['y', -0.04, 0.04], ['-y', -0.46, -0.36]] },
@@ -51,19 +55,20 @@ export const FAMILIES = {
       { color: 'tip', amount: 0.95, mask: [['-z', 0.7, 0.85], ['-y', 0.2, 0.35]] },
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.943], ['x', -0.075, -0.045], ['-x', -0.075, -0.045], ['y', 0.265, 0.3], ['-y', -0.39, -0.35]] },
     ],
-    face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2] },
-    bones: { head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
+    face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
+    bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
   axolotl: { // CH-07: rose felt, deeper on the frills and paler on the belly; the frills sway, all four legs paddle
     file: 'hatchling-axolotl.glb', sha256: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662',
     height: 0.62, bounds: { floor: -0.793, top: 0.787 },
-    coat: { base: '#e98ea6', frill: '#d65b7e', belly: '#f4bfcb', blush: '#ff6f94', eye: '#3b2f4a' },
+    coat: { base: '#e98ea6', frill: '#d65b7e', belly: '#f4bfcb', blush: '#ff6f94', eye: '#3b2f4a', freckle: '#b4486a' },
+    tint: { base: ['A', 0.32], frill: ['B', 0.45], belly: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
     zones: [
       { color: 'belly', amount: 0.8, mask: [['z', 0.1, 0.3], ['y', -0.18, -0.36], ['ax', 0.3, 0.14]] },
       { color: 'frill', amount: 1, mask: [['ell', 1.0, 1.1, [0, 0.17, 0.36], [0.54, 0.46, 0.62]], ['y', -0.3, -0.18], ['ax', 0.3, 0.3]] },
     ],
-    face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1] },
-    bones: { head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
+    face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
+    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
       sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
       legs: [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]] },
   },
@@ -103,6 +108,13 @@ function accessor({ json, bin }, i) {
 }
 
 // ---------- felt colours ----------
+// The family's felt, pulled toward each person's colour (look.coat [A, B]) by the family's tint table.
+// With no look (a garden from before the charts) the felt stays the family's own.
+export function feltColours(spec, look = null) {
+  const C = Object.fromEntries(Object.entries(spec.coat).map(([k, h]) => [k, hex(h)]));
+  if (look?.coat) for (const [k, [who, amount]] of Object.entries(spec.tint || {})) C[k] = mix(C[k], hex(look.coat[who === 'A' ? 0 : 1]), amount);
+  return C;
+}
 const sstep = (e0, e1, x) => { if (e0 === e1) return x >= e0 ? 1 : 0; const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 function maskAt(mask, q) {
   let m = 1;
@@ -118,8 +130,7 @@ function maskAt(mask, q) {
   }
   return m;
 }
-export function coatColours(positions, spec) {
-  const C = Object.fromEntries(Object.entries(spec.coat).map(([k, h]) => [k, hex(h)]));
+export function coatColours(positions, spec, C = feltColours(spec)) {
   const n = positions.length / 3, out = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) {
     const q = [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
@@ -131,9 +142,8 @@ export function coatColours(positions, spec) {
 }
 
 // ---------- finding the face ----------
-// the first point where a ray from in front (z = +3, travelling -z) meets the mesh, with its face normal
-export function frontHit(positions, indices, x, y) {
-  const o = [x, y, 3], d = [0, 0, -1];
+// the first point where a ray from o along d meets the mesh, with its face normal turned to meet the ray
+export function rayHit(positions, indices, o, d) {
   let best = null;
   for (let t = 0; t < indices.length; t += 3) {
     const a = indices[t] * 3, b = indices[t + 1] * 3, c = indices[t + 2] * 3;
@@ -150,27 +160,46 @@ export function frontHit(positions, indices, x, y) {
   }
   return best;
 }
+// from in front (z = +3, travelling -z), as the face is found
+export const frontHit = (positions, indices, x, y) => rayHit(positions, indices, [x, y, 3], [0, 0, -1]);
 const mat4Point = (m, p) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]];
 const mat4Dir = (m, d) => v.norm([m[0] * d[0] + m[4] * d[1] + m[8] * d[2], m[1] * d[0] + m[5] * d[1] + m[9] * d[2], m[2] * d[0] + m[6] * d[1] + m[10] * d[2]]);
 
 // small face pieces, each built round its own origin facing +z (out of the surface)
 function piece(build) { const mb = new MeshBuilder(); build(mb); return mb.finish(); }
-function facePieces(spec) {
-  const C = Object.fromEntries(Object.entries(spec.coat).map(([k, h]) => [k, hex(h)]));
+function facePieces(C) {
   const eye = piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [0.075, 0.0915, 0.034], C.eye, 14); ball(mb, LOCAL, 0.02, 0.035, 0.03, 0.022, [1, 1, 1], 8); });
   const blush = piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.085, 0.053, 0.016], mix(C.blush, C.base, 0.25), 12));
   const mouth = piece(mb => { const pts = []; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI; pts.push([Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0]); } tube(mb, LOCAL, pts, 0.009, C.eye, 5); });
   const nose = C.nose ? piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.032, 0.022, 0.016], C.nose, 10)) : null;
   return { eye, blush, mouth, nose };
 }
+// The Moon markings (traits.js), each in the colour of the person whose Moon made it; a mark both Moons
+// share comes through larger and deeper.
+const GOLD = hex('#d9a441'), FRECKLES = [[-0.04, 0.075], [0, 0.058], [0.04, 0.08], [0.012, 0.1]];
+function markPieces(C, m, size = 1) {
+  const k = (m.both ? 1.2 : 1) * size, own = hex(m.colour);
+  if (m.kind === 'blush') return piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.085 * 1.35 * k, 0.053 * 1.35 * k, 0.017], mix(mix(C.blush, own, 0.35), C.eye, m.both ? 0.12 : 0.05), 14));
+  if (m.kind === 'freckles') return piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.012 * k, 0.012 * k, 0.006], mix(mix(C.freckle, own, 0.2), C.eye, m.both ? 0.4 : 0.25), 8));
+  if (m.kind === 'spots') return piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.075 * k, 0.065 * k, 0.01], mix(mix(own, C.base, 0.2), C.eye, m.both ? 0.3 : 0.2), 14));
+  // a crescent, thickest in the middle, horns up: an embroidered moon in the person's colour, gilded
+  return piece(mb => {
+    const pts = [], tilt = -0.55;   // a waxing moon, leaning, as it's drawn in picture books
+    for (let i = 0; i <= 16; i++) { const a = Math.PI * (1.02 + i / 16 * 0.96) + tilt, r = 0.07 * k; pts.push([Math.cos(a) * r, Math.sin(a) * r + 0.035 * k, 0]); }
+    tube(mb, LOCAL, pts, t => (0.005 + Math.sin(t * Math.PI) * 0.016) * k, mix(own, GOLD, m.both ? 0.65 : 0.5), 7);
+  });
+}
 
 // A new GLB with the felt painted in and a felt material, plus the face pieces placed in the head bone's space.
-export function prepareCreature(bytes, family = 'bunny') {
+// look (traits.js lookOf): { coat: [A, B] colours, markings: [{ kind, colour, both }], tail: 'short' | 'curl' | 'sweep' };
+// without it the hatchling wears its family's own felt and plain face.
+export function prepareCreature(bytes, family = 'bunny', look = null) {
   const spec = FAMILIES[family], g = readGlb(bytes), { json } = g;
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
+  const C = feltColours(spec, look);
   // vertex colours, appended to the binary chunk
-  const colours = coatColours(positions, spec);
+  const colours = coatColours(positions, spec, C);
   const start = g.bin.length + ((4 - g.bin.length % 4) % 4), bin = new Uint8Array(start + colours.length);
   bin.set(g.bin); bin.set(colours, start);
   json.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: colours.length, target: 34962 });
@@ -179,31 +208,61 @@ export function prepareCreature(bytes, family = 'bunny') {
   json.materials = [...(json.materials || []), { name: 'Felt coat', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.92 } }];
   prim.material = json.materials.length - 1;
   json.buffers[0].byteLength = bin.length;
+  // the tail's length is set in the rig itself: a short tail shrinks from its nub, a sweeping one grows from its root
+  const tail = look?.tail || 'plain';
+  const grow = (name, k) => { const n = json.nodes.find(x => x.name === name); if (n) n.scale = (n.scale || [1, 1, 1]).map(x => x * k); };
+  if (tail === 'short') grow(spec.bones.nub, 0.62);
+  if (tail === 'sweep') grow(spec.bones.tail[0], family === 'axolotl' ? 1.12 : 1.22);
 
   // where the face sits: hit points in mesh space, then into the head bone's space at bind
   const skin = json.skins[0], ibm = accessor(g, skin.inverseBindMatrices);
   const headIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.head);
   if (headIndex < 0) throw new Error('the head bone ' + spec.bones.head + ' is missing');
-  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(spec);
+  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C);
   const pins = [];
-  const pin = (name, mesh, x, y, lift) => {
-    const h = frontHit(positions, indices, x, y); if (!h) return;
+  const place = (name, mesh, h, lift, up = [0, 1, 0]) => {
+    if (!h) return;
     const p = mat4Point(inv, v.add(h.p, v.mul(h.n, lift))), n = mat4Dir(inv, h.n);
-    const up0 = mat4Dir(inv, [0, 1, 0]), up = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
-    pins.push({ name, mesh, bone: spec.bones.head, p, r: basisQuat(up, n) });
+    const up0 = mat4Dir(inv, up), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
+    pins.push({ name, mesh, bone: spec.bones.head, p, r: basisQuat(u, n) });
   };
+  const pin = (name, mesh, x, y, lift) => place(name, mesh, frontHit(positions, indices, x, y), lift);
+  // the markings sit on the felt's overall curve, not on a stitched seam's groove: the normal is averaged
+  // over a little cross of rays round the point
+  const soft = (o, d, a, b) => {
+    const h = rayHit(positions, indices, o, d); if (!h) return null;
+    let n = [0, 0, 0];
+    for (const [i, j] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = rayHit(positions, indices, v.add(o, v.add(v.mul(a, i * 0.04), v.mul(b, j * 0.04))), d); if (q) n = v.add(n, q.n); }
+    return { p: h.p, n: v.norm(n) };
+  };
+  const softPin = (name, mesh, x, y, lift) => place(name, mesh, soft([x, y, 3], [0, 0, -1], [1, 0, 0], [0, 1, 0]), lift);
+  const marks = look?.markings || [], mark = kind => marks.find(m => m.kind === kind);
+  const blush = mark('blush') ? markPieces(C, mark('blush')) : P.blush;
   for (const s of [-1, 1]) {
     pin(s < 0 ? 'eyeL' : 'eyeR', P.eye, s * F.eyes[0], F.eyes[1], 0.018);
-    pin('blush', P.blush, s * F.cheeks[0], F.cheeks[1], 0.006);
+    pin('blush', blush, s * F.cheeks[0], F.cheeks[1], 0.006);
     pin('mouth', P.mouth, s * F.mouth[0], F.mouth[1], 0.008);
   }
   if (F.nose) pin('nose', P.nose, F.nose[0], F.nose[1], 0.006);   // the fox and bear have theirs painted in the felt
+  if (mark('freckles')) {   // a little scatter across the top of each cheek, toward the nose
+    const f = markPieces(C, mark('freckles'));
+    for (const s of [-1, 1]) for (const [dx, dy] of FRECKLES) softPin('freckle', f, s * (F.cheeks[0] * 0.8 + dx), F.cheeks[1] + dy, 0.008);
+  }
+  if (mark('spots')) {   // on the crown, found from above; a ray that meets an ear first leaves that spot out
+    const crown = rayHit(positions, indices, [0, 3, F.spots[0][1]], [0, -1, 0]);
+    for (const [x, z, k] of F.spots) {
+      const h = soft([x, 3, z], [0, -1, 0], [1, 0, 0], [0, 0, 1]);
+      if (h && crown && h.p[1] < crown.p[1] + 0.03 && h.n[1] > 0.45) place('spot', markPieces(C, mark('spots'), k), h, 0.004, [0, 0, 1]);
+    }
+  }
+  if (mark('crescent')) softPin('crescent', markPieces(C, mark('crescent')), 0, F.brow, 0.012);
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
-  return { glb: writeGlb(json, bin), pins, scale, floor: -spec.bounds.floor * scale, bones: spec.bones };
+  return { glb: writeGlb(json, bin), pins, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C };
 }
 
 // ---------- movement ----------
-// s: { t, moving, asleep, eyes (0 closed .. 1 open), ears [left, right] flick, wiggle (0..1), reduced }
+// s: { t, moving, asleep, eyes (0 closed .. 1 open), ears [left, right] flick, wiggle (0..1), reduced,
+//      tail ('curl' bends it up along its length, 'sweep' swings it wider) }
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 export function creaturePose(bones, s) {
@@ -211,7 +270,8 @@ export function creaturePose(bones, s) {
   const turns = {};
   const br = Math.sin(t * (sleep ? 1.3 : 2.1)) * (still ? 0.008 : sleep ? 0.03 : 0.02);
   turns[bones.head] = [sleep ? 0.22 : 0, still ? 0 : Math.sin(t * 0.7) * 0.06 + Math.sin(t * 14) * 0.14 * wig, still ? 0 : Math.sin(t * 0.9) * 0.05 + Math.sin(t * 11) * 0.1 * wig];
-  bones.tail.forEach((b, i) => { turns[b] = [sleep ? 0.05 : 0, still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2), 0]; });
+  const curl = s.tail === 'curl' ? 0.32 : 0, swing = s.tail === 'sweep' ? 1.7 : 1;
+  bones.tail.forEach((b, i) => { turns[b] = [(i < 4 ? curl * (i + 1) * 0.5 : 0) + (sleep ? 0.05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2) * swing, 0]; });
   const sway = [...bones.sway.left.map(b => [b, -1, 0]), ...bones.sway.right.map(b => [b, 1, 1])];
   sway.forEach(([b, side, k], i) => { turns[b] = [0, 0, side * ((sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35)]; });
   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });

@@ -247,3 +247,33 @@ Checks: 63 tests pass, five of them new. Each new family has a test for its reco
 
 **Founder acceptance, December 9, 2026.** The founder tested the four families on iPhone and accepted them. Rimi showed as a bear, the line noticing it landed, it looks and moves as if it belongs, and the page didn't seem slower to open. The founder noted that the fox and bear felts are close in colour. The genetics pass, which colours each hatchling from the synastry (design section 4), is expected to vary them.
 
+
+## D-025 · What the charts give the hatchling
+
+December 9, 2026. The genetics pass (design section 4), first part. Beyond its family, each hatchling now takes its look from the two charts, as a child takes after two parents. Every trait can be traced back to the placement or contact that made it.
+
+- **Felt.** One colour from each person: the colour of their own strongest element (fire peach, earth sage, air butter yellow, water lavender), the same colours the falling stars and the egg already use. The first person's colour goes into the main felt, the second into the belly, inner ears, muzzle or frills. The lean is deliberately gentle, about a third of the way, so a lavender fox still reads as a fox. Two people with the same element give one colour, felted through.
+- **Markings.** Each Moon leaves a mark of its element, in that person's colour:
+  - a fire Moon gives deeper, rosier cheeks;
+  - a water Moon gives freckles across the top of each cheek;
+  - an earth Moon gives soft spots on the crown;
+  - an air Moon gives a little gold crescent on the forehead.
+  - If both Moons share an element, the single mark comes through larger and deeper. A Moon that could change element with an unknown birth time is marked "hold this one loosely".
+- **Tail.** The tail comes from the closest Mars contact between the charts, preferring ones that don't depend on a birth time. An easy contact (conjunction, trine, sextile) gives a tail that curls up. One with push in it (square, opposition) gives a longer tail that sweeps and is never quite still. No Mars contact gives a short, sweet tail. The tail's length is set in the rig and its curl and swing in the movement.
+- **Look Closer** (design 9). Petting the little one offers a card: "Rimi sits still for you a moment. Look closer." It then sits facing a camera that comes down beside it, above a sheet with its name, family and hatch date, then a line each for its felt, markings and tail saying where each came from. Under each, See the connection opens Our chart: on the Moon or Moons for a marking, and on the Mars contact for the tail. The sheet never shows birth details.
+- **Gardens from before.** A hatchling that hatched before this pass now wears its colours. Once, when it is awake and beside you, a line notices it: "Rimi's felt has taken on a little of each of you tonight. Pet it, then look closer to see where each part came from." New hatchings start with their colours and never hear it.
+- **Not yet:** quirks and the favourite spot (design section 4's other traits), and stitches.
+- **The tables** start from the Astral Bloom prototype's (the tint table, the freckle and spot placements, the curl). Their amounts and shapes were retuned here against renders of all four families.
+
+Checks: 72 tests pass, nine of them new. They cover:
+
+- the inheritance rules and lines;
+- the felt leaning toward each colour while staying its family's;
+- every mark pinned in place on all four families;
+- the tail's length, curl and swing;
+- the one-time line;
+- the closer view holding the little one still and letting it go.
+
+Headless renders cover all four families with every kind of mark and tail. A run-through covers the sample couple's pet, offer, Look Closer, both See the connection links and closing.
+
+One limit of the headless check: with the sheet open, the browser's screenshot showed the scene from before the camera moved. Reading the canvas directly showed the hatchling in place. The founder's phone is the real check.

@@ -68,6 +68,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #caption.on{opacity:1}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* sheets: journal, garden menu, results */
+/* Look Closer: a sheet in the lower part of the screen, the little one framed above it */
+.veil.closer{background:none;align-items:end}
+.veil.closer .sheet{max-height:56%}
+.veil.closer h3{display:flex;align-items:center;gap:4px}
+.swatch{display:inline-block;width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(74,63,92,.35);margin-right:2px}
+.sheet button.see{display:block;margin:-4px 0 12px;padding:6px 0;min-height:36px;border:0;background:none;color:var(--rose);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.card.closer-offer{background:#fffdf6}
 .veil{position:absolute;inset:0;background:rgba(37,40,79,.55);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px);z-index:5}
 .sheet{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;width:min(100%,540px);max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .sheet h2{margin:0 0 6px;font-size:26px;line-height:1.1}
@@ -192,7 +199,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <button class="big quiet" id="return" hidden>Return to garden<small id="return-sub" style="color:#f3e5ee"></small></button>
     </div>
     <div id="loading" hidden><div class="bar"><i id="bar"></i></div><div id="loading-text">Unpacking…</div></div>
-    <p class="note">A private test build. The boy is the test character; the bunny is a stand-in for the hatchling families. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
+    <p class="note">A private test build. The boy is the test character; your hatchling's family, felt and markings come from your two charts. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
   </div>
 </section>
 
@@ -225,6 +232,11 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <button id="action" hidden></button>
   </div>
   <div id="error" hidden></div>
+
+  <div class="veil closer" id="closer" hidden><div class="sheet" role="dialog" aria-label="Look closer">
+    <div id="closer-body"></div>
+    <div class="row"><button class="primary" data-close>Back to the garden</button></div>
+  </div></div>
 
   <div class="veil" id="journal" hidden><div class="sheet" role="dialog" aria-label="Field journal">
     <h2 class="name">Field journal</h2>
@@ -265,9 +277,9 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Open your garden. Is your hatchling its own family now rather than the bunny, and did the line that notices it land?</li>
-      <li>Does it look and move as if it belongs in the garden: the felt, the face, the way it follows you?</li>
-      <li>Did the page take noticeably longer to open than before? It carries all four families now.</li>
+      <li>Open your garden and walk up to your hatchling. Has its felt taken on a little of each of your colours, and did the line about it land?</li>
+      <li>Pet it, then tap Look closer. Can you see all of it above the sheet, and do the lines about its felt, markings and tail ring true to your charts?</li>
+      <li>Tap a See the connection. Does Our chart open on the right Moon or contact?</li>
       <li>Anything that felt off: hard to tap, too slow, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>

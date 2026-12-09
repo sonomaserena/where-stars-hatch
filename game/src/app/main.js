@@ -7,6 +7,7 @@ import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
+import { traits, traitLines, lookOf } from '../core/traits.js';
 import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
@@ -162,12 +163,12 @@ async function begin(g) {
   try {
     const b = await readDoll('hatchling-' + family);
     if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + family + ' file ' + b.check);
-    const prep = prepareCreature(b.bytes, family);
+    const prep = prepareCreature(b.bytes, family, lookNow());
     const c = await R.loadCreature(prep.glb, prep);
     for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') (parts.creatureEyes ||= []).push([n, pin]); }
-    parts.creature = c; parts.creatureBones = prep.bones; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
+    parts.creature = c; parts.creatureBones = prep.bones; parts.creatureTail = prep.tail; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
     for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
-  } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push(family + ': ' + (err.message || err)); }
+  } catch (err) { console.error(err); creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push(family + ': ' + (err.message || err)); }
   game = createGame({ garden, reducedMotion: reduced(), season: SEASON });
   audio.mode(game.opening ? 'lullaby' : 'garden');
   if (game.opening) setupOpening();
@@ -337,7 +338,7 @@ function draw(f, dt = 1 / 60) {
   drawOrchard(f);
   if (P.creature) {
     P.creature.set(H.pos, H.quat, H.scale);
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced() });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   }
@@ -401,7 +402,47 @@ function handleEvents() {
     else if (e.type === 'eyepiece') showEyepiece(e);
     else if (e.type === 'meet') setTimeout(() => showMeet(e), (e.delay || 0) * 1000);
     else if (e.type === 'chart') { if (garden.charts && garden.birth) openChart(garden, { aspect: e.aspect }); }
+    else if (e.type === 'pet') offerCloser();
   }
+}
+// ---------- Look Closer (design 9, D-025) ----------
+// What the charts gave the little one, each part traced to what made it. The local-only wsh-look override
+// (a JSON look) is for layout and colour checks.
+function lookNow() {
+  try { const o = localStorage.getItem('wsh-look'); if (o) return JSON.parse(o); } catch {}
+  return garden.charts?.a && garden.charts?.b ? lookOf(traits(garden.charts)) : null;
+}
+let closerOffer = null, closerOfferedAt = -1e9;
+function offerCloser() {
+  if (!garden.charts?.a || !garden.birth || !$('closer').hidden || closerOffer || performance.now() - closerOfferedAt < 30000) return;
+  closerOfferedAt = performance.now();
+  const name = garden.hatched?.name || 'your hatchling';
+  closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button></div>`);
+  closerOffer.onclick = ev => { if (ev.target.closest('[data-look]')) openCloser(); closerOffer?.remove(); closerOffer = null; };
+  setTimeout(() => { closerOffer?.remove(); closerOffer = null; }, 8000);
+}
+function openCloser() {
+  if (!garden.charts?.a || !garden.birth || !game.act('closer:open')) return;
+  const H = garden.hatched, t = traits(garden.charts), names = { a: garden.birth.a.name, b: garden.birth.b.name }, L = traitLines(t, names);
+  const fam = H.family || t.family, when = new Date(H.at).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  const sw = c => `<span class="swatch" style="background:${c}"></span>`;
+  const see = (attrs) => `<button class="see" ${attrs}>See the connection</button>`;
+  $('closer-body').innerHTML = `<h2 class="name">${esc(H.name)}</h2>
+    <p class="soft">A little felt ${esc(fam)}, hatched on ${esc(when)}.</p>
+    <h3>${sw(t.coat.a.colour)}${t.coat.a.element === t.coat.b.element ? '' : sw(t.coat.b.colour)}Its felt</h3><p>${esc(L.coat)}</p>
+    <h3>${t.markings.map(m => sw(m.colour)).join('')}Its markings</h3>${L.markings.map(m => `<p>${esc(m.text)}</p>${see(`data-moon="${m.who}"`)}`).join('')}
+    <h3>Its tail</h3><p>${esc(L.tail)}</p>${t.tail.aspect != null ? see(`data-aspect="${t.tail.aspect}"`) : ''}`;
+  const veil = $('closer'); veil.hidden = false; veil.querySelector('.sheet').scrollTop = 0;
+}
+function closeCloser() { $('closer').hidden = true; game.act('closer:close'); }
+function bindCloser() {
+  const veil = $('closer');
+  veil.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (e.target === veil || b?.dataset.close != null) return closeCloser();
+    if (b?.dataset.moon) openChart(garden, { moon: b.dataset.moon });
+    else if (b?.dataset.aspect != null) openChart(garden, { aspect: +b.dataset.aspect });
+  });
 }
 function card(cls, html) {
   const el = document.createElement('div');
@@ -590,6 +631,7 @@ function bindInput() {
   $('journal-btn').onclick = openJournal;
   $('chart-btn').hidden = !garden.charts;
   $('chart-btn').onclick = () => openChart(garden);
+  bindCloser();
   $('birth-sync').onchange = e => { garden.birthSync = e.target.checked; savePending = clock + 0.1; };
   $('menu-btn').onclick = openMenu;
   for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => { b.closest('.veil').hidden = true; };
