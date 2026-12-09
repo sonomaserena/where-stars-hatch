@@ -466,3 +466,4 @@ December 9, 2026. **Founder direction:** set GitHub up to deploy the game to Clo
 - **Credential.** The token lives in one more place: the repository secret `CLOUDFLARE_API_TOKEN`, which the founder adds once. GitHub keeps it encrypted and hides it in logs. The account ID isn't a secret and is in the workflow. `GATE_KEY` stays a Worker secret that deploys leave alone.
 - **Cost.** GitHub's free minutes for private repositories cover this (a run takes a few minutes), and nothing is billed past them unless a spending limit is raised.
 
+**In use, December 9, 2026.** The founder added the token as a repository secret. The first GitHub deploy published commit `485bd64` as version `0cb5bcaa-b9ca-46d2-9f8c-8b608aad723e`, with every step passing and `GATE_KEY` still set.

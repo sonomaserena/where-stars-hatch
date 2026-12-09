@@ -1,6 +1,6 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 9, 2026, latest: deploys now go through GitHub (D-037).** `.github/workflows/deploy.yml` deploys any push that changes the game, provided its history includes the live build (tag `deployed`; until the first run, `f81aa70`). It waits on the founder adding the repository secret `CLOUDFLARE_API_TOKEN`; until then, runs stop without changing anything, and `deploy-bundle.mjs` remains the fallback from a session. Sessions push, then check the run in the Actions tab.
+> **Update, December 9, 2026, latest: deploys now go through GitHub (D-037).** `.github/workflows/deploy.yml` deploys any push that changes the game, provided its history includes the live build (tag `deployed`; until the first run, `f81aa70`). The founder added the repository secret `CLOUDFLARE_API_TOKEN`, and the first GitHub deploy (run 48413569302, attempt 2) published commit `485bd64` as version `0cb5bcaa-b9ca-46d2-9f8c-8b608aad723e`: tests, build, deploy, 404 without the key and the `deployed` tag all passed, and `GATE_KEY` is still set. `deploy-bundle.mjs` remains the fallback from a session. Sessions push, then check the run in the Actions tab.
 >
 > **Update, December 9, 2026: growing up to Budling (D-036) is live as Cloudflare version `53f7fc1e-18da-4954-b8fb-fb7ff2be4db1`, build `game-bfbf44d99c` (hosted page SHA-256 `a263d9a7…1a722d39`, matching the deployed Worker), awaiting the founder's test.** Branch `claude/hatchling-to-budling-kmcarq`.
 >
