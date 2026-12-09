@@ -349,3 +349,16 @@ Questions for the founder:
 2. Pet it, then tap Look closer. Can you see all of it above the sheet, and do the lines about its felt, markings and tail ring true to your charts?
 3. Tap a See the connection. Does Our chart open on the right Moon or contact?
 4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: the genetics pass accepted
+
+The founder played page version `1796782787-6c20` on iPhone and accepted it, answering each question:
+
+- Rimi's felt took on a little of each of their colours, and the line about it landed.
+- After petting, Look Closer showed all of Rimi above the sheet. The lines about its felt, markings and tail ring true to their charts.
+- See the connection opened Our chart on the right Moon or contact.
+- Nothing felt off.
+
+This also settles the headless limitation noted at publish: on the phone, the hatchling shows above the open sheet.
+
+**Founder acceptance, December 9, 2026.** The genetics pass (D-025) is accepted on iPhone.

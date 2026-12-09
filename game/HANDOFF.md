@@ -1,6 +1,13 @@
 # Handoff: the hill and Mrs. Birdsong
 
-> **Update, December 9, 2026, latest: the genetics pass, first part (D-025), is published as page version `1796782787-6c20` (build `game-9dcb69ad33`) and awaits the founder's test.** Felt, Moon markings, the Mars tail and Look Closer are in. Still to do from design section 4: quirks and the favourite spot. The page is 14.70 MB of its 16 MiB, so the Cloudflare hosting plan (for the founder's approval before deploying) comes before the next large asset.
+> **Update, December 9, 2026, latest: the genetics pass, first part (D-025), page version `1796782787-6c20`, was accepted by the founder on iPhone.** `main` has been merged into this branch, bringing in the companion growth design, the hybrid asset production plan and four decisions, renumbered D-026 to D-029. The Budling and Bloom concept sheets CH-28 to CH-35 are in `concept-art/companions` with review notes. Next: the genetics pass, second part.
+>
+> **Hybrid asset production plan (research/hybrid-asset-production-plan.md).** Consult it for any companion, resident, wardrobe, building, vegetation, furniture or prop asset. Gate A facts from this session's container, December 9:
+>
+> - Blender 4.3.2 is installed at `/usr/local/bin/blender`.
+> - No Meshy connection is configured.
+>
+> The genetics work so far needs no new assets: marks, ornaments and tints are built in code on the existing hatchling GLBs. No generation, spending or pilot has been authorized. The Fox Budling pilot (Gate B) waits for the founder's go-ahead.
 >
 > **Update, December 9, 2026: the four hatchling families (D-024) (page version `1796780120-ef6c`, build `game-0ed52635f2`) were accepted by the founder on iPhone. Next: the genetics pass (design section 4).** The page is 14.69 MB of its 16 MiB, so the next large asset needs the hosting plan: a private deployment on the founder's existing free Cloudflare account (they hosted Astral Bloom there), written up for their approval before anything is deployed.
 >

@@ -47,6 +47,47 @@ Custody: this repository is private. Don't copy these images to public sites or 
 - [CH-09-what-the-charts-change](companions/CH-09-what-the-charts-change.png)
 - [CH-13-the-egg-and-the-meeting-of-two-stars](companions/CH-13-the-egg-and-the-meeting-of-two-stars.png)
 
+## Companion growth: Budling and Bloom
+
+The founder supplied these eight sheets on 9 December 2026 as the current looks for the Budling and Bloom stages. The bunny line (CH-28, CH-29) and bear line (CH-30, CH-31, the revised Clover Guardian) were accepted on 8 December ([D-028](../design/decisions.md)). The axolotl direction is approved in [D-029](../design/decisions.md); that approval covers the direction, not these particular sheets. The fox sheets carry no printed code, so CH-34 and CH-35 were assigned at intake. Original file names and hashes are in the manifest.
+
+- [CH-28-bunny-budling](companions/CH-28-bunny-budling.png)
+- [CH-29-bunny-bloom](companions/CH-29-bunny-bloom.png), "The Dandelion Fairy"
+- [CH-30-bear-budling](companions/CH-30-bear-budling.png), "The Woodland Bear"
+- [CH-31-bear-bloom](companions/CH-31-bear-bloom.png), "The Clover Guardian"
+- [CH-32-axolotl-budling](companions/CH-32-axolotl-budling.png), "The Pond Blossom"
+- [CH-33-axolotl-bloom](companions/CH-33-axolotl-bloom.png), "The Moonveil Dragon"
+- [CH-34-fox-budling](companions/CH-34-fox-budling.png), "Emberheart"
+- [CH-35-fox-bloom](companions/CH-35-fox-bloom.png), "The Cinderveil"
+
+### Where the sheets and the game's rules differ
+
+Each sheet's "genetic reference" panel is an example. In play, the rules in [design section 4](../design/game-design.md#what-the-charts-change) and [D-025](../design/decisions.md) decide what a hatchling inherits, and those traits carry through every stage. Read against those rules, these are the points to fix or keep in mind when the stages are modelled. None of them reopens an accepted design.
+
+- **Moon markings.** In the game each Moon leaves a mark by its element: a fire Moon gives rosy cheeks, a water Moon freckles, an earth Moon soft spots on the crown, an air Moon a gold crescent on the forehead.
+  - The bears' forehead crescent fits an air Moon. In play it is gold, leaning toward that person's colour, rather than cream.
+  - The axolotl's forehead star (CH-32, CH-33) is not a Moon mark in the game. Neither is the bunny Bloom's "subtle chest tuft" (CH-29).
+  - Nor should either be a family feature that every axolotl or bunny wears, since D-029 keeps family shading separate from Moon marks. Treat them as illustrations unless a star is added to the Moon table.
+- **Mars tail.** The sheets label the pom-pom (bunny, bear) and the fin (axolotl) as "Mars — tail type". In the game, Mars decides whether the tail is short, curls up, or is long and sweeping. The pom-pom and fin are family anatomy, so each stage needs all three forms of its family's tail. The sheets show one form each.
+- **The two colours.** Design section 5 gives each person one wing bud, and later one wing, in their own colour, and the colours come from the four element colours: peach, sage, butter yellow and lavender.
+  - The fox sheets (CH-34, CH-35) colour both buds and both wings alike.
+  - The axolotl sheets use "Moonwater Teal", which is not one of the four colours, so no player's axolotl would have a teal wing.
+- **Wing motif from the strongest contact.**
+  - CH-29's three-point constellation (trine) and CH-33's mirrored crescents (opposition) match the design.
+  - CH-31 shows one sharp-cornered diamond per wing. The design's square motif is interlocking rounded diamonds.
+  - CH-32's wing buds already carry diamonds (the square motif), while its reference panel and its Bloom are an opposition. The buds should either stay plain or hint at crescents.
+- **Venus ornaments.** These are side-specific, and their shapes follow element: fire tapered teardrops, earth rounded botanical shapes, air soft scallops, water flowing waves.
+  - The bears (botanical and scalloped) and axolotls (wave and scalloped) follow this.
+  - The bunny's inner-ear embroidery (CH-28) is a star on a stem in both ears, matching none of the four shapes and not differing by side.
+  - The fox sheets show no ear ornament.
+- **Small errors on the sheets.**
+  - CH-29's "Petal Pink" swatch reads `#E8AEλA`, which is not a valid colour.
+  - CH-32 writes the opposition glyph as ∅; the astrological glyph is ☍.
+  - CH-28 has no stage or element line, unlike the others.
+- **Watch in modelling.**
+  - CH-33's banded underside and back ridge could read as scales, which D-029 rules out for the Moonveil Dragon.
+  - The design describes the fox Bloom's wings as "dusky" ember-moth wings, and CH-35's are bright apricot. That is a reasonable reading, and the founder's call.
+
 ## Player base, skin tones, hair and clothing
 
 - [CH-10-player-base-and-skin-tones](wardrobe/CH-10-player-base-and-skin-tones.png)
