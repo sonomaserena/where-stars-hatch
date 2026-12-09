@@ -3,15 +3,16 @@
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES } from '../core/world.js';
 import { place } from '../core/mesh.js';
-import { createGame } from '../core/game.js';
+import { createGame, FAVOURITE } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
-import { silhouette, STAGES } from '../core/silhouettes.js';
+import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
+import { quirkPage } from '../core/quirks.js';
 import { rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
-import { JOURNAL } from '../core/content.js';
+import { JOURNAL, BOND } from '../core/content.js';
 import { clockText, season } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createAudio } from '../platform/audio.js';
@@ -396,7 +397,7 @@ let speech = null, hintCard = null, captionTimer = 0;
 function handleEvents() {
   const evs = game.events.splice(0);
   for (const e of evs) {
-    if (e.type === 'save') savePending = clock + 0.3;
+    if (e.type === 'save') { savePending = clock + 0.3; $('bond-btn').hidden = !garden.hatched?.quirks; }
     else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
     else if (e.type === 'say') showSpeech(e);
     else if (e.type === 'caption') { if (e.delay) setTimeout(() => showCaption(e.text), e.delay * 1000); else showCaption(e.text); }
@@ -408,6 +409,7 @@ function handleEvents() {
     else if (e.type === 'meet') setTimeout(() => showMeet(e), (e.delay || 0) * 1000);
     else if (e.type === 'chart') { if (garden.charts && garden.birth) openChart(garden, { aspect: e.aspect }); }
     else if (e.type === 'pet') offerCloser();
+    else if (e.type === 'bond') setTimeout(() => showBondCard(e), (e.delay || 0) * 1000);
   }
 }
 // ---------- Look Closer (design 9, D-025) ----------
@@ -492,7 +494,7 @@ function renderNotes(formOpen = false) {
   const sw = c => `<span class="swatch" style="background:${c}"></span>`, see = attrs => `<button class="see" ${attrs}>See the connection</button>`;
   const F = lastFrame?.hatchling || {}, night = (lastFrame?.sky?.stars ?? 0) > 0.6;
   const mood = F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
-    : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
+    : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'quirk' ? 'Busy with one of its habits' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
   const colour = (H.profile?.coat || [t.coat.a.colour])[0];
   const stages = STAGES.map(s => `<figure class="${s === 'hatchling' ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${s === 'hatchling' ? 'Hatchling, now' : s[0].toUpperCase() + s.slice(1) + ', someday'}</figcaption></figure>`).join('');
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(H.name)}</h2>
@@ -504,6 +506,7 @@ function renderNotes(formOpen = false) {
     <dt>Tail</dt><dd><p>${esc(L.tail)}</p>${t.tail.aspect != null ? see(`data-aspect="${t.tail.aspect}"`) : ''}</dd>
     <dt>${t.venus.map(x => sw(x.colour)).join('')}${fam === 'axolotl' ? 'Frills' : 'Ears'}</dt><dd>${L.venus.map(x => `<p>${esc(x.text)}</p>${see(`data-point="${x.who}:venus"`)}`).join('')}</dd>
     <dt>Favourite spot</dt><dd><p>${esc(L.spot.replace(/^Its favourite spot is /, '').replace(/^./, c => c.toUpperCase()))}</p>${t.spot.aspect != null ? see(`data-aspect="${t.spot.aspect}"`) : ''}</dd>
+    <dt>Quirks</dt><dd>${quirkNotes()}</dd>
     <dt>Right now</dt><dd>${esc(mood)}</dd>
     <dt>Growing up</dt><dd><div class="spot-stages" style="--now:${colour}">${stages}</div></dd>
     </dl>
@@ -513,6 +516,38 @@ function renderNotes(formOpen = false) {
     <datalist id="spot-pronoun-list">${['she/her', 'he/him', 'they/them', 'it/its'].map(p => `<option value="${p}">`).join('')}</datalist>
     <p class="hint">Both are optional and can change any time. Its name from your stars is ${esc(H.chartName || H.name)}.</p>
     <div class="row"><button data-name="save">Save</button><button data-name="reset">Use its star name</button></div></details>`;
+}
+// ---------- the Bond Book (design 4 and 9; D-032) ----------
+// One page for each quirk the players have come to understand: what it does, the real contact behind it
+// (or an honest stand-in), and See the connection. Pages still to find are left as blank outlines.
+function bondNames() { return garden.birth ? { a: garden.birth.a.name, b: garden.birth.b.name } : { a: 'One of you', b: 'the other' }; }
+function bondPages() {
+  const H = garden.hatched, fam = parts.creatureFamily || H.family;
+  // pages found, in the order they were found, then the blank ones still to find
+  return (H.quirks || []).map(q => ({ q, found: garden.bond?.pages?.[q.kind], page: quirkPage(q, bondNames(), garden.charts, H.name, fam) }))
+    .sort((x, y) => (x.found ? 0 : 1) - (y.found ? 0 : 1) || (x.found && y.found ? x.found.foundAt.localeCompare(y.found.foundAt) : 0));
+}
+const seeButton = i => (i >= 0 && garden.birth ? `<button class="see" data-aspect="${i}">See the connection</button>` : '');
+function quirkNotes() {
+  const list = bondPages(), found = list.filter(x => x.found), left = list.length - found.length;
+  if (!list.length) return '<p>Its habits are still its own secret.</p>';
+  if (!found.length) return `<p>${esc(BOND.none(garden.hatched.name))}</p>`;
+  return found.map(x => `<p class="quirk"><b>${esc(x.page.title)}.</b> ${esc(x.page.does)}</p>${seeButton(x.page.aspect)}`).join('')
+    + (left ? `<p class="soft">${left === 1 ? 'One more' : left === 2 ? 'Two more' : left + ' more'} still to find out.</p>` : '');
+}
+function openBond() {
+  const H = garden.hatched; if (!H?.quirks) return;
+  const list = bondPages(), k = list.filter(x => x.found).length, fam = parts.creatureFamily || H.family, colour = (H.profile?.coat || ['#f0c8a8'])[0];
+  const day = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
+  $('bond-pages').innerHTML = `<p class="bond-count">${esc(k === list.length ? BOND.all(H.name) : k ? BOND.some(k, list.length) : BOND.none(H.name))}</p>` + list.map(x => x.found
+    ? `<article class="bond-page">${quirkArt(fam, x.q.kind, colour)}<h3 class="name">${esc(x.page.title)}</h3><p class="meta">Understood ${esc(day(x.found.foundAt))}</p><p>${esc(x.page.does)}</p><p class="why">${esc(x.page.why)}</p>${seeButton(x.page.aspect)}</article>`
+    : `<article class="bond-page unfound"><div class="blank"></div><p>${esc(BOND.unfound)}</p></article>`).join('');
+  $('bond').hidden = false;
+}
+function showBondCard(e) {
+  const x = bondPages().find(x => x.q.kind === e.kind); if (!x) return;
+  const el = card('discovery', `<div class="who name">${esc(BOND.found)}</div><p><b>${esc(x.page.title)}</b>. ${esc(x.page.does)}</p><div class="row"><button class="primary" data-b>Open the Bond Book</button><button>Lovely</button></div>`);
+  el.onclick = ev => { if (ev.target.closest('[data-b]')) openBond(); el.remove(); };
 }
 function keepName(name, pronouns) {
   const H = garden.hatched;
@@ -752,6 +787,9 @@ function bindInput() {
     for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
   };
   $('journal-btn').onclick = openJournal;
+  $('bond-btn').hidden = !garden.hatched?.quirks;
+  $('bond-btn').onclick = openBond;
+  $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
   $('chart-btn').hidden = !garden.charts;
   $('chart-btn').onclick = () => openChart(garden);
   bindCloser();
@@ -853,6 +891,7 @@ function showResults() {
     'Evenings: ' + ((garden.history || []).map(e => e.evening + ' (' + e.scene + ', ' + e.played + ' s, talked ' + e.talked + (e.asked?.length ? ', asked ' + e.asked.join('+') : '') + ')').join(' · ') || 'none noted yet'),
     'Births: ' + birthsLine() + ' · chart engine ' + CHART_VERSION,
     'Hatching: ' + hatchLine(),
+    'Quirks: ' + (garden.hatched?.quirks ? garden.hatched.quirks.map(q => q.kind + (q.symbolic ? ' (stand-in)' : ' (' + q.planets.join(' ' + q.type + ' ') + ')') + (garden.bond?.pages?.[q.kind] ? ', page found on evening ' + garden.bond.pages[q.kind].visit : ', page not found yet')).join(' · ') + ' · ' + (game.visit.pagesFound || 0) + ' found this evening' : 'none yet'),
     'Orchard: ' + SEASON + ' · this evening ' + game.orchard.st.shakes + ' shakes, ' + game.orchard.st.given + ' apples shared · in all ' + garden.orchard.shakes + ' shakes, ' + garden.orchard.apples + ' from the basket, ' + garden.orchard.shared + ' shared',
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
@@ -873,4 +912,4 @@ function birthsLine() {
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
-window.__wsh = { get parts() { return parts; }, dock: DOCK, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { get parts() { return parts; }, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

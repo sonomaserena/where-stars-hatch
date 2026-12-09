@@ -16,7 +16,8 @@ import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG } from './content.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND } from './content.js';
+import { quirksOf } from './quirks.js';
 import { EARS } from './creatures.js';
 import { traits, profileOf } from './traits.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling;
@@ -55,6 +56,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   garden.lastVisitAt = new Date(now).toISOString();
   // the hatchling's genetic profile is fixed the night it hatches; one from before profiles gets its own now (D-030)
   if (garden.hatched && garden.charts?.a && garden.charts?.b && !garden.hatched.profile) garden.hatched.profile = { ...profileOf(traits(garden.charts)), family: garden.hatched.family };
+  // and so are its quirks (D-032); one from before quirks gets its own now
+  if (garden.hatched && garden.charts?.a && garden.charts?.b && !garden.hatched.quirks) garden.hatched.quirks = quirksOf(garden.charts);
+  garden.bond ||= { pages: {} };
   emit('save');
 
   // ---------- state ----------
@@ -63,7 +67,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const player = { w: walker(doorStep, tangent(v.sub(PLACES.dock, doorStep), doorStep)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
   const hatch = { w: walker(v.norm(v.add(doorStep, v.mul(COTTAGE_FRAME.r, 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
-    jump: null, squish: 0, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
+    jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0 };
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false };
   // the camera starts a little to one side, so the path and the lantern show past the player
@@ -123,6 +127,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // the orchard on the path home, in the real season (D-023)
   const orchard = createOrchard({ garden, visit, emit, rand, season });
   let hill = { close: false, idleNearChair: false }, knitIdle = 0, favIdle = 0, favNext = 20, favSaid = false;
+  // quirks: the first a little way into the evening, then a breather after each page; two pages an evening at most
+  let quirkNext = returning ? 20 : 40, quirkIdle = 0;
+  visit.pagesFound = 0;
 
   // ---------- hints: each one once per garden, one at a time ----------
   function hint(id, delay = 0) {
@@ -276,7 +283,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function pet() {
     if (hatch.mode === 'waiting') { wake(); return; }
-    hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25];
+    hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25]; hatch.petAt = visit.time;
     emit('sound', { name: 'trill' });
     if (hatch.mode === 'follow') hatch.look = 1.5;
     if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
@@ -308,6 +315,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     emit('sound', { name: 'tap' });
     if (id.startsWith('orchard:')) { orchardTap(id); return; }
     if (id === 'hatchling' && orchard.held && dist(player.w.n, hatch.w.n) < 2.5) { orchardTap('orchard:give'); return; }
+    if (id === 'hatchling' && quirkOpen()) { if (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting') respondQuirk(); else walkTo(hatch.w.n, 'quirk', 0.8); return; }
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
     if (id === 'angler') { if (near(seatPoint(angler.seat), 1.7)) talk(); else walkTo(at(angler.seat[0] + 0.15, angler.seat[1] - 0.55), 'talk', 0.3); return; }
     if (id === 'frog') { if (player.mode === 'sitting' && !frog.visible) { caption(FROG.notYet); return; } lookAtFrog(); return; }
@@ -364,6 +372,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // the one action the big button offers here, if any
   function action() {
     if (opening) return opening.phase === 'egg' ? { id: 'egg', label: 'Warm the egg' } : null;
+    if (quirkOpen() && (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting' && hatch.q.kind === 'stillness')) return { id: 'quirk', label: BOND.kinds[hatch.q.kind].respond };
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
@@ -378,6 +387,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'meet:done') return finishOpening();
     if (opening) { if (id === 'egg') warmEgg(); return; }
     if (id === 'stand') return standUp();
+    if (id === 'quirk') return respondQuirk();
     if (id === 'look') return lookAtFrog();
     if (id === 'later') return;
     if (id === 'scope:look') return birdsong.canLook() ? lookThrough() : undefined;
@@ -447,9 +457,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function finishOpening() {
     if (!opening) return;
     garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family, felt: true,
-      profile: { ...profileOf(traits(garden.charts)), family: kin.family } };
+      profile: { ...profileOf(traits(garden.charts)), family: kin.family }, quirks: quirksOf(garden.charts) };
     opening = null; frame.opening = null; frame.hatchling.hidden = false; visit.opening = false; visit.hatchedTonight = true;
-    hatch.mode = 'follow'; hatch.lift = 0;
+    hatch.mode = 'follow'; hatch.lift = 0; quirkNext = visit.time + 40;
     cam.heading = rotate(player.w.f, player.w.n, -0.38);
     emit('save');
     hint('start', 1.5);
@@ -508,7 +518,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (d < a.arrive) {
         player.auto = null; player.speed = 0;
         if (a.then === 'talk') talk(); else if (a.then === 'inspect') inspectFrog(); else if (a.then === 'sitdown') sitDown();
-        else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside();
+        else if (a.then === 'pet') pet(); else if (a.then === 'inside') goInside(); else if (a.then === 'quirk') respondQuirk();
         else if (a.then === 'birdsong') { faceBird(); birdsong.talk(); } else if (a.then === 'eyepiece') atEyepiece();
         else if (a.then?.startsWith('orchard:')) orchardTap(a.then, true);
       } else {
@@ -564,6 +574,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     angler.bob += dt;
     angler.tip = angler.activity === 'snag' ? 0.2 + Math.sin(angler.bob * 2.3) * 0.05 : Math.sin(angler.bob * 0.7) * 0.04 + (Math.sin(angler.bob * 0.23) > 0.92 ? 0.12 : 0);
+    angler.kick = Math.max(0, (angler.kick || 0) - dt * 2.5); angler.tip += Math.sin(angler.kick * Math.PI) * 0.14;
     if (angler.activity === 'snag' && nearBench && angler.madeRoom && !angler.shift) {
       angler.snagT += dt;
       if (!visit.snagSeen && angler.snagT > 2.5) { visit.snagSeen = true; caption(ANGLER.snag.seen); }
@@ -600,6 +611,14 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     for (const key of ['distance', 'pitch', 'lift']) cam[key] += (goal[key] - cam[key]) * k;
     if (cam.view === 'closer') { const front = v.mul(player.w.f, -1), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, front, player.w.n) * k); }
     if (cam.view === 'look') { const lily = at(D.lily[0], D.lily[1]), h = tangent(cam.heading, player.w.n); cam.heading = rotate(h, player.w.n, signedAngle(h, toward(player.w, lily), player.w.n) * k); }
+    // a habit starting: turn, gently, to look past you at the little one (walking takes the camera back)
+    if (dir) cam.aimUntil = 0;
+    // side-on to the two of you, so neither hides the other; whichever side is the shorter turn
+    if (cam.aimUntil > visit.time && !cam.override && dist(player.w.n, hatch.w.n) > 0.4) {
+      const h = tangent(cam.heading, player.w.n), to = toward(player.w, hatch.w.n);
+      const sides = [1.15, -1.15].map(a => signedAngle(h, rotate(to, player.w.n, a), player.w.n)), turn = Math.abs(sides[0]) < Math.abs(sides[1]) ? sides[0] : sides[1];
+      cam.heading = rotate(h, player.w.n, turn * Math.min(1, dt * 2.2));
+    }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
     const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
@@ -635,6 +654,153 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     return { pos: place(fr, 1.4, 0.75, -1.5), target: place(fr, 0.0, -0.3, -0.75), up };
   }
 
+  // ---------- quirks (design 4; D-032) ----------
+  // Each kind has a place where it shows, a habit it repeats until you respond, and a short ending, after
+  // which the Bond Book gains its page. Walk away and it gives up quietly; it will do it again another time.
+  const lilyN = at(D.lily[0], D.lily[1]);
+  const QUIRK_SPOT = {
+    tiptoe: { n: FAVOURITE.hilltop.n, view: FAVOURITE.hilltop.view, near: 4.5 },
+    staring: { n: at(-2.3, -0.4), view: lilyN, near: 4.5 },
+    digging: { n: FAVOURITE.orchard.n, view: FAVOURITE.orchard.view, near: 5 },
+  };
+  const ENDING = { showoff: 2.4, circles: 4.6, chatter: 3.4, preen: 2.2, pounce: 2.2, tiptoe: 3, stillness: 4, zoomies: 4, staring: 3.6, digging: 3.2 };
+  const quirkLine = (kind, key) => ownEars(BOND.kinds[kind][key].replace(/\{n\}/g, garden.hatched.name));
+  const quirkOpen = () => hatch.mode === 'quirk' && hatch.q.phase === 'do' && hatch.q.t > 0.8;
+  function quirkReady(kind, nearBench) {
+    const h = hatch, follow = h.mode === 'follow', sp = QUIRK_SPOT[kind];
+    if (kind === 'preen') return follow && h.petAt != null && visit.time - h.petAt > 1.6 && visit.time - h.petAt < 6;
+    if (kind === 'chatter') return follow && quirkIdle > 2 && frog.visible && dist(player.w.n, PLACES.dock) < 6 && dist(h.w.n, lilyN) < 5;
+    if (kind === 'stillness') return h.mode === 'bench' && h.onBenchT > 3 && angler.activity !== 'snag';
+    if (sp) return follow && quirkIdle > 2 && dist(player.w.n, sp.n) < sp.near && player.mode === 'free';   // when you pause there
+    // anywhere you stop for a moment, out in the open
+    return follow && quirkIdle > 3 && player.mode === 'free' && dist(h.w.n, player.w.n) < 2.5 && !nearBench && !onWalkway(player.w.n);
+  }
+  function startQuirk(kind) {
+    const h = hatch;
+    h.q = { kind, phase: QUIRK_SPOT[kind] ? 'go' : 'do', t: 0, walk: 0, beat: -1, ang: 0, dir: 1, said: {} , from: h.mode };
+    h.mode = 'quirk';
+    if (h.q.phase === 'do') beginQuirk();
+  }
+  function beginQuirk() {
+    const q = hatch.q;
+    q.phase = 'do'; q.t = 0;
+    if (q.kind === 'zoomies') { const off = v.sub(hatch.w.n, player.w.n), side = v.cross(player.w.n, player.w.f); q.ang = Math.atan2(v.dot(off, side), v.dot(off, player.w.f)); }
+    caption(quirkLine(q.kind, 'observe'));
+    if (q.kind === 'stillness' || q.kind === 'staring') hatch.still = true;
+    if (q.kind === 'chatter') frog.heardThisVisit = true;   // its own line, not the frog's
+    if (player.mode === 'free' && !player.auto) cam.aimUntil = visit.time + 2.5;   // the camera comes round so you can see it
+  }
+  function respondQuirk() {
+    if (!quirkOpen()) return;
+    const q = hatch.q;
+    q.phase = 'resolve'; q.t = 0; q.beat = -1;
+    caption(quirkLine(q.kind, 'resolve'));
+    if (q.kind === 'showoff' || q.kind === 'pounce' || q.kind === 'zoomies') wave();
+    if (q.kind === 'pounce') { q.from = hatch.w.n; q.to = v.norm(v.add(player.w.n, v.mul(player.w.f, 0.45 / RADIUS))); }
+    if (q.kind === 'tiptoe') turnToward(player.w, toward(player.w, QUIRK_SPOT.tiptoe.view), Math.PI);
+    if (q.kind === 'staring' && player.mode === 'free') turnToward(player.w, toward(player.w, lilyN), Math.PI);
+  }
+  function endQuirk(found) {
+    const h = hatch, kind = h.q.kind;
+    h.mode = kind === 'stillness' && h.q.from === 'bench' ? 'bench' : 'follow';
+    h.q = null; h.still = false; h.lieTo = 0;
+    quirkNext = visit.time + (found ? 45 : 30);
+  }
+  function findPage(kind) {
+    garden.bond.pages[kind] = { foundAt: new Date(now + visit.time * 1000).toISOString(), visit: garden.visits };
+    visit.pagesFound++;
+    emit('bond', { kind, delay: 0.9 });
+    emit('sound', { name: 'chime', delay: 0.7 });
+    hint('bond', 6);
+    emit('save');
+  }
+  function updateQuirk(dt, stepToward) {
+    const h = hatch, q = h.q, k = q.kind;
+    q.t += dt;
+    // walk away and it gives up, quietly, for now
+    if (q.phase !== 'resolve' && (dist(player.w.n, h.w.n) > (k === 'zoomies' ? 9 : 7) || q.t > 60)) { if (k === 'stillness') h.lift = D.bench.seatHeight + 0.01; endQuirk(false); return; }
+    if (q.phase === 'go') {
+      const sp = QUIRK_SPOT[k];
+      if (dist(h.w.n, sp.n) > 0.2 && (q.walk += dt) < 9) { stepToward(sp.n, 1.7, dt); return; }
+      beginQuirk();   // something in the way: it does it where it got to
+    }
+    const R = q.phase === 'resolve', t = q.t, once = id => (q.said[id] ? false : (q.said[id] = true));
+    const beat = period => { const n = Math.floor(t / period); if (n === q.beat) return false; q.beat = n; return true; };
+    h.speed = 0; h.hop = 0; h.lift = k === 'stillness' ? D.bench.seatHeight + 0.01 : groundLift(h.w.n);
+    const faceYou = r => turnToward(h.w, toward(h.w, player.w.n), dt * r);
+    const spin = (rate, hop) => { h.w.f = rotate(h.w.f, h.w.n, rate * dt); h.lift += hop; };
+    if (k === 'showoff') {
+      // a spinning hop, then a look to see whether you saw
+      const c = t % 2.8;
+      if (!R && beat(2.8)) emit('sound', { name: 'hop' });
+      if (R && once('hop')) emit('sound', { name: 'hop' });
+      if (c < 0.7 && (!R || t < 0.7)) spin(Math.PI * 2 / 0.7, Math.sin(Math.PI * c / 0.7) * (R ? 0.24 : 0.17));
+      else faceYou(6);
+      if (R && t > 0.75 && once('pleased')) { h.squish = 1; h.earT = [0.01, 0.01]; h.eyesClosedUntil = visit.time + 0.9; emit('sound', { name: 'trill' }); }
+    } else if (k === 'circles') {
+      // three turns round on the spot, a flop, then up and round again, never quite right
+      const c = R ? t : t % 7.7, turning = R ? t < 2.1 : c < 6.3;
+      if (turning) { h.lieTo = 0; h.w.f = rotate(h.w.f, h.w.n, 3 * dt); walk(h.w, h.w.f, 0.6 * dt); h.speed = 0.6; h.hopT += dt * 4.5; h.lift += Math.abs(Math.sin(h.hopT)) * 0.05; }
+      else { h.lieTo = 1; if (once(R ? 'settled' : 'flop' + Math.floor(t / 7.7))) { h.squish = 0.5; emit('sound', { name: R ? 'trill' : 'tap', gain: 0.6 }); } if (R) { faceYou(3); h.eyesClosedUntil = t > 3.2 ? visit.time + 0.3 : 0; } }
+    } else if (k === 'chatter') {
+      // the frog croaks, it trills back; round and round, until you stop to listen and they both go quiet
+      turnToward(h.w, toward(h.w, lilyN), dt * 4);
+      const period = R ? 1.5 : 3.2, c = t % period;
+      frog.croakT = 0;
+      if ((!R || t < 1.6) && beat(period)) { frog.puff = 1; frog.ripples.push(0); emit('sound', { name: 'croak' }); q.reply = true; }
+      if (q.reply && c > 0.65) { q.reply = false; h.squish = 0.6; h.earT = [0.01, 0.12]; emit('sound', { name: 'trill' }); }
+    } else if (k === 'preen') {
+      // one ear, then the other, smoothed very carefully
+      if (!R && beat(0.75)) { h.earT[q.beat % 2] = 0.01; h.squish = Math.max(h.squish, 0.22); h.eyesClosedUntil = visit.time + 0.35; }
+      if (R && once('wriggle')) { h.squish = 1; h.earT = [0.01, 0]; emit('sound', { name: 'trill' }); }
+      if (R) faceYou(4);
+    } else if (k === 'pounce') {
+      if (!R) {
+        // round and round after its tail, then a dizzy wobble
+        const c = t % 2.6;
+        if (beat(2.6)) emit('sound', { name: 'hop' });
+        if (c < 1.6) spin(7, Math.abs(Math.sin(t * 12)) * 0.05); else h.w.f = rotate(h.w.f, h.w.n, Math.sin(t * 9) * dt * 2.2);
+      } else {
+        // and then your fingers, which are much more interesting
+        const j = Math.min(1, t / 0.5);
+        h.w.n = v.norm(v.lerp(q.from, q.to, smooth(j))); h.lift += Math.sin(Math.PI * j) * 0.25; faceYou(10);
+        if (j >= 1 && once('land')) { h.squish = 1; h.earT = [0.01, 0.2]; emit('sound', { name: 'hop' }); }
+      }
+    } else if (k === 'tiptoe') {
+      // hop after hop at the top of the hill, to see that little bit further
+      turnToward(h.w, toward(h.w, QUIRK_SPOT.tiptoe.view), dt * 4);
+      if (!R) { const c = t % 1.5; if (c < 0.6) h.lift += Math.sin(Math.PI * c / 0.6) * 0.22; if (beat(1.5)) { h.earT = [0.01, 0.01]; emit('sound', { name: 'hop', gain: 0.7 }); } }
+      else if (t > 1.2 && once('content')) { h.squish = 0.5; h.eyesClosedUntil = visit.time + 1.2; }
+    } else if (k === 'stillness') {
+      // not an ear, not a blink: watching the float the way the Angler does, until the float bobs
+      turnToward(h.w, facePond(h.w.n), dt * 3);
+      if (R && t > 2.2 && once('bob')) { angler.kick = 1; h.squish = 0.45; h.earT = [0.01, 0.01]; emit('sound', { name: 'trill', gain: 0.5 }); }
+    } else if (k === 'zoomies') {
+      if (!R) {
+        // a wide loop round you, ears flat, and back the other way, faster
+        if (beat(5)) q.dir = q.beat % 2 ? -1 : 1;
+        q.ang += q.dir * (1.7 + Math.min(1, t / 10) * 0.6) * dt;
+        const side = v.cross(player.w.n, player.w.f), off = v.add(v.mul(player.w.f, Math.cos(q.ang)), v.mul(side, Math.sin(q.ang)));
+        stepToward(v.norm(v.add(player.w.n, v.mul(off, 1.7 / RADIUS))), 3.4, dt);
+      } else {
+        // once more round, and straight into your arms
+        const arms = v.norm(v.add(player.w.n, v.mul(player.w.f, 0.38 / RADIUS)));
+        if (!q.said.in && dist(h.w.n, arms) > 0.08 && t < 2) stepToward(arms, 3.6, dt);
+        else { if (once('in')) { h.squish = 1; h.lieTo = 1; emit('sound', { name: 'trill' }); } faceYou(5); h.eyesClosedUntil = visit.time + 0.3; }
+      }
+    } else if (k === 'staring') {
+      turnToward(h.w, toward(h.w, lilyN), dt * 3);
+      if (R && t > 0.8 && once('ring')) frog.ripples.push(0);
+      if (R && t > 1.8 && t < 2.6) { h.still = false; faceYou(4); }
+    } else if (k === 'digging') {
+      // earth flying, nose right down in it; then patted back down, very carefully
+      turnToward(h.w, toward(h.w, QUIRK_SPOT.digging.view), dt * 4);
+      if (!R) { if (beat(0.24)) { h.squish = 0.5; if (q.beat % 6 === 0) emit('sound', { name: 'shuffle', gain: 0.7 }); } h.lift += Math.abs(Math.sin(t * 13)) * 0.02; }
+      else { if (t > 0.8 && once('pat1')) { h.squish = 0.6; emit('sound', { name: 'tap', gain: 0.6 }); } if (t > 1.6 && once('pat2')) { h.squish = 0.6; emit('sound', { name: 'tap', gain: 0.6 }); } if (t > 2.2) h.eyesClosedUntil = visit.time + 0.3; }
+    }
+    if (R && t > ENDING[k]) { findPage(k); endQuirk(true); }
+  }
+
   function updateHatchling(dt, nearBench) {
     const h = hatch, slow = reducedMotion ? 0.35 : 1;
     h.stretch = Math.max(0, h.stretch - dt);
@@ -643,7 +809,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     // ears flick now and then
     for (let i = 0; i < 2; i++) {
       if (h.earT[i] > 0) { h.earT[i] += dt; if (h.earT[i] > 0.45) h.earT[i] = 0; }
-      else if (rand() < dt * 0.12) h.earT[i] = 0.01;
+      else if (!h.still && rand() < dt * 0.12) h.earT[i] = 0.01;
     }
     const benchSeat = seatPoint(D.seats.hatchling);
     if (h.mode === 'waiting') {
@@ -654,6 +820,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return;
     }
     if (h.mode === 'waking') { h.wakeT -= dt; if (h.wakeT <= 0) h.mode = 'follow'; return; }
+    h.lie += (h.lieTo - h.lie) * Math.min(1, dt * 4);
+    if (h.mode === 'bench') h.onBenchT = (h.onBenchT || 0) + dt; else h.onBenchT = 0;
+    // its quirks (D-032): one of its habits, when the moment suits it, until you respond and understand it
+    quirkIdle = player.mode !== 'standing' && !player.auto && player.speed < 0.1 ? quirkIdle + dt : 0;
+    if ((h.mode === 'follow' || h.mode === 'bench') && !h.jump && visit.time > quirkNext && visit.pagesFound < 2 && cam.override !== 'shake' && cam.override !== 'frog') {
+      const q = (garden.hatched?.quirks || []).find(q => !garden.bond.pages[q.kind] && quirkReady(q.kind, nearBench));
+      if (q) startQuirk(q.kind);
+    }
+    if (h.mode === 'quirk') { updateQuirk(dt, stepToward); return; }
     // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
     knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
     if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }
@@ -773,9 +948,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     H.quat = basisQuat(hatch.w.n, hatch.w.f);
     H.scale = [1 + (1 - squash) * 0.6, squash * (1 + stretch * 0.14), 1 + (1 - squash) * 0.6];
     if (hatch.asleep) { const b = Math.sin(visit.time * 1.6) * 0.025; H.scale = [1.12 + b, 0.8 - b, 1.12 + b]; }
+    else if (hatch.lie > 0.01) { const k = smooth(hatch.lie); H.scale = [H.scale[0] + 0.12 * k, H.scale[1] - 0.2 * k, H.scale[2] + 0.12 * k]; }   // lying down
     const closed = visit.time < hatch.eyesClosedUntil || stretch > 0.4;
     hatch.eyes += ((closed ? 0.12 : 1) - hatch.eyes) * 0.3;
-    if (!closed && rand() < 0.004) hatch.eyes = 0.15; // a blink
+    if (!closed && !hatch.still && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
     H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0));
@@ -843,6 +1019,6 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       return toward(player.w, visit.testLeg === 'dock' ? PLACES.dock : visit.testLeg === 'shore' ? shore : PLACES.hill);
     },
     birdsong, orchard,
-    debug: { OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
+    debug: { OPENING_VIEW, player, hatch, angler, frog, visit, cam, birdsong, offers: () => personalChoices(), quirk: kind => { visit.pagesFound = 0; startQuirk(kind); }, respond: () => { if (hatch.q) hatch.q.t = Math.max(hatch.q.t, 1); respondQuirk(); }, setHour: h => { visit.hour = h; }, teleport: n => { player.w.n = v.norm(n); } },
   };
 }

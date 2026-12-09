@@ -366,3 +366,27 @@ December 9, 2026. The founder asked for Look Closer to work like a character cre
 Checks: 80 tests pass, three of them new: every family has its own three outlines, they grow by the targets with wings only at Bloom, and the rug is checked. Headless renders cover all four families from the front, turned, from behind and at face distance, in portrait and landscape. A run-through checked that the evening pauses, See the connection opens Our chart on the right Venus above the page, rename, reset, Escape and close all work, and the evening resumes. The browser regressions pass. The in-world "closer" camera that the last version of Look Closer used is gone.
 
 **Founder acceptance, December 9, 2026.** The founder tested page version `1796792406-eb2d` on iPhone and accepted D-031: the stage, rug, pause and field notes are what they wanted; it turns and zooms as expected and looks right from every side; the growth outlines follow their family's own line; See the connection and Name and pronouns work; and nothing felt off.
+
+## D-032 · Quirks, their encounters and the Bond Book
+
+December 9, 2026. The next step toward the Budling (design 4, "Hatchling to Budling"): the hatchling's quirks, each found through a small encounter and explained on a Bond Book page.
+
+- **Where quirks come from.** Each square or opposition between the two charts, strongest first, gives the hatchling a habit, shaped by whichever planet in the contact has most to say about behaviour (the personal planets first, and never the same habit twice). Contacts that lean on a Moon without a birth time are used only when there aren't enough certain ones, and their pages say to hold them loosely. Across 2,000 synthetic pairs, all but two had three real quirks. A pair with fewer gets clearly labelled stand-ins, chosen from the habits that can happen anywhere, so every garden can find all three. No contact is ever made up. Conjunctions don't count as hard aspects here.
+- **The ten habits**, one per planet: the Sun's wants you to watch; the Moon's turns round three times before it settles; Mercury's answers the frog back at dusk; Venus's tidies its ears after every cuddle; Mars's chases its own tail; Jupiter's has to see over everything from the hilltop; Saturn's keeps as still as the Angler on the dock bench; Uranus's gets the zoomies; Neptune's sees something in the pond; Pluto's digs under the apple trees. Four show wherever you stop for a moment, one after a cuddle, and five in their own places, when you pause there.
+- **The encounter.** The little one does the thing and a caption says what it's doing, and the camera turns gently to show it. The action button offers a response (Wait for it, Clap for it, Look too and so on), and tapping the hatchling does the same. It finishes its habit, and a card says a new page is in the Bond Book. Walk away and it gives up quietly, with no page, and does it again later. The first habit comes about forty seconds into an evening, and there's a breather after each page. Two pages an evening at most, so getting to know it takes more than one evening.
+- **The Bond Book.** It has its own button at the top of the screen once the hatchling has hatched. It's a stitched scrapbook with one page per quirk: a drawing of the little one in its own felt with the habit pencilled round it, the date it was understood, what it does, the real contact in the pair's own names with a line on why that planet and that kind of contact give this habit, and See the connection. Pages not yet found are blank outlines. The Look Closer notes gain a Quirks section listing the ones understood and how many are still to find.
+- **Kept with the hatchling.** The three quirks are fixed the night it hatches, and an older hatchling gets them once, like the profile (D-030). They hold the habit, the two planets and the kind of contact: no signs, degrees or births. Pages found are saved with the garden and travel with the account copy. An older save gains an empty Bond Book, and a damaged one is caught.
+- **Not yet:** the sleepy walk home and the Budling growth once all the pages are found. Found habits recurring now and then as plain behaviour. Lines that follow the chosen pronouns.
+
+Checks: 90 tests pass, ten of them new:
+- quirks come only from real squares and oppositions;
+- a pair without them gets labelled stand-ins and no contact;
+- the page wording, including frills for an axolotl and holding a Moon loosely;
+- an encounter from the first caption to the saved page, and tapping to respond;
+- walking away gives up with no page;
+- a place habit waits for its place;
+- two pages an evening;
+- all ten habits play through to a page;
+- the quirks are fixed and kept, the account copy holds no births, and old and damaged saves are handled.
+
+In the browser, each of the ten habits was rendered from first caption to page card, then the Bond Book and its See the connection.

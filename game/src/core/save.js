@@ -33,6 +33,7 @@ export function newGarden(now = Date.now()) {
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
     hatchling: { diaryCursor: 0, returnCursor: 0 },
     orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
+    bond: { pages: {} },                          // the Bond Book (D-032): quirk kind -> { foundAt, visit }
     birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false }, // heard: topic -> visit
     flags: { satTogether: false, eveningsEnded: 0 },
     hints: [],                                    // hint ids already shown
@@ -67,6 +68,8 @@ export function validate(d) {
   if (d.charts !== undefined && !(isObj(d.charts) && isObj(d.charts.a) && isObj(d.charts.b))) p.push('the charts are damaged');
   if (d.hatched !== undefined && !(isObj(d.hatched) && typeof d.hatched.name === 'string')) p.push('the hatchling record is damaged');
   else if (d.hatched?.profile !== undefined && !(isObj(d.hatched.profile) && Number.isInteger(d.hatched.profile.v) && Array.isArray(d.hatched.profile.coat))) p.push('the hatchling’s profile is damaged');
+  if (d.hatched?.quirks !== undefined && !(Array.isArray(d.hatched.quirks) && d.hatched.quirks.every(q => isObj(q) && typeof q.kind === 'string'))) p.push('the hatchling’s quirks are damaged');
+  if (d.bond !== undefined && !(isObj(d.bond) && isObj(d.bond.pages) && Object.values(d.bond.pages).every(e => isObj(e) && typeof e.foundAt === 'string'))) p.push('the Bond Book is damaged');
   return p;
 }
 
@@ -81,7 +84,7 @@ export function migrate(version, data) {
   // fill anything a hand-made or partial save left out, without touching what is there
   const base = newGarden(Date.parse(d?.createdAt) || Date.now());
   for (const k of Object.keys(base)) if (d[k] === undefined) d[k] = base[k];
-  for (const k of ['angler', 'hatchling', 'birdsong', 'orchard', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
+  for (const k of ['angler', 'hatchling', 'birdsong', 'orchard', 'bond', 'flags', 'settings']) d[k] = { ...base[k], ...d[k] };
   return d;
 }
 

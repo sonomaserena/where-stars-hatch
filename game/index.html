@@ -43,6 +43,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px calc(env(safe-area-inset-left) + 10px);pointer-events:none}
 .top>*{pointer-events:auto}.top .grow{flex:1}
 .pill{background:rgba(255,248,236,.9);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:800;min-height:40px;box-shadow:0 2px 6px rgba(37,40,79,.2)}
+.top .pill{white-space:nowrap}@media (max-width:430px){.top{gap:6px}.top .pill{padding:8px 11px;font-size:14px}}
 #fps{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;padding:6px 10px;min-height:0;background:rgba(255,248,236,.6)}
 #stick{position:absolute;left:calc(env(safe-area-inset-left) + 22px);bottom:calc(env(safe-area-inset-bottom) + 26px);width:128px;height:128px;border-radius:50%;background:rgba(255,248,236,.3);border:2px solid rgba(255,248,236,.8);touch-action:none}
 #knob{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:#fff8ec;box-shadow:0 2px 6px rgba(37,40,79,.35);pointer-events:none}
@@ -107,6 +108,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .entry svg{width:120px;height:auto;background:var(--paper2);border-radius:12px}
 .entry h3{margin:0 0 2px}.entry .meta{font-size:13px;color:var(--soft);margin:0 0 6px}
 @media (max-width:420px){.entry{grid-template-columns:1fr}.entry svg{width:100%;max-width:220px}}
+/* the Bond Book (D-032): a hand-bound scrapbook, one page for each quirk understood */
+#bond .sheet{background:#fbf3e4;background-image:repeating-linear-gradient(90deg,transparent 0 22px,rgba(226,207,224,.25) 22px 23px)}
+.bond-count{margin:0 0 8px;color:#6e5a80;font-weight:700}
+.bond-page{background:#fffaf0;border:1.5px solid #e6d6bd;border-radius:6px 16px 16px 6px;box-shadow:inset 6px 0 0 #ecdcc4,0 2px 6px rgba(74,63,92,.12);padding:12px 14px 10px 20px;margin:0 0 12px}
+.bond-page .quirk-art{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 4px}
+.bond-page h3{margin:0 0 2px;font-size:20px}.bond-page .meta{font-size:13px;color:var(--soft);margin:0 0 6px}.bond-page p{margin:0 0 6px}
+.bond-page .why{color:#5d4f6e;font-style:italic}
+.bond-page.unfound{border-style:dashed;background:transparent;box-shadow:none;text-align:center;color:var(--soft)}
+.bond-page.unfound .blank{height:70px;margin:4px auto 8px;max-width:180px;border:2px dashed #dccbb2;border-radius:50% 50% 40% 40%}
+.bond-page button.see,.card button.see{display:block;margin:0;padding:4px 0;min-height:36px;border:0;background:none;color:var(--rose);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.spot-notes .quirk b{font-weight:800}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
 .toggle input{width:24px;height:24px;accent-color:var(--ink)}
 textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fffdf7;color:var(--ink)}
@@ -218,7 +230,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <button class="big quiet" id="return" hidden>Return to garden<small id="return-sub" style="color:#f3e5ee"></small></button>
     </div>
     <div id="loading" hidden><div class="bar"><i id="bar"></i></div><div id="loading-text">Unpacking…</div></div>
-    <p class="note">A private test build. The boy is the test character; your hatchling's family, felt, markings, ear ornaments and favourite spot come from your two charts. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
+    <p class="note">A private test build. The boy is the test character; your hatchling's family, felt, markings, ear ornaments, favourite spot and quirks come from your two charts. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
   </div>
 </section>
 
@@ -241,6 +253,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <button class="pill" id="chart-btn" hidden>Our chart</button>
     <span class="grow"></span>
     <span class="pill" id="fps" hidden>– fps</span>
+    <button class="pill" id="bond-btn" hidden>Bond book</button>
     <button class="pill" id="journal-btn">Journal</button>
   </div>
   <div id="named" hidden></div>
@@ -264,6 +277,12 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <h2 class="name">Field journal</h2>
     <p class="soft">Small lives noticed on the planet.</p>
     <div id="entries"></div>
+    <div class="row"><button class="primary" data-close>Close</button></div>
+  </div></div>
+
+  <div class="veil" id="bond" hidden><div class="sheet" role="dialog" aria-label="Bond Book">
+    <h2 class="name">Bond Book</h2>
+    <div id="bond-pages"></div>
     <div class="row"><button class="primary" data-close>Close</button></div>
   </div></div>
 
@@ -299,10 +318,10 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div class="veil" id="results" hidden><div class="sheet" role="dialog" aria-label="Results">
     <h2 class="name">Results</h2>
     <div class="ask"><b>Tell me, in your own words:</b><ol>
-      <li>Pet your hatchling and tap Look closer (or press and hold on it). Does it feel like the stage you wanted: the little one on its rug, the evening paused behind it, its field notes beside it?</li>
-      <li>Drag to turn it all the way round, then try Face, Full and Back, and a pinch. Does it turn and zoom the way you expect, and does anything look wrong from any side?</li>
-      <li>Under Growing up, do the Budling and Bloom outlines look like your family’s own line? Try a See the connection and the Name and pronouns box too.</li>
-      <li>Anything that felt off: hard to tap, too slow, a stutter, a warm phone?</li>
+      <li>Spend an evening with your hatchling and stop now and then: on the path, by the pond, on the hilltop, in the orchard, on the bench at dusk, and after a cuddle. When it starts one of its habits, can you tell what it's doing, and does responding feel like a small warm moment rather than a chore?</li>
+      <li>Open the Bond Book from the top of the screen or from the card. Does it feel like a scrapbook of getting to know it? Does the line about where each quirk came from ring true for the two of you? Try See the connection.</li>
+      <li>You can find two pages an evening, so the third waits for another evening (go in for the night and come back). Does that pace feel right, too slow or too fast?</li>
+      <li>Anything that felt off: a habit you couldn't see, a button hard to tap, a stutter, a warm phone?</li>
     </ol></div>
     <pre id="report"></pre>
     <div class="row"><button class="primary" id="copy">Copy results</button><button data-close>Back to the planet</button></div>

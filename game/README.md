@@ -433,3 +433,24 @@ The founder played page version `1796792406-eb2d` on iPhone and accepted it, ans
 - Nothing felt off.
 
 **Founder acceptance, December 9, 2026.** D-031 is accepted on iPhone.
+
+### Published December 9, 2026: quirks, their encounters and the Bond Book (D-032)
+
+Page version `1796794908-a248`, build `game-23b61ed9e7`, `index.html` SHA-256 `452e1bf65aa0de2f95e86aca65d7c8b63e30ab73b78f8115ec1c1ffaa63f9d25`, 14,722,930 bytes, confirmed on the page after publishing.
+
+- Three quirks per hatchling, from the pair's squares and oppositions. A pair without enough of them gets labelled stand-ins.
+- Ten habits, each found through a small encounter. The little one does the thing, you respond with the action button or a tap, and the Bond Book gains a page. Two pages an evening at most.
+- The Bond Book button sits at the top of the screen: one scrapbook page per quirk, with a drawing, the real contact and See the connection. Look Closer lists the quirks understood so far.
+
+Checks:
+
+- 90 tests pass, ten of them new.
+- All ten habits rendered in the browser, from first caption to saved page, then the Bond Book and See the connection.
+- The browser regressions (opening, chart, orchard, shake, Rimi, Look Closer) pass, with no page errors.
+
+Questions for the founder:
+
+1. Spend an evening with your hatchling and stop now and then: on the path, by the pond, on the hilltop, in the orchard, on the bench at dusk, and after a cuddle. When it starts one of its habits, can you tell what it's doing, and does responding feel like a small warm moment rather than a chore?
+2. Open the Bond Book from the top of the screen or from the card. Does it feel like a scrapbook of getting to know it? Does the line about where each quirk came from ring true for the two of you? Try See the connection.
+3. You can find two pages an evening, so the third waits for another evening (go in for the night and come back). Does that pace feel right, too slow or too fast?
+4. Anything that felt off: a habit you couldn't see, a button hard to tap, a stutter, a warm phone?

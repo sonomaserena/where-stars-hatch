@@ -52,3 +52,24 @@ export function silhouette(family, stage) {
   const wings = WINGS[family]?.[stage] || '';
   return `<svg viewBox="0 0 100 100" aria-hidden="true" data-family="${family}" data-stage="${stage}"><g transform="translate(50 96) scale(${k / SCALE.bloom}) translate(-50 -96)"><g opacity=".55">${wings}</g>${tail(family, stage)}${body}<g transform="translate(0 ${-grow})">${head(family, stage)}</g>${feet}</g></svg>`;
 }
+
+// A Bond Book page's illustration (D-032): the little one in its own felt, drawn as on the Look Closer
+// page, with the habit pencilled round it: a trail for the zoomies, rings for the water, and so on.
+const PENCIL = 'fill="none" stroke="#8a7560" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const twinkle = (x, y, r) => `<path d="M${x} ${y - r}L${x + r * 0.3} ${y - r * 0.3}L${x + r} ${y}L${x + r * 0.3} ${y + r * 0.3}L${x} ${y + r}L${x - r * 0.3} ${y + r * 0.3}L${x - r} ${y}L${x - r * 0.3} ${y - r * 0.3}Z" fill="#e8c56b"/>`;
+const MARKS = {
+  showoff: `<path d="M58 30 C62 14 98 14 102 30" ${PENCIL} stroke-dasharray="4 4"/><path d="M98 24 L102 30 L106 23" ${PENCIL}/>${twinkle(42, 34, 6)}${twinkle(120, 40, 5)}${twinkle(112, 18, 4)}`,
+  circles: `<ellipse cx="80" cy="88" rx="36" ry="8" ${PENCIL} stroke-dasharray="5 4"/><path d="M110 82 L117 87 L109 91" ${PENCIL}/><path d="M38 70 l4 -4 M46 70 l4 -4 M54 70 l4 -4" ${PENCIL}/>`,
+  chatter: `<ellipse cx="136" cy="90" rx="18" ry="5" fill="#8cba7c"/><ellipse cx="134" cy="82" rx="9" ry="6" fill="#7dab58"/><circle cx="130" cy="76" r="3" fill="#94bf68"/><circle cx="138" cy="76" r="3" fill="#94bf68"/><path d="M108 44 q6 6 0 12 M114 40 q9 10 0 20" ${PENCIL}/><path d="M124 62 q-5 4 0 8" ${PENCIL}/>`,
+  preen: `${twinkle(56, 26, 5)}${twinkle(106, 24, 5)}${twinkle(116, 46, 3.5)}<path d="M50 44 q-6 -2 -8 -8 M110 40 q6 -2 8 -8" ${PENCIL}/>`,
+  pounce: `<path d="M116 80 C132 70 130 52 114 54 C102 56 104 72 116 70" ${PENCIL} stroke-dasharray="4 4"/><path d="M40 60 h12 M36 70 h14 M40 80 h10" ${PENCIL}/>`,
+  tiptoe: `<path d="M8 100 C40 88 120 88 152 100" ${PENCIL}/><path d="M80 96 v-6 M72 98 v-5 M88 98 v-5" ${PENCIL}/>${twinkle(20, 22, 4)}${twinkle(140, 16, 5)}${twinkle(128, 36, 3)}<path d="M20 70 C30 64 44 66 50 60" ${PENCIL} stroke-dasharray="3 4"/>`,
+  stillness: `<path d="M112 92 h40 M118 98 h28" ${PENCIL}/><path d="M134 70 v20" ${PENCIL}/><circle cx="134" cy="88" r="4" fill="#e98b7c"/><path d="M130 88 h8" stroke="#fff6ea" stroke-width="2"/>`,
+  zoomies: `<ellipse cx="80" cy="66" rx="70" ry="30" ${PENCIL} stroke-dasharray="6 5"/><path d="M146 58 L151 66 L143 70" ${PENCIL}/><path d="M18 52 h10 M14 60 h12 M18 68 h8" ${PENCIL}/>`,
+  staring: `<path d="M96 92 C112 86 150 86 156 92" ${PENCIL}/><ellipse cx="132" cy="96" rx="10" ry="2.6" ${PENCIL}/><ellipse cx="132" cy="96" rx="18" ry="5" ${PENCIL} stroke-dasharray="3 3"/><path d="M100 46 l10 4 M100 52 l12 1" ${PENCIL} stroke-dasharray="2 3"/>`,
+  digging: `<ellipse cx="116" cy="92" rx="18" ry="5" fill="#8b6b4a"/><ellipse cx="116" cy="91" rx="10" ry="2.8" fill="#5e4632"/><circle cx="128" cy="70" r="2.5" fill="#8b6b4a"/><circle cx="136" cy="62" r="2" fill="#8b6b4a"/><circle cx="122" cy="60" r="1.8" fill="#8b6b4a"/><path d="M126 78 q6 -8 12 -10" ${PENCIL} stroke-dasharray="2 3"/>`,
+};
+export function quirkArt(family, kind, colour = '#f0c8a8') {
+  const fig = silhouette(family, 'hatchling').replace('<svg ', `<svg x="44" y="22" width="72" height="72" fill="${colour}" `);
+  return `<svg class="quirk-art" viewBox="0 0 160 110" aria-hidden="true" data-kind="${kind}"><path d="M10 96 C50 92 110 92 150 96" fill="none" stroke="#cdbb9f" stroke-width="1.4" stroke-linecap="round"/>${fig}${MARKS[kind] || ''}</svg>`;
+}

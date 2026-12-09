@@ -171,6 +171,7 @@ test('it settles in its favourite spot when you linger nearby, and comes back wh
     garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'fox', shownAs: 'fox', felt: true };
     const g = createGame({ garden, now, seed: 3 }), h = g.debug.hatch;
     garden.hatched.profile.spot = spot;
+    garden.hatched.quirks = [];   // its habits are tested on their own (quirks.test.js)
     const F = FAVOURITE[spot], near = F.via || F.n;
     g.debug.teleport(near); g.debug.player.speed = 0;
     Object.assign(h, { mode: 'follow', asleep: false }); h.w.n = [...g.debug.player.w.n];
