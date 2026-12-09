@@ -483,6 +483,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
           visit.measured = true;
           const H = garden.hatched; H.growth = { ...H.growth, woke: iso() };
           caption(GROWTH.measure); emit('sound', { name: 'tap', gain: 0.5 }); emit('sound', { name: 'tap', gain: 0.4, delay: 0.25 });
+          emit('portrait', { stage: 'budling' });   // and its first budling portrait, beside the hatchling one
           emit('save');
         }
         if (t > 3.4) { h.place = null; h.lift = measureSpot().lift; next('off'); }
@@ -879,13 +880,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // low, from the path a little to one side of the cushion, with the door and its jamb beyond
   function cushionPose() {
     const side = v.cross(CUSHION.n, CUSHION.out);
-    const eyeN = v.norm(v.add(CUSHION.n, v.add(v.mul(CUSHION.out, 2.0 / RADIUS), v.mul(side, -0.55 / RADIUS))));
-    return { pos: surface(eyeN, 0.95), target: surface(v.norm(v.add(CUSHION.n, v.mul(side, 0.4 / RADIUS))), 0.38), up: eyeN };
+    // from out on the path and off to the side away from the door, so you, standing to tuck it in, are not in the way
+    // looking down on it, with the cushion in the top half of the screen, clear of the cards
+    const eyeN = v.norm(v.add(CUSHION.n, v.add(v.mul(CUSHION.out, 1.6 / RADIUS), v.mul(side, -1.4 / RADIUS))));
+    return { pos: surface(eyeN, 1.85), target: surface(CUSHION.n, -0.2), up: eyeN };
   }
   // close on the doorframe, the little one standing against it and the marks above its head
   function measurePose() {
     const fr = COTTAGE_FRAME;
-    return { pos: place(fr, -1.2, 0.8, 3.0), target: place(fr, -0.42, 0.74, 1.75), up: fr.u };
+    return { pos: place(fr, -1.35, 1.0, 3.9), target: place(fr, -0.24, 0.72, 1.75), up: fr.u };   // far enough back for a phone held upright
   }
   // low over the water past the frog, with the bench beyond him
   function frogPose() {

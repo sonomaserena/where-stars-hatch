@@ -240,6 +240,17 @@ export function createRenderer(canvas) {
       },
     },
     start(step) { app.on('update', dt => step(dt)); },
+    // draw what the camera sees now, at once, and keep the middle square of it as a small JPEG on a
+    // backdrop (the canvas is see-through where the sky is). The frame on screen is drawn again before
+    // the page shows it, so nothing flickers.
+    snapshot(size, backdrop) {
+      app.render();
+      const c = app.graphicsDevice.canvas, s = Math.min(c.width, c.height), out = document.createElement('canvas');
+      out.width = out.height = size;
+      const g = out.getContext('2d'); backdrop(g, size);
+      g.drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, size, size);
+      return out.toDataURL('image/jpeg', 0.84);
+    },
     stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },
     get aspect() { return app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height); },
   };

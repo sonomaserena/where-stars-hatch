@@ -198,3 +198,36 @@ export function rugMesh() {
   }
   return mb.finish();
 }
+
+// ---------- growing up (design 5) ----------
+// One wing bud, like an unopened petal: round its root on the felt, rising along +y, in creature units
+// (the hatchling's own mesh, about a third of a metre to the unit). Three folds run up from the root.
+export function budMesh(colour) {
+  const mb = new MeshBuilder(), c = hex(colour), deep = mix(c, hex('#3b2f4a'), 0.14), tip = mix(c, hex('#ffffff'), 0.4);
+  const prof = [[0.001, -0.03], [0.055, 0], [0.09, 0.07], [0.1, 0.13], [0.088, 0.19], [0.055, 0.25], [0.02, 0.29], [0.001, 0.305]];
+  lathe(mb, LOCAL, prof, t => mix(c, tip, Math.max(0, t - 0.35) * 1.4), 14);
+  for (let k = 0; k < 3; k++) {   // the folds: a thread of deeper felt from root to tip, where the petals overlap
+    const a = k / 3 * Math.PI * 2 + 0.4, pts = prof.slice(1, -1).map(([r, h]) => [Math.cos(a) * r * 1.03, h, Math.sin(a) * r * 1.03]);
+    tube(mb, LOCAL, pts, 0.008, deep, 4);
+  }
+  return mb.finish();
+}
+// its round felt cushion by the door: plump, with a piped edge, a button in the middle and the pair's
+// two stars stitched on top
+export function cushionMesh(colours = ['#e8bd77', '#a99bc9']) {
+  const mb = new MeshBuilder(), felt = hex('#c9a8cf'), pipe = hex('#f4e6d6');
+  lathe(mb, LOCAL, [[0.001, 0], [0.26, 0], [0.295, 0.03], [0.3, 0.05], [0.285, 0.08], [0.22, 0.1], [0.08, 0.105], [0.001, 0.098]], felt, 32);
+  lathe(mb, LOCAL, [[0.296, 0.042], [0.31, 0.05], [0.296, 0.058]], pipe, 32);
+  ball(mb, LOCAL, 0, 0.1, 0, 0.022, pipe, 8);
+  colours.forEach((col, i) => ellipsoid(mb, LOCAL, [i ? 0.1 : -0.1, 0.104, i ? -0.06 : 0.08], [0.035, 0.008, 0.035], hex(col), 8));
+  return mb.finish();
+}
+// a little knitted blanket, tucked round it up to the chin: cream, with a stripe in each person's colour.
+// Open at the top, so its head stays out; the game raises it from the cushion as it is tucked in.
+export function blanketMesh(colours = ['#e8bd77', '#a99bc9']) {
+  const mb = new MeshBuilder(), cream = hex('#f6ecdc'), [a, b] = colours.map(hex), r = h => 0.315 - (h / 0.27) ** 1.6 * 0.1;
+  const bands = [[0, 0.06, cream], [0.06, 0.095, a], [0.095, 0.15, cream], [0.15, 0.185, b], [0.185, 0.25, cream]];
+  for (const [h0, h1, c] of bands) lathe(mb, LOCAL, [[r(h0), h0], [r((h0 + h1) / 2), (h0 + h1) / 2], [r(h1), h1]], c, 28);
+  lathe(mb, LOCAL, [[r(0.25), 0.25], [r(0.27) + 0.012, 0.268], [r(0.27) - 0.01, 0.27], [r(0.25) - 0.03, 0.245], [r(0.1) - 0.035, 0.1], [r(0) - 0.04, 0.005]], cream, 28);
+  return mb.finish();
+}

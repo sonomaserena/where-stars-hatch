@@ -7,7 +7,7 @@ import { natal } from '../src/core/chart.js';
 import { createGame } from '../src/core/game.js';
 import { newGarden, validate, migrate } from '../src/core/save.js';
 import { quirksOf } from '../src/core/quirks.js';
-import { stageOf, grow, doorMarks, homeRoute, passes, CUSHION, STAGE_SCALE, markHeight, allPagesFound, pondRing } from '../src/core/growth.js';
+import { stageOf, grow, doorMarks, doorMarksMesh, homeRoute, passes, CUSHION, STAGE_SCALE, markHeight, allPagesFound, pondRing } from '../src/core/growth.js';
 import { dist, DOCK, HILL, ORCHARD, PLACES, COTTAGE_FRAME, onWalkway, buildDecor } from '../src/core/world.js';
 import { place } from '../src/core/mesh.js';
 import { v } from '../src/core/math.js';
@@ -137,6 +137,7 @@ test('the last page: sleepy, home to its cushion, tucked in, and the morning it 
   assert.match(said, /Two small buds have come up on its back in the night, one \w[\w ]*, one \w/);
   assert.match(said, /pencil a new line above the first one/);
   assert.ok(ev.some(e => e.type === 'hint' && e.id === 'budling'), 'carrying is introduced when it arrives');
+  assert.ok(ev.some(e => e.type === 'portrait' && e.stage === 'budling'), 'its first budling portrait goes beside the hatchling one');
   assert.ok(garden.hatched.growth.woke);
   assert.equal(m.h.mode, 'follow');
   const bud = m.g.frame.marks.find(k => k.stage === 'budling');
@@ -283,4 +284,14 @@ test('without the charts to name them, the buds are still in the two colours', (
   g.act('wake');
   const ev = run(g, 8);
   assert.ok(captions(ev).some(t => /one in one of your colours, one in the other/.test(t)));
+});
+
+test('the doorframe: a firm line for each height reached, faint dots for the heights to come', () => {
+  const H = { at: '2026-12-01T20:00:00.000Z' };
+  const before = doorMarksMesh(doorMarks(H)), lines = n => n.positions.length / 3;
+  grow(H, '2026-12-08T09:00:00.000Z');
+  const after = doorMarksMesh(doorMarks(H));
+  assert.equal(lines(before), 24 + 2 * 4 * 24, 'one line and two dotted ones');
+  assert.equal(lines(after), 2 * 24 + 4 * 24, 'two lines and one dotted');
+  assert.equal(doorMarksMesh([]).positions.length, 0);
 });

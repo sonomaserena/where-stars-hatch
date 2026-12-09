@@ -64,3 +64,18 @@ for (const family of ['fox', 'bear', 'axolotl']) {
     assert.notEqual(walk.turns[spec.bones.tail[0]][1], 0);
   });
 }
+
+// Growing up (design 5): each family's two wing buds sit on its upper back, either side of the spine,
+// facing back and up out of the felt; and it has somewhere at its mouth to hold what it carries.
+test('every family has a place for its two wing buds and for something carried', async () => {
+  const { budMesh, cushionMesh, blanketMesh } = await import('../src/core/props.js');
+  for (const family of ['bunny', 'fox', 'bear', 'axolotl']) {
+    const spec = FAMILIES[family], file = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + spec.file, import.meta.url)));
+    const prep = prepareCreature(file.slice(), family);
+    assert.equal(prep.buds.length, 2);
+    assert.deepEqual(prep.buds.map(b => b.side), ['A', 'B']);
+    for (const b of prep.buds) { assert.equal(b.bone, spec.bones.chest); assert.equal(b.r.length, 4); assert.ok(b.p.every(Number.isFinite)); }
+    assert.ok(prep.hold && prep.hold.bone === spec.bones.head && prep.hold.p.every(Number.isFinite), family + ' can hold something');
+  }
+  for (const d of [budMesh('#d99258'), cushionMesh(), cushionMesh(['#ff0000', '#00ff00']), blanketMesh(), blanketMesh(['#ff0000', '#00ff00'])]) assert.ok(d.indices.length > 300);
+});

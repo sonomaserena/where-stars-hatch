@@ -138,6 +138,14 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 .ask{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.ask ol{margin:6px 0 0;padding-left:22px}.ask li{margin:0 0 6px}
 #fade{position:absolute;inset:0;background:var(--deep);opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:4}
 #fade.on{opacity:.82}
+#night{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:#1d1f45;color:#fff4de;opacity:0;transition:opacity 1.4s}
+#night.on{opacity:1}#night p{margin:0;padding:0 24px;font-size:28px;text-align:center}
+.card.tucked{background:#fffdf6}
+.bond-grow .grow-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;margin:6px 0 2px}
+.bond-grow figure{margin:0;text-align:center;font-size:13px;font-weight:700;color:#6e5a80}
+.bond-grow figure img,.bond-grow figure>svg{display:block;width:112px;height:112px;border-radius:12px;background:#f3e7cf;margin:0 auto 4px}
+.bond-grow figure>svg{fill:var(--now,#c98fa6)}
+.bond-grow svg.doorframe{width:150px;height:auto;fill:#4b4652}
 #error{position:absolute;z-index:9;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 58px);background:var(--rose);color:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
 /* births: the two birth records, on parchment over the evening sky */
 #births{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#25284f 0%,#3b3e74 45%,#8f7aab 100%);padding:calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 18px);z-index:3}
@@ -210,7 +218,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
 @keyframes fallA{0%{transform:translate(-150px,-96px);opacity:0}8%{opacity:1}40%{transform:translate(-78px,-34px)}62%{transform:translate(-22px,-26px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
 @keyframes fallB{0%{transform:translate(140px,-100px);opacity:0}8%{opacity:1}40%{transform:translate(70px,-62px)}62%{transform:translate(24px,-8px)}74%{transform:translate(0,0);opacity:1}82%,100%{transform:translate(0,0);opacity:0}}
 @keyframes meetGlow{0%,72%{opacity:0;transform:scale(.3)}78%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#caption,#title .bar i,#named{transition:none}#named circle,#named line{animation:none;opacity:.95}#named line{opacity:.42}
+@media (prefers-reduced-motion:reduce){.card{animation:none}#night,#fade,#caption,#title .bar i,#named{transition:none}#named circle,#named line{animation:none;opacity:.95}#named line{opacity:.42}
   #title .fall,#title .meet{animation:none}#title .fall.a{transform:translate(-9px,-4px)}#title .fall.b{transform:translate(9px,-2px)}#title .meet{opacity:0}}
 </style>
 </head>
@@ -260,6 +268,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="stars"></div>
   <canvas id="scene"></canvas>
   <div id="fade"></div>
+  <div id="night" hidden aria-live="polite"><p class="name" id="night-text"></p></div>
   <div class="top">
     <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
     <span class="grow"></span>
@@ -329,6 +338,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <h3>For the founder</h3>
     <div class="row"><button id="results-btn">Results and questions</button><button id="test-btn">Run the 30-second test</button></div>
     <div class="row" id="habit-row" hidden><button id="habit-btn">Show me a habit now</button></div>
+    <div class="row" id="grow-row" hidden><button id="grow-btn">Grow it up now</button></div>
     <div class="row"><button id="title-btn">Back to the title</button><button class="primary" data-close>Close</button></div>
   </div></div>
 

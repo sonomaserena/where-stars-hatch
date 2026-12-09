@@ -25,6 +25,7 @@ export const FAMILIES = {
       { color: 'tip', amount: 1, mask: [['-z', 0.65, 0.76], ['-y', 0.5, 0.66]] },
     ],
     ornament: 'inner',                 // where each person's Venus ornament goes (earAnchors)
+    bud: [0.22, -0.47, -0.36],          // where its left wing bud grows, on the upper back below the head (mirrored for the right)
     face: { eyes: [0.28, 0.045], cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
     bones: { nub: 'joint_05', head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
       legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
@@ -42,6 +43,7 @@ export const FAMILIES = {
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.944], ['x', -0.078, -0.047], ['-x', -0.078, -0.047], ['y', 0.065, 0.1], ['-y', -0.18, -0.14]] },
     ],
     ornament: 'inner',
+    bud: [0.24, -0.38, -0.24],
     face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
   },
@@ -58,6 +60,7 @@ export const FAMILIES = {
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.943], ['x', -0.075, -0.045], ['-x', -0.075, -0.045], ['y', 0.265, 0.3], ['-y', -0.39, -0.35]] },
     ],
     ornament: 'inner',
+    bud: [0.26, -0.34, -0.27],
     face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
@@ -71,6 +74,7 @@ export const FAMILIES = {
       { color: 'frill', amount: 1, mask: [['ell', 1.0, 1.1, [0, 0.17, 0.36], [0.54, 0.46, 0.62]], ['y', -0.3, -0.18], ['ax', 0.3, 0.3]] },
     ],
     ornament: 'frill',
+    bud: [0.16, -0.27, -0.2],
     face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
       sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
@@ -332,8 +336,20 @@ export function prepareCreature(bytes, family = 'bunny', look = null) {
       place('venus', ornamentPiece(C, o, spec.ornamentSize || 1), e, 0.009, [0, 1, 0], json.nodes[skin.joints[e.joint]].name, ibm.subarray(e.joint * 16, e.joint * 16 + 16));
     });
   }
+  // the budling's two wing buds (design 5): A's on its left, B's on its right, found on the upper back from
+  // behind and a little above, and riding the chest; and where it holds something it carries, at its mouth
+  const chestIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.chest);
+  const chestInv = chestIndex < 0 ? inv : ibm.subarray(chestIndex * 16, chestIndex * 16 + 16), chestBone = chestIndex < 0 ? spec.bones.head : spec.bones.chest;
+  const buds = [1, -1].map(side => {
+    const at = [spec.bud[0] * side, spec.bud[1], spec.bud[2]], d = v.norm([0, -0.45, 1]);
+    const h = rayHit(positions, indices, v.sub(at, v.mul(d, 0.6)), d) || { p: at, n: v.norm([side * 0.3, 0.4, -1]) };
+    const p = mat4Point(chestInv, h.p), n = mat4Dir(chestInv, h.n), up0 = mat4Dir(chestInv, [0, 1, 0]), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
+    return { side: side > 0 ? 'A' : 'B', bone: chestBone, p, r: basisQuat(u, n) };
+  });
+  const mouth = frontHit(positions, indices, 0, F.mouth[1] - 0.05);
+  const hold = mouth && { bone: spec.bones.head, p: mat4Point(inv, v.add(mouth.p, [0, -0.02, 0.1])) };
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
-  return { glb: writeGlb(json, bin), pins, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C };
+  return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C };
 }
 
 // ---------- movement ----------

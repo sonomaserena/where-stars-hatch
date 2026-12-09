@@ -2,9 +2,9 @@
 // the player home to its cushion by the cottage door and is tucked in, and it wakes a budling, the next
 // morning or on the next visit. Its stage, the dates and the doorframe's pencil marks are kept with the
 // garden. Growth is never lost and never goes back. Engine-free.
-import { v, tangent, rotate } from './math.js';
+import { v, tangent, rotate, hex } from './math.js';
 import { RADIUS, DOCK, COTTAGE_FRAME, dist } from './world.js';
-import { place } from './mesh.js';
+import { place, MeshBuilder, box } from './mesh.js';
 
 export const STAGES = ['hatchling', 'budling', 'bloom'];
 // height relative to the hatchling (design 5, initial modelling targets: 100%, 125%, 150%)
@@ -22,7 +22,7 @@ CUSHION.out = tangent(v.sub(CUSHION.n, ground(-1.2 * 0.8, 2.4 * 0.8)), CUSHION.n
 export const APPROACH = ground(-1.45, 3.15);   // where it steps up onto the cushion from
 export const TUCK_SPOT = ground(-1.05, 3.45);  // where you stand to tuck it in
 // the doorframe: the left jamb, as you face the door, and the upper step it stands on to be measured
-export const JAMB = { x: -0.475, z: 1.665, step: 0.22, stand: [-0.36, 1.92] };
+export const JAMB = { x: -0.475, z: 1.665, step: 0.22, stand: [-0.13, 1.92] };   // it stands just inside the jamb, so the marks show beside its ears
 export const HATCHLING_HEIGHT = 0.62;          // metres (creatures.js FAMILIES[*].height)
 export function markHeight(stage) { return JAMB.step + HATCHLING_HEIGHT * STAGE_SCALE[stage]; }
 // where it stands on the step, and its world position and up there (the cottage is built in its own frame)
@@ -38,6 +38,16 @@ export function doorMarks(H) {
   const reached = STAGES.indexOf(stageOf(H));
   return STAGES.map((stage, i) => ({ stage, y: markHeight(stage), reached: i <= reached,
     date: i > reached ? null : H.marks?.[stage] ?? (stage === 'hatchling' ? H.at ?? null : null) }));
+}
+// The marks drawn on the doorframe's left jamb, in the world: a firm pencil line for each height reached,
+// and faint dotted lines above for the heights still to come.
+export function doorMarksMesh(marks) {
+  const mb = new MeshBuilder(), lead = hex('#4b4652'), faint = hex('#9b95a3');
+  for (const m of marks) {
+    if (m.reached) { box(mb, COTTAGE_FRAME, [JAMB.x, m.y, JAMB.z], [0.042, 0.006, 0.003], lead); continue; }
+    for (let k = 0; k < 4; k++) box(mb, COTTAGE_FRAME, [JAMB.x - 0.033 + k * 0.022, m.y, JAMB.z], [0.006, 0.003, 0.002], faint);
+  }
+  return mb.finish();
 }
 
 // It grows: the stage moves on one step and never back. Returns true when it grew.

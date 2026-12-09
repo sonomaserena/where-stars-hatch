@@ -121,6 +121,7 @@ export const GROWTH = {
   tuck: n => `You tuck the blanket round ${n}. It sighs, one ear twitches, and it’s asleep.`,
   asleep: 'It’s fast asleep. One ear twitches.',
   stay: 'You leave it sleeping by the door.',
+  bedtime: 'You could turn in now, and see it in the morning. Or let it sleep and carry on with your evening; it will still be asleep by the door when you come back.',
   // waking up bigger: after a bedtime-to-morning, or on the next visit
   morning: 'Morning. Something on the cushion by the door is still asleep, and there seems to be rather more of it.',
   nextVisit: n => `${n} is still asleep on its cushion by the door. There seems to be rather more of it than you remember.`,

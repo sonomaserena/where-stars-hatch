@@ -1,7 +1,7 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
-import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES } from '../core/world.js';
+import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
@@ -10,9 +10,10 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { budMesh, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
-import { JOURNAL, BOND } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH } from '../core/content.js';
+import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { clockText, season } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
 import { createAudio } from '../platform/audio.js';
@@ -168,6 +169,11 @@ async function begin(g) {
     const prep = prepareCreature(b.bytes, family, lookNow());
     const c = await R.loadCreature(prep.glb, prep);
     for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') (parts.creatureEyes ||= []).push([n, pin]); }
+    // growing up (design 5): two wing buds, one in each person's colour, riding its chest until it is a
+    // budling; and at its mouth, the apple it carries once it can
+    const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
+    parts.buds = prep.buds.map((b, i) => { const n = R.node(budMesh(coat[i] || coat[0]), 'prop'); c.attach(b.bone, n, b.p, b.r); n.show(false); return [n, b, i ? -1 : 1]; });
+    if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
     parts.creature = c; parts.creatureFamily = family; parts.creatureBones = prep.bones; parts.creatureTail = prep.tail; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
     // Look Closer's stage (D-031): the same hatchling also draws on the stage layer, on its own rug
     R.stage.include(c); parts.rug = R.node(rugMesh(), 'prop'); parts.rug.entity.render.castShadows = false; R.stage.add(parts.rug); parts.rug.set(SPOT.at);
@@ -218,6 +224,105 @@ function drawOrchard(f) {
   if (O.sway) trees.turn(O.sway.tree, O.sway.quat);
   P.apples.forEach((n, i) => { const a = O.apples[i]; n.show(!!a); if (a) n.set(a.pos, a.quat, [a.scale, a.scale, a.scale]); });
   P.heldApple.show(f.player.holding === 'apple');
+}
+
+// ---------- growing up (design 5) ----------
+// the buds lean out from the spine and up, and twitch when it's happy (a single lift with reduced motion)
+const LEAN = { 1: quatMul(quatAxis([0, 0, 1], 0.45), quatAxis([1, 0, 0], 0.5)), '-1': quatMul(quatAxis([0, 0, 1], -0.45), quatAxis([1, 0, 0], 0.5)) };
+function drawBuds(on, t, glad = 0) {
+  for (const [n, b, side] of parts.buds || []) {
+    n.show(on); if (!on) continue;
+    const tw = reduced() ? glad * 0.2 : Math.sin(t * 30 + side) * 0.3 * glad + Math.sin(t * 1.6 + side) * 0.04;
+    n.local(b.p, quatMul(b.r, quatMul(LEAN[side], quatAxis([1, 0, 0], -tw))), [1, 1, 1]);
+  }
+}
+// its cushion by the door, the blanket drawn up over it, and the pencil marks on the doorframe
+const pairColours = () => (Array.isArray(garden.hatched?.colours) && garden.hatched.colours.length === 2 ? garden.hatched.colours : undefined);
+function drawHome(f) {
+  const P = parts, C = f.cushion;
+  if (C && !P.cushion) { P.cushion = R.node(cushionMesh(pairColours()), 'prop'); P.blanket = R.node(blanketMesh(pairColours()), 'prop'); P.blanket.entity.render.castShadows = false; }
+  P.cushion?.show(!!C); P.blanket?.show(!!C && C.blanket > 0.02);
+  if (C) {
+    P.cushion.set(C.pos, C.quat);
+    if (C.blanket > 0.02) { const S = STAGE_SCALE[f.hatchling.stage] || 1; P.blanket.set(v.add(C.pos, v.mul(v.norm(C.pos), 0.098)), C.quat, [S, C.blanket * S, S]); }
+  }
+  if (f.marksChanged) {
+    P.marks?.entity.destroy(); P.marks = null;
+    if (f.marks?.length) { P.marks = R.node(doorMarksMesh(f.marks), 'prop'); P.marks.entity.render.castShadows = false; }
+  }
+}
+// its portrait for the Bond Book: on Look Closer's rug, turned a little toward you, eyes open, drawn once
+// out of sight and kept with the garden as a small picture
+function takePortrait(stage) {
+  const H = garden.hatched, P = parts;
+  if (!H || !P.creature) return;
+  try {
+    const S = STAGE_SCALE[stage] || 1, floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
+    R.stage.show(true, [0.6, 0.59, 0.57]);
+    // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
+    P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
+    const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
+    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+    for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, 1, 1]);
+    drawBuds(stage !== 'hatchling', 0, 0); P.mouthApple?.show(false);
+    const half = 0.44 * STAGE_SCALE.budling, tan = Math.tan(R.fov * Math.PI / 360) * Math.min(1, R.aspect), d = half / tan;
+    const centre = [floor[0], floor[1] + 0.33 * STAGE_SCALE.budling, floor[2]];
+    R.setCamera([centre[0], centre[1] + d * 0.12, centre[2] + d], centre, [0, 1, 0]);
+    const img = R.snapshot(176, (g, n) => { const r = g.createRadialGradient(n / 2, n * 0.42, 4, n / 2, n / 2, n * 0.75); r.addColorStop(0, '#fff7e6'); r.addColorStop(0.6, '#f3e7cf'); r.addColorStop(1, '#e3d2b6'); g.fillStyle = r; g.fillRect(0, 0, n, n); });
+    H.portraits = { ...(H.portraits || {}), [stage]: { img, at: new Date().toISOString() } };
+    savePending = clock + 0.3;
+  } catch (err) { errors.push('portrait: ' + (err.message || err)); }
+  R.stage.show(false);
+  if (lastFrame) draw(lastFrame, 0);   // everything back where it was before this frame is shown
+}
+function showTucked(e) {
+  if (game.visit.ended || game.frame.hatchling.mode !== 'tucked') return;
+  const el = card('tucked', `<div class="who name">Sleep tight, ${esc(e.name)}</div><p>${esc(GROWTH.bedtime)}</p><div class="row"><button class="primary" data-m>Sleep until morning</button><button data-s>Let it sleep</button></div>`);
+  el.onclick = ev => {
+    if (ev.target.closest('[data-m]')) game.act('sleep:morning');
+    else if (ev.target.closest('[data-s]')) game.act('sleep:stay');
+    else return;
+    el.remove();
+  };
+}
+// bedtime to morning: the night falls, the garden is saved, and the next day's visit starts in the morning
+function showNight(e) {
+  speech?.remove(); speech = null; dropOffer();
+  for (const c of document.querySelectorAll('#cards .card')) c.remove();
+  const veil = $('night'), quick = reduced();
+  $('night-text').textContent = 'Goodnight, ' + e.name;
+  veil.hidden = false; requestAnimationFrame(() => veil.classList.add('on'));
+  writeSave();
+  setTimeout(() => {
+    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true });
+    lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;
+    audio.mode('garden');
+    $('night-text').textContent = 'Morning';
+    setTimeout(() => { veil.classList.remove('on'); setTimeout(() => { veil.hidden = true; }, quick ? 0 : 1500); }, quick ? 600 : 1600);
+  }, quick ? 900 : 3200);
+}
+// the Bond Book's Growing up page: its portraits, and the doorframe with its dated pencil marks
+const STAGE_NAME = { hatchling: 'Hatchling', budling: 'Budling', bloom: 'Bloom' };
+const portraitOk = s => typeof s === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+function doorframeSvg(H, fam) {
+  const marks = doorMarks(H), k = 170, base = 236, y = m => base - (m.y - JAMB.step) * k;
+  const day = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const lines = marks.map(m => m.reached
+    ? `<line x1="22" x2="54" y1="${y(m)}" y2="${y(m)}" stroke="#4b4652" stroke-width="2.4" stroke-linecap="round"/><text x="62" y="${y(m) + 1}" font-weight="700">${STAGE_NAME[m.stage]}</text>${m.date ? `<text x="62" y="${y(m) + 14}" fill="#7d6f8a">${esc(day(m.date))}</text>` : ''}`
+    : `<line x1="22" x2="54" y1="${y(m)}" y2="${y(m)}" stroke="#a39cab" stroke-width="1.6" stroke-dasharray="3 4"/><text x="62" y="${y(m) + 4}" fill="#a39cab">${STAGE_NAME[m.stage]}, someday</text>`).join('');
+  const shadow = silhouette(fam, 'bloom').replace('<svg ', '<svg x="92" y="4" width="66" height="66" opacity=".22" ');
+  const said = marks.map(m => STAGE_NAME[m.stage] + (m.reached ? (m.date ? ', marked ' + day(m.date) : ', marked') : ', still to come')).join('; ');
+  return `<svg class="doorframe" viewBox="0 0 170 250" role="img" aria-label="Pencil marks on the doorframe: ${esc(said)}" font-size="11">${shadow}<rect x="20" y="6" width="36" height="232" rx="3" fill="#d9b48c"/><rect x="56" y="6" width="6" height="232" fill="#8b6c98"/><rect x="6" y="236" width="74" height="10" rx="2" fill="#cbbba6"/>${lines}</svg>`;
+}
+function growingPage() {
+  const H = garden.hatched; if (!H) return '';
+  const fam = parts.creatureFamily || H.family || 'bunny', colour = (H.profile?.coat || ['#f0c8a8'])[0], marks = doorMarks(H);
+  const pics = marks.filter(m => m.reached).map(m => {
+    const p = H.portraits?.[m.stage];
+    return `<figure>${portraitOk(p?.img) ? `<img src="${p.img}" alt="${esc(H.name)} as a ${m.stage}">` : silhouette(fam, m.stage)}<figcaption>${STAGE_NAME[m.stage]}</figcaption></figure>`;
+  }).join('');
+  const grown = marks[1].reached;
+  return `<article class="bond-page bond-grow" style="--now:${colour}"><h3 class="name">Growing up</h3><p class="meta">${grown ? 'Measured against the doorframe, each time it grew' : 'Measured against the doorframe'}</p><div class="grow-row">${pics}${doorframeSvg(H, fam)}</div></article>`;
 }
 
 // ---------- the opening: the falling stars, the felt egg and the hatching (D-021) ----------
@@ -337,13 +442,16 @@ function draw(f, dt = 1 / 60) {
   P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
-  const H = f.hatchling;
-  P.hatch.set(H.pos, H.quat, H.scale);
+  const H = f.hatchling, S = STAGE_SCALE[H.stage] || 1, hs = H.scale.map(x => x * S);   // a budling is the stand-in hatchling, a quarter bigger
+  P.hatch.set(H.pos, H.quat, hs);
   if (P.creature) P.creature.show(!H.hidden); else P.hatch.show(!H.hidden);
   drawOpening(f);
   drawOrchard(f);
+  drawHome(f);
   if (P.creature) {
-    P.creature.set(H.pos, H.quat, H.scale);
+    P.creature.set(H.pos, H.quat, hs);
+    drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
+    P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
@@ -410,6 +518,9 @@ function handleEvents() {
     else if (e.type === 'chart') { if (garden.charts && garden.birth) openChart(garden, { aspect: e.aspect }); }
     else if (e.type === 'pet') offerCloser();
     else if (e.type === 'bond') setTimeout(() => showBondCard(e), (e.delay || 0) * 1000);
+    else if (e.type === 'portrait') takePortrait(e.stage);
+    else if (e.type === 'tucked') setTimeout(() => showTucked(e), (e.delay || 0) * 1000);
+    else if (e.type === 'night') showNight(e);
   }
 }
 // ---------- Look Closer (design 9, D-025) ----------
@@ -479,12 +590,14 @@ function spotTick(dt) {
   const ears = spot.earT.map(t => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0));
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
-  P.creature.set(floor, basisQuat([0, 1, 0], f), [1 + (1 - sq) * 0.6, sq, 1 + (1 - sq) * 0.6]); P.creature.show(true);
+  const S = STAGE_SCALE[garden.hatched?.stage] || 1;
+  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * S, sq * S, (1 + (1 - sq) * 0.6) * S]); P.creature.show(true);
+  drawBuds(S > 1, spot.t, spot.wiggle); P.mouthApple?.show(false);
   const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   // the camera: from the whole of it to its face, with the little one framed in the stage's part of the screen
-  const z = spot.zoom, D = 1.85 - z * 0.8, ch = 0.3 + z * 0.08, aspect = R.aspect, wide = aspect > 1;
+  const z = spot.zoom, D = (1.85 - z * 0.8) * (0.3 + S * 0.7), ch = (0.3 + z * 0.08) * S, aspect = R.aspect, wide = aspect > 1;
   const fit = wide ? 1 : Math.max(1, 0.62 / aspect);   // a narrow phone stands a little further back
   const dist = D * fit, centre = [floor[0], floor[1] + ch, floor[2]], tan = Math.tan(R.fov * Math.PI / 360);
   const pos = [centre[0], centre[1] + dist * 0.16, centre[2] + dist];
@@ -497,12 +610,15 @@ function renderNotes(formOpen = false) {
   const when = H.at ? new Date(H.at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : 'Before the garden kept dates';
   const sw = c => `<span class="swatch" style="background:${c}"></span>`, see = attrs => `<button class="see" ${attrs}>See the connection</button>`;
   const F = lastFrame?.hatchling || {}, night = (lastFrame?.sky?.stars ?? 0) > 0.6;
-  const mood = F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
+  const mood = F.mode === 'tucked' || F.mode === 'cushion' ? 'Asleep on its cushion by the door' : F.mode === 'sleepy' || F.mode === 'homeward' ? 'Very sleepy, and taking you home'
+    : F.mode === 'growing' ? 'Just awake, and finding out how big it is' : F.holding === 'apple' || F.mode === 'fetch' ? 'Carrying something, very carefully'
+    : F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
     : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'quirk' ? 'Busy with one of its habits' : F.mode === 'admire' ? 'Showing itself off for you' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
   const colour = (H.profile?.coat || [t.coat.a.colour])[0];
-  const stages = STAGES.map(s => `<figure class="${s === 'hatchling' ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${s === 'hatchling' ? 'Hatchling, now' : s[0].toUpperCase() + s.slice(1) + ', someday'}</figcaption></figure>`).join('');
+  const stage = H.stage && STAGES.includes(H.stage) ? H.stage : 'hatchling', nowAt = STAGES.indexOf(stage);
+  const stages = STAGES.map((s, i) => `<figure class="${i === nowAt ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${STAGE_NAME[s]}, ${i === nowAt ? 'now' : i < nowAt ? 'before' : 'someday'}</figcaption></figure>`).join('');
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(H.name)}</h2>
-    <p class="sub">${esc(Fam)} family · Hatchling${H.pronouns ? ' · ' + esc(H.pronouns) : ''}</p>
+    <p class="sub">${esc(Fam)} family · ${STAGE_NAME[stage]}${stage === 'hatchling' ? '' : ' (a stand-in until its own model is made)'}${H.pronouns ? ' · ' + esc(H.pronouns) : ''}</p>
     <dl>
     <dt>Hatched</dt><dd>${esc(when)}</dd>
     <dt>${sw(t.coat.a.colour)}${t.coat.a.element === t.coat.b.element ? '' : sw(t.coat.b.colour)}Felt</dt><dd><p>${esc(L.coat)}</p></dd>
@@ -550,9 +666,10 @@ function openBond() {
   const H = garden.hatched; if (!H?.quirks) return;
   const list = bondPages(), k = list.filter(x => x.found).length, fam = parts.creatureFamily || H.family, colour = (H.profile?.coat || ['#f0c8a8'])[0];
   const day = iso => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
-  $('bond-pages').innerHTML = `<p class="bond-count">${esc(k === list.length ? BOND.all(H.name) : k ? BOND.some(k, list.length) : BOND.none(H.name))}</p>` + list.map(x => x.found
+  const early = !!(H.growth?.sleepy || H.stage && H.stage !== 'hatchling');
+  $('bond-pages').innerHTML = `<p class="bond-count">${esc(k === list.length ? BOND.all(H.name) : k ? BOND.some(k, list.length) : BOND.none(H.name))}</p>` + (early ? growingPage() : '') + list.map(x => x.found
     ? `<article class="bond-page">${quirkArt(fam, x.q.kind, colour)}<h3 class="name">${esc(x.page.title)}</h3><p class="meta">Understood ${esc(day(x.found.foundAt))}</p><p>${esc(x.page.does)}</p><p class="why">${esc(x.page.why)}</p>${seeButton(x.page.aspect)}</article>`
-    : `<article class="bond-page unfound"><div class="blank"></div><p>${esc(BOND.unfound)}</p></article>`).join('');
+    : `<article class="bond-page unfound"><div class="blank"></div><p>${esc(BOND.unfound)}</p></article>`).join('') + (early ? '' : growingPage());
   $('bond').hidden = false;
 }
 function showBondCard(e) {
@@ -833,6 +950,16 @@ function bindInput() {
       'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
     showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
   };
+  // for the founder's tests only: growing up waits on every Bond Book page; this makes it sleepy now. It is for
+  // good, like real growth, so the first tap asks and the second does it
+  let growArmed = 0;
+  $('grow-btn').onclick = () => {
+    if (!growArmed) { growArmed = setTimeout(() => { growArmed = 0; $('grow-btn').textContent = 'Grow it up now'; }, 5000); $('grow-btn').textContent = 'Tap again: it grows up for good'; return; }
+    clearTimeout(growArmed); growArmed = 0; $('grow-btn').textContent = 'Grow it up now';
+    $('menu').hidden = true;
+    const name = garden.hatched?.name || 'Your hatchling';
+    showHint(game.act('grow:test') ? `${name} is getting sleepy. Follow it home to its cushion by the door, and tuck it in.` : garden.hatched?.stage === 'budling' ? `${name} has already grown up.` : `${name} is already asleep by the door.`);
+  };
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
@@ -853,6 +980,7 @@ function openMenu() {
   for (const box of document.querySelectorAll('[data-set]')) box.checked = box.dataset.set === 'reducedMotion' ? reduced() : !!garden.settings[box.dataset.set];
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
   $('births-menu').hidden = !garden.birth; $('birth-sync').checked = !!garden.birthSync;
+  $('grow-row').hidden = !garden.hatched || (garden.hatched.stage && garden.hatched.stage !== 'hatchling') || !!game.opening;
   $('menu').hidden = false;
 }
 function checkImport() {
@@ -915,11 +1043,23 @@ function showResults() {
     'Births: ' + birthsLine() + ' · chart engine ' + CHART_VERSION,
     'Hatching: ' + hatchLine(),
     'Quirks: ' + (garden.hatched?.quirks ? garden.hatched.quirks.map(q => q.kind + (q.symbolic ? ' (stand-in)' : ' (' + q.planets.join(' ' + q.type + ' ') + ')') + (garden.bond?.pages?.[q.kind] ? ', page found on evening ' + garden.bond.pages[q.kind].visit : ', page not found yet')).join(' · ') + ' · ' + (game.visit.pagesFound || 0) + ' found this evening' : 'none yet'),
+    'Growing up: ' + growLine(),
     'Orchard: ' + SEASON + ' · this evening ' + game.orchard.st.shakes + ' shakes, ' + game.orchard.st.given + ' apples shared · in all ' + garden.orchard.shakes + ' shakes, ' + garden.orchard.apples + ' from the basket, ' + garden.orchard.shared + ' shared',
     'Errors: ' + (errors.length ? errors.join(' | ') : 'none'),
   ];
   $('report').textContent = lines.join('\n');
   $('results').hidden = false;
+}
+// where it is in growing up: its stage, the steps so far and their times, the marks and the portraits kept
+function growLine() {
+  const H = garden.hatched; if (!H) return 'not hatched yet';
+  const G = H.growth || {}, t = iso => (iso ? new Date(iso).toLocaleString('en-US') : null);
+  const steps = [['sleepy', 'sleepy'], ['tucked', 'tucked in'], ['grew', 'grew'], ['woke', 'measured']].filter(([k]) => G[k]).map(([k, l]) => l + ' ' + t(G[k]));
+  const kept = Object.keys(H.portraits || {});
+  return (H.stage || 'hatchling') + (H.stage === 'budling' ? ' (stand-in: the ' + (parts.creatureFamily || H.family) + ' hatchling a quarter bigger, with two code-built buds)' : '')
+    + (steps.length ? ' · ' + steps.join(', ') : ' · not started') + (G.test ? ' · started from the founder menu' : '')
+    + ' · marks: ' + doorMarks(H).filter(m => m.reached).map(m => m.stage + (m.date ? ' ' + new Date(m.date).toLocaleDateString('en-CA') : ' (no date)')).join(', ')
+    + ' · portraits: ' + (kept.join(', ') || 'none yet') + (game.visit.morning != null && game.visit.scene === 'cushion' ? ' · this visit began in the morning' : '');
 }
 // the hatchling the two charts made, and whether the opening played tonight
 function hatchLine() {
@@ -935,4 +1075,6 @@ function birthsLine() {
 }
 // local layout checks: __wsh.lookAtDock(x, y, z, tx, ty, tz) frames the dock from a point in its frame
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
-window.__wsh = { get parts() { return parts; }, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+// and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
+const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
+window.__wsh = { get parts() { return parts; }, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
