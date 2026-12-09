@@ -190,7 +190,7 @@ async function readyCreature(family, stage) {
   const c = await R.loadCreature(prep.glb, prep); c.show(false);
   return { c, prep, b, family };
 }
-function showCreature({ c, prep, b, family }) {
+function showCreature({ c, prep, b, family }, keepOld = false) {
   const old = parts.creature, eyes = [];
   for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); }
   // growing up (design 5): two wing buds, one in each person's colour, riding its chest from the budling on;
@@ -202,8 +202,29 @@ function showCreature({ c, prep, b, family }) {
   Object.assign(parts, { creature: c, creatureEyes: eyes, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
   creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
   R.stage.include(c);
-  old?.entity.destroy();
+  if (!keepOld) old?.entity.destroy();
   for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
+}
+// The founder's look at a budling made for a family other than their own (D-036): its own model, painted
+// with this garden's colours and genetics, on Look Closer's stage. Nothing in the garden changes; the garden's
+// own little one comes back the moment the stage closes.
+const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'buds', 'mouthApple'];
+async function previewBudling(fam) {
+  if (spot.open || spot.preview || !parts.creature) return;
+  let ready;
+  try { ready = await readyCreature(fam, 'budling'); } catch (err) { errors.push('preview: ' + (err.message || err)); showHint('The ' + fam + ' budling could not be loaded.'); return; }
+  const keep = Object.fromEntries(CREATURE_KEYS.map(k => [k, parts[k]])), info = creatureInfo;
+  showCreature(ready, true); creatureInfo = info; keep.creature.show(false);
+  spot.preview = { keep, stage: 'budling', family: fam };
+  openCloser();
+  if (!spot.open) endPreview();
+}
+function endPreview() {
+  const p = spot.preview;
+  if (!p) return;
+  spot.preview = null;
+  parts.creature.entity.destroy();
+  Object.assign(parts, p.keep);
 }
 // how much bigger than its model to draw it: 1 with its stage's own model, more while one stands in
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
@@ -572,7 +593,7 @@ const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser() {
-  if (!parts.creature || !garden.charts?.a || !garden.birth || spot.open || !game.act('closer:open')) return;
+  if (!parts.creature || !garden.charts?.a || !garden.birth || spot.open || !game.act(spot.preview ? 'closer:preview' : 'closer:open')) return;
   closerOffer?.remove(); closerOffer = null;
   const night = Math.min(1, Math.max(0, lastFrame?.sky?.stars ?? 0));
   const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
@@ -590,6 +611,7 @@ function closeCloser() {
   spot.open = false; spot.pointers.clear();
   $('spotlight').hidden = true; $('game').classList.remove('spot');
   R.stage.show(false); game.act('closer:close');
+  endPreview();
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
 function spotView(v, instant) {
@@ -611,7 +633,7 @@ function spotTick(dt) {
   const ears = spot.earT.map(t => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0));
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
-  const stage = garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
+  const stage = spot.preview?.stage || garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
   P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
   const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
@@ -626,6 +648,14 @@ function spotTick(dt) {
   R.setCamera(pos, target, [0, 1, 0]);
 }
 function renderNotes(formOpen = false) {
+  if (spot.preview) {
+    const name = esc(garden.hatched?.name || 'your little one'), Fam = spot.preview.family[0].toUpperCase() + spot.preview.family.slice(1);
+    $('closer-body').innerHTML = `<p class="kicker">For the founder</p><h2 class="name" id="spot-name">The ${esc(Fam)} Budling</h2>
+      <p class="sub">${esc(Fam)} family · Budling · a preview</p>
+      <p>The first budling with a model of its own, wearing ${name}'s colours and markings so you can see the genetics carry over. Turn it round, look at its face, and see its buds and its tail from the back.</p>
+      <p class="hint">Nothing in your garden changes. Close this and ${name} is back.</p>`;
+    return;
+  }
   const H = garden.hatched, t = traits(garden.charts), names = { a: garden.birth.a.name, b: garden.birth.b.name }, L = traitLines(t, names);
   const fam = parts.creatureFamily || H.family || t.family, Fam = fam[0].toUpperCase() + fam.slice(1);   // the one on the stage
   const when = H.at ? new Date(H.at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : 'Before the garden kept dates';
@@ -981,6 +1011,8 @@ function bindInput() {
     const name = garden.hatched?.name || 'Your hatchling';
     showHint(game.act('grow:test') ? `${name} is getting sleepy. Follow it home to its cushion by the door, and tuck it in.` : garden.hatched?.stage === 'budling' ? `${name} has already grown up.` : `${name} is already asleep by the door.`);
   };
+  // for the founder: the budlings made so far, for a family other than their own little one's
+  $('preview-btn').onclick = () => { $('menu').hidden = true; previewBudling('fox'); };
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
@@ -1002,6 +1034,7 @@ function openMenu() {
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
   $('births-menu').hidden = !garden.birth; $('birth-sync').checked = !!garden.birthSync;
   $('grow-row').hidden = !garden.hatched || (garden.hatched.stage && garden.hatched.stage !== 'hatchling') || !!game.opening;
+  $('preview-row').hidden = !garden.hatched || !garden.charts?.a || !garden.birth || !!game.opening || (parts.creatureFamily === 'fox' && parts.creatureStage === 'budling');
   $('menu').hidden = false;
 }
 function checkImport() {
@@ -1049,7 +1082,7 @@ function showResults() {
     'Device: ' + navigator.userAgent,
     'Screen: ' + innerWidth + ' × ' + innerHeight + ' at ' + devicePixelRatio + '× · drawing ' + s.width + ' × ' + s.height,
     'Scene: 3 dolls (' + dollTris.toLocaleString('en-US') + ' triangles each), world ' + Math.round(sceneTris).toLocaleString('en-US') + ' triangles, ' + DECOR_COUNTS.trees + ' trees · draw calls ' + (s.drawCalls ?? 'n/a'),
-    'Hatchling: ' + creatureInfo,
+    'Companion: ' + creatureInfo,
     'Doll file: ' + dollInfo.name + ', ' + (dollInfo.total / 1048576).toFixed(1) + ' MB, ' + dollInfo.check,
     'Page open to title: ' + f(T.titleShown) + ' ms · doll unpacked at ' + f(T.dollUnpacked) + ' ms · Play to first picture: ' + f(T.firstFrame - T.engineStart) + ' ms (dolls prepared in ' + f(T.dollReady - T.worldReady) + ' ms)',
     line('Free play', stats(frames)),

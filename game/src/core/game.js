@@ -616,6 +616,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'scope:later') return birdsong.toChair();
     if (id.startsWith('chart:show:')) return emit('chart', { aspect: +id.slice(11) });
     if (id === 'closer:open') return openCloser();
+    if (id === 'closer:preview') return !!garden.hatched && !opening;   // the founder's look at another family's budling: the little one needn't sit for it
     if (id === 'admire') return admire();
     if (id === 'home') { if (opening) return; if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); return; }
     if (id === 'closer:close') return closeCloser();

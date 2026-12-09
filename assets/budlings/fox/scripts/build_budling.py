@@ -166,8 +166,10 @@ if not SOFT:
         # The brush: a plume that rests on the floor behind the rump, swells, and lifts to a point, as in CH-34's
         # side view. Soft balls along its line, then the felt's grain pressed into it, so it is the same cloth.
         # (a broad root, as wide as the haunches it leaves, so the cut never shows; then balls, tapering to a point)
-        BRUSH_BALLS = [((0, 0.39, -0.52), (0.42, 0.34, 0.22)), ((0, 0.43, -0.74), 0.34), ((0, 0.5, -0.94), 0.36),
-                       ((0, 0.68, -1.08), 0.32), ((0, 0.87, -1.17), 0.24), ((0, 1.02, -1.21), 0.15), ((0, 1.12, -1.22), 0.07)]
+        # (seen from behind it is narrower than it is tall, and stays below the shoulders, where the buds come up)
+        BRUSH_BALLS = [((0, 0.39, -0.52), (0.42, 0.34, 0.22))] + [(c, (r * 0.76, r, r)) for c, r in (
+                       ((0, 0.43, -0.76), 0.34), ((0, 0.49, -0.98), 0.35), ((0, 0.62, -1.16), 0.3), ((0, 0.77, -1.28), 0.22),
+                       ((0, 0.9, -1.34), 0.14), ((0, 0.99, -1.36), 0.07))]
         tb = bpy.data.metaballs.new('brush'); tb.resolution = 0.008; tb.render_resolution = 0.008; tb.threshold = 0.6
         to = bpy.data.objects.new('Tail (brush)', tb); sc.collection.objects.link(to)
         for c, r in BRUSH_BALLS:
@@ -184,7 +186,7 @@ if not SOFT:
         bpy.ops.object.modifier_apply(modifier='grain')
         SHAPES['brush'] = [{'at': list(c), 'r': r} for c, r in BRUSH_BALLS]
         # (it swings from behind its broad root, which stays with the rump as a fox's does)
-        TAIL = [(0, 0.42, -0.66), (0, 0.52, -0.94), (0, 0.7, -1.1), (0, 1.02, -1.21)]
+        TAIL = [(0, 0.42, -0.66), (0, 0.52, -0.96), (0, 0.68, -1.18), (0, 0.98, -1.35)]
         TAIL_W = -0.6
     LEG_X, LEG_TOP, LEG_FOOT = 0.12, (0.6, 0.4), (0.04, 0.55)    # front legs: across; top (y, z); foot (y, z)
 else:

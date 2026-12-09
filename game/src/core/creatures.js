@@ -108,7 +108,7 @@ function budlingOf(family, { lift, head, body, ...rest }) {
 }
 export const BUDLINGS = {
   fox: budlingOf('fox', { // CH-34: the hatchling's head on a grown body, with a cream ruff, a cream-capped tail and cocoa paws
-    file: 'budling-fox.glb', sha256: '062ff7da0f14d96648053c3e3172b785bf7f2c6c1940091cfec20b0c18b45d14',
+    file: 'budling-fox.glb', sha256: 'ae740535e50bea8a6aa3236b15cef443855f6a6f970ab67b5d2c828ae23dac8b',
     height: 0.775, bounds: { floor: 0.0007, top: 2.1546 }, lift: [0, 1.12, -0.0096],
     coat: { paw: '#6f4636' }, tint: {},
     head: ['muzzle', 'inner', 'nose'],
@@ -117,7 +117,7 @@ export const BUDLINGS = {
       { color: 'tip', amount: 0.95, mask: [['ell', 1.0, 0.86, [0, 1.0, -1.35], [0.5, 0.5, 0.45]]] },   // the end of the brush
       { color: 'paw', amount: 0.9, mask: [['-y', -0.2, -0.11], ['z', 0.05, 0.2]] },
     ],
-    bud: [0.26, 0.8, -0.3],
+    bud: [0.32, 0.82, -0.3],   // (out on the shoulder blades, clear of the brush seen from behind)
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
   }),
 };
