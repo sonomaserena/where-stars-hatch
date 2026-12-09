@@ -244,3 +244,6 @@ December 9, 2026. The fox, bear and axolotl join the bunny, so every garden now 
 - **Words.** The one hatchling line that mentions ears says "frills" for an axolotl.
 
 Checks: 63 tests pass, five of them new. Each new family has a test for its recorded file, painted felt, every bone it moves, a face the right way up, and bounds matching its mesh. Others cover choosing the family and the line that notices it once. Headless runs had all four close up, a bear rising from the lotus in the hatching, the founder's case replayed (a bear hatched under the stand-in), and the orchard and chart question unchanged, with no page errors.
+
+**Founder acceptance, December 9, 2026.** The founder tested the four families on iPhone and accepted them. Rimi showed as a bear, the line noticing it landed, it looks and moves as if it belongs, and the page didn't seem slower to open. The founder noted that the fox and bear felts are close in colour. The genetics pass, which colours each hatchling from the synastry (design section 4), is expected to vary them.
+

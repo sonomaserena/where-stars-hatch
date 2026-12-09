@@ -300,3 +300,24 @@ Checks:
   - a returning garden with a bear hatched under the stand-in: doormat, wake, then the line;
   - the opening, chart question and orchard runs again.
 - No page errors in any run.
+
+### Founder test, December 9, 2026: the four families accepted
+
+The founder played `game-0ed52635f2` on iPhone and accepted it, answering each question:
+
+- Rimi is a bear now, and the line that notices it landed.
+- It looks and moves as if it belongs in the garden.
+- The page didn't seem slower to open.
+- Nothing felt off.
+- Founder note: in the four-family picture, the fox and bear read as nearly the same colour. The founder expects the genetics pass, which colours each hatchling from the synastry, to vary them anyway.
+
+Results card:
+
+- Free play: 174 s at an average of 48.5 fps, with 0.4% of frames slower than 30 fps.
+- 30-second test: 48.5 fps.
+- Draw calls: 96.
+- Page open to title: 7.1 s, against 3.8 s on the orchard build. This is one sample, and the founder noticed no difference. Watch it on the next build.
+- No errors.
+
+**Founder acceptance, December 9, 2026.** The four hatchling families (D-024) are accepted on iPhone.
+
