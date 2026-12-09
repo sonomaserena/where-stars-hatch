@@ -68,5 +68,5 @@ Two builds gave byte-identical GLBs and reports. The input is the draft as deliv
 
 - **The founder's yes** on the comparison. Round 2 is the last if they ask for changes.
 - **The join.** The faint fold where the brush meets the rump, noted in the pilot, is unchanged, because the tail was to be kept.
-- **Felt texture.** CH-34's felt is a deeper, more saturated ember-apricot with visible fibre. The game's felt is flat vertex colour on every companion, so this is a game-wide look question, not part of this revision.
+- **Felt texture.** CH-34's felt is a deeper, more saturated ember-apricot with visible fibre. The game's felt is flat vertex colour on every companion. The founder has directed a later game-wide move to textured materials (D-039, [game design](../../design/game-design.md) section 10), so it is not part of this revision.
 - **Device performance** on the founder's iPhone is unmeasured. The triangle budget and file size match the pilot's.

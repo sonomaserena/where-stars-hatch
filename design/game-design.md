@@ -355,6 +355,14 @@ A handcrafted storybook universe: intimate like an artisan's miniature diorama, 
 
 **A look you know at a glance: exploratory, needs brainstorming (founder, December 8, 2026).** Celestial Folkcraft describes the materials and mood. It does not yet give the game a look so distinct that someone seeing one screenshot, or a few seconds of play, knows straight away that it's Where Stars Hatch and not another cosy game. Finding that signature is its own creative task for the art-direction stage: a few things only this game does, carried through the planet, the characters, the light and the interface, and tested by whether people recognise it. Everything the first slice builds from simple shapes (trees, cottage, dock, frog, bench) is a stand-in until that pass remakes it in the game's own look.
 
+**Textured materials for the whole game: approved direction, deferred (founder, December 9, 2026).** Today everything in the game is drawn in flat colour with no texture: the companions' felt is one colour per vertex, and the doll, residents, buildings and plants are plain shaded shapes. That falls short of the visual target above. Next to its concept sheet, a companion reads as a smooth painted toy, not a felted one. The game will eventually move to better-quality colour with textures throughout: felt with visible fibre on the companions, knit and yarn on clothes, grain on wood, mottling on stone, paper and ceramic where they belong. Three things it must keep:
+
+- **Genetics still colour every companion.** The texture carries the material, its fibre, grain and stitching. The pair's colours still tint it in the game, so no baked texture freezes one garden's look.
+- **It stays readable at phone distance,** with the detail showing up close, and never turns noisy.
+- **It fits the phone's memory, download and frame budgets,** measured on the founder's iPhone.
+
+It is one pass across the whole game, planned with the art-direction stage and the signature look above, not companion by companion. Until then, new models keep the flat-colour form so they can move across with everything else. How it's done (texture sets, shaders, procedural fibre, file formats) is an open technical decision.
+
 **Characters** keep rounded doll proportions with big round heads and one shared face language: dark oval eyes with a white highlight, soft blush tuned to skin tone, simple mouths. Sheets and designs show the range a system produces, never one fixed look that would make every garden the same. The approved concept sheets in [concept-art](../concept-art/README.md) are reference only: their pixels never enter the game, and they guide original 3D work.
 
 ### Interface as objects
