@@ -1,6 +1,6 @@
 # Fox Budling pilot (Gates A and B)
 
-December 9, 2026. Branch `claude/hatchling-to-budling-kmcarq`. This record covers the Gate A preflight and the Gate B Fox Budling pilot under the [hybrid asset plan](../hybrid-asset-production-plan.md), authorized by [D-035](../../design/decisions.md). The route decision is D-036. **Status:** built, tested in the game and awaiting the founder's look. Gate D, the other three families, waits on that.
+December 9, 2026. Branch `claude/hatchling-to-budling-kmcarq`. This record covers the Gate A preflight and the Gate B Fox Budling pilot under the [hybrid asset plan](../hybrid-asset-production-plan.md), authorized by [D-035](../../design/decisions.md). The route decision is D-036. **Status:** superseded above the shoulders by [revision 1](fox-budling-revision.md) (D-038), after the founder found the fox didn't follow CH-34. The model, master and checksums below are the pilot's and are no longer current. The route, spend, Gate A facts and negative results still stand.
 
 ## What was made
 

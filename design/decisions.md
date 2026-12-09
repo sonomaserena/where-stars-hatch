@@ -467,3 +467,13 @@ December 9, 2026. **Founder direction:** set GitHub up to deploy the game to Clo
 - **Cost.** GitHub's free minutes for private repositories cover this (a run takes a few minutes), and nothing is billed past them unless a spending limit is raised.
 
 **In use, December 9, 2026.** The founder added the token as a repository secret. The first GitHub deploy published commit `485bd64` as version `0cb5bcaa-b9ca-46d2-9f8c-8b608aad723e`, with every step passing and `GATE_KEY` still set.
+
+## D-038 · The Fox Budling follows CH-34 above the shoulders
+
+December 9, 2026. **Founder direction:** the Fox Budling didn't follow its concept sheet, because D-036 kept the hatchling's head. Before Gate D, rebuild everything above the shoulders to match CH-34, keep the tail, show CH-34, the current fox and the revised fox side by side, and wait for the founder's yes before building the bunny, bear and axolotl, each from its own sheet. At most two revision rounds.
+
+- **The head is the sheet's.** The Meshy draft already paid for under D-036 (task `01a25a05`, made from CH-34's four views) carries CH-34's head: cheek tufts, large cupped ears and the ruff from chin to belly. The build now keeps it instead of swapping in the hatchling's. The draft came out lopsided, so its left half is kept and mirrored. Its carved eyes and mouth are smoothed away, because the game pins on its own face. The buds and the puff come off as before, and the brush tail is unchanged. No new credits were spent.
+- **The felt is the sheet's palette.** Ember rims (#B86B39) with cream cups (#F4DFC0), a cream lower face and full cream ruff, and cocoa paws (#79513C) on all four feet, on the hatchling's apricot. To tell the front of an ear cup from its back, the game's felt masks gained a tilted plane, and an ellipsoid that mirrors to both sides.
+- **The face is placed where CH-34 puts it.** The eyes sit level with the top of the nose, the blush sits lower and further out, and the cream starts under the eyes. The face no longer derives from the hatchling's, so a family resemblance now rests on the shared felt, face pieces, genetics and tail rather than on identical head geometry. D-036's "the face cannot drift" no longer holds for budlings.
+- **Scale.** The budling is still drawn 0.775 m from floor to ear tips, 1.25 times the hatchling, as on CH-34's growth line. The bigger ears now take more of that height, as on the sheet.
+- **Gate D's recipe changes to match:** each family's draft, made from its own Budling sheet, keeps its own head, symmetrized and with the carved face smoothed. Record: [fox revision](../research/budlings/fox-budling-revision.md).

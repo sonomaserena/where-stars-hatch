@@ -9,7 +9,8 @@ import { v, hex, mix, basisQuat } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
 // zones: colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask multiplies
-// factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, 'ax' for |x|, '-y' and similar).
+// factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, 'ax' for |x|, '-y' and similar),
+// ['ell', e0, e1, centre, radii, 'ax'?] (distance inside an ellipsoid, mirrored to both sides with 'ax') or ['dot', e0, e1, direction] (across a tilted plane).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
 export const FAMILIES = {
@@ -84,39 +85,37 @@ export const FAMILIES = {
 // what its ears are called, for the lines that mention them
 export const EARS = { bunny: 'ears', fox: 'ears', bear: 'ears', axolotl: 'frills' };
 
-// ---------- budlings (design 5, D-036) ----------
-// A budling's model keeps its hatchling's own head, lifted onto a grown body (assets/budlings/<family>/
-// scripts/build_budling.py), so its face and the felt on its head are the hatchling's, moved by that same
-// lift. The head is never moved across, so nothing measured from the middle ('ax', 'x') changes.
-export function lifted(mask, [, dy, dz]) {
-  const d = { y: dy, z: dz };
-  return mask.map(([axis, e0, e1, ...rest]) => {
-    if (axis === 'ell') return ['ell', e0, e1, [rest[0][0], rest[0][1] + dy, rest[0][2] + dz], rest[1]];
-    const k = d[axis.replace('-', '')] ?? 0;
-    return axis[0] === '-' ? [axis, e0 - k, e1 - k] : [axis, e0 + k, e1 + k];
-  });
+// ---------- budlings (design 5, D-036, D-038) ----------
+// A budling is its own model, built from its family's Budling sheet head and all
+// (assets/budlings/<family>/scripts/build_budling.py), so its felt zones and face are its own numbers,
+// in the model's own units (floor at y = 0). Anything not given is the hatchling's.
+function budlingOf(family, rest) {
+  const H = FAMILIES[family];
+  return { ornament: H.ornament, ...rest, coat: { ...H.coat, ...rest.coat }, tint: { ...H.tint, ...rest.tint } };
 }
-export function liftedFace(F, [, dy, dz]) {
-  const up = ([x, y]) => [x, y + dy];
-  return { ...F, eyes: up(F.eyes), cheeks: up(F.cheeks), mouth: up(F.mouth), ...(F.nose ? { nose: up(F.nose) } : {}),
-    spots: F.spots.map(([x, z, k]) => [x, z + dz, k]), brow: F.brow + dy };
-}
-function budlingOf(family, { lift, head, body, ...rest }) {
-  const H = FAMILIES[family], zones = H.zones.filter(z => head.includes(z.color)).map(z => ({ ...z, mask: lifted(z.mask, lift) }));
-  return { ...rest, lift, coat: { ...H.coat, ...rest.coat }, tint: { ...H.tint, ...rest.tint }, ornament: H.ornament,
-    zones: [...body.slice(0, -1), ...zones, body[body.length - 1]], face: liftedFace(H.face, lift) };
-}
+// The fox budling's ears are deep cups tilted back as they rise: the cup's front is told from its back by a
+// plane across the ear (EAR_FACE), and the ear from the head by being outside the crown (CROWN).
+const EAR_FACE = [0, 0.315, 0.949], CROWN = ['ell', 1.0, 1.06, [0, 1.3, 0.15], [0.72, 0.43, 0.68]];
+const EAR = [CROWN, ['ax', 0.1, 0.18], ['y', 1.42, 1.52]];
 export const BUDLINGS = {
-  fox: budlingOf('fox', { // CH-34: the hatchling's head on a grown body, with a cream ruff, a cream-capped tail and cocoa paws
-    file: 'budling-fox.glb', sha256: 'ae740535e50bea8a6aa3236b15cef443855f6a6f970ab67b5d2c828ae23dac8b',
-    height: 0.775, bounds: { floor: 0.0007, top: 2.1546 }, lift: [0, 1.12, -0.0096],
-    coat: { paw: '#6f4636' }, tint: {},
-    head: ['muzzle', 'inner', 'nose'],
-    body: [   // (the last one goes on after the head's own felt)
-      { color: 'belly', amount: 0.93, mask: [['z', 0.24, 0.4], ['y', 0.44, 0.56], ['-y', -0.98, -0.88], ['x', -0.42, -0.28], ['-x', -0.42, -0.28]] },
+  fox: budlingOf('fox', { // CH-34: cheek tufts, large ears with ember rims and cream insides, a full cream ruff, cocoa paws
+    file: 'budling-fox.glb', sha256: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997',
+    height: 0.775, bounds: { floor: 0.0006, top: 1.997 },   // (1.25 times the hatchling, floor to ear tips, as on CH-34's growth line)
+    // CH-34's own palette: Apricot is the hatchling's felt; Ember, Cream and Cocoa are the sheet's
+    coat: { belly: '#F4DFC0', muzzle: '#F4DFC0', inner: '#F4DFC0', rim: '#B86B39', paw: '#79513C' },
+    tint: { rim: ['A', 0.2] },
+    zones: [
+      // the ruff: from under the chin down the chest to a point between the front legs, layered as the felt is
+      { color: 'belly', amount: 0.96, mask: [['ell', 1.0, 0.88, [0, 0.95, 0.42], [0.6, 0.62, 0.7]], ['z', 0.12, 0.28]] },
       { color: 'tip', amount: 0.95, mask: [['ell', 1.0, 0.86, [0, 1.0, -1.35], [0.5, 0.5, 0.45]]] },   // the end of the brush
-      { color: 'paw', amount: 0.9, mask: [['-y', -0.2, -0.11], ['z', 0.05, 0.2]] },
+      // the lower face: the muzzle and the cheeks under the eyes, out into the undersides of the tufts
+      { color: 'muzzle', amount: 0.93, mask: [['-y', -1.25, -1.16], ['y', 0.86, 0.95], ['z', 0.3, 0.55], ['ax', 0.74, 0.6]] },
+      { color: 'rim', amount: 1, mask: EAR },   // the whole ear, then its cup's front in cream, inside an ember band
+      { color: 'inner', amount: 0.97, mask: [...EAR, ['dot', 0.57, 0.65, EAR_FACE], ['ell', 1.0, 0.8, [0.42, 1.72, 0], [0.165, 0.22, 10], 'ax']] },
+      { color: 'nose', amount: 1, mask: [['ell', 1.0, 0.75, [0, 1.285, 1.0], [0.085, 0.055, 0.08]]] },
+      { color: 'paw', amount: 0.92, mask: [['-y', -0.16, -0.09], ['z', -0.36, -0.28]] },   // all four feet, clear of the brush
     ],
+    face: { eyes: [0.25, 1.3], cheeks: [0.44, 1.19], mouth: [0.036, 1.22], spots: [[0.1, 0.25, 1], [-0.12, 0.12, 0.9], [0.05, -0.02, 0.8], [-0.04, 0.38, 0.8]], brow: 1.53 },
     bud: [0.32, 0.82, -0.3],   // (out on the shoulder blades, clear of the brush seen from behind)
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
   }),
@@ -168,9 +167,14 @@ const sstep = (e0, e1, x) => { if (e0 === e1) return x >= e0 ? 1 : 0; const t = 
 function maskAt(mask, q) {
   let m = 1;
   for (const f of mask) {
-    if (f[0] === 'ell') {   // distance inside an ellipsoid: ['ell', e0, e1, centre, radii]
-      const [, e0, e1, c, r] = f;
-      m *= sstep(e0, e1, Math.hypot((q[0] - c[0]) / r[0], (q[1] - c[1]) / r[1], (q[2] - c[2]) / r[2]));
+    if (f[0] === 'ell') {   // distance inside an ellipsoid: ['ell', e0, e1, centre, radii], with 'ax' after for one on each side
+      const [, e0, e1, c, r, side] = f, x = side === 'ax' ? Math.abs(q[0]) : q[0];
+      m *= sstep(e0, e1, Math.hypot((x - c[0]) / r[0], (q[1] - c[1]) / r[1], (q[2] - c[2]) / r[2]));
+      continue;
+    }
+    if (f[0] === 'dot') {   // across a tilted plane: ['dot', e0, e1, direction]
+      const [, e0, e1, n] = f;
+      m *= sstep(e0, e1, q[0] * n[0] + q[1] * n[1] + q[2] * n[2]);
       continue;
     }
     const [axis, e0, e1] = f;

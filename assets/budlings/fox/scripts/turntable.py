@@ -1,5 +1,6 @@
 # Render a GLB (or several, side by side) from front, three-quarter, side and back with Cycles on the CPU.
-# blender -b --factory-startup -P turntable.py -- out.png model1.glb [model2.glb ...]
+# blender -b --factory-startup -P turntable.py -- out.png model1.glb [model2.glb ...] [--paint] [--silhouette] [--standard]
+#   [--heights=h1,h2] [--views=front,threequarter,side,back] [--res=420]
 # Each model is scaled to its own height (or to --heights), sits on the floor, and faces -Y (the camera).
 import bpy, sys, math, mathutils
 argv = sys.argv[sys.argv.index('--') + 1:]
@@ -9,10 +10,12 @@ SIL = '--silhouette' in argv   # flat dark shapes on a pale ground: the outline 
 heights = [float(x) for x in next((a.split('=')[1] for a in argv if a.startswith('--heights=')), '').split(',') if x] or [1.0] * len(models)
 views = next((a.split('=')[1] for a in argv if a.startswith('--views=')), 'front,threequarter,side,back').split(',')
 res = int(next((a.split('=')[1] for a in argv if a.startswith('--res=')), '420'))
+STANDARD = '--standard' in argv   # Blender's Standard view: the painted colours as they are, to set beside a concept sheet
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 24; sc.cycles.use_denoising = True
 sc.render.film_transparent = False
+if STANDARD: sc.view_settings.view_transform = 'Standard'
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
 world.node_tree.nodes['Background'].inputs[0].default_value = (0.93, 0.89, 0.82, 1); world.node_tree.nodes['Background'].inputs[1].default_value = 0.9
 mat = bpy.data.materials.new('clay'); mat.use_nodes = True
