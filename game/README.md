@@ -362,3 +362,28 @@ The founder played page version `1796782787-6c20` on iPhone and accepted it, ans
 This also settles the headless limitation noted at publish: on the phone, the hatchling shows above the open sheet.
 
 **Founder acceptance, December 9, 2026.** The genetics pass (D-025) is accepted on iPhone.
+
+### Published December 9, 2026: Venus ornaments, the favourite spot and the saved profile (D-030)
+
+Page version `1796790776-488f`, build `game-a7ae0a36bf`, `index.html` SHA-256 `1458b991e82442485df714735a959602481a45dd7a67169c94aa76614fdb73ef`, 14,703,615 bytes, confirmed on the page after publishing.
+
+- Each person's Venus embroiders an ornament on their side: inside the left and right ears, or on an axolotl's frills. Each is in that person's colour, shaped by the Venus's element (fire teardrop, earth sprig, air scallops, water waves), and moves with the ear.
+- The strongest contact gives the hatchling a favourite spot. Stand still near it and the little one trots over and settles there; the first time each evening a line says so.
+- Look Closer has a line for each ornament and for the spot, each with See the connection.
+- The hatchling's look is saved as a versioned profile the night it hatches, so it never changes and appears the same on another device. Older hatchlings get theirs on the next visit.
+- The hatchling stands on the jetty's planks instead of sinking into them.
+
+Checks:
+
+- 77 tests pass.
+- Headless renders of both ornaments on all four families, and of the hatchling settled at the end of the jetty.
+- A run-through of Look Closer with both Venus links and the spot's link.
+- The opening, chart question, orchard, shake and founder-case (Rimi) runs again.
+- No page errors in any run.
+
+Questions for the founder:
+
+1. Walk up to your hatchling and look at its ears (or an axolotl's frills). Is there a little embroidered ornament on each side, each in one of your colours, and can you make out its shape?
+2. Pet it and tap Look closer. Do the new lines about its ears and its favourite spot ring true, and does See the connection open the right Venus or contact?
+3. Walk to the favourite spot Look closer names and stand still nearby for a little while. Does your hatchling trot over and settle there, and does it feel like its own place?
+4. Anything that felt off: hard to tap, too slow, a stutter, a warm phone?
