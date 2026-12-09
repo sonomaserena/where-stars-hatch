@@ -17,6 +17,7 @@ import { treesInTheWay, stepFades } from './foliage.js';
 import { EVENING, skyAt, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG } from './content.js';
+import { EARS } from './creatures.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
@@ -135,6 +136,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   function say(who, text, opts = {}) { emit('say', { who, text, choices: opts.choices || [], voice: opts.voice }); }
   function caption(text) { emit('caption', { text }); }
+  // a hatchling line in the words for this one's body: an axolotl has frills, not ears (D-024)
+  const ownEars = text => EARS[garden.hatched?.family] === 'frills' ? text.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : text;
 
   function setPlayerClip(name, rate = 1, loop = true) { player.clip = name; player.rate = rate; player.loop = loop; }
   function wave() { if (player.mode === 'free') { setPlayerClip('Greeting', 1, false); player.waveUntil = visit.time + 1.9; } }
@@ -420,7 +423,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function finishOpening() {
     if (!opening) return;
-    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours };
+    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family };
     opening = null; frame.opening = null; frame.hatchling.hidden = false; visit.opening = false; visit.hatchedTonight = true;
     hatch.mode = 'follow'; hatch.lift = 0;
     cam.heading = rotate(player.w.f, player.w.n, -0.38);
@@ -433,6 +436,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     dt = Math.min(dt, 0.1);
     if (opening) return updateOpening(dt);
     visit.time += dt;
+    // a hatchling that hatched before its family's model was in the game shows its own felt now (D-024)
+    const H = garden.hatched;
+    // it waits until the little one is awake and beside you, after any return scene's own line
+    if (H && H.shownAs !== H.family && visit.time > 4 && (hatch.mode === 'follow' || hatch.mode === 'bench') && dist(hatch.w.n, player.w.n) < 2.5) {
+      if (H.family !== 'bunny') caption(HATCHLING.becomes(H.name, H.family));
+      H.shownAs = H.family; emit('save');
+    }
     const rate = EVENING.rate * (player.mode === 'sitting' ? EVENING.sittingRate : 1);
     visit.hour = Math.min(EVENING.hold, visit.hour + rate * dt);
     const sky = skyAt(visit.hour);
@@ -624,7 +634,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       const spot = at(3.1, -2.3), hillward = toward(h.w, PLACES.hill);
       h.leadT += dt;
       if (h.leadT < 0.8) { h.speed = 0; h.hop = 0; h.lift = 0; turnToward(h.w, hillward, dt * 3); return; }
-      if (!h.leadSaid) { h.leadSaid = true; h.earT = [0.01, 0.01]; caption(HATCHLING.lead); emit('sound', { name: 'trill' }); }
+      if (!h.leadSaid) { h.leadSaid = true; h.earT = [0.01, 0.01]; caption(ownEars(HATCHLING.lead)); emit('sound', { name: 'trill' }); }
       if (dist(h.w.n, spot) > 0.15 && h.leadT < 12) { stepToward(spot, 1.5, dt); return; }
       h.speed = 0; h.hop = 0; h.lift = 0;
       turnToward(h.w, h.leadT % 5 < 2.5 ? toward(h.w, player.w.n) : hillward, dt * 2.5);  // looks back, then on up the path

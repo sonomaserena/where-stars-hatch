@@ -227,3 +227,20 @@ Checks: 57 tests pass, four of them new for the orchard. Headless run-throughs i
 That is page version `1796756051-45ec`.
 
 **Founder acceptance, December 8, 2026.** The founder retested `1796756051-45ec` on iPhone and accepted the orchard. The shake is visible and felt like a small good moment, the apple looks right in his hand, and nothing felt off. The results card showed 52.5 fps in free play and no errors.
+
+## D-024 · The four hatchling families
+
+December 9, 2026. The fox, bear and axolotl join the bunny, so every garden now hatches the family its charts chose (D-021), not the bunny stand-in. D-016 already brought all four sculpted models in.
+
+- **The models.** `hatchling-fox.glb`, `hatchling-bear.glb` and `hatchling-axolotl.glb` are copied byte for byte from the Astral Bloom archive at `f29d451`. Their SHA-256s match those recorded in D-016, and their provenance is in [assets/hatchlings](../assets/hatchlings/README.md). No new generation or spending was needed.
+- **Felt, face and movement.** These are ported from Astral Bloom's `SCULPT_FAMILY`, which was tuned against these exact files:
+  - the fox is russet with a cream belly, muzzle and tail tip, and its ear tips sway (its rig is seated, with no legs);
+  - the bear is honey with a cream belly and muzzle, its hind feet step and its ears stay still;
+  - the axolotl is rose with deeper frills that sway, and all four legs paddle.
+  - The fox and bear have their noses painted into the felt. The axolotl's frills needed one new mask shape, an ellipsoid.
+  - As with the bunny, the egg-colour tint, the stitches and the freckles from Astral Bloom are left out for now.
+- **Size.** All four travel in the page, which grows from 12.86 MB to 14.69 MB against the 16 MiB limit. Only the hatched family is prepared on the device. There is room for little else, so the next large asset needs the hosting plan (the founder's Cloudflare account, with approval before deploying).
+- **Gardens from before.** A garden that hatched a fox, bear or axolotl while the bunny stood in now shows its own family. The first time the little one is awake and beside you, one line notices it: "Rimi looks more like itself tonight: a little felt bear, the way your stars said." Gardens from before the charts keep the bunny.
+- **Words.** The one hatchling line that mentions ears says "frills" for an axolotl.
+
+Checks: 63 tests pass, five of them new. Each new family has a test for its recorded file, painted felt, every bone it moves, a face the right way up, and bounds matching its mesh. Others cover choosing the family and the line that notices it once. Headless runs had all four close up, a bear rising from the lotus in the hatching, the founder's case replayed (a bear hatched under the stand-in), and the orchard and chart question unchanged, with no page errors.

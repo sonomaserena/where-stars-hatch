@@ -282,3 +282,21 @@ Results card:
 - No errors.
 
 **Founder acceptance, December 8, 2026.** The orchard (D-023) is accepted on iPhone.
+
+## Published, December 9, 2026: the four hatchling families
+
+Build `game-0ed52635f2`, `dist/index.html` SHA-256 `0f0e48a19fb4ef52a3f2f9628d5d5b37a63e1c1e351d663d91ae2686f95cde5d` (14.69 MB), is private page version `1796780120-ef6c`. The SHA-256 was confirmed with list_files.
+
+- The fox, bear and axolotl are in the game (D-024). Each garden hatches, and shows, the family its charts chose. The bunny is no longer a stand-in.
+- A garden whose hatchling first came out as the stand-in gets one line, once, when the little one is awake and beside you.
+- The results card's Hatchling line names the family's file and checks it. The stand-in note is gone.
+
+Checks:
+
+- 63 tests pass.
+- Headless runs:
+  - all four families close up, from the front and the side;
+  - a bear through the whole hatching scene;
+  - a returning garden with a bear hatched under the stand-in: doormat, wake, then the line;
+  - the opening, chart question and orchard runs again.
+- No page errors in any run.

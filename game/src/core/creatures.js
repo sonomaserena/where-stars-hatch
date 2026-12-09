@@ -26,7 +26,50 @@ export const FAMILIES = {
     bones: { head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
       legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
   },
+  fox: { // CH-04: russet felt with a cream belly, muzzle and tail tip; a seated rig with no legs, so only the ear tips sway
+    file: 'hatchling-fox.glb', sha256: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
+    height: 0.62, bounds: { floor: -0.9519, top: 0.9507 },
+    coat: { base: '#D99258', belly: '#F4DEBA', muzzle: '#F6DCB9', inner: '#E8B38C', tip: '#FFF3DF', nose: '#604038', blush: '#E98C91', eye: '#3b2f4a' },
+    zones: [
+      { color: 'belly', amount: 0.93, mask: [['z', 0.16, 0.37], ['-y', 0.27, 0.4], ['x', -0.33, -0.2], ['-x', -0.33, -0.2]] },
+      { color: 'muzzle', amount: 0.92, mask: [['z', 0.39, 0.68], ['y', -0.28, -0.14], ['-y', -0.23, -0.1]] },
+      { color: 'inner', amount: 0.9, mask: [['ax', 0.32, 0.43], ['y', 0.44, 0.6], ['z', 0.04, 0.24]] },
+      { color: 'tip', amount: 1, mask: [['-z', 0.68, 0.84], ['-y', 0.2, 0.35]] },
+      { color: 'nose', amount: 1, mask: [['z', 0.924, 0.944], ['x', -0.078, -0.047], ['-x', -0.078, -0.047], ['y', 0.065, 0.1], ['-y', -0.18, -0.14]] },
+    ],
+    face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015] },
+    bones: { head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
+  },
+  bear: { // CH-05: honey felt with a cream belly and muzzle; the hind feet step, the ears stay still
+    file: 'hatchling-bear.glb', sha256: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277',
+    height: 0.62, bounds: { floor: -0.9524, top: 0.9488 },
+    coat: { base: '#C6955B', belly: '#F3DFBB', muzzle: '#F4DBB7', inner: '#96623E', tip: '#F5DEBD', nose: '#604038', blush: '#E58D8D', eye: '#3b2f4a' },
+    zones: [
+      { color: 'belly', amount: 0.95, mask: [['z', 0.2, 0.43], ['-y', 0.18, 0.32], ['x', -0.32, -0.2], ['-x', -0.32, -0.2]] },
+      { color: 'muzzle', amount: 0.94, mask: [['z', 0.64, 0.79], ['x', -0.29, -0.2], ['-x', -0.29, -0.2], ['y', -0.04, 0.04], ['-y', -0.46, -0.36]] },
+      { color: 'inner', amount: 0.9, mask: [['ax', 0.32, 0.47], ['x', -0.72, -0.62], ['-x', -0.72, -0.62], ['y', 0.45, 0.59], ['-y', -0.88, -0.78], ['z', -0.01, 0.11]] },
+      { color: 'tip', amount: 0.95, mask: [['-z', 0.7, 0.85], ['-y', 0.2, 0.35]] },
+      { color: 'nose', amount: 1, mask: [['z', 0.924, 0.943], ['x', -0.075, -0.045], ['-x', -0.075, -0.045], ['y', 0.265, 0.3], ['-y', -0.39, -0.35]] },
+    ],
+    face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2] },
+    bones: { head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
+  },
+  axolotl: { // CH-07: rose felt, deeper on the frills and paler on the belly; the frills sway, all four legs paddle
+    file: 'hatchling-axolotl.glb', sha256: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662',
+    height: 0.62, bounds: { floor: -0.793, top: 0.787 },
+    coat: { base: '#e98ea6', frill: '#d65b7e', belly: '#f4bfcb', blush: '#ff6f94', eye: '#3b2f4a' },
+    zones: [
+      { color: 'belly', amount: 0.8, mask: [['z', 0.1, 0.3], ['y', -0.18, -0.36], ['ax', 0.3, 0.14]] },
+      { color: 'frill', amount: 1, mask: [['ell', 1.0, 1.1, [0, 0.17, 0.36], [0.54, 0.46, 0.62]], ['y', -0.3, -0.18], ['ax', 0.3, 0.3]] },
+    ],
+    face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1] },
+    bones: { head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
+      sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
+      legs: [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]] },
+  },
 };
+// what its ears are called, for the lines that mention them
+export const EARS = { bunny: 'ears', fox: 'ears', bear: 'ears', axolotl: 'frills' };
 
 // ---------- GLB in and out ----------
 export function readGlb(bytes) {
@@ -63,7 +106,13 @@ function accessor({ json, bin }, i) {
 const sstep = (e0, e1, x) => { if (e0 === e1) return x >= e0 ? 1 : 0; const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
 function maskAt(mask, q) {
   let m = 1;
-  for (const [axis, e0, e1] of mask) {
+  for (const f of mask) {
+    if (f[0] === 'ell') {   // distance inside an ellipsoid: ['ell', e0, e1, centre, radii]
+      const [, e0, e1, c, r] = f;
+      m *= sstep(e0, e1, Math.hypot((q[0] - c[0]) / r[0], (q[1] - c[1]) / r[1], (q[2] - c[2]) / r[2]));
+      continue;
+    }
+    const [axis, e0, e1] = f;
     const k = axis === 'ax' ? Math.abs(q[0]) : axis[0] === '-' ? -q['xyz'.indexOf(axis[1])] : q['xyz'.indexOf(axis)];
     m *= sstep(e0, e1, k);
   }
@@ -111,7 +160,7 @@ function facePieces(spec) {
   const eye = piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [0.075, 0.0915, 0.034], C.eye, 14); ball(mb, LOCAL, 0.02, 0.035, 0.03, 0.022, [1, 1, 1], 8); });
   const blush = piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.085, 0.053, 0.016], mix(C.blush, C.base, 0.25), 12));
   const mouth = piece(mb => { const pts = []; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI; pts.push([Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0]); } tube(mb, LOCAL, pts, 0.009, C.eye, 5); });
-  const nose = piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.032, 0.022, 0.016], C.nose, 10));
+  const nose = C.nose ? piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.032, 0.022, 0.016], C.nose, 10)) : null;
   return { eye, blush, mouth, nose };
 }
 
@@ -148,7 +197,7 @@ export function prepareCreature(bytes, family = 'bunny') {
     pin('blush', P.blush, s * F.cheeks[0], F.cheeks[1], 0.006);
     pin('mouth', P.mouth, s * F.mouth[0], F.mouth[1], 0.008);
   }
-  pin('nose', P.nose, F.nose[0], F.nose[1], 0.006);
+  if (F.nose) pin('nose', P.nose, F.nose[0], F.nose[1], 0.006);   // the fox and bear have theirs painted in the felt
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
   return { glb: writeGlb(json, bin), pins, scale, floor: -spec.bounds.floor * scale, bones: spec.bones };
 }

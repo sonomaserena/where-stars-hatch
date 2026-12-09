@@ -13,7 +13,10 @@ const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
-const BUNNY = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, file: 'hatchling-bunny.glb', sha: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da' };
+// the four sculpted hatchling families (D-016, D-024), each checked against its recorded SHA-256
+const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
+  bunny: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
+  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
 const LIMIT = 16 * 1024 * 1024; // the host's page limit
 const sha256 = b => createHash('sha256').update(b).digest('hex');
 export const B85 = [...Array(94)].map((_, i) => String.fromCharCode(33 + i)).filter(c => !'<>&"\'`\\'.includes(c)).slice(0, 85).join('');
@@ -50,10 +53,12 @@ const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
 const doll = pack(shuffle(glb));
 blocks.push(`<script type="text/plain" id="doll" data-name="${DOLL.file}" data-bytes="${glb.length}" data-sha256="${sum}" data-gz="${doll.length}">${doll.text}</script>` + end('doll'));
-const bunnyBytes = readFileSync(BUNNY.dir + BUNNY.file), bunnySum = sha256(bunnyBytes);
-if (bunnySum !== BUNNY.sha) throw new Error(BUNNY.file + ' does not match the recorded file: ' + bunnySum);
-const bunny = pack(shuffle(bunnyBytes));
-blocks.push(`<script type="text/plain" id="bunny" data-name="${BUNNY.file}" data-bytes="${bunnyBytes.length}" data-sha256="${bunnySum}" data-gz="${bunny.length}">${bunny.text}</script>` + end('bunny'));
+for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
+  const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
+  if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
+  const z = pack(shuffle(bytes));
+  blocks.push(`<script type="text/plain" id="hatchling-${family}" data-name="${file}" data-bytes="${bytes.length}" data-sha256="${got}" data-gz="${z.length}">${z.text}</script>` + end('hatchling-' + family));
+}
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 const places = pack(placesBytes);

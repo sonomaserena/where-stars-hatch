@@ -26,6 +26,11 @@ export function inherit(charts) {
   return { family: FAMILIES[element], element, elements: { a, b }, colours: [STAR_COLOURS[a], STAR_COLOURS[b]], name };
 }
 
+// which hatchling family a garden has: the one it hatched, the one its charts will hatch, or, for a garden
+// from before the charts, the bunny
+export function hatchlingFamily(garden) {
+  return garden.hatched?.family || (garden.charts?.a && garden.charts?.b ? inherit(garden.charts).family : 'bunny');
+}
 export const TIMES = { fall: 3.6, land: 0.7, leak: 0.9, open: 1.8, hold: 0.5, away: 0.8 };
 export const WARM_LINES = ['', 'It wiggled! Keep it warm…', 'Almost… one more.'];
 

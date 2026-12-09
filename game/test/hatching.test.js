@@ -93,3 +93,20 @@ test('the egg lands on the path in front of the cottage steps, clear of trees', 
   assert.ok(d > 0.4 && d < 0.8, 'just in front of the steps: ' + d);
   for (const t of TREES) assert.ok(dist(spot, t.n) > t.reach + 0.5);
 });
+
+test('a garden keeps the family it hatched; one with charts gets theirs; one from before the charts keeps the bunny', async () => {
+  const { hatchlingFamily, inherit } = await import('../src/core/hatching.js');
+  assert.equal(hatchlingFamily({ hatched: { family: 'axolotl' }, charts: null }), 'axolotl');
+  assert.equal(hatchlingFamily({}), 'bunny');
+});
+
+test('a hatchling first shown as the bunny stand-in is noticed once in its own felt, and never again', async () => {
+  const { createGame } = await import('../src/core/game.js');
+  const { newGarden } = await import('../src/core/save.js');
+  const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
+  garden.visits = 5; garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', element: 'earth', elements: { a: 'air', b: 'earth' }, colours: ['#ffd866', '#98cc86'] };
+  const caps = g => { const out = []; for (let i = 0; i < 300; i++) { if (i === 30) { const h = g.debug.hatch; h.mode = 'follow'; h.asleep = false; h.w.n = g.debug.player.w.n.map((x, k) => x + [0.05, 0.05, 0][k]); } g.update(1 / 30, {}); out.push(...g.events.splice(0).filter(e => e.type === 'caption').map(e => e.text)); } return out; };
+  assert.ok(caps(createGame({ garden, now, seed: 3 })).includes('Rimi looks more like itself tonight: a little felt bear, the way your stars said.'));
+  assert.equal(garden.hatched.shownAs, 'bear');
+  assert.ok(!caps(createGame({ garden, now: now + 864e5, seed: 3 })).some(t => /looks more like itself/.test(t)));
+});

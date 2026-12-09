@@ -6,6 +6,7 @@ import { place } from '../core/mesh.js';
 import { createGame } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose } from '../core/creatures.js';
+import { hatchlingFamily } from '../core/hatching.js';
 import { hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL } from '../core/content.js';
@@ -155,16 +156,18 @@ async function begin(g) {
   parts.heldApple = R.node(appleMesh(), 'prop'); parts.heldApple.show(false);
   player.attach(CARRY.apple.bone, parts.heldApple, CARRY.apple.at); parts.heldApple.local(null, null, [CARRY.apple.scale, CARRY.apple.scale, CARRY.apple.scale]); parts.carry = 0;
   parts.telescope = R.node(telescopeMesh(), 'prop');
-  // the sculpted bunny (D-016); if anything about it fails, the placeholder stays
+  // the sculpted hatchling of the family the two charts chose (D-016, D-024); if anything about it fails,
+  // the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
+  const family = (localStorage.getItem('wsh-family') || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
   try {
-    const b = await readDoll('bunny');
-    if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the bunny file ' + b.check);
-    const prep = prepareCreature(b.bytes, 'bunny');
+    const b = await readDoll('hatchling-' + family);
+    if (!/matches/.test(b.check) && !/could not/.test(b.check)) throw new Error('the ' + family + ' file ' + b.check);
+    const prep = prepareCreature(b.bytes, family);
     const c = await R.loadCreature(prep.glb, prep);
     for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') (parts.creatureEyes ||= []).push([n, pin]); }
     parts.creature = c; parts.creatureBones = prep.bones; creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
     for (const k of ['body', 'eyes', 'earL', 'earR']) parts[k].show(false);
-  } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push('bunny: ' + (err.message || err)); }
+  } catch (err) { creatureInfo = 'placeholder (' + (err.message || err) + ')'; errors.push(family + ': ' + (err.message || err)); }
   game = createGame({ garden, reducedMotion: reduced(), season: SEASON });
   audio.mode(game.opening ? 'lullaby' : 'garden');
   if (game.opening) setupOpening();
@@ -695,7 +698,7 @@ function showResults() {
 function hatchLine() {
   const h = garden.hatched;
   if (!h) return game.opening ? 'the egg is still on the path (' + game.opening.phase + ')' : 'not yet: no births entered';
-  return h.name + ', the ' + h.family + ' family (' + h.element + ' strongest across both charts; star colours ' + (h.elements ? h.elements.a + ' and ' + h.elements.b : h.colours.join(' and ')) + '), hatched ' + new Date(h.at).toLocaleString('en-US') + (game.visit.hatchedTonight ? ' this evening' : '') + (h.family !== 'bunny' ? ' · shown as the bunny stand-in until the ' + h.family + ' is in the game' : '');
+  return h.name + ', the ' + h.family + ' family (' + h.element + ' strongest across both charts; star colours ' + (h.elements ? h.elements.a + ' and ' + h.elements.b : h.colours.join(' and ')) + '), hatched ' + new Date(h.at).toLocaleString('en-US') + (game.visit.hatchedTonight ? ' this evening' : '');
 }
 // what the card says about the births: never the names, dates, times or places themselves
 function birthsLine() {

@@ -34,3 +34,33 @@ test('asleep, the head tips forward and the eyes close; reduced motion stills th
   assert.equal(still.turns[B.head][1], 0);
   for (const [b] of B.legs) assert.equal(still.turns[b][0], 0);
 });
+
+// The fox, bear and axolotl (D-024): the same checks for each, against its own rig and settings.
+for (const family of ['fox', 'bear', 'axolotl']) {
+  const spec = FAMILIES[family], file = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + spec.file, import.meta.url)));
+  test(`the ${family}: the recorded file, its felt, every bone it moves, and a face the right way up`, () => {
+    assert.equal(createHash('sha256').update(file).digest('hex'), spec.sha256);
+    const prep = prepareCreature(file.slice(), family);
+    const g = readGlb(prep.glb), prim = g.json.meshes[0].primitives[0], names = new Set(g.json.nodes.map(n => n.name));
+    for (const b of [spec.bones.head, spec.bones.chest, ...spec.bones.tail, ...spec.bones.sway.left, ...spec.bones.sway.right, ...spec.bones.legs.map(([b]) => b)])
+      assert.ok(names.has(b), family + ' has no bone ' + b);
+    // the felt: every zone colours some of the coat
+    const colours = new Set(), c = g.bin.subarray(0);
+    const acc = g.json.accessors[prim.attributes.COLOR_0], bv = g.json.bufferViews[acc.bufferView];
+    for (let i = 0; i < acc.count; i++) { const o = bv.byteOffset + i * 4; colours.add(c[o] + ',' + c[o + 1] + ',' + c[o + 2]); }
+    assert.ok(colours.size > spec.zones.length, family + ' felt has ' + colours.size + ' colours');
+    // the face
+    const pins = prep.pins.map(p => p.name).sort();
+    assert.deepEqual(pins.filter(n => n !== 'nose'), ['blush', 'blush', 'eyeL', 'eyeR', 'mouth', 'mouth']);
+    const [eyeL, eyeR] = ['eyeL', 'eyeR'].map(n => prep.pins.find(p => p.name === n)), mouth = prep.pins.find(p => p.name === 'mouth');
+    assert.ok(eyeL.p[0] < 0 && eyeR.p[0] > 0, 'eyes either side');
+    assert.ok(eyeL.p[1] > mouth.p[1], 'eyes above the mouth');
+    // the bounds are the mesh's own, so every family stands on the ground at the same height
+    const pos = g.json.accessors[prim.attributes.POSITION];
+    assert.ok(Math.abs(pos.min[1] - spec.bounds.floor) < 0.02 && Math.abs(pos.max[1] - spec.bounds.top) < 0.02, `${family} bounds ${pos.min[1]} ${pos.max[1]}`);
+    // it moves: breathing, a swaying tail, and legs that step where it has them
+    const walk = creaturePose(spec.bones, { t: 0.2, moving: true, eyes: 1 });
+    for (const [b] of spec.bones.legs) assert.notEqual(walk.turns[b][0], 0);
+    assert.notEqual(walk.turns[spec.bones.tail[0]][1], 0);
+  });
+}
