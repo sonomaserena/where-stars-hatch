@@ -529,3 +529,7 @@ Questions for the founder:
 1. Open your private link on your iPhone. Does the game open, and does it feel as quick to start as the old test page, or quicker? Start a fresh garden and play a little: does everything behave as before?
 2. Close Safari, then come back to the same address later (from your history or a bookmark). Does it open straight into your garden, without asking for anything?
 3. Anything that felt off: a slow load, a missing picture or sound, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: the Cloudflare deployment accepted
+
+The founder opened the private link on iPhone: "Looks good from the link!" **D-034 is accepted.** From now on, each round is deployed to Cloudflare, and the founder tests it through the same link.
