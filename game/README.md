@@ -520,6 +520,7 @@ Live at `https://where-stars-hatch.neptune-archives.workers.dev`, behind a priva
 
 - Build: `node build.mjs --host` writes `dist-host/`: the page, the code and the packed assets as separate, content-named files.
 - Deploy: `CLOUDFLARE_API_TOKEN=… CLOUDFLARE_ACCOUNT_ID=… npx wrangler@4.172.1 deploy` from `game/`, with the founder's approval. `wrangler.jsonc` serves `dist-host/` through `worker/gate.js`. Version addresses are off.
+- **Deploying from a cloud session (December 9).** The session's proxy puts the Cloudflare token on every request to Cloudflare's API, including the one where wrangler sends its short-lived ticket for uploading new files. Cloudflare refuses that upload (401), and a plain deploy stops before anything changes. Until that is fixed, `node deploy-bundle.mjs index.html game.<hash>.js a/<new asset>` writes `dist-deploy/`. The files Cloudflare already holds stay static assets, and the new ones travel inside the Worker, wrapped round the unchanged gate. Deploy it with the same command plus `--config dist-deploy/wrangler.jsonc`. The Worker is capped at 3 MB compressed. Wrangler keeps `GATE_KEY` on every deploy. Afterwards, check the secrets list, the live version, 404 without the key, and the deployed Worker's modules against `dist-host/`.
 - The link's key is the Worker secret `GATE_KEY`. To change it, run `npx wrangler@4.172.1 secret put GATE_KEY` with a new random value of 32 bytes or more, then give the founder the new link. The old link and every old cookie stop working.
 - The garden lives only in the browser's storage there. There is no account copy.
 - Checks on December 9: locally through `wrangler dev`, then against the live address. Without the key, every path returns 404; a wrong key or a forged cookie also returns 404. The key sets the cookie and redirects to a clean address. The page, code and models then load: the title is ready in about a second, place search works, the doll and hatchling match their recorded SHA-256, Save a copy downloads a file, and the garden survives a reload. No page errors.
@@ -533,3 +534,28 @@ Questions for the founder:
 ### Founder test, December 9, 2026: the Cloudflare deployment accepted
 
 The founder opened the private link on iPhone: "Looks good from the link!" **D-034 is accepted.** From now on, each round is deployed to Cloudflare, and the founder tests it through the same link.
+
+## Published, December 9, 2026: growing up to Budling (D-036)
+
+Build `game-bfbf44d99c` is live on the private Cloudflare deployment as version `53f7fc1e-18da-4954-b8fb-fb7ff2be4db1`. Its hosted page, `dist-host/index.html`, has SHA-256 `a263d9a742a573bfcbed1af97c6eac96b7d96189d92f1cc8343b72fb1a722d39`. It was deployed with `deploy-bundle.mjs`, embedding the page, the code and the fox budling. The page module inside the deployed Worker, downloaded afterwards, has the same SHA-256, and so do the code and the model.
+
+- **Growing up.** After the last Bond Book page, the little one gets sleepy and walks you home to a cushion by the door, where you tuck it in. It wakes bigger, in the morning or on your next visit, with two wing buds in your two colours. It stands for a new pencil mark on the doorframe and gets a Bond Book portrait, and now it can carry an apple in its mouth. The founder menu's "Grow it up now" (tap twice; it's for good) makes it sleepy at once.
+- **The Fox Budling** has a model of its own: the fox hatchling's head on a grown body, with a brush tail, made with Meshy (20 credits) and Blender ([pilot record](../research/budlings/fox-budling-pilot.md)). The other families grow with their hatchling drawn larger as a stand-in.
+- **"See the fox budling"** in the founder menu shows the fox budling on Look Closer's stage, in your garden's colours, whatever family your own little one is. Nothing in the garden changes.
+- The results card's creature line is now "Companion".
+
+Checks:
+
+- 108 tests pass.
+- Headless runs:
+  - the whole growth flow for a fox at 390×844, 375×667 and 844×390: walking home, tucking in, the morning, both buds, the doorframe, portraits and the apple;
+  - the preview from a bear garden, after which the garden's save still has no fox in it;
+  - the growth flow and the preview again through the gate, served locally by the same Worker with a throwaway key.
+- Live: every path returns 404 without the key, and with a wrong one. `GATE_KEY` is still set, and the new version takes all traffic.
+- No page errors in any run.
+
+Questions for the founder:
+
+1. In the Garden menu, under For the founder, tap "See the fox budling". Does it look like the fox you met at hatching, only grown, and is it still soft enough to love?
+2. Its tail is a long brush with a cream point now, like the concept sheet's. Does that feel right, or too much tail?
+3. When you're happy to let your own little one grow up (it's for good), tap "Grow it up now" twice, follow it home and tuck it in. When it wakes, does the morning feel like a real moment, and can you see both buds?
