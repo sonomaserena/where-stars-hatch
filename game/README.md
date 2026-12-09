@@ -485,3 +485,27 @@ Questions for the founder:
 1. Open the Garden menu and tap "Show me a habit now". It tells you where to go; go there and wait a moment. Can you see the little one doing its habit now, in its body (leaning, digging, preening, staring, stretching up), without needing the caption? Try it a few times to see different habits.
 2. Without the shortcut, a page now takes its time: one an evening at most, never on the evening it hatches, a couple of minutes into an evening, and only after about ten minutes together for the first page and twenty more for each after that. That's close to an hour over at least four evenings before all three pages are found. Does that feel like the right amount of time with it before it grows, or should it be longer still?
 3. Anything that felt off: a habit you still couldn't see, a button hard to tap, a stutter, a warm phone?
+
+### Founder test, December 9, 2026: habits you can see, and the slower pace, accepted
+
+The founder played page version `1796797300-42ef` on iPhone. The habits now show in the little one's body, the pace is right, and nothing felt off. **D-032 is accepted as revised.** They added two notes, which became D-033: the tap card could only be closed by choosing Look closer, and the buttons along the top would soon crowd the screen, as they once did in Astral Bloom, whose bottom toolbar solved it. They'd also like more choices on the tap card, such as Admire, and later a "Go to bed" late at night, when the little one goes into the cottage and curls up on a mat in your bedroom.
+
+### Published December 9, 2026: Admire, a tap card you can dismiss, and the pocket toolbar (D-033)
+
+Page version `@VERSION@`, build `@BUILD@`, `index.html` SHA-256 `@SHA@`, @BYTES@ bytes, confirmed on the page after publishing.
+
+- Tapping the little one offers Look closer and Admire. A tap anywhere else closes the card.
+- Admire: the camera comes round in front of it, it sits up, turns slowly all the way round and looks back, beaming. A line notices its coat, markings or ornaments. There are five lines, given in turn.
+- One toolbar along the bottom, adapted from Astral Bloom's pocket toolbar: Our chart, Bond book (count as a badge), Journal, Go inside. The joystick, action buttons and captions sit above it.
+
+Checks:
+
+- 93 tests pass. The three new ones cover Admire's posture, its five different lines (frills, not ears, for an axolotl) and its return to following, Admire being refused in the middle of a habit, and Go inside walking you to the door and ending the evening.
+- In the browser at 375×667, 390×844 and 667×375: the toolbar, joystick, action buttons, captions and tap card measured with no overlaps. An outside tap closes the card. Admire was rendered through its turn in portrait and landscape, and the camera returns afterwards.
+- @REGRESSIONS@
+
+Questions for the founder:
+
+1. Tap the little one, then tap anywhere else on the screen. Does the card go away the way you'd expect? Tap it again and choose Admire. Do you see it sit up, turn all the way round for you and look back pleased, and does the line underneath notice something that's really true of it (its ears or frills, its coat, its markings, the little ornament it wears)? Try it four or five times.
+2. The books and the door now live in one bar along the bottom: Our chart, Bond book (with its count), Journal and Go inside. Is everything easy to find and easy to tap with your thumb, and does it stay out of the way of the joystick and the buttons above it?
+3. Anything that felt off: a button that's hard to reach, the camera swinging somewhere odd, a stutter, a warm phone?

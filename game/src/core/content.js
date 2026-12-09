@@ -71,6 +71,15 @@ export const HATCHLING = {
   // never text for its feelings: these describe what it does, for readers with sound off
   pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks; it nudges your knee.'],
   hopUp: 'Your hatchling hops up into the space beside the Angler.',
+  // Admire (founder, December 9, 2026): it sits up, turns slowly round for you and looks back. Each line
+  // notices one thing the charts gave it; one that needs a trait it doesn't have is skipped.
+  admire: [
+    d => `You admire ${d.n}. It sits up very straight and turns slowly round, so you can see all of it.`,
+    d => d.coat && `${d.n} sees you looking and lifts its chin, and the light finds the ${d.coat} in its felt.`,
+    d => d.mark && `You admire ${d.n}. It holds very still, chin up, so you can see ${d.mark}.`,
+    d => d.orn && `${d.n} tips its head one way and then the other, showing off the ${d.orn} in its ${d.ears}.`,
+    d => `You tell ${d.n} it’s the loveliest little ${d.family} on the planet. It turns slowly round, then looks back at you as if to say: and you.`,
+  ],
   // new: when the hill lamp comes on, it goes a little way along the path and looks back for you
   lead: 'Your hatchling’s ears go up. It hops a little way along the path past the pond, then looks back for you.',
   // what it was doing when you came back (design 8, "What it did while you were gone"), in turn

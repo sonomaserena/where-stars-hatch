@@ -296,6 +296,48 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (garden.charts && garden.hatched) emit('pet');   // the app offers a closer look at what the charts gave it
   }
 
+  // ---------- admiring it (founder, December 9, 2026) ----------
+  // From the card that tapping it brings up: it sits up tall, turns slowly round for you, looks back with
+  // its eyes squeezed shut, and a line notices one thing the charts gave it.
+  const MARK_WORDS = { blush: 'its rosy cheeks', freckles: 'its freckles', spots: 'the soft spots on its crown', crescent: 'the little gold crescent on its forehead' };
+  const ORN_WORDS = { teardrop: 'little teardrops', sprig: 'leafy sprigs', scallops: 'soft scallops', waves: 'little waves' };
+  function admire() {
+    const H = garden.hatched, h = hatch;
+    if (!H || opening || !['follow', 'favourite', 'bench'].includes(h.mode) || h.jump) return false;
+    let d = { n: H.name, family: H.family, ears: ownEars('ears') };
+    if (garden.charts?.a && garden.charts?.b) {
+      const t = traits(garden.charts);
+      d = { ...d, coat: t.coat.a.element === t.coat.b.element ? t.coat.a.name : `${t.coat.a.name} and ${t.coat.b.name}`, mark: MARK_WORDS[t.markings[0].kind],
+        orn: t.venus[0].shape === t.venus[1].shape ? ORN_WORDS[t.venus[0].shape] : `${ORN_WORDS[t.venus[0].shape]} and ${ORN_WORDS[t.venus[1].shape]}` };
+    }
+    const L = HATCHLING.admire, c = garden.hatchling;
+    let line = null;
+    for (let i = 0; i < L.length && !line; i++) { line = L[(c.admireCursor || 0) % L.length](d); c.admireCursor = (c.admireCursor || 0) + 1; }
+    h.admire = { t: 0, from: h.mode, lift: h.lift }; h.mode = 'admire';
+    caption(line); emit('sound', { name: 'trill' }); emit('save');
+    // the camera comes round in front of it, low, with you at the edge of the frame, on whichever side it already is
+    if (player.mode === 'free' && !player.auto && !cam.override) {
+      const toYou = toward(h.w, player.w.n), side = v.cross(h.w.n, toYou);
+      h.admire.side = v.dot(side, tangent(cam.heading, player.w.n)) > 0 ? -1 : 1;
+      cam.override = 'admire';
+    }
+    return true;
+  }
+  function updateAdmire(dt) {
+    const h = hatch, a = h.admire, t = (a.t += dt), toYou = toward(h.w, player.w.n);
+    h.speed = 0; h.hop = 0; h.lift = a.from === 'bench' ? a.lift : groundLift(h.w.n);
+    if (t < 0.8) { turnToward(h.w, toYou, dt * 6); Object.assign(h.poseTo, { pitch: -0.2, ears: 0.55, tall: 0.12 }); }
+    else if (t < 2.6) { h.w.f = rotate(h.w.f, h.w.n, (Math.PI * 2 / 1.8) * dt); Object.assign(h.poseTo, { pitch: -0.12, ears: 0.4, tall: 0.1 }); }   // slowly round
+    else { turnToward(h.w, toYou, dt * 8); Object.assign(h.poseTo, { pitch: -0.22, ears: 0.6, tall: 0.1 }); if (!a.beamed) { a.beamed = true; h.squish = 0.8; h.earT = [0.01, 0.01]; } h.eyesClosedUntil = visit.time + 0.2; }
+    if (t > 3.6 || dist(player.w.n, h.w.n) > 5) { h.mode = a.from === 'favourite' ? 'follow' : a.from; h.admire = null; if (cam.override === 'admire') cam.override = null; }
+  }
+  function admirePose() {
+    const h = hatch, toYou = toward(h.w, player.w.n), side = v.mul(v.cross(h.w.n, toYou), h.admire?.side ?? 1);
+    const d = v.norm(v.add(v.mul(toYou, 0.75), v.mul(side, 1.0))), eye = v.norm(rotate(h.w.n, v.cross(h.w.n, d), 2.1 / RADIUS));
+    const look = v.norm(v.add(v.mul(h.w.n, 0.8), v.mul(player.w.n, 0.2)));
+    return { pos: surface(eye, 0.75), target: surface(look, 0.35), up: eye };
+  }
+
   // ---------- ending the evening ----------
   function goInside() {
     garden.flags.eveningsEnded++;
@@ -402,6 +444,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (id === 'scope:later') return birdsong.toChair();
     if (id.startsWith('chart:show:')) return emit('chart', { aspect: +id.slice(11) });
     if (id === 'closer:open') return openCloser();
+    if (id === 'admire') return admire();
+    if (id === 'home') { if (opening) return; if (near(COTTAGE_DOOR, 1.6)) goInside(); else walkTo(COTTAGE_DOOR, 'inside', 0.6); return; }
     if (id === 'closer:close') return closeCloser();
     if (id.startsWith('bird:')) return birdsong.answer(id.slice(5));
     if (id.startsWith('ask:')) return answer(id.slice(4));
@@ -555,7 +599,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (cam.override === 'frog' || cam.override === 'shake') cam.override = null;
+      if (cam.override === 'frog' || cam.override === 'shake' || cam.override === 'admire') cam.override = null;
       turnToward(player.w, dir, dt * 7);
       if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
       const target = (player.gait === 'Jog' ? JOG_SPEED : WALK_SPEED) * mag;
@@ -634,7 +678,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     cam.lastPose = pose;
@@ -856,6 +900,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (q) startQuirk(q.kind);
     }
     if (h.mode === 'quirk') { updateQuirk(dt, stepToward); return; }
+    if (h.mode === 'admire') { updateAdmire(dt); return; }
     // on the hill: if you stand about near her knitting, the little one goes to have a look (Volume I, F)
     knitIdle = hill.idleNearChair ? knitIdle + dt : 0;
     if (h.mode === 'follow' && knitIdle > 5 && !birdsong.night.hatchlingLooked) { h.mode = 'knitting'; h.visitT = 0; birdsong.night.hatchlingLooked = true; }

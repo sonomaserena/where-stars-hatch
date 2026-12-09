@@ -415,3 +415,14 @@ In the browser, each of the ten habits was rendered from first caption to page c
   - The founder's menu has "Show me a habit now", which lets the next habit show at once for testing and says where to find it.
 - **The Bond Book grows with the world.** It will gain pages beyond quirks as residents, encounters and more of the astrology arrive, as the design already plans. That's for later rounds.
 
+
+**Founder test of the revision, December 9, 2026.** The founder played page version `1796797300-42ef` on iPhone. The habits are now visible in the little one's body, the slower pace is right, and nothing felt off. D-032 is accepted as revised.
+
+## D-033 · Tapping the little one, and one bar for the books and the door
+
+December 9, 2026. Two notes from the founder's test of D-032: the card that appears when you tap the hatchling could only be closed by choosing Look closer, and the buttons along the top would soon crowd the screen as the game grows. Astral Bloom solved the second with a single toolbar at the bottom, and this adapts it.
+
+- **The tap card.** Tapping the hatchling offers two things now: Look closer, as before, and Admire. A tap anywhere else closes the card, and it closes itself after nine seconds.
+- **Admire.** The camera comes round low in front of the little one, with you at the edge of the frame. It sits up straight with its chin lifted, turns slowly all the way round, then faces you again, beaming with its eyes shut. A line underneath notices something that's really true of it, drawn from the charts: its coat, its markings, the ornaments in its ears or frills. Each Admire gives the next of five lines. Walking away ends it early, and the camera returns to you.
+- **The pocket toolbar.** The books and the door now sit together in one bar along the bottom of the screen. It holds Our chart, Bond book (with its count as a small badge), Journal and Go inside. The Garden menu stays alone at the top left. The joystick, the action buttons and the captions sit above the bar at every phone size, portrait and landscape. Each button has a drawn icon and a one-line label, and the bar has room for a map later, as Astral Bloom's did. Go inside walks you to the cottage door and ends the evening, the same as tapping the door.
+- **Not yet.** A "Go to bed" choice on the tap card late at night, roughly 9 PM to 6 AM, when the little one would trot into the cottage and curl up on its own mat in your bedroom. That needs the bedroom, so it comes with the cottage interior. Astral Bloom also had a collapsible Controls drawer above its toolbar, which this game doesn't need yet.

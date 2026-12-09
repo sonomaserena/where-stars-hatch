@@ -31,7 +31,7 @@ export function newGarden(now = Date.now()) {
     lastVisitAt: null,
     journal: {},                                  // id -> { foundAt, visit }
     angler: { met: false, heardFrog: false, lineCursor: 0, lastLine: -1, heard: {} }, // heard: topic -> visit it was told on
-    hatchling: { diaryCursor: 0, returnCursor: 0 },
+    hatchling: { diaryCursor: 0, returnCursor: 0, admireCursor: 0 },
     orchard: { shakes: 0, apples: 0, shared: 0, lines: {} },
     bond: { pages: {}, together: 0 },             // the Bond Book (D-032): quirk kind -> { foundAt, visit, together }; seconds together
     birdsong: { met: false, heard: {}, lineCursor: 0, lastLine: -1, mysteryUsed: [], dockDebate: false }, // heard: topic -> visit

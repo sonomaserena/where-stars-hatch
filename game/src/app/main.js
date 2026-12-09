@@ -397,7 +397,7 @@ let speech = null, hintCard = null, captionTimer = 0;
 function handleEvents() {
   const evs = game.events.splice(0);
   for (const e of evs) {
-    if (e.type === 'save') { savePending = clock + 0.3; $('bond-btn').hidden = $('habit-row').hidden = !garden.hatched?.quirks; }
+    if (e.type === 'save') { savePending = clock + 0.3; pocketState(); }
     else if (e.type === 'sound') audio.play(e.name, { gain: e.gain, delay: e.delay });
     else if (e.type === 'say') showSpeech(e);
     else if (e.type === 'caption') { if (e.delay) setTimeout(() => showCaption(e.text), e.delay * 1000); else showCaption(e.text); }
@@ -421,14 +421,18 @@ function lookNow() {
   return garden.hatched?.profile || (garden.charts?.a && garden.charts?.b ? lookOf(traits(garden.charts)) : null);
 }
 let closerOffer = null, closerOfferedAt = -1e9, lastFrame = null;
+// Tapping the little one brings up a small card of things to do with it (founder, December 9, 2026):
+// Look closer and Admire for now. A tap anywhere else puts it away, and so does walking off or waiting.
 function offerCloser() {
-  if (!garden.charts?.a || !garden.birth || spot.open || closerOffer || performance.now() - closerOfferedAt < 30000) return;
+  if (!garden.charts?.a || !garden.birth || spot.open || closerOffer || performance.now() - closerOfferedAt < 1200) return;
   closerOfferedAt = performance.now();
   const name = garden.hatched?.name || 'your hatchling';
-  closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button></div>`);
-  closerOffer.onclick = ev => { if (ev.target.closest('[data-look]')) openCloser(); closerOffer?.remove(); closerOffer = null; };
-  setTimeout(() => { closerOffer?.remove(); closerOffer = null; }, 8000);
+  const el = closerOffer = card('closer-offer', `<p>${esc(name)} sits still for you a moment.</p><div class="row"><button class="primary" data-look>Look closer</button><button data-admire>Admire</button></div>`);
+  el.onclick = ev => { if (ev.target.closest('[data-look]')) openCloser(); else if (ev.target.closest('[data-admire]')) game.act('admire'); else return; dropOffer(); };
+  setTimeout(() => { if (closerOffer === el) dropOffer(); }, 9000);
 }
+function dropOffer() { closerOffer?.remove(); closerOffer = null; }
+addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(e.target)) dropOffer(); }, true);
 // The stage (D-031): the evening pauses and the little one sits on a felt rug in a pool of light,
 // parchment by day and indigo at night. Drag turns it, a pinch or the views go from full body to face,
 // and its field notes sit beside it. The stage stands well away from the planet, on its own layer.
@@ -494,7 +498,7 @@ function renderNotes(formOpen = false) {
   const sw = c => `<span class="swatch" style="background:${c}"></span>`, see = attrs => `<button class="see" ${attrs}>See the connection</button>`;
   const F = lastFrame?.hatchling || {}, night = (lastFrame?.sky?.stars ?? 0) > 0.6;
   const mood = F.asleep ? 'Sleepy, curled up for a nap' : F.mode === 'favourite' ? 'Happy, in its favourite spot' : F.mode === 'apple' ? 'Thinking about apples'
-    : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'quirk' ? 'Busy with one of its habits' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
+    : F.mode === 'bench' ? 'Sitting with the Angler, watching the float' : F.mode === 'quirk' ? 'Busy with one of its habits' : F.mode === 'admire' ? 'Showing itself off for you' : night ? 'Drowsy, but staying up with you' : 'Content, keeping you company';
   const colour = (H.profile?.coat || [t.coat.a.colour])[0];
   const stages = STAGES.map(s => `<figure class="${s === 'hatchling' ? 'now' : ''}">${silhouette(fam, s)}<figcaption>${s === 'hatchling' ? 'Hatchling, now' : s[0].toUpperCase() + s.slice(1) + ', someday'}</figcaption></figure>`).join('');
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(H.name)}</h2>
@@ -534,6 +538,13 @@ function quirkNotes() {
   if (!found.length) return `<p>${esc(BOND.none(garden.hatched.name))}</p>`;
   return found.map(x => `<p class="quirk"><b>${esc(x.page.title)}.</b> ${esc(x.page.does)}</p>${seeButton(x.page.aspect)}`).join('')
     + (left ? `<p class="soft">${left === 1 ? 'One more' : left === 2 ? 'Two more' : left + ' more'} still to find out.</p>` : '');
+}
+// the pocket toolbar (D-033): what shows, and the Bond Book's count
+function pocketState() {
+  const q = garden.hatched?.quirks;
+  $('bond-btn').hidden = $('habit-row').hidden = !q;
+  if (q) $('bond-count').textContent = q.filter(x => garden.bond?.pages?.[x.kind]).length + '/' + q.length;
+  $('chart-btn').hidden = !garden.charts;
 }
 function openBond() {
   const H = garden.hatched; if (!H?.quirks) return;
@@ -787,10 +798,10 @@ function bindInput() {
     for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
   };
   $('journal-btn').onclick = openJournal;
-  $('bond-btn').hidden = !garden.hatched?.quirks;
   $('bond-btn').onclick = openBond;
+  $('home-btn').onclick = () => game.act('home');
   $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
-  $('chart-btn').hidden = !garden.charts;
+  pocketState();
   $('chart-btn').onclick = () => openChart(garden);
   bindCloser();
   $('birth-sync').onchange = e => { garden.birthSync = e.target.checked; savePending = clock + 0.1; };
@@ -811,7 +822,6 @@ function bindInput() {
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
   $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
   // for the founder's tests only: the Bond Book's pace takes evenings, so this lets the next habit show now
-  $('habit-row').hidden = !garden.hatched?.quirks;
   $('habit-btn').onclick = () => {
     $('menu').hidden = true;
     const kind = game.act('quirk:test'), name = garden.hatched?.name || 'Your hatchling';
