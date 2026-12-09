@@ -264,3 +264,21 @@ Checks:
 - 58 tests pass. The new one checks that a shaken tree in either row stays solid, sways, is seen from more than 4 m back, and is let go afterwards.
 - Headless shots in winter and autumn showed the shake in full view. The carried apple was photographed from the front, the side and the game camera.
 - The opening, the chart question and the orchard sounds were run again, with no page errors.
+
+### Founder test, December 8, 2026: the orchard accepted
+
+The founder played `game-e7d084ddfe` on iPhone (375 × 571 at 2×) and accepted it, answering each question:
+
+- Shaking a tree can now be seen: the tree rocking, the frost coming down, the hatchling sneezing. It felt like a small good moment.
+- The apple looks right held out in his hand as he walks it over.
+- Nothing felt off.
+
+Results card:
+
+- Free play: 241 s at an average of 52.5 fps, typical frame 18.0 ms, 0.3% of frames slower than 30 fps.
+- 30-second test: 47.8 fps.
+- Orchard: winter, 4 shakes and 1 apple shared that evening; 6 shakes, 3 apples from the basket and 2 shared in all.
+- Saves: the account copy carried across the new build (save #196).
+- No errors.
+
+**Founder acceptance, December 8, 2026.** The orchard (D-023) is accepted on iPhone.

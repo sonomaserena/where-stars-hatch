@@ -225,3 +225,5 @@ Checks: 57 tests pass, four of them new for the orchard. Headless run-throughs i
 - **The apple didn't sit in the hand.** He now holds it out in front of him on his right hand. The pose is solved from the doll's skeleton, because the doll has no carrying clip. When the real characters arrive, a carrying clip should replace it.
 
 That is page version `1796756051-45ec`.
+
+**Founder acceptance, December 8, 2026.** The founder retested `1796756051-45ec` on iPhone and accepted the orchard. The shake is visible and felt like a small good moment, the apple looks right in his hand, and nothing felt off. The results card showed 52.5 fps in free play and no errors.
