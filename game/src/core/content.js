@@ -7,6 +7,8 @@ export const ANGLER = {
   // first ordinary welcome, then the familiar one on later visits (Volume I, B)
   welcomeFirst: 'Come round this side. You’ll get the sun on your knees.',
   welcomeFamiliar: 'There you are. This end’s dry.',
+  // new: the first evening they see it after it has grown (design 5, "Budling")
+  budling: { text: 'Look who’s grown. You’ll be wanting more of the bench.', aside: 'The Angler looks your budling up and down, then shifts along without being asked.' },
   // ordinary lines, taken in turn and never the same one twice running (Volume I, B and D)
   ordinary: [
     { text: 'Fine buttons. I’ve caught every one.', aside: 'They work the line free of a cardigan button.' },
@@ -106,6 +108,38 @@ export const HINTS = {
   hill: 'A lamp has come on up the hill, along the path past the pond. Somebody is setting up a telescope.',
   orchard: 'The path home runs through the orchard. Give a tree a shake, or take an apple from the basket.',
   bond: 'Your Bond Book keeps what you learn about your hatchling. It’s up at the top, any time.',
+  sleepy: 'Your hatchling is sleepy. Follow it home; it knows the way.',
+  budling: 'Your budling can carry things now. Try giving it an apple from the orchard.',
+};
+
+// Growing up (design 5, "Budling"). Like its other lines, these say what it does, never what it feels,
+// and nothing explains the wing buds.
+export const GROWTH = {
+  sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks toward home.`,
+  waits: 'It sits down on the path to wait for you, eyes half shut.',
+  cushion: n => `${n} climbs onto its cushion by the door, turns round three times and lies down, very nearly asleep.`,
+  tuck: n => `You tuck the blanket round ${n}. It sighs, one ear twitches, and it’s asleep.`,
+  asleep: 'It’s fast asleep. One ear twitches.',
+  stay: 'You leave it sleeping by the door.',
+  // waking up bigger: after a bedtime-to-morning, or on the next visit
+  morning: 'Morning. Something on the cushion by the door is still asleep, and there seems to be rather more of it.',
+  nextVisit: n => `${n} is still asleep on its cushion by the door. There seems to be rather more of it than you remember.`,
+  stretch: 'It stretches, the long sleepy stretch you know, and goes on stretching. It’s bigger.',
+  examine: 'It looks down at its paws, turns one over, then peers round at its back.',
+  buds: (a, b) => `Two small buds have come up on its back in the night, ${a === b ? `both ${a}` : `one ${a}, one ${b}`}. When it turns to look at them, they turn too.`,
+  measure: 'It backs up against the doorframe and stands very straight. You pencil a new line above the first one, and the date.',
+  day: 'The day goes by round the garden, the way days do.',
+  // carrying (design 5: "The budling can now carry things")
+  carry: ['Your budling takes the apple in its mouth, very carefully, and carries it about with its chin up.', 'Your budling takes the apple and trots along beside you with it.'],
+  carryDown: 'It sets the apple down in front of you, then gets on with eating it.',
+  fetch: 'Your budling picks up the windfall in its mouth and brings it over to you.',
+  fetchGiven: 'It drops the windfall at your feet. You pick it up.',
+  // its own voice, waiting on each return, before the hatchling ones come round again
+  diary: [
+    'I woke up and my feet were further away.',
+    'Something on my back moves when I’m happy. I keep turning round to catch it.',
+    'I carried a leaf all the way to the step. Nobody asked me to.',
+  ],
 };
 
 // the orchard (new, D-023): what a shake brings down in each real season, the stored apples, and the
@@ -138,6 +172,8 @@ export const EVENING_END = {
     s.satTogether ? 'You watched the light go from the Angler’s bench.' : 'The Angler’s bench has room, when you want it.',
     s.looked ? 'You looked through Mrs. Birdsong’s telescope.' : s.metBirdsong ? 'Mrs. Birdsong was up on the hill with her telescope.' : null,
     s.apple ? 'Your hatchling had an apple in the orchard.' : null,
+    s.tucked ? 'Your hatchling is asleep on its cushion by the door.' : null,
+    s.grew ? 'There’s a new pencil mark on the doorframe.' : null,
     'The Angler will be at the dock tomorrow.',
   ].filter(Boolean),
 };
@@ -192,6 +228,8 @@ export const BIRDSONG = {
   },
   // volunteered once on a later visit after the cuff answer, with the cuff in view (E)
   cuffLater: 'Wore it the other way this morning. Thought the stitches deserved an outing.',
+  // new: the first evening she sees it after it has grown (design 5: "it needs a bigger sweater")
+  budling: 'Well, look at you. I had a little sweater on the needles for you, and it won’t go near you now. I’ll pull it back to the cuff and start a bigger one.',
   // the household mystery (Volume I, "exact exception"): one line on selection, no immediate repeats
   mystery: [
     'Oh, somewhere about. Would you like the good chair?',

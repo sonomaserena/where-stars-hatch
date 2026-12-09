@@ -4,7 +4,7 @@
 // hatchling. Plain rules and numbers only; game.js moves the hatchling, the drawing layer shows frame().
 import { v, tangent, basisQuat, quatAxis, quatMul } from './math.js';
 import { RADIUS, ORCHARD, TREES, dist } from './world.js';
-import { ORCHARD_TEXT } from './content.js';
+import { ORCHARD_TEXT, GROWTH } from './content.js';
 
 const O = ORCHARD;
 const surface = (n, h = 0) => v.mul(n, RADIUS + h);
@@ -57,10 +57,18 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     emit('sound', { name: 'tap' });
     emit('save');
   }
-  // hand it over: it goes down on the grass in front of the hatchling, which settles to it
-  function give(hatchN, playerN) {
+  // hand it over: it goes down on the grass in front of the hatchling, which settles to it. A budling
+  // carries it about instead (design 5), until it's set down to be eaten (putDown).
+  function give(hatchN, playerN, carry = false) {
     if (!st.held) return false;
     st.held = false; st.given++; mem.shared++;
+    if (carry) {
+      st.carried = true;
+      caption(line('carry', GROWTH.carry));
+      emit('sound', { name: 'trill' });
+      emit('save');
+      return 'carry';
+    }
     const toPlayer = tangent(v.sub(playerN, hatchN), hatchN);
     const n = along(hatchN, toPlayer, 0.22);
     st.gift = { n, stand: hatchN, bite: 0, bites: 0, said: false, dir: toPlayer };
@@ -69,8 +77,33 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     emit('save');
     return true;
   }
+  // the budling sets down what it carried in front of you and eats it
+  function putDown(hatchN, playerN) {
+    if (!st.carried) return false;
+    st.carried = false;
+    const toPlayer = tangent(v.sub(playerN, hatchN), hatchN);
+    st.gift = { n: along(hatchN, toPlayer, 0.26), stand: hatchN, bite: 0, bites: 0, said: false, dir: toPlayer };
+    caption(GROWTH.carryDown);
+    return true;
+  }
+  // a budling picks a windfall up to bring it to you, and hands it over if your hands are free
+  function pickUp(a) {
+    const k = st.apples.indexOf(a);
+    if (k < 0 || st.carried || st.fetched) return false;
+    st.apples.splice(k, 1); st.fetched = true;
+    caption(GROWTH.fetch);
+    emit('sound', { name: 'tap' });
+    return true;
+  }
+  function handOver(hatchN, playerN) {
+    if (!st.fetched) return false;
+    st.fetched = false;
+    if (!st.held) { st.held = true; caption(GROWTH.fetchGiven); emit('sound', { name: 'tap' }); emit('save'); return true; }
+    st.carried = true; return putDown(hatchN, playerN);   // your hands are full: it has this one itself
+  }
   // what the hatchling is drawn to: the apple it's been given, or a windfall it hasn't sniffed yet
   function wanted(playerN) {
+    if (st.carried || st.fetched) return null;   // its mouth is full
     if (st.gift) return { n: st.gift.n, stand: st.gift.stand, gift: true };
     const a = st.apples.find(x => x.state === 'resting' && !x.sniffed && dist(x.n, playerN) < 4);
     if (!a) return null;
@@ -164,6 +197,6 @@ export function createOrchard({ garden, visit, emit, rand, season }) {
     return null;
   }
 
-  return { st, mem, shake, takeApple, give, wanted, attend, update, frame, targets, action, shakeSpot, basketSpot, trunks, season,
-    appleAt: k => st.apples[k], get held() { return st.held; } };
+  return { st, mem, shake, takeApple, give, putDown, pickUp, handOver, wanted, attend, update, frame, targets, action, shakeSpot, basketSpot, trunks, season,
+    appleAt: k => st.apples[k], get held() { return st.held; }, get carrying() { return st.carried || st.fetched; } };
 }

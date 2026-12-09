@@ -14,12 +14,13 @@ import { createOpening, inherit } from './hatching.js';
 import { buildEgg } from './egg.js';
 import { walker, walk, turnToward, toward, cameraPose } from './movement.js';
 import { treesInTheWay, stepFades } from './foliage.js';
-import { EVENING, skyAt, frogTime, season as seasonOf } from './sky.js';
+import { EVENING, skyAt, mixSky, MORNING, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
-import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND } from './content.js';
+import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG, BOND, GROWTH } from './content.js';
+import { stageOf, STAGE_SCALE, allPagesFound, grow, doorMarks, homeRoute, CUSHION, APPROACH, TUCK_SPOT, JAMB, measureSpot } from './growth.js';
 import { quirksOf } from './quirks.js';
 import { EARS } from './creatures.js';
-import { traits, profileOf } from './traits.js';
+import { traits, profileOf, COLOUR_NAME } from './traits.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
@@ -50,10 +51,13 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)) }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false }) {
   const rand = rng(seed + garden.visits);
   const events = [];
-  const emit = (type, data = {}) => events.push({ type, ...data });
+  // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
+  const grown = () => stageOf(garden.hatched) === 'budling';
+  const budWord = t => t.replace(/\bhatchling\b/g, 'budling').replace(/\bHatchling\b/g, 'Budling');
+  const emit = (type, data = {}) => events.push(grown() && typeof data.text === 'string' && !data.raw ? { type, ...data, text: budWord(data.text) } : { type, ...data });
   const returning = garden.visits > 0;
   garden.visits += 1;
   garden.lastVisitAt = new Date(now).toISOString();
@@ -62,6 +66,10 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // and so are its quirks (D-032); one from before quirks gets its own now
   if (garden.hatched && garden.charts?.a && garden.charts?.b && !garden.hatched.quirks) garden.hatched.quirks = quirksOf(garden.charts);
   garden.bond ||= { pages: {} };
+  // tucked in last time: it grew in its sleep, and wakes on its cushion this visit (design 5)
+  const G0 = garden.hatched?.growth;
+  const wakesBigger = !!(garden.hatched && G0?.tucked && !G0.woke);
+  if (wakesBigger) grow(garden.hatched, new Date(now).toISOString());
   emit('save');
 
   // ---------- state ----------
@@ -77,7 +85,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const cam = { heading: rotate(player.w.f, player.w.n, -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
-    scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [] };
+    scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
+    morning: morning && wakesBigger ? 1 : 0, sleepyAt: null, blanket: 0, measured: false };
 
   // the opening (D-021): a garden with its two charts and no hatchling yet begins with the egg. The egg
   // lands on the path a few steps ahead, toward the dock, and the player stands watching it.
@@ -102,7 +111,14 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   angler.snagT = 0; angler.snagSaid = false; angler.pauseT = 0;
 
   // what the hatchling was doing when you came back: one scene in turn, staged before the first frame
-  if (returning && !opening) {
+  if (returning && !opening && wakesBigger) {
+    // asleep on its cushion by the door, bigger; you stand on the path a little way off, facing it
+    visit.scene = 'cushion';
+    hatch.w = walker(CUSHION.n, CUSHION.out); hatch.lift = CUSHION.top; hatch.asleep = true; hatch.stretch = 0; hatch.mode = 'waiting';
+    player.w = walker(v.norm(v.add(TUCK_SPOT, v.mul(v.sub(TUCK_SPOT, CUSHION.n), 0.55))), v.sub(CUSHION.n, TUCK_SPOT));
+    cam.heading = rotate(toward(player.w, CUSHION.n), player.w.n, 0.5); cam.override = 'cushion';
+    emit('caption', { text: visit.morning ? GROWTH.morning : GROWTH.nextVisit(garden.hatched.name), delay: visit.morning ? 1.4 : 0.6, raw: true });
+  } else if (returning && !opening) {
     const sc = HATCHLING.returns[(garden.hatchling.returnCursor || 0) % HATCHLING.returns.length];
     garden.hatchling.returnCursor = (garden.hatchling.returnCursor || 0) + 1;
     visit.scene = sc.id;
@@ -124,7 +140,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     emit('caption', { text: sc.text, delay: 0.6 });
   }
-  let pendingAct = null;
+  if (garden.hatched?.growth?.sleepy && !garden.hatched.growth.tucked && stageOf(garden.hatched) === 'hatchling') visit.sleepyAt = 12;
   // Mrs. Birdsong's evening on the hill (hill.js); the game's clock is tonight's real date for her telescope
   const birdsong = createBirdsong({ garden, visit, emit, rand, now: () => now + visit.time * 1000 });
   // the orchard on the path home, in the real season (D-023)
@@ -148,12 +164,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   if (!returning && !opening) { hint('start', 1.2); }
   // the diary line waits until the return scene has been seen (for the sleeper, until it wakes)
   function diary(delay) {
-    const i = garden.hatchling.diaryCursor % HATCHLING.diary.length;
+    const list = grown() ? [...GROWTH.diary, ...HATCHLING.diary] : HATCHLING.diary;
+    const i = garden.hatchling.diaryCursor % list.length;
     garden.hatchling.diaryCursor++;
-    emit('diary', { text: HATCHLING.diary[i], delay });
+    emit('diary', { text: list[i], delay, raw: true });
     emit('save');
   }
-  if (returning && !opening && visit.scene !== 'doorstep') diary(5);
+  if (returning && !opening && visit.scene !== 'doorstep' && visit.scene !== 'cushion') diary(5);
 
   // ---------- helpers ----------
   const seatPoint = s => at(s[0], s[1]);
@@ -189,7 +206,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       say(ANGLER.name, before ? ANGLER.frogAgain : ANGLER.frog, { voice: 'angler', choices: [{ id: 'look', label: ANGLER.lookAction }, { id: 'later', label: 'Not now' }] });
     } else if (!visit.metAngler) {
       visit.metAngler = true;
-      say(ANGLER.name, a.met ? ANGLER.welcomeFamiliar : ANGLER.welcomeFirst, { voice: 'angler', choices: personalChoices() });
+      // the first evening the Angler sees it grown (design 5)
+      if (a.met && grown() && !a.heard.budling) { a.heard.budling = garden.visits; caption(ANGLER.budling.aside); say(ANGLER.name, ANGLER.budling.text, { voice: 'angler', choices: personalChoices() }); }
+      else say(ANGLER.name, a.met ? ANGLER.welcomeFamiliar : ANGLER.welcomeFirst, { voice: 'angler', choices: personalChoices() });
       a.met = true;
     } else if (angler.activity === 'snag' && !angler.snagSaid) {
       angler.snagSaid = true; angler.snagT = Math.max(angler.snagT, 11);
@@ -282,6 +301,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // ---------- the hatchling ----------
   function wake() {
     if (hatch.mode !== 'waiting') return;
+    if (visit.scene === 'cushion') { startGrowing(); return; }
     if (hatch.asleep) {
       hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = 1.5;
       caption(HATCHLING.returns[0].wake); emit('sound', { name: 'trill' });
@@ -290,6 +310,9 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function pet() {
     if (hatch.mode === 'waiting') { wake(); return; }
+    if (hatch.mode === 'cushion') { tuck(); return; }
+    if (hatch.mode === 'tucked') { if (!visit.saidAsleep) { visit.saidAsleep = true; caption(GROWTH.asleep); } hatch.earT = [0.01, 0]; return; }
+    if (['sleepy', 'homeward', 'growing'].includes(hatch.mode)) { hatch.eyesClosedUntil = visit.time + 0.8; hatch.earT = [0.01, 0.2]; emit('sound', { name: 'trill', gain: 0.5 }); return; }
     hatch.squish = 1; hatch.eyesClosedUntil = visit.time + 1.3; hatch.earT = [0.01, 0.25]; hatch.petAt = visit.time;
     emit('sound', { name: 'trill' });
     if (hatch.mode === 'follow') hatch.look = 1.5;
@@ -340,10 +363,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
 
   // ---------- ending the evening ----------
   function goInside() {
+    if (hatch.mode === 'cushion') { tuck(); return; }
     garden.flags.eveningsEnded++;
     visit.ended = true;
     emit('save');
-    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked, apple: orchard.st.given > 0 }) });
+    emit('end', { title: EVENING_END.title, lines: EVENING_END.lines({ frogFound: !!garden.journal.pondFrog, satTogether: visit.satTogether || garden.flags.satTogether, metBirdsong: birdsong.night.metBirdsong, looked: birdsong.night.looked, apple: orchard.st.given > 0,
+      tucked: hatch.mode === 'tucked', grew: visit.measured }) });
   }
 
   // ---------- what can be tapped ----------
@@ -351,7 +376,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (opening) return opening.phase === 'egg' ? [{ id: 'egg', centre: opening.at(egg.height * 0.5), radius: 0.45 }] : [];
     const list = [
       { id: 'angler', centre: surface(seatPoint(angler.seat), 0.8), radius: 0.55 },
-      { id: 'hatchling', centre: surface(hatch.w.n, hatch.lift + 0.3), radius: 0.32 },
+      { id: 'hatchling', centre: surface(hatch.w.n, hatch.lift + 0.3 * STAGE_SCALE[stageOf(garden.hatched)]), radius: 0.32 * STAGE_SCALE[stageOf(garden.hatched)] },
       { id: 'frog', centre: surface(at(D.lily[0], D.lily[1]), 0.12), radius: 0.3 },
       { id: 'bench', centre: surface(seatPoint(D.seats.player), 0.45), radius: 0.45 },
       { id: 'door', centre: surface(COTTAGE_DOOR, 1.2), radius: 0.75 },
@@ -363,6 +388,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (opening) { if (id === 'egg') warmEgg(); return; }
     emit('sound', { name: 'tap' });
     if (id.startsWith('orchard:')) { orchardTap(id); return; }
+    if (id === 'hatchling' && hatch.mode === 'cushion') { tuck(); return; }
     if (id === 'hatchling' && orchard.held && dist(player.w.n, hatch.w.n) < 2.5) { orchardTap('orchard:give'); return; }
     if (id === 'hatchling' && quirkOpen()) { if (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting') respondQuirk(); else walkTo(hatch.w.n, 'quirk', 0.8); return; }
     if (id === 'hatchling') { if (dist(player.w.n, hatch.w.n) < 2.5 || player.mode === 'sitting') pet(); else walkTo(hatch.w.n, 'pet', 0.6); return; }
@@ -387,7 +413,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function orchardTap(id, arrived = false) {
     const [, what, k] = id.split(':');
-    if (what === 'give') { if (orchard.give(hatch.w.n, player.w.n)) { hatch.mode = 'apple'; hatch.look = 1; } return; }
+    if (what === 'give') { const g = orchard.give(hatch.w.n, player.w.n, grown()); if (g === 'carry') { hatch.look = 1; hatch.carryT = 0; } else if (g) { hatch.mode = 'apple'; hatch.look = 1; } return; }
     if (what === 'apple') {
       const a = orchard.appleAt(+k); if (!a || a.state !== 'resting') return;
       if (arrived || near(a.n, 0.5)) orchard.takeApple(a); else walkTo(a.n, id, 0.4);
@@ -404,7 +430,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // Look Closer is the app's own stage: the evening pauses while it is open (the app stops updating the
   // game), so here it only says whether the little one is there to be looked at.
   let feltAfter = 4;
-  function openCloser() { return !!garden.hatched && !opening && hatch.mode !== 'waiting' && hatch.mode !== 'waking'; }
+  function openCloser() { return !!garden.hatched && !opening && !['waiting', 'waking', 'cushion', 'tucked', 'growing'].includes(hatch.mode); }
   function closeCloser() {}
 
   // ---------- the hill ----------
@@ -422,11 +448,13 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   function action() {
     if (opening) return opening.phase === 'egg' ? { id: 'egg', label: 'Warm the egg' } : null;
     if (quirkOpen() && (dist(player.w.n, hatch.w.n) < 3.2 || player.mode === 'sitting' && hatch.q.kind === 'stillness')) return { id: 'quirk', label: BOND.kinds[hatch.q.kind].respond };
+    if (hatch.mode === 'cushion' && dist(player.w.n, CUSHION.n) < 2.8) return { id: 'tuck', label: 'Tuck it in' };
+    if (hatch.mode === 'waiting' && visit.scene === 'cushion' && dist(player.w.n, CUSHION.n) < 3) return { id: 'wake', label: 'Wake it gently' };
     if (player.mode === 'sitting') return { id: 'stand', label: 'Stand up' };
     if (player.auto) return null;
     if (near(seatPoint(angler.seat), 1.7)) return { id: 'angler', label: 'Talk' };
     const b = birdsong.action(player.w.n); if (b) return b;
-    const o = orchard.action(player.w.n, hatch.w.n); if (o) return o;
+    const o = orchard.action(player.w.n, hatch.w.n); if (o) return grown() ? { ...o, label: budWord(o.label) } : o;
     if (frog.visible && near(at(D.lookSpot[0], D.lookSpot[1]), 1.1)) return { id: 'frog', label: 'Look at the frog' };
     if (near(benchFront(), 1.2)) return { id: 'bench', label: 'Sit' };
     if (near(COTTAGE_DOOR, 1.7) && visit.beenOut) return { id: 'door', label: 'Go in for the night' };
@@ -437,6 +465,11 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (opening) { if (id === 'egg') warmEgg(); return; }
     if (id === 'stand') return standUp();
     if (id === 'quirk') return respondQuirk();
+    if (id === 'tuck') return tuck();
+    if (id === 'wake') return wake();
+    if (id === 'sleep:morning') return sleepTillMorning();
+    if (id === 'sleep:stay') { caption(GROWTH.stay); return; }
+    if (id === 'grow:test') return growTest();
     if (id === 'quirk:test') { quirkTest = true; quirkNext = Math.min(quirkNext, visit.time + 3); return (garden.hatched?.quirks || []).find(q => !garden.bond.pages[q.kind])?.kind || null; }
     if (id === 'look') return lookAtFrog();
     if (id === 'later') return;

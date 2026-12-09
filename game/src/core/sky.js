@@ -40,6 +40,19 @@ export function skyAt(hour) {
     phase: hour < 17.8 ? 'afternoon' : hour < EVENING.frog ? 'sunset' : hour < 19.3 ? 'dusk' : 'evening',
   };
 }
+// The morning after it is tucked in (design 5, the bedtime-to-morning scene): pale gold light, held while
+// it wakes, then the day goes by into the usual evening. The real-sky clock is untouched (mixSky only
+// colours the light); the game's own clock waits at the start of the evening until the morning has gone.
+export const MORNING = { sky: ['#a7c4ec', '#cddcf3', '#f4e6dc', '#ffefcf'], el: 14, sun: '#ffe7c6', si: 1.05, amb: '#e3e9f6', ai: 0.5, glow: 0.05, stars: 0 };
+export function mixSky(s, m, t) {
+  if (t <= 0) return s;
+  const k = (x, y) => x + (y - x) * t;
+  return { ...s,
+    sky: s.sky.map((c, i) => toHex(mix(lin(c), lin(m.sky[i]), t))),
+    elevation: k(s.elevation, m.el * Math.PI / 180), sunColor: mix(s.sunColor, lin(m.sun), t), sunIntensity: k(s.sunIntensity, m.si),
+    ambientColor: mix(s.ambientColor, lin(m.amb), t), ambientIntensity: k(s.ambientIntensity, m.ai),
+    glow: k(s.glow, m.glow), stars: k(s.stars, m.stars), phase: t > 0.5 ? 'morning' : s.phase };
+}
 export const frogTime = hour => hour >= EVENING.frog;
 export const clockText = hour => { const h = Math.floor(hour), m = Math.floor((hour - h) * 60); return (h > 12 ? h - 12 : h) + ':' + String(m).padStart(2, '0') + ' pm'; };
 

@@ -12,6 +12,7 @@ import { EVENING, telescopeTarget } from './sky.js';
 import { BIRDSONG, EYEPIECE } from './content.js';
 import { place } from './mesh.js';
 import { synastry, NAME } from './chart.js';
+import { stageOf } from './growth.js';
 
 const H = HILL;
 const at = (p) => H.at(p[0], p[1]);
@@ -111,7 +112,9 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
       const familiar = mem.met;
       mem.met = true;
       if (familiar && occ === 'read') caption(B.welcomeFamiliar.readAside, 1.5);
-      say(familiar ? B.welcomeFamiliar[occ] : B.welcomeFirst[occ], withChart(personalChoices()));
+      // the first evening she sees it grown, she says so instead (design 5)
+      if (familiar && stageOf(garden.hatched) === 'budling' && !mem.heard.budling) { mem.heard.budling = garden.visits; say(B.budling, withChart(personalChoices())); }
+      else say(familiar ? B.welcomeFamiliar[occ] : B.welcomeFirst[occ], withChart(personalChoices()));
     } else if (occ === 'knit' && mem.heard.cuff && mem.heard.cuff < garden.visits && !mem.heard.cuffLater) {
       mem.heard.cuffLater = garden.visits;
       say(B.cuffLater, withChart(personalChoices()));
