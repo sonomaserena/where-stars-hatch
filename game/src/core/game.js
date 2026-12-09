@@ -18,10 +18,12 @@ import { EVENING, skyAt, frogTime, season as seasonOf } from './sky.js';
 import { createOrchard } from './orchard.js';
 import { ANGLER, JOURNAL, FROG, HATCHLING, HINTS, EVENING_END, BIRDSONG } from './content.js';
 import { EARS } from './creatures.js';
+import { traits, profileOf } from './traits.js';
 const BIRDSONG_LOOK = BIRDSONG.hatchling;
 import { place } from './mesh.js';
 
 const JETTY_LIFT = 0.19;               // the planks' top above the ground under them
+const groundLift = n => (onWalkway(n) ? JETTY_LIFT : 0);
 export const OPENING_VIEW = { fromDoor: 0.55, playerFromDoor: 2.6, back: 3.3, side: 2.6, up: 2.4 };
 const VIEWS = {
   wander: { distance: 4.2, pitch: 0.38, lift: 1.0 },
@@ -34,6 +36,15 @@ const at = (x, z) => D.at(x, z);
 const surface = (n, h = 0) => v.mul(n, RADIUS + h);
 const dockFwd = n => tangent(D.frame.f, n);              // toward the bench side
 const facePond = n => v.mul(dockFwd(n), -1);
+// a hatchling's favourite spot (traits.js SPOTS): where it settles, and what it looks at while it's there
+export const FAVOURITE = {
+  step: { n: v.norm(place(COTTAGE_FRAME, 0.6, 0, 2.3)), view: v.norm(place(COTTAGE_FRAME, 0.6, 0, 6)) },
+  jetty: { n: at(0.95, -1.3), view: D.pond.centre, via: at(0.95, 0.8) },   // out along the planks, never across the water
+  bench: { n: at(-0.3, 0.7), view: D.pond.centre },
+  hilltop: { n: HILL.at(0.5, -0.55), view: HILL.at(0.5, -4) },
+  chair: { n: HILL.at(HILL.chair[0] + 0.05, HILL.chair[1] - 0.42), view: HILL.at(HILL.chair[0], HILL.chair[1]) },
+  orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
+};
 
 export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)) }) {
   const rand = rng(seed + garden.visits);
@@ -42,6 +53,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const returning = garden.visits > 0;
   garden.visits += 1;
   garden.lastVisitAt = new Date(now).toISOString();
+  // the hatchling's genetic profile is fixed the night it hatches; one from before profiles gets its own now (D-030)
+  if (garden.hatched && garden.charts?.a && garden.charts?.b && !garden.hatched.profile) garden.hatched.profile = { ...profileOf(traits(garden.charts)), family: garden.hatched.family };
   emit('save');
 
   // ---------- state ----------
@@ -109,7 +122,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const birdsong = createBirdsong({ garden, visit, emit, rand, now: () => now + visit.time * 1000 });
   // the orchard on the path home, in the real season (D-023)
   const orchard = createOrchard({ garden, visit, emit, rand, season });
-  let hill = { close: false, idleNearChair: false }, knitIdle = 0;
+  let hill = { close: false, idleNearChair: false }, knitIdle = 0, favIdle = 0, favNext = 20, favSaid = false;
 
   // ---------- hints: each one once per garden, one at a time ----------
   function hint(id, delay = 0) {
@@ -341,7 +354,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   const walkPoint = (n, f, d) => v.norm(rotate(n, v.norm(v.cross(n, f)), d / RADIUS));   // along the surface, through anything
   function openCloser() {
     if (!garden.hatched || hatch.mode === 'waiting' || hatch.mode === 'waking') return false;
-    hatch.mode = 'posing'; hatch.speed = 0; hatch.hop = 0; hatch.lift = 0;
+    hatch.mode = 'posing'; hatch.speed = 0; hatch.hop = 0; hatch.lift = groundLift(hatch.w.n);
     // it turns to face well to one side of you, so you stand at the edge of the picture, not in front of it
     const toYou = tangent(toward(hatch.w, player.w.n), hatch.w.n), side = signedAngle(toYou, tangent(cam.heading, hatch.w.n), hatch.w.n) > 0 ? 1 : -1;
     closerView = { n: [...hatch.w.n], f: rotate(toYou, hatch.w.n, side * 1.35) };
@@ -449,7 +462,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
   function finishOpening() {
     if (!opening) return;
-    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family, felt: true };
+    garden.hatched = { at: new Date(now + visit.time * 1000).toISOString(), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family, felt: true,
+      profile: { ...profileOf(traits(garden.charts)), family: kin.family } };
     opening = null; frame.opening = null; frame.hatchling.hidden = false; visit.opening = false; visit.hatchedTonight = true;
     hatch.mode = 'follow'; hatch.lift = 0;
     cam.heading = rotate(player.w.f, player.w.n, -0.38);
@@ -695,6 +709,23 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       if (!player.auto && player.speed > 0.5) h.mode = 'follow';
       return;
     }
+    // its favourite spot (D-030): linger near it and it trots over and settles there for a while
+    const fav = FAVOURITE[garden.hatched?.profile?.spot];
+    favIdle = fav && player.mode === 'free' && !player.auto && player.speed < 0.1 && dist(player.w.n, fav.n) < 5 ? favIdle + dt : 0;
+    if (h.mode === 'follow' && fav && favIdle > 4 && visit.time > favNext) { h.mode = 'favourite'; h.favT = 0; h.favWalk = 0; h.favVia = false; }
+    if (h.mode === 'favourite') {
+      if (!fav || player.mode !== 'free' || dist(player.w.n, fav.n) > 4.5 || h.favT > 24) { h.mode = 'follow'; favNext = visit.time + 90; }
+      else if (!h.favT && dist(h.w.n, fav.n) > 0.2 && (h.favWalk = (h.favWalk || 0) + dt) < 9) {
+        if (fav.via && !h.favVia && !onWalkway(h.w.n) && dist(h.w.n, fav.via) > 0.2) stepToward(fav.via, 1.5, dt); else { h.favVia = true; stepToward(fav.n, 1.5, dt); }
+        return;
+      }   // something in the way: it settles where it got to
+      else {
+        if (!h.favT) { h.squish = 0.6; h.eyesClosedUntil = visit.time + 0.6; emit('sound', { name: 'trill' }); if (!favSaid) { favSaid = true; caption(HATCHLING.favourite(garden.hatched.name, garden.hatched.profile.spot)); } }
+        h.favT += dt; h.speed = 0; h.hop = 0; h.lift = groundLift(h.w.n);
+        turnToward(h.w, h.favT % 7 < 5 ? toward(h.w, fav.view) : toward(h.w, player.w.n), dt * 2.5);   // takes in the view, glances back at you
+        return;
+      }
+    }
     const wantsBench = nearBench && angler.madeRoom && !angler.shift && player.mode !== 'standing' && !player.auto;
     if (h.jump) {
       h.jump.t = Math.min(1, h.jump.t + dt / 0.55);
@@ -715,6 +746,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (h.mode === 'bench') {
       turnToward(h.w, player.mode === 'sitting' || !nearBench ? facePond(h.w.n) : toward(h.w, player.w.n), dt * 3);
       h.lift = D.bench.seatHeight + 0.01; h.hop = 0;
+      // a hatchling whose favourite spot is the dock bench says so once it has sat a while
+      if (garden.hatched?.profile?.spot === 'bench' && !favSaid && (h.benchT = (h.benchT || 0) + dt) > 6) { favSaid = true; caption(HATCHLING.favourite(garden.hatched.name, 'bench')); }
       if (!nearBench || player.mode === 'free' && dist(player.w.n, benchSeat) > 2.6) {
         const down = at(D.seats.hatchling[0], D.seats.hatchling[1] - 0.5);
         h.jump = { from: h.w.n, to: down, h0: h.lift, h1: 0, t: 0, mode: 'follow', face: facePond(down) };
@@ -730,7 +763,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     else {
       h.speed = 0; h.hop = Math.max(0, h.hop - dt * 4);
       turnToward(h.w, h.look > 0 ? toward(h.w, player.w.n) : player.w.f, dt * 2.5);
-      h.lift = 0;
+      h.lift = groundLift(h.w.n);
     }
     if (d > 9) { h.w.n = goal; h.w.f = player.w.f; } // never lose it on the far side of the planet
     function stepToward(p, speed, dt) {
@@ -739,7 +772,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       walk(h.w, h.w.f, Math.min(speed * dt, dist(h.w.n, p)));
       h.hopT += dt * (3.2 + speed * 1.3);
       h.hop = 1;
-      h.lift = Math.abs(Math.sin(h.hopT)) * 0.09 * slow;
+      h.lift = groundLift(h.w.n) + Math.abs(Math.sin(h.hopT)) * 0.09 * slow;
     }
   }
 

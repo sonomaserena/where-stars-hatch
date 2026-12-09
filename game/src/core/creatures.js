@@ -24,6 +24,7 @@ export const FAMILIES = {
       { color: 'inner', amount: 0.9, mask: [['ax', 0.27, 0.39], ['x', -0.68, -0.59], ['-x', -0.68, -0.59], ['y', 0.29, 0.47], ['z', -0.1, 0.035]] },
       { color: 'tip', amount: 1, mask: [['-z', 0.65, 0.76], ['-y', 0.5, 0.66]] },
     ],
+    ornament: 'inner',                 // where each person's Venus ornament goes (earAnchors)
     face: { eyes: [0.28, 0.045], cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
     bones: { nub: 'joint_05', head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
       legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
@@ -40,6 +41,7 @@ export const FAMILIES = {
       { color: 'tip', amount: 1, mask: [['-z', 0.68, 0.84], ['-y', 0.2, 0.35]] },
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.944], ['x', -0.078, -0.047], ['-x', -0.078, -0.047], ['y', 0.065, 0.1], ['-y', -0.18, -0.14]] },
     ],
+    ornament: 'inner',
     face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
   },
@@ -55,6 +57,7 @@ export const FAMILIES = {
       { color: 'tip', amount: 0.95, mask: [['-z', 0.7, 0.85], ['-y', 0.2, 0.35]] },
       { color: 'nose', amount: 1, mask: [['z', 0.924, 0.943], ['x', -0.075, -0.045], ['-x', -0.075, -0.045], ['y', 0.265, 0.3], ['-y', -0.39, -0.35]] },
     ],
+    ornament: 'inner',
     face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
@@ -67,6 +70,7 @@ export const FAMILIES = {
       { color: 'belly', amount: 0.8, mask: [['z', 0.1, 0.3], ['y', -0.18, -0.36], ['ax', 0.3, 0.14]] },
       { color: 'frill', amount: 1, mask: [['ell', 1.0, 1.1, [0, 0.17, 0.36], [0.54, 0.46, 0.62]], ['y', -0.3, -0.18], ['ax', 0.3, 0.3]] },
     ],
+    ornament: 'frill',
     face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
       sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
@@ -104,6 +108,7 @@ function accessor({ json, bin }, i) {
   if (a.componentType === 5126) return new Float32Array(buf.slice(base, base + a.count * n * 4));
   if (a.componentType === 5125) return new Uint32Array(buf.slice(base, base + a.count * n * 4));
   if (a.componentType === 5123) return new Uint16Array(buf.slice(base, base + a.count * n * 2));
+  if (a.componentType === 5121) return new Uint8Array(buf.slice(base, base + a.count * n));
   throw new Error('unexpected accessor type ' + a.componentType);
 }
 
@@ -137,6 +142,30 @@ export function coatColours(positions, spec, C = feltColours(spec)) {
     let c = C.base;
     for (const z of spec.zones) c = mix(c, C[z.color], maskAt(z.mask, q) * z.amount);
     out[i * 4] = Math.round(c[0] * 255); out[i * 4 + 1] = Math.round(c[1] * 255); out[i * 4 + 2] = Math.round(c[2] * 255); out[i * 4 + 3] = 255;
+  }
+  return out;
+}
+
+// Where a Venus ornament sits (traits.js): the middle of each side's inner ear (the axolotl's frills),
+// found from the felt zone itself, on the side that faces forward. It goes on the bone that moves that felt most, so it sways with the ear.
+export function earAnchors(positions, normals, joints, weights, spec, indices = null) {
+  const zone = spec.zones.find(z => z.color === spec.ornament), out = {};
+  if (!zone) return out;
+  const P = i => [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]], Nm = i => [normals[i * 3], normals[i * 3 + 1], normals[i * 3 + 2]];
+  for (const side of [-1, 1]) {
+    const ids = [];
+    for (let i = 0; i < positions.length / 3; i++) if (positions[i * 3] * side > 0.05 && normals[i * 3 + 2] > 0.35 && maskAt(zone.mask, P(i)) > 0.7) ids.push(i);
+    if (!ids.length) continue;
+    const mid = v.mul(ids.reduce((a, i) => v.add(a, P(i)), [0, 0, 0]), 1 / ids.length);
+    const facing = v.norm(ids.reduce((a, i) => v.add(a, Nm(i)), [0, 0, 0]));
+    // look at the middle of that felt from the way it faces: the first surface met is the one you see
+    const hit = indices && rayHit(positions, indices, v.add(mid, v.mul(facing, 0.6)), v.mul(facing, -1));
+    const p = hit ? hit.p : mid;
+    const at = ids.reduce((b, i) => (v.len(v.sub(P(i), p)) < v.len(v.sub(P(b), p)) ? i : b), ids[0]);
+    let n = [0, 0, 0];
+    for (const i of ids) if (v.len(v.sub(P(i), p)) < 0.06) n = v.add(n, Nm(i));
+    let j = 0; for (let k = 1; k < 4; k++) if (weights[at * 4 + k] > weights[at * 4 + j]) j = k;
+    out[side < 0 ? 'right' : 'left'] = { p: hit ? p : P(at), n: v.len(n) ? v.norm(n) : facing, joint: joints[at * 4 + j], count: ids.length };
   }
   return out;
 }
@@ -190,8 +219,48 @@ function markPieces(C, m, size = 1) {
   });
 }
 
+// The Venus ornaments (traits.js): one inside each ear (the axolotl's frills), in the colour of the person
+// whose Venus made it, its shape from that Venus's element. Embroidered: flat, a stitch or two proud of the felt.
+const flat = (m, k = 0.45) => {
+  for (let i = 0; i < m.positions.length; i += 3) {
+    m.positions[i + 2] *= k;
+    const n = [m.normals[i], m.normals[i + 1], m.normals[i + 2] / k], l = Math.hypot(...n) || 1;
+    m.normals[i] = n[0] / l; m.normals[i + 1] = n[1] / l; m.normals[i + 2] = n[2] / l;
+  }
+  return m;
+};
+export const ORNAMENT_SHAPES = ['teardrop', 'sprig', 'scallops', 'waves'];
+function ornamentPiece(C, o, size = 1) {
+  const c = mix(hex(o.colour), C.eye, 0.38), k = size * 1.7, mb = new MeshBuilder();
+  const lens = (from, to, w) => { const pts = []; for (let i = 0; i <= 10; i++) pts.push(v.add(from, v.mul(v.sub(to, from), i / 10))); tube(mb, LOCAL, pts, t => Math.max(0.002, Math.sin(Math.PI * t) * w * k), c, 6); };
+  if (o.shape === 'teardrop') {   // fire: a drop with a round foot, pointing up
+    const pts = []; for (let i = 0; i <= 14; i++) pts.push([0, (-0.032 + i / 14 * 0.07) * k, 0]);
+    tube(mb, LOCAL, pts, t => Math.max(0.002, 0.024 * k * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.6)), 0.8)), c, 8);
+  } else if (o.shape === 'sprig') {   // earth: a little stem with three leaves
+    const stem = []; for (let i = 0; i <= 8; i++) { const t = i / 8; stem.push([Math.sin(t * 1.6) * 0.01 * k, (-0.035 + t * 0.07) * k, 0]); }
+    tube(mb, LOCAL, stem, 0.0045 * k, c, 5);
+    lens([0.004 * k, 0.035 * k, 0], [0.006 * k, 0.062 * k, 0], 0.011);
+    lens([0.002 * k, -0.005 * k, 0], [-0.026 * k, 0.016 * k, 0], 0.01);
+    lens([0.008 * k, 0.012 * k, 0], [0.032 * k, 0.032 * k, 0], 0.01);
+  } else if (o.shape === 'scallops') {   // air: three little arcs, like the edge of a cloud
+    for (let r = 0; r < 3; r++) {
+      const pts = [], y0 = (-0.03 + r * 0.03) * k;
+      for (let i = 0; i <= 10; i++) { const a = Math.PI + i / 10 * Math.PI; pts.push([Math.cos(a) * 0.022 * k, y0 + Math.sin(a) * 0.016 * k + 0.016 * k, 0]); }
+      tube(mb, LOCAL, pts, 0.0055 * k, c, 5);
+    }
+  } else {   // water: two waves, one above the other
+    for (let r = 0; r < 2; r++) {
+      const pts = [], y0 = (-0.014 + r * 0.03) * k;
+      for (let i = 0; i <= 16; i++) { const x = -0.03 + i / 16 * 0.06; pts.push([x * k, y0 + Math.sin(x / 0.06 * Math.PI * 3) * 0.008 * k, 0]); }
+      tube(mb, LOCAL, pts, 0.0055 * k, c, 5);
+    }
+  }
+  return flat(mb.finish());
+}
+
 // A new GLB with the felt painted in and a felt material, plus the face pieces placed in the head bone's space.
-// look (traits.js lookOf): { coat: [A, B] colours, markings: [{ kind, colour, both }], tail: 'short' | 'curl' | 'sweep' };
+// look (traits.js profileOf): { coat: [A, B] colours, markings: [{ kind, colour, both }], tail: 'short' | 'curl' | 'sweep',
+// venus: [A's, B's] { shape, colour } };
 // without it the hatchling wears its family's own felt and plain face.
 export function prepareCreature(bytes, family = 'bunny', look = null) {
   const spec = FAMILIES[family], g = readGlb(bytes), { json } = g;
@@ -220,11 +289,11 @@ export function prepareCreature(bytes, family = 'bunny', look = null) {
   if (headIndex < 0) throw new Error('the head bone ' + spec.bones.head + ' is missing');
   const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C);
   const pins = [];
-  const place = (name, mesh, h, lift, up = [0, 1, 0]) => {
+  const place = (name, mesh, h, lift, up = [0, 1, 0], bone = spec.bones.head, m = inv) => {
     if (!h) return;
-    const p = mat4Point(inv, v.add(h.p, v.mul(h.n, lift))), n = mat4Dir(inv, h.n);
-    const up0 = mat4Dir(inv, up), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
-    pins.push({ name, mesh, bone: spec.bones.head, p, r: basisQuat(u, n) });
+    const p = mat4Point(m, v.add(h.p, v.mul(h.n, lift))), n = mat4Dir(m, h.n);
+    const up0 = mat4Dir(m, up), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
+    pins.push({ name, mesh, bone, p, r: basisQuat(u, n) });
   };
   const pin = (name, mesh, x, y, lift) => place(name, mesh, frontHit(positions, indices, x, y), lift);
   // the markings sit on the felt's overall curve, not on a stitched seam's groove: the normal is averaged
@@ -256,6 +325,13 @@ export function prepareCreature(bytes, family = 'bunny', look = null) {
     }
   }
   if (mark('crescent')) softPin('crescent', markPieces(C, mark('crescent')), 0, F.brow, 0.012);
+  if (look?.venus) {   // A's on its left ear, B's on its right; each rides the bone that carries that felt
+    const A = prim.attributes, ears = earAnchors(positions, accessor(g, A.NORMAL), accessor(g, A.JOINTS_0), accessor(g, A.WEIGHTS_0), spec, indices);
+    look.venus.forEach((o, i) => {
+      const e = ears[i === 0 ? 'left' : 'right']; if (!e || !o) return;
+      place('venus', ornamentPiece(C, o, spec.ornamentSize || 1), e, 0.009, [0, 1, 0], json.nodes[skin.joints[e.joint]].name, ibm.subarray(e.joint * 16, e.joint * 16 + 16));
+    });
+  }
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
   return { glb: writeGlb(json, bin), pins, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C };
 }

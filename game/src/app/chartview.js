@@ -16,7 +16,7 @@ const aspColour = t => FLOW.has(t) ? '#4f8f88' : TENSE.has(t) ? '#c96872' : '#4a
 const aspGlyph = t => ASPECTS.find(a => a.type === t).glyph;
 
 let bound = false;
-export function openChart({ birth, charts }, { aspect = null, moon = null } = {}) {
+export function openChart({ birth, charts }, { aspect = null, moon = null, point = null } = {}) {
   const names = { a: birth.a.name, b: birth.b.name }, C = { a: charts.a, b: charts.b };
   const asp = synastry(C.a, C.b);
   $('chart-title').textContent = names.a + ' and ' + names.b;
@@ -38,6 +38,7 @@ export function openChart({ birth, charts }, { aspect = null, moon = null } = {}
   if (aspect != null && asp[aspect]) readAspect(aspect);
   // Look Closer's markings (D-025): the Moon that made the mark, or both when they share one
   if (moon === 'a' || moon === 'b') readPoint(moon, 'moon');
+  if (point) readPoint(point[0], point[1]);   // one person's planet, e.g. ['a', 'venus']
   if (moon === 'both') {
     light('[data-pt="a:moon"]'); light('[data-pt="b:moon"]');
     $('wheel-read').innerHTML = ['a', 'b'].map(w => `<b>${esc(poss(names[w]))} Moon</b> · ${degText(C[w].lon.moon)}${C[w].uncertain?.moon ? ` <span class="flag">could be ${SIGNS[C[w].uncertain.moon[1]]}</span>` : ''}`).join('<br>');

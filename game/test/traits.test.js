@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { natal, synastry, signOf, elementOf, SIGNS } from '../src/core/chart.js';
 import { inherit } from '../src/core/hatching.js';
-import { traits, traitLines, MARK_OF, lookOf } from '../src/core/traits.js';
+import { traits, traitLines, MARK_OF, lookOf, profileOf, VENUS_SHAPE, SPOT_OF } from '../src/core/traits.js';
 import { readFileSync } from 'node:fs';
-import { FAMILIES, prepareCreature, readGlb, creaturePose } from '../src/core/creatures.js';
+import { FAMILIES, prepareCreature, readGlb, creaturePose, earAnchors } from '../src/core/creatures.js';
 
 // synthetic births only
 const A = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } };
@@ -43,10 +43,39 @@ test('the tail follows the closest Mars contact, and the line names that very co
   assert.match(L.tail, new RegExp(`Wren’s ${x.a === 'mc' ? 'Midheaven' : x.a === 'asc' ? 'Ascendant' : x.a[0].toUpperCase() + x.a.slice(1)} ${x.type} Rowan’s`));
 });
 
+test('each Venus embroiders its own side, in its own colour and its element’s shape', () => {
+  const C = { a: natal(A), b: natal(B) }, t = traits(C), L = traitLines(t, names);
+  t.venus.forEach((x, i) => {
+    assert.equal(x.who, 'ab'[i]);
+    assert.equal(x.shape, VENUS_SHAPE[elementOf(signOf(C[x.who].lon.venus))]);
+    assert.equal(x.colour, [t.coat.a.colour, t.coat.b.colour][i]);
+  });
+  assert.match(L.venus[0].text, /^Inside its left ear, .* Wren’s Venus in /);
+  assert.match(L.venus[1].text, /^Inside its right ear, .* Rowan’s Venus in /);
+  assert.match(traitLines({ ...t, family: 'axolotl' }, names).venus[0].text, /^On its left frills/);
+});
+
+test('the favourite spot comes from the strongest certain contact, and without one it says it is a stand-in', () => {
+  for (const [a, b] of [[A, B], [B, A], [A, A]]) {
+    const C = { a: natal(a), b: natal(b) }, t = traits(C), S = synastry(C.a, C.b);
+    assert.equal(t.spot.aspect, S.findIndex(x => !x.timeDependent));
+    const x = S[t.spot.aspect];
+    assert.ok([x.a, x.b].includes(t.spot.planet));
+    assert.equal(t.spot.place, SPOT_OF[t.spot.planet]);
+    const L = traitLines(t, { a: a.name, b: b.name });
+    assert.match(L.spot, /^Its favourite spot is .*, the strongest contact between your charts: /);
+    assert.deepEqual(profileOf(t).motif, { aspect: x.type, planets: [x.a, x.b] }, 'the same contact will paint its wings');
+  }
+  const t = traits({ a: natal(A), b: natal(B) });
+  const none = { ...t, spot: { place: 'step', symbolic: true, aspect: null, contact: null } };
+  assert.match(traitLines(none, names).spot, /stand-in, not a reading/);
+  assert.deepEqual(profileOf(none).motif, { aspect: 'symbolic', planets: [] });
+});
+
 test('every line says where it came from, honestly, and never judges the pair', () => {
   for (const [a, b] of [[A, B], [B, A], [A, A]]) {
     const C = { a: natal(a), b: natal(b) }, t = traits(C), L = traitLines(t, { a: a.name, b: b.name + ' ' });
-    const all = [L.coat, L.tail, ...L.markings.map(m => m.text)];
+    const all = [L.coat, L.tail, L.spot, ...L.markings.map(m => m.text), ...L.venus.map(x => x.text)];
     for (const s of all) assert.doesNotMatch(s, /destin|meant to be|soulmate|doomed|compatib|perfect match|undefined|NaN/i, s);
     assert.match(L.coat, /felted/);
     for (const m of L.markings) assert.match(m.text, /Moon/);
@@ -105,5 +134,22 @@ test('a short tail shrinks from its nub, a sweeping one grows and swings wider, 
     const pose = tail => creaturePose(B, { t: 1.3, eyes: 1, tail }).turns;
     assert.ok(pose('curl')[B.tail[1]][0] > pose(null)[B.tail[1]][0] + 0.2, family + ' curl');
     assert.ok(Math.abs(pose('sweep')[B.tail[0]][1]) > Math.abs(pose(null)[B.tail[0]][1]) * 1.5, family + ' sweep swings');
+  }
+});
+
+test('a Venus ornament sits inside each ear, facing you, and rides the bone that moves that ear', () => {
+  const SIZES = { VEC3: 3, VEC4: 4 };
+  for (const family of ['bunny', 'fox', 'bear', 'axolotl']) {
+    const g = readGlb(glb(family)), prim = g.json.meshes[0].primitives[0];
+    const acc = i => { const a = g.json.accessors[i], bv = g.json.bufferViews[a.bufferView], T = a.componentType === 5126 ? Float32Array : Uint16Array, off = g.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0); return new T(g.bin.buffer.slice(off, off + a.count * SIZES[a.type] * T.BYTES_PER_ELEMENT)); };
+    const idx = g.json.accessors[prim.indices], E = earAnchors(acc(prim.attributes.POSITION), acc(prim.attributes.NORMAL), acc(prim.attributes.JOINTS_0), acc(prim.attributes.WEIGHTS_0), FAMILIES[family], (() => { const bv = g.json.bufferViews[idx.bufferView], T = idx.componentType === 5125 ? Uint32Array : Uint16Array, off = g.bin.byteOffset + (bv.byteOffset || 0) + (idx.byteOffset || 0); return new T(g.bin.buffer.slice(off, off + idx.count * T.BYTES_PER_ELEMENT)); })());
+    assert.ok(E.left.p[0] > 0.3 && E.right.p[0] < -0.3, family + ': one each side');
+    assert.ok(Math.abs(E.left.p[1] - E.right.p[1]) < 0.1, family + ': level');
+    assert.ok(E.left.n[2] > 0.5 && E.right.n[2] > 0.5, family + ': facing forward');
+    const look = { coat: ['#ff9f86', '#ad94ea'], markings: [], tail: 'curl', venus: [{ shape: 'teardrop', colour: '#ff9f86' }, { shape: 'waves', colour: '#ad94ea' }] };
+    const V = prepareCreature(glb(family), family, look).pins.filter(p => p.name === 'venus');
+    assert.equal(V.length, 2, family);
+    if (family !== 'bear') assert.ok(V.every(p => p.bone !== FAMILIES[family].bones.head), family + ': on the ear, not the head');
+    for (const shape of ['sprig', 'scallops']) assert.equal(prepareCreature(glb(family), family, { ...look, venus: [{ shape, colour: '#98cc86' }, { shape, colour: '#ffd866' }] }).pins.filter(p => p.name === 'venus').length, 2);
   }
 });

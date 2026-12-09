@@ -66,6 +66,7 @@ export function validate(d) {
   if (d.birth !== undefined && !(isObj(d.birth) && isObj(d.birth.a) && isObj(d.birth.b))) p.push('the birth records are damaged');
   if (d.charts !== undefined && !(isObj(d.charts) && isObj(d.charts.a) && isObj(d.charts.b))) p.push('the charts are damaged');
   if (d.hatched !== undefined && !(isObj(d.hatched) && typeof d.hatched.name === 'string')) p.push('the hatchling record is damaged');
+  else if (d.hatched?.profile !== undefined && !(isObj(d.hatched.profile) && Number.isInteger(d.hatched.profile.v) && Array.isArray(d.hatched.profile.coat))) p.push('the hatchling’s profile is damaged');
   return p;
 }
 

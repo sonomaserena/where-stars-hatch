@@ -307,3 +307,38 @@ The founder accepted the bunny lineage (CH-28 and CH-29) and the bear lineage (C
 The founder explicitly approved the full aquatic evolution direction on December 8, 2026, following the delegated design proposal. This approval settles the underlying family appearance, not acceptance of any future concept sheet or production model. The stage nicknames are working art labels. No image, asset or gameplay implementation is authorized by this record.
 
 **December 9, 2026.** The founder supplied the current Budling and Bloom sheets for all four families (CH-28 to CH-35). They are now in [concept-art](../concept-art/README.md#companion-growth-budling-and-bloom), together with notes on where the sheets' genetic examples differ from the rules in play.
+
+## D-030 · Venus ornaments, the favourite spot and the saved genetic profile
+
+December 9, 2026. The genetics pass, second part (design section 4).
+
+- **Venus ornaments.** Each person's Venus embroiders a small ornament on their own side: the first person's inside the hatchling's left ear, the second's inside its right (an axolotl's go on its frills). Each is in that person's colour, a little deeper so it reads against the inner ear, and shaped by that Venus's element:
+  - fire: a teardrop;
+  - earth: a leafy sprig;
+  - air: three soft scallops;
+  - water: two waves.
+
+  Each ornament is placed on the visible face of the inner-ear felt and rides the bone that moves that felt, so it sways and flicks with the ear. Look Closer gains a line for each ("Inside its left ear, two little waves in Wren's colour, from Wren's Venus in Pisces…"), and its See the connection opens Our chart on that person's Venus. A Venus that could change element with an unknown birth time is marked "hold this one loosely".
+- **Favourite spot.** It comes from the strongest contact between the charts, preferring contacts that don't need a birth time. Of the contact's two planets, the one with the most to say about places picks the spot. The lights only pick when nothing else is in the contact:
+  - Venus or Pluto: under the apple trees;
+  - Mars or Neptune: the end of the jetty;
+  - Mercury: Mrs. Birdsong's chair;
+  - Saturn: the dock bench;
+  - Jupiter, Uranus, the Sun or the Midheaven: the top of the hill, by the telescope;
+  - the Moon or the Ascendant: the cottage step.
+
+  When you stand still near its spot for a few seconds, the little one trots over and settles there, taking in the view and glancing back at you. The first time each evening a line says so ("Baku has settled at the end of the jetty. It seems to like it here best of anywhere."). It comes back when you walk on, and waits a minute and a half before going again. For the jetty it goes out along the planks, never across the water. At the dock bench it hops up beside the Angler, as before. Look Closer gains a line naming the contact, with See the connection. A pair with no contact at all gets the cottage step, labelled as a stand-in, not a reading.
+- **The saved genetic profile.** From the night it hatches, the hatchling keeps a versioned profile with everything about how it looks: its family, the two coat colours, its marks, its tail, both Venus ornaments, its favourite spot, and the strongest contact's aspect and planets, saved for its Bloom wings. The game draws it from this profile, never from the charts again. A later change to the tables therefore can't quietly change a hatchling that already exists. A hatchling from before this pass gets its profile once, on the next visit.
+- **Privacy.** The profile holds only what anyone can see on the hatchling or in the garden. It has no signs, degrees, names or birth details. It goes with the account copy so the same hatchling appears on another device; the births and charts still stay on the phone unless the player chooses otherwise. The Look Closer lines that name signs and contacts are still made on the device, from the local charts.
+- **A fix along the way.** The hatchling now stands on the jetty's planks instead of sinking into them.
+- **Not yet:** quirks from the hard aspects, which come with the encounters and the Bond Book.
+
+Checks: 77 tests pass, five of them new. They cover:
+
+- each Venus on its own side, in its own colour and shape;
+- the spot following the strongest certain contact, and the stand-in;
+- the profile saved at hatching and backfilled once, unchanged by new charts, with no birth data in the account copy;
+- the hatchling settling in each of the six spots and coming back;
+- the ornament anchors on all four families.
+
+Headless renders show both ornaments on all four families and the hatchling settled at the end of the jetty. A run-through of Look Closer checked both Venus links and the spot's link. The browser regressions (opening, chart question, orchard, tree fade, older garden) pass.

@@ -6,7 +6,9 @@ import { inherit, STAR_COLOURS, FAMILIES } from '../src/core/hatching.js';
 import { buildEgg } from '../src/core/egg.js';
 import { createGame } from '../src/core/game.js';
 import { pathDistance, COTTAGE_DOOR, dist, buildDecor, TREES } from '../src/core/world.js';
-import { newGarden } from '../src/core/save.js';
+import { newGarden, forMirror } from '../src/core/save.js';
+import { traits, profileOf, SPOTS } from '../src/core/traits.js';
+import { FAVOURITE } from '../src/core/game.js';
 
 // synthetic births only
 const A = { name: 'Wren', date: '1992-03-21', time: '06:40', place: { lat: 38.72, lon: -9.13, tz: 'Europe/Lisbon' } };
@@ -61,6 +63,7 @@ test('a garden with births and no hatchling opens with the egg; three warmings h
   assert.equal(game.opening, null);
   assert.equal(garden.hatched.name, game.kin.name);
   assert.equal(garden.hatched.family, game.kin.family);
+  assert.deepEqual(garden.hatched.profile, { ...profileOf(traits(garden.charts)), family: game.kin.family }, 'its profile is saved the night it hatches');
   assert.ok(!game.frame.hatchling.hidden);
   run(game, 1, 1 / 30);
   game.update(0.1, { x: 0, y: 1 });
@@ -148,4 +151,44 @@ test('petting offers a closer look; looking closer holds it still in front of th
   Object.assign(g2.debug.hatch, { mode: 'follow', asleep: false }); g2.debug.hatch.w.n = [...h.w.n];
   g2.act('hatchling'); g2.update(1 / 30, {});
   assert.ok(!g2.events.some(e => e.type === 'pet'));
+});
+
+test('an older hatchling gets its profile once; after that new charts never change it, and the account copy holds no births', () => {
+  const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
+  garden.visits = 5; garden.charts = charts(); garden.birth = { a: A, b: B };
+  garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', shownAs: 'bear', felt: true };
+  createGame({ garden, now, seed: 3 });
+  const P = garden.hatched.profile;
+  assert.equal(P.v, 1); assert.equal(P.family, 'bear');
+  assert.deepEqual(Object.keys(P).sort(), ['coat', 'family', 'markings', 'motif', 'spot', 'tail', 'v', 'venus']);
+  // persistent: a later evening with different charts leaves it exactly as it was
+  const before = JSON.stringify(P);
+  garden.charts = { a: natal(B), b: natal({ ...A, date: '1985-06-02' }), choice: {} };
+  createGame({ garden, now, seed: 3 });
+  assert.equal(JSON.stringify(garden.hatched.profile), before);
+  // the account copy keeps how it looks and nothing it was made from
+  const m = JSON.stringify(forMirror(garden));
+  assert.ok(m.includes('"profile"'));
+  assert.doesNotMatch(m, /Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces|1992|1990|Lisbon|Toronto|"lon"|"birth"/);
+});
+
+test('it settles in its favourite spot when you linger nearby, and comes back when you walk on', () => {
+  const now = Date.UTC(2026, 11, 9, 23);
+  for (const spot of SPOTS) {
+    const garden = newGarden(now); garden.visits = 5; garden.charts = charts();
+    garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'fox', shownAs: 'fox', felt: true };
+    const g = createGame({ garden, now, seed: 3 }), h = g.debug.hatch;
+    garden.hatched.profile.spot = spot;
+    const F = FAVOURITE[spot], near = F.via || F.n;
+    g.debug.teleport(near); g.debug.player.speed = 0;
+    Object.assign(h, { mode: 'follow', asleep: false }); h.w.n = [...g.debug.player.w.n];
+    const caps = [];
+    for (let i = 0; i < 30 * 30; i++) { g.update(1 / 30, {}); caps.push(...g.events.splice(0).filter(e => e.type === 'caption').map(e => e.text)); }
+    // at the dock bench it hops up beside the Angler, which counts
+    assert.ok(spot === 'bench' ? h.mode === 'bench' : dist(h.w.n, F.n) < 0.25, spot + ': it went to its spot, ' + dist(h.w.n, F.n));
+    assert.equal(caps.filter(t => /has settled .*like it here best/.test(t)).length, 1, spot + ': said once');
+    // you walk away: it follows again
+    for (let i = 0; i < 30 * 4; i++) g.update(1 / 30, { x: 0, y: 1 });
+    assert.equal(h.mode, 'follow', spot);
+  }
 });

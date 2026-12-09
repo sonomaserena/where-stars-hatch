@@ -410,7 +410,8 @@ function handleEvents() {
 // (a JSON look) is for layout and colour checks.
 function lookNow() {
   try { const o = localStorage.getItem('wsh-look'); if (o) return JSON.parse(o); } catch {}
-  return garden.charts?.a && garden.charts?.b ? lookOf(traits(garden.charts)) : null;
+  // the hatchling's saved profile (D-030); before it hatches, the one its charts will give it
+  return garden.hatched?.profile || (garden.charts?.a && garden.charts?.b ? lookOf(traits(garden.charts)) : null);
 }
 let closerOffer = null, closerOfferedAt = -1e9;
 function offerCloser() {
@@ -431,7 +432,9 @@ function openCloser() {
     <p class="soft">A little felt ${esc(fam)}, hatched on ${esc(when)}.</p>
     <h3>${sw(t.coat.a.colour)}${t.coat.a.element === t.coat.b.element ? '' : sw(t.coat.b.colour)}Its felt</h3><p>${esc(L.coat)}</p>
     <h3>${t.markings.map(m => sw(m.colour)).join('')}Its markings</h3>${L.markings.map(m => `<p>${esc(m.text)}</p>${see(`data-moon="${m.who}"`)}`).join('')}
-    <h3>Its tail</h3><p>${esc(L.tail)}</p>${t.tail.aspect != null ? see(`data-aspect="${t.tail.aspect}"`) : ''}`;
+    <h3>Its tail</h3><p>${esc(L.tail)}</p>${t.tail.aspect != null ? see(`data-aspect="${t.tail.aspect}"`) : ''}
+    <h3>${t.venus.map(x => sw(x.colour)).join('')}Its ${fam === 'axolotl' ? 'frills' : 'ears'}</h3>${L.venus.map(x => `<p>${esc(x.text)}</p>${see(`data-point="${x.who}:venus"`)}`).join('')}
+    <h3>Its favourite spot</h3><p>${esc(L.spot)}</p>${t.spot.aspect != null ? see(`data-aspect="${t.spot.aspect}"`) : ''}`;
   const veil = $('closer'); veil.hidden = false; veil.querySelector('.sheet').scrollTop = 0;
 }
 function closeCloser() { $('closer').hidden = true; game.act('closer:close'); }
@@ -441,6 +444,7 @@ function bindCloser() {
     const b = e.target.closest('button');
     if (e.target === veil || b?.dataset.close != null) return closeCloser();
     if (b?.dataset.moon) openChart(garden, { moon: b.dataset.moon });
+    else if (b?.dataset.point) openChart(garden, { point: b.dataset.point.split(':') });
     else if (b?.dataset.aspect != null) openChart(garden, { aspect: +b.dataset.aspect });
   });
 }
