@@ -10,7 +10,7 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL, BOND, GROWTH } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -196,7 +196,7 @@ function showCreature({ c, prep, b, family }, keepOld = false) {
   // growing up (design 5): two wing buds, one in each person's colour, riding its chest from the budling on;
   // and at its mouth, the apple it carries once it can
   const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
-  parts.buds = prep.buds.map((d, i) => { const n = R.node(budMesh(coat[i] || coat[0]), 'prop'); c.attach(d.bone, n, d.p, d.r); n.show(false); return [n, d, i ? -1 : 1]; });
+  parts.buds = prep.buds.map((d, i) => { const n = R.node(budMesh(coat[i] || coat[0], i ? -1 : 1), 'prop'); c.attach(d.bone, n, d.p, d.r); n.show(false); return [n, d, i ? -1 : 1]; });
   parts.mouthApple = null;
   if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
   Object.assign(parts, { creature: c, creatureEyes: eyes, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
@@ -264,13 +264,13 @@ function drawOrchard(f) {
 }
 
 // ---------- growing up (design 5) ----------
-// the buds lean out from the spine and up, and twitch when it's happy (a single lift with reduced motion)
-const LEAN = { 1: quatMul(quatAxis([0, 0, 1], 0.45), quatAxis([1, 0, 0], 0.5)), '-1': quatMul(quatAxis([0, 0, 1], -0.45), quatAxis([1, 0, 0], 0.5)) };
+// the buds stand off the back as folded wings (budRest), and flutter outward when it's happy (a single lift
+// with reduced motion); they only ever open outward, since folding further back would press them into the tail
 function drawBuds(on, t, glad = 0) {
   for (const [n, b, side] of parts.buds || []) {
     n.show(on); if (!on) continue;
-    const tw = reduced() ? glad * 0.2 : Math.sin(t * 30 + side) * 0.3 * glad + Math.sin(t * 1.6 + side) * 0.04;
-    n.local(b.p, quatMul(b.r, quatMul(LEAN[side], quatAxis([1, 0, 0], -tw))), [1, 1, 1]);
+    const tw = reduced() ? glad * 0.1 : (0.5 + 0.5 * Math.sin(t * 30 + side)) * 0.12 * glad + (0.5 + 0.5 * Math.sin(t * 1.6 + side)) * 0.03;
+    n.local(b.p, quatMul(b.r, budRest(side, tw)), [1, 1, 1]);
   }
 }
 // its cushion by the door, the blanket drawn up over it, and the pencil marks on the doorframe

@@ -116,7 +116,7 @@ export const BUDLINGS = {
       { color: 'paw', amount: 0.92, mask: [['-y', -0.16, -0.09], ['z', -0.36, -0.28]] },   // all four feet, clear of the brush
     ],
     face: { eyes: [0.25, 1.3], cheeks: [0.44, 1.19], mouth: [0.036, 1.22], spots: [[0.1, 0.25, 1], [-0.12, 0.12, 0.9], [0.05, -0.02, 0.8], [-0.04, 0.38, 0.8]], brow: 1.53 },
-    bud: [0.32, 0.82, -0.3],   // (out on the shoulder blades, clear of the brush seen from behind)
+    bud: [0.22, 0.82, -0.36],   // (high on the back either side of the spine, where CH-34's folded wings grow)
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
   }),
 };
@@ -387,8 +387,11 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const chestInv = chestIndex < 0 ? inv : ibm.subarray(chestIndex * 16, chestIndex * 16 + 16), chestBone = chestIndex < 0 ? spec.bones.head : spec.bones.chest;
   const buds = [1, -1].map(side => {
     const at = [spec.bud[0] * side, spec.bud[1], spec.bud[2]], d = v.norm([0, -0.45, 1]);
-    const h = rayHit(positions, indices, v.sub(at, v.mul(d, 0.6)), d) || { p: at, n: v.norm([side * 0.3, 0.4, -1]) };
-    const p = mat4Point(chestInv, h.p), n = mat4Dir(chestInv, h.n), up0 = mat4Dir(chestInv, [0, 1, 0]), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
+    // the root sits on the felt where a ray from behind and above meets it, lifted a hair off it; the bud
+    // itself is posed against the body, facing back and upright (budRest swings it out), so tufted felt
+    // never tips it
+    const h = soft(v.sub(at, v.mul(d, 0.6)), d, [1, 0, 0], v.norm(v.cross(d, [1, 0, 0]))) || { p: at, n: v.norm([side * 0.3, 0.4, -1]) };
+    const p = mat4Point(chestInv, v.add(h.p, v.mul(h.n, 0.03))), n = mat4Dir(chestInv, [0, 0, -1]), u = mat4Dir(chestInv, [0, 1, 0]);
     return { side: side > 0 ? 'A' : 'B', bone: chestBone, p, r: basisQuat(u, n) };
   });
   const mouth = frontHit(positions, indices, 0, F.mouth[1] - 0.05);

@@ -64,9 +64,29 @@ Two builds gave byte-identical GLBs and reports. The input is the draft as deliv
 - **Blender's default view transform washed out every colour.** Comparisons with a sheet need `--standard`.
 - **EEVEE won't run in this container** (no libEGL). Every render is Cycles on the CPU.
 
+## Round 2: the wing buds (December 9, 2026)
+
+**Founder's note on round 1:** "The fox budling mostly checks out. One issue is its wing buds, they do not match the concept sheet and the budling's fur juts through them." The model is unchanged (`704fe1af…bd42997`). Only the buds, which the game builds in code, were redone. Comparison: [6-round2-wing-buds.png](fox-revision/6-round2-wing-buds.png). In game: [7-in-game-back-round2-390x844.png](fox-revision/7-in-game-back-round2-390x844.png).
+
+- **What CH-34 shows.** Each bud is a small folded wing of plump almond feathers, edged and veined in gold. From the side it is an almond of stacked feathers pointing back and a little up. From behind, the feathers fan outward from the top of the back, wider than the tail.
+- **What round 1 had.** One upright petal per side, a hatchling-era shape, set on the felt's own normal. Where the felt is tufted, it tipped into the fur.
+- **What it is now.** `budMesh(colour, side)` in `game/src/core/props.js` builds four almond feathers per side, nearly parallel (`BUD_FEATHERS`: 1.36–1.9 rad from straight down, 0.46–0.72 long), each with a deeper edge and a gold vein that curls at its end. The feathers stay in the companion's two colours, softened toward cream. `prepareCreature` takes only the root from the felt (a ray from behind and above, lifted 0.03 off the surface). It faces the bud straight back, so tufts can't tip it. `budRest(side, lift)` swings it 0.8 rad back-and-out and tips it 0.18 off the back. The happy flutter (`lift` 0–0.15, in `drawBuds`) only opens it outward.
+- **Measured: no felt through the buds.** `assets/budlings/fox/scripts/bud_clearance.py` counts bud vertices inside the posed felt. The result is 0 of 1,856 in all ten `poses.json` poses, at rest (swing 0.8), mid-flutter (0.72) and full flutter (0.65). The stand-in grown bunny, bear and axolotl (hatchling models, until Gate D) also measure 0 at rest. The closest bud vertex sits about 0.025 units off the fox's felt.
+- **Checks.** 108 of 108 tests pass, and `npm run build` succeeds. The in-game preview at 390×844 shows the buds in the companion's colours, with no page errors.
+
+**Negative results from the round.** These were measured on rest, head-turned and asleep, before the full ten poses:
+
+- **The same fan, tuned.** Feathers drooping 0.8–1.57 rad from straight down kept 48–264 vertices in the back and the brush's root, however the root and tilt were tuned.
+- **Lying flat.** Tipping the fan almost flat (tilt −1.4 to −1.6) reached 0, but the wings became shelves, unlike the sheet.
+- **A wide fan.** A fan spread 0.9 rad read as a scallop shell from the side. Feathers half as wide as long looked like paddles.
+- **The flutter.** The old flutter swung both ways. Its backward half pressed the buds into the tail (62 vertices).
+- **Larger feathers.** At the first swing (1.0 rad), 20% larger feathers caught the tail by 2–6 vertices. Opening them to 0.8 cleared it.
+
+**What still differs from CH-34.** The buds root a little lower on the back than the sheet's, because the head overhangs the spot just under it. A root there buried the feathers in the felt's groove. A higher root would need a felt bed shaped in the build, which would be a new model. The sheet's feathers also carry carved filigree that the game's flat felt doesn't (D-039).
+
 ## Open
 
-- **The founder's yes** on the comparison. Round 2 is the last if they ask for changes.
+- **The founder's yes** on round 2's wing buds. This was the last revision round. On their yes, Gate D builds the bunny, bear and axolotl, each with buds fitted and measured with `bud_clearance.py`.
 - **The join.** The faint fold where the brush meets the rump, noted in the pilot, is unchanged, because the tail was to be kept.
 - **Felt texture.** CH-34's felt is a deeper, more saturated ember-apricot with visible fibre. The game's felt is flat vertex colour on every companion. The founder has directed a later game-wide move to textured materials (D-039, [game design](../../design/game-design.md) section 10), so it is not part of this revision.
 - **Device performance** on the founder's iPhone is unmeasured. The triangle budget and file size match the pilot's.

@@ -13,5 +13,6 @@ Each family's second stage (design section 5), built under the [hybrid asset pla
 - `turntable.py`: renders models side by side, in clay, painted felt or flat silhouette (`--standard` keeps the painted colours true, for setting beside a sheet)
 - `preview.mjs`: paints a model with the game's own code and bakes in its face and buds, for `turntable.py --paint`
 - `poses.json`: the poses `pose_check.py` checks, from the game's own `creaturePose`
+- `bud_clearance.py`: counts wing-bud vertices inside the felt, for a `preview.mjs` GLB against each `pose_check.py` pose
 
 The current model's record is [revision 1](../../research/budlings/fox-budling-revision.md); the route, spend and earlier negative results are in [the pilot record](../../research/budlings/fox-budling-pilot.md). Never overwrite the hatchling files these are built from. A rebuild with changed bytes is a new model: record its checksum here, in `game/src/core/creatures.js` and in `game/build.mjs`.

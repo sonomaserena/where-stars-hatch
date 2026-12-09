@@ -4,7 +4,7 @@
 //
 // The hatchling here is a placeholder: a bunny (the Air family, design 4) made of soft shapes, standing
 // in until the art stage makes the real families. It is not a design for the creature.
-import { hex, mix } from './math.js';
+import { v, hex, mix, quatAxis, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc, box } from './mesh.js';
 
 const C = {
@@ -200,17 +200,37 @@ export function rugMesh() {
 }
 
 // ---------- growing up (design 5) ----------
-// One wing bud, like an unopened petal: round its root on the felt, rising along +y, in creature units
-// (the hatchling's own mesh, about a third of a metre to the unit). Three folds run up from the root.
-export function budMesh(colour) {
-  const mb = new MeshBuilder(), c = hex(colour), deep = mix(c, hex('#3b2f4a'), 0.14), tip = mix(c, hex('#ffffff'), 0.4);
-  const prof = [[0.001, -0.03], [0.055, 0], [0.09, 0.07], [0.1, 0.13], [0.088, 0.19], [0.055, 0.25], [0.02, 0.29], [0.001, 0.305]];
-  lathe(mb, LOCAL, prof, t => mix(c, tip, Math.max(0, t - 0.35) * 1.4), 14);
-  for (let k = 0; k < 3; k++) {   // the folds: a thread of deeper felt from root to tip, where the petals overlap
-    const a = k / 3 * Math.PI * 2 + 0.4, pts = prof.slice(1, -1).map(([r, h]) => [Math.cos(a) * r * 1.03, h, Math.sin(a) * r * 1.03]);
-    tube(mb, LOCAL, pts, 0.008, deep, 4);
-  }
+// A wing bud (design 5; CH-34's "wing buds, folded"): a small folded wing of four almond feathers fanned
+// from the shoulder blade, each in the person's colour softened toward cream felt, with a deeper edge and
+// a gold stitched vein. Built in the frame its attachment gives it: x across the back, y up along it, z out
+// of the felt; side 1 is the companion's left (+x in the world, which is -x here, seen from behind).
+// budRest() then stands it off the back, so the feathers clear the felt.
+const BUD_FEATHERS = [[1.9, 0.72, 0.135], [1.72, 0.66, 0.13], [1.54, 0.56, 0.12], [1.36, 0.46, 0.11]];   // [angle from straight down toward the outside, length, half-width]
+const BUD_THICK = 0.3;   // (a feather's thickness, as a share of its width)
+export function budMesh(colour, side = 1) {
+  const mb = new MeshBuilder(), c = mix(hex(colour), hex('#F4DFC0'), 0.4), edge = mix(hex(colour), hex('#3b2f4a'), 0.28), tip = mix(c, hex('#ffffff'), 0.25);
+  const gold = mix(hex('#d9a441'), c, 0.15), out = -side;
+  BUD_FEATHERS.forEach(([a, L, w], k) => {
+    const u = [out * Math.sin(a), -Math.cos(a), 0], f = [0, 0, 1], fr = { o: [0, 0, 0.014 * (BUD_FEATHERS.length - 1 - k)], u, f, r: v.cross(u, f) };   // (the top feather lies over the rest)
+    const prof = [[0.001, 0], [w * 0.55, L * 0.1], [w * 0.88, L * 0.26], [w, L * 0.44], [w * 0.88, L * 0.62], [w * 0.55, L * 0.82], [w * 0.2, L * 0.95], [0.001, L]];
+    lathe(mb, fr, prof, t => mix(c, tip, t * 0.6), 12, [0, 0, 0], null, [1, 1, BUD_THICK]);
+    // the edge: a deeper thread round the feather's rim
+    const rim = [...prof.map(([r, h]) => [r, h, 0]), ...prof.slice(0, -1).reverse().map(([r, h]) => [-r, h, 0])];
+    tube(mb, fr, rim.map(([x, y, z]) => [x * 1.01, y, z]), 0.008, edge, 4);
+    // the vein: a gold stitch from the root most of the way out, curling at its end
+    const at = h => { const i = prof.findIndex(([, y]) => y >= h); return prof[Math.max(1, i)][0] * BUD_THICK + 0.005; };
+    const vein = []; for (let i = 0; i <= 10; i++) { const h = L * (0.12 + i / 10 * 0.6); vein.push([Math.sin(i / 10 * Math.PI) * w * 0.12, h, at(h)]); }
+    for (let i = 1; i <= 8; i++) { const t = i / 8 * Math.PI * 1.4, h = L * 0.72 - Math.sin(t) * w * 0.28, x = (1 - Math.cos(t)) * w * 0.28; vein.push([x, h, at(h)]); }
+    tube(mb, fr, vein, 0.0055, gold, 4);
+  });
   return mb.finish();
+}
+// how a bud sits at rest: swung about the up-and-down line of the back so the folded wing points back and
+// out, an almond of stacked feathers from the side and a fan from behind, as on CH-34, then tipped a little
+// off the felt. lift (0 to 0.15) opens it outward, for a happy flutter; measured clear of the felt
+// across the whole range and every pose (research/budlings/fox-budling-revision.md, round 2)
+export function budRest(side = 1, lift = 0) {
+  return quatMul(quatAxis([0, 1, 0], side * (0.8 - lift)), quatAxis([1, 0, 0], -0.18));
 }
 // its round felt cushion by the door: plump, with a piped edge, a button in the middle and the pair's
 // two stars stitched on top

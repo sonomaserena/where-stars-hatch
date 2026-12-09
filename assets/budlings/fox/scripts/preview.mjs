@@ -14,7 +14,8 @@ const args = process.argv.slice(2), opt = k => args.find(a => a.startsWith('--' 
 const [model, family, stage, out] = args.filter(a => !a.startsWith('--'));
 const game = resolve(opt('game') || resolve(dirname(fileURLToPath(import.meta.url)), '../../../../game'));
 const { prepareCreature, readGlb, writeGlb } = await import(pathToFileURL(resolve(game, 'src/core/creatures.js')));
-const { budMesh } = await import(pathToFileURL(resolve(game, 'src/core/props.js')));
+const props = await import(pathToFileURL(resolve(game, 'src/core/props.js')));
+const { quatMul } = await import(pathToFileURL(resolve(game, 'src/core/math.js')));
 
 const prep = prepareCreature(new Uint8Array(readFileSync(model)), family, null, stage);
 const g = readGlb(prep.glb), json = g.json, chunks = [g.bin];
@@ -51,7 +52,13 @@ const bake = (name, mesh, bone, p, r) => {
   json.nodes.push({ name, mesh: json.meshes.length - 1 }); json.scenes[0].nodes.push(json.nodes.length - 1);
 };
 for (const pin of prep.pins) bake(pin.name, pin.mesh, pin.bone, pin.p, pin.r);
-if (stage === 'budling') for (const d of prep.buds) bake('bud ' + d.side, budMesh(opt('buds') || '#efc98f'), d.bone, d.p, d.r);
+// (at rest, as the game draws them; an older game without budRest leaned them as its main.js did)
+const LEAN = { 1: quatMul(quatAxisOf([0, 0, 1], 0.45), quatAxisOf([1, 0, 0], 0.5)), '-1': quatMul(quatAxisOf([0, 0, 1], -0.45), quatAxisOf([1, 0, 0], 0.5)) };
+function quatAxisOf(a, t) { const s = Math.sin(t / 2); return [a[0] * s, a[1] * s, a[2] * s, Math.cos(t / 2)]; }
+if (stage === 'budling') prep.buds.forEach((d, i) => {
+  const side = i ? -1 : 1, colour = (opt('buds') || '#efc98f').split(',')[i] || (opt('buds') || '#efc98f');
+  bake('bud ' + d.side, props.budMesh(colour, side), d.bone, d.p, quatMul(d.r, props.budRest ? props.budRest(side) : LEAN[side]));
+});
 const bin = new Uint8Array(size); let o = 0; for (const c of chunks) { bin.set(c, o); o += c.length; }
 json.buffers[0].byteLength = bin.length;
 writeFileSync(out, writeGlb(json, bin));
