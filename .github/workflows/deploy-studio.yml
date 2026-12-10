@@ -1,0 +1,70 @@
+# Deploys the Concept Art Studio to its own private Cloudflare Worker, where-stars-hatch-studio (D-025).
+# Independent of the game: its own trigger paths, concurrency group, Worker, files and Access application.
+# GitHub's network leaves wrangler's asset-upload ticket alone, so the artwork uploads normally (cloud
+# sessions can't do that step). Needs the repository secret CLOUDFLARE_API_TOKEN; without it nothing runs.
+# Cloudflare Access is attached to the Worker; deploy/worker.js also refuses any request Access did not see.
+name: Deploy Concept Art Studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'concept-art/**'
+      - '.github/workflows/deploy-studio.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-deploy-studio
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 4a2df916bb8abcd3bd9d13d9c043ca3e
+  STUDIO_URL: https://where-stars-hatch-studio.neptune-archives.workers.dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: concept-art/studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for the deploy token
+        id: guard
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then echo "::notice::No CLOUDFLARE_API_TOKEN secret, so nothing was deployed."; echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          node-version: 22
+
+      - name: Test and build
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          node validate.mjs
+          node tools/build-library.mjs --check
+          node --test test/layout.test.mjs test/compose.test.mjs
+          node tools/build-site.mjs
+
+      - name: Deploy
+        if: steps.guard.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.172.1 deploy --message "${GITHUB_SHA:0:8} studio"
+
+      - name: Check that a visitor without sign-in gets nothing
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          for path in / /concept-art/studio/ /concept-art/studio/src/app.js /concept-art/studio/library/index.json; do
+            code=$(curl -s -o body.txt -w '%{http_code}' "$STUDIO_URL$path")
+            echo "$path without sign-in: $code"
+            if [ "$code" = "200" ] || grep -q "Concept Art Studio page" body.txt; then echo "::error::$path answered $code without sign-in."; exit 1; fi
+          done

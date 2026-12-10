@@ -1,0 +1,15 @@
+// Private Cloudflare deployment of the Concept Art Studio (D-025). Independent of the game: its own
+// Worker, its own files (dist-host, built by tools/build-site.mjs), its own Access application.
+// Build and deploy from this folder: `node tools/build-site.mjs && npx wrangler@4.172.1 deploy`.
+// Cloudflare Access is attached to the Worker itself (dashboard: Workers & Pages > this Worker > Access),
+// so every address it answers on requires sign-in; deploy/worker.js refuses requests Access did not see.
+// Version (preview) addresses stay off. Free plan only: no bindings beyond static assets.
+{
+  "name": "where-stars-hatch-studio",
+  "main": "deploy/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./dist-host", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none", "html_handling": "auto-trailing-slash" }
+}
