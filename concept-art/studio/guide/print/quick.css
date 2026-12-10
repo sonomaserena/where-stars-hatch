@@ -1,0 +1,25 @@
+/* The one-page Quick Reference (G4). Loaded after print.css; build-pdfs.mjs fails the build if it spills onto a second page. */
+@page { size: letter; margin: 0.5in 0.55in 0.5in; @bottom-left { content: none; } @bottom-right { content: none; } }
+body.qr { font-size: 12.1pt; line-height: 1.42; }
+.qr header { display: flex; align-items: center; gap: 14pt; background: var(--mulberry); color: #FDF3E4; border-radius: 12px; padding: 11pt 16pt; }
+.qr header img { width: 46pt; height: 46pt; border-radius: 10pt; }
+.qr header .series { margin: 0; font: italic 10pt 'WSH Read', Georgia, serif; color: #EBC98A; }
+.qr header h1 { margin: 0; color: #FDF3E4; font-size: 27pt; }
+.qr header .open { margin: 0 0 0 auto; text-align: right; font-size: 10.5pt; }
+.qr header .open a { color: #FDF3E4; font-weight: 700; text-decoration-color: #EBC98A; }
+.qr header .open span { font-style: italic; color: #EAD8C0; }
+.qr ol.ways { list-style: none; margin: 9pt 0 6pt; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7pt; font-size: 10.2pt; line-height: 1.3; }
+.qr ol.ways li { border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 8px; padding: 5pt 7pt; }
+.qr ol.ways b { display: block; font: 700 13pt 'WSH Display', Georgia, serif; color: var(--mulberry); }
+.qr .groups { columns: 2; column-gap: 22pt; margin-top: 9pt; }
+.qr section { break-inside: avoid; border-left: 5px solid var(--gold); padding: 1pt 0 1pt 12pt; margin: 0 0 11pt; }
+.qr section.g1 { border-left-color: var(--rose); }
+.qr section.g2 { border-left-color: var(--mulberry); }
+.qr section.g3 { border-left-color: #7D8F62; }
+.qr section.g4 { border-left-color: var(--mulberry); background: var(--cream); border-radius: 0 9px 9px 0; padding: 6pt 10pt 4pt 11pt; }
+.qr h2 { font-size: 17pt; margin: 0 0 3pt; }
+.qr section p { margin: 0 0 6pt; }
+.qr .arr { font-style: normal; color: #85601E; font-weight: 700; }
+.qr .remember { font-style: italic; color: var(--muted); font-size: 11.2pt; }
+.qr footer { display: flex; justify-content: space-between; gap: 12pt; border-top: 1.4px solid var(--gold); padding-top: 5pt; font-size: 9.4pt; color: var(--muted); }
+.qr section.g2 { break-before: column; }

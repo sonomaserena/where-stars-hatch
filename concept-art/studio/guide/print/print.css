@@ -1,0 +1,134 @@
+/* Print design for the Founder's Guide and Quick Reference PDFs (G4). Celestial Folkcraft, set for reading:
+   white pages for contrast and ink, mulberry and gold for structure, cream only behind callouts.
+   Built by guide/tools/build-pdfs.mjs in Chromium; the fonts are the Studio's own bundled OFL faces. */
+@font-face { font-family: 'WSH Display'; src: url(../../fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2'); font-weight: 700; }
+@font-face { font-family: 'WSH Read'; src: url(../../fonts/eb-garamond-latin-500-normal.woff2) format('woff2'); font-weight: 400 500; font-style: normal; }
+@font-face { font-family: 'WSH Read'; src: url(../../fonts/eb-garamond-latin-700-normal.woff2) format('woff2'); font-weight: 600 800; font-style: normal; }
+@font-face { font-family: 'WSH Read'; src: url(../../fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); font-weight: 400 700; font-style: italic; }
+
+:root { --ink: #3E1821; --mulberry: #4F202B; --gold: #A57A2F; --gold-soft: #E9D7B2; --rose: #B8606E; --cream: #FBF3E6; --line: #DCC6A8; --muted: #6B4A50; }
+
+@page { size: letter; margin: 0.68in 0.72in 0.78in;
+  @bottom-left { content: string(running); font: italic 9pt 'WSH Read', Georgia, serif; color: #6B4A50; }
+  @bottom-right { content: counter(page); font: 700 9.5pt 'WSH Read', Georgia, serif; color: #4F202B; font-variant-numeric: lining-nums; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+@page figure { margin: 0.55in 0.62in 0.7in; }
+
+html { color: var(--ink); font: 500 11.6pt/1.5 'WSH Read', Georgia, serif; font-variant-numeric: lining-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: 'WSH Display', Georgia, serif; font-weight: 700; color: var(--mulberry); line-height: 1.12; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+a { color: var(--mulberry); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+b, strong { font-weight: 700; }
+.running { string-set: running content(text); }
+
+/* cover */
+.cover { page: cover; height: 11in; box-sizing: border-box; background: var(--mulberry); color: #FDF3E4; padding: 0.95in 0.9in 0.7in; display: flex; flex-direction: column; break-after: page; position: relative; }
+.cover::before { content: ''; position: absolute; inset: 0.32in; border: 1.5px solid #B98A3A; border-radius: 18px; }
+.cover .mark { width: 0.95in; height: 0.95in; border-radius: 0.2in; }
+.cover .series { margin: 0.38in 0 0.06in; font: italic 14pt 'WSH Read', Georgia, serif; color: #EBC98A; letter-spacing: .02em; }
+.cover h1 { color: #FDF3E4; font-size: 46pt; margin: 0; letter-spacing: .01em; }
+.cover .sub { font: 500 15pt/1.4 'WSH Read', Georgia, serif; margin: 0.14in 0 0; max-width: 5.6in; }
+.cover .rule { margin: 0.32in 0 0.3in; height: 10px; width: 3.4in; background: radial-gradient(circle, #EBC98A 3.2px, transparent 3.6px) center / 10px 10px no-repeat, linear-gradient(#B98A3A, #B98A3A) center / 100% 1.2px no-repeat; }
+.cover figure { margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+.cover figure img { width: 100%; border-radius: 10px; border: 3px solid #FDF3E4; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+.cover figcaption { font: italic 10pt 'WSH Read', Georgia, serif; color: #EAD8C0; margin-top: 8px; }
+.cover .edition { font: 500 11pt 'WSH Read', Georgia, serif; color: #EAD8C0; margin-top: 0.26in; }
+
+/* openers */
+.opener { break-before: page; }
+.opener > h1 { font-size: 27pt; margin: 0 0 4pt; }
+.lede { font-size: 13pt; line-height: 1.5; margin: 0 0 14pt; }
+.kicker { font: italic 12pt 'WSH Read', Georgia, serif; color: var(--gold); margin: 0 0 2pt; letter-spacing: .02em; }
+.intents { display: grid; gap: 10pt; margin: 16pt 0; }
+.intent { border: 1px solid var(--line); border-left: 6px solid var(--gold); border-radius: 10px; padding: 10pt 14pt; break-inside: avoid; }
+.intent:nth-child(2) { border-left-color: var(--rose); }
+.intent:nth-child(3) { border-left-color: var(--mulberry); }
+.intent h2 { font-size: 17pt; margin: 0 0 3pt; }
+.intent p { margin: 0 0 4pt; }
+.intent ul { margin: 0; padding-left: 16pt; }
+.howto { columns: 2; column-gap: 22pt; font-size: 10.8pt; }
+.howto p { margin: 0 0 7pt; break-inside: avoid; }
+.note-sim { border-top: 1px solid var(--line); padding-top: 8pt; margin-top: 14pt; font-size: 10pt; color: var(--muted); }
+
+/* contents */
+.toc { list-style: none; margin: 10pt 0 0; padding: 0; }
+.toc li { margin: 0; break-inside: avoid; }
+.toc a { display: flex; align-items: baseline; gap: 6pt; text-decoration: none; color: var(--ink); padding: 3.4pt 0; }
+.toc .n { flex: none; width: 22pt; font: 700 10.5pt 'WSH Read', Georgia, serif; color: var(--gold); }
+.toc .t { font-weight: 700; }
+.toc .k { font-style: italic; color: var(--muted); font-size: 10pt; }
+.toc .dots { flex: 1; border-bottom: 1.2px dotted #BFA88A; transform: translateY(-3pt); min-width: 12pt; }
+.toc .p { flex: none; font-weight: 700; color: var(--mulberry); min-width: 18pt; text-align: right; }
+.toc .grp { font: 700 12pt 'WSH Display', Georgia, serif; color: var(--mulberry); letter-spacing: .06em; text-transform: uppercase; margin: 12pt 0 2pt; padding-bottom: 2pt; border-bottom: 1px solid var(--gold-soft); }
+
+/* chapters */
+.chapter { break-before: page; }
+.chap-head { display: flex; gap: 12pt; align-items: center; margin-bottom: 10pt; padding-bottom: 8pt; border-bottom: 1.4px solid var(--gold); }
+.chap-num { flex: none; width: 34pt; height: 34pt; border-radius: 50%; background: var(--mulberry); color: #FDF3E4; font: 700 15pt/34pt 'WSH Read', Georgia, serif; text-align: center; }
+.chap-head h1 { font-size: 25pt; margin: 0; }
+.chapter > p { margin: 0 0 8pt; }
+ol.steps { list-style: none; padding: 0; margin: 12pt 0; counter-reset: step; }
+ol.steps > li { counter-increment: step; position: relative; padding: 7pt 10pt 7pt 40pt; margin: 0 0 7pt; border: 1px solid var(--line); border-radius: 9px; break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 9pt; top: 7pt; width: 21pt; height: 21pt; border-radius: 50%; background: var(--mulberry); color: #fff; font: 700 11pt/21pt 'WSH Read', Georgia, serif; text-align: center; }
+ol.steps > li > b:first-child { color: var(--mulberry); }
+ol.steps ul, ol.steps ol { margin: 4pt 0 0; padding-left: 16pt; }
+.keep, .done { border-radius: 9px; padding: 8pt 12pt; margin: 10pt 0; break-inside: avoid; }
+.keep { background: var(--cream); border-left: 5px solid var(--gold); }
+.keep h2, .done h2 { font: 700 10.5pt 'WSH Read', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 0 3pt; }
+.keep p { margin: 0 0 4pt; }
+.done { border: 1.4px solid var(--mulberry); display: flex; gap: 10pt; align-items: flex-start; }
+.done svg { flex: none; width: 18pt; height: 18pt; margin-top: 2pt; }
+.done h2 { color: var(--mulberry); }
+.done p { margin: 0; }
+.extra h2 { font-size: 16pt; margin: 14pt 0 4pt; }
+.extra p { margin: 0 0 7pt; }
+.seealso { font-size: 10.6pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6pt; margin-top: 12pt; }
+.seealso a { white-space: nowrap; }
+
+/* screenshot pages: the iPad view across the page, then the iPhone view beside both legends */
+.figure { page: figure; break-before: page; display: flex; flex-direction: column; }
+.fig-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.4px solid var(--gold); padding-bottom: 3pt; margin-bottom: 7pt; }
+.fig-head h2 { font-size: 16pt; margin: 0; }
+.fig-head span { font: italic 10pt 'WSH Read', Georgia, serif; color: var(--muted); }
+.shot { position: relative; line-height: 0; border: 1px solid #9C8467; border-radius: 6px; overflow: hidden; }
+.shot img { width: 100%; height: auto; display: block; }
+.shot .mk-box { position: absolute; border: 2.2px solid #C9921E; border-radius: 5px; box-shadow: 0 0 0 1.4px #fff, inset 0 0 0 1.2px #fff; box-sizing: border-box; }
+.shot .mk { position: absolute; transform: translate(-50%, -50%); width: 15pt; height: 15pt; border-radius: 50%; background: var(--mulberry); color: #fff; border: 1.4pt solid #fff; box-shadow: 0 0 0 1.2pt #C9921E;
+  font: 700 8.6pt/15pt 'WSH Read', Georgia, serif; text-align: center; }
+.fig-ipad { width: 6.86in; margin: 0 auto; }
+.fig-row { display: flex; gap: 14pt; margin-top: 9pt; align-items: flex-start; }
+.fig-iphone { flex: none; width: 1.92in; }
+.fig-text { flex: 1; font-size: 10pt; line-height: 1.38; }
+.fig-text h3 { font: 700 9.5pt 'WSH Read', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin: 0 0 3pt; }
+.fig-text .alt { margin: 0 0 7pt; }
+.mk-legend { list-style: none; padding: 0; margin: 0 0 9pt; }
+.mk-legend li { display: grid; grid-template-columns: 17pt 1fr; gap: 5pt; margin: 0 0 3pt; break-inside: avoid; }
+.mk-legend li::before { content: attr(value); width: 14pt; height: 14pt; border-radius: 50%; background: var(--mulberry); color: #fff; font: 700 8.2pt/14pt 'WSH Read', Georgia, serif; text-align: center; margin-top: 1pt; }
+.mk-legend li > p { margin: 0; }
+.mk-legend span { color: var(--muted); }
+.fig-text .sim { font-style: italic; color: var(--muted); font-size: 9.2pt; border-top: 1px solid var(--line); padding-top: 5pt; }
+.fig-text .simserver { color: var(--mulberry); font-style: normal; font-weight: 700; }
+
+/* appendices */
+.appendix { break-before: page; }
+.appendix > h1 { font-size: 25pt; margin: 0 0 4pt; }
+.appendix h2 { font-size: 15.5pt; margin: 14pt 0 5pt; }
+.quick-grid { columns: 2; column-gap: 24pt; }
+.quick-grid section { break-inside: avoid; margin-bottom: 10pt; }
+.quick-grid h2 { margin-top: 0; }
+.quick-grid p { margin: 0 0 5pt; }
+.ctx { border: 1px solid var(--line); border-radius: 9px; padding: 7pt 11pt; margin: 0 0 8pt; break-inside: avoid; }
+.ctx h2 { font-size: 13.5pt; margin: 0 0 3pt; }
+.ctx p { margin: 0 0 3pt; font-size: 10.6pt; }
+.ctx .go { font-style: italic; color: var(--muted); }
+.tbl-wrap { margin: 4pt 0 10pt; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; line-height: 1.38; }
+th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid var(--line); }
+thead th { font: 700 9pt 'WSH Read', Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border-bottom: 1.4px solid var(--gold); }
+tbody th { font-weight: 700; width: 34%; color: var(--mulberry); }
+tr { break-inside: avoid; }
+.about p { margin: 0 0 8pt; }
+.about dl { display: grid; grid-template-columns: 1.7in 1fr; gap: 4pt 12pt; font-size: 10.6pt; margin: 8pt 0 12pt; }
+.about dt { font-weight: 700; color: var(--mulberry); }
+.about dd { margin: 0; }

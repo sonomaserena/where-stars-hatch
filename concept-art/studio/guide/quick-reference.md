@@ -40,6 +40,8 @@ Next time: Projects → Continue. For a different device: Restore a backup.
 
 Studio faded? Open a sheet. Picture won’t move? Select it and check the lock. Paused / Waits for / NOT FOR GENERATION YET? Stop at that gate.
 
+Help at the top of any screen → I’m stuck or I’ve forgotten what to do. A small ? beside a control explains only that control.
+
 Remember: local drafts and library items do not sync automatically. A plan approval does not approve its artwork. An exported ZIP does not establish production readiness.
 
 [Full Founder's Guide](founders-guide.md)

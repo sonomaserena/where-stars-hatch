@@ -1,6 +1,6 @@
 // Build the private hosted copy of the Studio (D-025) into concept-art/studio/dist-host.
 // The hosted site mirrors repository paths so the app resolves artwork exactly as it does locally:
-//   /concept-art/studio/...   the Studio app (no tests, tools, previews of work in progress or server)
+//   /concept-art/studio/...   the Studio app and its built-in Help and guide PDFs (no tests, tools or server)
 //   /concept-art/<artwork>    only the registered artwork the library index lists, checksum-verified
 //   /concept-art/engine/plans the plan text and brief JSON the Plans view links to
 // Nothing else from the repository is published. Usage: node tools/build-site.mjs
@@ -13,13 +13,14 @@ import { fileURLToPath } from 'node:url';
 const STUDIO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = join(STUDIO, '..', '..');
 const OUT = join(STUDIO, 'dist-host');
-const APP_ITEMS = ['index.html', 'sw.js', 'manifest.webmanifest', 'src', 'fonts', 'icons', 'design-system', 'templates', 'library', 'projects', 'previews'];
+const APP_ITEMS = ['index.html', 'sw.js', 'manifest.webmanifest', 'src', 'fonts', 'icons', 'design-system', 'templates', 'library', 'projects', 'previews', 'guide'];
 
 rmSync(OUT, { recursive: true, force: true });
 const put = (repoPath, from = join(REPO, repoPath)) => { const to = join(OUT, repoPath); mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to); };
 
 // Build inputs the app never reads stay out of the hosted copy (dhash.json feeds the library index only).
-const BUILD_ONLY = new Set([join(STUDIO, 'library/thumbs/dhash.json')]);
+// The guide's build tools and print sources make the PDFs; Help reads only the Markdown, screenshots and PDFs.
+const BUILD_ONLY = new Set([join(STUDIO, 'library/thumbs/dhash.json'), join(STUDIO, 'guide/tools'), join(STUDIO, 'guide/print')]);
 for (const item of APP_ITEMS) cpSync(join(STUDIO, item), join(OUT, 'concept-art/studio', item), { recursive: true, filter: (src) => !BUILD_ONLY.has(src) });
 
 const lib = JSON.parse(readFileSync(join(STUDIO, 'library/index.json'), 'utf8'));

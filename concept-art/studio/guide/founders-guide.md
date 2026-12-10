@@ -1,16 +1,19 @@
 # The Founder’s Guide
 
-Where Stars Hatch · Concept Art Studio · First edition (M4, revision `716ea37b`), with the M5 generation and Sunburst sections added
+Where Stars Hatch · Concept Art Studio · Second edition (G4), December 10, 2026
 
 [Open the private Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
 
 Use this guide one task at a time. Start in Assets for new work, Projects for an existing draft, or the quick fixes section when you are stuck.
 
-The screenshots below are actual local renders of the deployed source revision, in simulated device viewports. They do not show native Safari chrome, sign-in or the iOS share sheet. Sample statuses are historical, not current assignment recommendations.
+The same guide lives inside the Studio. Tap **Help** at the top of any screen. Opening and closing Help never changes your sheet.
+
+The screenshots below are actual local renders of the Studio source this edition describes, in simulated device viewports. They do not show native Safari chrome, sign-in or the iOS share sheet. Sunburst screenshots use a simulated server: no request was sent and nothing was spent. Sample statuses are historical, not current assignment recommendations.
 
 ## Find your task
 
 - [Find your way around](#find-your-way-around)
+- [Make a concept sheet, start to finish](#make-a-concept-sheet-start-to-finish)
 - [Choose your next assignment](#choose-your-next-assignment)
 - [Prepare and approve a plan](#prepare-and-approve-a-plan)
 - [Create the sheet and copy briefs](#create-the-sheet-and-copy-briefs)
@@ -36,12 +39,12 @@ The screenshots below are actual local renders of the deployed source revision, 
 Open the private Studio in Safari and sign in if prompted. Your iPad is ideal for editing; your iPhone is useful for quick checks.
 
 1. **Projects.** Open drafts, start practice sheets and back up your work.
-2. **Studio.** Arrange illustrations, edit labels and export sheets. It activates when a project is open.
+2. **Studio.** Arrange illustrations, edit labels, make generation packages and export sheets. It activates when a project is open.
 3. **Assets.** Find what needs doing and see the next assignment.
 4. **Library.** Find existing artwork, save favourites and reuse crops.
 5. **Plans.** Read approved concept plans and copy their instructions.
 
-**Keep in mind:** On a wide iPad, tabs sit at the top. On iPhone and compact iPad, tabs are at the bottom. Rotate the iPad for more canvas space.
+**Keep in mind:** On a wide iPad, tabs sit at the top. On iPhone and compact iPad, tabs are at the bottom. Rotate the iPad for more canvas space. **Help** always stays at the top right, and a small **?** beside a control explains just that control.
 
 **Done when:** Choose Assets for new work or Projects for work you already started.
 
@@ -49,8 +52,36 @@ Open the private Studio in Safari and sign in if prompted. Your iPad is ideal fo
 
 - projects: [iPad](screenshots/ipad-projects.png) · [iPhone](screenshots/iphone-projects.png)
 - sheet canvas: [iPad](screenshots/ipad-sheet-canvas.png) · [iPhone](screenshots/iphone-sheet-canvas.png)
+- Help: [iPad](screenshots/ipad-help.png) · [iPhone](screenshots/iphone-help.png)
+- a note beside a control: [iPad](screenshots/ipad-help-tip.png) · [iPhone](screenshots/iphone-help-tip.png)
 
 ![Simulated iPad view: projects](screenshots/ipad-projects.png)
+
+## Make a concept sheet, start to finish
+
+*The whole path*
+
+This is the full journey from an assignment to a delivered sheet. You don't have to finish it in one sitting. Stop after any stage; Help remembers the stage you reached.
+
+1. [Choose your next assignment](#choose-your-next-assignment). Know which sheet you are making.
+2. [Prepare and approve a plan](#prepare-and-approve-a-plan). Skip this if the plan is already approved.
+3. [Create the sheet and copy briefs](#create-the-sheet-and-copy-briefs). Start the sheet from its approved plan.
+4. [Make a generation package](#make-a-generation-package). Take it to ChatGPT, or use [Sunburst](#generate-with-sunburst).
+5. [Import and position artwork](#import-and-position-artwork). Put each picture in its panel.
+6. [Review artwork](#review-artwork). Record your decision for each panel.
+7. [Understand production readiness](#understand-production-readiness). Clear what Handoff still asks for.
+8. [Export and send your work](#export-and-send-your-work). Save the file in Files.
+9. [Save your work and switch devices](#save-your-work-and-switch-devices). Back up before you close.
+
+**Keep in mind:** Each stage ends with its own **Done when**. If a stage says Paused, Waits for or NOT FOR GENERATION YET, stop there; that is the gate working.
+
+**Done when:** The sheet is exported, backed up, and you know who receives it.
+
+### See it in the Studio
+
+- the guided path in Help: [iPad](screenshots/ipad-help-walk.png) · [iPhone](screenshots/iphone-help-walk.png)
+
+![Simulated iPad view: the guided path in Help](screenshots/ipad-help-walk.png)
 
 ## Choose your next assignment
 
@@ -134,7 +165,7 @@ The Generate tool gathers everything an image generator needs for this sheet int
 
 ChatGPT stays the main way to make art. The same package also feeds Sunburst, so both routes get the same words and pictures.
 
-1. **Open Generate.** Open a sheet whose plan is approved, then tap Generate in the tool bar. Choose The whole sheet, the selected panel, or its section. New artwork starts from the plan.
+1. **Open Generate.** Open a sheet whose plan is approved, then tap Generate in the tool bar. Choose The whole sheet, the selected panel, or its section. New artwork starts from the plan. While Generate is open, tapping a picture panel on the sheet chooses it instead of opening Artwork.
 2. **Check the references.** The pictures the plan names start ticked, in its order. Image 1 matters most. Tick another reference only when it shows something the plan's pictures don't. Four is a sensible ceiling. Add a reference from the library brings in any saved picture.
 3. **Read the prompt.** What goes into the prompt lists every part. Open one to read it, or untick it to leave it out; rarely drop the restriction lists. You can change any word in the Prompt box. Back to the assembled prompt undoes your changes.
 4. **Take it to ChatGPT.** Copy prompt, then References (ZIP). Or tap Generation package (ZIP) to save the prompt, numbered references, plan and a short README together. In ChatGPT, attach the references in their numbered order and paste the prompt.
@@ -143,6 +174,13 @@ ChatGPT stays the main way to make art. The same package also feeds Sunburst, so
 **Keep in mind:** Generate waits while the plan is unapproved, and shows only a reminder for anything under a founder hold. New pictures go to the generated-artwork list, each with a record of its plan, prompt, references, date and Studio build. Place in selected panel adds one to the panel as a draft for you to crop and review. Nothing is approved automatically, and a panel with approved art is never replaced.
 
 **Done when:** The picture is in the generated-artwork list and placed in its panel as a draft.
+
+### See it in the Studio
+
+- generation package: [iPad](screenshots/ipad-generate-package.png) · [iPhone](screenshots/iphone-generate-package.png)
+- generated artwork: [iPad](screenshots/ipad-generated-artwork.png) · [iPhone](screenshots/iphone-generated-artwork.png)
+
+![Simulated iPad view: generation package](screenshots/ipad-generate-package.png)
 
 ## Generate with Sunburst
 
@@ -181,6 +219,13 @@ This is the M5 acceptance test and the first time any OpenAI credit is spent.
 4. Tap Generate with Sunburst, then Spend up to $….
 5. When the picture arrives, tap Place in selected panel, then crop and review it.
 6. Open Sunburst history and note the actual cost beside the estimate.
+
+### See it in the Studio
+
+- Sunburst estimate: [iPad](screenshots/ipad-sunburst-estimate.png) · [iPhone](screenshots/iphone-sunburst-estimate.png)
+- Sunburst confirmation: [iPad](screenshots/ipad-sunburst-confirm.png) · [iPhone](screenshots/iphone-sunburst-confirm.png)
+
+![Simulated iPad view: Sunburst estimate](screenshots/ipad-sunburst-estimate.png)
 
 ## Edit artwork with Sunburst
 
@@ -247,6 +292,7 @@ Use these tools when the sheet needs a label, a palette correction or a differen
 - text: [iPad](screenshots/ipad-text.png) · [iPhone](screenshots/iphone-text.png)
 - swatch: [iPad](screenshots/ipad-swatch.png) · [iPhone](screenshots/iphone-swatch.png)
 - layout: [iPad](screenshots/ipad-layout.png) · [iPhone](screenshots/iphone-layout.png)
+- layer list: [iPad](screenshots/ipad-layer-list.png) · [iPhone](screenshots/iphone-layer-list.png)
 
 ![Simulated iPad view: text](screenshots/ipad-text.png)
 
@@ -373,7 +419,7 @@ Autosave is local to the device/browser. Backups are how you protect work and mo
 3. **Save a portable project.** Export and save → embed images (opens on any device) → Save project file. On another device: Projects → Open a project file, then choose that JSON.
 4. **Back up everything.** Projects → Backup and recovery → Back up all drafts. Save the dated JSON in Files or iCloud Drive. On the other device, Projects → Restore a backup.
 
-**Keep in mind:** Restore merges your backup and keeps newer local drafts. It includes local library organization and named revisions. A PDF or PNG cannot restore an editable project.
+**Keep in mind:** Restore merges your backup and keeps newer local drafts. It includes local library organization, named revisions and generated or imported artwork. A PDF or PNG cannot restore an editable project.
 
 **Done when:** You have a verified backup outside browser storage.
 
@@ -417,6 +463,7 @@ Read only the entry that matches what you see. Most problems can be resolved wit
 3. **No new sheet or generation is allowed.** Read Paused, Waits for or NOT FOR GENERATION YET. Resolve the plan or prerequisite through the contributor; do not bypass a hold.
 4. **A file will not export or appear.** Check the source, available storage and the prepared Save or share row. Try a single page or lower PNG scale.
 5. **Draft is missing or not saved.** Use the original browser/device. Keep an unsaved sheet open and save an embedded project file if possible. Restore a saved backup.
+6. **Generate waits, or Sunburst is unavailable.** Generate needs an approved plan and no founder hold. Sunburst also needs the private hosted Studio with its key, and it must be turned on. The package and Import artwork still work without it.
 
 **Keep in mind:** If sign-in or the locked page persists after signing in online, report the address, time and message to the maintainer. Never paste an API token into the app or clear site data as a first fix.
 
@@ -427,9 +474,10 @@ Read only the entry that matches what you see. Most problems can be resolved wit
 - sheet canvas: [iPad](screenshots/ipad-sheet-canvas.png) · [iPhone](screenshots/iphone-sheet-canvas.png)
 - readiness: [iPad](screenshots/ipad-readiness.png) · [iPhone](screenshots/iphone-readiness.png)
 - backup: [iPad](screenshots/ipad-backup.png) · [iPhone](screenshots/iphone-backup.png)
+- Help: [iPad](screenshots/ipad-help.png) · [iPhone](screenshots/iphone-help.png)
 
 ![Simulated iPad view: sheet canvas](screenshots/ipad-sheet-canvas.png)
 
 ## Source and maintenance
 
-Prepared from the [technical reference](technical-reference.md), [workflow reference](workflow-reference.md), [troubleshooting reference](troubleshooting-reference.md) and [screenshot index](screenshot-index.md) at `8fa99b7`; the M5 generation and Sunburst sections follow the [Studio README](../README.md#m5-optional-sunburst-provider) and have no screenshots yet. This is the user-facing instructional draft for founder review. Use this as the single content source for the later built-in Help workspace and fully illustrated PDF. The current repository records and founder decisions govern actual work.
+This Markdown file is the single instructional source. The Studio's built-in Help and both downloadable PDFs are generated from it, together with the [quick reference](quick-reference.md), [contextual help](contextual-help.md) and the [technical](technical-reference.md), [workflow](workflow-reference.md) and [troubleshooting](troubleshooting-reference.md) references. Screenshots and their numbered markers come from one capture script. The [edition record](edition.json) names the Studio revision this edition describes, and [Keeping the guide current](MAINTAINING.md) explains how to update everything after a control or workflow changes. The current repository records and founder decisions govern actual work.

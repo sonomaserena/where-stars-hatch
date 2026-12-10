@@ -23,6 +23,17 @@ Start with the message you can see. **Assets → Checks** looks at repository re
 | The plan is approved but the art says **draft**, **Awaiting review**, or “planning pointer”. | Check the plan, the panel's own dated review, and **Library → Status → Approval** separately. Record the founder's actual artwork decision at the scope reviewed. The register is a build-time snapshot, and device drafts are local. |
 | A brief will not copy. | Keep the app in the foreground and retry the copy button. Where the text is displayed, select and copy it manually. A planning prompt also has **Save as …-assignment.md**. Panel/group buttons copy directly. If clipboard access fails and there is no selectable brief on screen, use a browser with clipboard access at the private HTTPS address. |
 
+## Generating artwork
+
+| Symptom | Meaning and action |
+| --- | --- |
+| **Generate** lists a reason at the top and offers no package. | The sheet needs a linked approved plan and no founder hold. Link the plan under **Handoff → Plan**, or start the sheet from **Plans → New sheet for this plan**. A hold waits for your explicit release. |
+| “Sunburst runs only on the private hosted Studio” or “Sunburst is not set up on this Studio”. | Sunburst needs the hosted Studio and its OpenAI key. Use **Generation package (ZIP)** or **Copy prompt** with ChatGPT; **Import artwork made elsewhere** brings the result back. |
+| “Sunburst is turned off.” | Tap **Turn Sunburst on** if you want it. Off applies to every device and sends nothing. |
+| **Generate with Sunburst** is faded, or “Not enough Studio budget left”. | Another request may be running, the package may be blocked, or the estimate is above what is left of the $2.00 Studio budget. Lower **Quality**, a smaller **Size** or fewer references cost less. |
+| The page closed while Sunburst was working, or a request shows **unconfirmed**. | Reopen Generate and tap **Check for a result**. An unconfirmed request stays counted at its estimate: find the real cost on your OpenAI usage page, then **Sunburst history → Reconcile**. The Studio never retries on its own. |
+| **Place in selected panel** says the panel has approved art. | Approved art is never replaced. Select another panel, or change that panel's review first if you really mean to replace it. |
+
 ## Editing and batch operations
 
 | Symptom or message | Action |
@@ -52,6 +63,8 @@ Start with the message you can see. **Assets → Checks** looks at repository re
 | A ZIP exists but its readiness is incomplete, or a 2D package lacks a Foundry seed. | Open the package README, **readiness.json** and **asset-spec.json**. Draft packages intentionally carry blockers. A non-mesh destination uses **implementation.json**. A physical seed starts pending until Foundry records technical evidence. |
 
 ## Storage, interruptions and recovery
+
+- **Help shows text but no pictures offline.** Help's text is saved with the Studio. Screenshots and PDFs are saved once you open them online, or all at once with **Help → Downloads → Keep Help available offline**. The Downloads page says how many are saved on this device.
 
 - **Unsaved changes** normally becomes **Draft saved on this device** after a short pause. Complete the field and wait for the timestamp. If you see **not saved locally** or **Local storage unavailable**, keep the sheet open and use **Export and save → Save project file** with images embedded. Verify the file in Files. Make space or restore in a browser that allows local storage.
 - **No drafts on this device yet** can mean a different browser, device, site address or cleared storage. First check the original device/browser. Restore the dated device backup with **Projects → Restore a backup**. For an individual project choose **Open a project file**. If device storage was cleared, unexported work may be unrecoverable. Avoid clearing site data as a first troubleshooting step.

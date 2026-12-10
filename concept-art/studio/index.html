@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="src/studio.css">
+<link rel="stylesheet" href="src/help.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -32,6 +33,7 @@
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
   <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M10 9v11.5"/></symbol>
   <symbol id="i-generate" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5z"/><path d="M18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M15 5.5h3.5v15h-13v-15H9"/><path d="m9 14 2 2 4-4"/></symbol>
 </svg>
 
@@ -40,11 +42,12 @@
   <span id="net-state" role="status"></span>
   <nav id="tabs" aria-label="Studio views">
     <button data-view="projects"><svg class="i"><use href="#i-projects"/></svg>Projects</button>
-    <button data-view="sheet" disabled><svg class="i"><use href="#i-studio"/></svg>Studio</button>
+    <button data-view="sheet" disabled data-why="#studio-disabled"><svg class="i"><use href="#i-studio"/></svg>Studio</button>
     <button data-view="assets"><svg class="i"><use href="#i-assets"/></svg>Assets</button>
     <button data-view="library"><svg class="i"><use href="#i-library"/></svg>Library</button>
     <button data-view="plans"><svg class="i"><use href="#i-plans"/></svg>Plans</button>
   </nav>
+  <button id="help-open" class="helpbtn" aria-haspopup="dialog" aria-expanded="false" title="Help (?)"><svg class="i"><use href="#i-help"/></svg><span>Help</span></button>
 </header>
 
 <main>
@@ -55,12 +58,12 @@
     <div id="home-templates"></div>
     <h2>On this device</h2>
     <div id="home-drafts" class="drafts"></div>
-    <details id="home-batch" class="batchbox" hidden><summary>Package several drafts at once</summary>
+    <details id="home-batch" class="batchbox" hidden><summary>Package several drafts at once <button type="button" class="ctx-help" data-help-tip="batch-package" aria-label="What does this mean?">?</button></summary>
       <p class="muted">Each draft gets its own production package, named after its sheet assignment, inside one ZIP. Progress and any failures show as it runs.</p>
       <div id="home-batch-list" class="checklist"></div>
       <div class="row"><button id="home-batch-run" class="primary">Package selected</button></div>
     </details>
-    <h2>Backup and recovery</h2>
+    <h2>Backup and recovery <button type="button" class="ctx-help" data-help-tip="backup" aria-label="What does this mean?">?</button></h2>
     <div class="panelbox">
       <p class="muted" id="storage-note"></p>
       <div class="row"><button id="backup-all">Back up all drafts</button><label class="filebtn">Restore a backup<input type="file" id="restore-backup" accept=".json,application/json"></label><label class="filebtn">Open a project file<input type="file" id="open-project" accept=".json,application/json"></label></div>
@@ -109,11 +112,11 @@
         <div class="row"><button id="export-png" class="primary">Export PNG</button><button id="export-svg">Export SVG</button></div>
         <div class="row"><button id="export-pdf">PDF, this page</button><button id="export-pdf-all">PDF, all pages</button></div>
         <p class="muted">PDFs keep type, ornaments and colours as vectors with the fonts embedded; each picture is embedded once at its source's full resolution.</p>
-        <h3 class="ph">Production</h3>
+        <h3 class="ph">Production <button type="button" class="ctx-help" data-help-tip="export" aria-label="What does this mean?">?</button></h3>
         <div class="row"><button id="export-package" class="primary">Production package (ZIP)</button></div>
         <div class="row"><button id="export-panels">Panels at native size (ZIP)</button><button id="export-spec">Asset spec (JSON)</button></div>
         <p class="muted">The package holds sheets, panels, sources, plan copies, the asset spec and a pending Asset Foundry record. Review readiness under Handoff first.</p>
-        <h3 class="ph">Project file</h3>
+        <h3 class="ph">Project file <button type="button" class="ctx-help" data-help-tip="local-storage" aria-label="What does this mean?">?</button></h3>
         <label class="row muted"><input type="checkbox" id="embed-sources" checked> embed images (opens on any device)</label>
         <div class="row"><button id="save-project">Save project file</button></div>
         <div id="ready" class="ready-list"></div>

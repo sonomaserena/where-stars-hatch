@@ -1,0 +1,2268 @@
+{
+ "format": "wsh-studio-screenshot-annotations",
+ "shots": {
+  "ipad-approved-plan.png": {
+   "title": "Read an approved plan",
+   "alt": "The T01 r01 plan: its approval status and date, the required panels and the generation brief.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "plan-approved · 2026-12-10; founder explicitly approved generation",
+     "note": null,
+     "x": 831,
+     "y": 78,
+     "w": 334,
+     "h": 48
+    },
+    {
+     "n": 2,
+     "label": "?",
+     "note": "what plan approval does and does not allow",
+     "x": 837,
+     "y": 134,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 163542
+  },
+  "ipad-artwork-library.png": {
+   "title": "Inspect a registered image",
+   "alt": "The T01 library detail with its original, recorded status and Use whole image in the chosen panel.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Choosing artwork for…",
+     "note": null,
+     "x": 16,
+     "y": 82,
+     "w": 786,
+     "h": 56
+    },
+    {
+     "n": 2,
+     "label": "Use whole image in the three quarter panel",
+     "note": null,
+     "x": 831,
+     "y": 363,
+     "w": 282,
+     "h": 40
+    }
+   ],
+   "bytes": 366391
+  },
+  "ipad-artwork-tools.png": {
+   "title": "Import and position an image",
+   "alt": "The selected front panel holds the striped TEST FIXTURE; Artwork offers Import image, Choose from library, Crop… and Scale.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Import image",
+     "note": null,
+     "x": 839,
+     "y": 198,
+     "w": 111,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Choose from library",
+     "note": null,
+     "x": 958,
+     "y": 198,
+     "w": 150,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Crop…",
+     "note": null,
+     "x": 839,
+     "y": 304,
+     "w": 72,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what importing does to the original",
+     "x": 1122,
+     "y": 205,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 269600
+  },
+  "ipad-assignments.png": {
+   "title": "Where to resume",
+   "alt": "Assets Overview: Where to resume offers Most actionable now and Next new sheet to plan, each with Open.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Overview",
+     "note": null,
+     "x": 16,
+     "y": 72,
+     "w": 91,
+     "h": 38
+    },
+    {
+     "n": 2,
+     "label": "Open",
+     "note": null,
+     "x": 31,
+     "y": 304,
+     "w": 64,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Open",
+     "note": null,
+     "x": 618,
+     "y": 304,
+     "w": 64,
+     "h": 40
+    }
+   ],
+   "bytes": 111764
+  },
+  "ipad-backup.png": {
+   "title": "Move work between devices",
+   "alt": "Projects, Backup and recovery: Back up all drafts, Restore a backup and Open a project file.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Back up all drafts",
+     "note": null,
+     "x": 29,
+     "y": 469,
+     "w": 133,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Restore a backup",
+     "note": null,
+     "x": 170,
+     "y": 469,
+     "w": 132,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Open a project file",
+     "note": null,
+     "x": 310,
+     "y": 469,
+     "w": 139,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what a backup holds",
+     "x": 226,
+     "y": 378,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 165462
+  },
+  "ipad-batch-result.png": {
+   "title": "Read the batch result",
+   "alt": "The finished Place crops in order dialog: each placement, then the summary of filled, skipped and left-over panels.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Summary",
+     "note": null,
+     "x": 334,
+     "y": 490,
+     "w": 526,
+     "h": 21
+    },
+    {
+     "n": 2,
+     "label": "Close",
+     "note": null,
+     "x": 797,
+     "y": 523,
+     "w": 63,
+     "h": 40
+    }
+   ],
+   "bytes": 170937
+  },
+  "ipad-create-from-plan.png": {
+   "title": "Create a sheet from the plan",
+   "alt": "The bottom of the plan detail with New sheet for this plan.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "New sheet for this plan",
+     "note": null,
+     "x": 831,
+     "y": 723,
+     "w": 167,
+     "h": 40
+    }
+   ],
+   "bytes": 200511
+  },
+  "ipad-crop.png": {
+   "title": "Frame a crop",
+   "alt": "The crop frame over the TEST FIXTURE, with corner handles, panel shape, Whole image, Cancel and Apply.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Corner handle",
+     "note": "drag to resize",
+     "x": 1055,
+     "y": 770,
+     "w": 30,
+     "h": 30
+    },
+    {
+     "n": 2,
+     "label": "Whole image",
+     "note": null,
+     "x": 920,
+     "y": 10,
+     "w": 107,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Apply",
+     "note": null,
+     "x": 1113,
+     "y": 10,
+     "w": 67,
+     "h": 40
+    }
+   ],
+   "bytes": 138266
+  },
+  "ipad-export.png": {
+   "title": "Choose an output",
+   "alt": "Export and save groups sheet formats, PDF page choices, production exports and the project file.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Export and save",
+     "note": null,
+     "x": 768,
+     "y": 64,
+     "w": 42,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "PDF, all pages",
+     "note": null,
+     "x": 963,
+     "y": 251,
+     "w": 113,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Production package (ZIP)",
+     "note": null,
+     "x": 839,
+     "y": 407,
+     "w": 183,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "which file is for what",
+     "x": 966,
+     "y": 375,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 359587
+  },
+  "ipad-generate-package.png": {
+   "title": "Make a generation package",
+   "alt": "Generate on the T01 pilot: New artwork for The whole sheet, the plan’s references in order, and what goes into the prompt.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Generate",
+     "note": null,
+     "x": 1138,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 2,
+     "label": "For",
+     "note": null,
+     "x": 839,
+     "y": 125,
+     "w": 341,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Image 1",
+     "note": null,
+     "x": 839,
+     "y": 283,
+     "w": 341,
+     "h": 88
+    },
+    {
+     "n": 4,
+     "label": "What goes into the prompt",
+     "note": null,
+     "x": 839,
+     "y": 816,
+     "w": 341,
+     "h": 18
+    }
+   ],
+   "bytes": 556957
+  },
+  "ipad-generated-artwork.png": {
+   "title": "Bring artwork back",
+   "alt": "Generated and imported artwork: the imported TEST FIXTURE with Place in selected panel, Save, Record and Remove.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Place in selected panel",
+     "note": null,
+     "x": 954,
+     "y": 653,
+     "w": 160,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Record",
+     "note": null,
+     "x": 1018,
+     "y": 701,
+     "w": 73,
+     "h": 40
+    }
+   ],
+   "bytes": 498528
+  },
+  "ipad-group-briefs.png": {
+   "title": "Copy coordinated briefs",
+   "alt": "Handoff, Briefs for groups of panels: one button per section and Every panel still without art.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Every panel still without art",
+     "note": null,
+     "x": 839,
+     "y": 481,
+     "w": 194,
+     "h": 40
+    }
+   ],
+   "bytes": 273446
+  },
+  "ipad-help-tip.png": {
+   "title": "A note beside a control",
+   "alt": "Tapping the ? beside the readiness card opens a short note: what it means, what to do next, and Show me the steps.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Production readiness",
+     "note": null,
+     "x": 792,
+     "y": 185,
+     "w": 330,
+     "h": 23
+    },
+    {
+     "n": 2,
+     "label": "Show me the steps",
+     "note": null,
+     "x": 792,
+     "y": 424,
+     "w": 149,
+     "h": 44
+    },
+    {
+     "n": 3,
+     "label": "Got it",
+     "note": null,
+     "x": 949,
+     "y": 424,
+     "w": 69,
+     "h": 44
+    }
+   ],
+   "bytes": 289627
+  },
+  "ipad-help-walk.png": {
+   "title": "The guided path",
+   "alt": "Help’s Make a concept sheet, start to finish: nine stages, the finished ones ticked and the current stage open.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Finished stage",
+     "note": null,
+     "x": 615,
+     "y": 245,
+     "w": 36,
+     "h": 36
+    },
+    {
+     "n": 2,
+     "label": "Open this stage",
+     "note": null,
+     "x": 678,
+     "y": 612,
+     "w": 127,
+     "h": 44
+    }
+   ],
+   "bytes": 387518
+  },
+  "ipad-help.png": {
+   "title": "Help",
+   "alt": "Help opens over the Studio with three choices: start something new, continue working, or stuck.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "I want to start something new",
+     "note": null,
+     "x": 615,
+     "y": 178,
+     "w": 559,
+     "h": 88
+    },
+    {
+     "n": 2,
+     "label": "I want to continue working",
+     "note": null,
+     "x": 615,
+     "y": 278,
+     "w": 559,
+     "h": 88
+    },
+    {
+     "n": 3,
+     "label": "I’m stuck or I’ve forgotten what to do",
+     "note": null,
+     "x": 615,
+     "y": 378,
+     "w": 559,
+     "h": 88
+    },
+    {
+     "n": 4,
+     "label": "Search Help",
+     "note": null,
+     "x": 609,
+     "y": 72,
+     "w": 489,
+     "h": 40
+    },
+    {
+     "n": 5,
+     "label": "Close",
+     "note": null,
+     "x": 1115,
+     "y": 10,
+     "w": 65,
+     "h": 44
+    }
+   ],
+   "bytes": 374643
+  },
+  "ipad-layer-list.png": {
+   "title": "Find a slot by name",
+   "alt": "Layers with visibility checkboxes and the searchable list of slots on this page.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Layers",
+     "note": null,
+     "x": 932,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 2,
+     "label": "Filter slots",
+     "note": null,
+     "x": 839,
+     "y": 453,
+     "w": 341,
+     "h": 40
+    }
+   ],
+   "bytes": 247794
+  },
+  "ipad-layout.png": {
+   "title": "Adjust the template",
+   "alt": "The Layout tool with Show layout guides, optional sections, panel counts and row heights.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Layout",
+     "note": null,
+     "x": 984,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 2,
+     "label": "Show layout guides",
+     "note": null,
+     "x": 839,
+     "y": 125,
+     "w": 341,
+     "h": 26
+    }
+   ],
+   "bytes": 250013
+  },
+  "ipad-named-revision.png": {
+   "title": "Save a checkpoint",
+   "alt": "Sheet shows the saved Practice checkpoint with Restore beside it.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Name this revision",
+     "note": null,
+     "x": 839,
+     "y": 432,
+     "w": 228,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Save revision",
+     "note": null,
+     "x": 1075,
+     "y": 432,
+     "w": 105,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Restore",
+     "note": null,
+     "x": 1109,
+     "y": 478,
+     "w": 71,
+     "h": 40
+    }
+   ],
+   "bytes": 355041
+  },
+  "ipad-panel-review.png": {
+   "title": "Review one illustration",
+   "alt": "The Review area for the practice panel: decision, note, Record review and Copy generation brief.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Review decision",
+     "note": null,
+     "x": 839,
+     "y": 408,
+     "w": 126,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Record review",
+     "note": null,
+     "x": 839,
+     "y": 454,
+     "w": 115,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Copy generation brief",
+     "note": null,
+     "x": 839,
+     "y": 559,
+     "w": 160,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what a panel review records",
+     "x": 917,
+     "y": 349,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 270063
+  },
+  "ipad-planning-assignment.png": {
+   "title": "Prepare the planning prompt",
+   "alt": "The T03-species-turnaround assignment after Start concept plan: the planning text with Copy and Save as Markdown.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Start concept plan",
+     "note": null,
+     "x": 31,
+     "y": 182,
+     "w": 137,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "?",
+     "note": "explains what this button does and does not do",
+     "x": 403,
+     "y": 189,
+     "w": 26,
+     "h": 26
+    },
+    {
+     "n": 3,
+     "label": "Copy",
+     "note": null,
+     "x": 31,
+     "y": 664,
+     "w": 63,
+     "h": 40
+    }
+   ],
+   "bytes": 142222
+  },
+  "ipad-portrait-inspector.png": {
+   "title": "iPad in portrait",
+   "alt": "In portrait the workspace tabs move to the bottom and the tool opens as a sheet over the canvas.",
+   "viewport": "834 × 1194",
+   "width": 834,
+   "height": 1194,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Studio",
+     "note": null,
+     "x": 170,
+     "y": 1141,
+     "w": 164,
+     "h": 53
+    },
+    {
+     "n": 2,
+     "label": "Done",
+     "note": null,
+     "x": 757,
+     "y": 568,
+     "w": 63,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Help",
+     "note": null,
+     "x": 742,
+     "y": 8,
+     "w": 80,
+     "h": 36
+    }
+   ],
+   "bytes": 158900
+  },
+  "ipad-production-package.png": {
+   "title": "Save a production package",
+   "alt": "Export and save after Production package (ZIP): the notice says the package is ready, how many files it holds and that readiness is incomplete. On a real iPhone or iPad a Save or share row follows; this simulated view cannot show it.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Production package (ZIP)",
+     "note": null,
+     "x": 839,
+     "y": 407,
+     "w": 183,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Package ready",
+     "note": "files, size and readiness",
+     "x": 451,
+     "y": 777,
+     "w": 291,
+     "h": 39
+    }
+   ],
+   "bytes": 498164
+  },
+  "ipad-projects.png": {
+   "title": "Start a sheet",
+   "alt": "Projects shows template shelves under Start a sheet, each with a New sheet button.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Projects",
+     "note": null,
+     "x": 611,
+     "y": 6,
+     "w": 99,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "New sheet",
+     "note": null,
+     "x": 195,
+     "y": 353,
+     "w": 92,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Help",
+     "note": null,
+     "x": 1098,
+     "y": 7,
+     "w": 84,
+     "h": 38
+    }
+   ],
+   "bytes": 530139
+  },
+  "ipad-readiness.png": {
+   "title": "Resolve blockers",
+   "alt": "Handoff opens on the readiness card: the practice sheet is Incomplete and names what is missing.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Handoff",
+     "note": null,
+     "x": 1087,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 2,
+     "label": "Incomplete",
+     "note": null,
+     "x": 852,
+     "y": 138,
+     "w": 315,
+     "h": 26
+    },
+    {
+     "n": 3,
+     "label": "?",
+     "note": "what each readiness state means",
+     "x": 944,
+     "y": 138,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 304750
+  },
+  "ipad-repository-pilot.png": {
+   "title": "Inspect a composed sheet",
+   "alt": "Page one of the T01 Cloudblossom pilot at Fit to screen: views, seasons, details and labels.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Page 1",
+     "note": null,
+     "x": 666,
+     "y": 787,
+     "w": 71,
+     "h": 38
+    },
+    {
+     "n": 2,
+     "label": "Fit to screen",
+     "note": null,
+     "x": 57,
+     "y": 787,
+     "w": 79,
+     "h": 38
+    }
+   ],
+   "bytes": 499209
+  },
+  "ipad-resume.png": {
+   "title": "Continue the last draft",
+   "alt": "Continue where you left off shows the practice draft and its local save time.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Continue",
+     "note": null,
+     "x": 1076,
+     "y": 91,
+     "w": 87,
+     "h": 40
+    }
+   ],
+   "bytes": 533795
+  },
+  "ipad-sheet-canvas.png": {
+   "title": "Orient yourself on the sheet",
+   "alt": "A blank practice sheet with its canvas, page buttons, zoom controls and the seven editing tools.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Sheet name",
+     "note": "the draft you are editing",
+     "x": 14,
+     "y": 62,
+     "w": 658,
+     "h": 25
+    },
+    {
+     "n": 2,
+     "label": "Artwork",
+     "note": null,
+     "x": 829,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 3,
+     "label": "Generate",
+     "note": null,
+     "x": 1138,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 4,
+     "label": "Fit to screen",
+     "note": null,
+     "x": 57,
+     "y": 787,
+     "w": 79,
+     "h": 38
+    },
+    {
+     "n": 5,
+     "label": "Export and save",
+     "note": null,
+     "x": 768,
+     "y": 64,
+     "w": 42,
+     "h": 40
+    }
+   ],
+   "bytes": 270802
+  },
+  "ipad-split-plate.png": {
+   "title": "Divide a plate into panels",
+   "alt": "Split into panels: rows, columns, edge trim and gutter define crops of the original, previewed before saving or placing.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Rows",
+     "note": null,
+     "x": 879,
+     "y": 524,
+     "w": 60,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Columns",
+     "note": null,
+     "x": 1005,
+     "y": 524,
+     "w": 60,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Place in order from the three quarter panel",
+     "note": null,
+     "x": 842,
+     "y": 706,
+     "w": 282,
+     "h": 40
+    }
+   ],
+   "bytes": 163036
+  },
+  "ipad-sunburst-confirm.png": {
+   "title": "Confirm a paid request",
+   "alt": "The confirmation before any Sunburst request: the most it can cost, the budget left afterwards, Spend up to and Cancel.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": "simulated Sunburst server: no request sent, nothing spent",
+   "marks": [
+    {
+     "n": 1,
+     "label": "Spend up to $0.64",
+     "note": null,
+     "x": 722,
+     "y": 535,
+     "w": 138,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Cancel",
+     "note": null,
+     "x": 644,
+     "y": 535,
+     "w": 71,
+     "h": 40
+    }
+   ],
+   "bytes": 327905
+  },
+  "ipad-sunburst-estimate.png": {
+   "title": "Sunburst settings and estimate",
+   "alt": "The Sunburst section: Quality and Complexity on High, the size, the estimate and what is left of the $2.00 Studio budget.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": "simulated Sunburst server: no request sent, nothing spent",
+   "marks": [
+    {
+     "n": 1,
+     "label": "Quality",
+     "note": null,
+     "x": 921,
+     "y": 293,
+     "w": 109,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Estimate",
+     "note": null,
+     "x": 852,
+     "y": 482,
+     "w": 315,
+     "h": 22
+    },
+    {
+     "n": 3,
+     "label": "Generate with Sunburst",
+     "note": null,
+     "x": 839,
+     "y": 647,
+     "w": 172,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what Sunburst spends and when",
+     "x": 1060,
+     "y": 261,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 499187
+  },
+  "ipad-swatch.png": {
+   "title": "Change a color",
+   "alt": "A selected swatch with Name, Hex, the color picker and Value from.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Hex",
+     "note": null,
+     "x": 921,
+     "y": 249,
+     "w": 110,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Color picker",
+     "note": null,
+     "x": 1039,
+     "y": 255,
+     "w": 50,
+     "h": 27
+    }
+   ],
+   "bytes": 238910
+  },
+  "ipad-text.png": {
+   "title": "Edit a label",
+   "alt": "The Text editor with a selected text slot, its field and the wrapping rule.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Text",
+     "note": null,
+     "x": 881,
+     "y": 56,
+     "w": 52,
+     "h": 54
+    },
+    {
+     "n": 2,
+     "label": "Text field",
+     "note": null,
+     "x": 839,
+     "y": 152,
+     "w": 341,
+     "h": 84
+    }
+   ],
+   "bytes": 234732
+  },
+  "iphone-approved-plan.png": {
+   "title": "Read an approved plan",
+   "alt": "The T01 r01 plan: its approval status and date, the required panels and the generation brief.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "plan-approved · 2026-12-10; founder explicitly approved generation",
+     "note": null,
+     "x": 13,
+     "y": 138,
+     "w": 364,
+     "h": 48
+    },
+    {
+     "n": 2,
+     "label": "?",
+     "note": "what plan approval does and does not allow",
+     "x": 19,
+     "y": 194,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 69134
+  },
+  "iphone-artwork-library.png": {
+   "title": "Inspect a registered image",
+   "alt": "The T01 library detail with its original, recorded status and Use whole image in the chosen panel.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Choosing artwork for…",
+     "note": null,
+     "x": 16,
+     "y": 82,
+     "w": 358,
+     "h": 76
+    },
+    {
+     "n": 2,
+     "label": "Use whole image in the three quarter panel",
+     "note": null,
+     "x": 13,
+     "y": 347,
+     "w": 282,
+     "h": 40
+    }
+   ],
+   "bytes": 188540
+  },
+  "iphone-artwork-tools.png": {
+   "title": "Import and position an image",
+   "alt": "The selected front panel holds the striped TEST FIXTURE; Artwork offers Import image, Choose from library, Crop… and Scale.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Import image",
+     "note": null,
+     "x": 14,
+     "y": 325,
+     "w": 111,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Choose from library",
+     "note": null,
+     "x": 133,
+     "y": 325,
+     "w": 150,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Crop…",
+     "note": null,
+     "x": 14,
+     "y": 431,
+     "w": 72,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what importing does to the original",
+     "x": 297,
+     "y": 332,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 64672
+  },
+  "iphone-assignments.png": {
+   "title": "Where to resume",
+   "alt": "Assets Overview: Where to resume offers Most actionable now and Next new sheet to plan, each with Open.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Overview",
+     "note": null,
+     "x": 16,
+     "y": 72,
+     "w": 91,
+     "h": 38
+    },
+    {
+     "n": 2,
+     "label": "Open",
+     "note": null,
+     "x": 31,
+     "y": 323,
+     "w": 64,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Open",
+     "note": null,
+     "x": 31,
+     "y": 516,
+     "w": 64,
+     "h": 40
+    }
+   ],
+   "bytes": 54505
+  },
+  "iphone-backup.png": {
+   "title": "Move work between devices",
+   "alt": "Projects, Backup and recovery: Back up all drafts, Restore a backup and Open a project file.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Back up all drafts",
+     "note": null,
+     "x": 29,
+     "y": 339,
+     "w": 133,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Restore a backup",
+     "note": null,
+     "x": 170,
+     "y": 339,
+     "w": 132,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Open a project file",
+     "note": null,
+     "x": 29,
+     "y": 387,
+     "w": 139,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "what a backup holds",
+     "x": 226,
+     "y": 230,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 56884
+  },
+  "iphone-batch-result.png": {
+   "title": "Read the batch result",
+   "alt": "The finished Place crops in order dialog: each placement, then the summary of filled, skipped and left-over panels.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Summary",
+     "note": null,
+     "x": 29,
+     "y": 395,
+     "w": 332,
+     "h": 42
+    },
+    {
+     "n": 2,
+     "label": "Close",
+     "note": null,
+     "x": 298,
+     "y": 449,
+     "w": 63,
+     "h": 40
+    }
+   ],
+   "bytes": 48779
+  },
+  "iphone-create-from-plan.png": {
+   "title": "Create a sheet from the plan",
+   "alt": "The bottom of the plan detail with New sheet for this plan.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "New sheet for this plan",
+     "note": null,
+     "x": 13,
+     "y": 547,
+     "w": 167,
+     "h": 40
+    }
+   ],
+   "bytes": 112008
+  },
+  "iphone-crop.png": {
+   "title": "Frame a crop",
+   "alt": "The crop frame over the TEST FIXTURE, with corner handles, panel shape, Whole image, Cancel and Apply.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Corner handle",
+     "note": "drag to resize",
+     "x": 347,
+     "y": 470,
+     "w": 30,
+     "h": 30
+    },
+    {
+     "n": 2,
+     "label": "Whole image",
+     "note": null,
+     "x": 190,
+     "y": 10,
+     "w": 107,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Apply",
+     "note": null,
+     "x": 14,
+     "y": 58,
+     "w": 67,
+     "h": 40
+    }
+   ],
+   "bytes": 63940
+  },
+  "iphone-export.png": {
+   "title": "Choose an output",
+   "alt": "Export and save groups sheet formats, PDF page choices, production exports and the project file.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Export and save",
+     "note": null,
+     "x": 340,
+     "y": 60,
+     "w": 42,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "PDF, all pages",
+     "note": null,
+     "x": 138,
+     "y": 300,
+     "w": 113,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Production package (ZIP)",
+     "note": null,
+     "x": 14,
+     "y": 456,
+     "w": 183,
+     "h": 40
+    },
+    {
+     "n": 4,
+     "label": "?",
+     "note": "which file is for what",
+     "x": 141,
+     "y": 424,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 76829
+  },
+  "iphone-generate-package.png": {
+   "title": "Make a generation package",
+   "alt": "Generate on the T01 pilot: New artwork for The whole sheet, the plan’s references in order, and what goes into the prompt.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Generate",
+     "note": null,
+     "x": 331,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 2,
+     "label": "Image 1",
+     "note": null,
+     "x": 14,
+     "y": 412,
+     "w": 362,
+     "h": 88
+    }
+   ],
+   "bytes": 88336
+  },
+  "iphone-generated-artwork.png": {
+   "title": "Bring artwork back",
+   "alt": "Generated and imported artwork: the imported TEST FIXTURE with Place in selected panel, Save, Record and Remove.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Place in selected panel",
+     "note": null,
+     "x": 129,
+     "y": 417,
+     "w": 160,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Record",
+     "note": null,
+     "x": 129,
+     "y": 465,
+     "w": 73,
+     "h": 40
+    }
+   ],
+   "bytes": 78128
+  },
+  "iphone-group-briefs.png": {
+   "title": "Copy coordinated briefs",
+   "alt": "Handoff, Briefs for groups of panels: one button per section and Every panel still without art.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Every panel still without art",
+     "note": null,
+     "x": 14,
+     "y": 377,
+     "w": 194,
+     "h": 40
+    }
+   ],
+   "bytes": 68344
+  },
+  "iphone-help-tip.png": {
+   "title": "A note beside a control",
+   "alt": "Tapping the ? beside the readiness card opens a short note: what it means, what to do next, and Show me the steps.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Production readiness",
+     "note": null,
+     "x": 14,
+     "y": 328,
+     "w": 362,
+     "h": 23
+    },
+    {
+     "n": 2,
+     "label": "Show me the steps",
+     "note": null,
+     "x": 14,
+     "y": 542,
+     "w": 149,
+     "h": 44
+    },
+    {
+     "n": 3,
+     "label": "Got it",
+     "note": null,
+     "x": 171,
+     "y": 542,
+     "w": 69,
+     "h": 44
+    }
+   ],
+   "bytes": 75594
+  },
+  "iphone-help-walk.png": {
+   "title": "The guided path",
+   "alt": "Help’s Make a concept sheet, start to finish: nine stages, the finished ones ticked and the current stage open.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Finished stage",
+     "note": null,
+     "x": 14,
+     "y": 190,
+     "w": 36,
+     "h": 36
+    },
+    {
+     "n": 2,
+     "label": "Open this stage",
+     "note": null,
+     "x": 77,
+     "y": 557,
+     "w": 127,
+     "h": 44
+    }
+   ],
+   "bytes": 57660
+  },
+  "iphone-help.png": {
+   "title": "Help",
+   "alt": "Help opens over the Studio with three choices: start something new, continue working, or stuck.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "I want to start something new",
+     "note": null,
+     "x": 14,
+     "y": 176,
+     "w": 362,
+     "h": 111
+    },
+    {
+     "n": 2,
+     "label": "I want to continue working",
+     "note": null,
+     "x": 14,
+     "y": 299,
+     "w": 362,
+     "h": 86
+    },
+    {
+     "n": 3,
+     "label": "I’m stuck or I’ve forgotten what to do",
+     "note": null,
+     "x": 14,
+     "y": 398,
+     "w": 362,
+     "h": 86
+    },
+    {
+     "n": 4,
+     "label": "Search Help",
+     "note": null,
+     "x": 14,
+     "y": 72,
+     "w": 280,
+     "h": 40
+    },
+    {
+     "n": 5,
+     "label": "Close",
+     "note": null,
+     "x": 311,
+     "y": 10,
+     "w": 65,
+     "h": 44
+    }
+   ],
+   "bytes": 47629
+  },
+  "iphone-layer-list.png": {
+   "title": "Find a slot by name",
+   "alt": "Layers with visibility checkboxes and the searchable list of slots on this page.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Layers",
+     "note": null,
+     "x": 113,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 2,
+     "label": "Filter slots",
+     "note": null,
+     "x": 14,
+     "y": 378,
+     "w": 362,
+     "h": 40
+    }
+   ],
+   "bytes": 54234
+  },
+  "iphone-layout.png": {
+   "title": "Adjust the template",
+   "alt": "The Layout tool with Show layout guides, optional sections, panel counts and row heights.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Layout",
+     "note": null,
+     "x": 168,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 2,
+     "label": "Show layout guides",
+     "note": null,
+     "x": 14,
+     "y": 301,
+     "w": 362,
+     "h": 26
+    }
+   ],
+   "bytes": 56207
+  },
+  "iphone-named-revision.png": {
+   "title": "Save a checkpoint",
+   "alt": "Sheet shows the saved Practice checkpoint with Restore beside it.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Name this revision",
+     "note": null,
+     "x": 14,
+     "y": 354,
+     "w": 249,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Save revision",
+     "note": null,
+     "x": 271,
+     "y": 354,
+     "w": 105,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Restore",
+     "note": null,
+     "x": 305,
+     "y": 400,
+     "w": 71,
+     "h": 40
+    }
+   ],
+   "bytes": 74781
+  },
+  "iphone-panel-review.png": {
+   "title": "Review one illustration",
+   "alt": "The Review area for the practice panel: decision, note, Record review and Copy generation brief.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Review decision",
+     "note": null,
+     "x": 14,
+     "y": 332,
+     "w": 126,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Record review",
+     "note": null,
+     "x": 14,
+     "y": 378,
+     "w": 115,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Copy generation brief",
+     "note": null,
+     "x": 14,
+     "y": 483,
+     "w": 160,
+     "h": 40
+    }
+   ],
+   "bytes": 63133
+  },
+  "iphone-planning-assignment.png": {
+   "title": "Prepare the planning prompt",
+   "alt": "The T03-species-turnaround assignment after Start concept plan: the planning text with Copy and Save as Markdown.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "?",
+     "note": "explains what this button does and does not do",
+     "x": 258,
+     "y": 119,
+     "w": 26,
+     "h": 26
+    },
+    {
+     "n": 2,
+     "label": "Copy",
+     "note": null,
+     "x": 31,
+     "y": 554,
+     "w": 63,
+     "h": 40
+    }
+   ],
+   "bytes": 63045
+  },
+  "iphone-production-package.png": {
+   "title": "Save a production package",
+   "alt": "Export and save after Production package (ZIP): the notice says the package is ready, how many files it holds and that readiness is incomplete. On a real iPhone or iPad a Save or share row follows; this simulated view cannot show it.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Production package (ZIP)",
+     "note": null,
+     "x": 14,
+     "y": 378,
+     "w": 183,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Package ready",
+     "note": "files, size and readiness",
+     "x": 98,
+     "y": 532,
+     "w": 195,
+     "h": 60
+    }
+   ],
+   "bytes": 77073
+  },
+  "iphone-projects.png": {
+   "title": "Start a sheet",
+   "alt": "Projects shows template shelves under Start a sheet, each with a New sheet button.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Projects",
+     "note": null,
+     "x": 6,
+     "y": 611,
+     "w": 76,
+     "h": 53
+    },
+    {
+     "n": 2,
+     "label": "New sheet",
+     "note": null,
+     "x": 281,
+     "y": 171,
+     "w": 84,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Help",
+     "note": null,
+     "x": 298,
+     "y": 8,
+     "w": 80,
+     "h": 36
+    }
+   ],
+   "bytes": 81884
+  },
+  "iphone-readiness.png": {
+   "title": "Resolve blockers",
+   "alt": "Handoff opens on the readiness card: the practice sheet is Incomplete and names what is missing.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Handoff",
+     "note": null,
+     "x": 277,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 2,
+     "label": "Incomplete",
+     "note": null,
+     "x": 27,
+     "y": 314,
+     "w": 336,
+     "h": 26
+    },
+    {
+     "n": 3,
+     "label": "?",
+     "note": "what each readiness state means",
+     "x": 119,
+     "y": 314,
+     "w": 26,
+     "h": 26
+    }
+   ],
+   "bytes": 72626
+  },
+  "iphone-repository-pilot.png": {
+   "title": "Inspect a composed sheet",
+   "alt": "Page one of the T01 Cloudblossom pilot at Fit to screen: views, seasons, details and labels.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Page 1",
+     "note": null,
+     "x": 254,
+     "y": 504,
+     "w": 63,
+     "h": 38
+    },
+    {
+     "n": 2,
+     "label": "Fit to screen",
+     "note": null,
+     "x": 51,
+     "y": 504,
+     "w": 66,
+     "h": 38
+    }
+   ],
+   "bytes": 155847
+  },
+  "iphone-resume.png": {
+   "title": "Continue the last draft",
+   "alt": "Continue where you left off shows the practice draft and its local save time.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Continue",
+     "note": null,
+     "x": 272,
+     "y": 101,
+     "w": 87,
+     "h": 40
+    }
+   ],
+   "bytes": 86329
+  },
+  "iphone-sheet-canvas.png": {
+   "title": "Orient yourself on the sheet",
+   "alt": "A blank practice sheet with its canvas, page buttons, zoom controls and the seven editing tools.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Sheet name",
+     "note": "the draft you are editing",
+     "x": 12,
+     "y": 60,
+     "w": 232,
+     "h": 22
+    },
+    {
+     "n": 2,
+     "label": "Artwork",
+     "note": null,
+     "x": 4,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 3,
+     "label": "Generate",
+     "note": null,
+     "x": 331,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 4,
+     "label": "Fit to screen",
+     "note": null,
+     "x": 51,
+     "y": 504,
+     "w": 66,
+     "h": 38
+    },
+    {
+     "n": 5,
+     "label": "Export and save",
+     "note": null,
+     "x": 340,
+     "y": 60,
+     "w": 42,
+     "h": 40
+    }
+   ],
+   "bytes": 85207
+  },
+  "iphone-split-plate.png": {
+   "title": "Divide a plate into panels",
+   "alt": "Split into panels: rows, columns, edge trim and gutter define crops of the original, previewed before saving or placing.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Rows",
+     "note": null,
+     "x": 61,
+     "y": 348,
+     "w": 60,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Columns",
+     "note": null,
+     "x": 187,
+     "y": 348,
+     "w": 60,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Place in order from the three quarter panel",
+     "note": null,
+     "x": 24,
+     "y": 530,
+     "w": 282,
+     "h": 40
+    }
+   ],
+   "bytes": 52721
+  },
+  "iphone-sunburst-confirm.png": {
+   "title": "Confirm a paid request",
+   "alt": "The confirmation before any Sunburst request: the most it can cost, the budget left afterwards, Spend up to and Cancel.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": "simulated Sunburst server: no request sent, nothing spent",
+   "marks": [
+    {
+     "n": 1,
+     "label": "Spend up to $0.64",
+     "note": null,
+     "x": 223,
+     "y": 460,
+     "w": 138,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Cancel",
+     "note": null,
+     "x": 145,
+     "y": 460,
+     "w": 71,
+     "h": 40
+    }
+   ],
+   "bytes": 70256
+  },
+  "iphone-sunburst-estimate.png": {
+   "title": "Sunburst settings and estimate",
+   "alt": "The Sunburst section: Quality and Complexity on High, the size, the estimate and what is left of the $2.00 Studio budget.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": "simulated Sunburst server: no request sent, nothing spent",
+   "marks": [
+    {
+     "n": 1,
+     "label": "Quality",
+     "note": null,
+     "x": 96,
+     "y": 287,
+     "w": 109,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Estimate",
+     "note": null,
+     "x": 27,
+     "y": 476,
+     "w": 336,
+     "h": 22
+    }
+   ],
+   "bytes": 73447
+  },
+  "iphone-swatch.png": {
+   "title": "Change a color",
+   "alt": "A selected swatch with Name, Hex, the color picker and Value from.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Hex",
+     "note": null,
+     "x": 96,
+     "y": 377,
+     "w": 110,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Color picker",
+     "note": null,
+     "x": 214,
+     "y": 384,
+     "w": 50,
+     "h": 27
+    }
+   ],
+   "bytes": 55300
+  },
+  "iphone-text.png": {
+   "title": "Edit a label",
+   "alt": "The Text editor with a selected text slot, its field and the wrapping rule.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Text",
+     "note": null,
+     "x": 59,
+     "y": 552,
+     "w": 55,
+     "h": 52
+    },
+    {
+     "n": 2,
+     "label": "Text field",
+     "note": null,
+     "x": 14,
+     "y": 328,
+     "w": 362,
+     "h": 84
+    }
+   ],
+   "bytes": 58085
+  }
+ },
+ "note": "Written by guide/tools/capture-screenshots.mjs. Marker boxes are CSS pixels in the viewport; images are captured at `scale` output pixels per CSS pixel.",
+ "capturedAt": "2026-12-10T20:45:04.345Z",
+ "chromium": "158.0.8127.88",
+ "scale": 2
+}

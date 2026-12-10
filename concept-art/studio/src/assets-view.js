@@ -4,6 +4,7 @@
 // record that exists for one identity. Read-only over the register: actions here open, copy or prepare; they
 // never write the register, a plan or an approval.
 import * as R from './register.js';
+import { helpTip } from './help.js';
 
 const RECENT_KEY = 'wsh-studio-recent-assets';
 const PAGE = 60;
@@ -259,13 +260,13 @@ export function createAssetsView(ctx) {
     return `<details class="ablock" ${open || ui.prompt?.id === s.id ? 'open' : ''} id="asg-${esc(s.id)}">
       <summary><span class="t"><b>${esc(s.id)}</b> <span class="muted">${esc(a.approach)} · ${esc(a.requirement)}</span></span>${stagePill(s.stage)}</summary>
       <div class="next ${s.next.who}"><span class="muted">${s.next.who === 'founder' ? 'Next step, yours' : 'Next step, an agent\'s'}</span><div>${esc(s.next.text)}</div></div>
-      ${s.hold ? `<p class="holdnote">${esc(s.hold.summary)} <a href="${href(s.hold.source.path)}" target="_blank" rel="noopener">Source</a></p>` : ''}
+      ${s.hold ? `<p class="holdnote">${esc(s.hold.summary)} <a href="${href(s.hold.source.path)}" target="_blank" rel="noopener">Source</a>${helpTip('holds')}</p>` : ''}
       <div class="kv">
         <div><span>Register status</span>${esc(a.status)} <span class="muted">(planning pointer, not approval)</span></div>
         ${a.subjects.length > 1 ? `<div><span>Subjects</span>${a.subjects.map((x) => `${assetLink(x)} ${esc(name(x))}`).join(', ')}</div>` : ''}
         ${a.collectionId ? `<div><span>Collection</span><button class="lnk" data-collection="${esc(a.collectionId)}">${esc(data.ix.collections.get(a.collectionId)?.name ?? a.collectionId)}</button></div>` : ''}
         ${a.note ? `<div><span>Note</span>${esc(a.note)}</div>` : ''}
-        ${s.blockedBy.length ? `<div><span>Waits for</span>${s.blockedBy.map((b) => `<button class="lnk" data-assignment="${esc(b)}">${esc(b)}</button>`).join(', ')}</div>` : ''}
+        ${s.blockedBy.length ? `<div><span>Waits for</span>${s.blockedBy.map((b) => `<button class="lnk" data-assignment="${esc(b)}">${esc(b)}</button>`).join(', ')}${helpTip('prerequisites')}</div>` : ''}
         <div><span>Template</span>${layout ? `${esc(layout.title)} <span class="muted">(${esc(layout.reason)})</span>` : '<span class="warn">no Studio layout family for this category yet</span>'}</div>
       </div>
       <h4>Plans and approvals</h4>${plans ? `<ul>${plans}</ul>` : '<p class="muted">No plan saved in the Concept Engine.</p>'}
@@ -274,7 +275,7 @@ export function createAssetsView(ctx) {
       <div class="row">
         <button data-plan-prompt="${esc(s.id)}" ${s.hold ? 'title="Held: shows the hold instead"' : ''}>Start concept plan</button>
         ${approved && !s.hold && layout ? `<button data-new-for-plan="${esc(s.plan.id)}">New Studio sheet from ${esc(s.plan.id)}</button>` : ''}
-        ${!approved && !s.hold && !s.blockedBy.length && layout ? `<button class="ghost" data-new-for-assignment="${esc(s.id)}" title="Layout exploration only: briefs stay gated until an approved plan is linked">Blank sheet for this assignment</button>` : ''}
+        ${!approved && !s.hold && !s.blockedBy.length && layout ? `<button class="ghost" data-new-for-assignment="${esc(s.id)}" title="Layout exploration only: briefs stay gated until an approved plan is linked">Blank sheet for this assignment</button>` : ''}${helpTip('start-concept-plan')}
       </div>
       ${ui.prompt?.id === s.id ? promptBox(ui.prompt) : ''}
     </details>`;

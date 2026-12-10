@@ -1,12 +1,14 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
-// index and the artwork you have opened can reopen offline. Nothing under api/ is cached. The shell is cached on install.
-const CACHE = 'wsh-studio-v9';
+// index, the artwork you have opened and the built-in Help can reopen offline. Nothing under api/ is cached. The shell is cached on install.
+const CACHE = 'wsh-studio-v10';
+// Built-in Help (G4): the guide's words are part of the shell, so they are always offline. Its screenshots and
+// PDFs are kept once opened, or all at once from Help → Downloads and offline.
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
   'src/app.js', 'src/studio.css', 'src/catalog.js', 'src/compose.js', 'src/fonts.js', 'src/layout.js', 'src/model.js', 'src/placeholders.js', 'src/store.js',
-  'src/production.js', 'src/pdf.js', 'src/zip.js', 'src/register.js', 'src/assets-view.js', 'src/batch.js', 'src/batch-ui.js', 'src/library-view.js', 'src/generation.js', 'src/generate-view.js', 'src/sunburst-cost.js', 'src/holds.js', 'fonts/pdf/metrics.json', 'fonts/pdf/cormorant-garamond-latin-700-normal.ttf',
+  'src/production.js', 'src/pdf.js', 'src/zip.js', 'src/register.js', 'src/assets-view.js', 'src/batch.js', 'src/batch-ui.js', 'src/library-view.js', 'src/generation.js', 'src/generate-view.js', 'src/sunburst-cost.js', 'src/holds.js', 'src/help.js', 'src/help.css', 'src/guide-parse.js', 'fonts/eb-garamond-latin-700-normal.woff2', 'fonts/pdf/metrics.json', 'fonts/pdf/cormorant-garamond-latin-700-normal.ttf',
   'fonts/pdf/eb-garamond-latin-500-normal.ttf', 'fonts/pdf/eb-garamond-latin-400-italic.ttf',
   'design-system/tokens.json', 'library/index.json', 'library/production.json',
   'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/botanical-study.layout.json',
@@ -16,6 +18,8 @@ const SHELL = [
   'templates/effect-sequence.layout.json', 'templates/wordmark-identity.layout.json', 'templates/layered-graphic.layout.json',
   'templates/interface-states.layout.json', 'templates/collection-lineup.layout.json', 'templates/system-study.layout.json',
   'templates/tree-species-v1.json',
+  'guide/founders-guide.md', 'guide/quick-reference.md', 'guide/contextual-help.md', 'guide/technical-reference.md', 'guide/workflow-reference.md',
+  'guide/troubleshooting-reference.md', 'guide/screenshot-index.md', 'guide/edition.json', 'guide/screenshots/annotations.json',
 ];
 self.SHELL = SHELL;
 

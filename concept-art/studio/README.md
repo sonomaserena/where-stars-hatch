@@ -587,14 +587,35 @@ Both files run in the deploy workflow. OpenAI is mocked in every test.
 - If the page closes while Sunburst works, the Worker keeps going only for the platform's grace period. Past that, the request is counted at the estimate and *Check for a result* may find nothing.
 - Reconciling against OpenAI's own usage records is manual, because the Costs API needs an admin key the Studio does not have.
 
+## G4: built-in Help and the Founder's Guide
+
+Founder assignment G4, December 10, 2026 ([D-037](../../design/decisions.md#d-037--concept-art-studio-g4-built-in-help-and-the-single-source-founders-guide)). G1 (`8fa99b7`) and G2 with the preliminary G3 guide (`4fd9709`) were accepted. G4 brings the guide up to date with M5 and puts it inside the Studio.
+
+- **Guide.** [founders-guide.md](guide/founders-guide.md) is the single source, second edition. It now covers Generate, Sunburst, the released hold and a start-to-finish path. The [quick reference](guide/quick-reference.md) and the technical, workflow and troubleshooting references were updated where M5 changed a control. [contextual-help.md](guide/contextual-help.md) holds the short notes beside controls.
+- **Help.** `src/help.js` and `src/help.css`: a **Help** button in the top bar of every workspace, plus the `?` key, opens a drawer (full screen below 900 px). It offers three ways in, Quick help, walkthroughs, the detailed references, search, Go there links, screenshots with numbered markers and Downloads. Closing it returns to the same sheet. `src/guide-parse.js` reads the Markdown for Help and the PDF builder alike.
+- **Notes beside controls.** A small `?` sits at the plan status, plan buttons, holds, prerequisites, import, crop, batch fill, batch packaging, review, readiness, Generate's gate, Sunburst, export, the project file and backup. Faded buttons with a `data-why` explain themselves when tapped.
+- **Pictures.** [capture-screenshots.mjs](guide/tools/capture-screenshots.mjs) re-captures all 63 screenshots (31 iPad and iPhone pairs, one iPad portrait) at 2×, writes [annotations.json](guide/screenshots/annotations.json) and the [screenshot index](guide/screenshot-index.md), and compresses to 256 colours. Sunburst calls are answered locally.
+- **PDFs.** [build-pdfs.mjs](guide/tools/build-pdfs.mjs) writes [founders-guide.pdf](guide/downloads/founders-guide.pdf), an illustrated, tagged, bookmarked Letter PDF with clickable contents, and the one-page [quick-reference.pdf](guide/downloads/quick-reference.pdf). It records both, with the hashes of their sources, in [edition.json](guide/edition.json).
+- **Offline.** The guide's text, Help and the edition record are in the shell (cache `wsh-studio-v10`). **Help → Downloads and offline → Keep Help available offline** saves the screenshots and PDFs too.
+- **Maintenance.** [Keeping the guide current](guide/MAINTAINING.md).
+
+Unchanged: M1–M5 behaviour, the Worker, Access, the deployment workflow, storage formats and every hold and approval. One existing control was made legible: the Library's **Cancel** button while choosing artwork for a panel had near-invisible text.
+
+### G4 test record
+
+- `node --test test/*.test.mjs`: 212 tests. New: `test/guide.test.mjs` (single-source consistency: task shape, links, notes, Go there targets, screenshots and markers, PDF currency, offline shell) and `test/help.test.mjs` (Chromium at 1280 × 800, iPad 1194 × 834 and iPhone 13: faded-tab reason, open and close keep the sheet byte-identical, the three ways in, search, every task page, Go there, the guided path, every Help page, both PDFs served, offline status, markers and simulated-device captions, `?` notes, the `?` key).
+- `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
+- Simulated viewports in local Chromium only. The founder's own iPad and iPhone are the acceptance devices.
+
 ## Continuation record
 
-- **Last completed checkpoint:** M5, built and deployed. Revision: the commit that adds this section on main.
+- **Last completed checkpoint:** G4, built-in Help and the second edition of the Founder's Guide, on top of M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).
 - **Tests:**
   - `node --test test/*.test.mjs`
   - `node validate.mjs`
   - `node tools/build-library.mjs --check`
   - `node tools/build-site.mjs`
 - **Rule:** never send a real Sunburst request from an agent session.
-- **Next:** the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
+- **Guide:** change the Markdown in `guide/`, then follow [Keeping the guide current](guide/MAINTAINING.md). `test/guide.test.mjs` fails until the PDFs are rebuilt.
+- **Next:** founder acceptance of G4, then G5. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

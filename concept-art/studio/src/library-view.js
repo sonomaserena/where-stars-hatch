@@ -103,7 +103,7 @@ export function createLibraryView(ctx) {
   function useButton(label) {
     const st = ctx.state();
     const target = ctx.imageTarget();
-    return `<button data-lib-use ${target ? '' : 'disabled title="Open a sheet and select an image panel first"'} class="primary">${esc(label)} ${esc(panelName(target))}</button>`;
+    return `<button data-lib-use ${target ? '' : 'disabled title="Open a sheet and select an image panel first" data-why="Open a sheet and select the picture panel to fill first. Then come back here through Artwork → Choose from library."'} class="primary">${esc(label)} ${esc(panelName(target))}</button>`;
   }
 
   async function renderDetail(key) {
@@ -161,7 +161,7 @@ export function createLibraryView(ctx) {
         <div class="row wrap"><label>Rows <input type="number" id="sp-rows" min="1" max="12" value="${sp.rows}" style="width:60px"></label><label>Columns <input type="number" id="sp-cols" min="1" max="12" value="${sp.cols}" style="width:60px"></label>
           <label>Trim edges % <input type="number" id="sp-trim" min="0" max="25" step="0.5" value="${(sp.trim * 100).toFixed(1).replace(/\.0$/, '')}" style="width:64px"></label><label>Gutter px <input type="number" id="sp-gap" min="0" max="200" value="${sp.gap}" style="width:64px"></label></div>
         <p class="muted">${grid.length ? `${grid.length} cells of about ${grid[0].w} × ${grid[0].h} px.` : '<span class="warn">Cells too small; use fewer rows or columns.</span>'}</p>
-        <div class="row wrap"><button id="sp-save" ${grid.length ? '' : 'disabled'}>Save ${grid.length} crops to this device</button><button id="sp-place" ${grid.length && ctx.imageTarget() ? '' : 'disabled title="Open a sheet and select the first image panel to fill"'}>Place in order from ${esc(panelName(ctx.imageTarget()))}</button></div>
+        <div class="row wrap"><button id="sp-save" ${grid.length ? '' : 'disabled'}>Save ${grid.length} crops to this device</button><button id="sp-place" ${grid.length && ctx.imageTarget() ? '' : 'disabled title="Open a sheet and select the first image panel to fill" data-why="Open a sheet and select the first empty picture panel to fill, then come back to this plate."'}>Place in order from ${esc(panelName(ctx.imageTarget()))}</button></div>
       </details>
       ${crops.length ? `<h4>Crops from this image <span class="muted">(this device)</span></h4><div class="cropgrid">${crops.map((c) => `<button class="card crop" data-lib-crop="${esc(c.id)}">${cropPreview(c, 110)}<span>${esc(c.name.split(' · ').pop())}</span></button>`).join('')}</div>` : ''}`;
   }

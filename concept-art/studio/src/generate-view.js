@@ -5,6 +5,7 @@
 import { assemblePackage, referenceCandidates, artworkRecord, promptMarkdown, PROVIDERS } from './generation.js';
 import { QUALITY, COMPLEXITY, DEFAULTS, MODEL, estimate, sizeOptions, defaultSize, experimental, remaining, money, moneyLeft } from './sunburst-cost.js';
 import { panels } from './production.js';
+import { helpTip } from './help.js';
 import * as store from './store.js';
 
 const API = 'api/sunburst/';
@@ -280,6 +281,8 @@ export function createGenerateView(ctx) {
     const left = remaining(s.budgetUsd, s.spentUsd, s.reservedUsd, est.usd);
     const blocked = ui.pkg.blockers.length || ui.busy || !!s.inFlight || est.usd > left.usd;
     const p = pending();
+    const whyBlocked = () => ui.pkg.blockers.length ? '#generate-gate' : ui.busy || s.inFlight ? 'A Sunburst request is already running. It stays locked so nothing is sent twice; wait for it to finish.'
+      : 'Not enough Studio budget left for these settings. A lower Quality, smaller Size or fewer references cost less.';
     const elapsed = ui.busy ? Math.round((Date.now() - ui.started) / 1000) : 0;
     return `
       <div class="row"><label for="sb-quality">Quality</label><select id="sb-quality">${QUALITY.map((q) => `<option value="${q.value}" ${q.value === ui.quality ? 'selected' : ''}>${q.label}</option>`).join('')}</select>${hint('quality', QUALITY.find((q) => q.value === ui.quality).hint + ' Higher quality costs more.')}</div>
@@ -289,7 +292,7 @@ export function createGenerateView(ctx) {
       <div class="sb-estimate" aria-live="polite"><b>Up to ${money(est.usd)} each</b><span>prompt ${money(est.parts.text)} · ${imagesFor()} image${imagesFor() === 1 ? '' : 's'} in ${money(est.parts.references)} · picture out ${money(est.parts.output)}</span>
         <span>Studio budget ${money(s.budgetUsd)} · spent ${money(s.spentUsd)}${s.reservedUsd ? ` · running ${money(s.reservedUsd)}` : ''} · left ${moneyLeft(left.usd)}, about ${left.generations} more at these settings</span>
         <span class="muted">${est.basis === 'measured' ? 'Estimated from the usage of earlier Sunburst requests, with headroom.' : 'An upper estimate: no Sunburst request has been measured yet.'} This is the Studio's own budget, not an OpenAI account limit.</span></div>
-      <div class="row">${ui.mode === 'edit' ? `<button id="sb-edit" class="primary" ${blocked ? 'disabled' : ''}>Edit with Sunburst</button>` : `<button id="sb-generate" class="primary" ${blocked ? 'disabled' : ''}>Generate with Sunburst</button>`}</div>
+      <div class="row">${ui.mode === 'edit' ? `<button id="sb-edit" class="primary" ${blocked ? `disabled data-why="${esc(whyBlocked())}"` : ''}>Edit with Sunburst</button>` : `<button id="sb-generate" class="primary" ${blocked ? `disabled data-why="${esc(whyBlocked())}"` : ''}>Generate with Sunburst</button>`}</div>
       ${ui.busy ? `<p class="sb-status" role="status">${esc(ui.phase)}… ${elapsed}s. It can take a couple of minutes; keep this page open.</p>` : ''}
       ${!ui.busy && s.inFlight ? '<p class="sb-status" role="status">A Sunburst request is running from another page or device.</p>' : ''}
       ${est.usd > left.usd ? `<p class="warn">Not enough Studio budget left for these settings. A lower quality, smaller size or fewer reference images costs less.</p>` : ''}
@@ -323,7 +326,7 @@ export function createGenerateView(ctx) {
     const bases = editBases();
     const selected = ui.refs.filter((r) => r.selected).length;
     root.innerHTML = `
-      ${pkg.blockers.length ? `<ul class="checks">${pkg.blockers.map((b) => `<li class="warn">${esc(b.text)}</li>`).join('')}</ul>` : ''}
+      ${pkg.blockers.length ? `<ul class="checks">${pkg.blockers.map((b) => `<li class="warn">${esc(b.text)}</li>`).join('')}</ul><p class="muted">Why Generate waits ${helpTip('generate-gate')}</p>` : ''}
       ${pkg.warnings.length ? `<ul class="checks">${pkg.warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')}</ul>` : ''}
       <div class="seg" role="group" aria-label="What to make"><button data-mode="generate" class="${ui.mode === 'generate' ? 'sel' : ''}">New artwork</button><button data-mode="edit" class="${ui.mode === 'edit' ? 'sel' : ''}">Edit artwork</button></div>
       ${ui.mode === 'generate' ? `<div class="row"><label for="gen-target">For</label><select id="gen-target" style="flex:1">
@@ -352,7 +355,7 @@ export function createGenerateView(ctx) {
       <div class="row"><select id="gen-provider" aria-label="Made with">${Object.entries(PROVIDERS).filter(([k]) => k !== 'sunburst').map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select><input type="text" id="gen-model" placeholder="model (optional)" style="flex:1;min-width:90px"></div>
       <div class="row"><label class="filebtn">Import artwork<input type="file" id="gen-import" accept="image/png,image/jpeg,image/webp"></label></div>
 
-      <h3 class="ph">Sunburst <span class="muted">optional, paid</span></h3>
+      <h3 class="ph">Sunburst <span class="muted">optional, paid</span>${helpTip('sunburst-spend')}</h3>
       ${ui.error ? `<p class="warn" role="alert">${esc(ui.error)}</p>` : ''}
       ${sunburstHtml()}
 

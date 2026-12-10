@@ -202,3 +202,14 @@ Adopt the [shared founder directive](../AGENTS.md#founder-repository-governance)
 - **Turning it off.** Sunburst can be switched off for every device. Removing the key leaves everything else working.
 
 **Estimates.** The model's per-image token counts are not published. Estimates therefore start from the previous model's published High rate scaled by area, assume 2× and 3× for Extra High and Maximum, and add 25 % headroom. Once real usage is measured, the largest measured rate plus 15 % replaces each assumption. See the [Studio README](../concept-art/studio/README.md#m5-optional-sunburst-provider).
+
+## D-037 · Concept Art Studio G4: built-in Help and the single-source Founder's Guide
+
+**December 10, 2026. Founder assignment G4, with delegated implementation.** The Founder's Guide moves inside the Studio and stays one document.
+
+- **One source.** The Markdown guide in `concept-art/studio/guide/` is the only instructional text. Built-in Help, the contextual notes, the illustrated PDF and the one-page Quick Reference are all generated from it by one parser, so they cannot disagree. Tests fail when a note, a Go there link, a screenshot or a PDF falls out of step.
+- **Help, not a tutor.** Help opens from the top bar of every workspace and closes without touching the open sheet. It offers three ways in (start something new, continue working, stuck), quick help, guided walkthroughs and the detailed references, with search. A small **?** beside a control and a tap on a faded button say what it means and the next legitimate step. There are no mandatory walkthroughs, pop-ups on their own or chatbot.
+- **Repeatable pictures.** One script captures every screenshot in simulated iPad and iPhone viewports and records each marked control's live position and exact name. Sunburst pictures use a local stand-in: no request, no spend.
+- **Offline and private.** Help's words are part of the offline shell; pictures and PDFs are kept once opened or on request. No new service, dependency, cost or change to hosting or Access.
+
+See [Keeping the guide current](../concept-art/studio/guide/MAINTAINING.md) and the [Studio README](../concept-art/studio/README.md#g4-built-in-help-and-the-founders-guide).

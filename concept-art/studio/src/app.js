@@ -15,6 +15,7 @@ import { indexes, stateOf } from './register.js';
 import { createBatchUI } from './batch-ui.js';
 import { createLibraryView } from './library-view.js';
 import { createGenerateView } from './generate-view.js';
+import { createHelp, helpTip } from './help.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -290,14 +291,14 @@ function renderEditor() {
   if (slot.kind === 'image') {
     const opts = ['<option value="">(empty: show placeholder panel)</option>', ...Object.keys(state.project.sources).map((k) => `<option value="${esc(k)}" ${k === a.source ? 'selected' : ''}>${esc(k)}</option>`)].join('');
     html += `<div class="row"><label>Source</label><select id="ed-source" ${lock}>${opts}</select></div>
-      <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button></div>`;
+      <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button>${helpTip('import-artwork')}</div>`;
     const sectionCount = sectionImageSlots(state.template, state.project, { page: slot.page, section: slot.section }).length;
-    if (sectionCount > 1) html += `<details class="batchbox"><summary>Fill several panels</summary>
+    if (sectionCount > 1) html += `<details class="batchbox"><summary>Fill several panels ${helpTip('batch-fill')}</summary>
       <p class="muted">One image per empty panel in ${esc(slot.section)}, in sheet order from this one. Panels with art or locked are skipped and listed. One undo reverses it.</p>
       <div class="row"><label class="filebtn">Choose files<input type="file" id="ed-batch-files" accept="image/png,image/jpeg,image/webp" multiple></label><button id="ed-batch-plate">Split a plate from the Library</button></div></details>`;
     if (a.source) {
       const z = a.zoom ?? 1;
-      html += `<div class="row"><button id="ed-crop" class="primary" ${lock}>Crop…</button><button id="ed-reset" ${lock}>Reset position</button></div>
+      html += `<div class="row"><button id="ed-crop" class="primary" ${lock}>Crop…</button><button id="ed-reset" ${lock}>Reset position</button>${helpTip('crop')}</div>
       <div class="row"><label for="ed-zoom-range">Scale</label><input type="range" id="ed-zoom-range" min="0.2" max="4" step="0.01" value="${z}" ${lock}><span class="muted" style="min-width:44px">${Math.round(z * 100)}%</span></div>
       <p class="muted">On the sheet: drag the picture to move it, pinch to scale it.</p>
       <h3 class="ph">Precise values</h3>
@@ -320,7 +321,7 @@ function renderEditor() {
   const canRevert = state.project.history?.some((h) => h.slot === id);
   html += `<label class="row"><input type="checkbox" id="ed-visible" ${a.visible === false ? '' : 'checked'} ${lock}> visible</label>
     <label class="row"><input type="checkbox" id="ed-locked" ${a.locked ? 'checked' : ''}> locked (protects approved content from edits)</label>
-    <div class="row"><button id="ed-revert" ${canRevert && !a.locked ? '' : 'disabled'}>Restore previous revision</button></div>`;
+    <div class="row"><button id="ed-revert" ${canRevert && !a.locked ? '' : `disabled data-why="${a.locked ? 'This slot is locked. Untick locked to edit or restore it.' : 'This slot has no earlier revision yet. One appears after its content changes.'}"`}>Restore previous revision</button></div>`;
   if (slot.kind === 'image') html = html.includes('<h3 class="ph">Precise values</h3>') ? html.replace('<h3 class="ph">Precise values</h3>', reviewControls(id) + '<h3 class="ph">Precise values</h3>') : html + reviewControls(id);
   $('editor').innerHTML = html;
 }
@@ -513,7 +514,7 @@ function renderPlans() {
   const cov = lib.coverage[p.category];
   const art = lib.artwork.filter((a) => a.plans.includes(p.id));
   $('plan-detail').innerHTML = `<button class="close ghost" data-close-detail>Close</button><h3>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.title)}</h3>
-    <div class="row"><span class="pill">${esc(p.status)}${p.statusDate ? ' · ' + esc(p.statusDate) : ''}</span><span class="muted">category ${esc(p.category)}${cov ? ' · ' + esc(cov.category) : ''}</span></div>
+    <div class="row"><span class="pill">${esc(p.status)}${p.statusDate ? ' · ' + esc(p.statusDate) : ''}</span>${helpTip('plan-gate')}<span class="muted">category ${esc(p.category)}${cov ? ' · ' + esc(cov.category) : ''}</span></div>
     ${(() => { const a = p.assignment && state.library.register?.assignments.find((x) => x.id === p.assignment); return a ? `<p class="muted">Register: <b>${esc(a.id)}</b> · ${esc(a.approach)} · assets ${esc(a.subjects.join(', '))} · status ${esc(a.status)}</p>` : ''; })()}
     <p class="muted">Plan approval is not artistic acceptance of any output. <a href="${esc(new URL(p.markdown, REPO_ROOT).href)}" target="_blank" rel="noopener">Plan text</a> · <a href="${esc(new URL(p.json, REPO_ROOT).href)}" target="_blank" rel="noopener">Brief JSON</a></p>
     ${cov ? `<h4>Required panels for this category</h4><p>${esc(cov.panels)}</p>` : ''}
@@ -995,7 +996,7 @@ function reviewControls(id) {
   if (!p) return '';
   const r = p.review;
   const canReview = !['missing', 'empty', 'placeholder', 'hidden'].includes(p.status);
-  return `<h3 class="ph">Review</h3>
+  return `<h3 class="ph">Review ${helpTip('review')}</h3>
     <div class="row"><span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span>${r ? `<span class="muted">${esc(r.status)} ${new Date(r.at).toLocaleDateString()}${r.stale ? ' · art changed since' : ''}</span>` : ''}</div>
     ${canReview ? `<div class="row"><select id="rv-status" aria-label="Review decision">${REVIEW_STATES.map((s) => `<option value="${s}" ${(r && !r.stale ? r.status : 'draft') === s ? 'selected' : ''}>${esc(STATUS_TEXT[s])}</option>`).join('')}</select>
       <input type="text" id="rv-note" placeholder="Note (optional)" value="${esc(r?.note ?? '')}" style="flex:1"></div>
@@ -1020,7 +1021,7 @@ function renderHandoff() {
   const assignOpts = (lib?.register?.assignments ?? []).filter((a) => layoutForAssignment(a)?.key === family || a.id === id.assignment)
     .map((a) => `<option value="${esc(a.id)}"></option>`).join('');
   el.innerHTML = `
-    <div class="ready-card rc-${r.state}"><b>${esc(READY_TEXT[r.state])}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
+    <div class="ready-card rc-${r.state}"><b>${esc(READY_TEXT[r.state])} ${helpTip('readiness')}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
     <p class="muted">${esc(r.disclaimer)}</p>
     ${r.blockers.length ? `<ul class="checks">${r.blockers.map((b) => `<li class="warn">${b.slot ? `<a href="#" data-goto="${esc(b.slot)}">${esc(b.text)}</a>` : esc(b.text)}</li>`).join('')}</ul>` : '<ul class="checks"><li class="ok">No blockers.</li></ul>'}
     ${r.warnings.length ? `<details><summary class="muted">${r.warnings.length} note${r.warnings.length > 1 ? 's' : ''}</summary><ul class="checks">${r.warnings.map((w) => `<li>${w.slot ? `<a href="#" data-goto="${esc(w.slot)}">${esc(w.text)}</a>` : esc(w.text)}</li>`).join('')}</ul></details>` : ''}
@@ -1048,7 +1049,7 @@ function renderHandoff() {
       <textarea data-rq="text" style="min-height:54px">${esc(q.text)}</textarea>
       ${q.basis === 'verified' ? `<input type="text" data-rq="evidence" value="${esc(q.evidence ?? '')}" placeholder="evidence path, e.g. asset-foundry/records/…" style="width:100%">` : ''}
       ${q.source ? `<div class="muted">from ${esc(q.source)}</div>` : ''}</div>`).join('')}
-    <div class="row"><button id="rq-add">Add requirement</button><button id="rq-plan" ${cur ? '' : 'disabled'}>Propose from plan</button></div>
+    <div class="row"><button id="rq-add">Add requirement</button><button id="rq-plan" ${cur ? '' : 'disabled data-why="Link the approved plan under Plan above first; its proposed requirements come from it."'}>Propose from plan</button></div>
 
     <h3 class="ph">Deliver</h3>
     <div class="row"><button id="ho-package" class="primary">Production package (ZIP)</button></div>
@@ -1562,6 +1563,8 @@ async function placeGenerated(g) {
   commit(slotPatch(id, { x: 0, y: 0, w: r.width, h: r.height }), `${r.provider} artwork ${r.sha256.slice(0, 8)}`);
   toast(`Placed in ${p?.label ?? slotId} as a draft. Set its crop, then review it.`);
 }
+const help = createHelp({ STUDIO, toast, state, store, showView, showTool,
+  openDraft: async (id) => { const d = await store.getDraft(id); if (!d) throw Error('That draft is no longer on this device'); await openProject(d.project, { note: 'Opened local draft' }); } });
 const generate = createGenerateView({ state, $, esc, toast, STUDIO, REPO_ROOT, loadLibrary, panelPng, toDataUrl, imageSize, sha256Hex, makeZip, copyText, runExport, placeGenerated,
   deliver: (name, blob) => deliver(name, blob, 'gen-ready') });
 
@@ -1594,7 +1597,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { assets, library, batchUI, generate, placeGenerated, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { assets, library, batchUI, generate, help, placeGenerated, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };
