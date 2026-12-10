@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. Implementation and deployment not yet verified or undertaken. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio).
+Status: founder-approved plan, December 10, 2026. M1 (working modular compositor) implemented and tested locally; see [M1 implementation](#m1-implementation). M2–M4 not started. Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio).
 
 ## Scope and authority
 
@@ -43,3 +43,51 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 ## Immediate handoff
 
 Assigned capable agent (Claude Code or Codex) reads AGENTS.md, governance/branches.md, this README, engine/README.md, coverage.json, design/visual-spec.md and T01 plan/art. Check current writers and main before edits. Implement M1 as a bounded prototype under this directory; use existing runtime and avoid new services or paid tools. Run applicable tests and verify remote main, report remaining limitations. Do not build all modules at once. No implementation or deployment claim until verified.
+
+## M1 implementation
+
+Built December 10, 2026 by Claude Code. Plain HTML, CSS and JavaScript modules with no build step and no dependencies. Nothing in `game/` was touched, and the game's deploy workflow does not watch this folder.
+
+**Run it.** From the repository root, `node concept-art/studio/serve.mjs`, then open `http://localhost:4173/concept-art/studio/`. The server is read-only, local-only (127.0.0.1) and serves the repository root, so the Studio loads registered artwork by its repository path. Tests: `node --test concept-art/studio/test/*.test.mjs`. Validator: `node concept-art/studio/validate.mjs [project.json]`.
+
+**Files.**
+
+| Path | Role |
+| --- | --- |
+| `index.html`, `src/app.js` | The page: preview, slot list, slot editor, layers, sources, checks, save/open, export |
+| `src/compose.js` | The single SVG renderer, shared by preview, exports and tests |
+| `src/model.js` | Validation, revision-safe slot edits with history, serialization, raster report, export provenance |
+| `src/fonts.js`, `fonts/` | Bundled EB Garamond and Cormorant Garamond (SIL OFL 1.1, from Fontsource 5.3.1; licences beside the files) |
+| `templates/tree-species-v1.json` | Tree species template: canvas, layers, baselines, theme tokens, decor, 102 named slots, coverage map |
+| `projects/T01-cloudblossom-pilot.json` | The T01 pilot project |
+| `serve.mjs`, `validate.mjs` | Local server and command-line validator |
+| `test/` | Node tests and a Chromium end-to-end test; `fixtures/test-fixture-panel.png` is a synthetic image labelled TEST FIXTURE |
+
+**Model.** A template defines named slots (image, text, swatch) on layers, with boxes and shared baselines. A project assigns each slot its content: an image slot names a source, a crop on that source, fit (contain or cover), an optional ground line that lands on the slot's baseline, zoom, offset and edge feather. Text slots hold editable text; swatch slots hold a name, an exact hex value and where the value came from. Every edit raises that slot's revision and keeps the previous assignment in the project's history. Each slot renders into its own SVG group, so changing one slot cannot move another. Sources record path or embedded data, SHA-256, size, revision and status; the page verifies every source's checksum on load.
+
+**Pilot.** The T01 pilot covers every panel the plan above requires:
+
+- five views and four seasons
+- bare front, side and root plan
+- nine cluster-build pieces and seven material swatches
+- cozy and festive off/on, plus the light and socket details
+- scale, Wander, Look Closer and Little Universe
+
+The 32 image panels are crops of the founder-approved plate (`concept-art/environment/T01-cloudblossom-tree.png`, SHA-256 `796f7dd2…c375`, committed in `2592927`), placed at their original positions at one source pixel per output pixel. Every caption and heading is live text. The swatch hex values are the T01 plan r01 section 4 values, marked on the sheet as proposed. The crops come from a flattened sheet: they are not clean isolated originals or measured geometry, and their edges are feathered 8 px to blend into the parchment. T02 Lantern Willow was consulted as a layout reference only and confirmed the same four-band structure; none of its pixels are used.
+
+**Acceptance evidence** (headless Chromium via Playwright, Linux, 1536 × 1024 viewport):
+
+- 12 Node tests pass. Template valid, full coverage declared, project complete, source checksum matches the manifest, rendering deterministic. Changing one crop, one label, hiding one slot or replacing one panel with an imported image changes only that slot's markup. Save and reopen render identically. Swatches render exactly their structured values, each found in the T01 plan. Grounded panels land on their shared baselines. Validation catches broken projects.
+- 8 browser checks pass. Fonts load, the source is verified, no slot has missing art, and no text falls outside its box. Importing the fixture into one panel, editing its crop, fit and label, then saving with embedded images and reopening gives an identical sheet. The SVG export is self-contained, with embedded fonts and images, provenance metadata and no editor overlays. The 1× PNG is 1536 × 1024; inside the panels it differs from the approved plate by a mean of 0.78/255, and every swatch pixel equals its hex value exactly. The 2× PNG is 3072 × 2048, and the page flags every panel as enlarged beyond its source pixels. No page errors.
+- Sizes and timing: SVG export 3.8 MB (the plate is embedded once); PNG 1× 2.7 MB in about 0.3 s; PNG 2× 8.3 MB.
+
+**Limits and open items.**
+
+- Tested only in desktop Chromium. iPad and iPhone Safari, including SVG masks and filters in canvas export, are untested (M2).
+- At phone width the page works, but the sheet is small and has no pinch zoom.
+- No autosave, IndexedDB draft cache, slot locks or PWA (M2). Save a project file to keep work.
+- Template r1 follows T01's panel counts: nine cluster pieces and seven materials. Another species with different counts needs a template revision or slot variants.
+- Decor (frame, rules, dimension lines) can be hidden only by layer. Text is not wrapped automatically: line breaks are explicit, and the page flags any overflow.
+- The bundled fonts are Latin subsets. The "≈" in the scale labels falls back to a system font.
+- Saved projects embed images by default (about 3.7 MB for the pilot). Turn this off to reference repository paths only.
+- The edit history grows with every edit and is not pruned.

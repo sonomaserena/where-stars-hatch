@@ -1,0 +1,815 @@
+{
+  "format": "wsh-studio-project",
+  "id": "T01-cloudblossom-pilot",
+  "revision": 1,
+  "template": {
+    "id": "tree-species",
+    "revision": 1
+  },
+  "asset": {
+    "code": "T01",
+    "title": "Cloudblossom Tree",
+    "category": "tree",
+    "plan": "concept-art/engine/plans/T01-species-turnaround-r01.md"
+  },
+  "status": "M1 pilot draft: recomposition of the founder-approved T01 plate. Not a new concept, not artistic acceptance, not verified geometry.",
+  "sources": {
+    "t01-plate": {
+      "path": "concept-art/environment/T01-cloudblossom-tree.png",
+      "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+      "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+      "width": 1536,
+      "height": 1024,
+      "mime": "image/png",
+      "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals"
+    }
+  },
+  "slots": {
+    "brand": {
+      "text": "WHERE STARS HATCH",
+      "rev": 1
+    },
+    "ornament-left": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 456,
+        "y": 10,
+        "w": 50,
+        "h": 38
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "title": {
+      "text": "T01 — Cloudblossom Tree",
+      "rev": 1
+    },
+    "ornament-right": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1022,
+        "y": 10,
+        "w": 50,
+        "h": 38
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "sheet-type": {
+      "text": "PRODUCTION CONCEPT SHEET",
+      "rev": 1
+    },
+    "sheet-subtype": {
+      "text": "CELESTIAL FOLKCRAFT · ENVIRONMENT",
+      "rev": 1
+    },
+    "asset-name": {
+      "text": "T01\nCloudblossom\nTree",
+      "rev": 1
+    },
+    "asset-description": {
+      "text": "Billowing pink and\ncream blossoms,\na gently curved trunk\nand a soft, cloudlike\ncrown.",
+      "rev": 1
+    },
+    "view-front": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 195,
+        "y": 56,
+        "w": 265,
+        "h": 208
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 257
+    },
+    "label-view-front": {
+      "text": "FRONT",
+      "rev": 1
+    },
+    "view-left": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 479,
+        "y": 56,
+        "w": 214,
+        "h": 208
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 257
+    },
+    "label-view-left": {
+      "text": "LEFT",
+      "rev": 1
+    },
+    "view-rear": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 719,
+        "y": 56,
+        "w": 266,
+        "h": 208
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 257
+    },
+    "label-view-rear": {
+      "text": "REAR",
+      "rev": 1
+    },
+    "view-right": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1007,
+        "y": 56,
+        "w": 229,
+        "h": 208
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 257
+    },
+    "label-view-right": {
+      "text": "RIGHT",
+      "rev": 1
+    },
+    "view-three-quarter": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1245,
+        "y": 56,
+        "w": 268,
+        "h": 208
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 257
+    },
+    "label-view-three-quarter": {
+      "text": "3/4 VIEW",
+      "rev": 1
+    },
+    "seasons-heading": {
+      "text": "SEASONAL\nVARIATIONS",
+      "rev": 1
+    },
+    "seasons-description": {
+      "text": "The same tree\nthrough the seasons,\nusing one consistent\nstructure and\nsilhouette.",
+      "rev": 1
+    },
+    "season-spring": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 219,
+        "y": 300,
+        "w": 284,
+        "h": 210
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 504
+    },
+    "label-season-spring": {
+      "text": "SPRING",
+      "rev": 1
+    },
+    "season-summer": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 525,
+        "y": 300,
+        "w": 289,
+        "h": 210
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 504
+    },
+    "label-season-summer": {
+      "text": "SUMMER",
+      "rev": 1
+    },
+    "season-autumn": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 840,
+        "y": 300,
+        "w": 292,
+        "h": 210
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 504
+    },
+    "label-season-autumn": {
+      "text": "AUTUMN",
+      "rev": 1
+    },
+    "season-winter": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1160,
+        "y": 300,
+        "w": 286,
+        "h": 210
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 504
+    },
+    "label-season-winter": {
+      "text": "WINTER",
+      "rev": 1
+    },
+    "heading-bare": {
+      "text": "BARE BRANCHING",
+      "rev": 1
+    },
+    "bare-front": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 16,
+        "y": 578,
+        "w": 166,
+        "h": 124
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 698
+    },
+    "label-bare-front": {
+      "text": "FRONT",
+      "rev": 1
+    },
+    "bare-side": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 190,
+        "y": 578,
+        "w": 128,
+        "h": 124
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 698
+    },
+    "label-bare-side": {
+      "text": "SIDE",
+      "rev": 1
+    },
+    "root-plan": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 318,
+        "y": 596,
+        "w": 100,
+        "h": 80
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "label-root-plan": {
+      "text": "ROOT PLAN\n(TOP)",
+      "rev": 1
+    },
+    "heading-cluster": {
+      "text": "CLUSTER BUILD",
+      "rev": 1
+    },
+    "heading-cluster-note": {
+      "text": "(MODULAR CONSTRUCTION)",
+      "rev": 1
+    },
+    "cluster-blossom-twig": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 440,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-leaf-spray": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 512,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-blossom-cluster": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 584,
+        "y": 572,
+        "w": 78,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-flower-face": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 664,
+        "y": 572,
+        "w": 68,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-flower-side": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 734,
+        "y": 572,
+        "w": 42,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-flower-underside": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 780,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-leaf-module-summer": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 852,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-leaf-module-autumn": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 930,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "cluster-snow-cap": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1006,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 664
+    },
+    "label-cluster-blossom-twig": {
+      "text": "BLOSSOM\nTWIG\n(BASE)",
+      "rev": 1
+    },
+    "label-cluster-leaf-spray": {
+      "text": "LEAF\nSPRAY\n(SUMMER)",
+      "rev": 1
+    },
+    "label-cluster-blossom-cluster": {
+      "text": "BLOSSOM\nCLUSTER\n(PAD)",
+      "rev": 1
+    },
+    "label-cluster-flower-face": {
+      "text": "FLOWER\n(FACE)",
+      "rev": 1
+    },
+    "label-cluster-flower-side": {
+      "text": "(SIDE)",
+      "rev": 1
+    },
+    "label-cluster-flower-underside": {
+      "text": "(UNDERSIDE)",
+      "rev": 1
+    },
+    "label-cluster-leaf-module-summer": {
+      "text": "LEAF\nMODULE\n(SUMMER)",
+      "rev": 1
+    },
+    "label-cluster-leaf-module-autumn": {
+      "text": "LEAF\nMODULE\n(AUTUMN)",
+      "rev": 1
+    },
+    "label-cluster-snow-cap": {
+      "text": "SNOW CAP\n(DETACHABLE)",
+      "rev": 1
+    },
+    "heading-materials": {
+      "text": "MATERIALS",
+      "rev": 1
+    },
+    "heading-materials-note": {
+      "text": "(SURFACE & PALETTE)",
+      "rev": 1
+    },
+    "swatch-bark": {
+      "name": "BARK\n(WOOD)",
+      "hex": "#A47755",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1107,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-rose-petal": {
+      "name": "ROSE\nPETAL",
+      "hex": "#F4B5C3",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1167,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-cream-petal": {
+      "name": "CREAM\nPETAL",
+      "hex": "#FFF3DF",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1227,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-honey-center": {
+      "name": "HONEY\nCENTER",
+      "hex": "#E8BD77",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1287,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-sage-leaf": {
+      "name": "SAGE\nLEAF",
+      "hex": "#91AA78",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1345,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-amber-leaf": {
+      "name": "AMBER\nLEAF",
+      "hex": "#C58F56",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1405,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "swatch-moon-frost": {
+      "name": "MOON\nFROST",
+      "hex": "#E8E4F5",
+      "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+      "texture": {
+        "source": "t01-plate",
+        "crop": {
+          "x": 1467,
+          "y": 600,
+          "w": 50,
+          "h": 40
+        }
+      },
+      "rev": 1
+    },
+    "materials-note": {
+      "text": "Swatch values: T01 plan r01, section 4 · proposed, not approved final materials",
+      "rev": 1
+    },
+    "heading-overlay": {
+      "text": "OVERLAY STUDY",
+      "rev": 1
+    },
+    "heading-overlay-note": {
+      "text": "(SPRING)",
+      "rev": 1
+    },
+    "study-overlay-off": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 15,
+        "y": 764,
+        "w": 186,
+        "h": 166
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "label-overlay-off": {
+      "text": "OVERLAY OFF",
+      "rev": 1
+    },
+    "label-overlay-off-sub": {
+      "text": "(BASE TREE)",
+      "rev": 1
+    },
+    "study-cozy-on": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 205,
+        "y": 764,
+        "w": 190,
+        "h": 166
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "label-cozy-on": {
+      "text": "COZY ON",
+      "rev": 1
+    },
+    "label-cozy-on-sub": {
+      "text": "(STRING LIGHTS)",
+      "rev": 1
+    },
+    "study-winter-off": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 415,
+        "y": 764,
+        "w": 190,
+        "h": 166
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "label-winter-off": {
+      "text": "WINTER OFF",
+      "rev": 1
+    },
+    "label-winter-off-sub": {
+      "text": "(PLAIN SNOW)",
+      "rev": 1
+    },
+    "study-festive-on": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 612,
+        "y": 764,
+        "w": 192,
+        "h": 166
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "label-festive-on": {
+      "text": "FESTIVE ON",
+      "rev": 1
+    },
+    "label-festive-on-sub": {
+      "text": "(LIGHTS + ORNAMENTS)",
+      "rev": 1
+    },
+    "heading-winter": {
+      "text": "WINTER STUDY",
+      "rev": 1
+    },
+    "heading-light": {
+      "text": "LIGHT DETAIL",
+      "rev": 1
+    },
+    "light-unlit": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 818,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "label-light-unlit": {
+      "text": "UNLIT",
+      "rev": 1
+    },
+    "light-lit": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 872,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "label-light-lit": {
+      "text": "LIT",
+      "rev": 1
+    },
+    "light-socket": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 816,
+        "y": 862,
+        "w": 112,
+        "h": 64
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1
+    },
+    "label-light-socket": {
+      "text": "SOCKET /\nATTACHMENT\n(MODULAR)",
+      "rev": 1
+    },
+    "heading-scale": {
+      "text": "SCALE & GAMEPLAY STUDIES",
+      "rev": 1
+    },
+    "study-scale": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 946,
+        "y": 782,
+        "w": 150,
+        "h": 144
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "annot-scale-tree": {
+      "text": "1.00 H",
+      "rev": 1
+    },
+    "annot-scale-player": {
+      "text": "≈0.40 H",
+      "rev": 1
+    },
+    "label-scale": {
+      "text": "SCALE",
+      "rev": 1
+    },
+    "label-scale-sub": {
+      "text": "(PLAYER ≈ 40% TREE HEIGHT)",
+      "rev": 1
+    },
+    "study-wander": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1154,
+        "y": 782,
+        "w": 124,
+        "h": 144
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 922
+    },
+    "label-wander": {
+      "text": "WANDER",
+      "rev": 1
+    },
+    "label-wander-sub": {
+      "text": "(GAMEPLAY)",
+      "rev": 1
+    },
+    "study-look-closer": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1286,
+        "y": 812,
+        "w": 90,
+        "h": 92
+      },
+      "fit": "contain",
+      "feather": 3,
+      "rev": 1
+    },
+    "label-look-closer": {
+      "text": "LOOK\nCLOSER",
+      "rev": 1
+    },
+    "label-look-closer-sub": {
+      "text": "(DETAIL)",
+      "rev": 1
+    },
+    "study-little-universe": {
+      "source": "t01-plate",
+      "crop": {
+        "x": 1384,
+        "y": 782,
+        "w": 140,
+        "h": 140
+      },
+      "fit": "contain",
+      "feather": 8,
+      "rev": 1,
+      "groundY": 914
+    },
+    "label-little-universe": {
+      "text": "LITTLE\nUNIVERSE",
+      "rev": 1
+    },
+    "label-little-universe-sub": {
+      "text": "(FOREST DENSITY)",
+      "rev": 1
+    }
+  },
+  "hiddenLayers": [],
+  "history": []
+}

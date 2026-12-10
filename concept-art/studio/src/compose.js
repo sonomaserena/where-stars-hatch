@@ -1,0 +1,214 @@
+// The Studio's single renderer: template + project + source metadata -> one SVG string.
+// Pure and environment-free, so the browser preview, the exports and the Node tests share it.
+// Every slot renders into its own <g data-slot> group whose markup depends only on that slot's
+// template entry, its assignment and the metadata of the source it uses.
+
+export const STYLE_KEYS = ['title', 'sideTitle', 'brand', 'brandSmall', 'heading', 'headingNote',
+  'label', 'sublabel', 'tiny', 'body', 'annotation'];
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const num = (n) => (Math.round(n * 1000) / 1000).toString();
+const safeId = (s) => String(s).replace(/[^A-Za-z0-9_-]/g, '_');
+
+export function themeColor(theme, key) {
+  if (typeof key !== 'string') return '#000000';
+  if (key.startsWith('#')) return key;
+  return theme.colors[key] ?? '#000000';
+}
+
+// Geometry for an image slot. Exported so the app and tests use the same arithmetic.
+export function placeImage(slot, assignment, template) {
+  const box = slot.box;
+  const crop = assignment.crop;
+  const fit = assignment.fit ?? 'contain';
+  const zoom = assignment.zoom ?? 1;
+  const base = fit === 'cover' ? Math.max(box.w / crop.w, box.h / crop.h) : Math.min(box.w / crop.w, box.h / crop.h);
+  const s = base * zoom;
+  const w = crop.w * s;
+  const h = crop.h * s;
+  let x = box.x + (box.w - w) / 2;
+  let y;
+  const baseline = slot.baseline ? template.baselines[slot.baseline] : undefined;
+  if (baseline !== undefined && Number.isFinite(assignment.groundY)) {
+    y = baseline - (assignment.groundY - crop.y) * s;
+  } else if (fit === 'cover') {
+    y = box.y + (box.h - h) / 2;
+  } else {
+    y = box.y + box.h - h; // bottom-align when no ground line is given
+  }
+  x += assignment.offset?.x ?? 0;
+  y += assignment.offset?.y ?? 0;
+  return { x, y, w, h, scale: s };
+}
+
+function imageMarkup(slot, a, template, sources, gid) {
+  const src = sources[a.source];
+  if (!src) return `<rect x="${slot.box.x}" y="${slot.box.y}" width="${slot.box.w}" height="${slot.box.h}" fill="none" stroke="#C0392B" stroke-dasharray="4 3" data-missing="${esc(a.source)}"/>`;
+  const p = placeImage(slot, a, template);
+  const c = a.crop;
+  const b = slot.box;
+  const f = a.feather ?? 0;
+  const mask = f > 0
+    ? `<mask id="mask-${gid}" maskUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"><rect x="${num(b.x + f)}" y="${num(b.y + f)}" width="${num(b.w - 2 * f)}" height="${num(b.h - 2 * f)}" fill="#fff" filter="url(#feather-${gid})"/></mask>` +
+      `<filter id="feather-${gid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${num(f / 2)}"/></filter>`
+    : '';
+  return `<clipPath id="clip-${gid}"><rect x="${num(b.x)}" y="${num(b.y)}" width="${num(b.w)}" height="${num(b.h)}"/></clipPath>` + mask +
+    `<g clip-path="url(#clip-${gid})"${f > 0 ? ` mask="url(#mask-${gid})"` : ''}><svg x="${num(p.x)}" y="${num(p.y)}" width="${num(p.w)}" height="${num(p.h)}" viewBox="${c.x} ${c.y} ${c.w} ${c.h}" preserveAspectRatio="none" overflow="hidden">` +
+    `<use href="#src-${safeId(a.source)}"/></svg></g>`;
+}
+
+function textAttrs(style, theme) {
+  const st = theme.styles[style];
+  if (!st) throw Error('Unknown text style ' + style);
+  const fam = theme.fonts[st.font];
+  return { st, attrs: `font-family="${esc(fam)}" font-size="${st.size}" font-weight="${st.weight ?? 400}"` +
+    (st.italic ? ' font-style="italic"' : '') + (st.tracking ? ` letter-spacing="${st.tracking}"` : '') +
+    ` fill="${themeColor(theme, st.color)}" style="font-variant-numeric:lining-nums"` };
+}
+
+function textMarkup(slot, a, theme) {
+  const { st, attrs } = textAttrs(slot.style, theme);
+  const lines = String(a.text ?? '').split('\n');
+  const lh = st.lineHeight ?? Math.round(st.size * 1.2);
+  const anchor = slot.anchor ?? 'middle';
+  const b = slot.box;
+  const x = anchor === 'middle' ? b.x + b.w / 2 : anchor === 'end' ? b.x + b.w : b.x;
+  const block = lh * (lines.length - 1) + st.size;
+  const top = slot.valign === 'top' ? b.y : b.y + (b.h - block) / 2;
+  const first = top + st.size * 0.8; // alphabetic baseline of the first line, from the em box
+  const tspans = lines.map((l, i) => `<tspan x="${num(x)}" y="${num(first + i * lh)}">${esc(l)}</tspan>`).join('');
+  return `<text ${attrs} text-anchor="${anchor}" data-box="${b.x} ${b.y} ${b.w} ${b.h}">${tspans}</text>`;
+}
+
+function swatchMarkup(slot, a, template, sources, theme, gid) {
+  const b = slot.box;
+  const chip = b.w;
+  const hex = String(a.hex).toUpperCase();
+  const band = Math.round(chip * 0.32);
+  let tex = '';
+  const src = a.texture && sources[a.texture.source];
+  if (src) {
+    const t = a.texture;
+    const sub = { box: { x: b.x, y: b.y, w: chip, h: chip - band } };
+    const p = placeImage(sub, { crop: t.crop, fit: 'cover' }, template);
+    tex = `<g clip-path="url(#chip-${gid})"><svg x="${num(p.x)}" y="${num(p.y)}" width="${num(p.w)}" height="${num(p.h)}" viewBox="${t.crop.x} ${t.crop.y} ${t.crop.w} ${t.crop.h}" preserveAspectRatio="none" overflow="hidden"><use href="#src-${safeId(t.source)}"/></svg></g>`;
+  }
+  const { st, attrs } = textAttrs('tiny', theme);
+  const names = String(a.name ?? '').split('\n');
+  const cx = b.x + chip / 2;
+  let y = b.y + chip + st.size + 3;
+  const lh = st.lineHeight ?? st.size + 2;
+  const nameSpans = names.map((n, i) => `<tspan x="${num(cx)}" y="${num(y + i * lh)}">${esc(n)}</tspan>`).join('');
+  y += names.length * lh;
+  const hexAttrs = textAttrs('annotation', theme).attrs;
+  return `<clipPath id="chip-${gid}"><rect x="${b.x}" y="${b.y}" width="${chip}" height="${chip}" rx="7"/></clipPath>` +
+    `<rect x="${b.x}" y="${b.y}" width="${chip}" height="${chip}" rx="7" fill="${hex}" data-swatch="${hex}"/>` + tex +
+    `<rect x="${b.x}" y="${b.y + chip - band}" width="${chip}" height="${band}" fill="${hex}" clip-path="url(#chip-${gid})" data-swatch-band="${hex}"/>` +
+    `<rect x="${b.x + 0.5}" y="${b.y + 0.5}" width="${chip - 1}" height="${chip - 1}" rx="7" fill="none" stroke="${themeColor(theme, 'rule')}" stroke-opacity="0.6"/>` +
+    `<text ${attrs} text-anchor="middle" data-box="${b.x - 4} ${b.y + chip} ${chip + 8} ${b.h - chip}">${nameSpans}</text>` +
+    `<text ${hexAttrs} text-anchor="middle" data-box="${b.x - 4} ${b.y + chip} ${chip + 8} ${b.h - chip}"><tspan x="${num(cx)}" y="${num(y + 1)}">${esc(hex)}</tspan></text>`;
+}
+
+export function renderSlot(slot, assignment, template, sources, theme) {
+  const gid = safeId(slot.id);
+  const a = assignment ?? {};
+  let inner = '';
+  if (a.visible === false) inner = '';
+  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : '';
+  else if (slot.kind === 'text') inner = textMarkup(slot, a, theme);
+  else if (slot.kind === 'swatch') inner = swatchMarkup(slot, a, template, sources, theme, gid);
+  else throw Error('Unknown slot kind ' + slot.kind);
+  const hidden = a.visible === false ? ' data-hidden="true"' : '';
+  return `<g id="slot-${gid}" data-slot="${esc(slot.id)}" data-kind="${slot.kind}"${hidden}>${inner}</g>`;
+}
+
+function decorMarkup(d, theme) {
+  const stroke = themeColor(theme, d.stroke ?? 'rule');
+  const w = d.width ?? 1;
+  const dash = d.dash ? ` stroke-dasharray="${d.dash}"` : '';
+  const op = d.opacity !== undefined ? ` opacity="${d.opacity}"` : '';
+  switch (d.type) {
+    case 'line': return `<line x1="${d.x1}" y1="${d.y1}" x2="${d.x2}" y2="${d.y2}" stroke="${stroke}" stroke-width="${w}"${dash}${op} stroke-linecap="round"/>`;
+    case 'rect': return `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="${d.r ?? 0}" fill="${d.fill ? themeColor(theme, d.fill) : 'none'}" stroke="${stroke}" stroke-width="${w}"${dash}${op}/>`;
+    case 'diamond': {
+      const s = d.size ?? 4;
+      return `<path d="M${d.cx} ${d.cy - s}L${d.cx + s * 0.7} ${d.cy}L${d.cx} ${d.cy + s}L${d.cx - s * 0.7} ${d.cy}Z" fill="${stroke}"${op}/>`;
+    }
+    case 'star': {
+      const s = d.size ?? 7;
+      const k = s * 0.22;
+      return `<path d="M${d.cx} ${d.cy - s}Q${d.cx + k} ${d.cy - k} ${d.cx + s} ${d.cy}Q${d.cx + k} ${d.cy + k} ${d.cx} ${d.cy + s}Q${d.cx - k} ${d.cy + k} ${d.cx - s} ${d.cy}Q${d.cx - k} ${d.cy - k} ${d.cx} ${d.cy - s}Z" fill="none" stroke="${stroke}" stroke-width="${w}"${op}/>`;
+    }
+    case 'path': return `<path d="${esc(d.d)}" fill="none" stroke="${stroke}" stroke-width="${w}"${dash}${op} stroke-linecap="round"/>`;
+    default: throw Error('Unknown decor type ' + d.type);
+  }
+}
+
+// sources: { id: { href, width, height } }. options: { fontCss, guides, highlight, metadata }
+export function renderSheet(template, project, sources, options = {}) {
+  const theme = template.theme;
+  const { width, height } = template.canvas;
+  const hiddenLayers = new Set(project.hiddenLayers ?? []);
+  const used = new Set();
+  for (const slot of template.slots) {
+    const a = project.slots[slot.id];
+    if (!a || a.visible === false) continue;
+    if (slot.kind === 'image' && a.source) used.add(a.source);
+    if (slot.kind === 'swatch' && a.texture?.source) used.add(a.texture.source);
+  }
+  const defs = [...used].sort().filter((id) => sources[id]).map((id) => {
+    const s = sources[id];
+    return `<image id="src-${safeId(id)}" href="${esc(s.href)}" width="${s.width}" height="${s.height}" preserveAspectRatio="none"/>`;
+  }).join('');
+  const bg = theme.background;
+  const out = [];
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
+  if (options.metadata) out.push(`<metadata id="wsh-studio-provenance">${esc(JSON.stringify(options.metadata))}</metadata>`);
+  if (options.fontCss) out.push(`<style>${options.fontCss}</style>`);
+  out.push(`<defs><radialGradient id="parchment" cx="50%" cy="48%" r="75%"><stop offset="0" stop-color="${bg.center}"/><stop offset="1" stop-color="${bg.edge}"/></radialGradient>${defs}</defs>`);
+  for (const layer of template.layers) {
+    if (hiddenLayers.has(layer)) { out.push(`<g data-layer="${layer}" data-hidden="true"></g>`); continue; }
+    out.push(`<g data-layer="${layer}">`);
+    if (layer === 'background') out.push(`<rect width="${width}" height="${height}" fill="url(#parchment)"/>`);
+    for (const d of template.decor.filter((d) => d.layer === layer)) out.push(decorMarkup(d, theme));
+    for (const slot of template.slots.filter((s) => s.layer === layer)) out.push(renderSlot(slot, project.slots[slot.id], template, sources, theme));
+    out.push('</g>');
+  }
+  if (options.guides) out.push(guidesMarkup(template));
+  if (options.highlight) {
+    const s = template.slots.find((x) => x.id === options.highlight);
+    if (s) out.push(`<rect data-ui="highlight" x="${s.box.x - 2}" y="${s.box.y - 2}" width="${s.box.w + 4}" height="${s.box.h + 4}" fill="none" stroke="#2F7FD8" stroke-width="2"/>`);
+  }
+  out.push('</svg>');
+  return out.join('');
+}
+
+function guidesMarkup(template) {
+  const g = ['<g data-ui="guides" pointer-events="none">'];
+  for (const [name, y] of Object.entries(template.baselines)) {
+    g.push(`<line x1="0" x2="${template.canvas.width}" y1="${y}" y2="${y}" stroke="#2F7FD8" stroke-dasharray="6 4" stroke-width="0.8"/><text x="4" y="${y - 3}" font-size="9" fill="#2F7FD8" font-family="sans-serif">${esc(name)}</text>`);
+  }
+  for (const s of template.slots) {
+    const c = s.kind === 'text' ? '#C0392B' : s.kind === 'swatch' ? '#8E44AD' : '#16A085';
+    g.push(`<rect x="${s.box.x}" y="${s.box.y}" width="${s.box.w}" height="${s.box.h}" fill="none" stroke="${c}" stroke-width="0.6" stroke-opacity="0.8"/>`);
+  }
+  g.push('</g>');
+  return g.join('');
+}
+
+// Extract each slot group's markup from a rendered sheet (used by tests and the change report).
+export function slotGroups(svg) {
+  const out = {};
+  const re = /<g id="slot-[^"]*" data-slot="([^"]+)"[^>]*>/g;
+  let m;
+  while ((m = re.exec(svg))) {
+    let depth = 1;
+    let i = re.lastIndex;
+    const tag = /<(\/?)g[\s>]/g;
+    tag.lastIndex = i;
+    let t;
+    while (depth && (t = tag.exec(svg))) depth += t[1] ? -1 : 1;
+    out[m[1]] = svg.slice(m.index, tag.lastIndex);
+  }
+  return out;
+}

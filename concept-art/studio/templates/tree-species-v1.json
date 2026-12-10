@@ -1,0 +1,1835 @@
+{
+  "format": "wsh-studio-template",
+  "id": "tree-species",
+  "revision": 1,
+  "title": "Tree species turnaround and seasonal production study",
+  "category": "tree",
+  "note": "Layout follows the founder-approved T01 Cloudblossom plate (1536 x 1024). Measurements shown on sheets are provisional design intent, not verified geometry.",
+  "canvas": {
+    "width": 1536,
+    "height": 1024
+  },
+  "layers": [
+    "background",
+    "frame",
+    "rules",
+    "art",
+    "swatches",
+    "annotations",
+    "labels",
+    "headings"
+  ],
+  "baselines": {
+    "turnaround": 257,
+    "seasons": 504,
+    "technical": 698,
+    "cluster": 664,
+    "studies": 922
+  },
+  "theme": {
+    "background": {
+      "center": "#FEEFD6",
+      "edge": "#FBE5C6"
+    },
+    "colors": {
+      "titleInk": "#530E2A",
+      "ink": "#4F202B",
+      "body": "#552A31",
+      "rule": "#A47D5F",
+      "border": "#B5855E",
+      "dash": "#C5A080"
+    },
+    "fonts": {
+      "display": "WSH Display, Cormorant Garamond, Georgia, serif",
+      "text": "WSH Text, EB Garamond, Georgia, serif",
+      "italic": "WSH Italic, EB Garamond, Georgia, serif"
+    },
+    "styles": {
+      "title": {
+        "font": "display",
+        "size": 44,
+        "weight": 700,
+        "color": "titleInk"
+      },
+      "sideTitle": {
+        "font": "display",
+        "size": 25,
+        "weight": 700,
+        "color": "titleInk",
+        "lineHeight": 25
+      },
+      "brand": {
+        "font": "text",
+        "size": 15,
+        "weight": 500,
+        "tracking": 4.2,
+        "color": "ink"
+      },
+      "brandSmall": {
+        "font": "text",
+        "size": 10.5,
+        "weight": 500,
+        "tracking": 2.6,
+        "color": "ink"
+      },
+      "heading": {
+        "font": "display",
+        "size": 20,
+        "weight": 700,
+        "tracking": 2.2,
+        "color": "ink",
+        "lineHeight": 23
+      },
+      "headingNote": {
+        "font": "text",
+        "size": 11.5,
+        "weight": 500,
+        "tracking": 1.6,
+        "color": "ink"
+      },
+      "label": {
+        "font": "text",
+        "size": 15,
+        "weight": 500,
+        "tracking": 1.6,
+        "color": "ink",
+        "lineHeight": 17
+      },
+      "sublabel": {
+        "font": "text",
+        "size": 11,
+        "weight": 500,
+        "tracking": 1.2,
+        "color": "ink",
+        "lineHeight": 13
+      },
+      "tiny": {
+        "font": "text",
+        "size": 9.5,
+        "weight": 500,
+        "tracking": 0.5,
+        "color": "ink",
+        "lineHeight": 11
+      },
+      "body": {
+        "font": "italic",
+        "size": 15,
+        "weight": 400,
+        "italic": true,
+        "color": "body",
+        "lineHeight": 19
+      },
+      "annotation": {
+        "font": "text",
+        "size": 9.5,
+        "weight": 500,
+        "tracking": 0.3,
+        "color": "body"
+      }
+    }
+  },
+  "coverage": [
+    {
+      "id": "turnaround",
+      "label": "Five matched views",
+      "slots": [
+        "view-front",
+        "view-left",
+        "view-rear",
+        "view-right",
+        "view-three-quarter"
+      ]
+    },
+    {
+      "id": "seasons",
+      "label": "Four seasons",
+      "slots": [
+        "season-spring",
+        "season-summer",
+        "season-autumn",
+        "season-winter"
+      ]
+    },
+    {
+      "id": "bare-branching",
+      "label": "Bare branching front/side and root plan",
+      "slots": [
+        "bare-front",
+        "bare-side",
+        "root-plan"
+      ]
+    },
+    {
+      "id": "cluster-build",
+      "label": "Cluster build",
+      "slots": [
+        "cluster-blossom-twig",
+        "cluster-leaf-spray",
+        "cluster-blossom-cluster",
+        "cluster-flower-face",
+        "cluster-flower-side",
+        "cluster-flower-underside",
+        "cluster-leaf-module-summer",
+        "cluster-leaf-module-autumn",
+        "cluster-snow-cap"
+      ]
+    },
+    {
+      "id": "materials",
+      "label": "Materials",
+      "slots": [
+        "swatch-bark",
+        "swatch-rose-petal",
+        "swatch-cream-petal",
+        "swatch-honey-center",
+        "swatch-sage-leaf",
+        "swatch-amber-leaf",
+        "swatch-moon-frost"
+      ]
+    },
+    {
+      "id": "cozy-overlay",
+      "label": "Cozy overlay off/on",
+      "slots": [
+        "study-overlay-off",
+        "study-cozy-on"
+      ]
+    },
+    {
+      "id": "festive-overlay",
+      "label": "Winter festive off/on",
+      "slots": [
+        "study-winter-off",
+        "study-festive-on"
+      ]
+    },
+    {
+      "id": "light-detail",
+      "label": "Light and socket detail",
+      "slots": [
+        "light-unlit",
+        "light-lit",
+        "light-socket"
+      ]
+    },
+    {
+      "id": "scale-reads",
+      "label": "Scale, Wander, Look Closer, Little Universe",
+      "slots": [
+        "study-scale",
+        "study-wander",
+        "study-look-closer",
+        "study-little-universe"
+      ]
+    }
+  ],
+  "decor": [
+    {
+      "layer": "frame",
+      "type": "rect",
+      "x": 7,
+      "y": 7,
+      "w": 1522,
+      "h": 1010,
+      "r": 6,
+      "stroke": "border",
+      "width": 1.6
+    },
+    {
+      "layer": "frame",
+      "type": "rect",
+      "x": 12,
+      "y": 12,
+      "w": 1512,
+      "h": 1000,
+      "r": 4,
+      "stroke": "border",
+      "width": 0.6,
+      "opacity": 0.6
+    },
+    {
+      "layer": "frame",
+      "type": "path",
+      "d": "M7 40 Q20 22 40 7",
+      "stroke": "border",
+      "width": 1.2
+    },
+    {
+      "layer": "frame",
+      "type": "path",
+      "d": "M1496 7 Q1516 22 1529 40",
+      "stroke": "border",
+      "width": 1.2
+    },
+    {
+      "layer": "frame",
+      "type": "path",
+      "d": "M7 984 Q20 1002 40 1017",
+      "stroke": "border",
+      "width": 1.2
+    },
+    {
+      "layer": "frame",
+      "type": "path",
+      "d": "M1496 1017 Q1516 1002 1529 984",
+      "stroke": "border",
+      "width": 1.2
+    },
+    {
+      "layer": "frame",
+      "type": "star",
+      "cx": 60,
+      "cy": 28,
+      "size": 7,
+      "stroke": "ink",
+      "width": 1
+    },
+    {
+      "layer": "frame",
+      "type": "star",
+      "cx": 425,
+      "cy": 28,
+      "size": 7,
+      "stroke": "ink",
+      "width": 1
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 30,
+      "y1": 293,
+      "x2": 1506,
+      "y2": 293,
+      "width": 1
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 30,
+      "y1": 543,
+      "x2": 1506,
+      "y2": 543,
+      "width": 1
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 30,
+      "y1": 733,
+      "x2": 1506,
+      "y2": 733,
+      "width": 1
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 36,
+      "y1": 156,
+      "x2": 174,
+      "y2": 156,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "diamond",
+      "cx": 105,
+      "cy": 156,
+      "size": 4
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 36,
+      "y1": 377,
+      "x2": 174,
+      "y2": 377,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "diamond",
+      "cx": 105,
+      "cy": 377,
+      "size": 4
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 36,
+      "y1": 575,
+      "x2": 228,
+      "y2": 575,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 478,
+      "y1": 575,
+      "x2": 922,
+      "y2": 575,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "diamond",
+      "cx": 700,
+      "cy": 575,
+      "size": 3
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 1124,
+      "y1": 575,
+      "x2": 1502,
+      "y2": 575,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "diamond",
+      "cx": 1312,
+      "cy": 575,
+      "size": 3
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 38,
+      "y1": 765,
+      "x2": 300,
+      "y2": 765,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 436,
+      "y1": 765,
+      "x2": 674,
+      "y2": 765,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 964,
+      "y1": 765,
+      "x2": 1500,
+      "y2": 765,
+      "width": 0.8
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 428,
+      "y1": 565,
+      "x2": 428,
+      "y2": 724,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 1090,
+      "y1": 565,
+      "x2": 1090,
+      "y2": 724,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 404,
+      "y1": 752,
+      "x2": 404,
+      "y2": 986,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 940,
+      "y1": 752,
+      "x2": 940,
+      "y2": 986,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 1148,
+      "y1": 786,
+      "x2": 1148,
+      "y2": 980,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 1280,
+      "y1": 786,
+      "x2": 1280,
+      "y2": 980,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "line",
+      "x1": 1380,
+      "y1": 786,
+      "x2": 1380,
+      "y2": 980,
+      "stroke": "dash",
+      "dash": "4 4"
+    },
+    {
+      "layer": "rules",
+      "type": "rect",
+      "x": 808,
+      "y": 752,
+      "w": 122,
+      "h": 232,
+      "r": 10,
+      "stroke": "border",
+      "width": 1
+    },
+    {
+      "layer": "annotations",
+      "type": "line",
+      "x1": 1101,
+      "y1": 793,
+      "x2": 1101,
+      "y2": 922,
+      "stroke": "ink",
+      "width": 0.8,
+      "dash": "3 3"
+    },
+    {
+      "layer": "annotations",
+      "type": "line",
+      "x1": 1046,
+      "y1": 793,
+      "x2": 1106,
+      "y2": 793,
+      "stroke": "ink",
+      "width": 0.8,
+      "dash": "3 3"
+    },
+    {
+      "layer": "annotations",
+      "type": "line",
+      "x1": 1094,
+      "y1": 922,
+      "x2": 1108,
+      "y2": 922,
+      "stroke": "ink",
+      "width": 0.8
+    },
+    {
+      "layer": "annotations",
+      "type": "line",
+      "x1": 1084,
+      "y1": 870,
+      "x2": 1108,
+      "y2": 870,
+      "stroke": "ink",
+      "width": 0.8,
+      "dash": "3 3"
+    }
+  ],
+  "slots": [
+    {
+      "id": "brand",
+      "kind": "text",
+      "layer": "headings",
+      "style": "brand",
+      "anchor": "middle",
+      "box": {
+        "x": 86,
+        "y": 15,
+        "w": 318,
+        "h": 26
+      }
+    },
+    {
+      "id": "ornament-left",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 456,
+        "y": 10,
+        "w": 50,
+        "h": 38
+      }
+    },
+    {
+      "id": "title",
+      "kind": "text",
+      "layer": "headings",
+      "style": "title",
+      "anchor": "middle",
+      "box": {
+        "x": 512,
+        "y": 4,
+        "w": 512,
+        "h": 50
+      }
+    },
+    {
+      "id": "ornament-right",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1022,
+        "y": 10,
+        "w": 50,
+        "h": 38
+      }
+    },
+    {
+      "id": "sheet-type",
+      "kind": "text",
+      "layer": "headings",
+      "style": "brand",
+      "anchor": "middle",
+      "box": {
+        "x": 1100,
+        "y": 12,
+        "w": 410,
+        "h": 20
+      }
+    },
+    {
+      "id": "sheet-subtype",
+      "kind": "text",
+      "layer": "headings",
+      "style": "brandSmall",
+      "anchor": "middle",
+      "box": {
+        "x": 1100,
+        "y": 33,
+        "w": 410,
+        "h": 14
+      }
+    },
+    {
+      "id": "asset-name",
+      "kind": "text",
+      "layer": "headings",
+      "style": "sideTitle",
+      "anchor": "start",
+      "box": {
+        "x": 30,
+        "y": 66,
+        "w": 166,
+        "h": 80
+      },
+      "valign": "top"
+    },
+    {
+      "id": "asset-description",
+      "kind": "text",
+      "layer": "labels",
+      "style": "body",
+      "anchor": "start",
+      "box": {
+        "x": 32,
+        "y": 170,
+        "w": 160,
+        "h": 96
+      },
+      "valign": "top"
+    },
+    {
+      "id": "view-front",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 195,
+        "y": 56,
+        "w": 265,
+        "h": 208
+      },
+      "baseline": "turnaround"
+    },
+    {
+      "id": "label-view-front",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 195,
+        "y": 266,
+        "w": 265,
+        "h": 20
+      }
+    },
+    {
+      "id": "view-left",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 479,
+        "y": 56,
+        "w": 214,
+        "h": 208
+      },
+      "baseline": "turnaround"
+    },
+    {
+      "id": "label-view-left",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 479,
+        "y": 266,
+        "w": 214,
+        "h": 20
+      }
+    },
+    {
+      "id": "view-rear",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 719,
+        "y": 56,
+        "w": 266,
+        "h": 208
+      },
+      "baseline": "turnaround"
+    },
+    {
+      "id": "label-view-rear",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 719,
+        "y": 266,
+        "w": 266,
+        "h": 20
+      }
+    },
+    {
+      "id": "view-right",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1007,
+        "y": 56,
+        "w": 229,
+        "h": 208
+      },
+      "baseline": "turnaround"
+    },
+    {
+      "id": "label-view-right",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1007,
+        "y": 266,
+        "w": 229,
+        "h": 20
+      }
+    },
+    {
+      "id": "view-three-quarter",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1245,
+        "y": 56,
+        "w": 268,
+        "h": 208
+      },
+      "baseline": "turnaround"
+    },
+    {
+      "id": "label-view-three-quarter",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1245,
+        "y": 266,
+        "w": 268,
+        "h": 20
+      }
+    },
+    {
+      "id": "seasons-heading",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 32,
+        "y": 311,
+        "w": 168,
+        "h": 48
+      },
+      "valign": "top"
+    },
+    {
+      "id": "seasons-description",
+      "kind": "text",
+      "layer": "labels",
+      "style": "body",
+      "anchor": "start",
+      "box": {
+        "x": 34,
+        "y": 396,
+        "w": 160,
+        "h": 100
+      },
+      "valign": "top"
+    },
+    {
+      "id": "season-spring",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 219,
+        "y": 300,
+        "w": 284,
+        "h": 210
+      },
+      "baseline": "seasons"
+    },
+    {
+      "id": "label-season-spring",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 219,
+        "y": 512,
+        "w": 284,
+        "h": 20
+      }
+    },
+    {
+      "id": "season-summer",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 525,
+        "y": 300,
+        "w": 289,
+        "h": 210
+      },
+      "baseline": "seasons"
+    },
+    {
+      "id": "label-season-summer",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 525,
+        "y": 512,
+        "w": 289,
+        "h": 20
+      }
+    },
+    {
+      "id": "season-autumn",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 840,
+        "y": 300,
+        "w": 292,
+        "h": 210
+      },
+      "baseline": "seasons"
+    },
+    {
+      "id": "label-season-autumn",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 840,
+        "y": 512,
+        "w": 292,
+        "h": 20
+      }
+    },
+    {
+      "id": "season-winter",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1160,
+        "y": 300,
+        "w": 286,
+        "h": 210
+      },
+      "baseline": "seasons"
+    },
+    {
+      "id": "label-season-winter",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1160,
+        "y": 512,
+        "w": 286,
+        "h": 20
+      }
+    },
+    {
+      "id": "heading-bare",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 34,
+        "y": 551,
+        "w": 230,
+        "h": 20
+      }
+    },
+    {
+      "id": "bare-front",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 16,
+        "y": 578,
+        "w": 166,
+        "h": 124
+      },
+      "baseline": "technical"
+    },
+    {
+      "id": "label-bare-front",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 16,
+        "y": 704,
+        "w": 166,
+        "h": 14
+      }
+    },
+    {
+      "id": "bare-side",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 190,
+        "y": 578,
+        "w": 128,
+        "h": 124
+      },
+      "baseline": "technical"
+    },
+    {
+      "id": "label-bare-side",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 190,
+        "y": 704,
+        "w": 128,
+        "h": 14
+      }
+    },
+    {
+      "id": "root-plan",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 318,
+        "y": 596,
+        "w": 100,
+        "h": 80
+      }
+    },
+    {
+      "id": "label-root-plan",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 314,
+        "y": 680,
+        "w": 108,
+        "h": 28
+      }
+    },
+    {
+      "id": "heading-cluster",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 476,
+        "y": 551,
+        "w": 190,
+        "h": 20
+      }
+    },
+    {
+      "id": "heading-cluster-note",
+      "kind": "text",
+      "layer": "headings",
+      "style": "headingNote",
+      "anchor": "start",
+      "box": {
+        "x": 672,
+        "y": 553,
+        "w": 220,
+        "h": 16
+      }
+    },
+    {
+      "id": "cluster-blossom-twig",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 440,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-leaf-spray",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 512,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-blossom-cluster",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 584,
+        "y": 572,
+        "w": 78,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-flower-face",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 664,
+        "y": 572,
+        "w": 68,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-flower-side",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 734,
+        "y": 572,
+        "w": 42,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-flower-underside",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 780,
+        "y": 572,
+        "w": 70,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-leaf-module-summer",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 852,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-leaf-module-autumn",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 930,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "cluster-snow-cap",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1006,
+        "y": 572,
+        "w": 74,
+        "h": 96
+      },
+      "baseline": "cluster"
+    },
+    {
+      "id": "label-cluster-blossom-twig",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 436,
+        "y": 674,
+        "w": 76,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-leaf-spray",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 512,
+        "y": 674,
+        "w": 72,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-blossom-cluster",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 584,
+        "y": 674,
+        "w": 78,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-flower-face",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 662,
+        "y": 674,
+        "w": 70,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-flower-side",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 732,
+        "y": 674,
+        "w": 46,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-flower-underside",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 778,
+        "y": 674,
+        "w": 74,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-leaf-module-summer",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 852,
+        "y": 674,
+        "w": 74,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-leaf-module-autumn",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 928,
+        "y": 674,
+        "w": 76,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "label-cluster-snow-cap",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 1004,
+        "y": 674,
+        "w": 82,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "heading-materials",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 1122,
+        "y": 551,
+        "w": 130,
+        "h": 20
+      }
+    },
+    {
+      "id": "heading-materials-note",
+      "kind": "text",
+      "layer": "headings",
+      "style": "headingNote",
+      "anchor": "start",
+      "box": {
+        "x": 1262,
+        "y": 553,
+        "w": 200,
+        "h": 16
+      }
+    },
+    {
+      "id": "swatch-bark",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1104,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-rose-petal",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1164,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-cream-petal",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1224,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-honey-center",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1284,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-sage-leaf",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1342,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-amber-leaf",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1402,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "swatch-moon-frost",
+      "kind": "swatch",
+      "layer": "swatches",
+      "box": {
+        "x": 1464,
+        "y": 590,
+        "w": 54,
+        "h": 112
+      }
+    },
+    {
+      "id": "materials-note",
+      "kind": "text",
+      "layer": "labels",
+      "style": "annotation",
+      "anchor": "middle",
+      "box": {
+        "x": 1100,
+        "y": 711,
+        "w": 424,
+        "h": 13
+      }
+    },
+    {
+      "id": "heading-overlay",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 36,
+        "y": 741,
+        "w": 196,
+        "h": 20
+      }
+    },
+    {
+      "id": "heading-overlay-note",
+      "kind": "text",
+      "layer": "headings",
+      "style": "headingNote",
+      "anchor": "start",
+      "box": {
+        "x": 236,
+        "y": 743,
+        "w": 70,
+        "h": 16
+      }
+    },
+    {
+      "id": "study-overlay-off",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 15,
+        "y": 764,
+        "w": 186,
+        "h": 166
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-overlay-off",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 15,
+        "y": 938,
+        "w": 186,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-overlay-off-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 9,
+        "y": 958,
+        "w": 198,
+        "h": 14
+      }
+    },
+    {
+      "id": "study-cozy-on",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 205,
+        "y": 764,
+        "w": 190,
+        "h": 166
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-cozy-on",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 205,
+        "y": 938,
+        "w": 190,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-cozy-on-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 199,
+        "y": 958,
+        "w": 202,
+        "h": 14
+      }
+    },
+    {
+      "id": "study-winter-off",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 415,
+        "y": 764,
+        "w": 190,
+        "h": 166
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-winter-off",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 415,
+        "y": 938,
+        "w": 190,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-winter-off-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 409,
+        "y": 958,
+        "w": 202,
+        "h": 14
+      }
+    },
+    {
+      "id": "study-festive-on",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 612,
+        "y": 764,
+        "w": 192,
+        "h": 166
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-festive-on",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 612,
+        "y": 938,
+        "w": 192,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-festive-on-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 606,
+        "y": 958,
+        "w": 204,
+        "h": 14
+      }
+    },
+    {
+      "id": "heading-winter",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 434,
+        "y": 741,
+        "w": 180,
+        "h": 20
+      }
+    },
+    {
+      "id": "heading-light",
+      "kind": "text",
+      "layer": "headings",
+      "style": "headingNote",
+      "anchor": "middle",
+      "box": {
+        "x": 812,
+        "y": 759,
+        "w": 112,
+        "h": 16
+      }
+    },
+    {
+      "id": "light-unlit",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 818,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      }
+    },
+    {
+      "id": "label-light-unlit",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 814,
+        "y": 849,
+        "w": 58,
+        "h": 12
+      }
+    },
+    {
+      "id": "light-lit",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 872,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      }
+    },
+    {
+      "id": "label-light-lit",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 868,
+        "y": 849,
+        "w": 58,
+        "h": 12
+      }
+    },
+    {
+      "id": "light-socket",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 816,
+        "y": 862,
+        "w": 112,
+        "h": 64
+      }
+    },
+    {
+      "id": "label-light-socket",
+      "kind": "text",
+      "layer": "labels",
+      "style": "tiny",
+      "anchor": "middle",
+      "box": {
+        "x": 810,
+        "y": 930,
+        "w": 124,
+        "h": 42
+      },
+      "valign": "top"
+    },
+    {
+      "id": "heading-scale",
+      "kind": "text",
+      "layer": "headings",
+      "style": "heading",
+      "anchor": "start",
+      "box": {
+        "x": 962,
+        "y": 741,
+        "w": 380,
+        "h": 20
+      }
+    },
+    {
+      "id": "study-scale",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 946,
+        "y": 782,
+        "w": 150,
+        "h": 144
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "annot-scale-tree",
+      "kind": "text",
+      "layer": "annotations",
+      "style": "annotation",
+      "anchor": "start",
+      "box": {
+        "x": 1106,
+        "y": 829,
+        "w": 46,
+        "h": 14
+      }
+    },
+    {
+      "id": "annot-scale-player",
+      "kind": "text",
+      "layer": "annotations",
+      "style": "annotation",
+      "anchor": "start",
+      "box": {
+        "x": 1104,
+        "y": 886,
+        "w": 50,
+        "h": 14
+      }
+    },
+    {
+      "id": "label-scale",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 946,
+        "y": 938,
+        "w": 196,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-scale-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 928,
+        "y": 958,
+        "w": 232,
+        "h": 14
+      }
+    },
+    {
+      "id": "study-wander",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1154,
+        "y": 782,
+        "w": 124,
+        "h": 144
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-wander",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1154,
+        "y": 938,
+        "w": 124,
+        "h": 20
+      }
+    },
+    {
+      "id": "label-wander-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 1154,
+        "y": 958,
+        "w": 124,
+        "h": 14
+      }
+    },
+    {
+      "id": "study-look-closer",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1286,
+        "y": 812,
+        "w": 90,
+        "h": 92
+      }
+    },
+    {
+      "id": "label-look-closer",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1282,
+        "y": 922,
+        "w": 100,
+        "h": 36
+      }
+    },
+    {
+      "id": "label-look-closer-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 1282,
+        "y": 962,
+        "w": 100,
+        "h": 13
+      }
+    },
+    {
+      "id": "study-little-universe",
+      "kind": "image",
+      "layer": "art",
+      "box": {
+        "x": 1384,
+        "y": 782,
+        "w": 140,
+        "h": 140
+      },
+      "baseline": "studies"
+    },
+    {
+      "id": "label-little-universe",
+      "kind": "text",
+      "layer": "labels",
+      "style": "label",
+      "anchor": "middle",
+      "box": {
+        "x": 1384,
+        "y": 922,
+        "w": 140,
+        "h": 36
+      }
+    },
+    {
+      "id": "label-little-universe-sub",
+      "kind": "text",
+      "layer": "labels",
+      "style": "sublabel",
+      "anchor": "middle",
+      "box": {
+        "x": 1378,
+        "y": 962,
+        "w": 152,
+        "h": 13
+      }
+    }
+  ]
+}

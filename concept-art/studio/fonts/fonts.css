@@ -1,0 +1,4 @@
+/* Bundled OFL fonts; licences in OFL-*.txt beside this file. Same faces the exports embed. */
+@font-face { font-family: 'WSH Display'; src: url(cormorant-garamond-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'WSH Text'; src: url(eb-garamond-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'WSH Italic'; src: url(eb-garamond-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; }
