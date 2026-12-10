@@ -106,6 +106,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 
 - [trees-and-ground-cover](environment/trees-and-ground-cover.png), the master: T01 Cloudblossom, T02 Lantern Willow, T03 Orchard Apple, T04 Woodland, T05 Whispering and T06 Moonleaf trees, with G01 Meadow Grass, G02 Tall Wild Grass, G03 Golden Seedgrass, G04 Pondside Reeds, G05 Clover Ground Cover and G06 Moonlit Grass
 - [T01-cloudblossom-tree](environment/T01-cloudblossom-tree.png)
+- [T02-species-turnaround-r01](environment/T02-species-turnaround-r01.png), generated in ChatGPT on 10 December 2026 from the approved [T02 plan r01](engine/plans/T02-species-turnaround-r01.md); review in that plan
 
 ## Player base, skin tones, hair and clothing
 

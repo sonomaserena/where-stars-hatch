@@ -228,5 +228,22 @@ Attach the Trees & Ground Cover master before using this prompt. The words below
 - Approval status: `approved` 2026-12-10 for r01 at `f4ee4c2`; recorded above. Do not request approval again for this revision.
 - Attach for generation: the Trees & Ground Cover master (`concept-art/environment/trees-and-ground-cover.png`, SHA-256 `bf5fa1fce983e0bb4380412f42d63a434569dc67b22ae96ed8c48f599c9bddd6`), required. Optionally the T01 production sheet (`concept-art/environment/T01-cloudblossom-tree.png`) as a layout reference only.
 - Blockers: none.
-- Next action: generate in ChatGPT from Part 2 with the master attached. After generation, register the delivered image with path, checksum and source, review it against §11, and record the artistic review separately. No generation, spending, external transfer, 3D construction or deployment is authorized by this plan.
+- Next action: see the generation and review record below. No generation, spending, external transfer, 3D construction or deployment is authorized by this plan.
 - Compiler: `node concept-art/engine/brief.mjs concept-art/engine/plans/T02-species-turnaround-r01.json` was run in a checkout at `48eff37` and passed schema validation (formatting only; it establishes neither artistic nor runtime acceptance).
+
+## Generation and review record
+
+**Output.** Generated in ChatGPT from Part 2 and supplied by the founder to the Claude Code session on 2026-12-10 (attachment `2FC7458B-30F9-4044-8B22-BFA63690F8CB.png`). Registered as `concept-art/environment/T02-species-turnaround-r01.png`, 1536 × 1024 PNG, 2,971,142 bytes, SHA-256 `2ca33273a647317e8be5f4b724f7f487369cf66b30c73fa983e42a879dacac49`.
+
+**Agent review against §11** (Claude Code, 2026-12-10, visual inspection of the full sheet and enlarged band crops; no measurement): `needs correction` in specific panels. Founder artistic verdict: pending.
+
+Present and faithful: all five turnaround labels; four distinct seasons on a recognisably shared trunk; spring leafing on the upper strands with bare lower whips; autumn thinning from the tips; winter golden-ochre whips with snow only on branch tops; strand build with hanger point, spine, leaf pair, single leaf face/profile/underside, four seasonal strands and REST/BREEZE; all 19 swatch names; cozy and festive overlays as removable attachments; pond edge with the hem clear of the water; scale with player at 0.40H. Strands read as separate, hems clear the ground, no built-in lanterns or glow in core rows, no blossoms or fruit.
+
+Corrections needed:
+
+1. **BARE BRANCHING does not describe this tree.** It shows a generic upright deciduous skeleton with no arching hanger branches and no strand lines, and it does not match the turnaround trunk. Its key reassigns the branch IDs (B1 main leader, B2 secondary leader, B3 sweeping limb, B4 inner fork limb) instead of §3 (B1 sweeping limb, B2 side branch, B3 near arch, B4 far arch). ROOT PLAN (TOP) shows a root star instead of the arch, parting and pivot map. The WINTER panel is currently the better skeleton reference.
+2. **Turnarounds are not true rotations.** The sweeping limb B1 appears side-on in FRONT, RIGHT and 3/4; in RIGHT it should be foreshortened toward the viewer, and REAR should show it to the viewer's left. REAR is as wide as FRONT where depth should be narrower, and its parting is central rather than offset (P2). Treat these four views as appearance targets and resolve geometry in the Blender blockout rather than by regeneration.
+3. **Labels.** Header reads "PRODUCTON CONCEPT SHEET" and "CELESTIAL FOLKCAFT"; the Leaf underside hex is illegible. Some hex values are ambiguous at this resolution (B/8).
+4. **Minor deviations.** The cozy unlit/lit inset shows a glass bulb rather than a paper lantern. LOOK CLOSER shows a leaf close-up and LITTLE UNIVERSE a grove ("forest density") instead of three shrinking silhouettes; the latter does not represent the planet-scale read.
+
+Recommended correction: panel-level edits for items 1 and 3 (and optionally 4) against this plan; no new plan revision needed, since they restore approved content. No production, motion or runtime acceptance is implied.
