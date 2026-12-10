@@ -753,6 +753,665 @@
  ],
  "plans": [
   {
+   "id": "BRD-001-emblem-icons-r01",
+   "code": "BRD-001",
+   "revision": 1,
+   "category": "branding",
+   "title": "Paired-star emblem and icon family",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+   "markdown": "concept-art/engine/plans/BRD-001-emblem-icons-r01.md",
+   "json": "concept-art/engine/plans/BRD-001-emblem-icons-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+   ],
+   "brief": "BRD-001-r01 · Paired-star emblem and icon family\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/title-screen.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/asset-register.json@d43bc46ab86651e69211592da42c5920340e0045\ndesign/decisions.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/visual-spec.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/coverage.json@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/plans/BRD-001-wordmark-r01.md@d43bc46ab86651e69211592da42c5920340e0045\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Two four-point stars with softened tapered tips, comparable weight and slight vertical offset, connected by one delicate curved thread; compatible with approved wordmark plan.\nmaterials: Flat #29334F #F5E6CC #E3B675 #58303F and black/white; no textured glyphs or bevel.\nscale: Normalized 100-unit square, star centers near (30,56)/(70,38), diameters 22–26 units, curve stops short of tips; clear space one star diameter; inner 60% mask-safe starting target. These are proposed optical anchors, not tested minima.\nstates: Primary, reverse, mono, tiny simplified mark, square/masked icon and favicon; companion lockup.\nclearances: Preserve open space between stars, thread, mask edges; no 3D, seasonal or articulation requirements. Editable vectors and actual-size/mask tests after review.\nvariation: Optical star shape, spacing, thread weight may vary, retain exactly two stars and one curve. No crescent, third star, invented wordmark or third-party imitation.\nsourceStatus: D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; No existing image required for independent emblem planning. Accepted wordmark artwork is a future dependency for final combined lockup; no wordmark image exists yet. Manual brief; compiler not run; generation paused.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "emblem-icons",
+   "assignment": "BRD-001-emblem-icons",
+   "sha256": {
+    "json": "c2096ea182947060d087ba4fe85736ff3614ab4c34b2b1be1fefb03f30b893ad",
+    "markdown": "120f796afe669a90abc05576ee62d0b5188b7f8c8c3f4f00043554f4ff8d4811"
+   },
+   "spec": {
+    "identity": "Two four-point stars with softened tapered tips, comparable weight and slight vertical offset, connected by one delicate curved thread; compatible with approved wordmark plan.",
+    "materials": "Flat #29334F #F5E6CC #E3B675 #58303F and black/white; no textured glyphs or bevel.",
+    "scale": "Normalized 100-unit square, star centers near (30,56)/(70,38), diameters 22–26 units, curve stops short of tips; clear space one star diameter; inner 60% mask-safe starting target. These are proposed optical anchors, not tested minima.",
+    "states": "Primary, reverse, mono, tiny simplified mark, square/masked icon and favicon; companion lockup.",
+    "clearances": "Preserve open space between stars, thread, mask edges; no 3D, seasonal or articulation requirements. Editable vectors and actual-size/mask tests after review.",
+    "variation": "Optical star shape, spacing, thread weight may vary, retain exactly two stars and one curve. No crescent, third star, invented wordmark or third-party imitation.",
+    "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; No existing image required for independent emblem planning. Accepted wordmark artwork is a future dependency for final combined lockup; no wordmark image exists yet. Manual brief; compiler not run; generation paused."
+   },
+   "palette": [
+    {
+     "name": "Flat",
+     "hex": "#29334F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "#F5E6CC",
+     "hex": "#F5E6CC",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "#E3B675",
+     "hex": "#E3B675",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "#58303F",
+     "hex": "#58303F",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
+   "id": "BRD-001-wordmark-r01",
+   "code": "BRD-001",
+   "revision": 1,
+   "category": "branding",
+   "title": "Where Stars Hatch — wordmark concept",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder expressly approved BRD-001-wordmark-r01 and paused image generation",
+   "markdown": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+   "json": "concept-art/engine/plans/BRD-001-wordmark-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "f11e69c1c625b23fa243d5c6c0f32956f06f2938"
+    }
+   ],
+   "brief": "BRD-001-r01 · Where Stars Hatch — wordmark concept\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\ndesign/title-screen.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\ndesign/asset-register.json@f11e69c1c625b23fa243d5c6c0f32956f06f2938\ndesign/decisions.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\ndesign/visual-spec.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\nconcept-art/engine/README.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\nconcept-art/engine/coverage.json@f11e69c1c625b23fa243d5c6c0f32956f06f2938\nconcept-art/README.md@f11e69c1c625b23fa243d5c6c0f32956f06f2938\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Original title-case stacked Where / Stars / Hatch, Stars largest, warm storybook serif, softened W entry, flowing S spine, arched H crossbar, paired four-point stars and subtle curved thread. No existing logo or third-party font imitation.\nmaterials: Flat clean wordmark; #29334F indigo, #F5E6CC parchment, #E3B675 amber, #58303F mulberry; monochrome black/white. Paper texture only outside glyphs.\nscale: 3:2 sheet; Stars cap height H=1, Hatch ~0.85H, Where ~0.45H; illustrative width studies 180/120/80 CSS px, clear space starting target one star diameter; not measured minima. No physical scale.\nstates: Primary stacked, horizontal, simplified two-line, light/dark and one-color; letterform details, palette, clear-space and small read. Standalone icons deferred to dedicated assignment.\nclearances: Open counters and optical spacing; no collision of letters, stars or thread. Separate editable wordmark and emblem masters after visual approval. 3D mesh, rig, seasons and articulation not applicable.\nvariation: Only custom glyph refinements, spacing and restrained thread curve; one coherent identity, exact wording. No scenery, characters, public branding or final adoption before clearance.\nsourceStatus: D-031 written direction inspected at pinned source; prior in-chat SVG described as illustrative only. No required image input for original lettering. Exact r01 founder-approved December 10, 2026 at d43bc46ab86651e69211592da42c5920340e0045; image generation explicitly paused; compiler not run; use standalone Markdown Image-generation brief. No generated output yet.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "wordmark",
+   "assignment": "BRD-001-wordmark",
+   "sha256": {
+    "json": "34d742e24a199a1180fed1ac29cc399715f416dfe5666612b2dcae628ed7ecb4",
+    "markdown": "20b48072b66795d7b42a9751cada1a46c53e1e41da46d12f10cbfb2b34c8044e"
+   },
+   "spec": {
+    "identity": "Original title-case stacked Where / Stars / Hatch, Stars largest, warm storybook serif, softened W entry, flowing S spine, arched H crossbar, paired four-point stars and subtle curved thread. No existing logo or third-party font imitation.",
+    "materials": "Flat clean wordmark; #29334F indigo, #F5E6CC parchment, #E3B675 amber, #58303F mulberry; monochrome black/white. Paper texture only outside glyphs.",
+    "scale": "3:2 sheet; Stars cap height H=1, Hatch ~0.85H, Where ~0.45H; illustrative width studies 180/120/80 CSS px, clear space starting target one star diameter; not measured minima. No physical scale.",
+    "states": "Primary stacked, horizontal, simplified two-line, light/dark and one-color; letterform details, palette, clear-space and small read. Standalone icons deferred to dedicated assignment.",
+    "clearances": "Open counters and optical spacing; no collision of letters, stars or thread. Separate editable wordmark and emblem masters after visual approval. 3D mesh, rig, seasons and articulation not applicable.",
+    "variation": "Only custom glyph refinements, spacing and restrained thread curve; one coherent identity, exact wording. No scenery, characters, public branding or final adoption before clearance.",
+    "sourceStatus": "D-031 written direction inspected at pinned source; prior in-chat SVG described as illustrative only. No required image input for original lettering. Exact r01 founder-approved December 10, 2026 at d43bc46ab86651e69211592da42c5920340e0045; image generation explicitly paused; compiler not run; use standalone Markdown Image-generation brief. No generated output yet."
+   },
+   "palette": [
+    {
+     "name": "Midnight indigo",
+     "hex": "#29334F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "warm parchment",
+     "hex": "#F5E6CC",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "honey amber",
+     "hex": "#E3B675",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "mulberry",
+     "hex": "#58303F",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
+   "id": "BRD-002-atmosphere-transition-r01",
+   "code": "BRD-002",
+   "revision": 1,
+   "category": "branding",
+   "title": "Where Wonder Sleeps — atmosphere and opening transition",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+   "markdown": "concept-art/engine/plans/BRD-002-atmosphere-transition-r01.md",
+   "json": "concept-art/engine/plans/BRD-002-atmosphere-transition-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-05-bear-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-06-bunny-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-03-button.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+   ],
+   "brief": "BRD-002-r01 · Where Wonder Sleeps — atmosphere and opening transition\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/title-screen.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/asset-register.json@d43bc46ab86651e69211592da42c5920340e0045\ndesign/decisions.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/visual-spec.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/coverage.json@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/plans/BRD-001-wordmark-r01.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-04-fox-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-05-bear-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-06-bunny-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-07-axolotl-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-02-mrs-birdsong.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-03-button.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@d43bc46ab86651e69211592da42c5920340e0045\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Quiet living illustration, entirely still toys, two-star logo trace and gentle window/light movement. Short pre-birth bridge to optional intro; audio after permitted interaction only.\nmaterials: Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Subtle opacity/light layers, no bloom over text; warm amber and cool lavender.\nscale: Matched accepted camera and layer registration. Provisional timing: trace 0–1.2s, Play fade ~0.4s, curtain cycle 8–12s, sparse irregular twinkle; menu available t=0, instant skip. Targets not tested.\nstates: Static, atmosphere, finished logo, brief transition, instant skip, muted and interaction-gated lullaby. Logo trace once, no continuous logo shimmer required.\nclearances: Only curtains, sky, lamp, shadows and dust move. No toy breathing/blink/ear motion, no flashing or sudden sound, no occluded controls; masks/pivots instead of 3D articulation.\nvariation: Adjust timing/light amplitude at test stage. Distant owl sound atmospheric only, no ecology encounter. No audio generation, personal data, premature hatching or fake real gameplay.\nsourceStatus: D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Manual brief; compiler not run; generation paused.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "atmosphere-transition",
+   "assignment": "BRD-002-atmosphere-transition",
+   "sha256": {
+    "json": "13189623b1ef7c121616e4a56224d8160e3886aa32aacea1e9ffd143fcaf7432",
+    "markdown": "956049a5df32dfec2b129ba6b141f173e73d8e24041e0f9afd60d7ff4faa4778"
+   },
+   "spec": {
+    "identity": "Quiet living illustration, entirely still toys, two-star logo trace and gentle window/light movement. Short pre-birth bridge to optional intro; audio after permitted interaction only.",
+    "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Subtle opacity/light layers, no bloom over text; warm amber and cool lavender.",
+    "scale": "Matched accepted camera and layer registration. Provisional timing: trace 0–1.2s, Play fade ~0.4s, curtain cycle 8–12s, sparse irregular twinkle; menu available t=0, instant skip. Targets not tested.",
+    "states": "Static, atmosphere, finished logo, brief transition, instant skip, muted and interaction-gated lullaby. Logo trace once, no continuous logo shimmer required.",
+    "clearances": "Only curtains, sky, lamp, shadows and dust move. No toy breathing/blink/ear motion, no flashing or sudden sound, no occluded controls; masks/pivots instead of 3D articulation.",
+    "variation": "Adjust timing/light amplitude at test stage. Distant owl sound atmospheric only, no ecology encounter. No audio generation, personal data, premature hatching or fake real gameplay.",
+    "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Manual brief; compiler not run; generation paused."
+   },
+   "palette": [
+    {
+     "name": "Midnight indigo",
+     "hex": "#29334F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty lavender",
+     "hex": "#A99BC9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "warm parchment",
+     "hex": "#F5E6CC",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "honey amber",
+     "hex": "#E3B675",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty rose",
+     "hex": "#C98E9E",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "woodland sage",
+     "hex": "#91AA78",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "mulberry",
+     "hex": "#58303F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "wood",
+     "hex": "#A47E5D",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
+   "id": "BRD-002-bedroom-composition-r01",
+   "code": "BRD-002",
+   "revision": 1,
+   "category": "branding",
+   "title": "Where Wonder Sleeps — master bedroom vignette",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+   "markdown": "concept-art/engine/plans/BRD-002-bedroom-composition-r01.md",
+   "json": "concept-art/engine/plans/BRD-002-bedroom-composition-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-05-bear-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-06-bunny-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-03-button.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+   ],
+   "brief": "BRD-002-r01 · Where Wonder Sleeps — master bedroom vignette\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/title-screen.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/asset-register.json@d43bc46ab86651e69211592da42c5920340e0045\ndesign/decisions.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/visual-spec.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/coverage.json@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/plans/BRD-001-wordmark-r01.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-04-fox-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-05-bear-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-06-bunny-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-07-axolotl-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-02-mrs-birdsong.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-03-button.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@d43bc46ab86651e69211592da42c5920340e0045\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.\nmaterials: Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Gouache/watercolor, paper grain, painted wood, felt, embroidery, knit and muted brass, warm amber/cool lavender.\nscale: Chest width = 1.0; toy body heights 0.20–0.32 chest width (bunny ears taller), Birdsong ~0.34, Button ~0.10, egg ~0.12, cottage ~0.16. Gentle three-quarter view from slightly above chest, one contact plane and horizon. Wide 16:9, portrait 9:16; proposed scene-relative dimensions, not metres.\nstates: Quiet night master, portrait reflow, values, material detail and warm/cool light breakdown; no seasonal requirements for symbolic scene.\nclearances: Readable ears, faces, gills, tails, separated silhouettes and support contacts. Deliberate UI negative space, no baked lettering/buttons. No 3D mesh/rig or real-room dimensions.\nvariation: Optically adjust placement and lighting; keep six inanimate toys, closed egg, two stars, tree silhouettes, no growth spoilers, owner or playable room.\nsourceStatus: D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Attach the actual eight inspected plates and original master tree image when generating; accepted brand artwork not needed for unlettered master. Manual brief; compiler not run; generation paused.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "bedroom-composition",
+   "assignment": "BRD-002-bedroom-composition",
+   "sha256": {
+    "json": "0d6c071d9ec5a24029d281587966c0732c816cb4d540ce320fa99b9d9b69fe9c",
+    "markdown": "a0fb02d283b6b1069a5bbd4ddd589b8ac1c536454f2b3ef91ab57ba391f32af4"
+   },
+   "spec": {
+    "identity": "Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.",
+    "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Gouache/watercolor, paper grain, painted wood, felt, embroidery, knit and muted brass, warm amber/cool lavender.",
+    "scale": "Chest width = 1.0; toy body heights 0.20–0.32 chest width (bunny ears taller), Birdsong ~0.34, Button ~0.10, egg ~0.12, cottage ~0.16. Gentle three-quarter view from slightly above chest, one contact plane and horizon. Wide 16:9, portrait 9:16; proposed scene-relative dimensions, not metres.",
+    "states": "Quiet night master, portrait reflow, values, material detail and warm/cool light breakdown; no seasonal requirements for symbolic scene.",
+    "clearances": "Readable ears, faces, gills, tails, separated silhouettes and support contacts. Deliberate UI negative space, no baked lettering/buttons. No 3D mesh/rig or real-room dimensions.",
+    "variation": "Optically adjust placement and lighting; keep six inanimate toys, closed egg, two stars, tree silhouettes, no growth spoilers, owner or playable room.",
+    "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Attach the actual eight inspected plates and original master tree image when generating; accepted brand artwork not needed for unlettered master. Manual brief; compiler not run; generation paused."
+   },
+   "palette": [
+    {
+     "name": "Midnight indigo",
+     "hex": "#29334F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty lavender",
+     "hex": "#A99BC9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "warm parchment",
+     "hex": "#F5E6CC",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "honey amber",
+     "hex": "#E3B675",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty rose",
+     "hex": "#C98E9E",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "woodland sage",
+     "hex": "#91AA78",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "mulberry",
+     "hex": "#58303F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "wood",
+     "hex": "#A47E5D",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
+   "id": "BRD-002-modular-layers-r01",
+   "code": "BRD-002",
+   "revision": 1,
+   "category": "branding",
+   "title": "Where Wonder Sleeps — modular illustration library",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+   "markdown": "concept-art/engine/plans/BRD-002-modular-layers-r01.md",
+   "json": "concept-art/engine/plans/BRD-002-modular-layers-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-05-bear-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-06-bunny-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/characters/CH-03-button.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+   ],
+   "brief": "BRD-002-r01 · Where Wonder Sleeps — modular illustration library\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/title-screen.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/asset-register.json@d43bc46ab86651e69211592da42c5920340e0045\ndesign/decisions.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/visual-spec.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/coverage.json@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/plans/BRD-001-wordmark-r01.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-04-fox-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-05-bear-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-06-bunny-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-07-axolotl-family.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-02-mrs-birdsong.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/characters/CH-03-button.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@d43bc46ab86651e69211592da42c5920340e0045\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Independent layers that reassemble the master vignette at consistent scale, pose and lighting. Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.\nmaterials: Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Common paper/felt grain and edge softness; local material shade baked, scene cast shadows separate.\nscale: Match accepted master camera and chest=1 scale. Record per-layer source canvas bounds, registration points, z-index, mask, padding and responsive position; scene-relative anchors only.\nstates: Isolated components, exploded stack, assembled wide/portrait, light on/off and static alternative. Independent curtain/sky/light layers; toys still.\nclearances: Complete shapes behind overlaps, clean alpha/padding, separate contact shadows, no neighboring pixels or clipped gills/tails/ears. Checkerboard illustration alone does not prove transparency. No 3D rig.\nvariation: Only padding, responsive placement and masks can vary; match accepted master poses and lighting. No redesign, duplicate IDs, baked wordmark or menu.\nsourceStatus: D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Manual brief; compiler not run; generation paused.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "modular-layers",
+   "assignment": "BRD-002-modular-layers",
+   "sha256": {
+    "json": "bab595c7760d7727463d1103da20785675e581bbb3f2c4e1fb67e1074a0483fe",
+    "markdown": "86c3cb8c4067a02199e1778d0ab13c951f5978749f2cd3cdcc9a6dad41f63be2"
+   },
+   "spec": {
+    "identity": "Independent layers that reassemble the master vignette at consistent scale, pose and lighting. Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.",
+    "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Common paper/felt grain and edge softness; local material shade baked, scene cast shadows separate.",
+    "scale": "Match accepted master camera and chest=1 scale. Record per-layer source canvas bounds, registration points, z-index, mask, padding and responsive position; scene-relative anchors only.",
+    "states": "Isolated components, exploded stack, assembled wide/portrait, light on/off and static alternative. Independent curtain/sky/light layers; toys still.",
+    "clearances": "Complete shapes behind overlaps, clean alpha/padding, separate contact shadows, no neighboring pixels or clipped gills/tails/ears. Checkerboard illustration alone does not prove transparency. No 3D rig.",
+    "variation": "Only padding, responsive placement and masks can vary; match accepted master poses and lighting. No redesign, duplicate IDs, baked wordmark or menu.",
+    "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Manual brief; compiler not run; generation paused."
+   },
+   "palette": [
+    {
+     "name": "Midnight indigo",
+     "hex": "#29334F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty lavender",
+     "hex": "#A99BC9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "warm parchment",
+     "hex": "#F5E6CC",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "honey amber",
+     "hex": "#E3B675",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty rose",
+     "hex": "#C98E9E",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "woodland sage",
+     "hex": "#91AA78",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "mulberry",
+     "hex": "#58303F",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "wood",
+     "hex": "#A47E5D",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
+   "id": "BRD-003-responsive-menu-r01",
+   "code": "BRD-003",
+   "revision": 1,
+   "category": "branding",
+   "title": "Responsive title screen and navigation",
+   "status": "approved",
+   "statusDate": "2026-12-10; founder explicitly approved all six saved branding concept plans",
+   "markdown": "concept-art/engine/plans/BRD-003-responsive-menu-r01.md",
+   "json": "concept-art/engine/plans/BRD-003-responsive-menu-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/title-screen.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+     "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+     "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+   ],
+   "brief": "BRD-003-r01 · Responsive title screen and navigation\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/title-screen.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/asset-register.json@d43bc46ab86651e69211592da42c5920340e0045\ndesign/decisions.md@d43bc46ab86651e69211592da42c5920340e0045\ndesign/visual-spec.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/coverage.json@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/README.md@d43bc46ab86651e69211592da42c5920340e0045\nconcept-art/engine/plans/BRD-001-wordmark-r01.md@d43bc46ab86651e69211592da42c5920340e0045\nWordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.\nidentity: Live wordmark and accessible controls over independent bedroom art. First visit Play / Settings / Credits; returning Return to garden / New game / Settings / Credits. Preserve save protection, sample couple and unknown birth-time paths.\nmaterials: Readable complementary UI type, parchment controls, mulberry text, understated borders and restrained celestial marks; approved brand vector separate. Use indigo contrast surfaces where needed.\nscale: Proposed CSS targets 44x44 px touch area, 16px body baseline, 16px margin plus safe-area insets; not measured. Wide logo/menu left art right; portrait title top, toys/window center, quiet menu below; adapt short landscape/text zoom, no one-size crop.\nstates: First/returning, focus/pressed/disabled, sound on/off, reduced motion, confirmation/cancel, intro skip, settings and credits.\nclearances: No overlap with faces/title/window, safe areas and focus visible, reflow or scroll if needed. 3D geometry/seasons not applicable; contrast and touch targets replace physical fields.\nvariation: Responsive placement and control stacking may vary; exact labels and save-safe flow stay fixed. No new accounts, ads, destructive reset or pre-Play chart form.\nsourceStatus: D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Final menu art requires approved wordmark and bedroom output. Placeholder planning may proceed, but no final visual prototype or UI implementation now. Manual brief; compiler not run; generation paused.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "responsive-menu",
+   "assignment": "BRD-003-responsive-menu",
+   "sha256": {
+    "json": "af65ad787eae23212a872543f98e99bbefa6c4dd3526b90e9a7abdb46f462c5c",
+    "markdown": "aa88a417b5341113906d575f7a491e81daf5e8fdad3f0bcb93593ad552f3d4d8"
+   },
+   "spec": {
+    "identity": "Live wordmark and accessible controls over independent bedroom art. First visit Play / Settings / Credits; returning Return to garden / New game / Settings / Credits. Preserve save protection, sample couple and unknown birth-time paths.",
+    "materials": "Readable complementary UI type, parchment controls, mulberry text, understated borders and restrained celestial marks; approved brand vector separate. Use indigo contrast surfaces where needed.",
+    "scale": "Proposed CSS targets 44x44 px touch area, 16px body baseline, 16px margin plus safe-area insets; not measured. Wide logo/menu left art right; portrait title top, toys/window center, quiet menu below; adapt short landscape/text zoom, no one-size crop.",
+    "states": "First/returning, focus/pressed/disabled, sound on/off, reduced motion, confirmation/cancel, intro skip, settings and credits.",
+    "clearances": "No overlap with faces/title/window, safe areas and focus visible, reflow or scroll if needed. 3D geometry/seasons not applicable; contrast and touch targets replace physical fields.",
+    "variation": "Responsive placement and control stacking may vary; exact labels and save-safe flow stay fixed. No new accounts, ads, destructive reset or pre-Play chart form.",
+    "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Final menu art requires approved wordmark and bedroom output. Placeholder planning may proceed, but no final visual prototype or UI implementation now. Manual brief; compiler not run; generation paused."
+   },
+   "palette": []
+  },
+  {
    "id": "T01-species-turnaround-r01",
    "code": "T01",
    "revision": 1,
@@ -1128,12 +1787,12 @@
   },
   "botanical": {
    "category": "Botanical collection",
-   "panels": "Front, side, back and three-quarter; stem attachment, leaf underside, repeatable clump and waterline; flowering and dormant states.",
-   "required": "flowers, shrubs, ferns, vines, fungi, reeds, lily pads and aquatic plants"
+   "panels": "Matched front/side/back/three-quarter and common scale; stem/leaf underside, attachment, buds/blooms, seed heads, dormancy and four-season states, repeatable colonies and waterline where applicable. Fungi cap, gills, substrate and clusters; fairy-ring plan, day/night and ordinary/special states; meadow composition, route clearance and game-distance readability. Adapt panel coverage to the subject with justified equivalents.",
+   "required": "Existing parent families; D-029 twelve named flower species, six fungi, woodland foliage, aquatic plants, G04 reeds/cattails and BOT-037 fairy ring. Required collection and focused/system assignments: design/asset-register.json; design/living-rhythm.md."
   },
   "people": {
    "category": "Player and residents",
-   "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance.",
+   "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.",
    "required": "player; residents by character ID"
   },
   "companion": {
@@ -1163,13 +1822,13 @@
   },
   "wildlife": {
    "category": "Ambient wildlife",
-   "panels": "Matched turnarounds, wing/leg clearance, rest and motion extremes, read at game distance, static accessible equivalent.",
-   "required": "butterfly, moth, bee, firefly, frog, snail"
+   "panels": "Matched turnarounds, wing/leg/tail clearance, rest and motion extremes, contact, takeoff/landing or locomotion where applicable, game-distance read and static accessible equivalent. Comparative availability study: habitat, time/day phase, seasons, weather, cadence, presence/absence/return, quiet sound/visual cues and no missed progression. Use applicable panels for focus vs system studies.",
+   "required": "WLD-001–016: butterfly, moth, bee, firefly, frog, snail, owl, mourning dove, squirrel, field mouse, ladybird, dragonfly, moon-coloured beetle, bat, luminous snail, night sprite. Group overview, subgroup comparisons, individual anatomy-motion and availability comparison required per design/asset-register.json and design/living-rhythm.md."
   },
   "architecture": {
    "category": "Cottage, landmarks and modular buildings",
-   "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident.",
-   "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge"
+   "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.",
+   "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge; D-033 railway track, concealed portals and route/encounter (design/midnight-railway.md)."
   },
   "furniture": {
    "category": "Furniture",
@@ -1178,8 +1837,8 @@
   },
   "prop": {
    "category": "Everyday props",
-   "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant.",
-   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments"
+   "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.",
+   "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md)."
   },
   "food": {
    "category": "Food and collectibles",
@@ -1194,7 +1853,7 @@
   "decor": {
    "category": "Seasonal, cozy and holiday kits",
    "panels": "Matched season-only, cozy-only, festive-only and combined views; mounts, lit/unlit, clearance and static alternative.",
-   "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing"
+   "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing; D-030 correspondence board and private/shared display study (design/starpost.md)."
   },
   "lighting": {
    "category": "Lighting and atmosphere",
@@ -1210,6 +1869,16 @@
    "category": "Sky and symbolic cosmos",
    "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
    "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens"
+  },
+  "branding": {
+   "category": "Brand identity and opening screen",
+   "panels": "Wordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.",
+   "required": "BRD-001 wordmark/emblem/icons; BRD-002 Where Wonder Sleeps master illustration, modular components and atmosphere/transition; BRD-003 responsive menu. Six assignments per register; all required."
+  },
+  "interface": {
+   "category": "Illustrated game interfaces",
+   "panels": "Live UI states, phone/tablet portrait and landscape/desktop, field and error/focus/search states, historical DST, unknown time, sample, consent, long names, calculated chart summaries, independent transparent artwork, editable icon vectors and accessible static equivalents. Use synthetic data; no 3D fields required.",
+   "required": "UI-001 three-step birth-entry, confirmation, responsive/accessibility and Button guide illustration; UI-002 celestial icons; five assignments per register."
   }
  },
  "projects": [
@@ -1279,94 +1948,153 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "5e934320e6eec17de1b31d9e02ba9bddfa20f5a47685e057bf634be2b198a866",
-  "version": 2,
+  "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+  "version": 6,
   "approvedDate": "2026-12-10",
-  "note": "Derived from the Master Asset Register for identity lookup. Register status is a planning pointer, not approval; approvals live in their authoritative records.",
+  "source": {
+   "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
+   "repositoryBase": "45480b767c839fed63df21739c967335b1f9dfd3",
+   "coverage": "concept-art/engine/coverage.json",
+   "inventory": "concept-art/README.md",
+   "cottageDecision": "D-027 (2026-12-10)",
+   "livingRhythmDecision": "D-029 (2026-12-10)",
+   "starpostDecision": "D-030 (2026-12-10)",
+   "titleScreenDecision": "D-031 (2026-12-10)",
+   "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)"
+  },
+  "note": "Verbatim copy of the Master Asset Register for the hosted Studio, checked by checksum. Register status is a planning pointer, not approval; approvals live in their authoritative records.",
+  "notes": [
+   "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
+   "Legacy CH/LM/CF artwork codes are preserved; some represent family, collection or reference plates rather than individual mesh IDs.",
+   "New sheet IDs are revisionless logical keys. Proposed r01 filename is for new work only after resolving existing files/revisions. No empty or generated plan exists merely because this record exists.",
+   "Individual production coverage can span pages; collection overview and focused coverage are independently tracked. All non-established approvals remain in authoritative source records.",
+   "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes.",
+   "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied.",
+   "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
+   "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied.",
+   "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required.",
+   "D-032–D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched."
+  ],
   "assets": [
    {
     "id": "T01",
     "name": "Cloudblossom Tree",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "T02",
     "name": "Lantern Willow",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "T03",
     "name": "Orchard Apple Tree",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "T04",
     "name": "Woodland Tree",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "T05",
     "name": "Whispering Tree",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "T06",
     "name": "Moonleaf Tree",
     "category": "tree",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G01",
     "name": "Meadow Grass",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G02",
     "name": "Tall Wild Grass",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G03",
     "name": "Golden Seedgrass",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G04",
     "name": "Pondside Reeds",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G05",
     "name": "Clover Ground Cover",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "G06",
     "name": "Moonlit Grass",
     "category": "ground",
     "kind": "asset",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ]
    },
    {
     "id": "BOT-001",
@@ -1619,7 +2347,11 @@
     "category": "architecture",
     "kind": "type",
     "identityStatus": "reserved",
-    "specification": "design/cottage-spec.md"
+    "specification": "design/cottage-spec.md",
+    "referencePaths": [
+     "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "concept-art/places/LM-04-building-kit.png"
+    ]
    },
    {
     "id": "ARC-002",
@@ -1696,14 +2428,20 @@
     "name": "Moon Garden",
     "category": "architecture",
     "kind": "landmark",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-01-moon-garden.png"
+    ]
    },
    {
     "id": "LM-02",
     "name": "Lanternwood",
     "category": "architecture",
     "kind": "landmark",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-02-lanternwood.png"
+    ]
    },
    {
     "id": "LM-03",
@@ -1711,6 +2449,9 @@
     "category": "architecture",
     "kind": "legacy-collection",
     "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+    ],
     "note": "Legacy reference grouping, not a single model."
    },
    {
@@ -1719,6 +2460,9 @@
     "category": "architecture",
     "kind": "legacy-collection",
     "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-04-building-kit.png"
+    ],
     "note": "Legacy reference grouping, not a single model."
    },
    {
@@ -1726,14 +2470,20 @@
     "name": "Little Bakery",
     "category": "architecture",
     "kind": "landmark",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-06-little-bakery.png"
+    ]
    },
    {
     "id": "LM-07",
     "name": "Grove and Hollow",
     "category": "architecture",
     "kind": "landmark",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-07-grove-and-hollow.png"
+    ]
    },
    {
     "id": "LM-08",
@@ -1741,6 +2491,9 @@
     "category": "architecture",
     "kind": "legacy-collection",
     "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+    ],
     "note": "Legacy reference grouping, not a single model."
    },
    {
@@ -1749,6 +2502,9 @@
     "category": "architecture",
     "kind": "legacy-collection",
     "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/places/LM-10-quiet-places.png"
+    ],
     "note": "Legacy reference grouping, not a single model."
    },
    {
@@ -1988,112 +2744,160 @@
     "name": "The Angler",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-01-the-angler.png"
+    ]
    },
    {
     "id": "CH-02",
     "name": "Mrs. Birdsong",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-02-mrs-birdsong.png"
+    ]
    },
    {
     "id": "CH-03",
     "name": "Button",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-03-button.png"
+    ]
    },
    {
     "id": "CH-17",
     "name": "The Gardener",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-17-the-gardener.png"
+    ]
    },
    {
     "id": "CH-18",
     "name": "The Cartographer",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-18-the-cartographer.png"
+    ]
    },
    {
     "id": "CH-19",
     "name": "The Mothkeeper",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-19-the-mothkeeper.png"
+    ]
    },
    {
     "id": "CH-20",
     "name": "Juniper",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-20-juniper.png"
+    ]
    },
    {
     "id": "CH-21",
     "name": "Bramble",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-21-bramble.png"
+    ]
    },
    {
     "id": "CH-22",
     "name": "Mallow",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-22-mallow.png"
+    ]
    },
    {
     "id": "CH-23",
     "name": "Clover",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-23-clover.png"
+    ]
    },
    {
     "id": "CH-24",
     "name": "Peregrine",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-24-peregrine.png"
+    ]
    },
    {
     "id": "CH-25",
     "name": "Fern",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-25-fern.png"
+    ]
    },
    {
     "id": "CH-26",
     "name": "Nettle",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-26-nettle.png"
+    ]
    },
    {
     "id": "CH-27",
     "name": "Wisp",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/characters/CH-27-wisp.png"
+    ]
    },
    {
     "id": "CH-10",
     "name": "Player",
     "category": "people",
     "kind": "identity",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png"
+    ]
    },
    {
     "id": "CH-04",
     "name": "Fox family",
     "category": "companion",
     "kind": "lineage",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-04-fox-family.png"
+    ]
    },
    {
     "id": "CH-04:Hatchling",
@@ -2103,32 +2907,46 @@
     "identityStatus": "reserved",
     "parentId": "CH-04",
     "planCode": "CH-04",
-    "purposePrefix": "hatchling-"
+    "purposePrefix": "hatchling-",
+    "referencePaths": [
+     "concept-art/companions/CH-04-fox-family.png"
+    ]
    },
    {
     "id": "CH-34",
     "name": "Fox Budling",
-    "displayName": "Emberheart",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-04"
+    "parentId": "CH-04",
+    "displayName": "Emberheart",
+    "referencePaths": [
+     "concept-art/companions/CH-34-fox-budling.png"
+    ],
+    "artisticScope": "acceptance unconfirmed"
    },
    {
     "id": "CH-35",
     "name": "Fox Bloom",
-    "displayName": "The Cinderveil",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-04"
+    "parentId": "CH-04",
+    "displayName": "The Cinderveil",
+    "referencePaths": [
+     "concept-art/companions/CH-35-fox-bloom.png"
+    ],
+    "artisticScope": "acceptance unconfirmed"
    },
    {
     "id": "CH-05",
     "name": "Bear family",
     "category": "companion",
     "kind": "lineage",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-05-bear-family.png"
+    ]
    },
    {
     "id": "CH-05:Hatchling",
@@ -2138,32 +2956,46 @@
     "identityStatus": "reserved",
     "parentId": "CH-05",
     "planCode": "CH-05",
-    "purposePrefix": "hatchling-"
+    "purposePrefix": "hatchling-",
+    "referencePaths": [
+     "concept-art/companions/CH-05-bear-family.png"
+    ]
    },
    {
     "id": "CH-30",
     "name": "Bear Budling",
-    "displayName": "The Woodland Bear",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-05"
+    "parentId": "CH-05",
+    "displayName": "The Woodland Bear",
+    "referencePaths": [
+     "concept-art/companions/CH-30-bear-budling.png"
+    ],
+    "artisticScope": "line look accepted; see inventory"
    },
    {
     "id": "CH-31",
     "name": "Bear Bloom",
-    "displayName": "The Clover Guardian",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-05"
+    "parentId": "CH-05",
+    "displayName": "The Clover Guardian",
+    "referencePaths": [
+     "concept-art/companions/CH-31-bear-bloom.png"
+    ],
+    "artisticScope": "line look accepted; see inventory"
    },
    {
     "id": "CH-06",
     "name": "Bunny family",
     "category": "companion",
     "kind": "lineage",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-06-bunny-family.png"
+    ]
    },
    {
     "id": "CH-06:Hatchling",
@@ -2173,32 +3005,46 @@
     "identityStatus": "reserved",
     "parentId": "CH-06",
     "planCode": "CH-06",
-    "purposePrefix": "hatchling-"
+    "purposePrefix": "hatchling-",
+    "referencePaths": [
+     "concept-art/companions/CH-06-bunny-family.png"
+    ]
    },
    {
     "id": "CH-28",
     "name": "Bunny Budling",
-    "displayName": "Bunny Budling",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-06"
+    "parentId": "CH-06",
+    "displayName": "Bunny Budling",
+    "referencePaths": [
+     "concept-art/companions/CH-28-bunny-budling.png"
+    ],
+    "artisticScope": "line look accepted; see inventory"
    },
    {
     "id": "CH-29",
     "name": "Bunny Bloom",
-    "displayName": "The Dandelion Fairy",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-06"
+    "parentId": "CH-06",
+    "displayName": "The Dandelion Fairy",
+    "referencePaths": [
+     "concept-art/companions/CH-29-bunny-bloom.png"
+    ],
+    "artisticScope": "line look accepted; see inventory"
    },
    {
     "id": "CH-07",
     "name": "Axolotl family",
     "category": "companion",
     "kind": "lineage",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-07-axolotl-family.png"
+    ]
    },
    {
     "id": "CH-07:Hatchling",
@@ -2208,74 +3054,106 @@
     "identityStatus": "reserved",
     "parentId": "CH-07",
     "planCode": "CH-07",
-    "purposePrefix": "hatchling-"
+    "purposePrefix": "hatchling-",
+    "referencePaths": [
+     "concept-art/companions/CH-07-axolotl-family.png"
+    ]
    },
    {
     "id": "CH-32",
     "name": "Axolotl Budling",
-    "displayName": "The Pond Blossom",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-07"
+    "parentId": "CH-07",
+    "displayName": "The Pond Blossom",
+    "referencePaths": [
+     "concept-art/companions/CH-32-axolotl-budling.png"
+    ],
+    "artisticScope": "direction approved; particular art unconfirmed"
    },
    {
     "id": "CH-33",
     "name": "Axolotl Bloom",
-    "displayName": "The Moonveil Dragon",
     "category": "companion",
     "kind": "stage",
     "identityStatus": "legacy",
-    "parentId": "CH-07"
+    "parentId": "CH-07",
+    "displayName": "The Moonveil Dragon",
+    "referencePaths": [
+     "concept-art/companions/CH-33-axolotl-bloom.png"
+    ],
+    "artisticScope": "direction approved; particular art unconfirmed"
    },
    {
     "id": "CH-13",
     "name": "Egg and hatching",
     "category": "companion",
     "kind": "system",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png"
+    ]
    },
    {
     "id": "CH-09",
     "name": "Inherited traits",
     "category": "companion",
     "kind": "system",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/companions/CH-09-what-the-charts-change.png"
+    ]
    },
    {
     "id": "CH-11",
     "name": "Hair",
     "category": "wardrobe",
     "kind": "legacy-collection",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-11-hair.png"
+    ]
    },
    {
     "id": "CH-14",
     "name": "Hair second sheet",
     "category": "wardrobe",
     "kind": "legacy-collection",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-14-hair-second-sheet.png"
+    ]
    },
    {
     "id": "CH-12",
     "name": "Clothing and accessories",
     "category": "wardrobe",
     "kind": "legacy-collection",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-12-clothing-and-accessories.png"
+    ]
    },
    {
     "id": "CH-15",
     "name": "Clothing second sheet",
     "category": "wardrobe",
     "kind": "legacy-collection",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-15-clothing-second-sheet.png"
+    ]
    },
    {
     "id": "CH-16",
     "name": "Capes",
     "category": "wardrobe",
     "kind": "legacy-collection",
-    "identityStatus": "legacy"
+    "identityStatus": "legacy",
+    "referencePaths": [
+     "concept-art/wardrobe/CH-16-capes.png"
+    ]
    },
    {
     "id": "DEC-001",
@@ -2409,7 +3287,10 @@
     "name": "Firefly effect",
     "category": "effect",
     "kind": "effect",
-    "identityStatus": "reserved"
+    "identityStatus": "reserved",
+    "relatedIds": [
+     "WLD-004"
+    ]
    },
    {
     "id": "FX-006",
@@ -2694,6 +3575,529 @@
     "kind": "type",
     "identityStatus": "reserved",
     "specification": "design/cottage-spec.md"
+   },
+   {
+    "id": "BOT-009",
+    "name": "Dandelion",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-010",
+    "name": "Daisy",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-011",
+    "name": "Buttercup",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-012",
+    "name": "Forget-me-not",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-013",
+    "name": "Violet",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-014",
+    "name": "Bluebell",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-015",
+    "name": "Foxglove",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-016",
+    "name": "Lavender",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-017",
+    "name": "Chamomile",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-018",
+    "name": "Cosmos",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-019",
+    "name": "Snowdrop",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-020",
+    "name": "Moonbell",
+    "category": "botanical",
+    "kind": "species",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md",
+    "note": "Original fictional nocturnal flower."
+   },
+   {
+    "id": "BOT-021",
+    "name": "Red-capped toadstool",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-022",
+    "name": "Chanterelle-inspired mushroom",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-023",
+    "name": "Cream button mushroom",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-024",
+    "name": "Shelf fungus",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-025",
+    "name": "Tiny clustered mushroom",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-026",
+    "name": "Mooncap",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-005",
+    "specification": "design/living-rhythm.md",
+    "note": "Fictional luminous mushroom."
+   },
+   {
+    "id": "BOT-027",
+    "name": "Broad fern",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-003",
+    "specification": "design/living-rhythm.md",
+    "note": "Fiddleheads are growth states, not separate identities."
+   },
+   {
+    "id": "BOT-028",
+    "name": "Ivy",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-004",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-029",
+    "name": "Moonleaf shrub",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-002",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-030",
+    "name": "Berry bush",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-002",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-031",
+    "name": "Climbing flowering vine",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-004",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-032",
+    "name": "Moss cushion",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-006",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-033",
+    "name": "Flowering water lily",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-007",
+    "specification": "design/living-rhythm.md",
+    "note": "Preserve the pink dock lily and dew interaction; reuse leaf/pad geometry."
+   },
+   {
+    "id": "BOT-034",
+    "name": "Duckweed",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-008",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-035",
+    "name": "Submerged aquatic plants",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-008",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "BOT-036",
+    "name": "Pond-edge flowering plants",
+    "category": "botanical",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "parentId": "BOT-001",
+    "specification": "design/living-rhythm.md",
+    "note": "Type reservation; reuse named flower species where suitable, no duplicate species."
+   },
+   {
+    "id": "BOT-037",
+    "name": "Fairy ring",
+    "category": "botanical",
+    "kind": "composition",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md",
+    "note": "Arrangement and interaction system; reuse mushroom meshes, no standalone duplicate mesh."
+   },
+   {
+    "id": "WLD-007",
+    "name": "Owl",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-008",
+    "name": "Mourning dove",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-009",
+    "name": "Squirrel",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-010",
+    "name": "Field mouse",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-011",
+    "name": "Ladybird",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-012",
+    "name": "Dragonfly",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-013",
+    "name": "Moon-coloured beetle",
+    "category": "wildlife",
+    "kind": "fictional-type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-014",
+    "name": "Bat",
+    "category": "wildlife",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-015",
+    "name": "Luminous snail",
+    "category": "wildlife",
+    "kind": "fictional-type",
+    "identityStatus": "reserved",
+    "parentId": "WLD-006",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-016",
+    "name": "Night sprite",
+    "category": "wildlife",
+    "kind": "fictional-type",
+    "identityStatus": "reserved",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "PRP-023",
+    "name": "Starpost mailbox",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/starpost.md",
+    "note": "Exterior cottage anchor; articulated flag and door, accessible reach."
+   },
+   {
+    "id": "PRP-024",
+    "name": "Correspondence Book",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "parentId": "PRP-005",
+    "specification": "design/starpost.md",
+    "note": "Portable book plus UI representation, one shared correspondence record."
+   },
+   {
+    "id": "PRP-025",
+    "name": "Envelopes and stationery",
+    "category": "prop",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "parentId": "PRP-011",
+    "specification": "design/starpost.md",
+    "note": "Reusable paper forms, not a new Mercury-letter identity."
+   },
+   {
+    "id": "PRP-026",
+    "name": "Wax seals and stamps",
+    "category": "prop",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "parentId": "PRP-025",
+    "specification": "design/starpost.md",
+    "note": "Decorative marks and materials; no postage currency."
+   },
+   {
+    "id": "PRP-027",
+    "name": "Gift wrapping and parcels",
+    "category": "prop",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "parentId": "FOD-006",
+    "specification": "design/starpost.md",
+    "note": "Packaging for existing gift identities."
+   },
+   {
+    "id": "PRP-028",
+    "name": "Resident postcards",
+    "category": "prop",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "parentId": "PRP-025",
+    "specification": "design/starpost.md",
+    "note": "Authored illustrated correspondence, no additional playable locations."
+   },
+   {
+    "id": "PRP-029",
+    "name": "Celestial paper bird",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/starpost.md",
+    "note": "Folded letter delivery form; not a new wildlife creature."
+   },
+   {
+    "id": "PRP-030",
+    "name": "Message bottle",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/starpost.md",
+    "note": "Dock correspondence encounter; floating and retrieval states."
+   },
+   {
+    "id": "DEC-019",
+    "name": "Letter display board",
+    "category": "decor",
+    "kind": "type",
+    "identityStatus": "reserved",
+    "specification": "design/starpost.md",
+    "note": "Consent-aware display of selected correspondence; reuse memory frames."
+   },
+   {
+    "id": "BRD-001",
+    "name": "Where Stars Hatch wordmark and emblem",
+    "category": "branding",
+    "kind": "brand-identity",
+    "identityStatus": "reserved",
+    "specification": "design/title-screen.md",
+    "note": "One identity; stacked/horizontal/small/monochrome marks and app icon are variants; name clearance before final adoption."
+   },
+   {
+    "id": "BRD-002",
+    "name": "Where Wonder Sleeps",
+    "category": "branding",
+    "kind": "2d-composition",
+    "identityStatus": "reserved",
+    "specification": "design/title-screen.md",
+    "note": "Internal scene name only; modular illustrated bedroom title scene, reusable components derived from existing identities, no new playable room or meshes."
+   },
+   {
+    "id": "BRD-003",
+    "name": "Title screen menu and navigation",
+    "category": "branding",
+    "kind": "interface",
+    "identityStatus": "reserved",
+    "specification": "design/title-screen.md",
+    "note": "Responsive live controls, first/returning player states and safe transitions; not baked into scene art."
+   },
+   {
+    "id": "PRP-031",
+    "name": "Midnight Railway steam locomotive",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/midnight-railway.md",
+    "note": "Handcrafted locomotive, articulated wheels and quiet light/steam."
+   },
+   {
+    "id": "PRP-032",
+    "name": "Midnight Railway passenger carriage",
+    "category": "prop",
+    "kind": "asset",
+    "identityStatus": "reserved",
+    "specification": "design/midnight-railway.md",
+    "note": "Repeatable carriage; coupling, warm windows and clearance."
+   },
+   {
+    "id": "ARC-015",
+    "name": "Railway track kit",
+    "category": "architecture",
+    "kind": "kit",
+    "identityStatus": "reserved",
+    "specification": "design/midnight-railway.md",
+    "note": "Modular track, sleepers, curves, grades and safe separation."
+   },
+   {
+    "id": "ARC-016",
+    "name": "Concealed railway passage",
+    "category": "architecture",
+    "kind": "component",
+    "identityStatus": "reserved",
+    "specification": "design/midnight-railway.md",
+    "note": "Reusable arrival/departure arch or tunnel and foliage concealment."
+   },
+   {
+    "id": "ARC-017",
+    "name": "Midnight Railway route and encounter",
+    "category": "architecture",
+    "kind": "system",
+    "identityStatus": "reserved",
+    "specification": "design/midnight-railway.md",
+    "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh."
+   },
+   {
+    "id": "UI-001",
+    "name": "The Book of Two Stars onboarding",
+    "category": "interface",
+    "kind": "interface",
+    "identityStatus": "reserved",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Existing three-step calculator, live UI and decorative illustration."
+   },
+   {
+    "id": "UI-002",
+    "name": "Celestial chart icon family",
+    "category": "interface",
+    "kind": "family",
+    "identityStatus": "reserved",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Sun/Moon/rising and related accessible chart symbols; editable vectors."
    }
   ],
   "collections": [
@@ -2716,6 +4120,9 @@
      "G06"
     ],
     "planCode": "COL-001",
+    "referencePaths": [
+     "concept-art/environment/trees-and-ground-cover.png"
+    ],
     "additionalCategories": [
      "ground"
     ]
@@ -2971,9 +4378,20 @@
      "WLD-003",
      "WLD-004",
      "WLD-005",
-     "WLD-006"
+     "WLD-006",
+     "WLD-007",
+     "WLD-008",
+     "WLD-009",
+     "WLD-010",
+     "WLD-011",
+     "WLD-012",
+     "WLD-013",
+     "WLD-014",
+     "WLD-015",
+     "WLD-016"
     ],
-    "planCode": "COL-023"
+    "planCode": "COL-023",
+    "specification": "design/living-rhythm.md"
    },
    {
     "id": "COL-RES-01",
@@ -2996,14 +4414,16 @@
      "CH-26",
      "CH-27"
     ],
-    "planCode": "COL-024"
+    "planCode": "COL-024",
+    "requirement": "optional"
    },
    {
     "id": "COL-WAR-01",
     "name": "Seasonal looks",
     "category": "wardrobe",
     "members": [],
-    "planCode": "COL-025"
+    "planCode": "COL-025",
+    "note": "Actual outfit and accessory identities TBD; allocate WAR-nnn when defined."
    },
    {
     "id": "COL-DEC-01",
@@ -3092,7 +4512,8 @@
      "ARC-006",
      "ARC-011"
     ],
-    "planCode": "COL-031"
+    "planCode": "COL-031",
+    "specification": "design/cottage-spec.md"
    },
    {
     "id": "COL-FUR-04",
@@ -3119,7 +4540,8 @@
      "FUR-018",
      "FUR-019"
     ],
-    "planCode": "COL-032"
+    "planCode": "COL-032",
+    "specification": "design/cottage-spec.md"
    },
    {
     "id": "COL-PRP-04",
@@ -3145,7 +4567,8 @@
      "PRP-006",
      "FOD-007"
     ],
-    "planCode": "COL-033"
+    "planCode": "COL-033",
+    "specification": "design/cottage-spec.md"
    },
    {
     "id": "COL-DEC-04",
@@ -3165,7 +4588,185 @@
      "DEC-006",
      "DEC-011"
     ],
-    "planCode": "COL-034"
+    "planCode": "COL-034",
+    "specification": "design/cottage-spec.md"
+   },
+   {
+    "id": "COL-BOT-04",
+    "name": "Flower species library",
+    "category": "botanical",
+    "members": [
+     "BOT-009",
+     "BOT-010",
+     "BOT-011",
+     "BOT-012",
+     "BOT-013",
+     "BOT-014",
+     "BOT-015",
+     "BOT-016",
+     "BOT-017",
+     "BOT-018",
+     "BOT-019",
+     "BOT-020"
+    ],
+    "planCode": "COL-035",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-BOT-05",
+    "name": "Mushroom and fungi library",
+    "category": "botanical",
+    "members": [
+     "BOT-021",
+     "BOT-022",
+     "BOT-023",
+     "BOT-024",
+     "BOT-025",
+     "BOT-026"
+    ],
+    "planCode": "COL-036",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-BOT-06",
+    "name": "Woodland foliage",
+    "category": "botanical",
+    "members": [
+     "BOT-027",
+     "BOT-028",
+     "BOT-029",
+     "BOT-030",
+     "BOT-031",
+     "BOT-032"
+    ],
+    "planCode": "COL-037",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-BOT-07",
+    "name": "Aquatic and pond-edge species",
+    "category": "botanical",
+    "members": [
+     "G04",
+     "BOT-007",
+     "BOT-033",
+     "BOT-034",
+     "BOT-035",
+     "BOT-036"
+    ],
+    "planCode": "COL-038",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-WLD-02",
+    "name": "Birds",
+    "category": "wildlife",
+    "members": [
+     "WLD-007",
+     "WLD-008"
+    ],
+    "planCode": "COL-039",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-WLD-03",
+    "name": "Insects",
+    "category": "wildlife",
+    "members": [
+     "WLD-001",
+     "WLD-002",
+     "WLD-003",
+     "WLD-004",
+     "WLD-011",
+     "WLD-012",
+     "WLD-013"
+    ],
+    "planCode": "COL-040",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-WLD-04",
+    "name": "Woodland mammals",
+    "category": "wildlife",
+    "members": [
+     "WLD-009",
+     "WLD-010",
+     "WLD-014"
+    ],
+    "planCode": "COL-041",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-WLD-05",
+    "name": "Magical wildlife",
+    "category": "wildlife",
+    "members": [
+     "WLD-013",
+     "WLD-015",
+     "WLD-016"
+    ],
+    "planCode": "COL-042",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-PRP-05",
+    "name": "Starpost stationery",
+    "category": "prop",
+    "members": [
+     "PRP-025",
+     "PRP-011"
+    ],
+    "planCode": "COL-043",
+    "specification": "design/starpost.md"
+   },
+   {
+    "id": "COL-PRP-06",
+    "name": "Starpost seals and stamps",
+    "category": "prop",
+    "members": [
+     "PRP-026",
+     "PRP-025"
+    ],
+    "planCode": "COL-044",
+    "specification": "design/starpost.md"
+   },
+   {
+    "id": "COL-PRP-07",
+    "name": "Starpost parcels and gifts",
+    "category": "prop",
+    "members": [
+     "PRP-027",
+     "FOD-006",
+     "DEC-004"
+    ],
+    "planCode": "COL-045",
+    "specification": "design/starpost.md"
+   },
+   {
+    "id": "COL-PRP-08",
+    "name": "Resident postcards",
+    "category": "prop",
+    "members": [
+     "PRP-028",
+     "PRP-025"
+    ],
+    "planCode": "COL-046",
+    "specification": "design/starpost.md"
+   },
+   {
+    "id": "COL-DEC-05",
+    "name": "Correspondence displays",
+    "category": "decor",
+    "members": [
+     "DEC-019",
+     "PRP-017",
+     "FUR-014",
+     "FUR-012",
+     "PRP-025",
+     "PRP-028"
+    ],
+    "planCode": "COL-047",
+    "specification": "design/starpost.md"
    }
   ],
   "assignments": [
@@ -3897,13 +5498,24 @@
      "WLD-003",
      "WLD-004",
      "WLD-005",
-     "WLD-006"
+     "WLD-006",
+     "WLD-007",
+     "WLD-008",
+     "WLD-009",
+     "WLD-010",
+     "WLD-011",
+     "WLD-012",
+     "WLD-013",
+     "WLD-014",
+     "WLD-015",
+     "WLD-016"
     ],
     "approach": "group",
     "requirement": "required",
     "revision": 1,
     "status": "unverified",
-    "collectionId": "COL-WLD-01"
+    "collectionId": "COL-WLD-01",
+    "specification": "design/living-rhythm.md"
    },
    {
     "id": "WLD-001-anatomy-motion",
@@ -5494,6 +7106,1346 @@
     "status": "unverified",
     "specification": "design/cottage-spec.md",
     "collectionId": "COL-DEC-04"
+   },
+   {
+    "id": "COL-035-overview",
+    "code": "COL-035",
+    "purpose": "overview",
+    "category": "botanical",
+    "subjects": [
+     "BOT-009",
+     "BOT-010",
+     "BOT-011",
+     "BOT-012",
+     "BOT-013",
+     "BOT-014",
+     "BOT-015",
+     "BOT-016",
+     "BOT-017",
+     "BOT-018",
+     "BOT-019",
+     "BOT-020"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-BOT-04"
+   },
+   {
+    "id": "COL-036-overview",
+    "code": "COL-036",
+    "purpose": "overview",
+    "category": "botanical",
+    "subjects": [
+     "BOT-021",
+     "BOT-022",
+     "BOT-023",
+     "BOT-024",
+     "BOT-025",
+     "BOT-026"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-BOT-05"
+   },
+   {
+    "id": "COL-037-overview",
+    "code": "COL-037",
+    "purpose": "overview",
+    "category": "botanical",
+    "subjects": [
+     "BOT-027",
+     "BOT-028",
+     "BOT-029",
+     "BOT-030",
+     "BOT-031",
+     "BOT-032"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-BOT-06"
+   },
+   {
+    "id": "COL-038-overview",
+    "code": "COL-038",
+    "purpose": "overview",
+    "category": "botanical",
+    "subjects": [
+     "G04",
+     "BOT-007",
+     "BOT-033",
+     "BOT-034",
+     "BOT-035",
+     "BOT-036"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-BOT-07"
+   },
+   {
+    "id": "COL-039-overview",
+    "code": "COL-039",
+    "purpose": "overview",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-007",
+     "WLD-008"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-WLD-02"
+   },
+   {
+    "id": "COL-040-overview",
+    "code": "COL-040",
+    "purpose": "overview",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-001",
+     "WLD-002",
+     "WLD-003",
+     "WLD-004",
+     "WLD-011",
+     "WLD-012",
+     "WLD-013"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-WLD-03"
+   },
+   {
+    "id": "COL-041-overview",
+    "code": "COL-041",
+    "purpose": "overview",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-009",
+     "WLD-010",
+     "WLD-014"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-WLD-04"
+   },
+   {
+    "id": "COL-042-overview",
+    "code": "COL-042",
+    "purpose": "overview",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-013",
+     "WLD-015",
+     "WLD-016"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-WLD-05"
+   },
+   {
+    "id": "BOT-009-species-study",
+    "code": "BOT-009",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-009"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-010-species-study",
+    "code": "BOT-010",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-010"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-011-species-study",
+    "code": "BOT-011",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-011"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-012-species-study",
+    "code": "BOT-012",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-012"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-013-species-study",
+    "code": "BOT-013",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-013"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-014-species-study",
+    "code": "BOT-014",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-014"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-015-species-study",
+    "code": "BOT-015",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-015"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-016-species-study",
+    "code": "BOT-016",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-016"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-017-species-study",
+    "code": "BOT-017",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-017"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-018-species-study",
+    "code": "BOT-018",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-018"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-019-species-study",
+    "code": "BOT-019",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-019"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-020-species-study",
+    "code": "BOT-020",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-020"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+   },
+   {
+    "id": "BOT-021-species-study",
+    "code": "BOT-021",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-021"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-022-species-study",
+    "code": "BOT-022",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-022"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-023-species-study",
+    "code": "BOT-023",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-023"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-024-species-study",
+    "code": "BOT-024",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-024"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-025-species-study",
+    "code": "BOT-025",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-025"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-026-species-study",
+    "code": "BOT-026",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-026"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+   },
+   {
+    "id": "BOT-027-species-study",
+    "code": "BOT-027",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-027"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-029-species-study",
+    "code": "BOT-029",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-029"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-030-species-study",
+    "code": "BOT-030",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-030"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-031-species-study",
+    "code": "BOT-031",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-031"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-033-species-study",
+    "code": "BOT-033",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-033"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-034-species-study",
+    "code": "BOT-034",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-034"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-035-species-study",
+    "code": "BOT-035",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-035"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-036-species-study",
+    "code": "BOT-036",
+    "purpose": "species-study",
+    "category": "botanical",
+    "subjects": [
+     "BOT-036"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Dedicated structural or functional coverage; share source art with collections."
+   },
+   {
+    "id": "BOT-037-habitat-composition",
+    "code": "BOT-037",
+    "purpose": "habitat-composition",
+    "category": "botanical",
+    "subjects": [
+     "BOT-037",
+     "BOT-021",
+     "BOT-022",
+     "BOT-023",
+     "BOT-024",
+     "BOT-025",
+     "BOT-026"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "note": "Day/night, ordinary and special encounter states, ring layout, access, modular spacing, Fern/moth/companion scale."
+   },
+   {
+    "id": "WLD-007-anatomy-motion",
+    "code": "WLD-007",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-007"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-008-anatomy-motion",
+    "code": "WLD-008",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-008"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-009-anatomy-motion",
+    "code": "WLD-009",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-009"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-010-anatomy-motion",
+    "code": "WLD-010",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-010"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-011-anatomy-motion",
+    "code": "WLD-011",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-011"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-012-anatomy-motion",
+    "code": "WLD-012",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-012"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-013-anatomy-motion",
+    "code": "WLD-013",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-013"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-014-anatomy-motion",
+    "code": "WLD-014",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-014"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-015-anatomy-motion",
+    "code": "WLD-015",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-015"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "WLD-016-anatomy-motion",
+    "code": "WLD-016",
+    "purpose": "anatomy-motion",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-016"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md"
+   },
+   {
+    "id": "COL-023-availability",
+    "code": "COL-023",
+    "purpose": "availability",
+    "category": "wildlife",
+    "subjects": [
+     "WLD-001",
+     "WLD-002",
+     "WLD-003",
+     "WLD-004",
+     "WLD-005",
+     "WLD-006",
+     "WLD-007",
+     "WLD-008",
+     "WLD-009",
+     "WLD-010",
+     "WLD-011",
+     "WLD-012",
+     "WLD-013",
+     "WLD-014",
+     "WLD-015",
+     "WLD-016"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-WLD-01",
+    "note": "Comparative habitat, time, season, weather, frequency and absence/return; day/night and reduced-motion/audio alternatives."
+   },
+   {
+    "id": "COL-035-meadow-composition",
+    "code": "COL-035",
+    "purpose": "meadow-composition",
+    "category": "botanical",
+    "subjects": [
+     "BOT-009",
+     "BOT-010",
+     "BOT-011",
+     "BOT-012",
+     "BOT-013",
+     "BOT-014",
+     "BOT-015",
+     "BOT-016",
+     "BOT-017",
+     "BOT-018",
+     "BOT-019",
+     "BOT-020",
+     "G01",
+     "G02",
+     "G03",
+     "G05"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/living-rhythm.md",
+    "collectionId": "COL-BOT-04",
+    "note": "Layered mixed colonies, seed heads and clear paths; compare meadow seasons without duplicating species art."
+   },
+   {
+    "id": "PRP-023-mailbox-function",
+    "code": "PRP-023",
+    "purpose": "mailbox-function",
+    "category": "prop",
+    "subjects": [
+     "PRP-023"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Turnarounds, mounting, flag up/down, door open/closed, collection and reach."
+   },
+   {
+    "id": "PRP-024-book-and-interface",
+    "code": "PRP-024",
+    "purpose": "book-and-interface",
+    "category": "prop",
+    "subjects": [
+     "PRP-024"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Physical book and responsive Contacts/Letters/Parcels UI; accessible text, status, compose, read, archive, gifts."
+   },
+   {
+    "id": "PRP-029-fold-and-flight",
+    "code": "PRP-029",
+    "purpose": "fold-and-flight",
+    "category": "prop",
+    "subjects": [
+     "PRP-029",
+     "PRP-025"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Letter-to-paper-bird transformation, flight, landing/unfolding and static equivalent."
+   },
+   {
+    "id": "PRP-030-bottle-function",
+    "code": "PRP-030",
+    "purpose": "bottle-function",
+    "category": "prop",
+    "subjects": [
+     "PRP-030"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Sealed/open, float, drift, retrieval, safe dock reach, solo return and shared delivery."
+   },
+   {
+    "id": "COL-043-overview",
+    "code": "COL-043",
+    "purpose": "overview",
+    "category": "prop",
+    "subjects": [
+     "PRP-025",
+     "PRP-011"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Resident and player paper, envelopes, folded states and legible text.",
+    "collectionId": "COL-PRP-05"
+   },
+   {
+    "id": "COL-044-overview",
+    "code": "COL-044",
+    "purpose": "overview",
+    "category": "prop",
+    "subjects": [
+     "PRP-026",
+     "PRP-025"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Wax seals, embossed motifs, stamp designs and materials.",
+    "collectionId": "COL-PRP-06"
+   },
+   {
+    "id": "COL-045-overview",
+    "code": "COL-045",
+    "purpose": "overview",
+    "category": "prop",
+    "subjects": [
+     "PRP-027",
+     "FOD-006",
+     "DEC-004"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Wrapping, tags, tied/open states, representative contents, recipient acceptance.",
+    "collectionId": "COL-PRP-07"
+   },
+   {
+    "id": "COL-046-overview",
+    "code": "COL-046",
+    "purpose": "overview",
+    "category": "prop",
+    "subjects": [
+     "PRP-028",
+     "PRP-025"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Distinct authored resident stationery/postcards, non-identifying scenic illustrations.",
+    "collectionId": "COL-PRP-08"
+   },
+   {
+    "id": "COL-047-overview",
+    "code": "COL-047",
+    "purpose": "overview",
+    "category": "decor",
+    "subjects": [
+     "DEC-019",
+     "PRP-017",
+     "FUR-014",
+     "FUR-012",
+     "PRP-025",
+     "PRP-028"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Board, pinned/framed/archived options, private/shared consent states.",
+    "collectionId": "COL-DEC-05"
+   },
+   {
+    "id": "CH-03-delivery-motion",
+    "code": "CH-03",
+    "purpose": "delivery-motion",
+    "category": "people",
+    "subjects": [
+     "CH-03",
+     "PRP-025",
+     "PRP-027"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Preserve Button identity; carry, perch, takeoff, flight, drop/retrieve, safe grip/clearance and static alternative."
+   },
+   {
+    "id": "PRP-024-starpost-system",
+    "code": "PRP-024",
+    "purpose": "starpost-system",
+    "category": "prop",
+    "subjects": [
+     "PRP-023",
+     "PRP-024",
+     "PRP-025",
+     "PRP-026",
+     "PRP-027",
+     "PRP-028",
+     "PRP-029",
+     "PRP-030",
+     "DEC-019",
+     "CH-03",
+     "FUR-012",
+     "FUR-014",
+     "FOD-006"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/starpost.md",
+    "note": "Unified communication, physical and remote routes, availability states, privacy, notifications and accessible alternatives."
+   },
+   {
+    "id": "BRD-001-wordmark",
+    "code": "BRD-001",
+    "purpose": "wordmark",
+    "category": "branding",
+    "subjects": [
+     "BRD-001"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Bespoke storybook serif exploration and primary stacked mark; horizontal, simplified, light/dark and monochrome variations, legibility, spacing and independent editable vector masters."
+   },
+   {
+    "id": "BRD-001-emblem-icons",
+    "code": "BRD-001",
+    "purpose": "emblem-icons",
+    "category": "branding",
+    "subjects": [
+     "BRD-001"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Paired-star mark and curved thread/orbital gesture; app icon/favicon sizes, masks and contrast; same brand identity."
+   },
+   {
+    "id": "BRD-002-bedroom-composition",
+    "code": "BRD-002",
+    "purpose": "bedroom-composition",
+    "category": "branding",
+    "subjects": [
+     "BRD-002",
+     "BRD-001",
+     "BRD-003"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Master illustrated vignette, chest, window, toys, negative space, silhouette hierarchy, warm/cool lighting, no baked text or controls."
+   },
+   {
+    "id": "BRD-002-modular-layers",
+    "code": "BRD-002",
+    "purpose": "modular-layers",
+    "category": "branding",
+    "subjects": [
+     "BRD-002",
+     "CH-04:Hatchling",
+     "CH-05:Hatchling",
+     "CH-06:Hatchling",
+     "CH-07:Hatchling",
+     "CH-02",
+     "CH-03",
+     "CH-13",
+     "ARC-001",
+     "T01",
+     "T02",
+     "PRP-025",
+     "PRP-026",
+     "PRP-008",
+     "PRP-005",
+     "FUR-003"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Layered bedroom, sky/tree forms, curtains, chest and textiles; four inanimate hatchling toys, Mrs. Birdsong and Button, miniature egg/cottage/letter/flower/book/lantern, clean edges, common scene perspective and reusable transparent assets. Existing subjects are visual references, not new meshes."
+   },
+   {
+    "id": "BRD-003-responsive-menu",
+    "code": "BRD-003",
+    "purpose": "responsive-menu",
+    "category": "branding",
+    "subjects": [
+     "BRD-003",
+     "BRD-001",
+     "BRD-002"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Phone/tablet portrait and landscape, desktop; first and returning menu states, safe areas, accessible live controls, save protection, sample/intro and settings."
+   },
+   {
+    "id": "BRD-002-atmosphere-transition",
+    "code": "BRD-002",
+    "purpose": "atmosphere-transition",
+    "category": "branding",
+    "subjects": [
+     "BRD-002",
+     "BRD-001",
+     "BRD-003"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/title-screen.md",
+    "note": "Static and subtle motion keyframes, paired-star reveal, window/curtain/light overlays and Play-to-intro transition, audio onset and reduced-motion equivalent."
+   },
+   {
+    "id": "PRP-031-locomotive-turnaround",
+    "code": "PRP-031",
+    "purpose": "locomotive-turnaround",
+    "category": "prop",
+    "subjects": [
+     "PRP-031"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Turnaround, chassis, wheels, light/steam, relative scale and motion."
+   },
+   {
+    "id": "PRP-032-carriage-turnaround",
+    "code": "PRP-032",
+    "purpose": "carriage-turnaround",
+    "category": "prop",
+    "subjects": [
+     "PRP-032",
+     "PRP-031"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Carriage, wheels, coupling, windows, curvature and clearance."
+   },
+   {
+    "id": "ARC-015-track-modules",
+    "code": "ARC-015",
+    "purpose": "track-modules",
+    "category": "architecture",
+    "subjects": [
+     "ARC-015",
+     "PRP-031",
+     "PRP-032"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Track kit, modules, curves, slopes, joints, clearance."
+   },
+   {
+    "id": "ARC-016-portal-construction",
+    "code": "ARC-016",
+    "purpose": "portal-construction",
+    "category": "architecture",
+    "subjects": [
+     "ARC-016",
+     "ARC-015"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Concealed arrival/departure, arch/tunnel, foliage, cross section and sweep."
+   },
+   {
+    "id": "ARC-017-route-composition",
+    "code": "ARC-017",
+    "purpose": "route-composition",
+    "category": "architecture",
+    "subjects": [
+     "ARC-017",
+     "ARC-015",
+     "ARC-016",
+     "PRP-031",
+     "PRP-032"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Scaled scenic route and whole planet views, no blocked paths."
+   },
+   {
+    "id": "ARC-017-encounter-states",
+    "code": "ARC-017",
+    "purpose": "encounter-states",
+    "category": "architecture",
+    "subjects": [
+     "ARC-017",
+     "PRP-031",
+     "PRP-032",
+     "FX-007"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/midnight-railway.md",
+    "note": "Before/during/after, nighttime light, steam, motion, sound/visual and static alternatives."
+   },
+   {
+    "id": "UI-001-birth-entry",
+    "code": "UI-001",
+    "purpose": "birth-entry",
+    "category": "interface",
+    "subjects": [
+     "UI-001",
+     "CH-03"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/book-of-two-stars.md",
+    "note": "First/second star forms, fields, progress, help, search and consent."
+   },
+   {
+    "id": "UI-001-chart-confirmation",
+    "code": "UI-001",
+    "purpose": "chart-confirmation",
+    "category": "interface",
+    "subjects": [
+     "UI-001",
+     "UI-002",
+     "CH-03"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Paired chart portraits, actual data/unknowns, review, full chart and storage consent."
+   },
+   {
+    "id": "UI-001-responsive-accessibility",
+    "code": "UI-001",
+    "purpose": "responsive-accessibility",
+    "category": "interface",
+    "subjects": [
+     "UI-001",
+     "UI-002"
+    ],
+    "approach": "system",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Phone/tablet orientations, desktop, keyboard, errors, DST, samples, focus, controls."
+   },
+   {
+    "id": "UI-001-guide-illustration",
+    "code": "UI-001",
+    "purpose": "guide-illustration",
+    "category": "interface",
+    "subjects": [
+     "UI-001",
+     "CH-03"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Existing Button, first-star perch, ribbon and final-page states, transparent art and static equivalent."
+   },
+   {
+    "id": "UI-002-celestial-icons",
+    "code": "UI-002",
+    "purpose": "celestial-icons",
+    "category": "interface",
+    "subjects": [
+     "UI-002"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "specification": "design/book-of-two-stars.md",
+    "note": "Editable icon shapes, Sun/Moon/rising, legibility, contrast, text equivalents."
+   }
+  ],
+  "legacyReferences": [
+   {
+    "code": "LM-01",
+    "name": "Moon Garden",
+    "path": "concept-art/places/LM-01-moon-garden.png"
+   },
+   {
+    "code": "LM-01",
+    "name": "Moon Garden (earlier version)",
+    "path": "concept-art/places/LM-01-moon-garden-earlier-version.png"
+   },
+   {
+    "code": "LM-02",
+    "name": "Lanternwood",
+    "path": "concept-art/places/LM-02-lanternwood.png"
+   },
+   {
+    "code": "LM-03",
+    "name": "Paths, rests and waymarks",
+    "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+   },
+   {
+    "code": "LM-04",
+    "name": "Building kit",
+    "path": "concept-art/places/LM-04-building-kit.png"
+   },
+   {
+    "code": "LM-06",
+    "name": "Little Bakery",
+    "path": "concept-art/places/LM-06-little-bakery.png"
+   },
+   {
+    "code": "LM-07",
+    "name": "Grove and Hollow",
+    "path": "concept-art/places/LM-07-grove-and-hollow.png"
+   },
+   {
+    "code": "LM-08",
+    "name": "Wayside objects and small mysteries",
+    "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+   },
+   {
+    "code": "LM-10",
+    "name": "Quiet places",
+    "path": "concept-art/places/LM-10-quiet-places.png"
+   },
+   {
+    "code": "CH-08",
+    "name": "Hatchling expressions",
+    "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+    "note": "Overview reference; does not replace 27 focused expression studies."
+   },
+   {
+    "code": "CF-01",
+    "name": "Orchard approach",
+    "path": "concept-art/scenes/CF-01-orchard-approach.png"
+   },
+   {
+    "code": "CF-03",
+    "name": "Cottage at twilight",
+    "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png"
+   },
+   {
+    "code": "CF-04",
+    "name": "Little planet at night",
+    "path": "concept-art/scenes/CF-04-the-little-planet-at-night.png"
+   },
+   {
+    "code": "CF-05A",
+    "name": "Lantern dock",
+    "path": "concept-art/scenes/CF-05A-the-lantern-dock.png"
+   },
+   {
+    "code": "CF-06A",
+    "name": "Material language",
+    "path": "concept-art/scenes/CF-06A-the-material-language.png"
+   },
+   {
+    "code": "CF-06B",
+    "name": "Four seasons",
+    "path": "concept-art/scenes/CF-06B-the-four-seasons.png"
    }
   ]
  },

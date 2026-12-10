@@ -49,11 +49,11 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
-| M4 expansion | Authorized December 10, 2026; in progress (D-035) |
+| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace built; M4b–M4d in progress. See [M4](#m4-production-expansion) |
 
 | Module | Where it stands |
 | --- | --- |
-| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; stable identities from the Master Asset Register (read-only digest); a browsable register view waits for M4 |
+| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; stable identities from the Master Asset Register (verbatim, checksummed copy); the Assets workspace browses identities, sheets, collections, coverage and production state (M4a) |
 | 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group |
 | 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
 | 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, four template families |
@@ -62,7 +62,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 ## Immediate handoff
 
-Next writer: M3 is accepted. M4 is authorized and in progress; its continuation record is in the M4 section. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M3 is accepted. M4 is authorized and in progress; resume from the [continuation record](#continuation-record). Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -337,3 +337,30 @@ The Foundry seed validates in shape and fails only its open preflight gate.
 4. Export → PDF, all pages. Open it in Files: zoom into the title and labels (they should stay crisp) and try selecting text.
 5. Export → Production package. Save it to Files and open the ZIP; README.md is the starting point.
 6. Optional: Plans → T02 → "New sheet for this plan", and look at what it carries over.
+
+## M4: production expansion
+
+Authorized December 10, 2026 (D-035). Built in four checkpoints, each tested and committed to main as it lands: M4a production management, M4b template families and destination-aware handoff, M4c workflow efficiency, M4d qualification.
+
+### M4a: Assets workspace
+
+A fifth tab, **Assets**, makes the [Master Asset Register](../../design/asset-register.md) the Studio's production workspace. The register stays the only identity and assignment source. The Studio reads a verbatim copy in `library/index.json`, checked by SHA-256, and never writes to it.
+
+- **Overview.** Three questions answered from records. *Completed*: artwork approvals recorded, plans approved, reference art registered, sheets ready for handoff. *Outstanding*: required sheets by stage. *Where to resume*: your last sheet on this device, the most actionable assignment, and the next new sheet to plan. Below that: a pipeline bar, "Waiting on you", coverage by category, and where every figure comes from. Every number counts a record; where none exists the page says so.
+- **Stages** come only from evidence: plan files and their status lines, the plan's own generation and review record, artwork named after a plan revision, and the register's status pointer. A founder hold overrides the displayed stage without hiding what lies under it.
+- **Browse.** Searches names, codes, display names, hatchling aliases and sheet assignment ids. Filters by category, stage and requirement. Shows identities or sheets as cards, a compact table, or grouped by category, 60 at a time.
+- **Collections.** Each group sheet beside the focused sheets of its members.
+- **Asset pages.** Identity, parent and children, collections, specification, destination, and each sheet assignment: next step, register status, plans with their approval records, Studio sheets in the repository and on this device, Foundry records, required coverage and registered artwork.
+- **Start concept plan.** Prepares an agent-ready planning assignment, to copy or save as Markdown, carrying identity, coverage, sources, the next plan filename and the save-before-approval gate. It says plainly that it is not a plan. Held work gets the hold reminder instead.
+- **Next recommended.** Work already in motion first (corrections, reviews, approved plans waiting for art), then required sheets in register order. Holds, unmet prerequisites (the cottage blueprint precedes other cottage sheets, per D-027) and optional or conditional rows are skipped, with every exclusion explained.
+- **Checks.** Validation of the register, plans, artwork, projects, holds and Foundry records. Each finding comes with what to change. Nothing is rewritten automatically.
+
+`library/production.json` is built with the index by `tools/build-library.mjs`, from `tools/build-production.mjs` and the pure model in `src/register.js`. `holds.json` points at founder holds recorded elsewhere. The build checks each hold's cited wording still stands in its source; if not, it reports the hold for verification and keeps it in force. The deploy workflow now also follows `design/title-screen.md` and `asset-foundry/`.
+
+The Where Wonder Sleeps hold (BRD-001–003, paused before 04B) shows as Paused on all six assignments. The Studio prepares no planning assignment, offers no new sheet and recommends none of them.
+
+### Continuation record
+
+- Last completed checkpoint: M4a. Revision: the commit that adds this section on main.
+- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs` and `test/assets.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
+- Next: M4b. Layout families for the categories that have none yet (the Checks tab lists them), and destination-aware handoff (2D categories get an implementation package, never a mesh record).

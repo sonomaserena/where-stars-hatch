@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { compile } from '../../engine/brief.mjs';
+import { buildProduction } from './build-production.mjs';
 
 const studio = new URL('../', import.meta.url);
 const art = new URL('../../', import.meta.url); // concept-art/
@@ -53,12 +54,9 @@ function registerDigest() {
   const path = 'design/asset-register.json';
   const buf = read(new URL(path, repo));
   const r = JSON.parse(buf);
-  const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
-  return { path, sha256: sha(buf), version: r.version, approvedDate: r.approvedDate,
-    note: 'Derived from the Master Asset Register for identity lookup. Register status is a planning pointer, not approval; approvals live in their authoritative records.',
-    assets: r.assets.map((a) => pick(a, ['id', 'name', 'displayName', 'category', 'kind', 'identityStatus', 'parentId', 'planCode', 'purposePrefix', 'specification', 'note'])),
-    collections: r.collections.map((c) => pick(c, ['id', 'name', 'category', 'members', 'planCode', 'additionalCategories'])),
-    assignments: r.sheetAssignments };
+  return { path, sha256: sha(buf), version: r.version, approvedDate: r.approvedDate, source: r.source,
+    note: 'Verbatim copy of the Master Asset Register for the hosted Studio, checked by checksum. Register status is a planning pointer, not approval; approvals live in their authoritative records.',
+    notes: r.notes, assets: r.assets, collections: r.collections, assignments: r.sheetAssignments, legacyReferences: r.legacyReferences };
 }
 
 // The Asset Foundry record template, carried verbatim so packages can seed a record without a second schema.
@@ -115,14 +113,19 @@ export function buildLibrary() {
   };
 }
 
+// Both generated files: the library index and the production index (tools/build-production.mjs).
+export async function buildAll() {
+  const lib = buildLibrary();
+  return { 'library/index.json': JSON.stringify(lib, null, 1) + '\n', 'library/production.json': JSON.stringify(await buildProduction(lib), null, 1) + '\n' };
+}
+
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
-  const text = JSON.stringify(buildLibrary(), null, 1) + '\n';
-  const out = new URL('library/index.json', studio);
+  const files = await buildAll();
   if (process.argv.includes('--check')) {
-    const same = existsSync(out) && read(out).toString('utf8') === text;
-    console.log(same ? 'library/index.json is current' : 'library/index.json is stale: run tools/build-library.mjs');
-    process.exit(same ? 0 : 1);
+    const stale = Object.entries(files).filter(([f, text]) => !existsSync(new URL(f, studio)) || read(new URL(f, studio)).toString('utf8') !== text).map(([f]) => f);
+    console.log(stale.length ? `${stale.join(', ')} stale: run tools/build-library.mjs` : 'library/index.json and library/production.json are current');
+    process.exit(stale.length ? 1 : 0);
   }
-  writeFileSync(out, text);
-  console.log('wrote library/index.json');
+  for (const [f, text] of Object.entries(files)) writeFileSync(new URL(f, studio), text);
+  console.log('wrote ' + Object.keys(files).join(', '));
 }

@@ -30,14 +30,17 @@ async function run(store, mode, fn) {
   });
 }
 
-const summary = (project) => ({ title: [project.asset?.code, project.asset?.title].filter(Boolean).join(' ') || project.id, template: `${project.template.id} r${project.template.revision}` });
+const assignmentOf = (p) => p?.production?.identity?.assignment ?? p?.production?.plan?.assignment ?? p?.asset?.sheetAssignment ?? null;
+const summary = (project) => ({ title: [project.asset?.code, project.asset?.title].filter(Boolean).join(' ') || project.id, template: `${project.template.id} r${project.template.revision}`,
+  assignment: assignmentOf(project), plan: project.production?.plan?.id ?? null });
 
 export const saveDraft = (project) => run('drafts', 'readwrite', (s) => s.put({ id: project.id, ...summary(project), updatedAt: new Date().toISOString(), project }));
 export const getDraft = (id) => run('drafts', 'readonly', (s) => s.get(id));
 export const deleteDraft = (id) => run('drafts', 'readwrite', (s) => s.delete(id));
 export async function listDrafts() {
   const all = await run('drafts', 'readonly', (s) => s.getAll());
-  return all.map(({ project, ...meta }) => meta).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return all.map(({ project, ...meta }) => ({ ...meta, assignment: meta.assignment ?? assignmentOf(project), plan: meta.plan ?? project?.production?.plan?.id ?? null }))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
 
 export const addSnapshot = (project, label) => run('snapshots', 'readwrite', (s) => s.add({ projectId: project.id, label, at: new Date().toISOString(), project }));

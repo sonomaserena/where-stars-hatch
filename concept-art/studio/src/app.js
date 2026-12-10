@@ -3,7 +3,8 @@
 // sheet re-renders, checks rerun and the local draft is autosaved.
 import { renderSheet, placeImage } from './compose.js';
 import { FONT_FILES, fontFaceCss } from './fonts.js';
-import { CATALOG, layoutEntries, resolveTemplate } from './catalog.js';
+import { CATALOG, CATEGORY_LAYOUTS, layoutEntries, resolveTemplate } from './catalog.js';
+import { createAssetsView } from './assets-view.js';
 import { layoutControls } from './layout.js';
 import { fillPlaceholders, clearPlaceholders } from './placeholders.js';
 import { validateTemplate, validateProject, updateSlot, addSource, serializeProject, parseProject, sha256Hex, rasterReport, provenance,
@@ -373,9 +374,16 @@ async function useArtwork(path, slotId = state.libPick ?? state.selected) {
   toast(`${art.code ?? ''} ${art.title} placed in ${slotId}. Set its crop in the slot editor.`);
 }
 
+// The library index and the production index load together; the register copy lives once, in the index.
+let libraryLoad;
 async function loadLibrary() {
-  if (!state.library) state.library = await loadJson('library/index.json');
-  return state.library;
+  if (state.library) return state.library;
+  libraryLoad ??= Promise.all([loadJson('library/index.json'), loadJson('library/production.json')]).then(([lib, prod]) => {
+    prod.register = lib.register;
+    lib.production = prod;
+    return (state.library = lib);
+  }).finally(() => { libraryLoad = null; });
+  return libraryLoad;
 }
 
 function renderLibrary() {
@@ -445,7 +453,7 @@ const firstPage = { 'environment-tree': 'identity', 'ground-cover': 'patch', 'ch
 
 function showView(v) {
   state.view = v;
-  for (const id of ['projects', 'sheet', 'library', 'plans']) {
+  for (const id of ['projects', 'sheet', 'assets', 'library', 'plans']) {
     $('view-' + id).hidden = id !== v;
     document.querySelector(`[data-view="${id}"]`).classList.toggle('sel', id === v);
   }
@@ -455,6 +463,7 @@ function showView(v) {
   if (v === 'projects') renderHome();
   if (v === 'library') loadLibrary().then(renderLibrary).catch((e) => toast(e.message));
   if (v === 'plans') loadLibrary().then(renderPlans).catch((e) => toast(e.message));
+  if (v === 'assets') assets.show().catch((e) => toast(e.message));
 }
 
 // ---------- canvas: camera, gestures, artwork manipulation ----------
@@ -728,12 +737,12 @@ function deliver(name, blob, where = 'ready') {
   toast(`${name} is ready: tap Save or share`);
 }
 function renderReady() {
-  for (const where of ['ready', 'home-ready']) {
+  for (const where of ['ready', 'home-ready', 'assets-ready']) {
     $(where).innerHTML = state.outbox.map((r, i) => r.where === where ? `<div class="row"><span>${esc(r.name)} · ${(r.file.size / 1e6).toFixed(2)} MB</span><button class="primary" data-share="${i}">Save or share</button><button data-unready="${i}">✕</button></div>` : '').join('');
   }
 }
 function bindReady() {
-  for (const where of ['ready', 'home-ready']) $(where).addEventListener('click', async (e) => {
+  for (const where of ['ready', 'home-ready', 'assets-ready']) $(where).addEventListener('click', async (e) => {
     const i = e.target.closest('[data-share],[data-unready]');
     if (!i) return;
     const k = Number(i.dataset.share ?? i.dataset.unready);
@@ -1278,17 +1287,35 @@ function bind() {
       if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; showView('plans'); }
       if (t.dataset.plan) { state.plan = t.dataset.plan; renderPlans(); }
       if (t.id === 'copy-brief') { await navigator.clipboard.writeText($('plan-brief').textContent); toast('Brief copied'); }
-      if (t.dataset.newForPlan) {
-        const p = state.library.plans.find((x) => x.id === t.dataset.newForPlan);
-        const key = Object.keys(CATALOG).find((k) => CATALOG[k].kind === 'layout' && k.startsWith({ tree: 'environment-tree', ground: 'ground-cover', people: 'character-turnaround', companion: 'character-turnaround' }[p.category] ?? 'object-turnaround'));
-        await newSheet(key);
-        await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
-        toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
-      }
+      if (t.dataset.newForPlan) await newSheetForPlan(t.dataset.newForPlan);
     } catch (err) { toast(err.message); }
   });
   window.addEventListener('beforeunload', () => { if (state.saveState === 'Unsaved changes') saveNow(); });
 }
+
+// A new sheet from a plan, on the layout family that serves the plan's category.
+async function newSheetForPlan(planId) {
+  await loadLibrary();
+  const p = state.library.plans.find((x) => x.id === planId);
+  if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
+  const hold = state.library.production.links[p.assignment]?.hold;
+  if (hold) throw Error(`${p.assignment} is on hold (${state.library.production.holds.find((h) => h.id === hold)?.title}). Release the hold first.`);
+  const key = CATEGORY_LAYOUTS[p.category];
+  if (!key) throw Error(`No Studio layout family serves category ${p.category} yet`);
+  await newSheet(key);
+  await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
+  toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
+}
+
+const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadLibrary, copyText, newSheetForPlan,
+  deliver: (name, blob) => deliver(name, blob, 'assets-ready'),
+  currentView: () => state.view,
+  layoutFor: (category) => (CATEGORY_LAYOUTS[category] ? CATALOG[CATEGORY_LAYOUTS[category]]?.title ?? CATEGORY_LAYOUTS[category] : null),
+  openDraft: async (id) => { const d = await store.getDraft(id); await openProject(d.project, { note: 'Opened local draft' }); },
+  openRepoProject: async (path) => openProject(await loadJson(path), { note: 'Opened repository project' }),
+  openPlan: (id) => { state.plan = id; showView('plans'); },
+  openArtwork: (path) => { showView('library'); loadLibrary().then(() => renderArtworkDetail(path)); },
+});
 
 function select(id, { fromCanvas = false } = {}) {
   state.selected = id;
@@ -1318,7 +1345,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { assets, newSheetForPlan, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };
