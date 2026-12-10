@@ -606,6 +606,7 @@ Unchanged: M1–M5 behaviour, the Worker, Access, the deployment workflow, stora
 - `node --test test/*.test.mjs`: 212 tests. New: `test/guide.test.mjs` (single-source consistency: task shape, links, notes, Go there targets, screenshots and markers, PDF currency, offline shell) and `test/help.test.mjs` (Chromium at 1280 × 800, iPad 1194 × 834 and iPhone 13: faded-tab reason, open and close keep the sheet byte-identical, the three ways in, search, every task page, Go there, the guided path, every Help page, both PDFs served, offline status, markers and simulated-device captions, `?` notes, the `?` key).
 - `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
 - Simulated viewports in local Chromium only. The founder's own iPad and iPhone are the acceptance devices.
+- **Founder acceptance, December 10, 2026:** the founder confirmed that all seven acceptance checks passed on their iPad and iPhone: Help open and close keeps the sheet, the three ways in and search, Go there and the small ? notes, the faded-tab reason, both PDFs, offline Help, and private sign-in with existing work unchanged. G4 is accepted.
 
 ## Continuation record
 
@@ -617,5 +618,6 @@ Unchanged: M1–M5 behaviour, the Worker, Access, the deployment workflow, stora
   - `node tools/build-site.mjs`
 - **Rule:** never send a real Sunburst request from an agent session.
 - **Guide:** change the Markdown in `guide/`, then follow [Keeping the guide current](guide/MAINTAINING.md). `test/guide.test.mjs` fails until the PDFs are rebuilt.
-- **Next:** founder acceptance of G4, then G5. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
+- **G4:** accepted by the founder on December 10, 2026, after all seven acceptance checks passed on their iPad and iPhone.
+- **Next:** G5 is assigned to another contributor; this session did not start it. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

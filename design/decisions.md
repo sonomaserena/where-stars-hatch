@@ -212,4 +212,6 @@ Adopt the [shared founder directive](../AGENTS.md#founder-repository-governance)
 - **Repeatable pictures.** One script captures every screenshot in simulated iPad and iPhone viewports and records each marked control's live position and exact name. Sunburst pictures use a local stand-in: no request, no spend.
 - **Offline and private.** Help's words are part of the offline shell; pictures and PDFs are kept once opened or on request. No new service, dependency, cost or change to hosting or Access.
 
+**Accepted December 10, 2026:** the founder confirmed all seven acceptance checks passed on their iPad and iPhone.
+
 See [Keeping the guide current](../concept-art/studio/guide/MAINTAINING.md) and the [Studio README](../concept-art/studio/README.md#g4-built-in-help-and-the-founders-guide).
