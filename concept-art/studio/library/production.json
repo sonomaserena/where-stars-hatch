@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 8,
-   "sha256": "d483c68cdc66ec61929b392e041b667999dd37a44b8256c2e130740e14657558"
+   "sha256": "3851cbdcf40289b4945fcf1648251ea1d25738d145e4b0362d3db61992e6cf6e"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -23,7 +23,7 @@
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
-   "sha256": "856178f39371732d20375e75672d32ff694b6e4af2f176c0888207f3188e8ab2"
+   "sha256": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63"
   },
   "foundry": {
    "records": 1
@@ -1888,14 +1888,14 @@
      "id": "BRD-001-wordmark-r01",
      "revision": 1,
      "status": "approved",
-     "statusDate": "2026-12-10; founder expressly approved BRD-001-wordmark-r01 and paused image generation",
+     "statusDate": "2026-12-10; founder expressly approved BRD-001-wordmark-r01 and initially paused image generation",
      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
      "review": null
     }
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "wordmark-identity@1"
   },
@@ -1912,7 +1912,7 @@
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "wordmark-identity@1"
   },
@@ -1929,7 +1929,7 @@
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "layered-graphic@1"
   },
@@ -1946,7 +1946,7 @@
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "layered-graphic@1"
   },
@@ -1963,7 +1963,7 @@
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "layered-graphic@1"
   },
@@ -1980,7 +1980,7 @@
    ],
    "output": [],
    "projects": [],
-   "hold": "title-screen-04b",
+   "hold": null,
    "dependsOn": [],
    "layout": "layered-graphic@1"
   },
@@ -2073,31 +2073,7 @@
    "layout": "wordmark-identity@1"
   }
  },
- "holds": [
-  {
-   "id": "title-screen-04b",
-   "title": "Where Wonder Sleeps title screen and branding, paused before 04B",
-   "codes": [
-    "BRD-001",
-    "BRD-002",
-    "BRD-003"
-   ],
-   "summary": "All six r01 concept plans and generation briefs are approved (verified at ec39196). No concept artwork or visual prototype has been generated. Plan approval is distinct from artwork acceptance.",
-   "next": "Remaining: 04B concept artwork (first BRD-001-wordmark-r01), 04C visual prototype, 05 production and integration. All paused.",
-   "release": "Only an explicit founder instruction that acknowledges the checkpoint and releases the hold. Do not replan, generate or revise.",
-   "source": {
-    "path": "design/title-screen.md",
-    "heading": "10. Founder resume checkpoint — December 10, 2026",
-    "marker": "**Current state: PAUSED before 04B.**"
-   },
-   "alsoIn": [
-    "AGENTS.md",
-    "concept-art/engine/README.md",
-    "design/visual-rollout.md"
-   ],
-   "verified": true
-  }
- ],
+ "holds": [],
  "dependencyRules": [
   {
    "id": "cottage-blueprint-first",
