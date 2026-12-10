@@ -1,16 +1,16 @@
 {
   "tree": {
     "category": "Species turnaround",
-    "referenceIndex": "CF-01, CF-06B",
-    "required": "T01 Cloudblossom, T02 Lantern Willow, T03 Orchard Apple; verify founder sheets at authorized source",
-    "panels": "Front, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on.",
+    "referenceIndex": "CF-01, CF-06B; founder-supplied Trees & Ground Cover master sheet (verify authorized source and register actual image when available)",
+    "required": "T01 Cloudblossom Tree; T02 Lantern Willow; T03 Orchard Apple Tree; T04 Woodland Tree; T05 Whispering Tree; T06 Moonleaf Tree. All six require individual production-aware species coverage; verify existing founder sheets at authorized source before generating or revising.",
+    "panels": "Front, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on. Preserve the species-specific trunk, crown silhouette, foliage and seasonal behavior from the master and accepted individual sheets.",
     "status": "reference indexed; production coverage open"
   },
   "ground": {
     "category": "Grass and ground cover",
-    "referenceIndex": "CF-01, CF-06B",
-    "required": "grasses, moss, clover, litter, snowy edge",
-    "panels": "Top and grazing views of a repeatable patch; tuft section, seam at two densities, four seasons and path clearance.",
+    "referenceIndex": "CF-01, CF-06B; founder-supplied Trees & Ground Cover master sheet (verify authorized source and register actual image when available)",
+    "required": "G01 Meadow Grass; G02 Tall Wild Grass; G03 Golden Seedgrass; G04 Pondside Reeds; G05 Clover Ground Cover; G06 Moonlit Grass. All six require identifiable individual production-aware coverage; also retain moss, litter and snowy-edge studies.",
+    "panels": "Top and grazing views of a repeatable patch; tuft section, seam at two densities, four seasons and path clearance. Show individual blade/leaf shapes, repeatable clusters, material swatches, planting density, and gameplay-distance readability; include waterline for G04.",
     "status": "reference indexed; production coverage open"
   },
   "botanical": {
