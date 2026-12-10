@@ -13,4 +13,6 @@ All six stages required. This is an implementation sequence, not a list of optio
 
 **Cottage production (D-027):** [Approved architecture/gameplay brief](cottage-spec.md) and Master Asset Register assignments established. All cottage features are required scope, staged in normal production. Empty blueprint and scaled blockout precede furniture, exterior/shell, furnished, synastry and atmosphere acceptance. Current stand-in, outdoor growth bed, final dimensions, indoor runtime and migration remain open. This is design work only; no interruption of active M3 Studio or game assignments.
 
+**The Living Rhythm (D-029):** [approved ecology and availability specification](living-rhythm.md) and expanded register/coverage established. Botanical and wildlife studies follow Stage 02; seasonal habitat and lighting Stage 03/05; animal motion, scheduling, resident comings and goings and runtime acceptance Stage 06/normal gameplay production. No completed art or scheduling implementation implied.
+
 **Continuation:** use the integrated candidate on main, complete the outstanding production kits alongside normal asset work, and measure the private candidate on the founder’s iPhone. Retrieve the [Stage 02 contract](../concept-art/engine/README.md) before future sheets. Existing approvals and resource boundaries remain in force.

@@ -1,12 +1,13 @@
 {
-  "version": 2,
+  "version": 3,
   "approvedDate": "2026-12-10",
   "source": {
     "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
     "repositoryBase": "45480b767c839fed63df21739c967335b1f9dfd3",
     "coverage": "concept-art/engine/coverage.json",
     "inventory": "concept-art/README.md",
-    "cottageDecision": "D-027 (2026-12-10)"
+    "cottageDecision": "D-027 (2026-12-10)",
+    "livingRhythmDecision": "D-029 (2026-12-10)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
@@ -14,7 +15,8 @@
     "New sheet IDs are revisionless logical keys. Proposed r01 filename is for new work only after resolving existing files/revisions. No empty or generated plan exists merely because this record exists.",
     "Individual production coverage can span pages; collection overview and focused coverage are independently tracked. All non-established approvals remain in authoritative source records.",
     "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes.",
-    "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied."
+    "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied.",
+    "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md."
   ],
   "assets": [
     {
@@ -1616,6 +1618,353 @@
       "kind": "type",
       "identityStatus": "reserved",
       "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "BOT-009",
+      "name": "Dandelion",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-010",
+      "name": "Daisy",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-011",
+      "name": "Buttercup",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-012",
+      "name": "Forget-me-not",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-013",
+      "name": "Violet",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-014",
+      "name": "Bluebell",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-015",
+      "name": "Foxglove",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-016",
+      "name": "Lavender",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-017",
+      "name": "Chamomile",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-018",
+      "name": "Cosmos",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-019",
+      "name": "Snowdrop",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-020",
+      "name": "Moonbell",
+      "category": "botanical",
+      "kind": "species",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md",
+      "note": "Original fictional nocturnal flower."
+    },
+    {
+      "id": "BOT-021",
+      "name": "Red-capped toadstool",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-022",
+      "name": "Chanterelle-inspired mushroom",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-023",
+      "name": "Cream button mushroom",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-024",
+      "name": "Shelf fungus",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-025",
+      "name": "Tiny clustered mushroom",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-026",
+      "name": "Mooncap",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-005",
+      "specification": "design/living-rhythm.md",
+      "note": "Fictional luminous mushroom."
+    },
+    {
+      "id": "BOT-027",
+      "name": "Broad fern",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-003",
+      "specification": "design/living-rhythm.md",
+      "note": "Fiddleheads are growth states, not separate identities."
+    },
+    {
+      "id": "BOT-028",
+      "name": "Ivy",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-004",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-029",
+      "name": "Moonleaf shrub",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-002",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-030",
+      "name": "Berry bush",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-002",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-031",
+      "name": "Climbing flowering vine",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-004",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-032",
+      "name": "Moss cushion",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-006",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-033",
+      "name": "Flowering water lily",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-007",
+      "specification": "design/living-rhythm.md",
+      "note": "Preserve the pink dock lily and dew interaction; reuse leaf/pad geometry."
+    },
+    {
+      "id": "BOT-034",
+      "name": "Duckweed",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-008",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-035",
+      "name": "Submerged aquatic plants",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-008",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "BOT-036",
+      "name": "Pond-edge flowering plants",
+      "category": "botanical",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "BOT-001",
+      "specification": "design/living-rhythm.md",
+      "note": "Type reservation; reuse named flower species where suitable, no duplicate species."
+    },
+    {
+      "id": "BOT-037",
+      "name": "Fairy ring",
+      "category": "botanical",
+      "kind": "composition",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md",
+      "note": "Arrangement and interaction system; reuse mushroom meshes, no standalone duplicate mesh."
+    },
+    {
+      "id": "WLD-007",
+      "name": "Owl",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-008",
+      "name": "Mourning dove",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-009",
+      "name": "Squirrel",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-010",
+      "name": "Field mouse",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-011",
+      "name": "Ladybird",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-012",
+      "name": "Dragonfly",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-013",
+      "name": "Moon-coloured beetle",
+      "category": "wildlife",
+      "kind": "fictional-type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-014",
+      "name": "Bat",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-015",
+      "name": "Luminous snail",
+      "category": "wildlife",
+      "kind": "fictional-type",
+      "identityStatus": "reserved",
+      "parentId": "WLD-006",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-016",
+      "name": "Night sprite",
+      "category": "wildlife",
+      "kind": "fictional-type",
+      "identityStatus": "reserved",
+      "specification": "design/living-rhythm.md"
     }
   ],
   "collections": [
@@ -1896,9 +2245,20 @@
         "WLD-003",
         "WLD-004",
         "WLD-005",
-        "WLD-006"
+        "WLD-006",
+        "WLD-007",
+        "WLD-008",
+        "WLD-009",
+        "WLD-010",
+        "WLD-011",
+        "WLD-012",
+        "WLD-013",
+        "WLD-014",
+        "WLD-015",
+        "WLD-016"
       ],
-      "planCode": "COL-023"
+      "planCode": "COL-023",
+      "specification": "design/living-rhythm.md"
     },
     {
       "id": "COL-RES-01",
@@ -2097,6 +2457,123 @@
       ],
       "planCode": "COL-034",
       "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "COL-BOT-04",
+      "name": "Flower species library",
+      "category": "botanical",
+      "members": [
+        "BOT-009",
+        "BOT-010",
+        "BOT-011",
+        "BOT-012",
+        "BOT-013",
+        "BOT-014",
+        "BOT-015",
+        "BOT-016",
+        "BOT-017",
+        "BOT-018",
+        "BOT-019",
+        "BOT-020"
+      ],
+      "planCode": "COL-035",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-BOT-05",
+      "name": "Mushroom and fungi library",
+      "category": "botanical",
+      "members": [
+        "BOT-021",
+        "BOT-022",
+        "BOT-023",
+        "BOT-024",
+        "BOT-025",
+        "BOT-026"
+      ],
+      "planCode": "COL-036",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-BOT-06",
+      "name": "Woodland foliage",
+      "category": "botanical",
+      "members": [
+        "BOT-027",
+        "BOT-028",
+        "BOT-029",
+        "BOT-030",
+        "BOT-031",
+        "BOT-032"
+      ],
+      "planCode": "COL-037",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-BOT-07",
+      "name": "Aquatic and pond-edge species",
+      "category": "botanical",
+      "members": [
+        "G04",
+        "BOT-007",
+        "BOT-033",
+        "BOT-034",
+        "BOT-035",
+        "BOT-036"
+      ],
+      "planCode": "COL-038",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-WLD-02",
+      "name": "Birds",
+      "category": "wildlife",
+      "members": [
+        "WLD-007",
+        "WLD-008"
+      ],
+      "planCode": "COL-039",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-WLD-03",
+      "name": "Insects",
+      "category": "wildlife",
+      "members": [
+        "WLD-001",
+        "WLD-002",
+        "WLD-003",
+        "WLD-004",
+        "WLD-011",
+        "WLD-012",
+        "WLD-013"
+      ],
+      "planCode": "COL-040",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-WLD-04",
+      "name": "Woodland mammals",
+      "category": "wildlife",
+      "members": [
+        "WLD-009",
+        "WLD-010",
+        "WLD-014"
+      ],
+      "planCode": "COL-041",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-WLD-05",
+      "name": "Magical wildlife",
+      "category": "wildlife",
+      "members": [
+        "WLD-013",
+        "WLD-015",
+        "WLD-016"
+      ],
+      "planCode": "COL-042",
+      "specification": "design/living-rhythm.md"
     }
   ],
   "sheetAssignments": [
@@ -2828,13 +3305,24 @@
         "WLD-003",
         "WLD-004",
         "WLD-005",
-        "WLD-006"
+        "WLD-006",
+        "WLD-007",
+        "WLD-008",
+        "WLD-009",
+        "WLD-010",
+        "WLD-011",
+        "WLD-012",
+        "WLD-013",
+        "WLD-014",
+        "WLD-015",
+        "WLD-016"
       ],
       "approach": "group",
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-WLD-01"
+      "collectionId": "COL-WLD-01",
+      "specification": "design/living-rhythm.md"
     },
     {
       "id": "WLD-001-anatomy-motion",
@@ -4425,6 +4913,776 @@
       "status": "unverified",
       "specification": "design/cottage-spec.md",
       "collectionId": "COL-DEC-04"
+    },
+    {
+      "id": "COL-035-overview",
+      "code": "COL-035",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "BOT-009",
+        "BOT-010",
+        "BOT-011",
+        "BOT-012",
+        "BOT-013",
+        "BOT-014",
+        "BOT-015",
+        "BOT-016",
+        "BOT-017",
+        "BOT-018",
+        "BOT-019",
+        "BOT-020"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-BOT-04"
+    },
+    {
+      "id": "COL-036-overview",
+      "code": "COL-036",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "BOT-021",
+        "BOT-022",
+        "BOT-023",
+        "BOT-024",
+        "BOT-025",
+        "BOT-026"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-BOT-05"
+    },
+    {
+      "id": "COL-037-overview",
+      "code": "COL-037",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "BOT-027",
+        "BOT-028",
+        "BOT-029",
+        "BOT-030",
+        "BOT-031",
+        "BOT-032"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-BOT-06"
+    },
+    {
+      "id": "COL-038-overview",
+      "code": "COL-038",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "G04",
+        "BOT-007",
+        "BOT-033",
+        "BOT-034",
+        "BOT-035",
+        "BOT-036"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-BOT-07"
+    },
+    {
+      "id": "COL-039-overview",
+      "code": "COL-039",
+      "purpose": "overview",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-007",
+        "WLD-008"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-WLD-02"
+    },
+    {
+      "id": "COL-040-overview",
+      "code": "COL-040",
+      "purpose": "overview",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-001",
+        "WLD-002",
+        "WLD-003",
+        "WLD-004",
+        "WLD-011",
+        "WLD-012",
+        "WLD-013"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-WLD-03"
+    },
+    {
+      "id": "COL-041-overview",
+      "code": "COL-041",
+      "purpose": "overview",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-009",
+        "WLD-010",
+        "WLD-014"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-WLD-04"
+    },
+    {
+      "id": "COL-042-overview",
+      "code": "COL-042",
+      "purpose": "overview",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-013",
+        "WLD-015",
+        "WLD-016"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-WLD-05"
+    },
+    {
+      "id": "BOT-009-species-study",
+      "code": "BOT-009",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-009"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-010-species-study",
+      "code": "BOT-010",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-010"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-011-species-study",
+      "code": "BOT-011",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-011"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-012-species-study",
+      "code": "BOT-012",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-012"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-013-species-study",
+      "code": "BOT-013",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-013"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-014-species-study",
+      "code": "BOT-014",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-014"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-015-species-study",
+      "code": "BOT-015",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-015"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-016-species-study",
+      "code": "BOT-016",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-016"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-017-species-study",
+      "code": "BOT-017",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-017"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-018-species-study",
+      "code": "BOT-018",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-018"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-019-species-study",
+      "code": "BOT-019",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-019"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-020-species-study",
+      "code": "BOT-020",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-020"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+    },
+    {
+      "id": "BOT-021-species-study",
+      "code": "BOT-021",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-021"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-022-species-study",
+      "code": "BOT-022",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-022"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-023-species-study",
+      "code": "BOT-023",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-023"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-024-species-study",
+      "code": "BOT-024",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-024"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-025-species-study",
+      "code": "BOT-025",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-025"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-026-species-study",
+      "code": "BOT-026",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-026"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+    },
+    {
+      "id": "BOT-027-species-study",
+      "code": "BOT-027",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-027"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-029-species-study",
+      "code": "BOT-029",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-029"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-030-species-study",
+      "code": "BOT-030",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-030"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-031-species-study",
+      "code": "BOT-031",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-031"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-033-species-study",
+      "code": "BOT-033",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-033"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-034-species-study",
+      "code": "BOT-034",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-034"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-035-species-study",
+      "code": "BOT-035",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-035"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-036-species-study",
+      "code": "BOT-036",
+      "purpose": "species-study",
+      "category": "botanical",
+      "subjects": [
+        "BOT-036"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Dedicated structural or functional coverage; share source art with collections."
+    },
+    {
+      "id": "BOT-037-habitat-composition",
+      "code": "BOT-037",
+      "purpose": "habitat-composition",
+      "category": "botanical",
+      "subjects": [
+        "BOT-037",
+        "BOT-021",
+        "BOT-022",
+        "BOT-023",
+        "BOT-024",
+        "BOT-025",
+        "BOT-026"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "note": "Day/night, ordinary and special encounter states, ring layout, access, modular spacing, Fern/moth/companion scale."
+    },
+    {
+      "id": "WLD-007-anatomy-motion",
+      "code": "WLD-007",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-007"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-008-anatomy-motion",
+      "code": "WLD-008",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-008"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-009-anatomy-motion",
+      "code": "WLD-009",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-009"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-010-anatomy-motion",
+      "code": "WLD-010",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-010"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-011-anatomy-motion",
+      "code": "WLD-011",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-011"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-012-anatomy-motion",
+      "code": "WLD-012",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-012"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-013-anatomy-motion",
+      "code": "WLD-013",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-013"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-014-anatomy-motion",
+      "code": "WLD-014",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-014"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-015-anatomy-motion",
+      "code": "WLD-015",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-015"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "WLD-016-anatomy-motion",
+      "code": "WLD-016",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-016"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-023-availability",
+      "code": "COL-023",
+      "purpose": "availability",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-001",
+        "WLD-002",
+        "WLD-003",
+        "WLD-004",
+        "WLD-005",
+        "WLD-006",
+        "WLD-007",
+        "WLD-008",
+        "WLD-009",
+        "WLD-010",
+        "WLD-011",
+        "WLD-012",
+        "WLD-013",
+        "WLD-014",
+        "WLD-015",
+        "WLD-016"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-WLD-01",
+      "note": "Comparative habitat, time, season, weather, frequency and absence/return; day/night and reduced-motion/audio alternatives."
+    },
+    {
+      "id": "COL-035-meadow-composition",
+      "code": "COL-035",
+      "purpose": "meadow-composition",
+      "category": "botanical",
+      "subjects": [
+        "BOT-009",
+        "BOT-010",
+        "BOT-011",
+        "BOT-012",
+        "BOT-013",
+        "BOT-014",
+        "BOT-015",
+        "BOT-016",
+        "BOT-017",
+        "BOT-018",
+        "BOT-019",
+        "BOT-020",
+        "G01",
+        "G02",
+        "G03",
+        "G05"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/living-rhythm.md",
+      "collectionId": "COL-BOT-04",
+      "note": "Layered mixed colonies, seed heads and clear paths; compare meadow seasons without duplicating species art."
     }
   ],
   "legacyReferences": [

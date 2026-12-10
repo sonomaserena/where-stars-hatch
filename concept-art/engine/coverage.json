@@ -16,8 +16,8 @@
   "botanical": {
     "category": "Botanical collection",
     "referenceIndex": "LM-01, CF-06B",
-    "required": "flowers, shrubs, ferns, vines, fungi, reeds, lily pads and aquatic plants",
-    "panels": "Front, side, back and three-quarter; stem attachment, leaf underside, repeatable clump and waterline; flowering and dormant states.",
+    "required": "Existing parent families; D-029 twelve named flower species, six fungi, woodland foliage, aquatic plants, G04 reeds/cattails and BOT-037 fairy ring. Required collection and focused/system assignments: design/asset-register.json; design/living-rhythm.md.",
+    "panels": "Matched front/side/back/three-quarter and common scale; stem/leaf underside, attachment, buds/blooms, seed heads, dormancy and four-season states, repeatable colonies and waterline where applicable. Fungi cap, gills, substrate and clusters; fairy-ring plan, day/night and ordinary/special states; meadow composition, route clearance and game-distance readability. Adapt panel coverage to the subject with justified equivalents.",
     "status": "reference indexed; production coverage open"
   },
   "people": {
@@ -65,8 +65,8 @@
   "wildlife": {
     "category": "Ambient wildlife",
     "referenceIndex": "CF-01, CF-05A",
-    "required": "butterfly, moth, bee, firefly, frog, snail",
-    "panels": "Matched turnarounds, wing/leg clearance, rest and motion extremes, read at game distance, static accessible equivalent.",
+    "required": "WLD-001–016: butterfly, moth, bee, firefly, frog, snail, owl, mourning dove, squirrel, field mouse, ladybird, dragonfly, moon-coloured beetle, bat, luminous snail, night sprite. Group overview, subgroup comparisons, individual anatomy-motion and availability comparison required per design/asset-register.json and design/living-rhythm.md.",
+    "panels": "Matched turnarounds, wing/leg/tail clearance, rest and motion extremes, contact, takeoff/landing or locomotion where applicable, game-distance read and static accessible equivalent. Comparative availability study: habitat, time/day phase, seasons, weather, cadence, presence/absence/return, quiet sound/visual cues and no missed progression. Use applicable panels for focus vs system studies.",
     "status": "reference indexed; production coverage open"
   },
   "architecture": {

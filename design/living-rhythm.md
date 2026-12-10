@@ -1,0 +1,109 @@
+# The Living Rhythm
+## Botanical ecology, wildlife and resident availability
+
+**Status:** founder-approved creative and gameplay requirements, December 10, 2026 (D-029). The full recommended roster and production approach are adopted. Availability windows, cadence, habitat distribution and illustrative encounter conditions are initial game-balancing targets, to tune through playtesting; they are not claims about literal animal biology or completed runtime features. This specification governs the Master Asset Register, Concept Engine, Asset Foundry and future gameplay work. Preserve the existing milestone order and approved art. 
+
+## 1. Design intent
+
+The little planet is alive even when nobody is watching. Every visit should have a mix of familiar comforts and small changes: a dove cooing near the cottage, a flower opening, the empty telescope chair, a moth by a lantern or an owl glimpsed after dark. Use authored behaviors and bounded deterministic combinations. Keep the world calm, legible and welcoming to players who visit briefly or irregularly. No predation, deaths, frightening chases, competitive rarity, streaks, mandatory real-world waits or chores. Optional discovery and ambient observation complement existing progression; no extra currency or collection journal.
+
+## 2. Botanical library
+
+Use [Master Asset Register](asset-register.json) IDs; parent families BOT-001–008 and G01–06 remain intact. Individual flowers have distinct silhouettes rather than recolored identical meshes. Keep the four Venus-element colors (peach, sage, butter, lavender), dandelion sugar, pink dock lily dew, orchard fruit and existing Moon Garden mechanics; seasonal availability must not lock the Bloom Day cake or growth.
+
+| ID | Flower | Habitat/design |
+| --- | --- | --- |
+| BOT-009 | Dandelion | Meadows and clearings; bud, yellow bloom, seed head and drifting seeds; sugar interaction |
+| BOT-010 | Daisy | Grasslands and cottage paths |
+| BOT-011 | Buttercup | Sunny meadow |
+| BOT-012 | Forget-me-not | Pond edges and woodland |
+| BOT-013 | Violet | Shaded woodland |
+| BOT-014 | Bluebell | Woodland grove |
+| BOT-015 | Foxglove | Woodland edge |
+| BOT-016 | Lavender | Cottage garden |
+| BOT-017 | Chamomile | Cottage garden and meadow |
+| BOT-018 | Cosmos | Open field |
+| BOT-019 | Snowdrop | Late winter / early spring |
+| BOT-020 | Moonbell | Original fictional night-opening celestial flower |
+
+All twelve require collection comparison plus individual species coverage: matched views, buds, blooms, foliage, attachment, underside, dormant and seasonal states, scale, repeatable colonies and harvesting states where relevant. Moonbell opening/closing and dandelion seed heads are states of the same identity. Use restrained light and static alternatives. Do not depict real-world toxic plants as edible or encourage real mushroom/flower foraging; cake ingredients are explicitly game objects.
+
+| ID | Fungi |
+| --- | --- |
+| BOT-021 | Red-capped toadstool |
+| BOT-022 | Chanterelle-inspired mushroom |
+| BOT-023 | Cream button mushroom |
+| BOT-024 | Shelf fungus |
+| BOT-025 | Tiny clustered mushroom |
+| BOT-026 | Mooncap (fictional luminous fungus) |
+
+Show cap, gills or underside, stem/attachment, growth substrate, scale, colony variations and season/light states. Keep geometry reusable. BOT-037 fairy ring is an arrangement/system using these meshes rather than a new standalone mushroom model. Required study: ordinary ring and night/special encounter states at Mushroom Hollow, spaced modules, paths, camera readability and lighting. On selected evenings, companion curiosity, moths and Fern can create small recurring encounters or unexplained gentle moments. No forced magical event every visit. 
+
+Woodland: BOT-027 broad fern with curled fiddlehead state, BOT-028 ivy, BOT-029 moonleaf shrub (pale undersides; distinct from T06 tree), BOT-030 berry bush, BOT-031 flowering climbing vine, BOT-032 moss cushion. Meadow: G01–03/G05, mixed wildflower colonies, dandelion seed heads and seed-bearing G03 plants; reuse existing assets. Aquatic: G04 reeds/cattails, BOT-007 lily pads, BOT-033 flowering water lily, BOT-034 duckweed, BOT-035 submerged vegetation, BOT-036 pond-edge flowering type (reuse named species if suitable). No duplicate IDs for a state or reused plant. Group foliage and aquatic families with focused coverage for distinct structural/functional species; use individual scale and repeatable patch, waterline and attachment studies. Woodland, meadow, cottage, pond, orchard and magical clearings must read differently through density, height, color, plant mix and clear circulation, with all four seasons. Avoid visual noise and blocked routes.
+
+## 3. Wildlife roster and availability
+
+Six original wildlife IDs remain. Ten additions close the gap between blueprint and register. The table is the initial gameplay schedule; preferred windows permit variation within them. Absence outside the intended window and intermittent presence within it are meaningful. Weather and habitat affect selection, never a real-world wildlife prediction. All animals are gentle.
+
+| ID | Creature | Preferred time | Seasons | Initial frequency / habitat |
+| --- | --- | --- | --- | --- |
+| WLD-001 | Butterfly | Day; occasional dawn/dusk | Spring/summer | Common intermittent; meadows/flowers |
+| WLD-002 | Moth | Dusk/night | Spring–autumn | Intermittent; Lanternwood, lanterns, flowers |
+| WLD-003 | Bee | Day | Spring/summer | Common intermittent; flowers/hive |
+| WLD-004 | Firefly | Dusk/night | Spring/summer only | Intermittent; damp clearings, pond |
+| WLD-005 | Frog | Dusk/night, rain; sometimes day | Warmer seasons / suitable weather | Intermittent; retain existing dock clue and encounter |
+| WLD-006 | Snail | Damp mornings/evenings | Suitable seasons and weather | Occasional; ground and pond edges |
+| WLD-007 | Owl | Night; occasional dusk | All | One eligible visit night per roughly 2–4 nights; woodland/perch, soft distant hoot |
+| WLD-008 | Mourning dove | Dawn/day; occasional dusk | All | Common intermittent; cottage/orchard, gentle coo |
+| WLD-009 | Squirrel | Dawn/day | All | Variable; woodland/orchard, gathering/resting |
+| WLD-010 | Field mouse | Dawn/dusk/night | All | Occasional; grass/woodland, shelter |
+| WLD-011 | Ladybird | Day | Spring–autumn | Occasional; foliage |
+| WLD-012 | Dragonfly | Day; occasional dusk | Spring/summer | Occasional; water |
+| WLD-013 | Moon-coloured beetle | Selected nights | Suitable conditions | Uncommon; moonlit woodland |
+| WLD-014 | Bat | Dusk/night | Suitable warmer seasons | Intermittent; above trees, gentle flight |
+| WLD-015 | Luminous snail | Damp/misty evening/night | Suitable conditions | Uncommon; woodland/pond |
+| WLD-016 | Night sprite | Special night conditions | Suitable conditions | Rare recurring encounter; magical clearings |
+
+Moon-coloured beetles, luminous snails and sprites have original fictional styling. The owl cadence is an encounter-availability target rather than a promise of seeing it on demand. Owl may perch, turn its head, hoot, rest and fly away; dove may perch, walk, coo, forage and fly. Other wildlife pollinates, gathers, rests, hides or travels with species-appropriate motion. No harmful interactions. Require overall comparative wildlife sheet, group bird/insect/mammal/magical studies and individual anatomy/motion coverage for all sixteen, including wings/legs, folds, takeoff/landing or locomotion, resting, contact points, clearance and scale at Wander/Look Closer/Little Universe. No extra animal model for a sound-only cue.
+
+## 4. Shared scheduling architecture
+
+Use a common eligibility/schedule layer with separate resident and wildlife behavior policies. Required inputs: local calendar date, hemisphere-aware season, existing day phase, weather, habitat, per-identity cadence and authored conditions. Distinguish regular, intermittent, conditional and special encounters. Derive schedule windows from stable saved garden/cosmetic seed and versioned rules (no raw birth records in schedule keys); repeated reloads must not reroll the roster, duplicate discoveries or reset absences. Persist relevant event outcomes, visit progress and schedule versions; deterministic calendar windows and bounded catch-up suffice while offscreen/offline, no continuous world simulation. Shared gardens resolve the same authoritative schedule and event identity across visitors, including time-zone differences; display local time appropriately without contradictory presence. Resolve actual clock/preview rules with existing real-sky and season systems. Preview or accessible encounter alternatives must be clearly labelled, not silently change the real clock or grant duplicate rewards.
+
+Use habitat-specific quotas, spatial exclusion and low-frequency arrivals/departures; avoid all creatures spawning at once, disappearance in view, identical poses, teleporting or stacked audio. Fade or travel behind cover or beyond horizon when appropriate; whole-planet view also respects absence. Reserve quiet stretches and quiet days. Weather can change eligible activity, not reset accumulated discoveries. Use a small active pool, distance-based animation/audio and existing performance budgets; no new service required.
+
+## 5. Residents: Comings and goings
+
+Upgrade the December 8 exploratory idea to required scope. Individual routines include present/engageable, present/busy (short acknowledgement and later opportunity), traveling, and away/off-world. Away is a rabbit-hole-like state: no model on any visible part of the planet and no simulation of a hidden house, town or off-world route. Residents can walk behind Nettle's gate, leave over the horizon or otherwise depart believably; a return may bring a new authored story, news or a souvenir. Leave contextual traces (note, teacup, empty telescope chair, apple basket, Button's report) when appropriate, without making every absence an event. Existing dialogue cooldowns, authored conversations and consent boundaries remain. No player-facing exhaustive schedule grid or friendship score; natural hints and reliable alternatives for important guidance.
+
+Initial character rhythms (exact hours and away lengths are tuning targets, all residents get an individual policy):
+| Resident | Rhythm |
+| --- | --- |
+| The Angler | Dependable dock presence, occasional brief absence; frog clue remains available |
+| Mrs. Birdsong | Morning tea, afternoon knitting/garden, dusk telescope, rain reading, orchard visits and occasional trips |
+| Button | Roaming independently, perching, occasional absence; never steals player gifts |
+| The Gardener | Garden and planting routines, shelter/rest in poor weather |
+| The Cartographer | Walking/mapping routes, occasional off-world trips |
+| The Mothkeeper | Mainly evening/night, daytime rest or absence |
+| Juniper | Daytime orchard, gathering and occasional errands |
+| Bramble | Workshop, gathering materials and breaks |
+| Mallow | Bakery rhythms, prep/rest and errands |
+| Clover | Short daytime naturalist outings and rest |
+| Peregrine | Visits and music, sometimes away several days |
+| Fern | Mushroom Hollow and woodland, weather-linked outings |
+| Nettle | Selective appearances, solitude and gate departures |
+| Wisp | Irregular celestial-condition appearances, gentle recurrence |
+
+These are behavioral specifications, not new resident IDs or houses. Never simulate an invited real person as an NPC. Preserve asynchronous gifts, existing accepted resident identities and gameplay.
+
+## 6. Discovery, accessibility and sound
+
+Required encounters recur naturally after missed visits; never permanently miss an entry because of a season, clock time or resident absence. Provide a flexible revisit route or clearly labeled equivalent for time-limited discoveries, especially for daytime-only players; no clock manipulation or midnight play required. Essential guidance, ingredients, Bond Book growth gates and gifts get reliable alternatives independent of rare sightings or resident presence; preserve the existing known/unknown birth-data and symbolic fallbacks. Field Journal records wildlife/plant discoveries; Bond Book records actual chart-linked connections only (or clearly marked symbolic ones). No additional collection book, rarity score, countdown, streak, guilt, obligatory daily check or push alert. Rare means uncommon atmosphere, not greater player worth or reward power.
+
+Soundscape: gentle intermittent dove coos in daytime, soft owl calls on eligible nights, wings and insects as appropriate; no constant loop, sudden loud sounds or mandatory audio cues. Provide visual clues/quiet equivalents, independent existing sound controls, static/reduced-motion versions and comfortable contrast. Preserve seasonal night direction: fireflies spring/summer only; integrate distinct autumn/winter lighting via independent cozy/festive controls without assuming all players celebrate one holiday. No new holiday system implied.
+
+## 7. Production and verification
+
+Use the canonical register and Concept Engine coverage. New required collection and focused sheets may reuse approved art; no automatic regeneration or redundant mesh IDs. Flower and fungus individual sheets, woodland/pond functional studies, meadow composition, fairy ring system, birds/insects/mammals/magical comparisons, individual wildlife and one availability comparison are required. Resident routines are gameplay specification, not a new art sheet per schedule. Compare a fixed route in spring morning, summer evening, autumn dusk and winter night; compare eligible and ineligible owl nights, daytime dove, wet/dry frog/snail and resident departure/return. Show habitat, season, day phase, presence/absence, game scale and quiet accessibility. Use synthetic data. Preserve source checksums, save-before-plan approval and separate artistic/technical acceptance. 
+
+Test deterministic schedule on reload, versioned saves and shared state, seasonal boundaries/hemispheres/time zones, clock transitions and offline catch-up, absence from whole planet, recurring discoveries, daytime-only solo growth/cake completion, no forced wait, privacy, muted/reduced-motion play, bounded active counts and actual phone performance. Founder playtest should establish that repeated visits vary while dependable comforts remain. Final balancing and exact asset dimensions/rigs remain open until verified. No art, game code, paid services or manual deployment authorized by this documentation assignment.
