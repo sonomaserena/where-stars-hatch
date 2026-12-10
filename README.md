@@ -14,6 +14,7 @@ Established November 30, 2026. **In development: building the first playable sli
 
 - [Game design](design/README.md): the design document, the Resident Character Bible, commercial principles and the decision log.
 - [Research agenda](research/README.md): questions, evidence standards, deliverables and feasibility handoff.
+- [Asset Foundry](asset-foundry/README.md): shared 3D asset production toolkit and staged validation.
 - [Contributor and agent guidance](AGENTS.md): working principles and current boundaries.
 
 ## Road to a playable foundation

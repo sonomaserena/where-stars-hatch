@@ -104,6 +104,8 @@ Create a small kit of reusable native masters and derived runtime assets as actu
 
 ## 9. Asset records and handoff
 
+Use the founder-approved [Asset Foundry](../asset-foundry/README.md) (D-020) for new or materially revised assets: staged evidence records, local validation, recoverable checkpoints and bounded failure recovery. Expand reusable methods through actual authorized assignments. The existing acceptance and spending rules remain in force.
+
 Use existing repository conventions rather than creating competing folders or parallel truth sources. If none exists, propose a lean manifest before creating a large directory structure. Each asset record should identify ID, category, family/stage, status, source references and revision, license, route, Meshy task/model/credit details if used, editable master and runtime paths/hashes, scale/rig/material contract, export settings, tests and unresolved issues. Keep credentials, player data and real chart fixtures out of git. Preserve generated originals privately; follow AGENTS.md for files over 100 MB, handoffs and one active writer per master. Record consequential decisions in `design/decisions.md` only when actually accepted.
 
 **First response to founder:** give a concise preflight report with a proposed bounded pilot, route, cost/credit cap, required authorizations, dependencies, and the exact next step. State what is verified versus assumed. Do not start paid production simply because this plan was provided.

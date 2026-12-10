@@ -1,0 +1,52 @@
+{
+  "assetId": "REPLACE",
+  "sourceRevision": "REPLACE with concept and immutable revision",
+  "route": "REPLACE: blender / hybrid / other",
+  "intent": {
+    "requiredGaps": [],
+    "allowedConnections": [],
+    "movingParts": [],
+    "rangeOfMotion": [],
+    "targetCamera": "",
+    "budgetBasis": ""
+  },
+  "gates": {
+    "preflight": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": null,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  }
+}
