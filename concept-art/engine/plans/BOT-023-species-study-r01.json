@@ -1,0 +1,75 @@
+{
+  "code": "BOT-023",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Cream button mushroom — species and colony production study",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/manifest.tsv",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "design/asset-register.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "design/living-rhythm.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "research/hybrid-asset-production-plan.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "asset-foundry/README.md",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/studio/templates/botanical-study.layout.json",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    },
+    {
+      "path": "concept-art/studio/holds.json",
+      "commit": "a63389a18ed08d325383a7c55bce6109549f8802"
+    }
+  ],
+  "identity": "PROPOSED original BOT-023 identity, pending founder confirmation of no earlier approved image or supply of that image: small squat cream button mushroom, broad soft dome with a gently rolled rounded rim, short stout slightly tapered ivory stem, underside warm dusty taupe radial gills recessed beneath cap; subtle fine felt-like grain and gently irregular hand-shaped contour. No spots, red cap, funnel, shelf shape, character face or emission. A closed button stage, slightly opened mature stage and small clusters retain this same identity. Ground/substrate is context, separate from the reusable mushroom.",
+  "materials": "Proposed swatches, not sampled or measured: Cap cream #F2E3C6; Cap shadow #D6BFA0; Stem ivory #F8EBD7; Gills taupe #9C806C; Soil brown #80604C; Moss sage #90A078. Matte fine felt-like cap, softly fibrous stem and shallow warm taupe radial gills; restrained mottling, muted textile grain, no glossy plastic or photorealism. Soil and moss are contextual shared materials, not baked into the mushroom mesh.",
+  "scale": "Proposed normalized mature single specimen H=1 from ground to top, cap width 1.25H, cap thickness 0.55H, visible stem height 0.45H, stem width about 0.32H, cap depth approximately 1.15H. Keep ground and same 0/45/90/180-degree rotations and magnification across turnaround; back follows the same shape. Proposed illustrative height 0.12 of a standing resident (not measured game units); confirm in Foundry. Show resident silhouette scale, readable cap/stem contrast at Wander phone distance, detailed gills in Look Closer and subtle cream cluster read at Little Universe; no artificial enlargement.",
+  "states": "Spring: modest emerging buttons amid fresh sage moss; summer: established cream dome, mature open rim and fuller cluster; autumn: same identity, more ochre leaf litter and a few varied sizes; winter: sparse/dormant patch, optional partly snow-covered specimen, lavender shadow; seasonal appearance studies only, no new spawn timing. Same specimen scale and camera for seasonal panel row; do not imply mandatory real-world waits. Day, dusk and moonlit night same static non-emissive mushroom, contextual lighting only, no Mooncap-style glow. Colony: three to five spaced specimens of two or three sizes, clear stem gaps and path edge, separated soil/moss; same reusable forms.",
+  "clearances": "Keep recessed underside visible, cap rim overhang distinct from stem, open air under the cap around the stem and between neighboring caps/stems. Intentional stem-cap join only; no fused cluster, no soil welded to mushroom, no floating stems or buried caps. Illustrate underside oblique and isolated stem/base contact; separate specimen geometry from contextual patch. Static organic clutter: articulation/rig not applicable (no moving parts or attachments), but negative-space, scale, geometry, export and runtime validation remain required. Recommend Blender-first simple editable lathed/hand-shaped meshes with controlled variants and shallow gill relief/texture as appropriate; verify actual look and budget later. No paid generation or 3D production authorized.",
+  "variation": "Vary only camera angle, labeled growth state, specimen size/rotation, contextual season and lighting. Retain cream dome, compact silhouette, rolled rim, ivory stem and taupe gills. Replace leaf underside with gills/underside, bud and bloom with button and mature cap, seed head with cap-rim/gill structure (fungi do not produce seeds); substrate replaces waterline for this terrestrial specimen. No flowers/leaves/fruit, fairy-ring system design, Mooncap emission, real-world foraging or edibility guidance, new harvesting mechanic, animation, decoration, other species, or scenery in isolated illustrations.",
+  "sourceStatus": "No founder identity attachment supplied; no BOT-023 or fungus-specific image or existing plan found in current registered manifest or plan directory. No image was inspected. The approved written identity is Cream button mushroom (D-029); visual specifics above are original proposals. Before approval/generation, founder must confirm this is a fresh design with no earlier identity image to preserve, or supply the exact approved image for inspection and revision if necessary. No required visual source is falsely claimed. Written sources pinned at a63389a18ed08d325383a7c55bce6109549f8802. Compiler field checks performed in chat against brief.mjs; compiler and repository test suite not executed in this environment. No generation, expenditure or external transfer authorized."
+}
