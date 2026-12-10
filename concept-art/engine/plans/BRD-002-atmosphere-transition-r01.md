@@ -1,6 +1,6 @@
 # BRD-002 — Where Wonder Sleeps — atmosphere and opening transition | r01
 
-- Status: `awaiting-approval` (2026-12-10; D-031 direction approved; exact revision pending).
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. Image generation and visual prototype remain paused.
 - Category: branding; assignment: BRD-002-atmosphere-transition; revision 01; no superseded revision.
 - Intended output: `BRD-002-atmosphere-transition-r01.png` (multiple pages use `BRD-002-atmosphere-transition-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
 - Structured brief: [BRD-002-atmosphere-transition-r01.json](BRD-002-atmosphere-transition-r01.json).
@@ -58,4 +58,4 @@ Create two-page storyboard BRD-002 — Atmosphere & Transition · r01. Match sup
 
 ## Handoff and approval boundary
 
-Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Await founder review of this exact revision. All generation remains on hold until founder explicitly releases Step 4. Name and rights clearance remain separate. No images generated.
+Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. All generation remains on hold until founder explicitly releases Step 4. Name and rights clearance remain separate. No images generated.

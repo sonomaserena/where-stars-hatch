@@ -1,6 +1,6 @@
 # BRD-002 — Where Wonder Sleeps — modular illustration library | r01
 
-- Status: `awaiting-approval` (2026-12-10; D-031 direction approved; exact revision pending).
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. Image generation and visual prototype remain paused.
 - Category: branding; assignment: BRD-002-modular-layers; revision 01; no superseded revision.
 - Intended output: `BRD-002-modular-layers-r01.png` (multiple pages use `BRD-002-modular-layers-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
 - Structured brief: [BRD-002-modular-layers-r01.json](BRD-002-modular-layers-r01.json).
@@ -58,4 +58,4 @@ Create BRD-002 — Modular Layers · r01 as three coordinated landscape 3:2 page
 
 ## Handoff and approval boundary
 
-Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Await founder review of this exact revision. All generation remains on hold until founder explicitly releases Step 4. Name and rights clearance remain separate. No images generated.
+Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. All generation remains on hold until founder explicitly releases Step 4. Name and rights clearance remain separate. No images generated.

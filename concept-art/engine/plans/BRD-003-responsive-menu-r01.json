@@ -47,5 +47,5 @@
   "states": "First/returning, focus/pressed/disabled, sound on/off, reduced motion, confirmation/cancel, intro skip, settings and credits.",
   "clearances": "No overlap with faces/title/window, safe areas and focus visible, reflow or scroll if needed. 3D geometry/seasons not applicable; contrast and touch targets replace physical fields.",
   "variation": "Responsive placement and control stacking may vary; exact labels and save-safe flow stay fixed. No new accounts, ads, destructive reset or pre-Play chart form.",
-  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; Final menu art requires approved wordmark and bedroom output. Placeholder planning may proceed, but no final visual prototype or UI implementation now. Manual brief; compiler not run; generation paused."
+  "sourceStatus": "D-031 creative direction approved, exact r01 founder-approved December 10, 2026 at d9d02804c8c38442617a552ae208d9086a53d54d; generation and visual prototype remain paused; Final menu art requires approved wordmark and bedroom output. Placeholder planning may proceed, but no final visual prototype or UI implementation now. Manual brief; compiler not run; generation paused."
 }
