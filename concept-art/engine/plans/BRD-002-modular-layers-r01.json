@@ -1,0 +1,83 @@
+{
+  "code": "BRD-002",
+  "revision": 1,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — modular illustration library",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+  ],
+  "identity": "Independent layers that reassemble the master vignette at consistent scale, pose and lighting. Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.",
+  "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Common paper/felt grain and edge softness; local material shade baked, scene cast shadows separate.",
+  "scale": "Match accepted master camera and chest=1 scale. Record per-layer source canvas bounds, registration points, z-index, mask, padding and responsive position; scene-relative anchors only.",
+  "states": "Isolated components, exploded stack, assembled wide/portrait, light on/off and static alternative. Independent curtain/sky/light layers; toys still.",
+  "clearances": "Complete shapes behind overlaps, clean alpha/padding, separate contact shadows, no neighboring pixels or clipped gills/tails/ears. Checkerboard illustration alone does not prove transparency. No 3D rig.",
+  "variation": "Only padding, responsive placement and masks can vary; match accepted master poses and lighting. No redesign, duplicate IDs, baked wordmark or menu.",
+  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Manual brief; compiler not run; generation paused."
+}

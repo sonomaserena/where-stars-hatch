@@ -1,0 +1,83 @@
+{
+  "code": "BRD-002",
+  "revision": 1,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — atmosphere and opening transition",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+  ],
+  "identity": "Quiet living illustration, entirely still toys, two-star logo trace and gentle window/light movement. Short pre-birth bridge to optional intro; audio after permitted interaction only.",
+  "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Subtle opacity/light layers, no bloom over text; warm amber and cool lavender.",
+  "scale": "Matched accepted camera and layer registration. Provisional timing: trace 0–1.2s, Play fade ~0.4s, curtain cycle 8–12s, sparse irregular twinkle; menu available t=0, instant skip. Targets not tested.",
+  "states": "Static, atmosphere, finished logo, brief transition, instant skip, muted and interaction-gated lullaby. Logo trace once, no continuous logo shimmer required.",
+  "clearances": "Only curtains, sky, lamp, shadows and dust move. No toy breathing/blink/ear motion, no flashing or sudden sound, no occluded controls; masks/pivots instead of 3D articulation.",
+  "variation": "Adjust timing/light amplitude at test stage. Distant owl sound atmospheric only, no ecology encounter. No audio generation, personal data, premature hatching or fake real gameplay.",
+  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Manual brief; compiler not run; generation paused."
+}

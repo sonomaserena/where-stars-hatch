@@ -1,0 +1,51 @@
+{
+  "code": "BRD-001",
+  "revision": 1,
+  "category": "branding",
+  "title": "Paired-star emblem and icon family",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+  ],
+  "identity": "Two four-point stars with softened tapered tips, comparable weight and slight vertical offset, connected by one delicate curved thread; compatible with approved wordmark plan.",
+  "materials": "Flat #29334F #F5E6CC #E3B675 #58303F and black/white; no textured glyphs or bevel.",
+  "scale": "Normalized 100-unit square, star centers near (30,56)/(70,38), diameters 22–26 units, curve stops short of tips; clear space one star diameter; inner 60% mask-safe starting target. These are proposed optical anchors, not tested minima.",
+  "states": "Primary, reverse, mono, tiny simplified mark, square/masked icon and favicon; companion lockup.",
+  "clearances": "Preserve open space between stars, thread, mask edges; no 3D, seasonal or articulation requirements. Editable vectors and actual-size/mask tests after review.",
+  "variation": "Optical star shape, spacing, thread weight may vary, retain exactly two stars and one curve. No crescent, third star, invented wordmark or third-party imitation.",
+  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; No existing image required for independent emblem planning. Accepted wordmark artwork is a future dependency for final combined lockup; no wordmark image exists yet. Manual brief; compiler not run; generation paused."
+}

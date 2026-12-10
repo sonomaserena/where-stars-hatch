@@ -1,0 +1,83 @@
+{
+  "code": "BRD-002",
+  "revision": 1,
+  "category": "branding",
+  "title": "Where Wonder Sleeps — master bedroom vignette",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+  ],
+  "identity": "Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.",
+  "materials": "Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Gouache/watercolor, paper grain, painted wood, felt, embroidery, knit and muted brass, warm amber/cool lavender.",
+  "scale": "Chest width = 1.0; toy body heights 0.20–0.32 chest width (bunny ears taller), Birdsong ~0.34, Button ~0.10, egg ~0.12, cottage ~0.16. Gentle three-quarter view from slightly above chest, one contact plane and horizon. Wide 16:9, portrait 9:16; proposed scene-relative dimensions, not metres.",
+  "states": "Quiet night master, portrait reflow, values, material detail and warm/cool light breakdown; no seasonal requirements for symbolic scene.",
+  "clearances": "Readable ears, faces, gills, tails, separated silhouettes and support contacts. Deliberate UI negative space, no baked lettering/buttons. No 3D mesh/rig or real-room dimensions.",
+  "variation": "Optically adjust placement and lighting; keep six inanimate toys, closed egg, two stars, tree silhouettes, no growth spoilers, owner or playable room.",
+  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; Attach the actual eight inspected plates and original master tree image when generating; accepted brand artwork not needed for unlettered master. Manual brief; compiler not run; generation paused."
+}

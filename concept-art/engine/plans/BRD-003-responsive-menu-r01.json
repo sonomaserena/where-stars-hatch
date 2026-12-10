@@ -1,0 +1,51 @@
+{
+  "code": "BRD-003",
+  "revision": 1,
+  "category": "branding",
+  "title": "Responsive title screen and navigation",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/title-screen.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    },
+    {
+      "path": "concept-art/engine/plans/BRD-001-wordmark-r01.md",
+      "commit": "d43bc46ab86651e69211592da42c5920340e0045"
+    }
+  ],
+  "identity": "Live wordmark and accessible controls over independent bedroom art. First visit Play / Settings / Credits; returning Return to garden / New game / Settings / Credits. Preserve save protection, sample couple and unknown birth-time paths.",
+  "materials": "Readable complementary UI type, parchment controls, mulberry text, understated borders and restrained celestial marks; approved brand vector separate. Use indigo contrast surfaces where needed.",
+  "scale": "Proposed CSS targets 44x44 px touch area, 16px body baseline, 16px margin plus safe-area insets; not measured. Wide logo/menu left art right; portrait title top, toys/window center, quiet menu below; adapt short landscape/text zoom, no one-size crop.",
+  "states": "First/returning, focus/pressed/disabled, sound on/off, reduced motion, confirmation/cancel, intro skip, settings and credits.",
+  "clearances": "No overlap with faces/title/window, safe areas and focus visible, reflow or scroll if needed. 3D geometry/seasons not applicable; contrast and touch targets replace physical fields.",
+  "variation": "Responsive placement and control stacking may vary; exact labels and save-safe flow stay fixed. No new accounts, ads, destructive reset or pre-Play chart form.",
+  "sourceStatus": "D-031 creative direction approved, exact r01 awaiting approval; Final menu art requires approved wordmark and bedroom output. Placeholder planning may proceed, but no final visual prototype or UI implementation now. Manual brief; compiler not run; generation paused."
+}
