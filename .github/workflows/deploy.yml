@@ -1,0 +1,96 @@
+# Deploys the game to the private Cloudflare Worker (D-034, D-037) whenever a push changes it.
+# It tests, builds the hosted copy and runs `wrangler deploy`. GitHub's network leaves wrangler's upload ticket
+# alone, so new files upload normally. The gate and its GATE_KEY secret are untouched by a deploy.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN; without it the run stops quietly and changes nothing.
+# It only moves the game forward: a push whose history doesn't include the live build (an older or a parallel
+# branch) is skipped, so it can't replace newer work. The live build's commit is kept in the tag `deployed`.
+name: Deploy to Cloudflare
+
+on:
+  push:
+    paths:
+      - 'game/**'
+      - 'assets/doll/**'
+      - 'assets/places/**'
+      - 'assets/hatchlings/*.glb'
+      - 'assets/budlings/*.glb'
+      - '.github/workflows/deploy.yml'
+
+concurrency:
+  group: cloudflare-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # to move the `deployed` tag
+
+env:
+  CLOUDFLARE_ACCOUNT_ID: 4a2df916bb8abcd3bd9d13d9c043ca3e
+  FIRST_LIVE: f81aa70a50d06069cfbe210e016bf4c9a3e8520c   # live before this workflow existed: build game-bfbf44d99c, version 53f7fc1e
+  GAME_URL: https://where-stars-hatch.neptune-archives.workers.dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: game
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether this push moves the game forward
+        id: guard
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then
+            echo "::notice::No CLOUDFLARE_API_TOKEN repository secret yet, so nothing was deployed."
+            echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git fetch --force origin 'refs/tags/deployed:refs/tags/deployed' 2>/dev/null || true
+          live=$(git rev-parse -q --verify 'refs/tags/deployed^{commit}' || git rev-parse "$FIRST_LIVE^{commit}")
+          if [ "$live" = "$(git rev-parse HEAD)" ]; then
+            echo "::notice::This commit is already live."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if ! git merge-base --is-ancestor "$live" HEAD; then
+            echo "::warning::Skipped: this branch doesn't include the live build (${live:0:8}), so deploying it would replace newer work. Merge that commit in, then push again."
+            echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "go=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+
+      - name: Test and build
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          node build.mjs --host | tee build.log
+
+      - name: Deploy
+        if: steps.guard.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: npx --yes wrangler@4.172.1 deploy --message "${GITHUB_SHA:0:8} from ${BRANCH:0:80}"
+
+      - name: Check the gate is closed to visitors without the key
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$GAME_URL/")
+          echo "Without the key: $code"
+          [ "$code" = "404" ] || { echo "::error::The address answered $code without the key; expected 404."; exit 1; }
+
+      - name: Mark this commit as live
+        if: steps.guard.outputs.go == 'true'
+        run: |
+          git tag -f deployed HEAD
+          git push -f origin refs/tags/deployed
+          echo "Live: ${GITHUB_SHA:0:8} from $GITHUB_REF_NAME, build $(tail -1 build.log | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
