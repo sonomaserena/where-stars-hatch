@@ -1,0 +1,250 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "wardrobe-fitting",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Wardrobe fitting on the approved wearer",
+ "category": "wardrobe",
+ "coverageKey": "wardrobe",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · WARDROBE",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "fitting",
+   "title": "On the approved wearer",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "garment",
+      "default": "GARMENT"
+     },
+     {
+      "kind": "body",
+      "id": "garment-text",
+      "default": "[What it is and the collection it belongs to.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "wearer",
+      "default": "WEARER"
+     },
+     {
+      "kind": "body",
+      "id": "wearer-text",
+      "default": "[Approved wearer, identity revision and pose.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "fit",
+      "default": "FIT RULES"
+     },
+     {
+      "kind": "body",
+      "id": "fit-text",
+      "default": "[Layering order, closures and what must never clip.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "views",
+     "weight": 1.25,
+     "sections": [
+      {
+       "id": "on-wearer",
+       "title": "ON THE WEARER",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "art",
+         "sublabel": "0°"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "45°"
+        },
+        {
+         "id": "side",
+         "label": "SIDE",
+         "role": "art",
+         "sublabel": "90°"
+        },
+        {
+         "id": "back",
+         "label": "BACK",
+         "role": "art",
+         "sublabel": "180°"
+        }
+       ]
+      },
+      {
+       "id": "detached",
+       "title": "DETACHED",
+       "panels": [
+        {
+         "id": "detached",
+         "label": "DETACHED",
+         "role": "art"
+        },
+        {
+         "id": "interior",
+         "label": "INTERIOR",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fit",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "clearance",
+       "title": "CLEARANCE",
+       "note": "Clipping check",
+       "repeat": {
+        "prefix": "extreme",
+        "label": "JOINT EXTREME",
+        "default": 4,
+        "min": 2,
+        "max": 5,
+        "role": "diagram"
+       }
+      },
+      {
+       "id": "attachment",
+       "title": "ATTACHMENT",
+       "panels": [
+        {
+         "id": "attachment",
+         "label": "ATTACHMENT",
+         "role": "diagram"
+        },
+        {
+         "id": "closure",
+         "label": "CLOSURE",
+         "role": "diagram"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "materials",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "tint",
+       "title": "TINT",
+       "panels": [
+        {
+         "id": "mask",
+         "label": "TINT MASK",
+         "role": "diagram"
+        },
+        {
+         "id": "range",
+         "label": "TINT RANGE",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "details",
+       "title": "DETAILS",
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collection",
+   "title": "Collection lineup",
+   "optional": true,
+   "rows": [
+    {
+     "id": "pieces",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "pieces",
+       "title": "COLLECTION",
+       "note": "One wearer · one scale",
+       "baseline": true,
+       "repeat": {
+        "prefix": "piece",
+        "label": "PIECE",
+        "default": 6,
+        "min": 2,
+        "max": 8,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Pairing rules, tint channels and fitting notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

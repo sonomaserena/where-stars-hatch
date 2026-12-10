@@ -1,7 +1,7 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
 // index and the artwork you have opened can reopen offline. The shell is cached on install.
-const CACHE = 'wsh-studio-v4';
+const CACHE = 'wsh-studio-v5';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
@@ -9,8 +9,13 @@ const SHELL = [
   'src/production.js', 'src/pdf.js', 'src/zip.js', 'src/register.js', 'src/assets-view.js', 'fonts/pdf/metrics.json', 'fonts/pdf/cormorant-garamond-latin-700-normal.ttf',
   'fonts/pdf/eb-garamond-latin-500-normal.ttf', 'fonts/pdf/eb-garamond-latin-400-italic.ttf',
   'design-system/tokens.json', 'library/index.json', 'library/production.json',
-  'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/character-turnaround.layout.json',
-  'templates/object-turnaround.layout.json', 'templates/tree-species-v1.json',
+  'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/botanical-study.layout.json',
+  'templates/wildlife-study.layout.json', 'templates/character-turnaround.layout.json', 'templates/expression-sheet.layout.json',
+  'templates/wardrobe-fitting.layout.json', 'templates/object-turnaround.layout.json', 'templates/architecture-documentation.layout.json',
+  'templates/overlay-comparison.layout.json', 'templates/surface-study.layout.json', 'templates/atmosphere-phases.layout.json',
+  'templates/effect-sequence.layout.json', 'templates/wordmark-identity.layout.json', 'templates/layered-graphic.layout.json',
+  'templates/interface-states.layout.json', 'templates/collection-lineup.layout.json', 'templates/system-study.layout.json',
+  'templates/tree-species-v1.json',
 ];
 self.SHELL = SHELL;
 

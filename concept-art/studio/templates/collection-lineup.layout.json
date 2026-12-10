@@ -1,0 +1,206 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "collection-lineup",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Collection lineup at one scale",
+ "category": "collections",
+ "coverageKey": "collection",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · COLLECTIONS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "lineup",
+   "title": "Members at one scale",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "collection",
+      "default": "COLLECTION"
+     },
+     {
+      "kind": "body",
+      "id": "collection-text",
+      "default": "[What the collection is and why its members belong together.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "shared",
+      "default": "SHARED LANGUAGE"
+     },
+     {
+      "kind": "body",
+      "id": "shared-text",
+      "default": "[Silhouette, materials and motifs every member keeps.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "differences",
+      "default": "DIFFERENCES"
+     },
+     {
+      "kind": "body",
+      "id": "differences-text",
+      "default": "[What tells members apart at game distance.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "lineup",
+     "weight": 1.35,
+     "sections": [
+      {
+       "id": "lineup",
+       "title": "LINEUP",
+       "note": "Common scale · one ground line",
+       "baseline": true,
+       "repeat": {
+        "prefix": "member",
+        "label": "MEMBER",
+        "default": 6,
+        "min": 2,
+        "max": 10,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "read",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "silhouettes",
+       "title": "SILHOUETTES",
+       "panels": [
+        {
+         "id": "silhouettes",
+         "label": "SILHOUETTE LINEUP",
+         "role": "diagram",
+         "sublabel": "value only",
+         "span": 2
+        }
+       ]
+      },
+      {
+       "id": "distance",
+       "title": "AT GAME DISTANCE",
+       "panels": [
+        {
+         "id": "distance",
+         "label": "PHONE READ",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "shared",
+     "weight": 0.85,
+     "sections": [
+      {
+       "id": "details",
+       "title": "SHARED DETAILS",
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 4,
+        "min": 1,
+        "max": 5,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "SHARED PALETTE",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "members",
+   "title": "Member close-ups",
+   "optional": true,
+   "rows": [
+    {
+     "id": "members",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "members",
+       "title": "CLOSE-UPS",
+       "frame": true,
+       "repeat": {
+        "prefix": "close",
+        "label": "MEMBER",
+        "default": 6,
+        "min": 1,
+        "max": 8,
+        "role": "detail"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Membership, pairing and per-member notes. Each member still needs its own focus sheet where the register requires one.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

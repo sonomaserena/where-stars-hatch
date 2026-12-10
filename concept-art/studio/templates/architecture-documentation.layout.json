@@ -1,0 +1,363 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "architecture-documentation",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Architecture and modular structure",
+ "category": "architecture",
+ "coverageKey": "architecture",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · ARCHITECTURE",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "elevations",
+   "title": "Elevations, plan and section",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What it is, who lives or works here and where it stands.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "basis",
+      "default": "MEASUREMENT BASIS"
+     },
+     {
+      "kind": "body",
+      "id": "basis-text",
+      "default": "[Every dimension is conceptual, proposed or verified. Conceptual is drawn for intent. Proposed is a written value awaiting measurement. Verified cites its evidence. None of this is CAD.]",
+      "height": 110
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "scale",
+      "default": "SCALE & RESIDENT"
+     },
+     {
+      "kind": "body",
+      "id": "scale-text",
+      "default": "[Reference resident and the dimensions that matter: door, step, sill, ceiling.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "elevations",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "elevations",
+       "title": "ELEVATIONS",
+       "note": "Orthographic · conceptual unless marked",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "diagram",
+         "sublabel": "elevation"
+        },
+        {
+         "id": "side",
+         "label": "SIDE",
+         "role": "diagram",
+         "sublabel": "elevation"
+        },
+        {
+         "id": "rear",
+         "label": "REAR",
+         "role": "diagram",
+         "sublabel": "elevation"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "illustrative"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "plan",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "plan",
+       "title": "PLAN",
+       "panels": [
+        {
+         "id": "floor-plan",
+         "label": "FLOOR PLAN",
+         "role": "diagram",
+         "sublabel": "conceptual",
+         "span": 2
+        }
+       ]
+      },
+      {
+       "id": "section",
+       "title": "SECTION & CUTAWAY",
+       "panels": [
+        {
+         "id": "section",
+         "label": "SECTION",
+         "role": "diagram"
+        },
+        {
+         "id": "cutaway",
+         "label": "CUTAWAY",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "scale",
+     "weight": 0.85,
+     "sections": [
+      {
+       "id": "scale",
+       "title": "SHARED SCALE",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art"
+        },
+        {
+         "id": "comparison",
+         "label": "SCALE COMPARISON",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "Construction, modules and fit",
+   "rows": [
+    {
+     "id": "exploded",
+     "weight": 1.15,
+     "sections": [
+      {
+       "id": "exploded",
+       "title": "EXPLODED VIEW",
+       "panels": [
+        {
+         "id": "exploded",
+         "label": "EXPLODED",
+         "role": "diagram",
+         "sublabel": "joins and order",
+         "span": 2
+        }
+       ]
+      },
+      {
+       "id": "joins",
+       "title": "JOINS",
+       "frame": true,
+       "repeat": {
+        "prefix": "join",
+        "label": "JOIN",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "detail"
+       }
+      }
+     ]
+    },
+    {
+     "id": "modules",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "modules",
+       "title": "MODULES",
+       "note": "One grid · repeatable",
+       "repeat": {
+        "prefix": "module",
+        "label": "MODULE",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "role": "art"
+       }
+      },
+      {
+       "id": "openings",
+       "title": "OPENINGS",
+       "panels": [
+        {
+         "id": "door-swing",
+         "label": "DOOR SWING",
+         "role": "diagram"
+        },
+        {
+         "id": "openings",
+         "label": "OPENINGS",
+         "role": "diagram"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fit",
+     "weight": 0.95,
+     "sections": [
+      {
+       "id": "attachment",
+       "title": "ATTACHMENT & MOVING PARTS",
+       "panels": [
+        {
+         "id": "attachment",
+         "label": "ATTACHMENT POINTS",
+         "role": "diagram"
+        },
+        {
+         "id": "moving",
+         "label": "MOVING PARTS",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "furniture",
+       "title": "FURNITURE PLACEMENT",
+       "optional": true,
+       "panels": [
+        {
+         "id": "placement",
+         "label": "PLACEMENT",
+         "role": "diagram",
+         "sublabel": "clearances",
+         "span": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "title": "Variants and states",
+   "optional": true,
+   "rows": [
+    {
+     "id": "seasons",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "seasons",
+       "title": "SEASONS",
+       "note": "Same view each season",
+       "baseline": true,
+       "repeat": {
+        "prefix": "season",
+        "label": "SEASON",
+        "default": 4,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "states",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "states",
+       "title": "FUNCTIONAL STATES",
+       "note": "Day · absence · night · arrival",
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "role": "art"
+       }
+      },
+      {
+       "id": "settings",
+       "title": "SETTINGS",
+       "optional": true,
+       "repeat": {
+        "prefix": "setting",
+        "label": "SETTING",
+        "default": 2,
+        "min": 1,
+        "max": 3,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Construction and runtime notes. Every value is conceptual, proposed or verified; verified values cite evidence.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -5,6 +5,7 @@
 //
 // Rules: the register stays the only identity and assignment source. Nothing here writes to it or infers an
 // approval. A status that no record establishes is reported as "not recorded", never guessed.
+import { CATALOG, layoutForAssignment } from './catalog.js';
 
 export const PRODUCTION_FORMAT = 'wsh-studio-production';
 
@@ -257,6 +258,7 @@ This is an agent-ready assignment, not a plan. Nothing has been saved to the Con
 ${coll ? `- Collection: ${coll.id} ${coll.name}, document code ${coll.planCode ?? s.code}; members ${coll.members.join(', ')}\n` : ''}- Subjects:
 ${subjects.replace(/^- /gm, '  - ').replace(/^  Note:/gm, '    Note:')}
 ${s.note ? `- Register note: ${s.note}\n` : ''}- Production destination: ${DESTINATION_TEXT[st.destination]}
+- Studio sheet family: ${(() => { const l = layoutForAssignment(s); return l ? `${CATALOG[l.key].title} (${l.key}; ${l.reason})` : 'none yet'; })()}
 
 ## Files to create
 

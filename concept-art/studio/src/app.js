@@ -3,8 +3,8 @@
 // sheet re-renders, checks rerun and the local draft is autosaved.
 import { renderSheet, placeImage } from './compose.js';
 import { FONT_FILES, fontFaceCss } from './fonts.js';
-import { CATALOG, CATEGORY_LAYOUTS, layoutEntries, resolveTemplate } from './catalog.js';
-import { createAssetsView } from './assets-view.js';
+import { CATALOG, CATEGORY_LAYOUTS, PURPOSE_LAYOUTS, layoutEntries, layoutForAssignment, resolveTemplate } from './catalog.js';
+import { createAssetsView, categoryName } from './assets-view.js';
 import { layoutControls } from './layout.js';
 import { fillPlaceholders, clearPlaceholders } from './placeholders.js';
 import { validateTemplate, validateProject, updateSlot, addSource, serializeProject, parseProject, sha256Hex, rasterReport, provenance,
@@ -13,7 +13,7 @@ import * as store from './store.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
-  requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory } from './production.js';
+  requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, implementationPlan, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory } from './production.js';
 
 const STUDIO = new URL('../', import.meta.url);
 const REPO_ROOT = new URL('../../', STUDIO); // repository root as served by serve.mjs
@@ -432,11 +432,22 @@ function renderPlans() {
 }
 
 async function renderHome() {
+  // Template shelves render at once; each thumbnail fills in when its layout's first page is known.
   const layouts = layoutEntries();
-  $('home-templates').innerHTML = layouts.map((e) => {
-    const [id] = e.key.split('@');
-    return `<div class="tcard"><img src="${esc(new URL(`previews/${id}-${firstPage[id] ?? ''}.png`, STUDIO).href)}" alt="" loading="lazy" onerror="this.remove()"><div><strong>${esc(e.title)}</strong><button data-new="${e.key}">New sheet</button></div></div>`;
-  }).join('');
+  const CROSS = { 'collection-lineup@1': 'group sheets from any category', 'system-study@1': 'system sheets from any category' };
+  const serves = (key) => [...new Set([...Object.entries(CATEGORY_LAYOUTS).filter(([, k]) => k === key).map(([c]) => categoryName(c)),
+    ...Object.entries(PURPOSE_LAYOUTS).filter(([, k]) => k === key).map(([cp]) => cp.split(':')[1].replace(/-/g, ' ')), ...(CROSS[key] ? [CROSS[key]] : [])])];
+  const shelves = new Map();
+  for (const e of layouts) { const g = e.group ?? 'Other'; if (!shelves.has(g)) shelves.set(g, []); shelves.get(g).push(e); }
+  const narrow = matchMedia('(max-width: 700px)').matches; // phones open the first shelf only
+  $('home-templates').innerHTML = [...shelves].map(([g, list], i) => `<details class="shelf" ${!narrow || i === 0 ? 'open' : ''}><summary><b>${esc(g)}</b> <span class="muted">${list.length}</span></summary><div class="tgrid">${list.map((e) => {
+    const s = serves(e.key);
+    return `<div class="tcard"><img data-preview="${esc(e.key)}" alt="" loading="lazy" width="768" height="512"><div><span class="t"><strong>${esc(e.title)}</strong>${s.length ? `<span class="muted">${esc(s.join(', '))}</span>` : ''}</span><button data-new="${e.key}">New sheet</button></div></div>`;
+  }).join('')}</div></details>`).join('');
+  for (const e of layouts) loadJson(e.path).then((l) => {
+    const img = document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`);
+    if (img) { img.onerror = () => img.remove(); img.src = new URL(`previews/${l.id}-${l.pages[0].id}.jpg`, STUDIO).href; }
+  }).catch(() => document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`)?.remove());
   try {
     const drafts = await store.listDrafts();
     const last = drafts[0];
@@ -449,7 +460,6 @@ async function renderHome() {
   $('storage-note').textContent = state.storage;
   renderReady();
 }
-const firstPage = { 'environment-tree': 'identity', 'ground-cover': 'patch', 'character-turnaround': 'identity', 'object-turnaround': 'object' };
 
 function showView(v) {
   state.view = v;
@@ -1083,11 +1093,13 @@ async function buildPackage() {
     } catch { /* recorded below as missing */ }
   }
   const lib = state.library;
-  const seeds = lib?.foundry ? foundrySeeds(p, lib.foundry, { register: lib.register, sheetRef: `package ${root}` }) : [];
+  const seeds = lib?.foundry ? foundrySeeds(p, lib.foundry, { register: lib.register, sheetRef: `package ${root}`, template: state.template }) : [];
   for (const s of seeds) await add(s.file, json(s.record), 'foundry', 'proposed', `Pending Asset Foundry record for ${s.assetId}, from ${lib.foundry.path}`);
+  const impl = implementationPlan(state.template, p, { register: lib?.register, files: { panels: panelFiles } });
+  if (impl) await add('implementation.json', json(impl), 'implementation', 'mixed: proposed values and artistic references', `Implementation handoff: ${impl.destinationText}`);
   const r = readiness();
   const spec = assetSpec(state.template, p, { register: lib?.register, currentPlan: currentPlan(), readiness: r, foundryTemplate: lib?.foundry, generatedAt,
-    files: { sheets: files.filter((f) => f.kind === 'sheet').map((f) => f.path), panels: panelFiles, plan: planFiles, foundry: seeds.map((s) => s.file) } });
+    files: { sheets: files.filter((f) => f.kind === 'sheet').map((f) => f.path), panels: panelFiles, plan: planFiles, foundry: seeds.map((s) => s.file), implementation: impl ? 'implementation.json' : null } });
   await add('asset-spec.json', json(spec), 'spec', 'mixed: see basis on each value', 'Machine-readable asset specification');
   await add('readiness.json', json(r), 'readiness', 'documentation completeness', 'Production-readiness review at export');
   await add('palette.json', json(spec.palette), 'palette', 'proposed', 'Palette values on the sheet with their sources');
@@ -1293,14 +1305,15 @@ function bind() {
   window.addEventListener('beforeunload', () => { if (state.saveState === 'Unsaved changes') saveNow(); });
 }
 
-// A new sheet from a plan, on the layout family that serves the plan's category.
+// A new sheet from a plan, on the layout family that serves the plan's sheet assignment (or its category).
 async function newSheetForPlan(planId) {
   await loadLibrary();
   const p = state.library.plans.find((x) => x.id === planId);
   if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
   const hold = state.library.production.links[p.assignment]?.hold;
   if (hold) throw Error(`${p.assignment} is on hold (${state.library.production.holds.find((h) => h.id === hold)?.title}). Release the hold first.`);
-  const key = CATEGORY_LAYOUTS[p.category];
+  const a = state.library.register?.assignments.find((x) => x.id === p.assignment);
+  const key = (a ? layoutForAssignment(a)?.key : null) ?? CATEGORY_LAYOUTS[p.category];
   if (!key) throw Error(`No Studio layout family serves category ${p.category} yet`);
   await newSheet(key);
   await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
@@ -1310,7 +1323,8 @@ async function newSheetForPlan(planId) {
 const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadLibrary, copyText, newSheetForPlan,
   deliver: (name, blob) => deliver(name, blob, 'assets-ready'),
   currentView: () => state.view,
-  layoutFor: (category) => (CATEGORY_LAYOUTS[category] ? CATALOG[CATEGORY_LAYOUTS[category]]?.title ?? CATEGORY_LAYOUTS[category] : null),
+  layoutFor: (assignment) => { const l = layoutForAssignment(assignment); return l ? { key: l.key, title: CATALOG[l.key]?.title ?? l.key, reason: l.reason } : null; },
+  newSheet: async (key) => { await newSheet(key); },
   openDraft: async (id) => { const d = await store.getDraft(id); await openProject(d.project, { note: 'Opened local draft' }); },
   openRepoProject: async (path) => openProject(await loadJson(path), { note: 'Opened repository project' }),
   openPlan: (id) => { state.plan = id; showView('plans'); },

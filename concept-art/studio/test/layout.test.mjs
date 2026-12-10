@@ -194,7 +194,7 @@ test('offline shell lists only files that exist, and templates are all cached', 
 test('blank previews and icons are committed', () => {
   for (const key of layouts) {
     const t = load(CATALOG[key].path);
-    for (const page of t.pages) assert.ok(existsSync(new URL(`previews/${t.id}-${page.id}.png`, studio)), `${t.id}-${page.id}`);
+    for (const page of t.pages) assert.ok(existsSync(new URL(`previews/${t.id}-${page.id}.jpg`, studio)), `${t.id}-${page.id}`);
   }
   const icon = readFileSync(new URL('icons/icon-512.png', studio));
   assert.equal(icon.readUInt32BE(16), 512);

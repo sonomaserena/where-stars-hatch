@@ -1,0 +1,278 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "wildlife-study",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Wildlife anatomy and motion",
+ "category": "wildlife",
+ "coverageKey": "wildlife",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · WILDLIFE",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "anatomy",
+   "title": "Turnaround, clearance and rest",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What it is, where and when it appears.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "behaviour",
+      "default": "BEHAVIOUR"
+     },
+     {
+      "kind": "body",
+      "id": "behaviour-text",
+      "default": "[How it moves, what it does near the player and what it never does.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "limits",
+      "default": "MOTION LIMITS"
+     },
+     {
+      "kind": "body",
+      "id": "limits-text",
+      "default": "[Ranges of wing, leg and tail motion. Proposed until measured on the rig.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "views",
+     "weight": 1.25,
+     "sections": [
+      {
+       "id": "turnaround",
+       "title": "TURNAROUND",
+       "note": "Matched · one ground line",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "art",
+         "sublabel": "0°"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "45°"
+        },
+        {
+         "id": "side",
+         "label": "SIDE",
+         "role": "art",
+         "sublabel": "90°"
+        },
+        {
+         "id": "back",
+         "label": "BACK",
+         "role": "art",
+         "sublabel": "180°"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art",
+         "sublabel": "common scale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clearance",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "clearance",
+       "title": "CLEARANCE",
+       "note": "Open, rig-friendly pose",
+       "panels": [
+        {
+         "id": "wings",
+         "label": "WINGS OR FINS OPEN",
+         "role": "diagram"
+        },
+        {
+         "id": "limbs",
+         "label": "LEGS & TAIL",
+         "role": "diagram"
+        },
+        {
+         "id": "gaps",
+         "label": "JOINT GAPS",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "rest",
+       "title": "REST",
+       "panels": [
+        {
+         "id": "rest",
+         "label": "AT REST",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "read",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "read",
+       "title": "READ",
+       "panels": [
+        {
+         "id": "distance",
+         "label": "AT GAME DISTANCE",
+         "role": "art"
+        },
+        {
+         "id": "static",
+         "label": "STATIC EQUIVALENT",
+         "role": "art",
+         "sublabel": "reduced motion"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 5,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "motion",
+   "title": "Motion and contact",
+   "rows": [
+    {
+     "id": "motion",
+     "weight": 1.25,
+     "sections": [
+      {
+       "id": "motion",
+       "title": "MOTION",
+       "note": "Rest → extreme → rest",
+       "baseline": true,
+       "repeat": {
+        "prefix": "pose",
+        "label": "KEY POSE",
+        "default": 5,
+        "min": 3,
+        "max": 7,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "contact",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "contact",
+       "title": "CONTACT",
+       "panels": [
+        {
+         "id": "contact",
+         "label": "CONTACT",
+         "role": "diagram"
+        },
+        {
+         "id": "start",
+         "label": "TAKEOFF OR START",
+         "role": "art"
+        },
+        {
+         "id": "stop",
+         "label": "LANDING OR STOP",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "details",
+       "title": "DETAILS",
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 2,
+        "min": 1,
+        "max": 4,
+        "role": "detail"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Locomotion, cadence and rig notes. Mark provisional values as proposed. Verified values cite their evidence path.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

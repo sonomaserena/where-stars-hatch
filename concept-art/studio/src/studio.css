@@ -305,3 +305,20 @@ details.ablock ul { margin: 4px 0; padding-left: 18px; font-size: 14.5px; }
 .alist > *, .agrid > *, .cards3 > * { min-width: 0; }
 .arow, .acard { width: 100%; }
 .arow .t, .acard .t, .rcard { overflow-wrap: anywhere; }
+
+/* M4b: template shelves on the home screen */
+#home-templates { display: block; }
+.shelf { margin: 0 0 10px; }
+.shelf > summary { cursor: pointer; padding: 6px 0; list-style-position: inside; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; padding: 4px 0 6px; }
+.tcard img { height: auto; aspect-ratio: 3 / 2; }
+.tcard .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tcard .t .muted { font-size: 13px; }
+@media (max-width: 560px) {
+  .tgrid { grid-template-columns: 1fr; gap: 8px; }
+  .tcard { display: grid; grid-template-columns: 96px 1fr; align-items: stretch; }
+  .tcard img { border-bottom: 0; border-right: 1px solid var(--line); width: 96px; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: left top; }
+  .tcard > div { flex-wrap: nowrap; padding: 6px 8px; }
+  .tcard > div button { flex: none; padding: 6px 10px; }
+  .shelf > summary { font-size: 1.05em; }
+}

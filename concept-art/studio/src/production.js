@@ -4,13 +4,18 @@
 // approves anything: it records what the founder entered and reports documentation completeness.
 import { wrapText } from './compose.js';
 import { coverageStatus } from './model.js';
+import { destinationOf, DESTINATION_TEXT } from './register.js';
 
 export const SPEC_FORMAT = 'wsh-studio-asset-spec';
 export const PACKAGE_FORMAT = 'wsh-studio-package';
 export const REVIEW_STATES = ['draft', 'approved', 'needs-changes'];
 export const REQUIREMENT_KINDS = ['scale', 'negative-space', 'articulation', 'material', 'state', 'construction', 'variation'];
+// Categories built as meshes in Asset Foundry (register destination '3d'); they carry the Negative Space and
+// Articulation statements. Light, sky, effects, materials, expressions and 2D work have other destinations.
 export const PHYSICAL = new Set(['tree', 'ground', 'botanical', 'people', 'companion', 'wardrobe', 'natural', 'terrain', 'wildlife',
-  'architecture', 'furniture', 'prop', 'food', 'decor', 'lighting']);
+  'architecture', 'furniture', 'prop', 'food', 'decor']);
+export const KNOWN_CATEGORIES = new Set([...PHYSICAL, 'expression', 'material', 'effect', 'cosmos', 'lighting', 'branding', 'interface']);
+export const IMPLEMENTATION_FORMAT = 'wsh-studio-implementation';
 export const APPROVED_PLAN = /^(approved|plan-approved)$/;
 export const DISCLAIMER = 'Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.';
 
@@ -185,6 +190,16 @@ export function inheritFromPlan(project, template, plan, register) {
   return p;
 }
 
+// ---------- category and destination ----------
+
+// The register category a sheet documents: the project's own, then its assignment's, its subjects', its template's.
+export function sheetCategory(template, project, register = null) {
+  const id = identityOf(project, register);
+  return [project.asset?.category, id.record?.category, ...id.assets.map((a) => a.record?.category), template.coverageKey].find((c) => KNOWN_CATEGORIES.has(c)) ?? null;
+}
+// Where the sheet's production goes next (register.js DESTINATION); null when the category is unknown.
+export const sheetDestination = (template, project, register = null) => { const c = sheetCategory(template, project, register); return c ? destinationOf(c) : null; };
+
 // ---------- readiness ----------
 
 // sheetChecks: { overflow: [...], sourceStatus: { id: 'verified' | … } }; currentPlan: the library's plan entry now.
@@ -194,8 +209,7 @@ export function readinessReview(template, project, { register = null, currentPla
   const B = (code, text, slot) => blockers.push({ code, text, slot }), W = (code, text, slot) => warnings.push({ code, text, slot });
   const count = (st) => ps.filter((p) => p.status === st).length;
   const id = identityOf(project, register);
-  const known = (c) => PHYSICAL.has(c) || ['expression', 'material', 'effect', 'cosmos'].includes(c);
-  const category = [project.asset?.category, id.record?.category, template.coverageKey].find(known) ?? null;
+  const category = sheetCategory(template, project, register);
 
   if (!id.subjects.length) B('identity', 'No asset identity. Link a plan or choose the register assignment this sheet fulfils.');
   for (const a of id.assets) if (!a.record) W('identity', `${a.id} is not in the Master Asset Register digest; check the register before handoff.`);
@@ -268,6 +282,7 @@ export function assetSpec(template, project, { register = null, currentPlan = nu
         registerStatus: id.record.status, subjects: id.record.subjects, collectionId: id.record.collectionId ?? null } : (id.assignment ? { id: id.assignment, registerStatus: 'not in register digest' } : null),
       register: register ? { path: register.path, sha256: register.sha256, version: register.version } : null,
       code: id.code, title: project.asset?.title ?? '', category: project.asset?.category ?? template.coverageKey ?? null,
+      destination: sheetDestination(template, project, register), destinationText: DESTINATION_TEXT[sheetDestination(template, project, register)] ?? 'unknown: category not resolved',
     },
     plan: plan ? { basis: 'plan-record', ...plan, currentSha256: currentPlan?.sha256 ?? null, copies: files.plan ?? [] } : null,
     sheet: { project: project.id, revision: project.revision, template: project.template, status: project.status ?? '', pages: template.pages?.map((p) => p.id) ?? [null],
@@ -278,8 +293,11 @@ export function assetSpec(template, project, { register = null, currentPlan = nu
     requirements: Object.fromEntries(REQUIREMENT_KINDS.map((k) => [k, (project.production?.requirements ?? []).filter((r) => r.kind === k)])),
     panels: ps.map((p) => ({ ...p, box: undefined, basis: p.status === 'approved' ? 'studio-review' : 'artistic-reference', file: files.panels?.[p.id] ?? null })),
     readiness,
-    foundry: { basis: 'proposed', seed: files.foundry ?? [], template: foundryTemplate ? { path: foundryTemplate.path, sha256: foundryTemplate.sha256 } : null,
-      responsibility: 'Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending.' },
+    foundry: ['3d', null].includes(sheetDestination(template, project, register))
+      ? { basis: 'proposed', seed: files.foundry ?? [], template: foundryTemplate ? { path: foundryTemplate.path, sha256: foundryTemplate.sha256 } : null,
+        responsibility: 'Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending.' }
+      : { basis: 'not-applicable', seed: [], reason: HANDOFF[sheetDestination(template, project, register)].never },
+    implementation: files.implementation ?? null,
     references: {
       conceptEngine: 'concept-art/engine/README.md', coverage: 'concept-art/engine/coverage.json', register: 'design/asset-register.md',
       assetFoundry: 'asset-foundry/README.md', assetRecord: 'asset-foundry/templates/asset-record.json',
@@ -290,8 +308,11 @@ export function assetSpec(template, project, { register = null, currentPlan = nu
 }
 
 // One pending Asset Foundry record per subject, built from the Foundry's own template (no second schema).
-export function foundrySeeds(project, foundryTemplate, { register = null, sheetRef = '' } = {}) {
+// Only mesh destinations get one: a 2D, scene, material or reference sheet returns none (see implementationPlan).
+export function foundrySeeds(project, foundryTemplate, { register = null, sheetRef = '', template = null } = {}) {
   const id = identityOf(project, register);
+  const destination = sheetDestination(template ?? { coverageKey: null }, project, register);
+  if (destination && destination !== '3d') return [];
   const reqs = project.production?.requirements ?? [];
   const texts = (kind) => reqs.filter((r) => r.kind === kind && r.basis !== 'not-applicable').map((r) => `${r.text} [${r.basis}${r.evidence ? ': ' + r.evidence : ''}]`);
   const plan = project.production?.plan;
@@ -306,6 +327,48 @@ export function foundrySeeds(project, foundryTemplate, { register = null, sheetR
     r.visual.seasonVariants = texts('state');
     return { assetId, file: `foundry/${assetId.replace(/[^A-Za-z0-9-]/g, '_')}.asset-record.seed.json`, record: r };
   });
+}
+
+// ---------- implementation package (non-mesh destinations) ----------
+
+const HANDOFF = {
+  '2d': { owner: 'Game interface and branding implementation',
+    deliver: ['Each layer or element as its own transparent PNG at 1×, 2× and 3×, named and ordered back to front.', 'Editable vector source (SVG) for type, icons and ornaments where the artwork is vector.',
+      'Responsive variants with safe areas marked; a static equivalent for any motion.', 'Contrast and focus checked on phone and tablet before integration.'],
+    never: 'No Asset Foundry mesh record and no geometry gates: this is two-dimensional work.' },
+  scene: { owner: 'Scene lighting, sky or effects setup in PlayCanvas',
+    deliver: ['The fixed-camera reference for each state or phase.', 'Proposed values (colour, intensity, density, duration) marked proposed until profiled on a phone.', 'A frozen or reduced-motion equivalent.'],
+    never: 'No mesh record. A physical fixture the scene needs is its own register asset with its own sheet.' },
+  material: { owner: 'Asset Foundry material library (asset-foundry/materials/library.json)',
+    deliver: ['Flat repeat, light studies and map breakdown as references for baking.', 'Proposed scale, direction and tint channels, marked proposed until measured.'],
+    never: 'No mesh record. Propose a material-library entry through Foundry review.' },
+  reference: { owner: 'Character rig and animation reference',
+    deliver: ['Expression and pose references at the character\'s approved identity revision.', 'Reading rules and the quiet (mute and reduced-motion) read.'],
+    never: 'No separate mesh record; the character\'s own Foundry record carries construction.' },
+};
+const EXPORT_FOR = {
+  '2d': { art: 'deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector', detail: 'deliverable: SVG or transparent PNG', diagram: 'reference only, not shipped' },
+  scene: { art: 'reference for the scene setup', detail: 'reference detail', diagram: 'proposed values to profile' },
+  material: { art: 'reference for baking', detail: 'reference detail', diagram: 'proposed map breakdown' },
+  reference: { art: 'rig and animation reference', detail: 'reference detail', diagram: 'reading rule' },
+};
+
+// What a non-mesh sheet hands over, panel by panel, in sheet order. Null for mesh destinations and unknown categories.
+export function implementationPlan(template, project, { register = null, files = {} } = {}) {
+  const category = sheetCategory(template, project, register);
+  const destination = category ? destinationOf(category) : null;
+  if (!destination || destination === '3d') return null;
+  const ps = panels(template, project);
+  const sections = [];
+  for (const p of ps) {
+    let sec = sections.find((x) => x.section === p.section && x.page === p.page);
+    if (!sec) sections.push(sec = { page: p.page ?? null, section: p.section, title: template.coverage?.find((c) => c.id === p.section)?.label ?? p.section, panels: [] });
+    sec.panels.push({ id: p.id, label: p.label, role: p.role, required: p.required, status: p.status, file: files.panels?.[p.id] ?? null, use: EXPORT_FOR[destination][p.role] ?? EXPORT_FOR[destination].art });
+  }
+  const layers = sections.find((s) => s.section === 'layers');
+  return { format: IMPLEMENTATION_FORMAT, version: 1, category, destination, destinationText: DESTINATION_TEXT[destination], ...HANDOFF[destination],
+    layerOrder: layers ? layers.panels.map((p, i) => ({ order: i + 1, panel: p.id, label: p.label, file: p.file, status: p.status })) : null,
+    sections, disclaimer: DISCLAIMER };
 }
 
 // ---------- briefs ----------
@@ -394,15 +457,18 @@ ${list('sources/')}
 Plan copies:
 ${list('plan/')}
 
-Asset Foundry:
-${list('foundry/')}
+${id.destination && id.destination !== '3d' ? `Implementation:
+${list('implementation')}` : `Asset Foundry:
+${list('foundry/')}`}
 
 Project and history:
 ${list('project/')}
 ${list('history/')}
 
-## Next steps for the 3D assignment
+${id.destination && id.destination !== '3d' ? `## Next steps: ${id.destinationText}
 
-Asset Foundry owns construction and validation. Start at \`asset-foundry/README.md\`, copy the seed record into the Foundry's records, choose the route, and work through its preflight, geometry, articulation and runtime gates with the Negative Space and Articulation Protocol (\`research/hybrid-asset-production-plan.md\` section 4.1). Use the Celestial Folkcraft visual-development standard and the starter material library. Founder authorization is still required before any credit-consuming generation or restricted transfer.
+Start with \`implementation.json\`: it lists every panel in sheet order with what it is for, and the layer order where the sheet has layers. ${HANDOFF[id.destination].never} Founder authorization is still required before any credit-consuming generation or restricted transfer.` : `## Next steps for the 3D assignment
+
+Asset Foundry owns construction and validation. Start at \`asset-foundry/README.md\`, copy the seed record into the Foundry's records, choose the route, and work through its preflight, geometry, articulation and runtime gates with the Negative Space and Articulation Protocol (\`research/hybrid-asset-production-plan.md\` section 4.1). Use the Celestial Folkcraft visual-development standard and the starter material library. Founder authorization is still required before any credit-consuming generation or restricted transfer.`}
 `;
 }

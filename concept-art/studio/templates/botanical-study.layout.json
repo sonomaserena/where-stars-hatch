@@ -1,0 +1,304 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "botanical-study",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Botanical species study",
+ "category": "botanicals",
+ "coverageKey": "botanical",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · BOTANICALS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "species",
+   "title": "Form, scale and seasons",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What it is, where it grows and what it means in the garden.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "habitat",
+      "default": "HABITAT & ROUTE"
+     },
+     {
+      "kind": "body",
+      "id": "habitat-text",
+      "default": "[Where it sits, clearance from paths and how it reads at game distance.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "adapt",
+      "default": "ADAPTED COVERAGE"
+     },
+     {
+      "kind": "body",
+      "id": "adapt-text",
+      "default": "[Panels changed for this subject (fungi, aquatic, climbing) and why.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "views",
+     "weight": 1.25,
+     "sections": [
+      {
+       "id": "turnaround",
+       "title": "TURNAROUND",
+       "note": "Common scale · one ground line",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "art",
+         "sublabel": "0°"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "45°"
+        },
+        {
+         "id": "side",
+         "label": "SIDE",
+         "role": "art",
+         "sublabel": "90°"
+        },
+        {
+         "id": "back",
+         "label": "BACK",
+         "role": "art",
+         "sublabel": "180°"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art",
+         "sublabel": "common scale"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "structure",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "anatomy",
+       "title": "ANATOMY",
+       "frame": true,
+       "note": "Close views",
+       "panels": [
+        {
+         "id": "underside",
+         "label": "LEAF UNDERSIDE",
+         "role": "detail"
+        },
+        {
+         "id": "attachment",
+         "label": "STEM & ATTACHMENT",
+         "role": "detail"
+        },
+        {
+         "id": "bloom",
+         "label": "BUD & BLOOM",
+         "role": "detail"
+        },
+        {
+         "id": "seed",
+         "label": "SEED HEAD",
+         "role": "detail"
+        }
+       ]
+      },
+      {
+       "id": "distance",
+       "title": "AT GAME DISTANCE",
+       "panels": [
+        {
+         "id": "phone-read",
+         "label": "PHONE READ",
+         "role": "art",
+         "sublabel": "silhouette"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seasons",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "seasons",
+       "title": "SEASONS",
+       "note": "Same view each season",
+       "panels": [
+        {
+         "id": "spring",
+         "label": "SPRING",
+         "role": "art"
+        },
+        {
+         "id": "summer",
+         "label": "SUMMER",
+         "role": "art"
+        },
+        {
+         "id": "autumn",
+         "label": "AUTUMN",
+         "role": "art"
+        },
+        {
+         "id": "dormant",
+         "label": "WINTER OR DORMANT",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colony",
+   "title": "Colonies, states and composition",
+   "optional": true,
+   "rows": [
+    {
+     "id": "colony",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "colony",
+       "title": "COLONY & SPREAD",
+       "panels": [
+        {
+         "id": "colony",
+         "label": "COLONY",
+         "role": "art",
+         "sublabel": "repeatable",
+         "span": 2
+        },
+        {
+         "id": "edge",
+         "label": "COLONY EDGE",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "waterline",
+       "title": "WATERLINE OR SUBSTRATE",
+       "optional": true,
+       "panels": [
+        {
+         "id": "waterline",
+         "label": "WATERLINE OR SUBSTRATE",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "states",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "states",
+       "title": "SPECIAL STATES",
+       "note": "Day and night · ordinary and special",
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "role": "art"
+       }
+      },
+      {
+       "id": "plan",
+       "title": "PLAN VIEW",
+       "optional": true,
+       "panels": [
+        {
+         "id": "plan",
+         "label": "PLAN VIEW",
+         "role": "diagram",
+         "sublabel": "rings and spacing"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Clearances, cadence and runtime notes. Mark provisional values as proposed. Verified values cite their evidence path.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

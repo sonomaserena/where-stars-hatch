@@ -1,0 +1,291 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "interface-states",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Interface screens and states",
+ "category": "interface",
+ "coverageKey": "interface",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · INTERFACE",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "states",
+   "title": "Screens and states",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "screen",
+      "default": "SCREEN"
+     },
+     {
+      "kind": "body",
+      "id": "screen-text",
+      "default": "[The task the player completes here.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "data",
+      "default": "DATA"
+     },
+     {
+      "kind": "body",
+      "id": "data-text",
+      "default": "[Synthetic data only. Note DST, unknown time, sample and long-name cases.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "access",
+      "default": "ACCESSIBILITY"
+     },
+     {
+      "kind": "body",
+      "id": "access-text",
+      "default": "[Focus order, contrast, text scale and static equivalents.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "screens",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "screens",
+       "title": "STATES",
+       "note": "Live states · synthetic data",
+       "repeat": {
+        "prefix": "screen",
+        "label": "STATE",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fields",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "fields",
+       "title": "FIELDS",
+       "panels": [
+        {
+         "id": "field",
+         "label": "FIELD",
+         "role": "detail"
+        },
+        {
+         "id": "focus",
+         "label": "FOCUS",
+         "role": "detail"
+        },
+        {
+         "id": "error",
+         "label": "ERROR",
+         "role": "detail"
+        },
+        {
+         "id": "search",
+         "label": "SEARCH",
+         "role": "detail"
+        }
+       ]
+      },
+      {
+       "id": "edge",
+       "title": "EDGE CASES",
+       "repeat": {
+        "prefix": "edge",
+        "label": "EDGE CASE",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "assets",
+     "weight": 0.85,
+     "sections": [
+      {
+       "id": "artwork",
+       "title": "ARTWORK",
+       "panels": [
+        {
+         "id": "artwork",
+         "label": "INDEPENDENT ARTWORK",
+         "role": "art",
+         "sublabel": "transparent"
+        }
+       ]
+      },
+      {
+       "id": "icons",
+       "title": "ICONS",
+       "note": "Editable vectors",
+       "repeat": {
+        "prefix": "icon",
+        "label": "ICON",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "swatches": {
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "columns": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "responsive",
+   "title": "Responsive and accessible",
+   "rows": [
+    {
+     "id": "devices",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "devices",
+       "title": "RESPONSIVE",
+       "note": "Safe areas marked",
+       "panels": [
+        {
+         "id": "phone-portrait",
+         "label": "PHONE",
+         "role": "art",
+         "sublabel": "portrait",
+         "span": 0.62
+        },
+        {
+         "id": "phone-landscape",
+         "label": "PHONE",
+         "role": "art",
+         "sublabel": "landscape",
+         "span": 1.3
+        },
+        {
+         "id": "tablet-portrait",
+         "label": "TABLET",
+         "role": "art",
+         "sublabel": "portrait",
+         "span": 0.9
+        },
+        {
+         "id": "tablet-landscape",
+         "label": "TABLET",
+         "role": "art",
+         "sublabel": "landscape",
+         "span": 1.25
+        },
+        {
+         "id": "desktop",
+         "label": "DESKTOP",
+         "role": "art",
+         "sublabel": "wide",
+         "span": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "access",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "consent",
+       "title": "CONSENT & SAMPLE",
+       "panels": [
+        {
+         "id": "consent",
+         "label": "CONSENT",
+         "role": "art"
+        },
+        {
+         "id": "sample",
+         "label": "SAMPLE",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "access",
+       "title": "ACCESS",
+       "panels": [
+        {
+         "id": "focus-order",
+         "label": "FOCUS ORDER",
+         "role": "diagram"
+        },
+        {
+         "id": "contrast",
+         "label": "CONTRAST",
+         "role": "diagram"
+        },
+        {
+         "id": "static",
+         "label": "STATIC EQUIVALENT",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Copy, validation rules and implementation notes. Synthetic data only. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -184,7 +184,8 @@
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "T01-species-turnaround": {
    "plans": [
@@ -204,7 +205,8 @@
     "projects/T01-production-pilot.json"
    ],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "T02-species-turnaround": {
    "plans": [
@@ -225,154 +227,176 @@
    ],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "T03-species-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "T04-species-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "T05-species-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "T06-species-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "environment-tree@1"
   },
   "G01-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "G02-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "G03-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "G04-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "G05-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "G06-patch-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "ground-cover@1"
   },
   "COL-002-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-003-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-004-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-005-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-006-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-007-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-008-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "surface-study@1"
   },
   "COL-009-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "surface-study@1"
   },
   "COL-010-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "surface-study@1"
   },
   "COL-011-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "surface-study@1"
   },
   "COL-012-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "surface-study@1"
   },
   "ARC-001-exterior": {
    "plans": [],
@@ -381,7 +405,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "architecture-documentation@1"
   },
   "ARC-001-interior": {
    "plans": [],
@@ -390,742 +415,848 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "architecture-documentation@1"
   },
   "COL-013-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "LM-01-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-02-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-03-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-06-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-07-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-08-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "LM-10-supplement": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "COL-014-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-015-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-016-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-017-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-018-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-019-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "PRP-008-light-and-mount": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "PRP-009-light-and-mount": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "COL-020-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-021-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-022-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-023-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "WLD-001-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-002-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-003-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-004-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-005-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-006-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "CH-10-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-10-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-01-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-01-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-02-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-02-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-03-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-03-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-17-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-17-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-18-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-18-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-19-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-19-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-20-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-20-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-21-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-21-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-22-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-22-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-23-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-23-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-24-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-24-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-25-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-25-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-26-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-26-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-27-identity-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-27-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "COL-024-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-04-growth-lineup": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-04-hatchling-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-04-hatchling-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-34-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-34-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-35-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-35-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-05-growth-lineup": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-05-hatchling-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-05-hatchling-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-30-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-30-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-31-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-31-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-06-growth-lineup": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-06-hatchling-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-06-hatchling-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-28-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-28-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-29-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-29-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-07-growth-lineup": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-07-hatchling-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-07-hatchling-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-32-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-32-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-33-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-33-expressions": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "expression-sheet@1"
   },
   "CH-13-hatching": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "CH-09-genetics": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-11-collection": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wardrobe-fitting@1"
   },
   "CH-14-collection": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wardrobe-fitting@1"
   },
   "CH-12-collection": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wardrobe-fitting@1"
   },
   "CH-15-collection": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wardrobe-fitting@1"
   },
   "CH-16-collection": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wardrobe-fitting@1"
   },
   "COL-025-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-026-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-027-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-028-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-028-overlay-comparison": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "overlay-comparison@1"
   },
   "LGT-001-phase-comparison": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "atmosphere-phases@1"
   },
   "LGT-002-atmosphere": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "atmosphere-phases@1"
   },
   "COL-029-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "effect-sequence@1"
   },
   "COL-030-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "effect-sequence@1"
   },
   "FX-008-particle-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "effect-sequence@1"
   },
   "SKY-001-sky-comparison": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "atmosphere-phases@1"
   },
   "SKY-002-symbolic-gardens": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "atmosphere-phases@1"
   },
   "ARC-001-blueprint": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "ARC-001-furnished": {
    "plans": [],
@@ -1134,7 +1265,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "architecture-documentation@1"
   },
   "ARC-001-synastry": {
    "plans": [],
@@ -1143,7 +1275,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "system-study@1"
   },
   "ARC-001-atmosphere": {
    "plans": [],
@@ -1152,7 +1285,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "atmosphere-phases@1"
   },
   "ARC-012-stair-clearance": {
    "plans": [],
@@ -1161,7 +1295,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "architecture-documentation@1"
   },
   "FUR-001-sleeping-arrangements": {
    "plans": [],
@@ -1170,7 +1305,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "FUR-002-growth-bed": {
    "plans": [],
@@ -1179,7 +1315,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "FUR-015-hearth-and-cake": {
    "plans": [],
@@ -1188,7 +1325,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "FUR-018-dressing-nook": {
    "plans": [],
@@ -1197,7 +1335,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "FUR-012-correspondence": {
    "plans": [],
@@ -1206,7 +1345,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "PRP-010-working-orrery": {
    "plans": [],
@@ -1215,7 +1355,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "PRP-013-clock-motion": {
    "plans": [],
@@ -1224,7 +1365,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "PRP-014-aquatic-bowl": {
    "plans": [],
@@ -1233,7 +1375,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "object-turnaround@1"
   },
   "COL-031-overview": {
    "plans": [],
@@ -1242,7 +1385,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "collection-lineup@1"
   },
   "COL-032-overview": {
    "plans": [],
@@ -1251,7 +1395,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "collection-lineup@1"
   },
   "COL-033-overview": {
    "plans": [],
@@ -1260,7 +1405,8 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "collection-lineup@1"
   },
   "COL-034-overview": {
    "plans": [],
@@ -1269,413 +1415,472 @@
    "hold": null,
    "dependsOn": [
     "ARC-001-blueprint"
-   ]
+   ],
+   "layout": "collection-lineup@1"
   },
   "COL-035-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-036-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-037-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-038-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-039-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-040-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-041-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-042-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "BOT-009-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-010-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-011-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-012-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-013-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-014-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-015-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-016-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-017-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-018-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-019-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-020-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-021-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-022-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-023-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-024-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-025-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-026-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-027-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-029-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-030-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-031-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-033-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-034-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-035-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-036-species-study": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "botanical-study@1"
   },
   "BOT-037-habitat-composition": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "WLD-007-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-008-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-009-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-010-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-011-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-012-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-013-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-014-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-015-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "WLD-016-anatomy-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wildlife-study@1"
   },
   "COL-023-availability": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "COL-035-meadow-composition": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "PRP-023-mailbox-function": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "PRP-024-book-and-interface": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "PRP-029-fold-and-flight": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "PRP-030-bottle-function": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "COL-043-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-044-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-045-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-046-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "COL-047-overview": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "collection-lineup@1"
   },
   "CH-03-delivery-motion": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "character-turnaround@1"
   },
   "PRP-024-starpost-system": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "BRD-001-wordmark": {
    "plans": [
@@ -1691,7 +1896,8 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wordmark-identity@1"
   },
   "BRD-001-emblem-icons": {
    "plans": [
@@ -1707,7 +1913,8 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wordmark-identity@1"
   },
   "BRD-002-bedroom-composition": {
    "plans": [
@@ -1723,7 +1930,8 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "layered-graphic@1"
   },
   "BRD-002-modular-layers": {
    "plans": [
@@ -1739,7 +1947,8 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "layered-graphic@1"
   },
   "BRD-003-responsive-menu": {
    "plans": [
@@ -1755,7 +1964,8 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "layered-graphic@1"
   },
   "BRD-002-atmosphere-transition": {
    "plans": [
@@ -1771,84 +1981,96 @@
    "output": [],
    "projects": [],
    "hold": "title-screen-04b",
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "layered-graphic@1"
   },
   "PRP-031-locomotive-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "PRP-032-carriage-turnaround": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "object-turnaround@1"
   },
   "ARC-015-track-modules": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "ARC-016-portal-construction": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "architecture-documentation@1"
   },
   "ARC-017-route-composition": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "ARC-017-encounter-states": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "system-study@1"
   },
   "UI-001-birth-entry": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "interface-states@1"
   },
   "UI-001-chart-confirmation": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "interface-states@1"
   },
   "UI-001-responsive-accessibility": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "interface-states@1"
   },
   "UI-001-guide-illustration": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "layered-graphic@1"
   },
   "UI-002-celestial-icons": {
    "plans": [],
    "output": [],
    "projects": [],
    "hold": null,
-   "dependsOn": []
+   "dependsOn": [],
+   "layout": "wordmark-identity@1"
   }
  },
  "holds": [
@@ -1988,101 +2210,10 @@
  "validation": {
   "counts": {
    "error": 0,
-   "warning": 13,
+   "warning": 0,
    "info": 14
   },
   "issues": [
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "architecture",
-    "text": "No Studio layout family composes category architecture yet (20 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "botanical",
-    "text": "No Studio layout family composes category botanical yet (35 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "branding",
-    "text": "No Studio layout family composes category branding yet (6 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "cosmos",
-    "text": "No Studio layout family composes category cosmos yet (2 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "decor",
-    "text": "No Studio layout family composes category decor yet (6 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "effect",
-    "text": "No Studio layout family composes category effect yet (3 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "expression",
-    "text": "No Studio layout family composes category expression yet (27 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "interface",
-    "text": "No Studio layout family composes category interface yet (5 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "lighting",
-    "text": "No Studio layout family composes category lighting yet (2 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "material",
-    "text": "No Studio layout family composes category material yet (3 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "terrain",
-    "text": "No Studio layout family composes category terrain yet (2 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "wardrobe",
-    "text": "No Studio layout family composes category wardrobe yet (6 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
-   {
-    "level": "warning",
-    "code": "template-coverage",
-    "subject": "wildlife",
-    "text": "No Studio layout family composes category wildlife yet (22 assignments).",
-    "action": "Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets."
-   },
    {
     "level": "info",
     "code": "foundry",

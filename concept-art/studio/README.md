@@ -49,7 +49,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
-| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace built; M4b–M4d in progress. See [M4](#m4-production-expansion) |
+| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace and M4b template families built; M4c–M4d in progress. See [M4](#m4-production-expansion) |
 
 | Module | Where it stands |
 | --- | --- |
@@ -135,9 +135,9 @@ The 32 image panels are crops of the founder-approved plate (`concept-art/enviro
 | --- | --- |
 | `design-system/tokens.json` | Shared design tokens |
 | `src/layout.js`, `src/catalog.js` | Layout compiler and the catalog of templates this build can open |
-| `templates/*.layout.json` | Four layouts: environment tree, ground cover, resident or companion, prop or object |
+| `templates/*.layout.json` | Eighteen layout families (M4b): see [M4b](#m4b-template-families-and-destination-aware-handoff) |
 | `src/placeholders.js` | Placeholder art (tree, tuft, figure, object, diagram, detail), marked PLACEHOLDER, with known ground lines |
-| `previews/*.png`, `tools/preview-blank.mjs` | Blank renders of every page, and the script that makes them |
+| `previews/*.jpg`, `tools/preview-blank.mjs` | Half-size blank thumbnails of every page, and the script that makes them |
 | `projects/T01-cloudblossom-reference-sheet.json`, `tools/make-t01-reference-sheet.mjs` | The populated test sheet and its generator |
 
 **Populated test sheet.** `T01-cloudblossom-reference-sheet` places crops of the founder-approved T01 plate on the tree template as reference material. It tests the template with real art. It is not a new concept, not artistic acceptance and not the template standard. No crop is enlarged past its source pixels, so small crops sit small in their panels; proper per-panel illustrations will fill them. A few crops are trimmed where the old sheet's rules or lettering intruded. Swatches carry the T01 plan r01 values and are locked. The template exposed one real gap: the T01 plate has no 64 px silhouette read, so that panel stays an empty placeholder and coverage reports 27 of 28.
@@ -359,8 +359,39 @@ A fifth tab, **Assets**, makes the [Master Asset Register](../../design/asset-re
 
 The Where Wonder Sleeps hold (BRD-001–003, paused before 04B) shows as Paused on all six assignments. The Studio prepares no planning assignment, offers no new sheet and recommends none of them.
 
+### M4b: template families and destination-aware handoff
+
+Every Concept Engine coverage category and every one of the 222 register sheet assignments now resolves to a layout family. The home screen shelves the eighteen families by kind (Living things; Characters; Objects and places; Surfaces, light and effects; 2D graphics and interface; Collections and systems), each card naming the categories it serves. On a phone only the first shelf opens.
+
+| Family | Serves | What it documents |
+| --- | --- | --- |
+| Botanical species | botanical | Matched turnaround and common scale, leaf underside, attachment, bloom and seed, four seasons; optional colony, waterline or substrate, special states and plan view |
+| Wildlife anatomy and motion | wildlife | Turnaround, wing, leg and tail clearance, rest, game-distance and static reads; a second page of key poses, contact, takeoff and landing |
+| Expressions | expression | Fixed neutral, a labelled semantic grid, body thumbnails, mute and reduced-motion reads; optional extreme-to-neutral strips |
+| Wardrobe on the wearer | wardrobe | Front, side, back and three-quarter on the approved wearer, detached and interior views, clipping at joint extremes, attachment, tint masks |
+| Architecture and modular structure | architecture | Elevations, floor plan, section and cutaway, shared scale; exploded view, joins, modules, door swing, attachment and moving parts, furniture placement; seasonal, functional and setting variants |
+| Decor overlays | decor | Base, season-only, cozy-only, festive-only and combined in one matched view; lit and unlit, mounts, clearance, static alternative |
+| Material, surface or terrain | material, terrain | Flat and curved repeat, edge section, ruler, raking and neutral light, wet and frosted states, map breakdown; transitions at phone scale |
+| Light, sky and atmosphere | lighting, cosmos | One fixed camera across phases, crops, mode comparison, path and face values; synthetic profiles and accents |
+| Effect sequence | effect | Start, middle, end over fixed ground, frozen equivalent, footprint, density ceiling and gameplay exclusion |
+| Wordmark, emblem and icons | wordmarks, emblems, icon sets | Letterform exploration, lockups, emblem and app icon, clear space and contrast; an icon family on one grid with a size ladder and states |
+| Layered scene or responsive graphic | branding, guide illustrations | Composition, value and silhouette hierarchy, transparent layers back to front, palette, type and light; responsive variants shaped like their devices, motion keyframes and a static equivalent, first and returning visits, contrast and focus |
+| Interface screens and states | interface | Live states on synthetic data, fields with focus, error and search, edge cases, independent artwork and editable icons; responsive variants, consent, focus order, contrast, static equivalents |
+| Collection lineup | group sheets | Members at one scale on one ground line, silhouettes, game-distance read, shared details and palette |
+| System, composition or comparison | system sheets | Composition and diagram, cases, comparisons and a key; conditions and exclusions |
+
+The four M2a families (tree, ground cover, resident or companion, prop or object) are unchanged, so T01 and T02 sheets open exactly as before. Group and system sheets on a single-subject category move to the lineup and system families; a few purposes name their own family (wordmarks and icon sets, guide illustrations, wardrobe collections, the cottage atmosphere study). `layoutForAssignment` in `src/catalog.js` makes the choice and gives its reason, which the asset page and the planning assignment both show. New sheets from a plan open on that family.
+
+**Measurement basis.** The architecture family keeps conceptual, proposed and verified apart on the sheet itself: a measurement-basis note in the sidebar, elevations, plan, section, exploded view and openings drawn as diagram panels (construction grid, labelled illustrative), and a notes field that says none of it is CAD. Values still travel in the asset spec with their basis.
+
+**Destination-aware handoff.** The production destination comes from the register category. 3D sheets keep the Asset Foundry seed and the Negative Space and Articulation statements. 2D, scene, material and reference sheets get `implementation.json` instead: every panel in sheet order with what it is for (a transparent PNG at 1×, 2× and 3× plus SVG where vector, a scene reference, a baking reference, a rig reference), the layer order where the sheet has layers, and what the destination never receives. The asset spec marks the Foundry section not applicable with the reason, and the package README gives the destination's next steps. Lighting moved off the mesh list: its register sheets are phase and atmosphere studies, and a physical fixture is its own asset.
+
+**Lighter previews.** Template thumbnails are half-size JPEGs: 36 pages in 1.3 MB, against 5.6 MB for the previous eight PNGs. Cards render at once and each thumbnail fills in when it arrives, so the home screen never waits on them, online or off.
+
+Tests: `test/families.test.mjs` covers routing for every assignment, the accepted T01 and T02 routes, group, system and purpose overrides, 2D, scene, material and reference handoffs against a 3D control, and the architecture basis labels, all on synthetic in-memory sheets. `test/layout.test.mjs` already checks every family's variants for frame, overlap and minimum type size.
+
 ### Continuation record
 
-- Last completed checkpoint: M4a. Revision: the commit that adds this section on main.
-- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs` and `test/assets.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
-- Next: M4b. Layout families for the categories that have none yet (the Checks tab lists them), and destination-aware handoff (2D categories get an implementation package, never a mesh record).
+- Last completed checkpoint: M4b. Revision: the commit that adds the M4b section on main.
+- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs`, `test/assets.test.mjs` and `test/families.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
+- Next: M4c. Artwork library: collections, favourites, tags, duplicate detection and derived crops that keep their link to the source. Batch work: multi-panel import and assignment, reusable panel configurations, batch brief copy and multi-sheet packages, with clear progress and recovery on iOS. Then M4d: five pilots with baseline measurements, labelled synthetic or real.

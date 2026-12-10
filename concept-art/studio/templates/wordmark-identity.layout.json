@@ -1,0 +1,255 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "wordmark-identity",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Wordmark, emblem and icon family",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · GRAPHIC IDENTITY",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "identity",
+   "title": "Wordmark, emblem and icons",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What the mark names and where it appears.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "type",
+      "default": "TYPOGRAPHY"
+     },
+     {
+      "kind": "body",
+      "id": "type-text",
+      "default": "[Letterform source, licence and editable-vector status.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "minimums",
+      "default": "CLEAR SPACE & MINIMUMS"
+     },
+     {
+      "kind": "body",
+      "id": "minimums-text",
+      "default": "[Clear space and smallest sizes. Proposed until checked on device.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "exploration",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "exploration",
+       "title": "LETTERFORM EXPLORATION",
+       "note": "Exploration · not final",
+       "repeat": {
+        "prefix": "study",
+        "label": "STUDY",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lockups",
+     "weight": 1.05,
+     "sections": [
+      {
+       "id": "lockups",
+       "title": "LOCKUPS",
+       "panels": [
+        {
+         "id": "horizontal",
+         "label": "HORIZONTAL",
+         "role": "art"
+        },
+        {
+         "id": "stacked",
+         "label": "STACKED",
+         "role": "art"
+        },
+        {
+         "id": "small",
+         "label": "SMALL SIZE",
+         "role": "art"
+        },
+        {
+         "id": "mono",
+         "label": "MONO",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "emblem",
+       "title": "EMBLEM & ICON",
+       "panels": [
+        {
+         "id": "emblem",
+         "label": "EMBLEM",
+         "role": "art"
+        },
+        {
+         "id": "icon",
+         "label": "APP ICON",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "usage",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "usage",
+       "title": "USAGE",
+       "panels": [
+        {
+         "id": "clear-space",
+         "label": "CLEAR SPACE",
+         "role": "diagram"
+        },
+        {
+         "id": "contrast",
+         "label": "CONTRAST",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "swatches": {
+        "default": 5,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icons",
+   "title": "Icon family",
+   "optional": true,
+   "rows": [
+    {
+     "id": "icons",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "icons",
+       "title": "ICONS",
+       "note": "Editable vectors · one grid",
+       "frame": true,
+       "repeat": {
+        "prefix": "icon",
+        "label": "ICON",
+        "default": 8,
+        "min": 2,
+        "max": 12,
+        "role": "detail"
+       }
+      }
+     ]
+    },
+    {
+     "id": "sizes",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "sizes",
+       "title": "SIZE LADDER",
+       "panels": [
+        {
+         "id": "ladder",
+         "label": "SIZE LADDER",
+         "role": "diagram",
+         "span": 2
+        }
+       ]
+      },
+      {
+       "id": "states",
+       "title": "STATES",
+       "panels": [
+        {
+         "id": "default",
+         "label": "DEFAULT",
+         "role": "detail"
+        },
+        {
+         "id": "focus",
+         "label": "FOCUS",
+         "role": "detail"
+        },
+        {
+         "id": "disabled",
+         "label": "DISABLED",
+         "role": "detail"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Export sizes, vector sources and licence notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

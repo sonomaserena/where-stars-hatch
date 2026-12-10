@@ -5,7 +5,7 @@
 // (no timestamps) so `build-library.mjs --check` can verify it.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { resolveTemplate, CATEGORY_LAYOUTS } from '../src/catalog.js';
+import { resolveTemplate, CATEGORY_LAYOUTS, CATALOG, layoutForAssignment } from '../src/catalog.js';
 import { readinessReview } from '../src/production.js';
 import { PRODUCTION_FORMAT, destinationOf } from '../src/register.js';
 
@@ -76,8 +76,12 @@ export async function buildProduction(lib) {
     if (!coverage[s.category]) issue('error', 'coverage-category', s.id, `Category ${s.category} has no Concept Engine coverage entry.`, 'Add the category to coverage.json or correct the assignment.');
   }
   const unserved = new Map();
-  for (const s of reg.assignments) if (!CATEGORY_LAYOUTS[s.category]) unserved.set(s.category, (unserved.get(s.category) ?? 0) + 1);
+  for (const s of reg.assignments) if (!layoutForAssignment(s)) unserved.set(s.category, (unserved.get(s.category) ?? 0) + 1);
   for (const [c, n] of unserved) issue('warning', 'template-coverage', c, `No Studio layout family composes category ${c} yet (${n} assignment${n > 1 ? 's' : ''}).`, 'Add a family for it in catalog.js CATEGORY_LAYOUTS before composing these sheets.');
+  for (const c of Object.keys(coverage).filter((k) => !k.startsWith('$') && typeof coverage[k] === 'object' && coverage[k].panels)) {
+    if (!CATEGORY_LAYOUTS[c]) issue('warning', 'template-coverage', c, `Coverage category ${c} has no default Studio layout family.`, 'Add one to catalog.js CATEGORY_LAYOUTS.');
+  }
+  for (const [key, e] of Object.entries(CATALOG)) if (!exists(`concept-art/studio/${e.path}`)) issue('error', 'template-coverage', key, `Catalog entry ${key} points at ${e.path}, which does not exist.`, 'Restore the layout file or remove the entry.');
   for (const x of [...reg.assets, ...reg.assignments, ...reg.collections]) {
     for (const p of [...(x.referencePaths ?? []), ...(x.planPaths ?? [])]) {
       if (!exists(p)) issue('error', 'missing-artwork', x.id, `Referenced file ${p} is not in the repository.`, 'Register the file or correct the path.');
@@ -87,7 +91,7 @@ export async function buildProduction(lib) {
   }
 
   // ---- plans ----
-  const links = Object.fromEntries(reg.assignments.map((s) => [s.id, { plans: [], output: [], projects: [], hold: null, dependsOn: [] }]));
+  const links = Object.fromEntries(reg.assignments.map((s) => [s.id, { plans: [], output: [], projects: [], hold: null, dependsOn: [], layout: layoutForAssignment(s)?.key ?? null }]));
   for (const p of lib.plans) {
     const md = read(p.markdown).toString('utf8');
     const entry = { id: p.id, revision: p.revision, status: p.status, statusDate: p.statusDate, path: p.markdown, review: planReview(md) };

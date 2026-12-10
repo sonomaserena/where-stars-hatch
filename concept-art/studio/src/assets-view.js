@@ -255,7 +255,7 @@ export function createAssetsView(ctx) {
     const drafts = s.drafts.map((d) => `<li><button class="lnk" data-draft="${esc(d.id)}">${esc(d.title)}</button> <span class="muted">this device · saved ${esc(new Date(d.updatedAt).toLocaleString())}</span></li>`).join('');
     const foundry = s.foundry.map((f) => `<li>${esc(f.path)} · ${Object.entries(f.gates).map(([g, v]) => `${esc(g)} ${esc(v)}`).join(', ')}</li>`).join('');
     const approved = s.plan && /^(approved|plan-approved)$/.test(s.plan.status);
-    const layout = ctx.layoutFor(a.category);
+    const layout = ctx.layoutFor(a);
     return `<details class="ablock" ${open || ui.prompt?.id === s.id ? 'open' : ''} id="asg-${esc(s.id)}">
       <summary><span class="t"><b>${esc(s.id)}</b> <span class="muted">${esc(a.approach)} · ${esc(a.requirement)}</span></span>${stagePill(s.stage)}</summary>
       <div class="next ${s.next.who}"><span class="muted">${s.next.who === 'founder' ? 'Next step, yours' : 'Next step, an agent\'s'}</span><div>${esc(s.next.text)}</div></div>
@@ -266,7 +266,7 @@ export function createAssetsView(ctx) {
         ${a.collectionId ? `<div><span>Collection</span><button class="lnk" data-collection="${esc(a.collectionId)}">${esc(data.ix.collections.get(a.collectionId)?.name ?? a.collectionId)}</button></div>` : ''}
         ${a.note ? `<div><span>Note</span>${esc(a.note)}</div>` : ''}
         ${s.blockedBy.length ? `<div><span>Waits for</span>${s.blockedBy.map((b) => `<button class="lnk" data-assignment="${esc(b)}">${esc(b)}</button>`).join(', ')}</div>` : ''}
-        <div><span>Template</span>${layout ? esc(layout) : '<span class="warn">no Studio layout family for this category yet</span>'}</div>
+        <div><span>Template</span>${layout ? `${esc(layout.title)} <span class="muted">(${esc(layout.reason)})</span>` : '<span class="warn">no Studio layout family for this category yet</span>'}</div>
       </div>
       <h4>Plans and approvals</h4>${plans ? `<ul>${plans}</ul>` : '<p class="muted">No plan saved in the Concept Engine.</p>'}
       <h4>Studio sheets</h4>${projects || drafts ? `<ul>${projects}${drafts}</ul>` : '<p class="muted">No Studio sheet in the repository or on this device.</p>'}

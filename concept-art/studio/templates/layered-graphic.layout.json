@@ -1,0 +1,287 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "layered-graphic",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Layered scene and responsive graphic",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · LAYERED GRAPHICS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "composition",
+   "title": "Composition and layers",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "scene",
+      "default": "SCENE"
+     },
+     {
+      "kind": "body",
+      "id": "scene-text",
+      "default": "[What the image must make a player feel first.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "hierarchy",
+      "default": "HIERARCHY"
+     },
+     {
+      "kind": "body",
+      "id": "hierarchy-text",
+      "default": "[What reads first, second and third.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "layers",
+      "default": "LAYER EXPORT"
+     },
+     {
+      "kind": "body",
+      "id": "layers-text",
+      "default": "[Each layer exported separately with transparency. Name, order and depth for each.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "composition",
+     "weight": 1.35,
+     "sections": [
+      {
+       "id": "composition",
+       "title": "COMPOSITION",
+       "panels": [
+        {
+         "id": "composition",
+         "label": "COMPOSITION",
+         "role": "art",
+         "span": 3
+        }
+       ]
+      },
+      {
+       "id": "studies",
+       "title": "STUDIES",
+       "panels": [
+        {
+         "id": "value",
+         "label": "VALUE STUDY",
+         "role": "diagram"
+        },
+        {
+         "id": "silhouette",
+         "label": "SILHOUETTE HIERARCHY",
+         "role": "diagram"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "layers",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "layers",
+       "title": "LAYERS",
+       "note": "Back to front",
+       "repeat": {
+        "prefix": "layer",
+        "label": "LAYER",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art",
+        "sublabel": "transparent"
+       }
+      }
+     ]
+    },
+    {
+     "id": "palette",
+     "weight": 0.8,
+     "sections": [
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      },
+      {
+       "id": "type",
+       "title": "TYPE & LIGHT",
+       "panels": [
+        {
+         "id": "typography",
+         "label": "TYPOGRAPHY",
+         "role": "diagram"
+        },
+        {
+         "id": "light",
+         "label": "LIGHT & SHADOW",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "responsive",
+   "title": "Responsive and motion",
+   "rows": [
+    {
+     "id": "devices",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "devices",
+       "title": "RESPONSIVE",
+       "note": "Safe areas marked",
+       "panels": [
+        {
+         "id": "phone-portrait",
+         "label": "PHONE",
+         "role": "art",
+         "sublabel": "portrait",
+         "span": 0.62
+        },
+        {
+         "id": "phone-landscape",
+         "label": "PHONE",
+         "role": "art",
+         "sublabel": "landscape",
+         "span": 1.3
+        },
+        {
+         "id": "tablet-portrait",
+         "label": "TABLET",
+         "role": "art",
+         "sublabel": "portrait",
+         "span": 0.9
+        },
+        {
+         "id": "tablet-landscape",
+         "label": "TABLET",
+         "role": "art",
+         "sublabel": "landscape",
+         "span": 1.25
+        },
+        {
+         "id": "desktop",
+         "label": "DESKTOP",
+         "role": "art",
+         "sublabel": "wide",
+         "span": 1.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "motion",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "keyframes",
+       "title": "MOTION",
+       "optional": true,
+       "repeat": {
+        "prefix": "keyframe",
+        "label": "KEYFRAME",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art"
+       }
+      },
+      {
+       "id": "static",
+       "title": "STATIC",
+       "panels": [
+        {
+         "id": "static",
+         "label": "STATIC EQUIVALENT",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "checks",
+     "weight": 0.8,
+     "sections": [
+      {
+       "id": "visits",
+       "title": "VISITS",
+       "panels": [
+        {
+         "id": "first",
+         "label": "FIRST VISIT",
+         "role": "art"
+        },
+        {
+         "id": "returning",
+         "label": "RETURNING",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "contrast",
+       "title": "CONTRAST & FOCUS",
+       "panels": [
+        {
+         "id": "contrast",
+         "label": "CONTRAST",
+         "role": "diagram"
+        },
+        {
+         "id": "focus",
+         "label": "FOCUS ORDER",
+         "role": "diagram"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

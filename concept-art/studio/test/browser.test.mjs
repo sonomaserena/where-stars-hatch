@@ -1,5 +1,6 @@
 // End-to-end check of the Studio page in Chromium: preview, import, edit, save/reopen, SVG and PNG export.
 // Skips when Playwright is not installed. Run: node --test concept-art/studio/test/*.test.mjs
+import { layoutEntries } from '../src/catalog.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -179,8 +180,8 @@ test('Studio workspace in Chromium', { skip: !chromium && 'Playwright not availa
     await page.goto(base + '?nosw');
     await ready();
 
-    await t.test('home offers four blank templates and the repository projects', async () => {
-      assert.equal(await page.locator('[data-new]').count(), 4);
+    await t.test('home offers every blank template family and the repository projects', async () => {
+      assert.equal(await page.locator('[data-new]').count(), layoutEntries().length);
       assert.equal(await page.locator('#view-projects').isVisible(), true);
       const repo = await page.locator('#home-repo').innerText();
       assert.match(repo, /T01 Cloudblossom Tree/);
@@ -300,7 +301,7 @@ test('Studio workspace in Chromium', { skip: !chromium && 'Playwright not availa
       await context.setOffline(true);
       await off.reload();
       await off.evaluate(() => window.studio.ready);
-      assert.equal(await off.locator('[data-new]').count(), 4);
+      assert.equal(await off.locator('[data-new]').count(), layoutEntries().length);
       await off.click('[data-new="ground-cover@1"]');
       await off.waitForFunction(() => window.studio.view === 'sheet');
       assert.ok(await off.evaluate(() => document.querySelectorAll('#stage [data-slot]').length > 20));

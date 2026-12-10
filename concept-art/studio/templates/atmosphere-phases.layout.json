@@ -1,0 +1,222 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "atmosphere-phases",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Light, sky and atmosphere phases",
+ "category": "atmosphere",
+ "coverageKey": "lighting",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · LIGHT & SKY",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "phases",
+   "title": "One fixed camera across phases",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "scene",
+      "default": "SCENE"
+     },
+     {
+      "kind": "body",
+      "id": "scene-text",
+      "default": "[Fixed camera, place and what stays constant across phases.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "real",
+      "default": "REAL OR SYMBOLIC"
+     },
+     {
+      "kind": "body",
+      "id": "real-text",
+      "default": "[What is astronomically real and what is symbolic, labelled on the art.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "read",
+      "default": "READABILITY"
+     },
+     {
+      "kind": "body",
+      "id": "read-text",
+      "default": "[Path and face values the player must always keep.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "phases",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "phases",
+       "title": "PHASES",
+       "note": "Same camera · same horizon",
+       "baseline": true,
+       "repeat": {
+        "prefix": "phase",
+        "label": "PHASE",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "crops",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "crops",
+       "title": "CAMERA CROPS",
+       "repeat": {
+        "prefix": "crop",
+        "label": "CROP",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      },
+      {
+       "id": "modes",
+       "title": "MODE COMPARISON",
+       "note": "Rim and value",
+       "optional": true,
+       "panels": [
+        {
+         "id": "wander",
+         "label": "WANDER",
+         "role": "art"
+        },
+        {
+         "id": "little-universe",
+         "label": "LITTLE UNIVERSE",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "values",
+     "weight": 0.85,
+     "sections": [
+      {
+       "id": "values",
+       "title": "VALUES",
+       "panels": [
+        {
+         "id": "path",
+         "label": "PATH VALUE",
+         "role": "diagram"
+        },
+        {
+         "id": "face",
+         "label": "FACE VALUE",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "NEUTRALS & ACCENTS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "profiles",
+   "title": "Synthetic profiles and accents",
+   "optional": true,
+   "rows": [
+    {
+     "id": "profiles",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "profiles",
+       "title": "SYNTHETIC PROFILES",
+       "note": "Synthetic data only",
+       "repeat": {
+        "prefix": "profile",
+        "label": "PROFILE",
+        "default": 2,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "accents",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "accents",
+       "title": "ACCENTS, CLUSTERS & ARCS",
+       "repeat": {
+        "prefix": "accent",
+        "label": "ACCENT",
+        "default": 3,
+        "min": 1,
+        "max": 5,
+        "role": "diagram"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Lighting rig, exposure and performance notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "surface-study",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Material, surface and terrain study",
+ "category": "surfaces",
+ "coverageKey": "material",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · SURFACES",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "surface",
+   "title": "Repeat, light and maps",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "surface",
+      "default": "SURFACE"
+     },
+     {
+      "kind": "body",
+      "id": "surface-text",
+      "default": "[What it is and what it must feel like underfoot or to the touch.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "use",
+      "default": "WHERE IT IS USED"
+     },
+     {
+      "kind": "body",
+      "id": "use-text",
+      "default": "[Assets and places that share this surface.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "scale",
+      "default": "SCALE & DIRECTION"
+     },
+     {
+      "kind": "body",
+      "id": "scale-text",
+      "default": "[Ruler, grain direction and repeat size. Proposed until measured.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "surface",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "repeat",
+       "title": "REPEAT",
+       "panels": [
+        {
+         "id": "flat",
+         "label": "FLAT REPEAT",
+         "role": "art",
+         "sublabel": "tiled top"
+        },
+        {
+         "id": "curved",
+         "label": "CURVED OR OBLIQUE",
+         "role": "art"
+        },
+        {
+         "id": "edge",
+         "label": "EDGE OR CROSS-SECTION",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE",
+       "panels": [
+        {
+         "id": "ruler",
+         "label": "RULER",
+         "role": "diagram",
+         "sublabel": "proposed"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "light",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "light",
+       "title": "LIGHT",
+       "panels": [
+        {
+         "id": "raking",
+         "label": "RAKING LIGHT",
+         "role": "art"
+        },
+        {
+         "id": "neutral",
+         "label": "NEUTRAL LIGHT",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "states",
+       "title": "STATES",
+       "note": "Dry · wet · frosted",
+       "optional": true,
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "maps",
+     "weight": 0.95,
+     "sections": [
+      {
+       "id": "maps",
+       "title": "MAP BREAKDOWN",
+       "note": "Proposed · baked in Foundry",
+       "panels": [
+        {
+         "id": "base",
+         "label": "BASE COLOUR",
+         "role": "diagram"
+        },
+        {
+         "id": "normal",
+         "label": "NORMAL",
+         "role": "diagram"
+        },
+        {
+         "id": "orm",
+         "label": "ORM",
+         "role": "diagram"
+        },
+        {
+         "id": "emissive",
+         "label": "EMISSIVE",
+         "role": "diagram"
+        },
+        {
+         "id": "tint",
+         "label": "TINT MASK",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "VALUES",
+       "swatches": {
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "columns": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transitions",
+   "title": "Transitions at phone scale",
+   "optional": true,
+   "rows": [
+    {
+     "id": "transitions",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "transitions",
+       "title": "TRANSITIONS",
+       "repeat": {
+        "prefix": "transition",
+        "label": "TRANSITION",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "role": "art"
+       }
+      },
+      {
+       "id": "phone",
+       "title": "AT PHONE SCALE",
+       "panels": [
+        {
+         "id": "phone",
+         "label": "PHONE READ",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Tiling, texel density and shader notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

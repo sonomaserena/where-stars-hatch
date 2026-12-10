@@ -1,0 +1,213 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "effect-sequence",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Effect sequence",
+ "category": "effects",
+ "coverageKey": "effect",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · EFFECTS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "sequence",
+   "title": "Start, middle and end",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "effect",
+      "default": "EFFECT"
+     },
+     {
+      "kind": "body",
+      "id": "effect-text",
+      "default": "[What triggers it and what it means to the player.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "limits",
+      "default": "LIMITS"
+     },
+     {
+      "kind": "body",
+      "id": "limits-text",
+      "default": "[Footprint, density ceiling and duration. It never blocks play.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "access",
+      "default": "ACCESSIBILITY"
+     },
+     {
+      "kind": "body",
+      "id": "access-text",
+      "default": "[Frozen or reduced-motion equivalent and how it still reads.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "sequence",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "sequence",
+       "title": "SEQUENCE",
+       "note": "Over fixed ground",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "start",
+         "label": "START",
+         "role": "art"
+        },
+        {
+         "id": "middle",
+         "label": "MIDDLE",
+         "role": "art"
+        },
+        {
+         "id": "end",
+         "label": "END",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "frozen",
+       "title": "FROZEN EQUIVALENT",
+       "panels": [
+        {
+         "id": "frozen",
+         "label": "FROZEN",
+         "role": "art",
+         "sublabel": "reduced motion"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "limits",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "limits",
+       "title": "LIMITS",
+       "note": "Proposed until profiled",
+       "panels": [
+        {
+         "id": "footprint",
+         "label": "FOOTPRINT",
+         "role": "diagram"
+        },
+        {
+         "id": "density",
+         "label": "DENSITY CEILING",
+         "role": "diagram"
+        },
+        {
+         "id": "exclusion",
+         "label": "GAMEPLAY EXCLUSION",
+         "role": "diagram"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "look",
+     "weight": 0.85,
+     "sections": [
+      {
+       "id": "details",
+       "title": "PARTICLE DETAILS",
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "COLOUR",
+       "swatches": {
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "columns": 2
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variants",
+   "title": "Variants and notes",
+   "optional": true,
+   "rows": [
+    {
+     "id": "variants",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "variants",
+       "title": "VARIANTS",
+       "repeat": {
+        "prefix": "variant",
+        "label": "VARIANT",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Emitter, timing and phone performance notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

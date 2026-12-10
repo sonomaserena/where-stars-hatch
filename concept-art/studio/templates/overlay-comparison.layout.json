@@ -1,0 +1,196 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "overlay-comparison",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Decor overlays and comparison",
+ "category": "decor",
+ "coverageKey": "decor",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · DECOR",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "overlays",
+   "title": "Matched overlays",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "scene",
+      "default": "SCENE"
+     },
+     {
+      "kind": "body",
+      "id": "scene-text",
+      "default": "[The matched view and what stays constant.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "rules",
+      "default": "LAYER RULES"
+     },
+     {
+      "kind": "body",
+      "id": "rules-text",
+      "default": "[Which overlays combine, which never do and what each adds.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "access",
+      "default": "ACCESSIBILITY"
+     },
+     {
+      "kind": "body",
+      "id": "access-text",
+      "default": "[Static alternative and how lit pieces read without motion.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "overlays",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "overlays",
+       "title": "OVERLAYS",
+       "note": "One matched view",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "base",
+         "label": "BASE",
+         "role": "art"
+        },
+        {
+         "id": "season",
+         "label": "SEASON ONLY",
+         "role": "art"
+        },
+        {
+         "id": "cozy",
+         "label": "COZY ONLY",
+         "role": "art"
+        },
+        {
+         "id": "festive",
+         "label": "FESTIVE ONLY",
+         "role": "art"
+        },
+        {
+         "id": "combined",
+         "label": "COMBINED",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "light",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "light",
+       "title": "LIT & UNLIT",
+       "panels": [
+        {
+         "id": "unlit",
+         "label": "UNLIT",
+         "role": "art"
+        },
+        {
+         "id": "lit",
+         "label": "LIT",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "mounts",
+       "title": "MOUNTS & CLEARANCE",
+       "panels": [
+        {
+         "id": "mount",
+         "label": "MOUNT",
+         "role": "diagram"
+        },
+        {
+         "id": "clearance",
+         "label": "CLEARANCE",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "static",
+       "title": "STATIC",
+       "panels": [
+        {
+         "id": "static",
+         "label": "STATIC ALTERNATIVE",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "items",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "items",
+       "title": "PIECES",
+       "frame": true,
+       "repeat": {
+        "prefix": "item",
+        "label": "PIECE",
+        "default": 5,
+        "min": 1,
+        "max": 8,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "columns": 2
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

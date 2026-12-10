@@ -1,0 +1,221 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "expression-sheet",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Expression sheet",
+ "category": "expressions",
+ "coverageKey": "expression",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · EXPRESSIONS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "expressions",
+   "title": "Fixed neutral and semantic grid",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "character",
+      "default": "CHARACTER"
+     },
+     {
+      "kind": "body",
+      "id": "character-text",
+      "default": "[Approved identity and revision this sheet holds fixed.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "reading",
+      "default": "READING RULES"
+     },
+     {
+      "kind": "body",
+      "id": "reading-text",
+      "default": "[What each expression must say without sound, colour or motion.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "controls",
+      "default": "CONTROLS"
+     },
+     {
+      "kind": "body",
+      "id": "controls-text",
+      "default": "[Stage 04 controls: fixed neutral, one camera, one light, one scale.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "grid-a",
+     "weight": 1.15,
+     "sections": [
+      {
+       "id": "neutral",
+       "title": "NEUTRAL",
+       "panels": [
+        {
+         "id": "neutral",
+         "label": "NEUTRAL",
+         "role": "art",
+         "sublabel": "fixed reference"
+        }
+       ]
+      },
+      {
+       "id": "expressions",
+       "title": "EXPRESSIONS",
+       "note": "Labelled by meaning",
+       "repeat": {
+        "prefix": "expression",
+        "label": "EXPRESSION",
+        "default": 5,
+        "min": 3,
+        "max": 6,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "grid-b",
+     "weight": 1.15,
+     "sections": [
+      {
+       "id": "more",
+       "title": "MORE EXPRESSIONS",
+       "optional": true,
+       "repeat": {
+        "prefix": "more",
+        "label": "EXPRESSION",
+        "default": 6,
+        "min": 1,
+        "max": 7,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "body",
+     "weight": 0.95,
+     "sections": [
+      {
+       "id": "body",
+       "title": "BODY THUMBNAILS",
+       "repeat": {
+        "prefix": "body",
+        "label": "BODY",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "art"
+       }
+      },
+      {
+       "id": "mute",
+       "title": "QUIET READ",
+       "panels": [
+        {
+         "id": "muted",
+         "label": "MUTE READ",
+         "role": "art"
+        },
+        {
+         "id": "reduced",
+         "label": "REDUCED MOTION",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "strip",
+   "title": "Extreme to neutral",
+   "optional": true,
+   "rows": [
+    {
+     "id": "strip",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "strip",
+       "title": "STRIP",
+       "note": "Extreme → neutral",
+       "baseline": true,
+       "repeat": {
+        "prefix": "step",
+        "label": "STEP",
+        "default": 5,
+        "min": 3,
+        "max": 7,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "strip-b",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "strip-b",
+       "title": "SECOND STRIP",
+       "optional": true,
+       "baseline": true,
+       "repeat": {
+        "prefix": "step-b",
+        "label": "STEP",
+        "default": 5,
+        "min": 3,
+        "max": 7,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.45,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Timing, blend and rig notes. Mark proposed values as proposed.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
