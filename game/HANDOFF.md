@@ -2,6 +2,8 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+> **Update, December 10, 2026: the founder approved the Bunny Budling in round 1. They asked to hold the remaining budlings, so don't start the bear (CH-30) or the axolotl (CH-32) until they ask.**
+>
 > **Update, December 10, 2026: the Bunny Budling (D-040), Gate D's first family, round 1 of at most 2, awaiting the founder's yes.** `assets/budlings/budling-bunny.glb`, SHA-256 `a491d874…186cd3`, from Meshy task `01a25d62` (20 credits, balance 825 to 805), built by `assets/budlings/bunny/scripts/build_budling.py` (two builds, identical bytes). Its petal buds are its own felt with their own bones; its lop-ear swing is capped by `bones.earIn`. 0 ear or bud crossings in twelve poses with `assets/budlings/fox/scripts/part_clearance.py`. The founder menu now has a button per budling. Record: `research/budlings/bunny-budling.md`. **Next:** on the founder's yes, the bear from CH-30, then the axolotl from CH-32, one at a time, at most two rounds each.
 >
 > **Update, December 10, 2026: the founder accepted the Fox Budling in game after round 2 (deployed by run 48434153455, commit `009bd16`). Gate D is next.**

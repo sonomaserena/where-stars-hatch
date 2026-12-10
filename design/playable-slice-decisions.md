@@ -414,3 +414,4 @@ December 10, 2026. **Founder direction:** build the remaining budlings one at a 
 - **The lop ears hang beside the body,** fused to the cheeks as on the sheet, and swing from below the cheek. A per-family cap on inward swing (`bones.earIn`), tightened as the head tilts toward that shoulder, keeps each flap out of the shoulder in every tested pose.
 - **New felt and face tools,** usable by every family: a mask that reads which way the felt faces, for the pink inside a cupped ear, and a per-sheet eye scale for CH-28's taller eyes.
 - **The founder menu** offers every budling made so far. Record: [Bunny Budling](../research/budlings/bunny-budling.md).
+- **Accepted December 10, 2026,** in round 1. The founder approved the Bunny Budling and asked to hold the bear and axolotl until they ask for them.

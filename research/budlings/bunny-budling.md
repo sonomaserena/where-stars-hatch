@@ -1,6 +1,6 @@
 # Bunny Budling: built from CH-28 (D-040)
 
-December 10, 2026. Branch `claude/fox-budling-concept-redesign-ak2d1i`, from `35c0f7f` (the founder's acceptance of the Fox Budling). Gate D's first family: the founder asked for the budlings one at a time, the bunny first, each shown beside its sheet and the current stand-in before the next is begun. **Status:** round 1 of at most 2, shown to the founder, awaiting their yes. The bear (CH-30) waits on it.
+December 10, 2026. Branch `claude/fox-budling-concept-redesign-ak2d1i`, from `35c0f7f` (the founder's acceptance of the Fox Budling). Gate D's first family: the founder asked for the budlings one at a time, the bunny first, each shown beside its sheet and the current stand-in before the next is begun. **Status:** accepted. The founder approved the Bunny Budling on December 10, 2026, in round 1 ("cute", "looks good and is approved"). They asked to hold the remaining budlings for now, so the bear (CH-30) and axolotl (CH-32) are not started.
 
 ![CH-28, the live stand-in and the new Bunny Budling](bunny/1-ch28-standin-new.png)
 
@@ -44,4 +44,4 @@ The recipe is the fox's (D-038): a Meshy draft from the family's own Budling she
 
 ## Next
 
-The founder's yes or a round-2 request. On the yes, the bear from CH-30 with the same recipe (about 20 credits).
+None for the bunny. The bear (CH-30) and axolotl (CH-32) wait until the founder asks for them; the recipe and its spend (about 20 credits each) are unchanged.
