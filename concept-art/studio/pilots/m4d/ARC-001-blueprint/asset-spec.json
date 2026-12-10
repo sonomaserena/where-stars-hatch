@@ -1,0 +1,1240 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T17:51:56.561Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "ARC-001",
+    "assetIds": [
+      "ARC-001"
+    ],
+    "assets": [
+      {
+        "id": "ARC-001",
+        "name": "Cottage",
+        "displayName": null,
+        "kind": "type",
+        "category": "architecture",
+        "identityStatus": "reserved",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "ARC-001-blueprint",
+      "code": "ARC-001",
+      "purpose": "blueprint",
+      "approach": "focus",
+      "requirement": "required",
+      "registerStatus": "unverified",
+      "subjects": [
+        "ARC-001"
+      ],
+      "collectionId": null
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+      "version": 6
+    },
+    "code": "ARC-001",
+    "title": "",
+    "category": "architecture",
+    "destination": "3d",
+    "destinationText": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)"
+  },
+  "plan": null,
+  "sheet": {
+    "project": "architecture-documentation-202612101751",
+    "revision": 1,
+    "template": {
+      "id": "architecture-documentation",
+      "revision": 1,
+      "options": {}
+    },
+    "status": "draft",
+    "pages": [
+      "elevations",
+      "construction",
+      "states"
+    ],
+    "files": [
+      "sheets/architecture-documentation-202612101751-elevations@2x.png",
+      "sheets/architecture-documentation-202612101751-elevations.svg",
+      "sheets/architecture-documentation-202612101751-construction@2x.png",
+      "sheets/architecture-documentation-202612101751-construction.svg",
+      "sheets/architecture-documentation-202612101751-states@2x.png",
+      "sheets/architecture-documentation-202612101751-states.svg",
+      "sheets/architecture-documentation-202612101751.pdf"
+    ]
+  },
+  "written": {},
+  "palette": [
+    {
+      "slot": "elevations.materials.swatch-1",
+      "name": "SWATCH 1",
+      "hex": "#B5855E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "elevations.materials.swatch-2",
+      "name": "SWATCH 2",
+      "hex": "#91AA78",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "elevations.materials.swatch-3",
+      "name": "SWATCH 3",
+      "hex": "#E8BD77",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "elevations.materials.swatch-4",
+      "name": "SWATCH 4",
+      "hex": "#F9E3C3",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "elevations.materials.swatch-5",
+      "name": "SWATCH 5",
+      "hex": "#8A6A5E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "elevations.materials.swatch-6",
+      "name": "SWATCH 6",
+      "hex": "#C9AC8C",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [],
+    "negative-space": [],
+    "articulation": [],
+    "material": [],
+    "state": [],
+    "construction": [],
+    "variation": []
+  },
+  "panels": [
+    {
+      "id": "elevations.elevations.front",
+      "page": "elevations",
+      "section": "elevations",
+      "role": "diagram",
+      "required": true,
+      "label": "FRONT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-amber",
+        "path": null,
+        "name": "placeholder diagram amber",
+        "sha256": "38231fd58857790a47c827eaa87dfbbd81fb18dba6072b6603fca714fbbcf4b7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.elevations.side",
+      "page": "elevations",
+      "section": "elevations",
+      "role": "diagram",
+      "required": true,
+      "label": "SIDE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.elevations.rear",
+      "page": "elevations",
+      "section": "elevations",
+      "role": "diagram",
+      "required": true,
+      "label": "REAR",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-rose",
+        "path": null,
+        "name": "placeholder diagram rose",
+        "sha256": "199ed4c03616ee85e1a2752864d1faab99c87ecf83fa25b836a46672c7a1493a",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.elevations.three-quarter",
+      "page": "elevations",
+      "section": "elevations",
+      "role": "art",
+      "required": true,
+      "label": "THREE-QUARTER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.plan.floor-plan",
+      "page": "elevations",
+      "section": "plan",
+      "role": "diagram",
+      "required": true,
+      "label": "FLOOR PLAN",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.section.section",
+      "page": "elevations",
+      "section": "section",
+      "role": "diagram",
+      "required": true,
+      "label": "SECTION",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.section.cutaway",
+      "page": "elevations",
+      "section": "section",
+      "role": "art",
+      "required": true,
+      "label": "CUTAWAY",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.scale.with-resident",
+      "page": "elevations",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WITH A RESIDENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "elevations.scale.comparison",
+      "page": "elevations",
+      "section": "scale",
+      "role": "diagram",
+      "required": true,
+      "label": "SCALE COMPARISON",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-pearl",
+        "path": null,
+        "name": "placeholder diagram pearl",
+        "sha256": "c1e1be3b9a37f52bdf2785bfa7790abbef9ef915b466312732389bb55660a5a5",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.exploded.exploded",
+      "page": "construction",
+      "section": "exploded",
+      "role": "diagram",
+      "required": true,
+      "label": "EXPLODED",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.joins.join-1",
+      "page": "construction",
+      "section": "joins",
+      "role": "detail",
+      "required": true,
+      "label": "JOIN 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.joins.join-2",
+      "page": "construction",
+      "section": "joins",
+      "role": "detail",
+      "required": false,
+      "label": "JOIN 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.joins.join-3",
+      "page": "construction",
+      "section": "joins",
+      "role": "detail",
+      "required": false,
+      "label": "JOIN 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.modules.module-1",
+      "page": "construction",
+      "section": "modules",
+      "role": "art",
+      "required": true,
+      "label": "MODULE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.modules.module-2",
+      "page": "construction",
+      "section": "modules",
+      "role": "art",
+      "required": false,
+      "label": "MODULE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.modules.module-3",
+      "page": "construction",
+      "section": "modules",
+      "role": "art",
+      "required": false,
+      "label": "MODULE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.modules.module-4",
+      "page": "construction",
+      "section": "modules",
+      "role": "art",
+      "required": false,
+      "label": "MODULE 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.openings.door-swing",
+      "page": "construction",
+      "section": "openings",
+      "role": "diagram",
+      "required": true,
+      "label": "DOOR SWING",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.openings.openings",
+      "page": "construction",
+      "section": "openings",
+      "role": "diagram",
+      "required": true,
+      "label": "OPENINGS",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-pearl",
+        "path": null,
+        "name": "placeholder diagram pearl",
+        "sha256": "c1e1be3b9a37f52bdf2785bfa7790abbef9ef915b466312732389bb55660a5a5",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.attachment.attachment",
+      "page": "construction",
+      "section": "attachment",
+      "role": "diagram",
+      "required": true,
+      "label": "ATTACHMENT POINTS",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.attachment.moving",
+      "page": "construction",
+      "section": "attachment",
+      "role": "diagram",
+      "required": true,
+      "label": "MOVING PARTS",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-pearl",
+        "path": null,
+        "name": "placeholder diagram pearl",
+        "sha256": "c1e1be3b9a37f52bdf2785bfa7790abbef9ef915b466312732389bb55660a5a5",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.furniture.placement",
+      "page": "construction",
+      "section": "furniture",
+      "role": "diagram",
+      "required": true,
+      "label": "PLACEMENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.seasons.season-1",
+      "page": "states",
+      "section": "seasons",
+      "role": "art",
+      "required": true,
+      "label": "SEASON 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.seasons.season-2",
+      "page": "states",
+      "section": "seasons",
+      "role": "art",
+      "required": false,
+      "label": "SEASON 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.seasons.season-3",
+      "page": "states",
+      "section": "seasons",
+      "role": "art",
+      "required": false,
+      "label": "SEASON 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.seasons.season-4",
+      "page": "states",
+      "section": "seasons",
+      "role": "art",
+      "required": false,
+      "label": "SEASON 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.states.state-1",
+      "page": "states",
+      "section": "states",
+      "role": "art",
+      "required": true,
+      "label": "STATE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.states.state-2",
+      "page": "states",
+      "section": "states",
+      "role": "art",
+      "required": false,
+      "label": "STATE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.states.state-3",
+      "page": "states",
+      "section": "states",
+      "role": "art",
+      "required": false,
+      "label": "STATE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.settings.setting-1",
+      "page": "states",
+      "section": "settings",
+      "role": "art",
+      "required": true,
+      "label": "SETTING 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.settings.setting-2",
+      "page": "states",
+      "section": "settings",
+      "role": "art",
+      "required": false,
+      "label": "SETTING 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T17:51:58.435Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 0,
+      "placeholder": 31,
+      "draft": 0,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 0,
+      "proposed": 0,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "plan",
+        "text": "No Concept Engine plan linked."
+      },
+      {
+        "code": "placeholder",
+        "text": "FRONT still shows placeholder art.",
+        "slot": "elevations.elevations.front"
+      },
+      {
+        "code": "placeholder",
+        "text": "SIDE still shows placeholder art.",
+        "slot": "elevations.elevations.side"
+      },
+      {
+        "code": "placeholder",
+        "text": "REAR still shows placeholder art.",
+        "slot": "elevations.elevations.rear"
+      },
+      {
+        "code": "placeholder",
+        "text": "THREE-QUARTER still shows placeholder art.",
+        "slot": "elevations.elevations.three-quarter"
+      },
+      {
+        "code": "placeholder",
+        "text": "FLOOR PLAN still shows placeholder art.",
+        "slot": "elevations.plan.floor-plan"
+      },
+      {
+        "code": "placeholder",
+        "text": "SECTION still shows placeholder art.",
+        "slot": "elevations.section.section"
+      },
+      {
+        "code": "placeholder",
+        "text": "CUTAWAY still shows placeholder art.",
+        "slot": "elevations.section.cutaway"
+      },
+      {
+        "code": "placeholder",
+        "text": "WITH A RESIDENT still shows placeholder art.",
+        "slot": "elevations.scale.with-resident"
+      },
+      {
+        "code": "placeholder",
+        "text": "SCALE COMPARISON still shows placeholder art.",
+        "slot": "elevations.scale.comparison"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPLODED still shows placeholder art.",
+        "slot": "construction.exploded.exploded"
+      },
+      {
+        "code": "placeholder",
+        "text": "JOIN 1 still shows placeholder art.",
+        "slot": "construction.joins.join-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "JOIN 2 still shows placeholder art.",
+        "slot": "construction.joins.join-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "JOIN 3 still shows placeholder art.",
+        "slot": "construction.joins.join-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "MODULE 1 still shows placeholder art.",
+        "slot": "construction.modules.module-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "MODULE 2 still shows placeholder art.",
+        "slot": "construction.modules.module-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "MODULE 3 still shows placeholder art.",
+        "slot": "construction.modules.module-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "MODULE 4 still shows placeholder art.",
+        "slot": "construction.modules.module-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "DOOR SWING still shows placeholder art.",
+        "slot": "construction.openings.door-swing"
+      },
+      {
+        "code": "placeholder",
+        "text": "OPENINGS still shows placeholder art.",
+        "slot": "construction.openings.openings"
+      },
+      {
+        "code": "placeholder",
+        "text": "ATTACHMENT POINTS still shows placeholder art.",
+        "slot": "construction.attachment.attachment"
+      },
+      {
+        "code": "placeholder",
+        "text": "MOVING PARTS still shows placeholder art.",
+        "slot": "construction.attachment.moving"
+      },
+      {
+        "code": "placeholder",
+        "text": "PLACEMENT still shows placeholder art.",
+        "slot": "construction.furniture.placement"
+      },
+      {
+        "code": "placeholder",
+        "text": "SEASON 1 still shows placeholder art.",
+        "slot": "states.seasons.season-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "SEASON 2 still shows placeholder art.",
+        "slot": "states.seasons.season-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "SEASON 3 still shows placeholder art.",
+        "slot": "states.seasons.season-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "SEASON 4 still shows placeholder art.",
+        "slot": "states.seasons.season-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 1 still shows placeholder art.",
+        "slot": "states.states.state-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 2 still shows placeholder art.",
+        "slot": "states.states.state-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 3 still shows placeholder art.",
+        "slot": "states.states.state-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "SETTING 1 still shows placeholder art.",
+        "slot": "states.settings.setting-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "SETTING 2 still shows placeholder art.",
+        "slot": "states.settings.setting-2"
+      },
+      {
+        "code": "construction",
+        "text": "No negative-space statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      },
+      {
+        "code": "construction",
+        "text": "No articulation statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "coverage",
+        "text": "ELEVATIONS: 0 of 4 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "PLAN: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SECTION & CUTAWAY: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SHARED SCALE: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "MATERIALS: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "EXPLODED VIEW: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "JOINS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "MODULES: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "OPENINGS: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "ATTACHMENT & MOVING PARTS: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SEASONS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "FUNCTIONAL STATES: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "6 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "7 text fields still show template prompts: elevations.header.title, elevations.footer.status, elevations.sidebar.identity-text, elevations.sidebar.basis-text…."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "proposed",
+    "seed": [
+      "foundry/ARC-001.asset-record.seed.json"
+    ],
+    "template": {
+      "path": "asset-foundry/templates/asset-record.json",
+      "sha256": "f57ad19d4583aac1f9441a42c5f5b9ba2dc3dd53213830e8bcd9bf4c10c73a76"
+    },
+    "responsibility": "Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending."
+  },
+  "implementation": null,
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}

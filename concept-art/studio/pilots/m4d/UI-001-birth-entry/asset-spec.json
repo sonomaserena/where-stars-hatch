@@ -1,0 +1,1048 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T17:52:06.422Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "UI-001",
+    "assetIds": [
+      "UI-001",
+      "CH-03"
+    ],
+    "assets": [
+      {
+        "id": "UI-001",
+        "name": "The Book of Two Stars onboarding",
+        "displayName": null,
+        "kind": "interface",
+        "category": "interface",
+        "identityStatus": "reserved",
+        "parentId": null
+      },
+      {
+        "id": "CH-03",
+        "name": "Button",
+        "displayName": null,
+        "kind": "identity",
+        "category": "people",
+        "identityStatus": "legacy",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "UI-001-birth-entry",
+      "code": "UI-001",
+      "purpose": "birth-entry",
+      "approach": "focus",
+      "requirement": "required",
+      "registerStatus": "unverified",
+      "subjects": [
+        "UI-001",
+        "CH-03"
+      ],
+      "collectionId": null
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+      "version": 6
+    },
+    "code": "UI-001",
+    "title": "",
+    "category": "interface",
+    "destination": "2d",
+    "destinationText": "Two-dimensional implementation: layered art, vectors and responsive layouts. No mesh record"
+  },
+  "plan": null,
+  "sheet": {
+    "project": "interface-states-202612101752",
+    "revision": 1,
+    "template": {
+      "id": "interface-states",
+      "revision": 1,
+      "options": {}
+    },
+    "status": "draft",
+    "pages": [
+      "states",
+      "responsive"
+    ],
+    "files": [
+      "sheets/interface-states-202612101752-states@2x.png",
+      "sheets/interface-states-202612101752-states.svg",
+      "sheets/interface-states-202612101752-responsive@2x.png",
+      "sheets/interface-states-202612101752-responsive.svg",
+      "sheets/interface-states-202612101752.pdf"
+    ]
+  },
+  "written": {},
+  "palette": [
+    {
+      "slot": "states.materials.swatch-1",
+      "name": "SWATCH 1",
+      "hex": "#B5855E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "states.materials.swatch-2",
+      "name": "SWATCH 2",
+      "hex": "#91AA78",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "states.materials.swatch-3",
+      "name": "SWATCH 3",
+      "hex": "#E8BD77",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "states.materials.swatch-4",
+      "name": "SWATCH 4",
+      "hex": "#F9E3C3",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [],
+    "negative-space": [],
+    "articulation": [],
+    "material": [],
+    "state": [],
+    "construction": [],
+    "variation": []
+  },
+  "panels": [
+    {
+      "id": "states.screens.screen-1",
+      "page": "states",
+      "section": "screens",
+      "role": "art",
+      "required": true,
+      "label": "STATE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.screens.screen-2",
+      "page": "states",
+      "section": "screens",
+      "role": "art",
+      "required": true,
+      "label": "STATE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.screens.screen-3",
+      "page": "states",
+      "section": "screens",
+      "role": "art",
+      "required": false,
+      "label": "STATE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.screens.screen-4",
+      "page": "states",
+      "section": "screens",
+      "role": "art",
+      "required": false,
+      "label": "STATE 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.fields.field",
+      "page": "states",
+      "section": "fields",
+      "role": "detail",
+      "required": true,
+      "label": "FIELD",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.fields.focus",
+      "page": "states",
+      "section": "fields",
+      "role": "detail",
+      "required": true,
+      "label": "FOCUS",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.fields.error",
+      "page": "states",
+      "section": "fields",
+      "role": "detail",
+      "required": true,
+      "label": "ERROR",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.fields.search",
+      "page": "states",
+      "section": "fields",
+      "role": "detail",
+      "required": true,
+      "label": "SEARCH",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.edge.edge-1",
+      "page": "states",
+      "section": "edge",
+      "role": "art",
+      "required": true,
+      "label": "EDGE CASE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.edge.edge-2",
+      "page": "states",
+      "section": "edge",
+      "role": "art",
+      "required": false,
+      "label": "EDGE CASE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.edge.edge-3",
+      "page": "states",
+      "section": "edge",
+      "role": "art",
+      "required": false,
+      "label": "EDGE CASE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.artwork.artwork",
+      "page": "states",
+      "section": "artwork",
+      "role": "art",
+      "required": true,
+      "label": "ART LAYER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.icons.icon-1",
+      "page": "states",
+      "section": "icons",
+      "role": "detail",
+      "required": true,
+      "label": "ICON 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-amber",
+        "path": null,
+        "name": "placeholder detail amber",
+        "sha256": "7b5e0dea37ff720790886d1a56a6a76bbc47ebff4f4335b616875b57ca1dd986",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.icons.icon-2",
+      "page": "states",
+      "section": "icons",
+      "role": "detail",
+      "required": false,
+      "label": "ICON 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-rose",
+        "path": null,
+        "name": "placeholder detail rose",
+        "sha256": "481a3a93cd70ec6ce0df2c526b416fdf1c6435da08605f5d441606aa99db4532",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.icons.icon-3",
+      "page": "states",
+      "section": "icons",
+      "role": "detail",
+      "required": false,
+      "label": "ICON 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-amber",
+        "path": null,
+        "name": "placeholder detail amber",
+        "sha256": "7b5e0dea37ff720790886d1a56a6a76bbc47ebff4f4335b616875b57ca1dd986",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "states.icons.icon-4",
+      "page": "states",
+      "section": "icons",
+      "role": "detail",
+      "required": false,
+      "label": "ICON 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-rose",
+        "path": null,
+        "name": "placeholder detail rose",
+        "sha256": "481a3a93cd70ec6ce0df2c526b416fdf1c6435da08605f5d441606aa99db4532",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.devices.phone-portrait",
+      "page": "responsive",
+      "section": "devices",
+      "role": "art",
+      "required": true,
+      "label": "PHONE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.devices.phone-landscape",
+      "page": "responsive",
+      "section": "devices",
+      "role": "art",
+      "required": true,
+      "label": "PHONE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.devices.tablet-portrait",
+      "page": "responsive",
+      "section": "devices",
+      "role": "art",
+      "required": true,
+      "label": "TABLET",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.devices.tablet-landscape",
+      "page": "responsive",
+      "section": "devices",
+      "role": "art",
+      "required": true,
+      "label": "TABLET",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.devices.desktop",
+      "page": "responsive",
+      "section": "devices",
+      "role": "art",
+      "required": true,
+      "label": "DESKTOP",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.consent.consent",
+      "page": "responsive",
+      "section": "consent",
+      "role": "art",
+      "required": true,
+      "label": "CONSENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.consent.sample",
+      "page": "responsive",
+      "section": "consent",
+      "role": "art",
+      "required": true,
+      "label": "SAMPLE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.access.focus-order",
+      "page": "responsive",
+      "section": "access",
+      "role": "diagram",
+      "required": true,
+      "label": "FOCUS ORDER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.access.contrast",
+      "page": "responsive",
+      "section": "access",
+      "role": "diagram",
+      "required": true,
+      "label": "CONTRAST",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-pearl",
+        "path": null,
+        "name": "placeholder diagram pearl",
+        "sha256": "c1e1be3b9a37f52bdf2785bfa7790abbef9ef915b466312732389bb55660a5a5",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "responsive.access.static",
+      "page": "responsive",
+      "section": "access",
+      "role": "art",
+      "required": true,
+      "label": "STATIC EQUIVALENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T17:52:07.720Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 0,
+      "placeholder": 26,
+      "draft": 0,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 0,
+      "proposed": 0,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "plan",
+        "text": "No Concept Engine plan linked."
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 1 still shows placeholder art.",
+        "slot": "states.screens.screen-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 2 still shows placeholder art.",
+        "slot": "states.screens.screen-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 3 still shows placeholder art.",
+        "slot": "states.screens.screen-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 4 still shows placeholder art.",
+        "slot": "states.screens.screen-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "FIELD still shows placeholder art.",
+        "slot": "states.fields.field"
+      },
+      {
+        "code": "placeholder",
+        "text": "FOCUS still shows placeholder art.",
+        "slot": "states.fields.focus"
+      },
+      {
+        "code": "placeholder",
+        "text": "ERROR still shows placeholder art.",
+        "slot": "states.fields.error"
+      },
+      {
+        "code": "placeholder",
+        "text": "SEARCH still shows placeholder art.",
+        "slot": "states.fields.search"
+      },
+      {
+        "code": "placeholder",
+        "text": "EDGE CASE 1 still shows placeholder art.",
+        "slot": "states.edge.edge-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "EDGE CASE 2 still shows placeholder art.",
+        "slot": "states.edge.edge-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "EDGE CASE 3 still shows placeholder art.",
+        "slot": "states.edge.edge-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "ART LAYER still shows placeholder art.",
+        "slot": "states.artwork.artwork"
+      },
+      {
+        "code": "placeholder",
+        "text": "ICON 1 still shows placeholder art.",
+        "slot": "states.icons.icon-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "ICON 2 still shows placeholder art.",
+        "slot": "states.icons.icon-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "ICON 3 still shows placeholder art.",
+        "slot": "states.icons.icon-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "ICON 4 still shows placeholder art.",
+        "slot": "states.icons.icon-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "PHONE still shows placeholder art.",
+        "slot": "responsive.devices.phone-portrait"
+      },
+      {
+        "code": "placeholder",
+        "text": "PHONE still shows placeholder art.",
+        "slot": "responsive.devices.phone-landscape"
+      },
+      {
+        "code": "placeholder",
+        "text": "TABLET still shows placeholder art.",
+        "slot": "responsive.devices.tablet-portrait"
+      },
+      {
+        "code": "placeholder",
+        "text": "TABLET still shows placeholder art.",
+        "slot": "responsive.devices.tablet-landscape"
+      },
+      {
+        "code": "placeholder",
+        "text": "DESKTOP still shows placeholder art.",
+        "slot": "responsive.devices.desktop"
+      },
+      {
+        "code": "placeholder",
+        "text": "CONSENT still shows placeholder art.",
+        "slot": "responsive.consent.consent"
+      },
+      {
+        "code": "placeholder",
+        "text": "SAMPLE still shows placeholder art.",
+        "slot": "responsive.consent.sample"
+      },
+      {
+        "code": "placeholder",
+        "text": "FOCUS ORDER still shows placeholder art.",
+        "slot": "responsive.access.focus-order"
+      },
+      {
+        "code": "placeholder",
+        "text": "CONTRAST still shows placeholder art.",
+        "slot": "responsive.access.contrast"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATIC EQUIVALENT still shows placeholder art.",
+        "slot": "responsive.access.static"
+      }
+    ],
+    "warnings": [
+      {
+        "code": "coverage",
+        "text": "STATES: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "FIELDS: 0 of 4 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "EDGE CASES: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "ARTWORK: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "ICONS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "PALETTE: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "RESPONSIVE: 0 of 5 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "CONSENT & SAMPLE: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "ACCESS: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "4 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "7 text fields still show template prompts: states.header.title, states.footer.status, states.sidebar.screen-text, states.sidebar.data-text…."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "not-applicable",
+    "seed": [],
+    "reason": "No Asset Foundry mesh record and no geometry gates: this is two-dimensional work."
+  },
+  "implementation": "implementation.json",
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}

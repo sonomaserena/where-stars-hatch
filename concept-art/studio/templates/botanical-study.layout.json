@@ -195,8 +195,9 @@
         },
         {
          "id": "dormant",
-         "label": "WINTER OR DORMANT",
-         "role": "art"
+         "label": "WINTER",
+         "role": "art",
+         "sublabel": "or dormant"
         }
        ]
       },

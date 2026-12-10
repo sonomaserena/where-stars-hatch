@@ -1,0 +1,857 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T17:52:03.596Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "BOT-001",
+    "assetIds": [
+      "BOT-001",
+      "BOT-002",
+      "BOT-003"
+    ],
+    "assets": [
+      {
+        "id": "BOT-001",
+        "name": "Flowers",
+        "displayName": null,
+        "kind": "family",
+        "category": "botanical",
+        "identityStatus": "reserved",
+        "parentId": null
+      },
+      {
+        "id": "BOT-002",
+        "name": "Shrubs",
+        "displayName": null,
+        "kind": "family",
+        "category": "botanical",
+        "identityStatus": "reserved",
+        "parentId": null
+      },
+      {
+        "id": "BOT-003",
+        "name": "Ferns",
+        "displayName": null,
+        "kind": "family",
+        "category": "botanical",
+        "identityStatus": "reserved",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "COL-002-overview",
+      "code": "COL-002",
+      "purpose": "overview",
+      "approach": "group",
+      "requirement": "required",
+      "registerStatus": "unverified",
+      "subjects": [
+        "BOT-001",
+        "BOT-002",
+        "BOT-003"
+      ],
+      "collectionId": "COL-BOT-01"
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+      "version": 6
+    },
+    "code": "COL-002",
+    "title": "",
+    "category": "botanical",
+    "destination": "3d",
+    "destinationText": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)"
+  },
+  "plan": null,
+  "sheet": {
+    "project": "collection-lineup-202612101752",
+    "revision": 1,
+    "template": {
+      "id": "collection-lineup",
+      "revision": 1,
+      "options": {}
+    },
+    "status": "draft",
+    "pages": [
+      "lineup",
+      "members"
+    ],
+    "files": [
+      "sheets/collection-lineup-202612101752-lineup@2x.png",
+      "sheets/collection-lineup-202612101752-lineup.svg",
+      "sheets/collection-lineup-202612101752-members@2x.png",
+      "sheets/collection-lineup-202612101752-members.svg",
+      "sheets/collection-lineup-202612101752.pdf"
+    ]
+  },
+  "written": {},
+  "palette": [
+    {
+      "slot": "lineup.materials.swatch-1",
+      "name": "SWATCH 1",
+      "hex": "#B5855E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "lineup.materials.swatch-2",
+      "name": "SWATCH 2",
+      "hex": "#91AA78",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "lineup.materials.swatch-3",
+      "name": "SWATCH 3",
+      "hex": "#E8BD77",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "lineup.materials.swatch-4",
+      "name": "SWATCH 4",
+      "hex": "#F9E3C3",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "lineup.materials.swatch-5",
+      "name": "SWATCH 5",
+      "hex": "#8A6A5E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "lineup.materials.swatch-6",
+      "name": "SWATCH 6",
+      "hex": "#C9AC8C",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [],
+    "negative-space": [],
+    "articulation": [],
+    "material": [],
+    "state": [],
+    "construction": [],
+    "variation": []
+  },
+  "panels": [
+    {
+      "id": "lineup.lineup.member-1",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": true,
+      "label": "MEMBER 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.lineup.member-2",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": true,
+      "label": "MEMBER 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.lineup.member-3",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": false,
+      "label": "MEMBER 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.lineup.member-4",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": false,
+      "label": "MEMBER 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.lineup.member-5",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": false,
+      "label": "MEMBER 5",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.lineup.member-6",
+      "page": "lineup",
+      "section": "lineup",
+      "role": "art",
+      "required": false,
+      "label": "MEMBER 6",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.silhouettes.silhouettes",
+      "page": "lineup",
+      "section": "silhouettes",
+      "role": "diagram",
+      "required": true,
+      "label": "SILHOUETTE LINEUP",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-sage",
+        "path": null,
+        "name": "placeholder diagram sage",
+        "sha256": "6b1379defc29e25574b5b2bfbdbf485092ce36971f84013f3ac24d4a044ef3da",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.distance.distance",
+      "page": "lineup",
+      "section": "distance",
+      "role": "art",
+      "required": true,
+      "label": "PHONE READ",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.scale.with-resident",
+      "page": "lineup",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WITH A RESIDENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.details.detail-1",
+      "page": "lineup",
+      "section": "details",
+      "role": "detail",
+      "required": true,
+      "label": "DETAIL 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.details.detail-2",
+      "page": "lineup",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.details.detail-3",
+      "page": "lineup",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "lineup.details.detail-4",
+      "page": "lineup",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-1",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": true,
+      "label": "MEMBER 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-2",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": false,
+      "label": "MEMBER 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-3",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": false,
+      "label": "MEMBER 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-4",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": false,
+      "label": "MEMBER 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-5",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": false,
+      "label": "MEMBER 5",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "members.members.close-6",
+      "page": "members",
+      "section": "members",
+      "role": "detail",
+      "required": false,
+      "label": "MEMBER 6",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T17:52:04.745Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 0,
+      "placeholder": 19,
+      "draft": 0,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 0,
+      "proposed": 0,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "plan",
+        "text": "No Concept Engine plan linked."
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 1 still shows placeholder art.",
+        "slot": "lineup.lineup.member-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 2 still shows placeholder art.",
+        "slot": "lineup.lineup.member-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 3 still shows placeholder art.",
+        "slot": "lineup.lineup.member-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 4 still shows placeholder art.",
+        "slot": "lineup.lineup.member-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 5 still shows placeholder art.",
+        "slot": "lineup.lineup.member-5"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 6 still shows placeholder art.",
+        "slot": "lineup.lineup.member-6"
+      },
+      {
+        "code": "placeholder",
+        "text": "SILHOUETTE LINEUP still shows placeholder art.",
+        "slot": "lineup.silhouettes.silhouettes"
+      },
+      {
+        "code": "placeholder",
+        "text": "PHONE READ still shows placeholder art.",
+        "slot": "lineup.distance.distance"
+      },
+      {
+        "code": "placeholder",
+        "text": "WITH A RESIDENT still shows placeholder art.",
+        "slot": "lineup.scale.with-resident"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 1 still shows placeholder art.",
+        "slot": "lineup.details.detail-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 2 still shows placeholder art.",
+        "slot": "lineup.details.detail-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 3 still shows placeholder art.",
+        "slot": "lineup.details.detail-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 4 still shows placeholder art.",
+        "slot": "lineup.details.detail-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 1 still shows placeholder art.",
+        "slot": "members.members.close-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 2 still shows placeholder art.",
+        "slot": "members.members.close-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 3 still shows placeholder art.",
+        "slot": "members.members.close-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 4 still shows placeholder art.",
+        "slot": "members.members.close-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 5 still shows placeholder art.",
+        "slot": "members.members.close-5"
+      },
+      {
+        "code": "placeholder",
+        "text": "MEMBER 6 still shows placeholder art.",
+        "slot": "members.members.close-6"
+      },
+      {
+        "code": "construction",
+        "text": "No negative-space statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      },
+      {
+        "code": "construction",
+        "text": "No articulation statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "coverage",
+        "text": "LINEUP: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SILHOUETTES: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "AT GAME DISTANCE: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SCALE: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SHARED DETAILS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SHARED PALETTE: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "CLOSE-UPS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "6 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "7 text fields still show template prompts: lineup.header.title, lineup.footer.status, lineup.sidebar.collection-text, lineup.sidebar.shared-text…."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "proposed",
+    "seed": [
+      "foundry/BOT-001.asset-record.seed.json",
+      "foundry/BOT-002.asset-record.seed.json",
+      "foundry/BOT-003.asset-record.seed.json"
+    ],
+    "template": {
+      "path": "asset-foundry/templates/asset-record.json",
+      "sha256": "f57ad19d4583aac1f9441a42c5f5b9ba2dc3dd53213830e8bcd9bf4c10c73a76"
+    },
+    "responsibility": "Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending."
+  },
+  "implementation": null,
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}

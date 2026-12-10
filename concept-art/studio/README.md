@@ -45,24 +45,24 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | Milestone | Status |
 | --- | --- |
 | M1 compositor | Complete and tested |
-| Template system | Complete for four families; more families wait for production need (D-024) |
+| Template system | Eighteen families covering every coverage category and all 222 register sheet assignments (M4b) |
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
-| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace, M4b template families and M4c library and batch work built; M4d in progress. See [M4](#m4-production-expansion) |
+| M4 expansion | Built and deployed (D-035): Assets workspace, eighteen template families with destination-aware handoff, artwork library and batch work, five workflow pilots with a synthetic baseline. Awaiting the founder's functional test on iPad and iPhone. See [M4](#m4-production-expansion) |
 
 | Module | Where it stands |
 | --- | --- |
-| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; stable identities from the Master Asset Register (verbatim, checksummed copy); the Assets workspace browses identities, sheets, collections, coverage and production state (M4a) |
+| 1. Asset Library | Registered artwork with provenance, recorded status, register citations, usage and duplicate checks; favourites, tags, collections and derived crops on this device (M4c); stable identities from the Master Asset Register (verbatim, checksummed copy); the Assets workspace browses identities, sheets, collections, coverage and production state (M4a) |
 | 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group |
 | 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
-| 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, four template families |
+| 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, eighteen template families, layout presets and shared palettes |
 | 5. Revisions and approval | Per-slot history and restore, named revisions, slot locks, and a dated founder review per panel (draft, approved, needs changes) that reopens when the art changes; no approval is ever automatic |
 | 6. Production Handoff | Readiness review, asset spec JSON, production package ZIP with checksummed manifest and a pending Asset Foundry record, vector PDF |
 
 ## Immediate handoff
 
-Next writer: M3 is accepted. M4 is authorized and in progress; resume from the [continuation record](#continuation-record). Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M3 is accepted. M4 is built and deployed and waits for the founder's functional test; see the [continuation record](#continuation-record). Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -426,8 +426,25 @@ All of these run through one progress dialog. It shows each step as it happens, 
 
 Tests: `test/batch.test.mjs` (Node) covers plate splitting, ordered fills that never overwrite, palettes and locked swatches, preset fit, the all-briefs copy, duplicate and crop checks, status wording and index enrichment. `test/library.test.mjs` runs the whole flow in Chromium at iPhone 13 size on synthetic images: favourite and tags, a 2 × 3 split placed in order and undone in one step, a three-file fill with a non-image that fails and is retried, preset and palette reuse across two sheets, the backup's library items, and two drafts packaged with progress. Both are emulation, not a physical-device test.
 
+### M4d: workflow pilots and baseline
+
+Five real register assignments, one per kind of work, went from asset page to production package on placeholder art: PRP-023 mailbox (physical), ARC-001 blueprint (architecture), CH-01 identity turnaround (character), COL-002 overview (collection) and UI-001 birth entry (interface). Every figure is synthetic, and is labelled so in the [pilot record](pilots/m4d/README.md) and [baseline.json](pilots/m4d/baseline.json). Each took six actions; every sheet correctly reports incomplete with the plan gate in its briefs; four packages carry Foundry seeds and the interface package carries `implementation.json`.
+
+The pilots found nine problems and fixed eight. Asset pages can now open a *Blank sheet for this assignment*, withheld under a hold or an open prerequisite (FUR-002 waits for the cottage blueprint). The Sheet field suggests assignments of the sheet's family. Briefs take their style line from the destination, so an interface is no longer briefed with textile grain and a contact shadow. Four overflowing labels across three new families were fixed. The ninth, a label in the accepted character turnaround that overflows only at maximum counts, is recorded rather than changed. `test/overflow.test.mjs` now renders all eighteen families at default and maximum counts in Chromium.
+
+### M4 test record
+
+- **Automated (Node):** layout, compose, worker, production, register, families and batch logic; all in the deploy workflow.
+- **Simulated device (Chromium emulation):** browser workflow, Assets workspace, library and batch work at iPhone 13 size, every family's text fit, pilots at iPad Pro 11 and phone width. Full suite: `node --test test/*.test.mjs`.
+- **Physical device:** none by an agent. M2b and M3 device acceptance stands; M4 has not been tried on a real iPad or iPhone.
+- **Founder acceptance:** M4 is not yet accepted. The founder checklist in the M4 handoff report covers the test.
+
+**Limitations.** Perceptual duplicate detection is a heuristic on 64-bit hashes of whole sheets. A library organisation lives on one device until restored from a backup elsewhere. Packages run to 9–15 MB because each page is rendered at 2×. The pilot baseline has no human timing yet.
+
+**Deferred.** Register editing through a reviewable change-set: nothing in M4 needed it, so the register stays read-only in the Studio. Real-art pilot timing. The character turnaround's maximum-count label. Everything under the Where Wonder Sleeps hold.
+
 ### Continuation record
 
-- Last completed checkpoint: M4c. Revision: the commit that adds the M4c section on main.
-- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs`, `test/assets.test.mjs`, `test/families.test.mjs`, `test/batch.test.mjs` and `test/library.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
-- Next: M4d. Five pilots (an ordinary physical asset, an architectural or modular asset, a character or creature, a collection or system study, a 2D graphic or interface) with baseline measurements labelled synthetic or real; then the closing documentation, deployment and live checks.
+- Last completed checkpoint: M4d, which completes M4. Revision: the commit that adds the M4d section on main.
+- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/overflow.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`; pilots with `node tools/run-m4d-pilots.mjs`.
+- Next: the founder's functional test of M4 on iPad and iPhone. Then, by founder direction, either a real-art pilot to replace the synthetic baseline's open fields or the next assignment. The Where Wonder Sleeps hold stands.

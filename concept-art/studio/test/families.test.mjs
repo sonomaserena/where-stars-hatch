@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { CATALOG, CATEGORY_LAYOUTS, layoutForAssignment, resolveTemplate } from '../src/catalog.js';
 import { newProject } from '../src/model.js';
-import { readinessReview, assetSpec, foundrySeeds, implementationPlan, packageReadme, sheetDestination } from '../src/production.js';
+import { readinessReview, assetSpec, foundrySeeds, implementationPlan, packageReadme, sheetDestination, panelBrief } from '../src/production.js';
 import { buildLibrary } from '../tools/build-library.mjs';
 import { buildProduction } from '../tools/build-production.mjs';
 
@@ -96,4 +96,19 @@ test('architecture documentation keeps measurement basis visible and claims no C
   assert.match(basis.default, /None of this is CAD/);
   for (const id of ['elevations.elevations.front', 'elevations.plan.floor-plan', 'elevations.section.section', 'construction.exploded.exploded', 'construction.openings.door-swing'])
     assert.equal(t.slots.find((s) => s.id === id)?.role, 'diagram', id);
+});
+
+test('briefs follow the destination: a screen is not briefed like a mesh, and 3D wording is unchanged', async () => {
+  const brief = async (id) => { const { template, project } = await sheetFor(id); return panelBrief(template, project, template.slots.filter((x) => x.kind === 'image').slice(0, 2).map((x) => x.id), { register: library.register }); };
+  const ui = await brief('UI-001-birth-entry');
+  assert.match(ui, /flat and layered/);
+  assert.match(ui, /interface sets them live/);
+  assert.doesNotMatch(ui, /soft contact shadow|ground line/);
+  assert.match(await brief('LGT-001-phase-comparison'), /One fixed camera/);
+  assert.match(await brief('COL-008-overview'), /evenly lit surface sample/);
+  assert.match(await brief('CH-01-expressions'), /only the expression changes/);
+  const arc = await brief('ARC-001-blueprint');
+  assert.match(arc, /Retain approved proportions, textile grain, rounded silhouettes and quiet local light\. Parchment-neutral background, soft contact shadow/);
+  assert.match(arc, /one ground line and one light/);
+  assert.match(arc, /NOT FOR GENERATION YET/, 'no plan, so the gate stays');
 });

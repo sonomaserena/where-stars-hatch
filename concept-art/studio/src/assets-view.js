@@ -274,6 +274,7 @@ export function createAssetsView(ctx) {
       <div class="row">
         <button data-plan-prompt="${esc(s.id)}" ${s.hold ? 'title="Held: shows the hold instead"' : ''}>Start concept plan</button>
         ${approved && !s.hold && layout ? `<button data-new-for-plan="${esc(s.plan.id)}">New Studio sheet from ${esc(s.plan.id)}</button>` : ''}
+        ${!approved && !s.hold && !s.blockedBy.length && layout ? `<button class="ghost" data-new-for-assignment="${esc(s.id)}" title="Layout exploration only: briefs stay gated until an approved plan is linked">Blank sheet for this assignment</button>` : ''}
       </div>
       ${ui.prompt?.id === s.id ? promptBox(ui.prompt) : ''}
     </details>`;
@@ -331,6 +332,7 @@ export function createAssetsView(ctx) {
         else if (t.dataset.openPlan) ctx.openPlan(t.dataset.openPlan);
         else if (t.dataset.art) ctx.openArtwork(t.dataset.art);
         else if (t.dataset.newForPlan) await ctx.newSheetForPlan(t.dataset.newForPlan);
+        else if (t.dataset.newForAssignment) await ctx.newSheetForAssignment(t.dataset.newForAssignment);
       } catch (err) { ctx.toast(err.message); }
     });
     let qTimer;

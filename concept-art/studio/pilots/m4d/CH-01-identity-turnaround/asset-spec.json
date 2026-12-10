@@ -1,0 +1,961 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T17:52:00.560Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "CH-01",
+    "assetIds": [
+      "CH-01"
+    ],
+    "assets": [
+      {
+        "id": "CH-01",
+        "name": "The Angler",
+        "displayName": null,
+        "kind": "identity",
+        "category": "people",
+        "identityStatus": "legacy",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "CH-01-identity-turnaround",
+      "code": "CH-01",
+      "purpose": "identity-turnaround",
+      "approach": "focus",
+      "requirement": "required",
+      "registerStatus": "reference-registered",
+      "subjects": [
+        "CH-01"
+      ],
+      "collectionId": null
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+      "version": 6
+    },
+    "code": "CH-01",
+    "title": "",
+    "category": "people",
+    "destination": "3d",
+    "destinationText": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)"
+  },
+  "plan": null,
+  "sheet": {
+    "project": "character-turnaround-202612101752",
+    "revision": 1,
+    "template": {
+      "id": "character-turnaround",
+      "revision": 1,
+      "options": {}
+    },
+    "status": "draft",
+    "pages": [
+      "identity",
+      "growth"
+    ],
+    "files": [
+      "sheets/character-turnaround-202612101752-identity@2x.png",
+      "sheets/character-turnaround-202612101752-identity.svg",
+      "sheets/character-turnaround-202612101752-growth@2x.png",
+      "sheets/character-turnaround-202612101752-growth.svg",
+      "sheets/character-turnaround-202612101752.pdf"
+    ]
+  },
+  "written": {},
+  "palette": [
+    {
+      "slot": "identity.materials.swatch-1",
+      "name": "SWATCH 1",
+      "hex": "#B5855E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "identity.materials.swatch-2",
+      "name": "SWATCH 2",
+      "hex": "#91AA78",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "identity.materials.swatch-3",
+      "name": "SWATCH 3",
+      "hex": "#E8BD77",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "identity.materials.swatch-4",
+      "name": "SWATCH 4",
+      "hex": "#F9E3C3",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "identity.materials.swatch-5",
+      "name": "SWATCH 5",
+      "hex": "#8A6A5E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "identity.materials.swatch-6",
+      "name": "SWATCH 6",
+      "hex": "#C9AC8C",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [],
+    "negative-space": [],
+    "articulation": [],
+    "material": [],
+    "state": [],
+    "construction": [],
+    "variation": []
+  },
+  "panels": [
+    {
+      "id": "identity.turnaround.front",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "FRONT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-amber",
+        "path": null,
+        "name": "placeholder figure amber",
+        "sha256": "30a808bce5bb96794b3f49656be8b1d115e7dbda96c048c4fb1b100ce83bd4b1",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.turnaround.three-quarter",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "THREE-QUARTER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-sage",
+        "path": null,
+        "name": "placeholder figure sage",
+        "sha256": "f2aaf27fe5a589ae97dfd22e06452b33f2e07ffb84a9ced3d06b93176960a74b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.turnaround.side",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "SIDE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-rose",
+        "path": null,
+        "name": "placeholder figure rose",
+        "sha256": "a625bf36a69d097011dc6ec3db723edd57f2932e4dd96a3cea6bde0fb2347ce4",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.turnaround.back",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "BACK",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-pearl",
+        "path": null,
+        "name": "placeholder figure pearl",
+        "sha256": "a6ed4aae0524768d3dfdf48b1867cd6aec5c4172820f3600cd845aa1c18cc62e",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.scale.lineup",
+      "page": "identity",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WITH THE PLAYER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-sage",
+        "path": null,
+        "name": "placeholder figure sage",
+        "sha256": "f2aaf27fe5a589ae97dfd22e06452b33f2e07ffb84a9ced3d06b93176960a74b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.clearance.open-front",
+      "page": "identity",
+      "section": "clearance",
+      "role": "diagram",
+      "required": true,
+      "label": "OPEN · FRONT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-amber",
+        "path": null,
+        "name": "placeholder diagram amber",
+        "sha256": "38231fd58857790a47c827eaa87dfbbd81fb18dba6072b6603fca714fbbcf4b7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.clearance.open-side",
+      "page": "identity",
+      "section": "clearance",
+      "role": "diagram",
+      "required": true,
+      "label": "OPEN · SIDE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-rose",
+        "path": null,
+        "name": "placeholder diagram rose",
+        "sha256": "199ed4c03616ee85e1a2752864d1faab99c87ecf83fa25b836a46672c7a1493a",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.clearance.clothing",
+      "page": "identity",
+      "section": "clearance",
+      "role": "diagram",
+      "required": true,
+      "label": "CLOTHING CLEARANCE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-amber",
+        "path": null,
+        "name": "placeholder diagram amber",
+        "sha256": "38231fd58857790a47c827eaa87dfbbd81fb18dba6072b6603fca714fbbcf4b7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.details.detail-1",
+      "page": "identity",
+      "section": "details",
+      "role": "detail",
+      "required": true,
+      "label": "DETAIL 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.details.detail-2",
+      "page": "identity",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.details.detail-3",
+      "page": "identity",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.gesture.gesture-1",
+      "page": "identity",
+      "section": "gesture",
+      "role": "art",
+      "required": true,
+      "label": "GESTURE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-sage",
+        "path": null,
+        "name": "placeholder figure sage",
+        "sha256": "f2aaf27fe5a589ae97dfd22e06452b33f2e07ffb84a9ced3d06b93176960a74b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.gesture.gesture-2",
+      "page": "identity",
+      "section": "gesture",
+      "role": "art",
+      "required": true,
+      "label": "GESTURE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-pearl",
+        "path": null,
+        "name": "placeholder figure pearl",
+        "sha256": "a6ed4aae0524768d3dfdf48b1867cd6aec5c4172820f3600cd845aa1c18cc62e",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "identity.gesture.gesture-3",
+      "page": "identity",
+      "section": "gesture",
+      "role": "art",
+      "required": true,
+      "label": "GESTURE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-sage",
+        "path": null,
+        "name": "placeholder figure sage",
+        "sha256": "f2aaf27fe5a589ae97dfd22e06452b33f2e07ffb84a9ced3d06b93176960a74b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.growth.hatchling",
+      "page": "growth",
+      "section": "growth",
+      "role": "art",
+      "required": true,
+      "label": "HATCHLING",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-amber",
+        "path": null,
+        "name": "placeholder figure amber",
+        "sha256": "30a808bce5bb96794b3f49656be8b1d115e7dbda96c048c4fb1b100ce83bd4b1",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.growth.budling",
+      "page": "growth",
+      "section": "growth",
+      "role": "art",
+      "required": true,
+      "label": "BUDLING",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-rose",
+        "path": null,
+        "name": "placeholder figure rose",
+        "sha256": "a625bf36a69d097011dc6ec3db723edd57f2932e4dd96a3cea6bde0fb2347ce4",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.growth.bloom",
+      "page": "growth",
+      "section": "growth",
+      "role": "art",
+      "required": true,
+      "label": "BLOOM",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-figure-amber",
+        "path": null,
+        "name": "placeholder figure amber",
+        "sha256": "30a808bce5bb96794b3f49656be8b1d115e7dbda96c048c4fb1b100ce83bd4b1",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-1",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": true,
+      "label": "EXPRESSION 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-amber",
+        "path": null,
+        "name": "placeholder detail amber",
+        "sha256": "7b5e0dea37ff720790886d1a56a6a76bbc47ebff4f4335b616875b57ca1dd986",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-2",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": false,
+      "label": "EXPRESSION 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-rose",
+        "path": null,
+        "name": "placeholder detail rose",
+        "sha256": "481a3a93cd70ec6ce0df2c526b416fdf1c6435da08605f5d441606aa99db4532",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-3",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": false,
+      "label": "EXPRESSION 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-amber",
+        "path": null,
+        "name": "placeholder detail amber",
+        "sha256": "7b5e0dea37ff720790886d1a56a6a76bbc47ebff4f4335b616875b57ca1dd986",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-4",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": false,
+      "label": "EXPRESSION 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-rose",
+        "path": null,
+        "name": "placeholder detail rose",
+        "sha256": "481a3a93cd70ec6ce0df2c526b416fdf1c6435da08605f5d441606aa99db4532",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-5",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": false,
+      "label": "EXPRESSION 5",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-amber",
+        "path": null,
+        "name": "placeholder detail amber",
+        "sha256": "7b5e0dea37ff720790886d1a56a6a76bbc47ebff4f4335b616875b57ca1dd986",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "growth.expressions.expression-6",
+      "page": "growth",
+      "section": "expressions",
+      "role": "detail",
+      "required": false,
+      "label": "EXPRESSION 6",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-rose",
+        "path": null,
+        "name": "placeholder detail rose",
+        "sha256": "481a3a93cd70ec6ce0df2c526b416fdf1c6435da08605f5d441606aa99db4532",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T17:52:01.931Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 0,
+      "placeholder": 23,
+      "draft": 0,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 0,
+      "proposed": 0,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "plan",
+        "text": "No Concept Engine plan linked."
+      },
+      {
+        "code": "placeholder",
+        "text": "FRONT still shows placeholder art.",
+        "slot": "identity.turnaround.front"
+      },
+      {
+        "code": "placeholder",
+        "text": "THREE-QUARTER still shows placeholder art.",
+        "slot": "identity.turnaround.three-quarter"
+      },
+      {
+        "code": "placeholder",
+        "text": "SIDE still shows placeholder art.",
+        "slot": "identity.turnaround.side"
+      },
+      {
+        "code": "placeholder",
+        "text": "BACK still shows placeholder art.",
+        "slot": "identity.turnaround.back"
+      },
+      {
+        "code": "placeholder",
+        "text": "WITH THE PLAYER still shows placeholder art.",
+        "slot": "identity.scale.lineup"
+      },
+      {
+        "code": "placeholder",
+        "text": "OPEN · FRONT still shows placeholder art.",
+        "slot": "identity.clearance.open-front"
+      },
+      {
+        "code": "placeholder",
+        "text": "OPEN · SIDE still shows placeholder art.",
+        "slot": "identity.clearance.open-side"
+      },
+      {
+        "code": "placeholder",
+        "text": "CLOTHING CLEARANCE still shows placeholder art.",
+        "slot": "identity.clearance.clothing"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 1 still shows placeholder art.",
+        "slot": "identity.details.detail-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 2 still shows placeholder art.",
+        "slot": "identity.details.detail-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 3 still shows placeholder art.",
+        "slot": "identity.details.detail-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "GESTURE 1 still shows placeholder art.",
+        "slot": "identity.gesture.gesture-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "GESTURE 2 still shows placeholder art.",
+        "slot": "identity.gesture.gesture-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "GESTURE 3 still shows placeholder art.",
+        "slot": "identity.gesture.gesture-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "HATCHLING still shows placeholder art.",
+        "slot": "growth.growth.hatchling"
+      },
+      {
+        "code": "placeholder",
+        "text": "BUDLING still shows placeholder art.",
+        "slot": "growth.growth.budling"
+      },
+      {
+        "code": "placeholder",
+        "text": "BLOOM still shows placeholder art.",
+        "slot": "growth.growth.bloom"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 1 still shows placeholder art.",
+        "slot": "growth.expressions.expression-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 2 still shows placeholder art.",
+        "slot": "growth.expressions.expression-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 3 still shows placeholder art.",
+        "slot": "growth.expressions.expression-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 4 still shows placeholder art.",
+        "slot": "growth.expressions.expression-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 5 still shows placeholder art.",
+        "slot": "growth.expressions.expression-5"
+      },
+      {
+        "code": "placeholder",
+        "text": "EXPRESSION 6 still shows placeholder art.",
+        "slot": "growth.expressions.expression-6"
+      },
+      {
+        "code": "construction",
+        "text": "No negative-space statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      },
+      {
+        "code": "construction",
+        "text": "No articulation statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "coverage",
+        "text": "TURNAROUND: 0 of 4 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SCALE: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "OPEN POSE & CLEARANCE: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "FACE & DETAILS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "GESTURE AT WANDER DISTANCE: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "MATERIALS: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "EXPRESSIONS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "6 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "8 text fields still show template prompts: identity.header.title, identity.footer.status, identity.sidebar.identity-text, identity.sidebar.silhouette-text…."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "proposed",
+    "seed": [
+      "foundry/CH-01.asset-record.seed.json"
+    ],
+    "template": {
+      "path": "asset-foundry/templates/asset-record.json",
+      "sha256": "f57ad19d4583aac1f9441a42c5f5b9ba2dc3dd53213830e8bcd9bf4c10c73a76"
+    },
+    "responsibility": "Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending."
+  },
+  "implementation": null,
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}

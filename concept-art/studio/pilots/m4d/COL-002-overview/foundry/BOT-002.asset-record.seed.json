@@ -1,0 +1,65 @@
+{
+  "assetId": "BOT-002",
+  "sourceRevision": "Studio sheet collection-lineup-202612101752 r1 (package COL-002-package-2026-12-10); assignment COL-002-overview; plan none",
+  "route": "REPLACE: blender / hybrid / other",
+  "intent": {
+    "requiredGaps": [],
+    "allowedConnections": [],
+    "movingParts": [],
+    "rangeOfMotion": [],
+    "targetCamera": "",
+    "budgetBasis": "Not set by the concept sheet. Measure on representative game and phone before fixing budgets."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": null,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "Studio sheet collection-lineup-202612101752 r1 (package COL-002-package-2026-12-10); assignment COL-002-overview; plan none",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

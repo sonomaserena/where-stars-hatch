@@ -1,0 +1,309 @@
+{
+  "format": "wsh-studio-implementation",
+  "version": 1,
+  "category": "interface",
+  "destination": "2d",
+  "destinationText": "Two-dimensional implementation: layered art, vectors and responsive layouts. No mesh record",
+  "owner": "Game interface and branding implementation",
+  "deliver": [
+    "Each layer or element as its own transparent PNG at 1×, 2× and 3×, named and ordered back to front.",
+    "Editable vector source (SVG) for type, icons and ornaments where the artwork is vector.",
+    "Responsive variants with safe areas marked; a static equivalent for any motion.",
+    "Contrast and focus checked on phone and tablet before integration."
+  ],
+  "never": "No Asset Foundry mesh record and no geometry gates: this is two-dimensional work.",
+  "layerOrder": null,
+  "sections": [
+    {
+      "page": "states",
+      "section": "screens",
+      "title": "STATES",
+      "panels": [
+        {
+          "id": "states.screens.screen-1",
+          "label": "STATE 1",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "states.screens.screen-2",
+          "label": "STATE 2",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "states.screens.screen-3",
+          "label": "STATE 3",
+          "role": "art",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "states.screens.screen-4",
+          "label": "STATE 4",
+          "role": "art",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    },
+    {
+      "page": "states",
+      "section": "fields",
+      "title": "FIELDS",
+      "panels": [
+        {
+          "id": "states.fields.field",
+          "label": "FIELD",
+          "role": "detail",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.fields.focus",
+          "label": "FOCUS",
+          "role": "detail",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.fields.error",
+          "label": "ERROR",
+          "role": "detail",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.fields.search",
+          "label": "SEARCH",
+          "role": "detail",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        }
+      ]
+    },
+    {
+      "page": "states",
+      "section": "edge",
+      "title": "EDGE CASES",
+      "panels": [
+        {
+          "id": "states.edge.edge-1",
+          "label": "EDGE CASE 1",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "states.edge.edge-2",
+          "label": "EDGE CASE 2",
+          "role": "art",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "states.edge.edge-3",
+          "label": "EDGE CASE 3",
+          "role": "art",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    },
+    {
+      "page": "states",
+      "section": "artwork",
+      "title": "ARTWORK",
+      "panels": [
+        {
+          "id": "states.artwork.artwork",
+          "label": "ART LAYER",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    },
+    {
+      "page": "states",
+      "section": "icons",
+      "title": "ICONS",
+      "panels": [
+        {
+          "id": "states.icons.icon-1",
+          "label": "ICON 1",
+          "role": "detail",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.icons.icon-2",
+          "label": "ICON 2",
+          "role": "detail",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.icons.icon-3",
+          "label": "ICON 3",
+          "role": "detail",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        },
+        {
+          "id": "states.icons.icon-4",
+          "label": "ICON 4",
+          "role": "detail",
+          "required": false,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: SVG or transparent PNG"
+        }
+      ]
+    },
+    {
+      "page": "responsive",
+      "section": "devices",
+      "title": "RESPONSIVE",
+      "panels": [
+        {
+          "id": "responsive.devices.phone-portrait",
+          "label": "PHONE",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "responsive.devices.phone-landscape",
+          "label": "PHONE",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "responsive.devices.tablet-portrait",
+          "label": "TABLET",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "responsive.devices.tablet-landscape",
+          "label": "TABLET",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "responsive.devices.desktop",
+          "label": "DESKTOP",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    },
+    {
+      "page": "responsive",
+      "section": "consent",
+      "title": "CONSENT & SAMPLE",
+      "panels": [
+        {
+          "id": "responsive.consent.consent",
+          "label": "CONSENT",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        },
+        {
+          "id": "responsive.consent.sample",
+          "label": "SAMPLE",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    },
+    {
+      "page": "responsive",
+      "section": "access",
+      "title": "ACCESS",
+      "panels": [
+        {
+          "id": "responsive.access.focus-order",
+          "label": "FOCUS ORDER",
+          "role": "diagram",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "reference only, not shipped"
+        },
+        {
+          "id": "responsive.access.contrast",
+          "label": "CONTRAST",
+          "role": "diagram",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "reference only, not shipped"
+        },
+        {
+          "id": "responsive.access.static",
+          "label": "STATIC EQUIVALENT",
+          "role": "art",
+          "required": true,
+          "status": "placeholder",
+          "file": null,
+          "use": "deliverable: transparent PNG at 1×, 2× and 3×; SVG if vector"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending."
+}

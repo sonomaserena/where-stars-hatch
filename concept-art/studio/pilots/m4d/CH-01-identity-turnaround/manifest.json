@@ -1,0 +1,111 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "CH-01-package-2026-12-10",
+  "generatedAt": "2026-12-10T17:52:00.560Z",
+  "project": "character-turnaround-202612101752",
+  "assetIds": [
+    "CH-01"
+  ],
+  "sheetAssignment": "CH-01-identity-turnaround",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/character-turnaround-202612101752-identity@2x.png",
+      "bytes": 4789967,
+      "sha256": "767593d187472d36179b05c6dbd42404d40bb04734e94ea4f5f2848879b9fd6b",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page identity, PNG at 2×"
+    },
+    {
+      "path": "sheets/character-turnaround-202612101752-identity.svg",
+      "bytes": 183136,
+      "sha256": "491c66ac083059a738f407a8cbc50ae0935a00cfae826f4ae3e5c8d86e230562",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page identity, self-contained SVG"
+    },
+    {
+      "path": "sheets/character-turnaround-202612101752-growth@2x.png",
+      "bytes": 4306135,
+      "sha256": "2f944949061d9b4c16fdcf64243eba76e81ea71b99714bf5d8f13916c4f05f8c",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page growth, PNG at 2×"
+    },
+    {
+      "path": "sheets/character-turnaround-202612101752-growth.svg",
+      "bytes": 158678,
+      "sha256": "ed4ffd8e801478278f7d7c99f93c1d809f617bbc3e08f8888ed679e36993c5f0",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page growth, self-contained SVG"
+    },
+    {
+      "path": "sheets/character-turnaround-202612101752.pdf",
+      "bytes": 731420,
+      "sha256": "06d7ed5a240c90fbb74b7583718a6a2680a6801fe0449f1ed1f78f8fd9956cc5",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 2 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 2777,
+      "sha256": "a441ef591a35bf38c4b2b43812c13d4f10ba37551859504e5fdc8238ffa4aa68",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "foundry/CH-01.asset-record.seed.json",
+      "bytes": 1592,
+      "sha256": "4b2ca17ca53366859e355d1f1e4a161044cbe517256342f9c7e98f985ab88ca5",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for CH-01, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 26790,
+      "sha256": "a75cc9fe5d126b01ecd271f54aaaf865a1f6280c085ba7dd72384001c6e1e22c",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 5378,
+      "sha256": "58f81e4f52b84f8ab4bffe1b73e99b005a2b0de6d132d681b2e49eb60cd09e01",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 1113,
+      "sha256": "0e6ea08e0105634793b2658b82cd2b69337767a61d5d9c84fd332913e92aa358",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/character-turnaround-202612101752.wsh-studio.json",
+      "bytes": 24250,
+      "sha256": "286fa30ac8458fb3dbdbb9ff9327975734ef2285bb1aa1604fcd9c1c73075d89",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 146,
+      "sha256": "852fae42e2470dfb746c3768da36f56169785ffc131fefdf8e09bf923bad16bc",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

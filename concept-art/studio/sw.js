@@ -1,7 +1,7 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
 // index and the artwork you have opened can reopen offline. The shell is cached on install.
-const CACHE = 'wsh-studio-v6';
+const CACHE = 'wsh-studio-v7';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',

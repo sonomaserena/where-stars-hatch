@@ -1,0 +1,111 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "PRP-023-package-2026-12-10",
+  "generatedAt": "2026-12-10T17:51:53.428Z",
+  "project": "object-turnaround-202612101751",
+  "assetIds": [
+    "PRP-023"
+  ],
+  "sheetAssignment": "PRP-023-mailbox-function",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/object-turnaround-202612101751-object@2x.png",
+      "bytes": 4810347,
+      "sha256": "c483c0baedc6d62a2a1d28d6fb4912233ac2bfa389d63eadc3ef6fb2f73e58fc",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page object, PNG at 2×"
+    },
+    {
+      "path": "sheets/object-turnaround-202612101751-object.svg",
+      "bytes": 179691,
+      "sha256": "6fbf998e7dbc63a2293a6623442243a0164c07c39294166b1f2a673dd6be3ea8",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page object, self-contained SVG"
+    },
+    {
+      "path": "sheets/object-turnaround-202612101751-variations@2x.png",
+      "bytes": 4109903,
+      "sha256": "e3539e0cdf11076110ca2d7f0792653902fb616fb6016aa1406e5c940b535472",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page variations, PNG at 2×"
+    },
+    {
+      "path": "sheets/object-turnaround-202612101751-variations.svg",
+      "bytes": 148584,
+      "sha256": "4e37972965f9bed7d9779c0a4779ded2ed5dceafa47aae9dad8b2b623053a726",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page variations, self-contained SVG"
+    },
+    {
+      "path": "sheets/object-turnaround-202612101751.pdf",
+      "bytes": 561202,
+      "sha256": "cc27d053d715aa3a9964591d3c1063a381d6340c6978e119781e6404f01e03f8",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 2 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 2223,
+      "sha256": "1bebb033ee366e6cf6c5384ec178e8792cd426ddaf49119426ca64cb12cd39a3",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "foundry/PRP-023.asset-record.seed.json",
+      "bytes": 1590,
+      "sha256": "254f439bdb59ca3dc1736246098cdd5d6f9671eab75a3e0729ac3eae562335a4",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for PRP-023, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 24028,
+      "sha256": "e793100a85b569a8278f4921f3c34fd32b1aa7a33202aa1c6c369d4355edac86",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 4830,
+      "sha256": "cbb3e462ba5d8ca571aef0fdbb2ced37224425f095b18fa3c78c89a72ce4921c",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 1101,
+      "sha256": "d66625f4b29ece91e7c88f9c7ef71d69fb143c964f182b27894d84f1e769b77f",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/object-turnaround-202612101751.wsh-studio.json",
+      "bytes": 20363,
+      "sha256": "933c585358697c11a255b4496c352925f1eb7139fe3bad5fea6a9338b956dd0e",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 143,
+      "sha256": "967a12ea6f2cb57473a7a72aed1a943e2afa5cf2883b3add92e0890135c12fe6",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

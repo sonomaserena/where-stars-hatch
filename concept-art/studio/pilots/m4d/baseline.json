@@ -1,0 +1,624 @@
+{
+  "format": "wsh-studio-pilot-baseline",
+  "version": 1,
+  "milestone": "M4d",
+  "ranAt": "2026-12-10T17:52:08.950Z",
+  "basis": "synthetic",
+  "basisText": "Automated Chromium runs (iPad Pro 11 emulation, phone width for layout) on real register assignments with the Studio's PLACEHOLDER art. No concept art generated, imported or approved; no plan written. Times are automation time on a cloud container, not a person's working time. Counts are read from the records the Studio produced. Founder timing on a real sheet: not measured.",
+  "register": {
+    "path": "design/asset-register.json",
+    "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+    "version": 6,
+    "approvedDate": "2026-12-10"
+  },
+  "problems": [],
+  "pilots": [
+    {
+      "kind": "Ordinary physical asset",
+      "assignment": "PRP-023-mailbox-function",
+      "record": {
+        "assets": [
+          "PRP-023"
+        ],
+        "category": "prop",
+        "approach": "focus",
+        "requirement": "required",
+        "registerStatus": "unverified",
+        "stage": "not-started",
+        "destination": "3d",
+        "next": "Prepare plan PRP-023-mailbox-function-r01, saved to main before it is shown for approval.",
+        "hold": null,
+        "template": "Prop, furniture or natural object (default family for prop)"
+      },
+      "sheet": {
+        "family": "object-turnaround@1",
+        "pages": 2,
+        "slots": {
+          "text": 60,
+          "image": 20,
+          "swatch": 6
+        }
+      },
+      "planningAssignment": {
+        "characters": 2723,
+        "lines": 41,
+        "namesFamily": true,
+        "saysNotAPlan": true
+      },
+      "briefs": {
+        "characters": 6305,
+        "sections": 6,
+        "styleLine": "Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.",
+        "planGate": true
+      },
+      "readiness": {
+        "state": "incomplete",
+        "counts": {
+          "missing": 0,
+          "placeholder": 20,
+          "draft": 0,
+          "approved": 0,
+          "needsChanges": 0,
+          "empty": 0,
+          "hidden": 0,
+          "requirements": 0,
+          "proposed": 0,
+          "verified": 0
+        },
+        "blockers": [
+          "plan",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "construction",
+          "construction"
+        ],
+        "warnings": [
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "unverified",
+          "text"
+        ]
+      },
+      "package": {
+        "files": 14,
+        "bytes": 9657124,
+        "implementationJson": false,
+        "foundrySeed": true,
+        "assetSpec": true
+      },
+      "scriptedActions": [
+        "open the assignment on its asset page",
+        "Start concept plan",
+        "Blank sheet for this assignment",
+        "Sheet tool: fill empty panels with placeholder art",
+        "Handoff tool: copy every panel still without art",
+        "Export: production package"
+      ],
+      "automationMs": {
+        "openStudio": 139,
+        "findAssignment": 23,
+        "planningAssignment": 62,
+        "newSheet": 96,
+        "placeholders": 51,
+        "briefs": 283,
+        "readiness": 3,
+        "package": 2035
+      },
+      "phoneOverflowPx": 0
+    },
+    {
+      "kind": "Architectural or modular asset",
+      "assignment": "ARC-001-blueprint",
+      "record": {
+        "assets": [
+          "ARC-001"
+        ],
+        "category": "architecture",
+        "approach": "focus",
+        "requirement": "required",
+        "registerStatus": "unverified",
+        "stage": "not-started",
+        "destination": "3d",
+        "next": "Prepare plan ARC-001-blueprint-r01, saved to main before it is shown for approval.",
+        "hold": null,
+        "template": "Architecture and modular structure (default family for architecture)"
+      },
+      "sheet": {
+        "family": "architecture-documentation@1",
+        "pages": 3,
+        "slots": {
+          "text": 87,
+          "image": 31,
+          "swatch": 6
+        }
+      },
+      "planningAssignment": {
+        "characters": 2605,
+        "lines": 42,
+        "namesFamily": true,
+        "saysNotAPlan": true
+      },
+      "briefs": {
+        "characters": 12166,
+        "sections": 13,
+        "styleLine": "Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.",
+        "planGate": true
+      },
+      "readiness": {
+        "state": "incomplete",
+        "counts": {
+          "missing": 0,
+          "placeholder": 31,
+          "draft": 0,
+          "approved": 0,
+          "needsChanges": 0,
+          "empty": 0,
+          "hidden": 0,
+          "requirements": 0,
+          "proposed": 0,
+          "verified": 0
+        },
+        "blockers": [
+          "plan",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "construction",
+          "construction"
+        ],
+        "warnings": [
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "unverified",
+          "text"
+        ]
+      },
+      "package": {
+        "files": 16,
+        "bytes": 15153708,
+        "implementationJson": false,
+        "foundrySeed": true,
+        "assetSpec": true
+      },
+      "scriptedActions": [
+        "open the assignment on its asset page",
+        "Start concept plan",
+        "Blank sheet for this assignment",
+        "Sheet tool: fill empty panels with placeholder art",
+        "Handoff tool: copy every panel still without art",
+        "Export: production package"
+      ],
+      "automationMs": {
+        "openStudio": 127,
+        "findAssignment": 37,
+        "planningAssignment": 64,
+        "newSheet": 70,
+        "placeholders": 50,
+        "briefs": 305,
+        "readiness": 2,
+        "package": 2923
+      },
+      "phoneOverflowPx": 0
+    },
+    {
+      "kind": "Character or creature",
+      "assignment": "CH-01-identity-turnaround",
+      "record": {
+        "assets": [
+          "CH-01"
+        ],
+        "category": "people",
+        "approach": "focus",
+        "requirement": "required",
+        "registerStatus": "reference-registered",
+        "stage": "not-started",
+        "destination": "3d",
+        "next": "Reference art is registered (CH-01-the-angler.png). Check it against the required coverage and record its acceptance scope; plan only the missing coverage.",
+        "hold": null,
+        "template": "Resident or companion (default family for people)"
+      },
+      "sheet": {
+        "family": "character-turnaround@1",
+        "pages": 2,
+        "slots": {
+          "text": 66,
+          "image": 23,
+          "swatch": 6
+        }
+      },
+      "planningAssignment": {
+        "characters": 2203,
+        "lines": 39,
+        "namesFamily": true,
+        "saysNotAPlan": true
+      },
+      "briefs": {
+        "characters": 7396,
+        "sections": 7,
+        "styleLine": "Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.",
+        "planGate": true
+      },
+      "readiness": {
+        "state": "incomplete",
+        "counts": {
+          "missing": 0,
+          "placeholder": 23,
+          "draft": 0,
+          "approved": 0,
+          "needsChanges": 0,
+          "empty": 0,
+          "hidden": 0,
+          "requirements": 0,
+          "proposed": 0,
+          "verified": 0
+        },
+        "blockers": [
+          "plan",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "construction",
+          "construction"
+        ],
+        "warnings": [
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "unverified",
+          "text"
+        ]
+      },
+      "package": {
+        "files": 14,
+        "bytes": 10005288,
+        "implementationJson": false,
+        "foundrySeed": true,
+        "assetSpec": true
+      },
+      "scriptedActions": [
+        "open the assignment on its asset page",
+        "Start concept plan",
+        "Blank sheet for this assignment",
+        "Sheet tool: fill empty panels with placeholder art",
+        "Handoff tool: copy every panel still without art",
+        "Export: production package"
+      ],
+      "automationMs": {
+        "openStudio": 113,
+        "findAssignment": 28,
+        "planningAssignment": 52,
+        "newSheet": 79,
+        "placeholders": 48,
+        "briefs": 289,
+        "readiness": 3,
+        "package": 2042
+      },
+      "phoneOverflowPx": 0
+    },
+    {
+      "kind": "Collection or system study",
+      "assignment": "COL-002-overview",
+      "record": {
+        "assets": [
+          "BOT-001",
+          "BOT-002",
+          "BOT-003"
+        ],
+        "category": "botanical",
+        "approach": "group",
+        "requirement": "required",
+        "registerStatus": "unverified",
+        "stage": "not-started",
+        "destination": "3d",
+        "next": "Prepare plan COL-002-overview-r01, saved to main before it is shown for approval.",
+        "hold": null,
+        "template": "Collection lineup (group sheet: several subjects at one scale)"
+      },
+      "sheet": {
+        "family": "collection-lineup@1",
+        "pages": 2,
+        "slots": {
+          "text": 52,
+          "image": 19,
+          "swatch": 6
+        }
+      },
+      "planningAssignment": {
+        "characters": 2714,
+        "lines": 41,
+        "namesFamily": true,
+        "saysNotAPlan": true
+      },
+      "briefs": {
+        "characters": 6037,
+        "sections": 6,
+        "styleLine": "Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.",
+        "planGate": true
+      },
+      "readiness": {
+        "state": "incomplete",
+        "counts": {
+          "missing": 0,
+          "placeholder": 19,
+          "draft": 0,
+          "approved": 0,
+          "needsChanges": 0,
+          "empty": 0,
+          "hidden": 0,
+          "requirements": 0,
+          "proposed": 0,
+          "verified": 0
+        },
+        "blockers": [
+          "plan",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "construction",
+          "construction"
+        ],
+        "warnings": [
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "unverified",
+          "text"
+        ]
+      },
+      "package": {
+        "files": 16,
+        "bytes": 9121315,
+        "implementationJson": false,
+        "foundrySeed": true,
+        "assetSpec": true
+      },
+      "scriptedActions": [
+        "open the assignment on its asset page",
+        "Start concept plan",
+        "Blank sheet for this assignment",
+        "Sheet tool: fill empty panels with placeholder art",
+        "Handoff tool: copy every panel still without art",
+        "Export: production package"
+      ],
+      "automationMs": {
+        "openStudio": 96,
+        "findAssignment": 21,
+        "planningAssignment": 43,
+        "newSheet": 77,
+        "placeholders": 51,
+        "briefs": 276,
+        "readiness": 3,
+        "package": 1770
+      },
+      "phoneOverflowPx": 0
+    },
+    {
+      "kind": "2D graphic or interface",
+      "assignment": "UI-001-birth-entry",
+      "record": {
+        "assets": [
+          "UI-001",
+          "CH-03"
+        ],
+        "category": "interface",
+        "approach": "focus",
+        "requirement": "required",
+        "registerStatus": "unverified",
+        "stage": "not-started",
+        "destination": "2d",
+        "next": "Prepare plan UI-001-birth-entry-r01, saved to main before it is shown for approval.",
+        "hold": null,
+        "template": "Interface screens and states (default family for interface)"
+      },
+      "sheet": {
+        "family": "interface-states@1",
+        "pages": 2,
+        "slots": {
+          "text": 68,
+          "image": 26,
+          "swatch": 4
+        }
+      },
+      "planningAssignment": {
+        "characters": 2610,
+        "lines": 43,
+        "namesFamily": true,
+        "saysNotAPlan": true
+      },
+      "briefs": {
+        "characters": 8821,
+        "sections": 8,
+        "styleLine": "Celestial Folkcraft, flat and layered. Draw shapes so they separate cleanly into layers on a transparent or parchment-neutral ground. Leave interface text, numbers and labels out: the interface sets them live. Keep icons and controls as separate elements, nothing cropped.",
+        "planGate": true
+      },
+      "readiness": {
+        "state": "incomplete",
+        "counts": {
+          "missing": 0,
+          "placeholder": 26,
+          "draft": 0,
+          "approved": 0,
+          "needsChanges": 0,
+          "empty": 0,
+          "hidden": 0,
+          "requirements": 0,
+          "proposed": 0,
+          "verified": 0
+        },
+        "blockers": [
+          "plan",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder",
+          "placeholder"
+        ],
+        "warnings": [
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "coverage",
+          "unverified",
+          "text"
+        ]
+      },
+      "package": {
+        "files": 14,
+        "bytes": 10245036,
+        "implementationJson": true,
+        "foundrySeed": false,
+        "assetSpec": true
+      },
+      "scriptedActions": [
+        "open the assignment on its asset page",
+        "Start concept plan",
+        "Blank sheet for this assignment",
+        "Sheet tool: fill empty panels with placeholder art",
+        "Handoff tool: copy every panel still without art",
+        "Export: production package"
+      ],
+      "automationMs": {
+        "openStudio": 108,
+        "findAssignment": 23,
+        "planningAssignment": 47,
+        "newSheet": 83,
+        "placeholders": 45,
+        "briefs": 254,
+        "readiness": 2,
+        "package": 2068
+      },
+      "phoneOverflowPx": 0
+    }
+  ]
+}

@@ -11,12 +11,13 @@ import { validateTemplate, validateProject, updateSlot, addSource, serializeProj
   coverageStatus, reconcileSlots, newProject } from './model.js';
 import * as store from './store.js';
 import { gridRects, sectionImageSlots, planFill, applyFill, paletteOf, applyPalette, presetOf, presetFits, allBriefs, registeredMatch, batchName } from './batch.js';
+import { indexes, stateOf } from './register.js';
 import { createBatchUI } from './batch-ui.js';
 import { createLibraryView } from './library-view.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
-  requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, implementationPlan, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory } from './production.js';
+  requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, implementationPlan, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory, KNOWN_CATEGORIES } from './production.js';
 
 const STUDIO = new URL('../', import.meta.url);
 const REPO_ROOT = new URL('../../', STUDIO); // repository root as served by serve.mjs
@@ -1013,7 +1014,8 @@ function renderHandoff() {
   const reqs = state.project.production?.requirements ?? [];
   const sections = [...new Set(ps.filter((p) => p.status !== 'hidden').map((p) => `${p.page ?? ''}|${p.section ?? ''}`))];
   const planOpts = (lib?.plans ?? []).map((p) => `<option value="${esc(p.id)}" ${link?.id === p.id ? 'selected' : ''}>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.status)}</option>`).join('');
-  const assignOpts = (lib?.register?.assignments ?? []).filter((a) => !state.project.asset?.category || a.category === state.project.asset.category || a.id === id.assignment)
+  const family = `${state.project.template.id}@${state.project.template.revision}`;
+  const assignOpts = (lib?.register?.assignments ?? []).filter((a) => layoutForAssignment(a)?.key === family || a.id === id.assignment)
     .map((a) => `<option value="${esc(a.id)}"></option>`).join('');
   el.innerHTML = `
     <div class="ready-card rc-${r.state}"><b>${esc(READY_TEXT[r.state])}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
@@ -1095,11 +1097,7 @@ function bindHandoff() {
   el.addEventListener('change', async (e) => {
     const t = e.target;
     if (t.id === 'ho-assign') {
-      const v = t.value.trim();
-      const rec = registerAssignment(state.library?.register, v);
-      const prod = { ...(state.project.production ?? {}), identity: v ? { assignment: v, subjects: rec?.subjects ?? state.project.production?.identity?.subjects ?? [] } : undefined };
-      await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, ...(rec ? { code: state.project.asset?.code || rec.code, assetIds: rec.subjects, sheetAssignment: v, category: state.project.asset?.category || rec.category } : { sheetAssignment: v }) } });
-      if (v && !rec) toast(`${v} is not in the Master Asset Register; check design/asset-register.json`);
+      await assignIdentity(t.value.trim());
       return;
     }
     const box = t.closest('[data-req]');
@@ -1482,6 +1480,32 @@ function bind() {
 }
 
 // A new sheet from a plan, on the layout family that serves the plan's sheet assignment (or its category).
+// Tie the open sheet to a register sheet assignment. A register category replaces a blank sheet's family title.
+async function assignIdentity(v) {
+  const rec = registerAssignment(state.library?.register, v);
+  const prod = { ...(state.project.production ?? {}), identity: v ? { assignment: v, subjects: rec?.subjects ?? state.project.production?.identity?.subjects ?? [] } : undefined };
+  const known = KNOWN_CATEGORIES.has(state.project.asset?.category);
+  await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, ...(rec ? { code: state.project.asset?.code || rec.code, assetIds: rec.subjects, sheetAssignment: v, category: known ? state.project.asset.category : rec.category } : { sheetAssignment: v }) } });
+  if (v && !rec) toast(`${v} is not in the Master Asset Register; check design/asset-register.json`);
+}
+
+// A blank sheet of the assignment's family, already tied to it (M4d). It carries no plan, so its briefs keep the
+// plan gate and readiness reports the missing plan; held assignments get no sheet.
+async function newSheetForAssignment(assignmentId) {
+  await loadLibrary();
+  const a = state.library.register?.assignments.find((x) => x.id === assignmentId);
+  if (!a) throw Error(`${assignmentId} is not in the Master Asset Register`);
+  const hold = state.library.production.links[assignmentId]?.hold;
+  if (hold) throw Error(`${assignmentId} is on hold (${state.library.production.holds.find((h) => h.id === hold)?.title}). Release the hold first.`);
+  const waits = stateOf(state.library.production, indexes(state.library.production), assignmentId).blockedBy;
+  if (waits.length) throw Error(`${assignmentId} waits for ${waits.join(', ')}; start that sheet first`);
+  const key = layoutForAssignment(a)?.key;
+  if (!key) throw Error(`No Studio layout family serves ${a.category} yet`);
+  await newSheet(key);
+  await assignIdentity(assignmentId);
+  toast(`Blank ${CATALOG[key].title.toLowerCase()} sheet for ${assignmentId}. Link an approved plan before generating art.`);
+}
+
 async function newSheetForPlan(planId) {
   await loadLibrary();
   const p = state.library.plans.find((x) => x.id === planId);
@@ -1496,7 +1520,7 @@ async function newSheetForPlan(planId) {
   toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
 }
 
-const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadLibrary, copyText, newSheetForPlan,
+const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadLibrary, copyText, newSheetForPlan, newSheetForAssignment,
   deliver: (name, blob) => deliver(name, blob, 'assets-ready'),
   currentView: () => state.view,
   layoutFor: (assignment) => { const l = layoutForAssignment(assignment); return l ? { key: l.key, title: CATALOG[l.key]?.title ?? l.key, reason: l.reason } : null; },
@@ -1542,7 +1566,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { assets, library, batchUI, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { assets, library, batchUI, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };

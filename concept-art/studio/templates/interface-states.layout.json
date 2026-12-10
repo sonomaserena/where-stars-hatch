@@ -146,7 +146,7 @@
        "panels": [
         {
          "id": "artwork",
-         "label": "INDEPENDENT ARTWORK",
+         "label": "ART LAYER",
          "role": "art",
          "sublabel": "transparent"
         }

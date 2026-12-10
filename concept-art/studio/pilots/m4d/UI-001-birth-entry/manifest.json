@@ -1,0 +1,112 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "UI-001-package-2026-12-10",
+  "generatedAt": "2026-12-10T17:52:06.422Z",
+  "project": "interface-states-202612101752",
+  "assetIds": [
+    "UI-001",
+    "CH-03"
+  ],
+  "sheetAssignment": "UI-001-birth-entry",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/interface-states-202612101752-states@2x.png",
+      "bytes": 4696418,
+      "sha256": "a874ead9ff917575a514548ca541f0224e39fb8f443c64ea4115410e5aa2a688",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page states, PNG at 2×"
+    },
+    {
+      "path": "sheets/interface-states-202612101752-states.svg",
+      "bytes": 180365,
+      "sha256": "23187064c0a368293424e9fbb0dceff042892311b3a389431248cba8ac5b53fc",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page states, self-contained SVG"
+    },
+    {
+      "path": "sheets/interface-states-202612101752-responsive@2x.png",
+      "bytes": 4649896,
+      "sha256": "bf1ceed604978dd4da7e226b367722fb2658dbe6d9302b0d5e9286eaf6c7fa08",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page responsive, PNG at 2×"
+    },
+    {
+      "path": "sheets/interface-states-202612101752-responsive.svg",
+      "bytes": 165876,
+      "sha256": "83089143c20347f6f7280dc784a60ef60f66878b981e5384ce34d5ac879d9ba6",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page responsive, self-contained SVG"
+    },
+    {
+      "path": "sheets/interface-states-202612101752.pdf",
+      "bytes": 720294,
+      "sha256": "dac3f96c97b5aa70babef9ae9db682fceec36933ade057b2cac08eacda0e1abb",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 2 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 2777,
+      "sha256": "8c586f3b49e7898825f9f88b099ba250768ff9f000270240a04fd5fc33b9ad3f",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "implementation.json",
+      "bytes": 9219,
+      "sha256": "0234ce9ae6f8e930c331e6ce2b0a971304b8e77960acbe0eeb2c40eb58873191",
+      "kind": "implementation",
+      "basis": "mixed: proposed values and artistic references",
+      "description": "Implementation handoff: Two-dimensional implementation: layered art, vectors and responsive layouts. No mesh record"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 28298,
+      "sha256": "7236137caa00f2c17818dfb3c980d834308d133e1382d76b12b615fca6901cb8",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 5452,
+      "sha256": "ec706cdd2ffe08bc60b801e289143835b5f5cf7ed9a57b538d95ce55297cc272",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 735,
+      "sha256": "745c644835380e487ed83c8d1c911ab996fbed81caa682dc9001908607cb3a5d",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/interface-states-202612101752.wsh-studio.json",
+      "bytes": 24820,
+      "sha256": "75c660f74ef2650839e8b1bbbb54817bfb71a69323cfcfec5ef1b1b0dc9c3a9c",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 142,
+      "sha256": "a9127995d50499f1689d81ead07d8f5096f0329dfdf7fc29ffe3f0a519ba2935",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

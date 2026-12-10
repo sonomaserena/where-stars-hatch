@@ -92,6 +92,20 @@ test('Assets workspace (Chromium)', { skip: !chromium && 'Playwright not availab
       assert.match(await page.textContent('#assets-root'), /0 errors/);
       assert.ok((await page.$$('.iss')).length > 0);
     });
+    await t.test('a blank sheet for an assignment: offered when free, withheld under a hold or an open prerequisite', async () => {
+      const offered = async (id) => { await page.evaluate((x) => window.studio.api.assets.openAssignment(x), id); await page.waitForSelector(`#asg-${id}`); return page.locator(`[data-new-for-assignment="${id}"]`).count(); };
+      assert.equal(await offered('BRD-001-wordmark'), 0, 'held');
+      assert.equal(await offered('FUR-002-growth-bed'), 0, 'waits for the cottage blueprint');
+      await assert.rejects(page.evaluate(() => window.studio.api.newSheetForAssignment('FUR-002-growth-bed')), /waits for ARC-001-blueprint/);
+      assert.equal(await offered('PRP-023-mailbox-function'), 1);
+      await page.click('[data-new-for-assignment="PRP-023-mailbox-function"]');
+      await page.waitForFunction(() => window.studio.project?.production?.identity?.assignment === 'PRP-023-mailbox-function');
+      const p = await page.evaluate(() => ({ family: window.studio.project.template.id, category: window.studio.project.asset.category, plan: window.studio.project.production.plan ?? null }));
+      assert.deepEqual(p, { family: 'object-turnaround', category: 'prop', plan: null });
+      await page.evaluate(() => window.studio.api.showTool('handoff'));
+      const options = await page.$$eval('#ho-assign-list option', (o) => o.map((x) => x.value));
+      assert.ok(options.length >= 10 && options.includes('PRP-023-mailbox-function') && !options.includes('ARC-001-blueprint'), 'the Sheet field suggests this family\'s assignments only');
+    });
     assert.deepEqual(problems, []);
     await context.close();
 

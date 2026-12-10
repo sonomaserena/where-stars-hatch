@@ -1,0 +1,127 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "ARC-001-package-2026-12-10",
+  "generatedAt": "2026-12-10T17:51:56.561Z",
+  "project": "architecture-documentation-202612101751",
+  "assetIds": [
+    "ARC-001"
+  ],
+  "sheetAssignment": "ARC-001-blueprint",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/architecture-documentation-202612101751-elevations@2x.png",
+      "bytes": 4730450,
+      "sha256": "00fb9ab7bb0194322545c9ead92bb6bbfa1ef321730c9734c34d8b91fd885142",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page elevations, PNG at 2×"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751-elevations.svg",
+      "bytes": 182854,
+      "sha256": "dc38defd1ba1de0415bf51409e183b56131a6c303077de53a9100ce8fc079775",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page elevations, self-contained SVG"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751-construction@2x.png",
+      "bytes": 4789922,
+      "sha256": "5edb1929a5feb52c220cbd20867101a817893b27a0af9e7372548f01b19721b2",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page construction, PNG at 2×"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751-construction.svg",
+      "bytes": 174843,
+      "sha256": "8d821f36d9ae3fd559644346b1bb25d458e2cc0dd2ef3110cf4e21d37faa8131",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page construction, self-contained SVG"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751-states@2x.png",
+      "bytes": 4484621,
+      "sha256": "25eccddf1f242ec66fe8c9e7ee65c7cc0b1b1c0ab63542670fc978a38517e426",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page states, PNG at 2×"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751-states.svg",
+      "bytes": 167466,
+      "sha256": "e5f2b8f7e1ed9bd1151a98700b97866e986ddddf9b0a0097f2cc6e018631e902",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page states, self-contained SVG"
+    },
+    {
+      "path": "sheets/architecture-documentation-202612101751.pdf",
+      "bytes": 888081,
+      "sha256": "ae6dfd42e1f8f8ec73757d146d104c52cd29935162f5fc0ddfe24461d5a2d652",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 3 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 2781,
+      "sha256": "2e5c471fbbe6df55e5145d8595ac3ecd73499cc8843a6946c598fec7d9f07d5b",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "foundry/ARC-001.asset-record.seed.json",
+      "bytes": 1594,
+      "sha256": "40ad0275e0687d4f54bd4bb3884203a02456ad6b8e7455518a66c8dd45985506",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for ARC-001, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 34321,
+      "sha256": "966e0d4d6e342cfe0a408c3cfdceca4fa7359171b0a549bf7ca75594ee215c56",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 7035,
+      "sha256": "03de1c3b310291414f013722f48836f39e149cb28c97225b882f33a088f3f034",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 1125,
+      "sha256": "4513dd6c36f4035732864530165d005f9fcbf70ac61681a1897641bbb1252c92",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/architecture-documentation-202612101751.wsh-studio.json",
+      "bytes": 27251,
+      "sha256": "1beead9d0f7fe92aef512ca2ecefad79c666aaffd5573fdd5983a94029572cfe",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 152,
+      "sha256": "0eec459df0ef69be8978d091f3a999668b1b4b71fbbfb4deab24f9d66a750d8a",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

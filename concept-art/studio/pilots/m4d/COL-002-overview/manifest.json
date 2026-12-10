@@ -1,0 +1,129 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "COL-002-package-2026-12-10",
+  "generatedAt": "2026-12-10T17:52:03.596Z",
+  "project": "collection-lineup-202612101752",
+  "assetIds": [
+    "BOT-001",
+    "BOT-002",
+    "BOT-003"
+  ],
+  "sheetAssignment": "COL-002-overview",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/collection-lineup-202612101752-lineup@2x.png",
+      "bytes": 4571993,
+      "sha256": "30ef8338013d0ccd7e9143f1bf2845470364c366aed995d474eb0d12f2b78032",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page lineup, PNG at 2×"
+    },
+    {
+      "path": "sheets/collection-lineup-202612101752-lineup.svg",
+      "bytes": 170333,
+      "sha256": "1d3872e060f3137d59d5fe43c9e2ca6f267539c149e24bcc021a7684325db81a",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page lineup, self-contained SVG"
+    },
+    {
+      "path": "sheets/collection-lineup-202612101752-members@2x.png",
+      "bytes": 3800609,
+      "sha256": "e9074df5c0cf04d43a80933aaae35a84bd7298a2d58e25d99c8e4a3917f654f8",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page members, PNG at 2×"
+    },
+    {
+      "path": "sheets/collection-lineup-202612101752-members.svg",
+      "bytes": 145901,
+      "sha256": "ee14bc1146e6a10e2326ba9ca1a568633fb1f8b4653414188e1fa6d52d9870a0",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page members, self-contained SVG"
+    },
+    {
+      "path": "sheets/collection-lineup-202612101752.pdf",
+      "bytes": 572800,
+      "sha256": "ef89fbc1396ec06e387bd6d54cd43a41f8ec284b0cfaed2649862e1f8e03cefa",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 2 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 1665,
+      "sha256": "a592b690a93a6769df06fd28c96b144cc1087049b2eb0b0ce84ba6fb42d6e5eb",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "foundry/BOT-001.asset-record.seed.json",
+      "bytes": 1574,
+      "sha256": "51a9613b061dc199e723103dc42a97702c8c48ae1d53cf762943a7d8016c8676",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for BOT-001, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "foundry/BOT-002.asset-record.seed.json",
+      "bytes": 1574,
+      "sha256": "c004bc749f5cecfe00619cc73a71e3311412f82e13a2d09e8b164a0a97d9d54d",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for BOT-002, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "foundry/BOT-003.asset-record.seed.json",
+      "bytes": 1574,
+      "sha256": "1f1ba074d83a3bb57c7456f7fbb403b2596fe461c05106e8f004d7ea354a6354",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for BOT-003, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 23745,
+      "sha256": "0836e05fd983c89cdd45f986b68c393118a1b7ccc90b7bb74664ccc1018e033f",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 4694,
+      "sha256": "8d4708665a8a4dd68c4edbca4daf1d4afc8e2c80be399fa34d044979d3a6bb96",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 1101,
+      "sha256": "9f90ad226098d28e94c79e89a70365c03ad9b8fdfb106dbce6494145d9ff178c",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/collection-lineup-202612101752.wsh-studio.json",
+      "bytes": 17173,
+      "sha256": "ab5e27e75cb78bda8d2d0a6aea82e4b4e73042d7d44b32f3867cc081808e7a88",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 143,
+      "sha256": "d1fef2587f6c9474adbe54f6567bf4b4450eeaa096fe7adff9c09d5e7a101064",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

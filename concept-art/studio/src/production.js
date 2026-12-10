@@ -373,6 +373,23 @@ export function implementationPlan(template, project, { register = null, files =
 
 // ---------- briefs ----------
 
+// The style line follows the sheet's destination (M4d): a screen or a material sample is not briefed like a mesh
+// reference. The 3D wording is unchanged from M3.
+const BRIEF_STYLE = {
+  '3d': 'Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.',
+  '2d': 'Celestial Folkcraft, flat and layered. Draw shapes so they separate cleanly into layers on a transparent or parchment-neutral ground. Leave interface text, numbers and labels out: the interface sets them live. Keep icons and controls as separate elements, nothing cropped.',
+  scene: 'Celestial Folkcraft. One fixed camera and composition across panels, quiet local light, the light, sky or effect shown as it reads in play rather than as a set piece. No text or labels inside the image.',
+  material: 'Celestial Folkcraft. A flat, evenly lit surface sample with no perspective, vignette or cast shadow, seamless where the panel is a repeat. No text or labels inside the image.',
+  reference: 'Celestial Folkcraft. Retain the approved character exactly: proportions, face, palette and textile grain. Parchment-neutral background, no text or labels inside the image, nothing cropped.',
+};
+const BRIEF_SET = {
+  '3d': 'Keep one scale, one ground line and one light across these panels so they read as a set.',
+  '2d': 'Keep one palette, type scale and light across these panels so they read as one interface.',
+  scene: 'Keep one camera, one ground and one time-of-day logic across these panels so only the subject changes.',
+  material: 'Keep one scale and one light across these panels so the samples compare directly.',
+  reference: 'Keep one face, one scale and one light across these panels so only the expression changes.',
+};
+
 // A copyable image-generation brief for one panel or a group of panels. Plain text, no service implied.
 export function panelBrief(template, project, slotIds, { plan = null, register = null } = {}) {
   const ps = panels(template, project).filter((p) => slotIds.includes(p.id));
@@ -386,15 +403,16 @@ export function panelBrief(template, project, slotIds, { plan = null, register =
   const ratio = (b) => { const r = b.w / b.h; return r > 1.05 ? `landscape ${r.toFixed(2)}:1` : r < 0.95 ? `portrait 1:${(1 / r).toFixed(2)}` : 'square'; };
   const reqs = (project.production?.requirements ?? []).filter((r) => ['negative-space', 'articulation'].includes(r.kind) && r.basis !== 'not-applicable');
   const name = [id.code, project.asset?.title].filter(Boolean).join(' — ');
+  const dest = sheetDestination(template, project, register);
   return [
     approved ? null : `NOT FOR GENERATION YET: plan ${link?.id ?? '(none linked)'} is ${link?.status ?? 'not linked'}. Generate only after plan approval.`,
     `${name} · ${ps.length === 1 ? ps[0].label : sections.join(', ')} · brief for ${ps.length} panel${ps.length > 1 ? 's' : ''}`,
     `Asset ${id.subjects.join(', ') || 'unresolved'} · sheet ${id.assignment ?? project.id} · plan ${link?.id ?? 'none'}${link?.statusDate ? ' (' + link.status + ' ' + link.statusDate + ')' : ''}`,
-    'Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.',
+    BRIEF_STYLE[dest] ?? BRIEF_STYLE['3d'],
     '',
     'Panels:',
     ...ps.map((p) => `- ${p.label} (${p.role}${p.required ? ', required' : ''}): ${ratio(p.box)} panel; deliver at least ${Math.ceil(p.box.w * 3)} × ${Math.ceil(p.box.h * 3)} px so it stays sharp at 3× export.`),
-    ps.length > 1 ? 'Keep one scale, one ground line and one light across these panels so they read as a set.' : null,
+    ps.length > 1 ? BRIEF_SET[dest] ?? BRIEF_SET['3d'] : null,
     '',
     ...fields.map((f) => `${f}: ${spec[f]}`),
     reqs.length ? '' : null,

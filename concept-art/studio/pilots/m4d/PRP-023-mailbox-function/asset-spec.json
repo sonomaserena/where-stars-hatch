@@ -1,0 +1,865 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T17:51:53.428Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "PRP-023",
+    "assetIds": [
+      "PRP-023"
+    ],
+    "assets": [
+      {
+        "id": "PRP-023",
+        "name": "Starpost mailbox",
+        "displayName": null,
+        "kind": "asset",
+        "category": "prop",
+        "identityStatus": "reserved",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "PRP-023-mailbox-function",
+      "code": "PRP-023",
+      "purpose": "mailbox-function",
+      "approach": "focus",
+      "requirement": "required",
+      "registerStatus": "unverified",
+      "subjects": [
+        "PRP-023"
+      ],
+      "collectionId": null
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+      "version": 6
+    },
+    "code": "PRP-023",
+    "title": "",
+    "category": "prop",
+    "destination": "3d",
+    "destinationText": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)"
+  },
+  "plan": null,
+  "sheet": {
+    "project": "object-turnaround-202612101751",
+    "revision": 1,
+    "template": {
+      "id": "object-turnaround",
+      "revision": 1,
+      "options": {}
+    },
+    "status": "draft",
+    "pages": [
+      "object",
+      "variations"
+    ],
+    "files": [
+      "sheets/object-turnaround-202612101751-object@2x.png",
+      "sheets/object-turnaround-202612101751-object.svg",
+      "sheets/object-turnaround-202612101751-variations@2x.png",
+      "sheets/object-turnaround-202612101751-variations.svg",
+      "sheets/object-turnaround-202612101751.pdf"
+    ]
+  },
+  "written": {},
+  "palette": [
+    {
+      "slot": "object.materials.swatch-1",
+      "name": "SWATCH 1",
+      "hex": "#B5855E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "object.materials.swatch-2",
+      "name": "SWATCH 2",
+      "hex": "#91AA78",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "object.materials.swatch-3",
+      "name": "SWATCH 3",
+      "hex": "#E8BD77",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "object.materials.swatch-4",
+      "name": "SWATCH 4",
+      "hex": "#F9E3C3",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "object.materials.swatch-5",
+      "name": "SWATCH 5",
+      "hex": "#8A6A5E",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    },
+    {
+      "slot": "object.materials.swatch-6",
+      "name": "SWATCH 6",
+      "hex": "#C9AC8C",
+      "valueSource": "placeholder test value, not a plan value",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [],
+    "negative-space": [],
+    "articulation": [],
+    "material": [],
+    "state": [],
+    "construction": [],
+    "variation": []
+  },
+  "panels": [
+    {
+      "id": "object.turnaround.front",
+      "page": "object",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "FRONT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.turnaround.three-quarter",
+      "page": "object",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "THREE-QUARTER",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.turnaround.side",
+      "page": "object",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "SIDE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.turnaround.back",
+      "page": "object",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "BACK",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-pearl",
+        "path": null,
+        "name": "placeholder object pearl",
+        "sha256": "00082dba055d918338ef1c31d8169f58387fe2b0695436406e6c37439f2a275b",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.turnaround.top",
+      "page": "object",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "TOP",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.states.state-1",
+      "page": "object",
+      "section": "states",
+      "role": "art",
+      "required": true,
+      "label": "STATE 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.states.state-2",
+      "page": "object",
+      "section": "states",
+      "role": "art",
+      "required": false,
+      "label": "STATE 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.states.state-3",
+      "page": "object",
+      "section": "states",
+      "role": "art",
+      "required": false,
+      "label": "STATE 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.contact.underside",
+      "page": "object",
+      "section": "contact",
+      "role": "diagram",
+      "required": true,
+      "label": "UNDERSIDE",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-amber",
+        "path": null,
+        "name": "placeholder diagram amber",
+        "sha256": "38231fd58857790a47c827eaa87dfbbd81fb18dba6072b6603fca714fbbcf4b7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.contact.grip",
+      "page": "object",
+      "section": "contact",
+      "role": "diagram",
+      "required": true,
+      "label": "GRIP OR SEAT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-diagram-rose",
+        "path": null,
+        "name": "placeholder diagram rose",
+        "sha256": "199ed4c03616ee85e1a2752864d1faab99c87ecf83fa25b836a46672c7a1493a",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.scale.with-resident",
+      "page": "object",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WITH A RESIDENT",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-sage",
+        "path": null,
+        "name": "placeholder object sage",
+        "sha256": "7850302b344108be5ca22861ab4390b755cf00f36dfe8c2f44a7839fbc4299c3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.details.detail-1",
+      "page": "object",
+      "section": "details",
+      "role": "detail",
+      "required": true,
+      "label": "DETAIL 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.details.detail-2",
+      "page": "object",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.details.detail-3",
+      "page": "object",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-sage",
+        "path": null,
+        "name": "placeholder detail sage",
+        "sha256": "bf79531dfa41cdeeed79d7888c42f0ce1b008203fdd41f583d68fa68abec292d",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "object.details.detail-4",
+      "page": "object",
+      "section": "details",
+      "role": "detail",
+      "required": false,
+      "label": "DETAIL 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-detail-pearl",
+        "path": null,
+        "name": "placeholder detail pearl",
+        "sha256": "1ca51a9a72abec967a71c350ddbfbda857301bd7f9a15fd702eae8eace09cbf3",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 400
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "variations.variations.variant-1",
+      "page": "variations",
+      "section": "variations",
+      "role": "art",
+      "required": true,
+      "label": "VARIANT 1",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "variations.variations.variant-2",
+      "page": "variations",
+      "section": "variations",
+      "role": "art",
+      "required": true,
+      "label": "VARIANT 2",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "variations.variations.variant-3",
+      "page": "variations",
+      "section": "variations",
+      "role": "art",
+      "required": false,
+      "label": "VARIANT 3",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "variations.variations.variant-4",
+      "page": "variations",
+      "section": "variations",
+      "role": "art",
+      "required": false,
+      "label": "VARIANT 4",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-rose",
+        "path": null,
+        "name": "placeholder object rose",
+        "sha256": "6512880d22e5b87198fa5ba50b52d7199f18f975f68c07114e5e7e0a54d6b993",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "variations.variations.variant-5",
+      "page": "variations",
+      "section": "variations",
+      "role": "art",
+      "required": false,
+      "label": "VARIANT 5",
+      "status": "placeholder",
+      "review": null,
+      "source": {
+        "id": "placeholder-object-amber",
+        "path": null,
+        "name": "placeholder object amber",
+        "sha256": "7ee86c62d87ae31c1f6b2b99e8f57f364a499803660b19d9c4ac2250d641e9c7",
+        "revision": null,
+        "status": "placeholder",
+        "check": null
+      },
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 400,
+        "h": 480
+      },
+      "basis": "artistic-reference",
+      "file": null
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T17:51:54.594Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 0,
+      "placeholder": 20,
+      "draft": 0,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 0,
+      "proposed": 0,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "plan",
+        "text": "No Concept Engine plan linked."
+      },
+      {
+        "code": "placeholder",
+        "text": "FRONT still shows placeholder art.",
+        "slot": "object.turnaround.front"
+      },
+      {
+        "code": "placeholder",
+        "text": "THREE-QUARTER still shows placeholder art.",
+        "slot": "object.turnaround.three-quarter"
+      },
+      {
+        "code": "placeholder",
+        "text": "SIDE still shows placeholder art.",
+        "slot": "object.turnaround.side"
+      },
+      {
+        "code": "placeholder",
+        "text": "BACK still shows placeholder art.",
+        "slot": "object.turnaround.back"
+      },
+      {
+        "code": "placeholder",
+        "text": "TOP still shows placeholder art.",
+        "slot": "object.turnaround.top"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 1 still shows placeholder art.",
+        "slot": "object.states.state-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 2 still shows placeholder art.",
+        "slot": "object.states.state-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "STATE 3 still shows placeholder art.",
+        "slot": "object.states.state-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "UNDERSIDE still shows placeholder art.",
+        "slot": "object.contact.underside"
+      },
+      {
+        "code": "placeholder",
+        "text": "GRIP OR SEAT still shows placeholder art.",
+        "slot": "object.contact.grip"
+      },
+      {
+        "code": "placeholder",
+        "text": "WITH A RESIDENT still shows placeholder art.",
+        "slot": "object.scale.with-resident"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 1 still shows placeholder art.",
+        "slot": "object.details.detail-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 2 still shows placeholder art.",
+        "slot": "object.details.detail-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 3 still shows placeholder art.",
+        "slot": "object.details.detail-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "DETAIL 4 still shows placeholder art.",
+        "slot": "object.details.detail-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "VARIANT 1 still shows placeholder art.",
+        "slot": "variations.variations.variant-1"
+      },
+      {
+        "code": "placeholder",
+        "text": "VARIANT 2 still shows placeholder art.",
+        "slot": "variations.variations.variant-2"
+      },
+      {
+        "code": "placeholder",
+        "text": "VARIANT 3 still shows placeholder art.",
+        "slot": "variations.variations.variant-3"
+      },
+      {
+        "code": "placeholder",
+        "text": "VARIANT 4 still shows placeholder art.",
+        "slot": "variations.variations.variant-4"
+      },
+      {
+        "code": "placeholder",
+        "text": "VARIANT 5 still shows placeholder art.",
+        "slot": "variations.variations.variant-5"
+      },
+      {
+        "code": "construction",
+        "text": "No negative-space statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      },
+      {
+        "code": "construction",
+        "text": "No articulation statement. Record the requirement, or not-applicable with a reason (Negative Space and Articulation Protocol)."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "coverage",
+        "text": "TURNAROUND: 0 of 5 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "STATES: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "CONTACT & GRIP: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "SCALE: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "DETAILS: 0 of 1 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "MATERIALS: 0 of 3 required panels filled with real art."
+      },
+      {
+        "code": "coverage",
+        "text": "VARIATIONS: 0 of 2 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "6 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "7 text fields still show template prompts: object.header.title, object.footer.status, object.sidebar.identity-text, object.sidebar.use-text…."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "proposed",
+    "seed": [
+      "foundry/PRP-023.asset-record.seed.json"
+    ],
+    "template": {
+      "path": "asset-foundry/templates/asset-record.json",
+      "sha256": "f57ad19d4583aac1f9441a42c5f5b9ba2dc3dd53213830e8bcd9bf4c10c73a76"
+    },
+    "responsibility": "Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending."
+  },
+  "implementation": null,
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}
