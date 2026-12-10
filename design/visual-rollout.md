@@ -15,4 +15,6 @@ All six stages required. This is an implementation sequence, not a list of optio
 
 **The Living Rhythm (D-029):** [approved ecology and availability specification](living-rhythm.md) and expanded register/coverage established. Botanical and wildlife studies follow Stage 02; seasonal habitat and lighting Stage 03/05; animal motion, scheduling, resident comings and goings and runtime acceptance Stage 06/normal gameplay production. No completed art or scheduling implementation implied.
 
+**Starpost (D-030):** [approved correspondence and gifts specification](starpost.md) and register assignments established. Concept studies follow Stage 02 and cottage blockout; local correspondence and delivery scenes integrate with Living Rhythm during normal gameplay production. Real-player messaging waits on verified shared-garden privacy, authorization and safety. No implementation implied.
+
 **Continuation:** use the integrated candidate on main, complete the outstanding production kits alongside normal asset work, and measure the private candidate on the founder’s iPhone. Retrieve the [Stage 02 contract](../concept-art/engine/README.md) before future sheets. Existing approvals and resource boundaries remain in force.

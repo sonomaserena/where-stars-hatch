@@ -94,6 +94,8 @@ Initial character rhythms (exact hours and away lengths are tuning targets, all 
 | Nettle | Selective appearances, solitude and gate departures |
 | Wisp | Irregular celestial-condition appearances, gentle recurrence |
 
+[Starpost](starpost.md) (D-030) adds a distinct postal availability policy using these same schedules: busy or resting residents reply later, traveling or away residents may write remotely. No physical return is needed for a reply, and essential progress never waits on mail.
+
 These are behavioral specifications, not new resident IDs or houses. Never simulate an invited real person as an NPC. Preserve asynchronous gifts, existing accepted resident identities and gameplay.
 
 ## 6. Discovery, accessibility and sound

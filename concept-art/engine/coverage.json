@@ -24,7 +24,7 @@
     "category": "Player and residents",
     "referenceIndex": "CH-01–03, CH-10, CH-17–27",
     "required": "player; residents by character ID",
-    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance.",
+    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.",
     "status": "reference indexed; production coverage open"
   },
   "companion": {
@@ -86,8 +86,8 @@
   "prop": {
     "category": "Everyday props",
     "referenceIndex": "LM-08, CF-05A",
-    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments",
-    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant.",
+    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).",
+    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable.",
     "status": "reference indexed; production coverage open"
   },
   "food": {
@@ -107,7 +107,7 @@
   "decor": {
     "category": "Seasonal, cozy and holiday kits",
     "referenceIndex": "CF-03, CF-06B",
-    "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing",
+    "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing; D-030 correspondence board and private/shared display study (design/starpost.md).",
     "panels": "Matched season-only, cozy-only, festive-only and combined views; mounts, lit/unlit, clearance and static alternative.",
     "status": "reference indexed; production coverage open"
   },

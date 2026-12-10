@@ -298,13 +298,16 @@ A working tabletop model in the cottage reading nook, with two independently rot
 - **Bond book.** Completing it lets the player bind an illustrated edition, choose its cover contact and write a dedication.
 - **Bedtime.** At bedtime, choose one field discovery and one chart contact to weave into a story for the hatchling, and replay it with other combinations.
 
+### Starpost — correspondence and gifts
+
+**Approved required free core feature (D-030).** [Starpost](starpost.md) connects residents and the authorized invited person through a portable Correspondence Book, exterior cottage mailbox, optional Button deliveries and celestial paper-bird Starletters. One inbox/history is available from anywhere; the writing desk is an optional physical entry point. Residents met in play exchange contact details, send authored replies, stories, clues, gifts and postcards, including during off-world absences. Physical availability and postal availability differ under The Living Rhythm. The dock message bottle is now an approved optional delivery encounter: shared messages reach the intended other player; a solo note can wash back on a later visit. No required postal wait, daily check, calls, paid mail or friendship score. Private real-player correspondence and gifts require verified consent, safety, withdrawal and shared-garden controls. No new playable destinations or NPCs.
+
 ### Exploratory prototypes
 
 **Exploratory.** Each to be prototyped and kept only if it earns its place.
 
 - **Our Song.** Each chart gets a short musical phrase; the two braid together over the egg and play in full at the Bloom party. Hard aspects sound different, never worse. (See 10 for where it recurs.)
 - **Photo Mode.** Hides the interface, offers a few original frames, saves chosen pictures to the books. Reduced-motion safe.
-- **A message in a bottle at the dock.** One player writes a note and sets it on the pond; the other finds it. Solo, it washes back up on a later visit.
 - **A second layer of the field journal.** A rainbow snail in the rain, a mirror pond at the real full moon, the whispering tree on breezy days, a music box in the orchard.
 
 ## 9 · Home, wardrobe and keepsakes
@@ -370,7 +373,7 @@ It is one pass across the whole game, planned with the art-direction stage and t
 
 ### Interface as objects
 
-Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field journal a naturalist's notebook, the map an illustrated folio with live markers, the weather an almanac, the certificate decorated parchment, customisation a dressing table. Small illustrations, stitched and pressed-flower accents, legible body text and sparing handwriting. No redundant journals and no currencies.
+Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field journal a naturalist's notebook, the map an illustrated folio with live markers, the weather an almanac, the certificate decorated parchment, Starpost an illustrated correspondence book with Contacts, Letters and Parcels, customisation a dressing table. Small illustrations, stitched and pressed-flower accents, legible body text and sparing handwriting. No redundant journals and no currencies.
 
 ### Three ways to look
 
@@ -449,13 +452,13 @@ An illustrated folio map of the planet with live markers: discovered destination
 
 **Approved direction.**
 
-Two people can share one garden from their own phones. It is always optional, and solo play is never a lesser version. The other person can visit whenever they like, contribute asynchronously and find things the first player left. Button carries gifts (berries, flowers, shiny stones, letters) between them. Each person lights their own Bloom Day candle. Both players' discoveries count toward growth. Before another person's identifying birth data goes to any shared service, both people see a clear explanation and give consent. How the shared garden is hosted is an open technical decision.
+Two people can share one garden from their own phones. It is always optional, and solo play is never a lesser version. The other person can visit whenever they like, contribute asynchronously and find things the first player left. [Starpost](starpost.md) supports private asynchronous messages, gifts (berries, flowers, shiny stones, letters), approved game photographs and discoveries, with Button or magical paper-bird delivery scenes. Each person lights their own Bloom Day candle. Both players' discoveries count toward growth. Before another person's identifying birth data goes to any shared service, both people see a clear explanation and give consent. How the shared garden is hosted is an open technical decision.
 
 ## 14 · Trust and continuity
 
 **Approved direction.**
 
-Players get a free, understandable way to keep and recover their garden across lost browser storage, a new phone and game updates. Solo play stays local-first and complete without an account. Recovery covers the chart identity and its uncertainty flags, the creature and its growth, appearance, discoveries, keepsakes and what's on display, photos and dedications, Orrery progress, choices, preferences, eligible shared state and any purchases. Save and restore are explicit and versioned, with safe checks, clear errors and a preview before anything replaces an active garden. A garden is never silently overwritten and a chart never silently recalculated.
+Players get a free, understandable way to keep and recover their garden across lost browser storage, a new phone and game updates. Solo play stays local-first and complete without an account. Recovery covers the chart identity and its uncertainty flags, the creature and its growth, appearance, discoveries, keepsakes and what's on display, photos and dedications, Orrery progress, choices, preferences, eligible correspondence and delivery state, eligible shared state and any purchases. Starpost recovery must respect deleted content, revoked invitations and already claimed gifts. Save and restore are explicit and versioned, with safe checks, clear errors and a preview before anything replaces an active garden. A garden is never silently overwritten and a chart never silently recalculated.
 
 **The shared-garden lifecycle.** Leaving, revoking or replacing an invite, closing and deleting are all clear. A relationship change, absence or withdrawal must never trap either person. Where the other person's consent and deletion rights allow, a private continuation or archive is possible; otherwise the remaining player keeps only legitimately retainable, non-identifying mementos, or starts a fresh garden. The game never keeps another person's raw records, private messages, identifying artefacts or access against their wishes. Deletion and withdrawal win over preservation, and the game is honest about the limits of recalling copies already downloaded.
 

@@ -17,12 +17,14 @@ Open central circulation; ground-floor core activities accessible without stairs
 | --- | --- |
 | Hearth and shared living | Warm woodstove/fire, comfortable seating, round embroidered rug, quiet rest and bedtime stories; clear circulation. |
 | Kitchen and dining | Painted cabinets, counter, storage, kettle, bowl and cookware; table with two seats, tea and Bloom Day cake preparation with forgiving gesture/tap/assist paths. |
-| Reading / correspondence | Bookshelf, chair, writing desk, letters, reading light, working Garden Orrery; space for ordinary contemplation. |
+| Reading / correspondence | Bookshelf, chair, writing desk, letters, reading light, working Garden Orrery; space for ordinary contemplation. Starpost writing desk and correspondence board are optional use points for the single portable correspondence system (D-030). |
 | Companion nook | Permanent indoor cushion/bed, blanket, mirror, tiny hangers, knitted rug, personal objects and Dressing Nook; enough room to approach, tuck in, dress and rest all four families at all three stages including open/folded wings, frills and tails. |
 | Keepsakes and entry | Certificate by door, dated height marks, keepsake shelf/chest, first-flower vase, naturalist's plate, wish jar and framed memories; personal and shared display anchors. |
 | Washroom | Discreet domestic space with fixtures and capacity for later companion-care activities; avoid intrusive or compulsory needs. |
 
 The house is comfortably furnished on day one. Use honey wood floors, curved cream walls, hand-painted cabinets, muted brass, painted ceramics, embroidered textiles and soft local light; distinctive handcrafted materials, restrained patterns, exposed beams, curated negative space. No empty starting house awaiting grind. Add memories over time through bounded display positions and replace/store choices, preserving existing items. All core features remain free and solo-completable. Baths/tea/toys and other previously deferred care features keep their staged timing; washroom capacity and the approved indoor tea/kitchen functionality are required now in the design.
+
+The exterior entry includes the [Starpost mailbox](starpost.md) (D-030), with flag/door clearance, accessible interaction and a clear approach. The furnished interior includes a curated letter display board and private correspondence storage; verify placement in the scaled blockout. Existing Mercury letter encounters remain separate from ordinary messages.
 
 ## 3. Two-person home and trust
 

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "approvedDate": "2026-12-10",
   "source": {
     "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
@@ -7,7 +7,8 @@
     "coverage": "concept-art/engine/coverage.json",
     "inventory": "concept-art/README.md",
     "cottageDecision": "D-027 (2026-12-10)",
-    "livingRhythmDecision": "D-029 (2026-12-10)"
+    "livingRhythmDecision": "D-029 (2026-12-10)",
+    "starpostDecision": "D-030 (2026-12-10)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
@@ -16,7 +17,8 @@
     "Individual production coverage can span pages; collection overview and focused coverage are independently tracked. All non-established approvals remain in authoritative source records.",
     "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes.",
     "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied.",
-    "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md."
+    "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
+    "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied."
   ],
   "assets": [
     {
@@ -1965,6 +1967,92 @@
       "kind": "fictional-type",
       "identityStatus": "reserved",
       "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "PRP-023",
+      "name": "Starpost mailbox",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/starpost.md",
+      "note": "Exterior cottage anchor; articulated flag and door, accessible reach."
+    },
+    {
+      "id": "PRP-024",
+      "name": "Correspondence Book",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "parentId": "PRP-005",
+      "specification": "design/starpost.md",
+      "note": "Portable book plus UI representation, one shared correspondence record."
+    },
+    {
+      "id": "PRP-025",
+      "name": "Envelopes and stationery",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "parentId": "PRP-011",
+      "specification": "design/starpost.md",
+      "note": "Reusable paper forms, not a new Mercury-letter identity."
+    },
+    {
+      "id": "PRP-026",
+      "name": "Wax seals and stamps",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "parentId": "PRP-025",
+      "specification": "design/starpost.md",
+      "note": "Decorative marks and materials; no postage currency."
+    },
+    {
+      "id": "PRP-027",
+      "name": "Gift wrapping and parcels",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "parentId": "FOD-006",
+      "specification": "design/starpost.md",
+      "note": "Packaging for existing gift identities."
+    },
+    {
+      "id": "PRP-028",
+      "name": "Resident postcards",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "parentId": "PRP-025",
+      "specification": "design/starpost.md",
+      "note": "Authored illustrated correspondence, no additional playable locations."
+    },
+    {
+      "id": "PRP-029",
+      "name": "Celestial paper bird",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/starpost.md",
+      "note": "Folded letter delivery form; not a new wildlife creature."
+    },
+    {
+      "id": "PRP-030",
+      "name": "Message bottle",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/starpost.md",
+      "note": "Dock correspondence encounter; floating and retrieval states."
+    },
+    {
+      "id": "DEC-019",
+      "name": "Letter display board",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/starpost.md",
+      "note": "Consent-aware display of selected correspondence; reuse memory frames."
     }
   ],
   "collections": [
@@ -2574,6 +2662,66 @@
       ],
       "planCode": "COL-042",
       "specification": "design/living-rhythm.md"
+    },
+    {
+      "id": "COL-PRP-05",
+      "name": "Starpost stationery",
+      "category": "prop",
+      "members": [
+        "PRP-025",
+        "PRP-011"
+      ],
+      "planCode": "COL-043",
+      "specification": "design/starpost.md"
+    },
+    {
+      "id": "COL-PRP-06",
+      "name": "Starpost seals and stamps",
+      "category": "prop",
+      "members": [
+        "PRP-026",
+        "PRP-025"
+      ],
+      "planCode": "COL-044",
+      "specification": "design/starpost.md"
+    },
+    {
+      "id": "COL-PRP-07",
+      "name": "Starpost parcels and gifts",
+      "category": "prop",
+      "members": [
+        "PRP-027",
+        "FOD-006",
+        "DEC-004"
+      ],
+      "planCode": "COL-045",
+      "specification": "design/starpost.md"
+    },
+    {
+      "id": "COL-PRP-08",
+      "name": "Resident postcards",
+      "category": "prop",
+      "members": [
+        "PRP-028",
+        "PRP-025"
+      ],
+      "planCode": "COL-046",
+      "specification": "design/starpost.md"
+    },
+    {
+      "id": "COL-DEC-05",
+      "name": "Correspondence displays",
+      "category": "decor",
+      "members": [
+        "DEC-019",
+        "PRP-017",
+        "FUR-014",
+        "FUR-012",
+        "PRP-025",
+        "PRP-028"
+      ],
+      "planCode": "COL-047",
+      "specification": "design/starpost.md"
     }
   ],
   "sheetAssignments": [
@@ -5683,6 +5831,201 @@
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-04",
       "note": "Layered mixed colonies, seed heads and clear paths; compare meadow seasons without duplicating species art."
+    },
+    {
+      "id": "PRP-023-mailbox-function",
+      "code": "PRP-023",
+      "purpose": "mailbox-function",
+      "category": "prop",
+      "subjects": [
+        "PRP-023"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Turnarounds, mounting, flag up/down, door open/closed, collection and reach."
+    },
+    {
+      "id": "PRP-024-book-and-interface",
+      "code": "PRP-024",
+      "purpose": "book-and-interface",
+      "category": "prop",
+      "subjects": [
+        "PRP-024"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Physical book and responsive Contacts/Letters/Parcels UI; accessible text, status, compose, read, archive, gifts."
+    },
+    {
+      "id": "PRP-029-fold-and-flight",
+      "code": "PRP-029",
+      "purpose": "fold-and-flight",
+      "category": "prop",
+      "subjects": [
+        "PRP-029",
+        "PRP-025"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Letter-to-paper-bird transformation, flight, landing/unfolding and static equivalent."
+    },
+    {
+      "id": "PRP-030-bottle-function",
+      "code": "PRP-030",
+      "purpose": "bottle-function",
+      "category": "prop",
+      "subjects": [
+        "PRP-030"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Sealed/open, float, drift, retrieval, safe dock reach, solo return and shared delivery."
+    },
+    {
+      "id": "COL-043-overview",
+      "code": "COL-043",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-025",
+        "PRP-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Resident and player paper, envelopes, folded states and legible text.",
+      "collectionId": "COL-PRP-05"
+    },
+    {
+      "id": "COL-044-overview",
+      "code": "COL-044",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-026",
+        "PRP-025"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Wax seals, embossed motifs, stamp designs and materials.",
+      "collectionId": "COL-PRP-06"
+    },
+    {
+      "id": "COL-045-overview",
+      "code": "COL-045",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-027",
+        "FOD-006",
+        "DEC-004"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Wrapping, tags, tied/open states, representative contents, recipient acceptance.",
+      "collectionId": "COL-PRP-07"
+    },
+    {
+      "id": "COL-046-overview",
+      "code": "COL-046",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-028",
+        "PRP-025"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Distinct authored resident stationery/postcards, non-identifying scenic illustrations.",
+      "collectionId": "COL-PRP-08"
+    },
+    {
+      "id": "COL-047-overview",
+      "code": "COL-047",
+      "purpose": "overview",
+      "category": "decor",
+      "subjects": [
+        "DEC-019",
+        "PRP-017",
+        "FUR-014",
+        "FUR-012",
+        "PRP-025",
+        "PRP-028"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Board, pinned/framed/archived options, private/shared consent states.",
+      "collectionId": "COL-DEC-05"
+    },
+    {
+      "id": "CH-03-delivery-motion",
+      "code": "CH-03",
+      "purpose": "delivery-motion",
+      "category": "people",
+      "subjects": [
+        "CH-03",
+        "PRP-025",
+        "PRP-027"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Preserve Button identity; carry, perch, takeoff, flight, drop/retrieve, safe grip/clearance and static alternative."
+    },
+    {
+      "id": "PRP-024-starpost-system",
+      "code": "PRP-024",
+      "purpose": "starpost-system",
+      "category": "prop",
+      "subjects": [
+        "PRP-023",
+        "PRP-024",
+        "PRP-025",
+        "PRP-026",
+        "PRP-027",
+        "PRP-028",
+        "PRP-029",
+        "PRP-030",
+        "DEC-019",
+        "CH-03",
+        "FUR-012",
+        "FUR-014",
+        "FOD-006"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/starpost.md",
+      "note": "Unified communication, physical and remote routes, availability states, privacy, notifications and accessible alternatives."
     }
   ],
   "legacyReferences": [
