@@ -12,11 +12,11 @@ Founder-approved December 10, 2026 (D-026). [Machine-readable register](asset-re
 
 ## Allocation conventions
 
-Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (botanical), NAT (natural), MAT (material), TER (terrain), ARC (architecture), FUR (furniture), PRP (prop), FOD (food), WLD (wildlife), WAR (wearables, future allocation), DEC (decor), LGT (lighting), FX (effects), SKY (sky) use three digits, monotonically allocated after checking current registry and inventory. COL-nnn document codes are permanent and distinct from human collection IDs. Existing CF scene codes and CH-08 expression overview remain legacy reference codes, not mesh IDs. Keep naming changes as metadata/aliases; do not recycle or silently replace identifiers. The register does not allocate unspecified individual variants, species, clothing designs or models yet.
+Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (botanical), NAT (natural), MAT (material), TER (terrain), ARC (architecture), FUR (furniture), PRP (prop), FOD (food), WLD (wildlife), WAR (wearables, future allocation), DEC (decor), LGT (lighting), FX (effects), SKY (sky), BRD (brand identity and opening screen) use three digits, monotonically allocated after checking current registry and inventory. COL-nnn document codes are permanent and distinct from human collection IDs. Existing CF scene codes and CH-08 expression overview remain legacy reference codes, not mesh IDs. Keep naming changes as metadata/aliases; do not recycle or silently replace identifiers. The register does not allocate unspecified individual variants, species, clothing designs or models yet.
 
 ## Current scope
 
-239 identity/type/family/system records, 47 collection records, 205 distinct sheet assignments (196 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 19 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
+242 identity/type/family/system records, 47 collection records, 211 distinct sheet assignments (202 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 20 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
 
 ## Cottage production (D-027)
 
@@ -30,6 +30,10 @@ Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (
 
 [Correspondence and gifts specification](starpost.md) governs the nine new identities and eleven required assignments. Reuse the writing desk, Mercury letters, book, gifts, frames and Button identity. The portable UI, physical mailbox and deliveries share one record; system study is not a new mesh. Resident routines and real-player consent and safety are gameplay requirements. No accepted art or runtime implementation implied.
 
+## Where Wonder Sleeps (D-031)
+
+[Title-screen and branding specification](title-screen.md) governs BRD-001 wordmark/emblem, BRD-002 2D composition, BRD-003 menu, and six required assignments. Reuse canonical subject identities for illustrated toys and props; variants and layers do not require duplicate 3D assets. Use branding-specific Concept Engine coverage and editable 2D handoff, not forced mesh construction. Existing Studio object template fallback does not establish a finished branding template; adapt when assigned. Name clearance and exact plan/art approval remain separate.
+
 ## Studio integration boundary
 
-M3 (D-028) reads the register through a checksummed digest in the Studio library index to identify sheet assignments and subjects in handoff packages and Foundry seeds. JSON here remains the only source of truth. The existing private Studio workflow follows register/coverage updates; M4 may expose a searchable view when assigned. Do not invent remote edits or synchronization. No Studio source, game runtime, deployment configuration or new service changes are authorized by D-029 or D-030.
+M3 (D-028) reads the register through a checksummed digest in the Studio library index to identify sheet assignments and subjects in handoff packages and Foundry seeds. JSON here remains the only source of truth. The existing private Studio workflow follows register/coverage updates; M4 may expose a searchable view when assigned. Do not invent remote edits or synchronization. No Studio source, game runtime, deployment configuration or new service changes are authorized by D-029, D-030 or D-031.

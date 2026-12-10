@@ -428,7 +428,7 @@ Exports and shared images leave out raw birth details, private relationship labe
 
 ### The title screen
 
-A recognisable Where Stars Hatch logo, once the name has cleared its checks. Two stars trace the mark in a short, skippable animation. **Play** starts a first visit; **Return to garden** resumes a saved one. The first tap can start the lullaby if sound is on. A way back to the title keeps the garden safe. No long opening video.
+**Approved direction (D-031):** [Where Wonder Sleeps](title-screen.md), the internal name of the title illustration, is a warm layered 2D storybook bedroom vignette: four ordinary felt Hatchling toys, Mrs. Birdsong and Button, a toy chest, meaningful keepsakes and an open-curtained window with moonlit trees and two stars. This symbolic room precedes birth entry and is not a playable location. A distinctive bespoke Where Stars Hatch wordmark and paired-star emblem are required, with name clearance before final adoption. Two stars trace the mark in a brief, skippable animation; static reduced-motion equivalent, inanimate toys and gentle atmospheric layers. First visit: **Play**, Settings, Credits. Returning: **Return to garden**, New game, Settings, Credits. Live accessible controls sit in reserved space in responsive phone/tablet/desktop compositions. The first permitted tap can start the lullaby if sound is on. Return-to-title and new-garden actions preserve saves and explicit recovery/replacement protections. No long opening video, ads or required account. Play leads to the existing optional introduction, then birth information and actual hatching; returning players go directly to their garden.
 
 ### The first minutes
 

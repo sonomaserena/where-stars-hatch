@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "approvedDate": "2026-12-10",
   "source": {
     "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
@@ -8,7 +8,8 @@
     "inventory": "concept-art/README.md",
     "cottageDecision": "D-027 (2026-12-10)",
     "livingRhythmDecision": "D-029 (2026-12-10)",
-    "starpostDecision": "D-030 (2026-12-10)"
+    "starpostDecision": "D-030 (2026-12-10)",
+    "titleScreenDecision": "D-031 (2026-12-10)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
@@ -18,7 +19,8 @@
     "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes.",
     "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied.",
     "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
-    "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied."
+    "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied.",
+    "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required."
   ],
   "assets": [
     {
@@ -2053,6 +2055,33 @@
       "identityStatus": "reserved",
       "specification": "design/starpost.md",
       "note": "Consent-aware display of selected correspondence; reuse memory frames."
+    },
+    {
+      "id": "BRD-001",
+      "name": "Where Stars Hatch wordmark and emblem",
+      "category": "branding",
+      "kind": "brand-identity",
+      "identityStatus": "reserved",
+      "specification": "design/title-screen.md",
+      "note": "One identity; stacked/horizontal/small/monochrome marks and app icon are variants; name clearance before final adoption."
+    },
+    {
+      "id": "BRD-002",
+      "name": "Where Wonder Sleeps",
+      "category": "branding",
+      "kind": "2d-composition",
+      "identityStatus": "reserved",
+      "specification": "design/title-screen.md",
+      "note": "Internal scene name only; modular illustrated bedroom title scene, reusable components derived from existing identities, no new playable room or meshes."
+    },
+    {
+      "id": "BRD-003",
+      "name": "Title screen menu and navigation",
+      "category": "branding",
+      "kind": "interface",
+      "identityStatus": "reserved",
+      "specification": "design/title-screen.md",
+      "note": "Responsive live controls, first/returning player states and safe transitions; not baked into scene art."
     }
   ],
   "collections": [
@@ -6026,6 +6055,117 @@
       "status": "unverified",
       "specification": "design/starpost.md",
       "note": "Unified communication, physical and remote routes, availability states, privacy, notifications and accessible alternatives."
+    },
+    {
+      "id": "BRD-001-wordmark",
+      "code": "BRD-001",
+      "purpose": "wordmark",
+      "category": "branding",
+      "subjects": [
+        "BRD-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Bespoke storybook serif exploration and primary stacked mark; horizontal, simplified, light/dark and monochrome variations, legibility, spacing and independent editable vector masters."
+    },
+    {
+      "id": "BRD-001-emblem-icons",
+      "code": "BRD-001",
+      "purpose": "emblem-icons",
+      "category": "branding",
+      "subjects": [
+        "BRD-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Paired-star mark and curved thread/orbital gesture; app icon/favicon sizes, masks and contrast; same brand identity."
+    },
+    {
+      "id": "BRD-002-bedroom-composition",
+      "code": "BRD-002",
+      "purpose": "bedroom-composition",
+      "category": "branding",
+      "subjects": [
+        "BRD-002",
+        "BRD-001",
+        "BRD-003"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Master illustrated vignette, chest, window, toys, negative space, silhouette hierarchy, warm/cool lighting, no baked text or controls."
+    },
+    {
+      "id": "BRD-002-modular-layers",
+      "code": "BRD-002",
+      "purpose": "modular-layers",
+      "category": "branding",
+      "subjects": [
+        "BRD-002",
+        "CH-04:Hatchling",
+        "CH-05:Hatchling",
+        "CH-06:Hatchling",
+        "CH-07:Hatchling",
+        "CH-02",
+        "CH-03",
+        "CH-13",
+        "ARC-001",
+        "T01",
+        "T02",
+        "PRP-025",
+        "PRP-026",
+        "PRP-008",
+        "PRP-005",
+        "FUR-003"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Layered bedroom, sky/tree forms, curtains, chest and textiles; four inanimate hatchling toys, Mrs. Birdsong and Button, miniature egg/cottage/letter/flower/book/lantern, clean edges, common scene perspective and reusable transparent assets. Existing subjects are visual references, not new meshes."
+    },
+    {
+      "id": "BRD-003-responsive-menu",
+      "code": "BRD-003",
+      "purpose": "responsive-menu",
+      "category": "branding",
+      "subjects": [
+        "BRD-003",
+        "BRD-001",
+        "BRD-002"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Phone/tablet portrait and landscape, desktop; first and returning menu states, safe areas, accessible live controls, save protection, sample/intro and settings."
+    },
+    {
+      "id": "BRD-002-atmosphere-transition",
+      "code": "BRD-002",
+      "purpose": "atmosphere-transition",
+      "category": "branding",
+      "subjects": [
+        "BRD-002",
+        "BRD-001",
+        "BRD-003"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/title-screen.md",
+      "note": "Static and subtle motion keyframes, paired-star reveal, window/curtain/light overlays and Play-to-intro transition, audio onset and reduced-motion equivalent."
     }
   ],
   "legacyReferences": [
