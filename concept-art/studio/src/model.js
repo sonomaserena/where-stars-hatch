@@ -31,9 +31,15 @@ export function validateTemplate(t) {
     if (!b || b.x < 0 || b.y < 0 || b.x + b.w > width || b.y + b.h > height || b.w <= 0 || b.h <= 0) errors.push(`${s.id}: box outside canvas`);
     if (s.baseline && t.baselines[s.baseline] === undefined) errors.push(`${s.id}: unknown baseline ${s.baseline}`);
     if (s.kind === 'text' && !t.theme.styles[s.style]) errors.push(`${s.id}: unknown style ${s.style}`);
+    if (s.page && !(t.pages ?? []).some((p) => p.id === s.page)) errors.push(`${s.id}: unknown page ${s.page}`);
+  }
+  for (const s of t.slots ?? []) if (s.contentFrom && !ids.has(s.contentFrom)) errors.push(`${s.id}: shares content with missing slot ${s.contentFrom}`);
+  if (t.minTextSize) {
+    for (const [name, st] of Object.entries(t.theme.styles)) if (st.size < t.minTextSize) errors.push(`style ${name}: ${st.size} pt is below the ${t.minTextSize} pt minimum`);
   }
   const art = (t.slots ?? []).filter((s) => s.kind !== 'text');
   for (let i = 0; i < art.length; i++) for (let j = i + 1; j < art.length; j++) {
+    if ((art[i].page ?? '') !== (art[j].page ?? '')) continue;
     const a = art[i].box, b = art[j].box;
     if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) errors.push(`art slots overlap: ${art[i].id} / ${art[j].id}`);
   }
@@ -56,7 +62,9 @@ export function validateProject(p, t) {
   for (const id of Object.keys(p.slots ?? {})) if (!bySlot[id]) errors.push(`assignment for unknown slot ${id}`);
   for (const s of t.slots) {
     const a = p.slots?.[s.id];
-    if (!a) { errors.push(`slot ${s.id} unassigned`); continue; }
+    if (s.contentFrom) { if (a) errors.push(`${s.id}: shares ${s.contentFrom}, assign that slot instead`); continue; }
+    if (!a) { if (!t.allowEmpty) errors.push(`slot ${s.id} unassigned`); continue; }
+    if (t.allowEmpty && (s.kind === 'image' ? !a.source : s.kind === 'swatch' ? !a.hex : false)) continue; // still a placeholder
     if (s.kind === 'image') {
       const src = p.sources?.[a.source];
       if (!src) { errors.push(`${s.id}: missing source ${a.source}`); continue; }
@@ -72,6 +80,41 @@ export function validateProject(p, t) {
     }
   }
   return errors;
+}
+
+// How much of the sheet's required coverage is filled with real content. Placeholder art counts as
+// filled only when the caller asks (placeholder sources carry status "placeholder").
+export function coverageStatus(t, p, { countPlaceholders = false } = {}) {
+  const bySlot = Object.fromEntries(t.slots.map((s) => [s.id, s]));
+  const filled = (id) => {
+    const a = p.slots?.[id];
+    if (!a || a.visible === false) return false;
+    if (bySlot[id]?.kind === 'swatch' && !a.hex) return false;
+    if (a.placeholder && !countPlaceholders) return false;
+    if (bySlot[id]?.kind === 'swatch') return true;
+    const src = p.sources?.[a.source];
+    return !!src && (countPlaceholders || src.status !== 'placeholder');
+  };
+  return (t.coverage ?? []).map((c) => {
+    const done = c.slots.filter(filled).length;
+    return { id: c.id, page: c.page ?? null, label: c.label ?? c.id, optional: !!c.optional, required: c.slots.length, filled: done, complete: done === c.slots.length };
+  });
+}
+
+// After a layout change (an optional section hidden, a repeat count lowered), park assignments
+// whose slots no longer exist instead of dropping them, and bring them back when the slot returns.
+export function reconcileSlots(project, template) {
+  const ids = new Set(template.slots.map((s) => s.id));
+  const slots = {};
+  const parked = { ...(project.parked ?? {}) };
+  for (const [id, a] of Object.entries(project.slots ?? {})) (ids.has(id) ? slots : parked)[id] = a;
+  for (const id of ids) if (!slots[id] && parked[id]) { slots[id] = parked[id]; delete parked[id]; }
+  return { ...project, slots, parked };
+}
+
+export function newProject(ref, { id, asset } = {}) {
+  return { format: PROJECT_FORMAT, id: id ?? `${ref.id}-draft`, revision: 1, template: { id: ref.id, revision: ref.revision, options: ref.options ?? {} },
+    asset: asset ?? { code: '', title: '' }, status: 'draft', sources: {}, slots: {}, parked: {}, history: [] };
 }
 
 // Replace one slot's assignment, keeping the previous one in history. Returns a new project.
@@ -105,19 +148,21 @@ export function rasterReport(template, project, placeImage, exportScale = 1) {
   const rows = [];
   for (const s of template.slots) {
     const a = project.slots[s.id];
-    if (s.kind !== 'image' || !a || a.visible === false) continue;
+    if (s.kind !== 'image' || !a || !a.crop || !a.source || a.visible === false) continue;
     const p = placeImage(s, a, template);
     const density = p.scale * exportScale;
-    rows.push({ slot: s.id, source: a.source, displayScale: +p.scale.toFixed(3), outputPxPerSourcePx: +density.toFixed(3), upsampled: density > 1.001 });
+    const vector = project.sources?.[a.source]?.mime === 'image/svg+xml'; // vector sources scale without loss
+    rows.push({ slot: s.id, source: a.source, displayScale: +p.scale.toFixed(3), outputPxPerSourcePx: +density.toFixed(3), vector, upsampled: !vector && density > 1.001 });
   }
   return rows;
 }
 
-export function provenance(template, project, exportScale, placeImage) {
+export function provenance(template, project, exportScale, placeImage, page = null) {
   return {
     format: 'wsh-studio-export',
+    page,
     exportedAt: new Date().toISOString(),
-    template: { id: template.id, revision: template.revision },
+    template: { id: template.id, revision: template.revision, options: template.options ?? null, tokensRevision: template.tokensRevision ?? null },
     project: { id: project.id, asset: project.asset, status: project.status },
     exportScale,
     sources: Object.fromEntries(Object.entries(project.sources).map(([id, s]) => [id, { path: s.path ?? null, name: s.name ?? null, sha256: s.sha256, revision: s.revision ?? null, status: s.status }])),

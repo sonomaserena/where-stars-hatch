@@ -1,0 +1,329 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "environment-tree",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Tree species sheet",
+ "category": "environment",
+ "coverageKey": "tree",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · ENVIRONMENT",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "identity",
+   "title": "Identity, views and seasons",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What this species is, where it\ngrows and how it should feel\nup close.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "silhouette",
+      "default": "SILHOUETTE KEY"
+     },
+     {
+      "kind": "body",
+      "id": "silhouette-text",
+      "default": "[Crown, trunk and outline in\na few words, as read at\nWander distance.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "feeling",
+      "default": "PLAYER FEELING"
+     },
+     {
+      "kind": "body",
+      "id": "feeling-text",
+      "default": "[The moment this tree should\ncreate for the player.]",
+      "height": 58
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "seasonal",
+      "default": "SEASONAL BEHAVIOUR"
+     },
+     {
+      "kind": "body",
+      "id": "seasonal-text",
+      "default": "[What changes across the year,\nand what never changes.]",
+      "height": 58
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "views",
+     "weight": 1.15,
+     "sections": [
+      {
+       "id": "turnaround",
+       "title": "TURNAROUND",
+       "note": "Same tree · one ground line · illustrative views",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "art",
+         "sublabel": "0°"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "45°"
+        },
+        {
+         "id": "left",
+         "label": "LEFT",
+         "role": "art",
+         "sublabel": "90°"
+        },
+        {
+         "id": "back",
+         "label": "BACK",
+         "role": "art",
+         "sublabel": "180°"
+        },
+        {
+         "id": "right",
+         "label": "RIGHT",
+         "role": "art",
+         "sublabel": "270°"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seasons",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "seasons",
+       "title": "SEASONAL STUDIES",
+       "note": "Same tree, same view",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "spring",
+         "label": "SPRING",
+         "role": "art"
+        },
+        {
+         "id": "summer",
+         "label": "SUMMER",
+         "role": "art"
+        },
+        {
+         "id": "autumn",
+         "label": "AUTUMN",
+         "role": "art"
+        },
+        {
+         "id": "winter",
+         "label": "WINTER",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "states",
+     "weight": 0.92,
+     "sections": [
+      {
+       "id": "overlays",
+       "title": "OVERLAY STATES",
+       "note": "Cozy and festive · off and on",
+       "optional": true,
+       "baseline": true,
+       "panels": [
+        {
+         "id": "cozy-off",
+         "label": "COZY · OFF",
+         "role": "art"
+        },
+        {
+         "id": "cozy-on",
+         "label": "COZY · ON",
+         "role": "art"
+        },
+        {
+         "id": "festive-off",
+         "label": "FESTIVE · OFF",
+         "role": "art"
+        },
+        {
+         "id": "festive-on",
+         "label": "FESTIVE · ON",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "look-closer",
+       "title": "LOOK CLOSER",
+       "optional": true,
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "detail"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "Construction, scale and materials",
+   "rows": [
+    {
+     "id": "structure",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "structure",
+       "title": "STRUCTURE",
+       "note": "Illustrative construction — not measured",
+       "panels": [
+        {
+         "id": "bare-front",
+         "label": "BARE · FRONT",
+         "role": "diagram"
+        },
+        {
+         "id": "bare-side",
+         "label": "BARE · SIDE",
+         "role": "diagram"
+        },
+        {
+         "id": "root-plan",
+         "label": "ROOT & BRANCH PLAN",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE & READ",
+       "note": "Against a resident · from the game camera",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art"
+        },
+        {
+         "id": "camera",
+         "label": "GAMEPLAY CAMERA",
+         "role": "art"
+        },
+        {
+         "id": "silhouette",
+         "label": "SILHOUETTE · 64 PX",
+         "role": "art"
+        },
+        {
+         "id": "grove",
+         "label": "GROVE",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "modules",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "modules",
+       "title": "MODULAR PIECES",
+       "note": "Reusable clusters and parts",
+       "repeat": {
+        "prefix": "piece",
+        "label": "PIECE",
+        "default": 6,
+        "min": 3,
+        "max": 9,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "note": "Exact values from the plan",
+       "swatches": {
+        "default": 8,
+        "min": 4,
+        "max": 10,
+        "columns": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.42,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "span": 2,
+       "notes": "[Construction intent, modular reuse, level of detail and runtime notes. Mark provisional values as provisional.]"
+      },
+      {
+       "id": "handoff",
+       "title": "HANDOFF",
+       "span": 1,
+       "notes": "[Asset Foundry record · negative space\nand articulation gate · open questions]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

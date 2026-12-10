@@ -1,0 +1,236 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "object-turnaround",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Prop, furniture and natural object sheet",
+ "category": "objects",
+ "coverageKey": "prop",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · OBJECTS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "object",
+   "title": "Views, states and construction",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What it is, who uses it and\nwhere it lives.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "use",
+      "default": "USE & INTERACTION"
+     },
+     {
+      "kind": "body",
+      "id": "use-text",
+      "default": "[How hands or paws meet it.\nWhat opens, lights or moves.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "family",
+      "default": "FAMILY"
+     },
+     {
+      "kind": "body",
+      "id": "family-text",
+      "default": "[Related pieces that should\nshare its silhouette.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "views",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "turnaround",
+       "title": "TURNAROUND",
+       "note": "One ground line · illustrative views",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "front",
+         "label": "FRONT",
+         "role": "art",
+         "sublabel": "0°"
+        },
+        {
+         "id": "three-quarter",
+         "label": "THREE-QUARTER",
+         "role": "art",
+         "sublabel": "45°"
+        },
+        {
+         "id": "side",
+         "label": "SIDE",
+         "role": "art",
+         "sublabel": "90°"
+        },
+        {
+         "id": "back",
+         "label": "BACK",
+         "role": "art",
+         "sublabel": "180°"
+        },
+        {
+         "id": "top",
+         "label": "TOP",
+         "role": "art",
+         "sublabel": "plan"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "states",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "states",
+       "title": "STATES",
+       "note": "Off and on · open and closed",
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "role": "art"
+       }
+      },
+      {
+       "id": "contact",
+       "title": "CONTACT & GRIP",
+       "note": "Illustrative",
+       "panels": [
+        {
+         "id": "underside",
+         "label": "UNDERSIDE",
+         "role": "diagram"
+        },
+        {
+         "id": "grip",
+         "label": "GRIP OR SEAT",
+         "role": "diagram"
+        }
+       ]
+      },
+      {
+       "id": "scale",
+       "title": "SCALE",
+       "panels": [
+        {
+         "id": "with-resident",
+         "label": "WITH A RESIDENT",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "details",
+     "weight": 0.95,
+     "sections": [
+      {
+       "id": "details",
+       "title": "DETAILS",
+       "frame": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "default": 4,
+        "min": 1,
+        "max": 5,
+        "role": "detail"
+       }
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variations",
+   "title": "Variations and notes",
+   "optional": true,
+   "rows": [
+    {
+     "id": "variations",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "variations",
+       "title": "VARIATIONS",
+       "note": "One silhouette family",
+       "repeat": {
+        "prefix": "variant",
+        "label": "VARIANT",
+        "default": 5,
+        "min": 2,
+        "max": 8,
+        "role": "art"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Construction, articulation and runtime notes. Mark provisional values as provisional.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

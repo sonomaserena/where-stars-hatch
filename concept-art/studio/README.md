@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 (working modular compositor) implemented and tested locally; see [M1 implementation](#m1-implementation). M2–M4 not started. Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio).
+Status: founder-approved plan, December 10, 2026. M1 (working modular compositor) implemented and tested locally; see [M1 implementation](#m1-implementation). The founder's December 10 clarification and the work started under it are recorded in [Template system](#template-system-in-progress). M2–M4 not started. Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio).
 
 ## Scope and authority
 
@@ -91,3 +91,40 @@ The 32 image panels are crops of the founder-approved plate (`concept-art/enviro
 - The bundled fonts are Latin subsets. The "≈" in the scale labels falls back to a system font.
 - Saved projects embed images by default (about 3.7 MB for the pilot). Turn this off to reference repository paths only.
 - The edit history grows with every edit and is not pruned.
+
+## Template system (in progress)
+
+**Founder clarification, December 10, 2026.** Existing concept sheets, T01 and T02 included, are visual references and starting points only. Their layouts, typography, measurements and technical illustrations may contain errors. The Studio establishes its own refined, standardized templates, informed by the strongest qualities of those sheets and the visual specification. Artistic identities and recorded approvals stay as they are. The founder gave advance approval to refine or restructure any architectural, technical, organizational or visual-template decision where a better approach is demonstrable, provided the core vision holds: separate, browser-based, local-first, mobile-friendly, eventually a PWA on private Cloudflare hosting. Material improvements are documented here. Templates are native, blank and reusable, rendered as SVG from editable layout components, with empty artwork placeholders, adjustable panels, optional sections, extra pages and category-specific requirements, all in one shared Celestial Folkcraft design system. Placeholder art tests the compositor before real illustrations go in. The illustrative blank template the founder attached is a reference, not an approved or mandatory layout.
+
+**Refinements made under that approval, with reasons.**
+
+- Templates are now described as layouts, compiled to geometry, rather than hand-placed coordinates. The M1 template had 102 absolute boxes shaped around T01's counts, so a species with six materials instead of seven needed a new template. A layout is a set of pages, rows, sections and panels. The compiler (`src/layout.js`) computes every box, so hiding a section, changing a panel count or reweighting a row reflows the page with no overlaps.
+- One design system for every template: `design-system/tokens.json` holds page geometry, colours, type styles, radii and ornament sizes. The colours come from the canonical palette and the T01 plate's parchment and inks. Changing it is a new tokens revision, and each layout names the revision it was drawn for.
+- No text smaller than 11 pt. T01's smallest labels were 9.5 pt and hard to read at sheet size, so the validator now rejects any style below the minimum.
+- Two pages per sheet set instead of one crowded page. Page one carries identity, views and seasons. Page two carries construction, scale, modules, materials and notes. Later pages can be marked optional and switched off. The header and status footer repeat on every page from a single editable source.
+- Ornaments are vector, drawn by code: corner sprigs with leaves and five-petal blossoms, and an ornamental rule with a centre diamond. They stay sharp at any export size and cost nothing to restyle.
+- Empty slots are first-class. An unfilled panel draws a quiet dashed placeholder naming what belongs there, with its ground line. Diagram panels carry a faint construction grid and the note "Illustrative construction — not measured", so artistic views are never mistaken for measured orthographics.
+- Coverage maps to `concept-art/engine/coverage.json` categories. Each section declares which of its panels are required, and the model reports how much required coverage holds real artwork, counting placeholders separately.
+- Changing a layout never loses work. Assignments for slots a layout change removes are parked and come back when the slot returns.
+- The 1536 × 1024 page stays, matching the 3:2 sheets the image generator delivers. The M1 `tree-species` template stays in the catalog as pilot evidence, not as the standard.
+
+**Built so far (not yet wired into the page).**
+
+| Path | What it is |
+| --- | --- |
+| `design-system/tokens.json` | Shared design tokens, revision 1 |
+| `src/layout.js` | Layout compiler: pages, rows, sections, panels, sidebar, header, footer, ornaments, placeholders, layout controls |
+| `src/catalog.js` | Every template this build can open, and how to compile a layout with a project's options |
+| `src/placeholders.js` | Programmatic placeholder art (tree, tuft, figure, object, diagram, detail), marked PLACEHOLDER, with known ground lines |
+| `src/compose.js`, `src/model.js` | Renderer and model extended: pages, shared header text, vector ornaments, placeholder panels and swatches, optional empty slots, minimum type size, coverage status, slot parking |
+| `templates/*.layout.json` | Four blank layouts: environment tree, ground cover, resident or companion, prop or object |
+| `previews/*.png`, `tools/preview-blank.mjs` | Blank renders of every page of the four layouts, and the script that makes them |
+
+**Verified.** All five catalog templates compile and validate, with no overlapping panels and no style under 11 pt. The M1 tests still pass, and the M1 pilot still validates and renders as before. The blank previews were rendered in headless Chromium and reviewed by eye.
+
+**Not done yet.** The page still opens only the M1 template. Next steps, in order:
+
+1. Wire the catalog into `app.js`: a new blank sheet, page tabs and per-page export, controls for sections, counts and rows, and placeholder fill and clear.
+2. Add Node and browser tests for layout invariants and placeholder composition.
+3. Rebuild T01 on the new tree template from the approved plate crops, never enlarging a crop past its source pixels.
+4. Record D-024 in `design/decisions.md`.

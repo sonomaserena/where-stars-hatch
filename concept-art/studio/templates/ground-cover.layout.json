@@ -1,0 +1,251 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "ground-cover",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Grass and ground cover sheet",
+ "category": "environment",
+ "coverageKey": "ground",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · ENVIRONMENT",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "patch",
+   "title": "Patch, seasons and density",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What grows here, how dense\nit is and how it moves.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "read",
+      "default": "GAMEPLAY READ"
+     },
+     {
+      "kind": "body",
+      "id": "read-text",
+      "default": "[How the patch reads at\nWander distance and where\npaths must stay clear.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "planting",
+      "default": "PLANTING RULES"
+     },
+     {
+      "kind": "body",
+      "id": "planting-text",
+      "default": "[Density, spacing, edges and\nwhat it may grow beside.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "seasonal",
+      "default": "SEASONAL BEHAVIOUR"
+     },
+     {
+      "kind": "body",
+      "id": "seasonal-text",
+      "default": "[What changes across the year.]",
+      "height": 44
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "patch",
+     "weight": 1.1,
+     "sections": [
+      {
+       "id": "patch-views",
+       "title": "REPEATABLE PATCH",
+       "note": "One patch, several readings",
+       "panels": [
+        {
+         "id": "top",
+         "label": "TOP VIEW",
+         "role": "art",
+         "sublabel": "tiles on all edges"
+        },
+        {
+         "id": "grazing",
+         "label": "GRAZING VIEW",
+         "role": "art",
+         "sublabel": "player eye height"
+        },
+        {
+         "id": "tuft-section",
+         "label": "TUFT SECTION",
+         "role": "diagram",
+         "sublabel": "illustrative"
+        },
+        {
+         "id": "blade",
+         "label": "BLADE & LEAF",
+         "role": "detail",
+         "sublabel": "shape detail"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "seasons",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "seasons",
+       "title": "SEASONAL STUDIES",
+       "note": "Same patch, same view",
+       "baseline": true,
+       "panels": [
+        {
+         "id": "spring",
+         "label": "SPRING",
+         "role": "art"
+        },
+        {
+         "id": "summer",
+         "label": "SUMMER",
+         "role": "art"
+        },
+        {
+         "id": "autumn",
+         "label": "AUTUMN",
+         "role": "art"
+        },
+        {
+         "id": "winter",
+         "label": "WINTER",
+         "role": "art"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "density",
+       "title": "DENSITY & SEAMS",
+       "note": "Two densities · path clearance",
+       "panels": [
+        {
+         "id": "seam-sparse",
+         "label": "SEAM · SPARSE",
+         "role": "art"
+        },
+        {
+         "id": "seam-dense",
+         "label": "SEAM · DENSE",
+         "role": "art"
+        },
+        {
+         "id": "path",
+         "label": "PATH CLEARANCE",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "waterline",
+       "title": "WATERLINE",
+       "optional": true,
+       "panels": [
+        {
+         "id": "waterline",
+         "label": "AT THE WATER",
+         "role": "art"
+        }
+       ]
+      },
+      {
+       "id": "materials",
+       "title": "MATERIALS",
+       "swatches": {
+        "default": 6,
+        "min": 3,
+        "max": 8,
+        "columns": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "studies",
+   "title": "Edge studies and notes",
+   "optional": true,
+   "rows": [
+    {
+     "id": "studies",
+     "weight": 1.2,
+     "sections": [
+      {
+       "id": "edges",
+       "title": "EDGE STUDIES",
+       "note": "Moss, litter and snowy edges",
+       "repeat": {
+        "prefix": "study",
+        "label": "STUDY",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "role": "detail"
+       }
+      }
+     ]
+    },
+    {
+     "id": "notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "production-notes",
+       "title": "PRODUCTION NOTES",
+       "notes": "[Instancing, wind response, level of detail and runtime notes. Mark provisional values as provisional.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

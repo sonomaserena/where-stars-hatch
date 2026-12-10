@@ -93,7 +93,7 @@ function swatchMarkup(slot, a, template, sources, theme, gid) {
     const p = placeImage(sub, { crop: t.crop, fit: 'cover' }, template);
     tex = `<g clip-path="url(#chip-${gid})"><svg x="${num(p.x)}" y="${num(p.y)}" width="${num(p.w)}" height="${num(p.h)}" viewBox="${t.crop.x} ${t.crop.y} ${t.crop.w} ${t.crop.h}" preserveAspectRatio="none" overflow="hidden"><use href="#src-${safeId(t.source)}"/></svg></g>`;
   }
-  const { st, attrs } = textAttrs('tiny', theme);
+  const { st, attrs } = textAttrs(theme.styles.swatchName ? 'swatchName' : 'tiny', theme);
   const names = String(a.name ?? '').split('\n');
   const cx = b.x + chip / 2;
   let y = b.y + chip + st.size + 3;
@@ -114,12 +114,70 @@ export function renderSlot(slot, assignment, template, sources, theme) {
   const a = assignment ?? {};
   let inner = '';
   if (a.visible === false) inner = '';
-  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : '';
-  else if (slot.kind === 'text') inner = textMarkup(slot, a, theme);
-  else if (slot.kind === 'swatch') inner = swatchMarkup(slot, a, template, sources, theme, gid);
+  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : placeholderMarkup(slot, template, theme);
+  else if (slot.kind === 'text') inner = textMarkup(slot, { text: slot.default ?? '', ...a }, theme);
+  else if (slot.kind === 'swatch') inner = a.hex ? swatchMarkup(slot, a, template, sources, theme, gid) : emptySwatchMarkup(slot, a, theme);
   else throw Error('Unknown slot kind ' + slot.kind);
   const hidden = a.visible === false ? ' data-hidden="true"' : '';
   return `<g id="slot-${gid}" data-slot="${esc(slot.id)}" data-kind="${slot.kind}"${hidden}>${inner}</g>`;
+}
+
+// Empty image slot: a quiet dashed panel naming what belongs there, with its ground line if any.
+function placeholderMarkup(slot, template, theme) {
+  const b = slot.box;
+  const c = (k) => themeColor(theme, k);
+  const r = theme.radii?.panel ?? 6;
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  const [role, ...rest] = String(slot.placeholder ?? 'Artwork').split(' · ');
+  const st = theme.styles.placeholder ?? theme.styles.annotation;
+  const fam = theme.fonts[st.font];
+  const baseline = slot.baseline ? template.baselines[slot.baseline] : undefined;
+  const leaf = (rot) => `<path d="M0 0Q5 -3.4 10 0Q5 3.4 0 0Z" transform="translate(${num(cx)} ${num(cy - 14)}) rotate(${rot})" fill="${c('placeholderStroke')}"/>`;
+  const ground = baseline !== undefined ? `<line x1="${num(b.x + 10)}" x2="${num(b.x + b.w - 10)}" y1="${num(baseline)}" y2="${num(baseline)}" stroke="${c('placeholderStroke')}" stroke-width="0.8" stroke-dasharray="2 4"/>` : '';
+  const lines = [role, rest.join(' · ')].filter(Boolean);
+  const t = lines.map((l, i) => `<tspan x="${num(cx)}" y="${num(cy + 8 + i * (st.size + 3))}">${esc(l)}</tspan>`).join('');
+  const gid = safeId(slot.id);
+  const grid = slot.role === 'diagram'
+    ? `<pattern id="grid-${gid}" patternUnits="userSpaceOnUse" x="${num(b.x)}" y="${num(b.y)}" width="16" height="16"><path d="M16 0H0V16" fill="none" stroke="${c('placeholderStroke')}" stroke-width="0.5" stroke-opacity="0.55"/></pattern>` +
+      `<rect x="${num(b.x)}" y="${num(b.y)}" width="${num(b.w)}" height="${num(b.h)}" rx="${r}" fill="url(#grid-${gid})"/>`
+    : '';
+  return `<rect x="${num(b.x)}" y="${num(b.y)}" width="${num(b.w)}" height="${num(b.h)}" rx="${r}" fill="${c('placeholderFill')}" stroke="${c('placeholderStroke')}" stroke-width="0.9" stroke-dasharray="5 4" data-placeholder="true"/>` +
+    grid + ground + leaf(-90) + leaf(-140) + leaf(-40) +
+    `<text font-family="${esc(fam)}" font-size="${st.size}" font-style="${st.italic ? 'italic' : 'normal'}" font-weight="${st.weight ?? 400}" fill="${c(st.color)}" text-anchor="middle" style="font-variant-numeric:lining-nums" data-box="${num(b.x)} ${num(b.y)} ${num(b.w)} ${num(b.h)}">${t}</text>`;
+}
+
+function emptySwatchMarkup(slot, a, theme) {
+  const b = slot.box;
+  const chip = b.w;
+  const c = (k) => themeColor(theme, k);
+  const { st, attrs } = textAttrs(theme.styles.swatchName ? 'swatchName' : 'tiny', theme);
+  const names = String(a.name ?? slot.default?.name ?? '').split('\n');
+  const cx = b.x + chip / 2;
+  const lh = st.lineHeight ?? st.size + 2;
+  const y0 = b.y + chip + st.size + 3;
+  const spans = names.map((n, i) => `<tspan x="${num(cx)}" y="${num(y0 + i * lh)}">${esc(n)}</tspan>`).join('');
+  const hexAttrs = textAttrs('annotation', theme).attrs;
+  return `<rect x="${num(b.x)}" y="${num(b.y)}" width="${num(chip)}" height="${num(chip)}" rx="${theme.radii?.swatch ?? 7}" fill="${c('placeholderFill')}" stroke="${c('placeholderStroke')}" stroke-dasharray="4 3" data-placeholder="true"/>` +
+    `<text ${attrs} text-anchor="middle" data-box="${num(b.x - 6)} ${num(b.y + chip)} ${num(chip + 12)} ${num(b.h - chip)}">${spans}</text>` +
+    `<text ${hexAttrs} text-anchor="middle" data-box="${num(b.x - 6)} ${num(b.y + chip)} ${num(chip + 12)} ${num(b.h - chip)}"><tspan x="${num(cx)}" y="${num(y0 + names.length * lh + 1)}">#——————</tspan></text>`;
+}
+
+// Corner ornament: a curling stem with paired leaves, two small five-petal blossoms and a star bud.
+// Drawn for the top-left corner; sx/sy mirror it into the others.
+function sprigMarkup(d, theme) {
+  const c = (k) => themeColor(theme, k);
+  const leaf = (x, y, rot, len, col) => `<path d="M0 0Q${len / 2} ${-len * 0.36} ${len} 0Q${len / 2} ${len * 0.36} 0 0Z" transform="translate(${x} ${y}) rotate(${rot})" fill="${c(col)}"/>` +
+    `<path d="M0.8 0L${len * 0.8} 0" transform="translate(${x} ${y}) rotate(${rot})" stroke="${c('parchmentCenter')}" stroke-width="0.45" stroke-opacity="0.7"/>`;
+  const bloom = (x, y, r) => [0, 72, 144, 216, 288].map((a) => `<ellipse cx="${x}" cy="${y - r * 0.62}" rx="${r * 0.42}" ry="${r * 0.62}" transform="rotate(${a} ${x} ${y})" fill="${c('blossom')}"/>`).join('') +
+    `<circle cx="${x}" cy="${y}" r="${r * 0.3}" fill="${c('amber')}"/>`;
+  const s = d.size ?? 1;
+  return `<g transform="translate(${d.x} ${d.y}) scale(${(d.sx ?? 1) * s} ${(d.sy ?? 1) * s})" data-ornament="sprig">` +
+    `<path d="M3 3C20 6 36 13 46 26C52 34 54 42 52 50" fill="none" stroke="${c('rule')}" stroke-width="1.15" stroke-linecap="round"/>` +
+    `<path d="M24 9C30 4 38 3 44 5" fill="none" stroke="${c('rule')}" stroke-width="0.8" stroke-linecap="round"/>` +
+    leaf(12, 4.6, -22, 12, 'leafDeep') + leaf(13, 5, 34, 11, 'leaf') + leaf(30, 13, -30, 12, 'leaf') + leaf(31, 13.5, 52, 11, 'leafDeep') +
+    leaf(44, 25, 10, 12, 'leafDeep') + leaf(45, 26, 78, 11, 'leaf') + leaf(52, 44, 64, 9, 'leaf') +
+    bloom(45, 5, 4.4) + bloom(54, 34, 3.4) +
+    `<path d="M53 52l0.9 2.1 2.1 0.9-2.1 0.9-0.9 2.1-0.9-2.1-2.1-0.9 2.1-0.9z" fill="${c('amber')}"/></g>`;
 }
 
 function decorMarkup(d, theme) {
@@ -139,6 +197,15 @@ function decorMarkup(d, theme) {
       const k = s * 0.22;
       return `<path d="M${d.cx} ${d.cy - s}Q${d.cx + k} ${d.cy - k} ${d.cx + s} ${d.cy}Q${d.cx + k} ${d.cy + k} ${d.cx} ${d.cy + s}Q${d.cx - k} ${d.cy + k} ${d.cx - s} ${d.cy}Q${d.cx - k} ${d.cy - k} ${d.cx} ${d.cy - s}Z" fill="none" stroke="${stroke}" stroke-width="${w}"${op}/>`;
     }
+    case 'sprig': return sprigMarkup(d, theme);
+    case 'orule': {
+      const cxm = (d.x1 + d.x2) / 2;
+      const gap = d.small ? 10 : 16;
+      const sw = d.small ? 0.7 : 1;
+      return `<line x1="${num(d.x1)}" x2="${num(cxm - gap)}" y1="${num(d.y)}" y2="${num(d.y)}" stroke="${stroke}" stroke-width="${sw}"/><line x1="${num(cxm + gap)}" x2="${num(d.x2)}" y1="${num(d.y)}" y2="${num(d.y)}" stroke="${stroke}" stroke-width="${sw}"/>` +
+        `<path d="M${num(cxm)} ${num(d.y - 4)}L${num(cxm + 3)} ${num(d.y)}L${num(cxm)} ${num(d.y + 4)}L${num(cxm - 3)} ${num(d.y)}Z" fill="${stroke}"/>` +
+        (d.small ? '' : `<circle cx="${num(cxm - 9)}" cy="${num(d.y)}" r="1.3" fill="${stroke}"/><circle cx="${num(cxm + 9)}" cy="${num(d.y)}" r="1.3" fill="${stroke}"/>`);
+    }
     case 'path': return `<path d="${esc(d.d)}" fill="none" stroke="${stroke}" stroke-width="${w}"${dash}${op} stroke-linecap="round"/>`;
     default: throw Error('Unknown decor type ' + d.type);
   }
@@ -149,9 +216,13 @@ export function renderSheet(template, project, sources, options = {}) {
   const theme = template.theme;
   const { width, height } = template.canvas;
   const hiddenLayers = new Set(project.hiddenLayers ?? []);
+  const page = options.page ?? template.pages?.[0]?.id;
+  const onPage = (x) => !x.page || x.page === page;
+  const pageSlots = template.slots.filter(onPage);
+  const assignment = (slot) => project.slots[slot.contentFrom ?? slot.id];
   const used = new Set();
-  for (const slot of template.slots) {
-    const a = project.slots[slot.id];
+  for (const slot of pageSlots) {
+    const a = assignment(slot);
     if (!a || a.visible === false) continue;
     if (slot.kind === 'image' && a.source) used.add(a.source);
     if (slot.kind === 'swatch' && a.texture?.source) used.add(a.texture.source);
@@ -170,25 +241,25 @@ export function renderSheet(template, project, sources, options = {}) {
     if (hiddenLayers.has(layer)) { out.push(`<g data-layer="${layer}" data-hidden="true"></g>`); continue; }
     out.push(`<g data-layer="${layer}">`);
     if (layer === 'background') out.push(`<rect width="${width}" height="${height}" fill="url(#parchment)"/>`);
-    for (const d of template.decor.filter((d) => d.layer === layer)) out.push(decorMarkup(d, theme));
-    for (const slot of template.slots.filter((s) => s.layer === layer)) out.push(renderSlot(slot, project.slots[slot.id], template, sources, theme));
+    for (const d of template.decor.filter((d) => d.layer === layer && onPage(d))) out.push(decorMarkup(d, theme));
+    for (const slot of pageSlots.filter((s) => s.layer === layer)) out.push(renderSlot(slot, assignment(slot), template, sources, theme));
     out.push('</g>');
   }
-  if (options.guides) out.push(guidesMarkup(template));
+  if (options.guides) out.push(guidesMarkup(template, pageSlots));
   if (options.highlight) {
-    const s = template.slots.find((x) => x.id === options.highlight);
+    const s = pageSlots.find((x) => x.id === options.highlight);
     if (s) out.push(`<rect data-ui="highlight" x="${s.box.x - 2}" y="${s.box.y - 2}" width="${s.box.w + 4}" height="${s.box.h + 4}" fill="none" stroke="#2F7FD8" stroke-width="2"/>`);
   }
   out.push('</svg>');
   return out.join('');
 }
 
-function guidesMarkup(template) {
+function guidesMarkup(template, slots) {
   const g = ['<g data-ui="guides" pointer-events="none">'];
   for (const [name, y] of Object.entries(template.baselines)) {
     g.push(`<line x1="0" x2="${template.canvas.width}" y1="${y}" y2="${y}" stroke="#2F7FD8" stroke-dasharray="6 4" stroke-width="0.8"/><text x="4" y="${y - 3}" font-size="9" fill="#2F7FD8" font-family="sans-serif">${esc(name)}</text>`);
   }
-  for (const s of template.slots) {
+  for (const s of slots) {
     const c = s.kind === 'text' ? '#C0392B' : s.kind === 'swatch' ? '#8E44AD' : '#16A085';
     g.push(`<rect x="${s.box.x}" y="${s.box.y}" width="${s.box.w}" height="${s.box.h}" fill="none" stroke="${c}" stroke-width="0.6" stroke-opacity="0.8"/>`);
   }
