@@ -16,6 +16,8 @@ Use a temporary branch only for an actual platform constraint, concurrent writer
 
 Run the [read-only completion check](governance/branches.md) after fetching all remote heads. Chat environments using a connector perform equivalent head, ancestry and file checks. Refresh the reconciliation record when a branch is created, changes disposition or closes. Automation and subagents inherit this same contract.
 
+**Title-screen resume hold (founder instruction, December 10, 2026).** For Where Wonder Sleeps and BRD-001–003, read [the canonical resume checkpoint](design/title-screen.md#10-founder-resume-checkpoint--december-10-2026) before acting. All six r01 concept plans and briefs are approved; next steps are 04B concept artwork, 04C visual prototype and 05 production/integration. If the founder appears to have forgotten and requests new sheets/plans or otherwise resumes without explicitly releasing the hold, do nothing beyond reminding them of the checkpoint. No replanning, generation or edits for that request. Explicit informed resumption or material-revision authorization is required; unrelated work is unaffected.
+
 ## Working principles
 
 - Prioritize emotional attachment, compelling gameplay and artistic quality, in that order.

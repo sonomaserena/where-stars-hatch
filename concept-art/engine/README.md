@@ -25,6 +25,8 @@ Include a short handoff at the end: saved plan path and revision, immutable plan
 
 For the pilot, review the resulting sheet against the saved plan and supplied references, record fidelity, panel/label coverage, production usefulness and whether the handoff reduced repeated retrieval or interruptions. Keep the founder's existing artistic approval process. Expand this workflow after a satisfactory pilot; do not claim measured improvement or unlimited context before evidence exists. No new services, spending, external transfers, automatic generation or game-asset construction are authorized by this handoff alone.
 
+**Title-screen-specific hold:** For BRD-001–003 / Where Wonder Sleeps, the founder-approved [resume checkpoint](../../design/title-screen.md#10-founder-resume-checkpoint--december-10-2026) takes precedence over the normal generation-only fast path. All six r01 plans and briefs are approved; the next step is 04B, followed by 04C and 05. If a request appears to repeat planning or forget the hold, only remind the founder of the checkpoint; do not create or revise plans, generate, or otherwise advance this work until explicitly released. This does not apply to unrelated assets.
+
 ## Mandatory plan persistence and approval gate
 
 Founder direction, December 10, 2026. Applies to every new or materially revised concept sheet in every category, including supplemental sheets, regardless of agent, chat or generation tool. The repository is the durable source of truth for concept plans as well as delivered art.
