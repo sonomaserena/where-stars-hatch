@@ -2,7 +2,7 @@
  "format": "wsh-founders-guide-edition",
  "edition": "second edition (G4)",
  "updated": "2026-12-10",
- "studioRevision": null,
+ "studioRevision": "6d8912b9d03fd4eb0720da239ec5636552d64a14",
  "pdfs": [
   {
    "path": "downloads/founders-guide.pdf",
