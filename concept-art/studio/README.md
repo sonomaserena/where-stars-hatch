@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). M3 production integration and handoff is built and deployed (D-028); see [M3: production integration and handoff](#m3-production-integration-and-handoff). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). M3 production integration and handoff (D-028) is accepted: the founder confirmed a successful functional test on iPad and iPhone on December 10, 2026; see [M3: production integration and handoff](#m3-production-integration-and-handoff). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
@@ -48,8 +48,8 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | Template system | Complete for four families; more families wait for production need (D-024) |
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
-| M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder test pending |
-| M4 expansion | Deferred until needed |
+| M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
+| M4 expansion | Authorized December 10, 2026; in progress (D-035) |
 
 | Module | Where it stands |
 | --- | --- |
@@ -62,7 +62,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 ## Immediate handoff
 
-Next writer: M3 is built and deployed; the founder's functional test of M3 is next (checklist in the M3 section). M4, including the register browser, waits for the founder's direction. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M3 is accepted. M4 is authorized and in progress; its continuation record is in the M4 section. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
