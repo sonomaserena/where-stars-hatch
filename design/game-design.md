@@ -440,7 +440,7 @@ Before a newcomer enters a birth record, a brief skippable introduction shows th
 
 ### The Book of Two Stars
 
-**Approved refinement (D-034).** [Illustrated birth entry and confirmation](book-of-two-stars.md) retains the existing three-step calculator, actual chart logic, local search and privacy, unknown times and sample flow. Your First Star, Another Star and A Sky Shared by Two use restrained parchment/paired-star styling, Button's quiet illustrated presence, compact accessible forms and celestial Sun/Moon/rising portraits; retain full chart, editable birth review and explicit optional account storage consent. The restored opening lullaby continues throughout. This is separate from the title-screen artwork hold.
+**Approved refinement (D-034).** [Illustrated birth entry and confirmation](book-of-two-stars.md) retains the existing three-step calculator, actual chart logic, local search and privacy, unknown times and sample flow. Your First Star, Another Star and A Sky Shared by Two use restrained parchment/paired-star styling, Button's quiet illustrated presence, compact accessible forms and celestial Sun/Moon/rising portraits; retain full chart, editable birth review and explicit optional account storage consent. The restored opening lullaby continues throughout. This is separate from the title-screen artwork workflow, whose temporary hold was released on December 10, 2026.
 
 ### Learning through play
 

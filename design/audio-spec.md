@@ -1,7 +1,7 @@
 # The Sound of Little Stars
 ## Musical identity and environmental audio (D-032)
 
-Founder-approved December 10, 2026. Supersedes the earlier undecided opening composition in D-009/D-021 and the audio direction of D-031 only. The six approved Where Wonder Sleeps plans, artwork hold and remaining 04B/04C/05 steps are unchanged. No audio creation, runtime change or spending is authorized by this documentation update.
+Founder-approved December 10, 2026. Supersedes the earlier undecided opening composition in D-009/D-021 and the audio direction of D-031 only. The six approved Where Wonder Sleeps plans and remaining 04B/04C/05 steps are unchanged; the founder separately released the temporary artwork hold on December 10, 2026. No audio creation, runtime change or spending is authorized by this documentation update.
 
 ## Three themes
 

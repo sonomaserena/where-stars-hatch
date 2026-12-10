@@ -1,10 +1,10 @@
 # BRD-002 — Where Wonder Sleeps — atmosphere and opening transition | r01
 
-- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. Image generation and visual prototype remain paused.
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
 - Category: branding; assignment: BRD-002-atmosphere-transition; revision 01; no superseded revision.
 - Intended output: `BRD-002-atmosphere-transition-r01.png` (multiple pages use `BRD-002-atmosphere-transition-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
 - Structured brief: [BRD-002-atmosphere-transition-r01.json](BRD-002-atmosphere-transition-r01.json).
-- Source revision: `d43bc46ab86651e69211592da42c5920340e0045`. Step 3 planning only. Founder explicitly pauses Step 4 and all image generation.
+- Source revision: `d43bc46ab86651e69211592da42c5920340e0045`. Original Step 3 planning checkpoint: the founder initially paused Step 4; that temporary pause was explicitly released December 10, 2026.
 
 ## Production specification
 
@@ -58,4 +58,4 @@ Create two-page storyboard BRD-002 — Atmosphere & Transition · r01. Match sup
 
 ## Handoff and approval boundary
 
-Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. No audio or animation generation now. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. All generation remains on hold until founder explicitly releases Step 4. Name and rights clearance remain separate. No images generated.
+Accepted scene, branding, and layer references needed for final dependent storyboard, plus actual gameplay captures or labeled placeholders. Audio and animation production remain separate downstream work. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. The founder explicitly released the temporary Step 4 hold December 10, 2026; resume generation on request when actual dependencies are met. Name and rights clearance remain separate. No images generated.

@@ -357,7 +357,7 @@ A fifth tab, **Assets**, makes the [Master Asset Register](../../design/asset-re
 
 `library/production.json` is built with the index by `tools/build-library.mjs`, from `tools/build-production.mjs` and the pure model in `src/register.js`. `holds.json` points at founder holds recorded elsewhere. The build checks each hold's cited wording still stands in its source; if not, it reports the hold for verification and keeps it in force. The deploy workflow now also follows `design/title-screen.md` and `asset-foundry/`.
 
-The Where Wonder Sleeps hold (BRD-001–003, paused before 04B) shows as Paused on all six assignments. The Studio prepares no planning assignment, offers no new sheet and recommends none of them.
+The initial Where Wonder Sleeps hold (BRD-001–003, paused before 04B) showed as Paused on all six assignments. The founder released it on December 10, 2026; the active hold pointer is removed and the six approved plans return to their underlying awaiting-artwork stage. Existing reference and acceptance dependencies still govern generation.
 
 ### M4b: template families and destination-aware handoff
 
@@ -441,10 +441,10 @@ The pilots found nine problems and fixed eight. Asset pages can now open a *Blan
 
 **Limitations.** Perceptual duplicate detection is a heuristic on 64-bit hashes of whole sheets. A library organisation lives on one device until restored from a backup elsewhere. Packages run to 9–15 MB because each page is rendered at 2×. The pilot baseline has no human timing yet.
 
-**Deferred.** Register editing through a reviewable change-set: nothing in M4 needed it, so the register stays read-only in the Studio. Real-art pilot timing. The character turnaround's maximum-count label. Everything under the Where Wonder Sleeps hold.
+**Deferred.** Register editing through a reviewable change-set: nothing in M4 needed it, so the register stays read-only in the Studio. Real-art pilot timing. The character turnaround's maximum-count label. The separate Where Wonder Sleeps artwork and production work, now released from its temporary hold.
 
 ### Continuation record
 
 - Last completed checkpoint: M4d, which completes M4. Revision: the commit that adds the M4d section on main.
 - Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/overflow.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`; pilots with `node tools/run-m4d-pilots.mjs`.
-- Next: the founder's functional test of M4 on iPad and iPhone. Then, by founder direction, either a real-art pilot to replace the synthetic baseline's open fields or the next assignment. The Where Wonder Sleeps hold stands.
+- Next: the founder's functional test of M4 on iPad and iPhone. Then, by founder direction, either a real-art pilot to replace the synthetic baseline's open fields or the next assignment. The Where Wonder Sleeps hold was released by the founder on December 10, 2026; its approved plans may resume at 04B.

@@ -1,7 +1,7 @@
 # The Book of Two Stars
 ## Birth-entry and chart-confirmation experience (D-034)
 
-Founder-approved December 10, 2026. Redesign the existing three-step birth calculator as a Celestial Folkcraft illustrated storybook. Preserve current chart calculations, existing sequence, data/privacy rules and accessibility. Distinct onboarding work; does not reopen the six approved title-screen BRD plans or release 04B/04C/05 hold. Use [The Sound of Little Stars](audio-spec.md) for uninterrupted opening lullaby. No artwork or runtime implementation authorized here.
+Founder-approved December 10, 2026. Redesign the existing three-step birth calculator as a Celestial Folkcraft illustrated storybook. Preserve current chart calculations, existing sequence, data/privacy rules and accessibility. Distinct onboarding work; does not reopen the six approved title-screen BRD plans; the founder separately released the temporary 04B/04C/05 hold on December 10, 2026. Use [The Sound of Little Stars](audio-spec.md) for uninterrupted opening lullaby. No artwork or runtime implementation authorized here.
 
 ## Page design
 

@@ -32,11 +32,11 @@ Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (
 
 ## Where Wonder Sleeps (D-031)
 
-[Title-screen and branding specification](title-screen.md) governs BRD-001 wordmark/emblem, BRD-002 2D composition, BRD-003 menu, and six required assignments. Reuse canonical subject identities for illustrated toys and props; variants and layers do not require duplicate 3D assets. Use branding-specific Concept Engine coverage and editable 2D handoff, not forced mesh construction. The Studio's wordmark and layered-graphic families give branding sheets an editable 2D handoff (D-035); using them for BRD work waits on the title-screen hold. Name clearance and exact plan/art approval remain separate.
+[Title-screen and branding specification](title-screen.md) governs BRD-001 wordmark/emblem, BRD-002 2D composition, BRD-003 menu, and six required assignments. Reuse canonical subject identities for illustrated toys and props; variants and layers do not require duplicate 3D assets. Use branding-specific Concept Engine coverage and editable 2D handoff, not forced mesh construction. The Studio's wordmark and layered-graphic families give branding sheets an editable 2D handoff (D-035); BRD work may now use them following the founder’s December 10 release of the temporary hold. Name clearance and exact plan/art approval remain separate.
 
 ## Audio, railway and onboarding (D-032–D-034)
 
-[Audio production register](audio-register.json) uses independent AUD IDs and is outside visual sheet counts. [Midnight Railway](midnight-railway.md) reserves five identities and six required studies using existing architecture/prop categories. [Book of Two Stars](book-of-two-stars.md) reserves two UI identities and five required 2D/interface studies; reuse Button, no new mesh, preserve privacy and synthetic fixtures. No BRD plan revisions or generation; the title-screen hold remains. New UI category uses coverage-specific equivalents rather than forcing 3D fields; the Studio's interface-states family serves it (D-035).
+[Audio production register](audio-register.json) uses independent AUD IDs and is outside visual sheet counts. [Midnight Railway](midnight-railway.md) reserves five identities and six required studies using existing architecture/prop categories. [Book of Two Stars](book-of-two-stars.md) reserves two UI identities and five required 2D/interface studies; reuse Button, no new mesh, preserve privacy and synthetic fixtures. These refinements do not revise BRD plans; title-screen artwork follows its separate, released checkpoint. New UI category uses coverage-specific equivalents rather than forcing 3D fields; the Studio's interface-states family serves it (D-035).
 
 ## Studio integration boundary
 

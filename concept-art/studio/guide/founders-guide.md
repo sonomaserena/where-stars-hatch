@@ -59,7 +59,7 @@ Begin in Assets. You can use the recommended assignment or search for an exact a
 3. **Read the asset page.** Expand the sheet assignment. Read Next step, yours or Next step, an agent’s, and any Waits for notice.
 4. **Search if you know the ID.** Assets → Browse → Sheets. Search for the exact ID. Use Identities to find a subject and Collections to see group sheets.
 
-**Keep in mind:** Paused or Waits for means stop at that assignment. Why this order explains why some work is excluded. The Where Wonder Sleeps / BRD hold remains in effect.
+**Keep in mind:** Paused or Waits for means stop at that assignment. Why this order explains why some work is excluded. The temporary Where Wonder Sleeps / BRD hold was released on December 10, 2026; start with the approved wordmark plan.
 
 **Done when:** You know the exact assignment and its next eligible action.
 

@@ -1,20 +1,5 @@
 {
   "format": "wsh-studio-holds",
   "note": "Pointers to founder production holds recorded elsewhere. Each entry cites its authoritative source and the exact wording the build checks for; the source, not this file, decides whether the hold stands. If the wording changes the build reports the hold as needing verification and keeps it in force. Only the founder releases a hold.",
-  "holds": [
-    {
-      "id": "title-screen-04b",
-      "title": "Where Wonder Sleeps title screen and branding, paused before 04B",
-      "codes": ["BRD-001", "BRD-002", "BRD-003"],
-      "summary": "All six r01 concept plans and generation briefs are approved (verified at ec39196). No concept artwork or visual prototype has been generated. Plan approval is distinct from artwork acceptance.",
-      "next": "Remaining: 04B concept artwork (first BRD-001-wordmark-r01), 04C visual prototype, 05 production and integration. All paused.",
-      "release": "Only an explicit founder instruction that acknowledges the checkpoint and releases the hold. Do not replan, generate or revise.",
-      "source": {
-        "path": "design/title-screen.md",
-        "heading": "10. Founder resume checkpoint — December 10, 2026",
-        "marker": "**Current state: PAUSED before 04B.**"
-      },
-      "alsoIn": ["AGENTS.md", "concept-art/engine/README.md", "design/visual-rollout.md"]
-    }
-  ]
+  "holds": []
 }

@@ -40,19 +40,16 @@ test('stages come from recorded evidence only', () => {
   assert.equal(planReview('# x\n\n## Generation and review record\n\n**Agent review** (x): `needs correction`. Founder artistic verdict: pending.\n').founder, 'pending');
 });
 
-test('the title-screen hold pauses all BRD assignments and blocks planning', () => {
+test('the released title-screen hold preserves all six approved plans awaiting artwork', () => {
   const brd = states.filter((s) => s.assignment.code.startsWith('BRD-'));
   assert.equal(brd.length, 6);
   for (const s of brd) {
-    assert.equal(s.stage, 'paused', s.id);
-    assert.equal(s.underlying, 'awaiting-generation', 'plans stay approved underneath the hold');
-    assert.equal(R.planningAssignment(prod, ix, s).allowed, false);
+    assert.equal(s.stage, 'awaiting-generation', s.id);
+    assert.equal(s.underlying, 'awaiting-generation');
+    assert.equal(s.hold, null);
   }
-  assert.ok(prod.holds.every((h) => h.verified), 'hold wording still matches design/title-screen.md');
-  const rec = R.recommend(prod, ix, states);
-  assert.ok(!rec.pick.assignment.code.startsWith('BRD'));
-  assert.ok(![...rec.alternatives, ...rec.founderActions].some((s) => s.assignment.code.startsWith('BRD')));
-  assert.equal(rec.heldCount, 6);
+  assert.ok(!prod.holds.some((h) => h.id === 'title-screen-04b'));
+  assert.ok(prod.holds.every((h) => h.verified));
 });
 
 test('recommendation explains itself and respects dependencies', () => {
