@@ -1,0 +1,43 @@
+# Your Studio, at a glance
+
+[Open the Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
+
+## Start new
+
+Assets → Overview → Where to resume → Open.
+
+Start concept plan → Copy → planning agent → approve saved plan.
+
+Plans → approved revision → New sheet for this plan.
+
+## Create art
+
+Artwork → Review → Copy generation brief.
+
+Generate outside Studio with approved references.
+
+Select panel → Artwork → Import image. Drag or pinch inside panel; Crop… → Apply.
+
+## Review and deliver
+
+Artwork → Review → Record review.
+
+Handoff → read and resolve blockers.
+
+Export and save → PDF, all pages or Production package (ZIP) → Save or share → Files.
+
+## Stop and return
+
+Check Draft saved on this device.
+
+Projects → Back up all drafts → save to Files.
+
+Next time: Projects → Continue. For a different device: Restore a backup.
+
+## If you get stuck
+
+Studio faded? Open a sheet. Picture won’t move? Select it and check the lock. Paused / Waits for / NOT FOR GENERATION YET? Stop at that gate.
+
+Remember: local drafts and library items do not sync automatically. A plan approval does not approve its artwork. An exported ZIP does not establish production readiness.
+
+[Full Founder's Guide](founders-guide.md)

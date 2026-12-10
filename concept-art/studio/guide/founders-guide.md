@@ -1,0 +1,344 @@
+# The Founder’s Guide
+
+Where Stars Hatch · Concept Art Studio · First edition (M4, revision `716ea37b`)
+
+[Open the private Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
+
+Use this guide one task at a time. Start in Assets for new work, Projects for an existing draft, or the quick fixes section when you are stuck.
+
+The screenshots below are actual local renders of the deployed source revision, in simulated device viewports. They do not show native Safari chrome, sign-in or the iOS share sheet. Sample statuses are historical, not current assignment recommendations.
+
+## Find your task
+
+- [Find your way around](#find-your-way-around)
+- [Choose your next assignment](#choose-your-next-assignment)
+- [Prepare and approve a plan](#prepare-and-approve-a-plan)
+- [Create the sheet and copy briefs](#create-the-sheet-and-copy-briefs)
+- [Import and position artwork](#import-and-position-artwork)
+- [Edit text, color and layout](#edit-text-color-and-layout)
+- [Review artwork](#review-artwork)
+- [Reuse images and fill several panels](#reuse-images-and-fill-several-panels)
+- [Reuse layouts, palettes and packages](#reuse-layouts-palettes-and-packages)
+- [Understand production readiness](#understand-production-readiness)
+- [Export and send your work](#export-and-send-your-work)
+- [Save your work and switch devices](#save-your-work-and-switch-devices)
+- [Resume when you lose your place](#resume-when-you-lose-your-place)
+- [Quick fixes](#quick-fixes)
+
+## Find your way around
+
+*Start here*
+
+Open the private Studio in Safari and sign in if prompted. Your iPad is ideal for editing; your iPhone is useful for quick checks.
+
+1. **Projects.** Open drafts, start practice sheets and back up your work.
+2. **Studio.** Arrange illustrations, edit labels and export sheets. It activates when a project is open.
+3. **Assets.** Find what needs doing and see the next assignment.
+4. **Library.** Find existing artwork, save favourites and reuse crops.
+5. **Plans.** Read approved concept plans and copy their instructions.
+
+**Keep in mind:** On a wide iPad, tabs sit at the top. On iPhone and compact iPad, tabs are at the bottom. Rotate the iPad for more canvas space.
+
+**Done when:** Choose Assets for new work or Projects for work you already started.
+
+### See it in the Studio
+
+- projects: [iPad](screenshots/ipad-projects.png) · [iPhone](screenshots/iphone-projects.png)
+- sheet canvas: [iPad](screenshots/ipad-sheet-canvas.png) · [iPhone](screenshots/iphone-sheet-canvas.png)
+
+![Simulated iPad view: projects](screenshots/ipad-projects.png)
+
+## Choose your next assignment
+
+*Start something new*
+
+Begin in Assets. You can use the recommended assignment or search for an exact asset or sheet ID.
+
+1. **Open Assets.** Tap Overview and find Where to resume.
+2. **Choose what you need.** Most actionable now = something already in progress. Next new sheet to plan = a new planning task. Tap the matching Open button.
+3. **Read the asset page.** Expand the sheet assignment. Read Next step, yours or Next step, an agent’s, and any Waits for notice.
+4. **Search if you know the ID.** Assets → Browse → Sheets. Search for the exact ID. Use Identities to find a subject and Collections to see group sheets.
+
+**Keep in mind:** Paused or Waits for means stop at that assignment. Why this order explains why some work is excluded. The Where Wonder Sleeps / BRD hold remains in effect.
+
+**Done when:** You know the exact assignment and its next eligible action.
+
+### See it in the Studio
+
+- assignments: [iPad](screenshots/ipad-assignments.png) · [iPhone](screenshots/iphone-assignments.png)
+- planning assignment: [iPad](screenshots/ipad-planning-assignment.png) · [iPhone](screenshots/iphone-planning-assignment.png)
+
+![Simulated iPad view: assignments](screenshots/ipad-assignments.png)
+
+## Prepare and approve a plan
+
+*Start something new*
+
+A plan describes what the art needs to show. The Studio prepares the assignment; an agent saves the actual plan to the repository.
+
+1. **Copy the assignment.** On the asset assignment, tap Start concept plan, then Copy. You can also save the assignment Markdown file.
+2. **Open your planning chat.** Paste the copied assignment into ChatGPT, Codex or Claude Code with repository access. Ask the agent to prepare and save the plan and brief, then verify the revision on main.
+3. **Review the plan.** Read the saved revision the agent presents. Ask for corrections or explicitly approve that exact revision in the planning chat. Have the agent record your decision.
+4. **Return to the Studio.** After the updated records are included in a Studio build, open Plans and find that code and revision. If an approved plan already exists, start there instead.
+
+**Keep in mind:** Start concept plan does not save a canonical plan. NOT FOR GENERATION YET means stop; wait for an approved plan and authorization to generate.
+
+**Done when:** You can see the approved plan revision in Plans.
+
+### See it in the Studio
+
+- planning assignment: [iPad](screenshots/ipad-planning-assignment.png) · [iPhone](screenshots/iphone-planning-assignment.png)
+- approved plan: [iPad](screenshots/ipad-approved-plan.png) · [iPhone](screenshots/iphone-approved-plan.png)
+
+![Simulated iPad view: planning assignment](screenshots/ipad-planning-assignment.png)
+
+## Create the sheet and copy briefs
+
+*Start something new*
+
+For actual production, begin with the approved plan. A blank practice sheet is useful for exploring, but has no plan approval.
+
+1. **Open the approved plan.** Plans → code and revision. Confirm the dated status and required panels.
+2. **Make your project.** Tap New sheet for this plan. The Studio selects the layout and inherits the plan information, including proposed colors and requirements.
+3. **Choose a generation brief.** For one picture, select its panel → Artwork → Review → Copy generation brief. For a section, Handoff → Briefs for groups of panels → section name.
+4. **Generate artwork outside the Studio.** Paste the brief into your ChatGPT image-generation chat with the actual approved reference images. Generate only when authorized. Save the resulting files and their source details.
+
+**Keep in mind:** For all missing pictures, Handoff → Every panel still without art. Copying instructions does not generate images. Do not use a brief marked NOT FOR GENERATION YET.
+
+**Done when:** You have an open project and the correct brief for your next illustration or group.
+
+### See it in the Studio
+
+- create from plan: [iPad](screenshots/ipad-create-from-plan.png) · [iPhone](screenshots/iphone-create-from-plan.png)
+- group briefs: [iPad](screenshots/ipad-group-briefs.png) · [iPhone](screenshots/iphone-group-briefs.png)
+
+![Simulated iPad view: create from plan](screenshots/ipad-create-from-plan.png)
+
+## Import and position artwork
+
+*Keep working*
+
+Start with one picture. Get comfortable moving it before trying the batch tools.
+
+1. **Select the target.** Open Studio. Tap the picture panel you want to fill. If it is small, use Layers → Slots on this page → Filter slots.
+2. **Bring in the picture.** Artwork → Import image, then select a PNG, JPEG or WebP. Or Choose from library → image → Use whole image in [panel].
+3. **Move or resize it.** Drag with one finger or pinch with two, beginning inside the selected panel. Gestures outside the selected artwork move or zoom the sheet view.
+4. **Crop if needed.** Artwork → Crop…; move the frame or resize a corner. Use panel shape to constrain it, then Apply. Whole image resets the crop; Cancel leaves it unchanged.
+
+**Keep in mind:** On iPhone, tap Artwork after selecting the panel if the editor is closed. Tap Done to see more canvas. Fit to screen recenters the view; Undo reverses the last change.
+
+**Done when:** The picture sits correctly in its intended panel. The original image is unchanged.
+
+### See it in the Studio
+
+- artwork tools: [iPad](screenshots/ipad-artwork-tools.png) · [iPhone](screenshots/iphone-artwork-tools.png)
+- crop: [iPad](screenshots/ipad-crop.png) · [iPhone](screenshots/iphone-crop.png)
+
+![Simulated iPad view: artwork tools](screenshots/ipad-artwork-tools.png)
+
+## Edit text, color and layout
+
+*Keep working*
+
+Use these tools when the sheet needs a label, a palette correction or a different arrangement. Most sheets can keep their initial layout.
+
+1. **Text.** Tap a label or note → Text. Change the wording and tap outside the field to commit. For a swatch, edit Name, Hex and Value from.
+2. **Layout.** Open Layout. Adjust Optional pages, Optional sections, Panel counts or Row heights on this page when available. Use Show layout guides to see the structure.
+3. **Layers.** Show or hide layers and find slots by ID. Use the visible checkbox for an individual slot. The locked checkbox protects approved content from edits.
+4. **Check the page.** Sheet → Checks. Look for text outside its box, missing sources or image enlargement. Switch pages and repeat where you made changes.
+
+**Keep in mind:** A color uses six hexadecimal digits after #, e.g. #4F202B. Layout controls vary by family; the old fixed M1 template cannot be adjusted.
+
+**Done when:** The page is readable, correctly arranged and free of new layout problems.
+
+### See it in the Studio
+
+- text: [iPad](screenshots/ipad-text.png) · [iPhone](screenshots/iphone-text.png)
+- swatch: [iPad](screenshots/ipad-swatch.png) · [iPhone](screenshots/iphone-swatch.png)
+- layout: [iPad](screenshots/ipad-layout.png) · [iPhone](screenshots/iphone-layout.png)
+
+![Simulated iPad view: text](screenshots/ipad-text.png)
+
+## Review artwork
+
+*Keep working*
+
+Approve only art that you have actually reviewed against the approved plan and references.
+
+1. **Inspect the panel.** Check the silhouette, framing, colors, scale and any required states. Compare it with its reference and the rest of the sheet.
+2. **Record your decision.** Select the picture → Artwork → Review. Choose draft, needs changes or approved. Add a correction note if needed, then Record review.
+3. **Protect completed art.** Lock the panel separately if you want to prevent editing. If you change its art or positioning afterward, review the new revision again.
+4. **See what remains.** Handoff → Panels. Tap any panel row to jump to it. Have your repository contributor record the final artwork verdict against the delivered revision when appropriate.
+
+**Keep in mind:** Plan approval, local panel approval and final recorded artwork approval are different events. Your local reviews travel with the project file or backup, not automatically to GitHub.
+
+**Done when:** The reviewed picture has the correct decision and any needed correction note.
+
+### See it in the Studio
+
+- panel review: [iPad](screenshots/ipad-panel-review.png) · [iPhone](screenshots/iphone-panel-review.png)
+- readiness: [iPad](screenshots/ipad-readiness.png) · [iPhone](screenshots/iphone-readiness.png)
+
+![Simulated iPad view: panel review](screenshots/ipad-panel-review.png)
+
+## Reuse images and fill several panels
+
+*Optional shortcuts*
+
+Use the Library when an existing illustration or plate is useful. Batch tools save repetitive taps; you can skip them while learning.
+
+1. **Find an image.** Library → Show or Folder, or Search code, title or tag. Open the image to see its source and recorded status. Favourite or Save tags if useful.
+2. **Split an existing plate.** Select the first destination panel → Artwork → Fill several panels → Split a plate from the Library. Open the plate → Split into panels. Set Rows, Columns, Trim edges % and Gutter px; inspect the preview.
+3. **Choose what to do with crops.** Save [count] crops to this device for reuse, or Place in order from [panel] to fill a section. The source image stays intact.
+4. **Fill from separate files.** Artwork → Fill several panels → Choose files. Review the filled, skipped, leftover and failed items. Use Retry failed where offered; Close when finished.
+
+**Keep in mind:** Filled, locked and approved panels are skipped. Placement stops at the section boundary. Undo reverses the placements together; saved library crops are separate.
+
+**Done when:** The intended panels are filled and you have checked the batch summary.
+
+### See it in the Studio
+
+- artwork library: [iPad](screenshots/ipad-artwork-library.png) · [iPhone](screenshots/iphone-artwork-library.png)
+- split plate: [iPad](screenshots/ipad-split-plate.png) · [iPhone](screenshots/iphone-split-plate.png)
+- batch result: [iPad](screenshots/ipad-batch-result.png) · [iPhone](screenshots/iphone-batch-result.png)
+
+![Simulated iPad view: artwork library](screenshots/ipad-artwork-library.png)
+
+## Reuse layouts, palettes and packages
+
+*Optional shortcuts*
+
+These features are helpful after you have a few projects. They are optional for a normal concept sheet.
+
+1. **Reuse a layout.** Layout → Save this layout as a preset. In another sheet of the same family, choose it under Layout presets and Apply.
+2. **Reuse colors.** Sheet → Shared palettes → Save this sheet’s palette. In another sheet, select it and Apply to swatches. Locked swatches stay unchanged.
+3. **Copy all outstanding briefs.** Handoff → Briefs for groups of panels → Every panel still without art. Check the plan gate before sending any of them to a generator.
+4. **Package multiple drafts.** Projects → Package several drafts at once. Tick the drafts, then Package selected. Review the progress and save the ZIP.
+
+**Keep in mind:** During a batch, Stop after this step finishes the current item. A successful item may appear beside failures. Check the result before repeating the operation.
+
+**Done when:** Your reusable settings or selected packages are saved as intended.
+
+### See it in the Studio
+
+- layout: [iPad](screenshots/ipad-layout.png) · [iPhone](screenshots/iphone-layout.png)
+- group briefs: [iPad](screenshots/ipad-group-briefs.png) · [iPhone](screenshots/iphone-group-briefs.png)
+- backup: [iPad](screenshots/ipad-backup.png) · [iPhone](screenshots/iphone-backup.png)
+
+![Simulated iPad view: layout](screenshots/ipad-layout.png)
+
+## Understand production readiness
+
+*Finish and deliver*
+
+Handoff tells you which documentation is still missing before a production package is ready.
+
+1. **Open Handoff.** Read the readiness card at the top.
+2. **Resolve named blockers.** Tap a panel issue to jump to it. Check Identity, Plan, Panels and Construction requirements. Link the approved plan if required.
+3. **Handle technical statements.** Use Propose from plan or Add requirement as appropriate. Leave unmeasured claims proposed. Verified requires a repository evidence path; not-applicable requires a reason.
+4. **Check the destination.** Physical assets go to Asset Foundry for 3D construction and validation. Non-mesh assets use implementation instructions. Leave those technical checks to the appropriate agent.
+
+**Keep in mind:** Incomplete = hard blocker. In review = remaining review or documentation blockers. Ready for handoff = documentation checks clear; actual art and technical acceptance remain separate.
+
+**Done when:** You know every remaining blocker and who should resolve it.
+
+### See it in the Studio
+
+- readiness: [iPad](screenshots/ipad-readiness.png) · [iPhone](screenshots/iphone-readiness.png)
+- repository pilot: [iPad](screenshots/ipad-repository-pilot.png) · [iPhone](screenshots/iphone-repository-pilot.png)
+
+![Simulated iPad view: readiness](screenshots/ipad-readiness.png)
+
+## Export and send your work
+
+*Finish and deliver*
+
+Choose the file according to what you need. The down-arrow icon beside Undo and Redo is Export and save.
+
+1. **For a readable sheet.** Choose PDF, all pages (or PDF, this page). For pictures, select PNG 1×, 2× or 3× and optionally all pages, then Export PNG. Export SVG is for the current page.
+2. **For original-size crops.** Choose Panels at native size (ZIP). Asset spec (JSON) is the structured documentation.
+3. **For production.** Choose Production package (ZIP), also available in Handoff → Deliver. It contains sheets, available sources, editable project, records and instructions. Check readiness.json before delivery.
+4. **Save the actual file.** When prepared, tap Save or share → Save to Files. Verify the file in Files. A package prepared from Handoff appears in Export and save.
+
+**Keep in mind:** A ZIP can export even when the project is incomplete. The package README explains the destination; physical work uses pending Foundry seeds, non-mesh work uses implementation.json.
+
+**Done when:** The file is visible in Files and you know who should receive it.
+
+### See it in the Studio
+
+- export: [iPad](screenshots/ipad-export.png) · [iPhone](screenshots/iphone-export.png)
+- production package: [iPad](screenshots/ipad-production-package.png) · [iPhone](screenshots/iphone-production-package.png)
+
+![Simulated iPad view: export](screenshots/ipad-export.png)
+
+## Save your work and switch devices
+
+*Continue or recover*
+
+Autosave is local to the device/browser. Backups are how you protect work and move it between iPhone and iPad.
+
+1. **Before closing.** Finish your edit. Check Draft saved on this device and the time beneath the sheet title.
+2. **Save a checkpoint.** Sheet → Name this revision → Save revision. Use Restore beside that named revision when needed.
+3. **Save a portable project.** Export and save → embed images (opens on any device) → Save project file. On another device: Projects → Open a project file, then choose that JSON.
+4. **Back up everything.** Projects → Backup and recovery → Back up all drafts. Save the dated JSON in Files or iCloud Drive. On the other device, Projects → Restore a backup.
+
+**Keep in mind:** Restore merges your backup and keeps newer local drafts. It includes local library organization and named revisions. A PDF or PNG cannot restore an editable project.
+
+**Done when:** You have a verified backup outside browser storage.
+
+### See it in the Studio
+
+- named revision: [iPad](screenshots/ipad-named-revision.png) · [iPhone](screenshots/iphone-named-revision.png)
+- backup: [iPad](screenshots/ipad-backup.png) · [iPhone](screenshots/iphone-backup.png)
+
+![Simulated iPad view: named revision](screenshots/ipad-named-revision.png)
+
+## Resume when you lose your place
+
+*Continue or recover*
+
+You can stop after any saved step. When you return, use the application’s records to reorient yourself.
+
+1. **Open your last draft.** Projects → Continue. For a different project, Projects → On this device → Open.
+2. **Check where you stopped.** Read the sheet title, save time, plan revision and Handoff → Panels. Choose the next missing or needs-changes panel.
+3. **If you have no draft.** Assets → Overview → Where to resume. Read Most actionable now or Next new sheet to plan, then choose Open.
+4. **If a batch was interrupted.** Check the existing dialog if present, saved placements and files in Files before repeating any work.
+
+**Keep in mind:** If a draft is missing, check the original device/browser first. Restore a backup or open a saved project. You can also extract the editable project JSON from a production ZIP.
+
+**Done when:** You have one clear next action. You can stop again after saving it.
+
+### See it in the Studio
+
+- resume: [iPad](screenshots/ipad-resume.png) · [iPhone](screenshots/iphone-resume.png)
+- assignments: [iPad](screenshots/ipad-assignments.png) · [iPhone](screenshots/iphone-assignments.png)
+
+![Simulated iPad view: resume](screenshots/ipad-resume.png)
+
+## Quick fixes
+
+*When you get stuck*
+
+Read only the entry that matches what you see. Most problems can be resolved without changing settings.
+
+1. **Studio is faded out.** Open a draft or create a sheet in Projects. Studio needs an active project.
+2. **The picture will not move.** Select its panel, check its lock, then drag inside the panel. Tap Fit to screen if you lost the sheet.
+3. **No new sheet or generation is allowed.** Read Paused, Waits for or NOT FOR GENERATION YET. Resolve the plan or prerequisite through the contributor; do not bypass a hold.
+4. **A file will not export or appear.** Check the source, available storage and the prepared Save or share row. Try a single page or lower PNG scale.
+5. **Draft is missing or not saved.** Use the original browser/device. Keep an unsaved sheet open and save an embedded project file if possible. Restore a saved backup.
+
+**Keep in mind:** If sign-in or the locked page persists after signing in online, report the address, time and message to the maintainer. Never paste an API token into the app or clear site data as a first fix.
+
+**Done when:** If still stuck, tell the assistant what you tapped, what you expected and what appeared.
+
+### See it in the Studio
+
+- sheet canvas: [iPad](screenshots/ipad-sheet-canvas.png) · [iPhone](screenshots/iphone-sheet-canvas.png)
+- readiness: [iPad](screenshots/ipad-readiness.png) · [iPhone](screenshots/iphone-readiness.png)
+- backup: [iPad](screenshots/ipad-backup.png) · [iPhone](screenshots/iphone-backup.png)
+
+![Simulated iPad view: sheet canvas](screenshots/ipad-sheet-canvas.png)
+
+## Source and maintenance
+
+Prepared from the [technical reference](technical-reference.md), [workflow reference](workflow-reference.md), [troubleshooting reference](troubleshooting-reference.md) and [screenshot index](screenshot-index.md) at `8fa99b7`. This is the user-facing instructional draft for founder review. Use this as the single content source for the later built-in Help workspace and fully illustrated PDF. The current repository records and founder decisions govern actual work.
