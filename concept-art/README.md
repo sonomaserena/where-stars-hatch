@@ -88,6 +88,13 @@ Each sheet's "genetic reference" panel is an example. In play, the rules in [des
   - CH-33's banded underside and back ridge could read as scales, which D-029 rules out for the Moonveil Dragon.
   - The design describes the fox Bloom's wings as "dusky" ember-moth wings, and CH-35's are bright apricot. That is a reasonable reading, and the founder's call.
 
+## Trees and ground cover
+
+The founder supplied these two sheets on 10 December 2026. Neither had been committed before. The master sheet names six trees (T01 to T06) and six ground covers (G01 to G06). The T01 sheet is that tree's production sheet: five views, four seasons, bare branching, cluster build, materials, lights on and off, and scale reads. The master carries no printed sheet code, so it is named by its title. Original file names and hashes are in the manifest.
+
+- [trees-and-ground-cover](environment/trees-and-ground-cover.png), the master: T01 Cloudblossom, T02 Lantern Willow, T03 Orchard Apple, T04 Woodland, T05 Whispering and T06 Moonleaf trees, with G01 Meadow Grass, G02 Tall Wild Grass, G03 Golden Seedgrass, G04 Pondside Reeds, G05 Clover Ground Cover and G06 Moonlit Grass
+- [T01-cloudblossom-tree](environment/T01-cloudblossom-tree.png)
+
 ## Player base, skin tones, hair and clothing
 
 - [CH-10-player-base-and-skin-tones](wardrobe/CH-10-player-base-and-skin-tones.png)
