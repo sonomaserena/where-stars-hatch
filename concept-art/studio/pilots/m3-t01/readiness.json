@@ -1,0 +1,50 @@
+{
+  "state": "incomplete",
+  "at": "2026-12-10T14:49:15.664Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "counts": {
+    "missing": 1,
+    "placeholder": 0,
+    "draft": 32,
+    "approved": 0,
+    "needsChanges": 0,
+    "empty": 0,
+    "hidden": 0,
+    "requirements": 6,
+    "proposed": 6,
+    "verified": 0
+  },
+  "blockers": [
+    {
+      "code": "art-missing",
+      "text": "Required panel SILHOUETTE · 64 PX has no artwork.",
+      "slot": "construction.scale.silhouette"
+    },
+    {
+      "code": "draft",
+      "text": "23 required panels are drafts, not yet approved in the Studio review: FRONT, THREE-QUARTER, LEFT, BACK, RIGHT, SPRING and 17 more."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "draft",
+      "text": "9 optional panels are not yet reviewed: BULB · LIT, SOCKET, LOOK CLOSER, FLOWER, PROFILE, UNDERSIDE and 3 more."
+    },
+    {
+      "code": "coverage",
+      "text": "SCALE & READ: 3 of 4 required panels filled with real art."
+    },
+    {
+      "code": "unverified",
+      "text": "6 technical requirements are proposed, not verified. They travel as proposals."
+    },
+    {
+      "code": "unverified",
+      "text": "7 palette values are proposed swatches, not verified materials."
+    },
+    {
+      "code": "text",
+      "text": "1 text field still shows template prompts: identity.sidebar.feeling-text."
+    }
+  ]
+}

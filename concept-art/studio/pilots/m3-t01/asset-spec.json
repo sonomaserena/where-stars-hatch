@@ -1,0 +1,1218 @@
+{
+  "format": "wsh-studio-asset-spec",
+  "version": 1,
+  "generatedAt": "2026-12-10T14:49:12.649Z",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "basisKey": {
+    "artistic-reference": "Illustration for look and intent. Not a measurement and not a model to trace.",
+    "proposed": "A written or sampled technical proposal from the plan or the sheet. Unverified until measured.",
+    "verified": "A production measurement or decision with recorded evidence (a path in the repository).",
+    "studio-review": "The founder's panel review as entered in the Studio. Covers this sheet's panel only.",
+    "register-pointer": "Master Asset Register identity and planning status (D-026). A pointer, not an approval.",
+    "plan-record": "Concept Engine plan file; its own status line records whether and when it was approved."
+  },
+  "identity": {
+    "basis": "register-pointer",
+    "primaryAssetId": "T01",
+    "assetIds": [
+      "T01"
+    ],
+    "assets": [
+      {
+        "id": "T01",
+        "name": "Cloudblossom Tree",
+        "displayName": null,
+        "kind": "asset",
+        "category": "tree",
+        "identityStatus": "legacy",
+        "parentId": null
+      }
+    ],
+    "sheetAssignment": {
+      "id": "T01-species-turnaround",
+      "code": "T01",
+      "purpose": "species-turnaround",
+      "approach": "focus",
+      "requirement": "required",
+      "registerStatus": "reference-registered",
+      "subjects": [
+        "T01"
+      ],
+      "collectionId": null
+    },
+    "register": {
+      "path": "design/asset-register.json",
+      "sha256": "5e934320e6eec17de1b31d9e02ba9bddfa20f5a47685e057bf634be2b198a866",
+      "version": 2
+    },
+    "code": "T01",
+    "title": "Cloudblossom Tree",
+    "category": "tree"
+  },
+  "plan": {
+    "basis": "plan-record",
+    "id": "T01-species-turnaround-r01",
+    "code": "T01",
+    "revision": 1,
+    "purpose": "species-turnaround",
+    "assignment": "T01-species-turnaround",
+    "status": "plan-approved",
+    "statusDate": "2026-12-10; founder explicitly approved generation",
+    "markdown": "concept-art/engine/plans/T01-species-turnaround-r01.md",
+    "json": "concept-art/engine/plans/T01-species-turnaround-r01.json",
+    "sha256": {
+      "json": "e13ca6512a93c229e8cd377b32c3d4e68d189a312e65ceceb69a89a67b1c84e2",
+      "markdown": "b7b6ddd26f7a02f26e81756e3d445316daf2e8ac96a21a5f9a33013776a11711"
+    },
+    "linkedAt": "2026-12-10T14:49:11.906Z",
+    "currentSha256": {
+      "json": "e13ca6512a93c229e8cd377b32c3d4e68d189a312e65ceceb69a89a67b1c84e2",
+      "markdown": "b7b6ddd26f7a02f26e81756e3d445316daf2e8ac96a21a5f9a33013776a11711"
+    },
+    "copies": [
+      {
+        "path": "plan/T01-species-turnaround-r01.md",
+        "repositoryPath": "concept-art/engine/plans/T01-species-turnaround-r01.md",
+        "sha256": "b7b6ddd26f7a02f26e81756e3d445316daf2e8ac96a21a5f9a33013776a11711",
+        "matchesLink": true
+      },
+      {
+        "path": "plan/T01-species-turnaround-r01.json",
+        "repositoryPath": "concept-art/engine/plans/T01-species-turnaround-r01.json",
+        "sha256": "e13ca6512a93c229e8cd377b32c3d4e68d189a312e65ceceb69a89a67b1c84e2",
+        "matchesLink": true
+      }
+    ]
+  },
+  "sheet": {
+    "project": "T01-production-pilot",
+    "revision": 1,
+    "template": {
+      "id": "environment-tree",
+      "revision": 1,
+      "options": {
+        "counts": {
+          "look-closer": 4,
+          "modules": 9,
+          "materials": 7
+        }
+      }
+    },
+    "status": "M3 pilot: planned from T01 r01; panels are crops of the founder-approved T01 reference plate, placed as reference. Not new art, not accepted, not measured.",
+    "pages": [
+      "identity",
+      "construction"
+    ],
+    "files": [
+      "sheets/T01-production-pilot-identity@2x.png",
+      "sheets/T01-production-pilot-identity.svg",
+      "sheets/T01-production-pilot-construction@2x.png",
+      "sheets/T01-production-pilot-construction.svg",
+      "sheets/T01-production-pilot.pdf"
+    ]
+  },
+  "written": {
+    "identity": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Fresh T01 concept using the founder's attached Trees & Ground Cover master (1536 × 1024 JPEG, SHA-256 fa657df55c3415a0cbe54c16e3674301522bb4d9d04d55c8454d80f3d2517d00; attachment file_000000009c0c81fdb8624ca3a7abb761, sediment://file_000000009c0c81fdb8624ca3a7abb761). Preserve broad billowing rose-pink and cream five-petal blossoms, gently curved warm-brown trunk, spreading visible forks, flared roots and soft cloudlike crown. Reconstruct one coherent asymmetrical tree from the supplied single view; proposed unseen sides and branch topology are new design decisions. Do not retrieve or use any earlier individual T01 sheet."
+    },
+    "materials": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Painted wood with longitudinal carved grain, layered felt-like foliage, dimensional rounded five-petal fabric blossoms with cream/gold centers, matte muted surface and sparse real silhouette petals. Anchor parchment #FFF3DF, apple rose #C96872, sage #91AA78, honey amber #E8BD77, moon pearl #E8E4F5; pink extensions and wood swatches are proposed. No plastic gloss, photorealism, opaque fused canopy, baked lighting, stars or emissive blossoms."
+    },
+    "scale": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Set height H=1.00 normalized; spring crown width approximately 1.20H, depth 0.85H, crown starts around 0.30H, first principal fork about 0.38H, root spread about 0.35H. Provisional artistic anchors, not measured runtime dimensions. Maintain ground line, height, projection and branch landmarks; front = supplied facing; both profiles and rear rotate one tree. Include neutral player-scale silhouette (proposed 0.40H; confirm against game), Look Closer, Wander and Little Universe reads."
+    },
+    "states": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Spring: layered pink/cream blossoms with sparse green buds, canonical master silhouette. Summer: full sage/leaf-green canopy, sparse residual petals only if needed; autumn: honey amber/russet foliage with partial leaf loss; winter: exposed same deciduous branches, pearl frost/snow caps and lavender shadow. All states share trunk/root skeleton and ground origin. Cozy and holiday overlays separate from season; demonstrate spring overlay off/on and winter festive off/on, including lit/unlit attachment and static reduced-motion equivalent."
+    },
+    "clearances": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Preserve actual see-through crown openings, fork gaps, space between arching lateral boughs and clear ground; only connect bark where branches actually join. Expose bare/open technical skeleton and reusable clusters with attachment stems, separation, top and underside. Use Blender-led modular construction; no whole-tree fused mesh or global remesh that closes gaps. Ground pivot and optional wind/rocking transform; separate seasonal canopy, snow, decor, and particles. No humanoid-style rig required; test actual branch/overlay clearances for any motion. All visible components must follow established whole-tree fade and pass-through gameplay."
+    },
+    "variation": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Only view, season, lighting in explicitly labeled studies, permitted cluster density and seasonal foliage/snow/overlay state may vary. Retain root map, branch topology, crown family and flower design. No fruit, hanging willow foliage, lanterns built into bark, permanent holiday ornaments, new gameplay, unrelated environment assets or old individual T01 design."
+    },
+    "sourceStatus": {
+      "basis": "proposed",
+      "source": "plan T01-species-turnaround-r01",
+      "text": "Actual attached master visually inspected at full view and T01 crop; current founder direction makes it the identity input for this fresh sheet. Original JPEG checksum computed locally; source remains in conversation custody, repository copy not verified. CF-01, CF-06A and CF-06B are pinned supplementary references; connector image rendering failed/was not completed, so their pixels were not inspected. Written canonical season/material standards were read. Retrieve supplementary art if feasible before generation; no old individual T01 image was searched, opened or used. Approval requires this plan revision, then generation with actual master attached; no image generated yet."
+    }
+  },
+  "palette": [
+    {
+      "slot": "construction.materials.swatch-1",
+      "name": "ROSE SHADOW",
+      "hex": "#C96872",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-2",
+      "name": "BLUSH",
+      "hex": "#EAA1B0",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-3",
+      "name": "PETAL PINK",
+      "hex": "#F4B5C3",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-4",
+      "name": "CREAM",
+      "hex": "#FFF3DF",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-5",
+      "name": "CENTERS",
+      "hex": "#E8BD77",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-6",
+      "name": "FRESH GREEN",
+      "hex": "#A6BD90",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    },
+    {
+      "slot": "construction.materials.swatch-7",
+      "name": "SAGE",
+      "hex": "#91AA78",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "basis": "proposed"
+    }
+  ],
+  "requirements": {
+    "scale": [
+      {
+        "id": "scale-1",
+        "kind": "scale",
+        "text": "Set height H=1.00 normalized; spring crown width approximately 1.20H, depth 0.85H, crown starts around 0.30H, first principal fork about 0.38H, root spread about 0.35H. Provisional artistic anchors, not measured runtime dimensions. Maintain ground line, height, projection and branch landmarks; front = supplied facing; both profiles and rear rotate one tree. Include neutral player-scale silhouette (proposed 0.40H; confirm against game), Look Closer, Wander and Little Universe reads.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · scale"
+      }
+    ],
+    "negative-space": [
+      {
+        "id": "negative-space-2",
+        "kind": "negative-space",
+        "text": "Preserve actual see-through crown openings, fork gaps, space between arching lateral boughs and clear ground; only connect bark where branches actually join. Expose bare/open technical skeleton and reusable clusters with attachment stems, separation, top and underside. Use Blender-led modular construction; no whole-tree fused mesh or global remesh that closes gaps. All visible components must follow established whole-tree fade and pass-through gameplay.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · clearances"
+      }
+    ],
+    "articulation": [
+      {
+        "id": "articulation-3",
+        "kind": "articulation",
+        "text": "Ground pivot and optional wind/rocking transform; separate seasonal canopy, snow, decor, and particles. No humanoid-style rig required; test actual branch/overlay clearances for any motion.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · clearances"
+      }
+    ],
+    "material": [
+      {
+        "id": "material-4",
+        "kind": "material",
+        "text": "Painted wood with longitudinal carved grain, layered felt-like foliage, dimensional rounded five-petal fabric blossoms with cream/gold centers, matte muted surface and sparse real silhouette petals. Anchor parchment #FFF3DF, apple rose #C96872, sage #91AA78, honey amber #E8BD77, moon pearl #E8E4F5; pink extensions and wood swatches are proposed. No plastic gloss, photorealism, opaque fused canopy, baked lighting, stars or emissive blossoms.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · materials"
+      }
+    ],
+    "state": [
+      {
+        "id": "state-5",
+        "kind": "state",
+        "text": "Spring: layered pink/cream blossoms with sparse green buds, canonical master silhouette. Summer: full sage/leaf-green canopy, sparse residual petals only if needed; autumn: honey amber/russet foliage with partial leaf loss; winter: exposed same deciduous branches, pearl frost/snow caps and lavender shadow. All states share trunk/root skeleton and ground origin. Cozy and holiday overlays separate from season; demonstrate spring overlay off/on and winter festive off/on, including lit/unlit attachment and static reduced-motion equivalent.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · states"
+      }
+    ],
+    "construction": [],
+    "variation": [
+      {
+        "id": "variation-6",
+        "kind": "variation",
+        "text": "Only view, season, lighting in explicitly labeled studies, permitted cluster density and seasonal foliage/snow/overlay state may vary. Retain root map, branch topology, crown family and flower design. No fruit, hanging willow foliage, lanterns built into bark, permanent holiday ornaments, new gameplay, unrelated environment assets or old individual T01 design.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · variation"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": "identity.turnaround.front",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "FRONT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 195,
+        "y": 56,
+        "w": 265,
+        "h": 208
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/turnaround-front.png"
+    },
+    {
+      "id": "identity.turnaround.three-quarter",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "THREE-QUARTER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1245,
+        "y": 56,
+        "w": 268,
+        "h": 208
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/turnaround-three-quarter.png"
+    },
+    {
+      "id": "identity.turnaround.left",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "LEFT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 479,
+        "y": 56,
+        "w": 214,
+        "h": 208
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/turnaround-left.png"
+    },
+    {
+      "id": "identity.turnaround.back",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "BACK",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 719,
+        "y": 56,
+        "w": 266,
+        "h": 208
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/turnaround-back.png"
+    },
+    {
+      "id": "identity.turnaround.right",
+      "page": "identity",
+      "section": "turnaround",
+      "role": "art",
+      "required": true,
+      "label": "RIGHT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1007,
+        "y": 56,
+        "w": 229,
+        "h": 208
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/turnaround-right.png"
+    },
+    {
+      "id": "identity.seasons.spring",
+      "page": "identity",
+      "section": "seasons",
+      "role": "art",
+      "required": true,
+      "label": "SPRING",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 219,
+        "y": 300,
+        "w": 284,
+        "h": 210
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/seasons-spring.png"
+    },
+    {
+      "id": "identity.seasons.summer",
+      "page": "identity",
+      "section": "seasons",
+      "role": "art",
+      "required": true,
+      "label": "SUMMER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 525,
+        "y": 300,
+        "w": 289,
+        "h": 210
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/seasons-summer.png"
+    },
+    {
+      "id": "identity.seasons.autumn",
+      "page": "identity",
+      "section": "seasons",
+      "role": "art",
+      "required": true,
+      "label": "AUTUMN",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 840,
+        "y": 300,
+        "w": 292,
+        "h": 210
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/seasons-autumn.png"
+    },
+    {
+      "id": "identity.seasons.winter",
+      "page": "identity",
+      "section": "seasons",
+      "role": "art",
+      "required": true,
+      "label": "WINTER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1160,
+        "y": 300,
+        "w": 286,
+        "h": 210
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/seasons-winter.png"
+    },
+    {
+      "id": "identity.overlays.cozy-off",
+      "page": "identity",
+      "section": "overlays",
+      "role": "art",
+      "required": true,
+      "label": "COZY · OFF",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 15,
+        "y": 772,
+        "w": 186,
+        "h": 158
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/overlays-cozy-off.png"
+    },
+    {
+      "id": "identity.overlays.cozy-on",
+      "page": "identity",
+      "section": "overlays",
+      "role": "art",
+      "required": true,
+      "label": "COZY · ON",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 205,
+        "y": 772,
+        "w": 190,
+        "h": 158
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/overlays-cozy-on.png"
+    },
+    {
+      "id": "identity.overlays.festive-off",
+      "page": "identity",
+      "section": "overlays",
+      "role": "art",
+      "required": true,
+      "label": "FESTIVE · OFF",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 415,
+        "y": 772,
+        "w": 190,
+        "h": 158
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/overlays-festive-off.png"
+    },
+    {
+      "id": "identity.overlays.festive-on",
+      "page": "identity",
+      "section": "overlays",
+      "role": "art",
+      "required": true,
+      "label": "FESTIVE · ON",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 612,
+        "y": 772,
+        "w": 192,
+        "h": 158
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/overlays-festive-on.png"
+    },
+    {
+      "id": "identity.look-closer.detail-1",
+      "page": "identity",
+      "section": "look-closer",
+      "role": "detail",
+      "required": true,
+      "label": "BULB · UNLIT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 818,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/look-closer-detail-1.png"
+    },
+    {
+      "id": "identity.look-closer.detail-2",
+      "page": "identity",
+      "section": "look-closer",
+      "role": "detail",
+      "required": false,
+      "label": "BULB · LIT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 872,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/look-closer-detail-2.png"
+    },
+    {
+      "id": "identity.look-closer.detail-3",
+      "page": "identity",
+      "section": "look-closer",
+      "role": "detail",
+      "required": false,
+      "label": "SOCKET",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 816,
+        "y": 874,
+        "w": 112,
+        "h": 52
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/look-closer-detail-3.png"
+    },
+    {
+      "id": "identity.look-closer.detail-4",
+      "page": "identity",
+      "section": "look-closer",
+      "role": "detail",
+      "required": false,
+      "label": "LOOK CLOSER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1286,
+        "y": 812,
+        "w": 90,
+        "h": 92
+      },
+      "basis": "artistic-reference",
+      "file": "panels/identity/look-closer-detail-4.png"
+    },
+    {
+      "id": "construction.structure.bare-front",
+      "page": "construction",
+      "section": "structure",
+      "role": "diagram",
+      "required": true,
+      "label": "BARE · FRONT",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 16,
+        "y": 578,
+        "w": 166,
+        "h": 124
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/structure-bare-front.png"
+    },
+    {
+      "id": "construction.structure.bare-side",
+      "page": "construction",
+      "section": "structure",
+      "role": "diagram",
+      "required": true,
+      "label": "BARE · SIDE",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 190,
+        "y": 578,
+        "w": 128,
+        "h": 124
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/structure-bare-side.png"
+    },
+    {
+      "id": "construction.structure.root-plan",
+      "page": "construction",
+      "section": "structure",
+      "role": "diagram",
+      "required": true,
+      "label": "ROOT & BRANCH PLAN",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 318,
+        "y": 596,
+        "w": 100,
+        "h": 80
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/structure-root-plan.png"
+    },
+    {
+      "id": "construction.scale.with-resident",
+      "page": "construction",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WITH THE PLAYER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 946,
+        "y": 782,
+        "w": 150,
+        "h": 144
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/scale-with-resident.png"
+    },
+    {
+      "id": "construction.scale.camera",
+      "page": "construction",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "WANDER VIEW",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1154,
+        "y": 782,
+        "w": 124,
+        "h": 144
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/scale-camera.png"
+    },
+    {
+      "id": "construction.scale.silhouette",
+      "page": "construction",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "SILHOUETTE · 64 PX",
+      "status": "missing",
+      "review": null,
+      "source": null,
+      "crop": null,
+      "basis": "artistic-reference",
+      "file": null
+    },
+    {
+      "id": "construction.scale.grove",
+      "page": "construction",
+      "section": "scale",
+      "role": "art",
+      "required": true,
+      "label": "LITTLE UNIVERSE",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1384,
+        "y": 782,
+        "w": 140,
+        "h": 140
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/scale-grove.png"
+    },
+    {
+      "id": "construction.modules.piece-1",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": true,
+      "label": "TWIG",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 440,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-1.png"
+    },
+    {
+      "id": "construction.modules.piece-2",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": true,
+      "label": "LEAF SPRAY",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 512,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-2.png"
+    },
+    {
+      "id": "construction.modules.piece-3",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": true,
+      "label": "BLOSSOM PAD",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 584,
+        "y": 582,
+        "w": 78,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-3.png"
+    },
+    {
+      "id": "construction.modules.piece-4",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "FLOWER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 664,
+        "y": 582,
+        "w": 68,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-4.png"
+    },
+    {
+      "id": "construction.modules.piece-5",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "PROFILE",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 734,
+        "y": 582,
+        "w": 42,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-5.png"
+    },
+    {
+      "id": "construction.modules.piece-6",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "UNDERSIDE",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 780,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-6.png"
+    },
+    {
+      "id": "construction.modules.piece-7",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "SUMMER",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 852,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-7.png"
+    },
+    {
+      "id": "construction.modules.piece-8",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "AUTUMN",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 930,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-8.png"
+    },
+    {
+      "id": "construction.modules.piece-9",
+      "page": "construction",
+      "section": "modules",
+      "role": "detail",
+      "required": false,
+      "label": "SNOW CAP",
+      "status": "draft",
+      "review": null,
+      "source": {
+        "id": "t01-plate",
+        "path": "concept-art/environment/T01-cloudblossom-tree.png",
+        "name": null,
+        "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+        "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+        "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+        "check": null
+      },
+      "crop": {
+        "x": 1006,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "basis": "artistic-reference",
+      "file": "panels/construction/modules-piece-9.png"
+    }
+  ],
+  "readiness": {
+    "state": "incomplete",
+    "at": "2026-12-10T14:49:15.664Z",
+    "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+    "counts": {
+      "missing": 1,
+      "placeholder": 0,
+      "draft": 32,
+      "approved": 0,
+      "needsChanges": 0,
+      "empty": 0,
+      "hidden": 0,
+      "requirements": 6,
+      "proposed": 6,
+      "verified": 0
+    },
+    "blockers": [
+      {
+        "code": "art-missing",
+        "text": "Required panel SILHOUETTE · 64 PX has no artwork.",
+        "slot": "construction.scale.silhouette"
+      },
+      {
+        "code": "draft",
+        "text": "23 required panels are drafts, not yet approved in the Studio review: FRONT, THREE-QUARTER, LEFT, BACK, RIGHT, SPRING and 17 more."
+      }
+    ],
+    "warnings": [
+      {
+        "code": "draft",
+        "text": "9 optional panels are not yet reviewed: BULB · LIT, SOCKET, LOOK CLOSER, FLOWER, PROFILE, UNDERSIDE and 3 more."
+      },
+      {
+        "code": "coverage",
+        "text": "SCALE & READ: 3 of 4 required panels filled with real art."
+      },
+      {
+        "code": "unverified",
+        "text": "6 technical requirements are proposed, not verified. They travel as proposals."
+      },
+      {
+        "code": "unverified",
+        "text": "7 palette values are proposed swatches, not verified materials."
+      },
+      {
+        "code": "text",
+        "text": "1 text field still shows template prompts: identity.sidebar.feeling-text."
+      }
+    ]
+  },
+  "foundry": {
+    "basis": "proposed",
+    "seed": [
+      "foundry/T01.asset-record.seed.json"
+    ],
+    "template": {
+      "path": "asset-foundry/templates/asset-record.json",
+      "sha256": "f57ad19d4583aac1f9441a42c5f5b9ba2dc3dd53213830e8bcd9bf4c10c73a76"
+    },
+    "responsibility": "Asset Foundry owns construction, the Negative Space and Articulation Protocol gates, export and runtime validation. Every gate starts pending."
+  },
+  "references": {
+    "conceptEngine": "concept-art/engine/README.md",
+    "coverage": "concept-art/engine/coverage.json",
+    "register": "design/asset-register.md",
+    "assetFoundry": "asset-foundry/README.md",
+    "assetRecord": "asset-foundry/templates/asset-record.json",
+    "hybridWorkflow": "research/hybrid-asset-production-plan.md",
+    "negativeSpaceProtocol": "research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol",
+    "visualDevelopment": "asset-foundry/rendering/visual-development.md",
+    "materials": "asset-foundry/materials/library.json",
+    "visualSpec": "design/visual-spec.md"
+  }
+}

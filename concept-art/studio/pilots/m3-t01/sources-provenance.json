@@ -1,0 +1,12 @@
+{
+  "t01-plate": {
+    "path": "concept-art/environment/T01-cloudblossom-tree.png",
+    "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+    "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+    "width": 1536,
+    "height": 1024,
+    "mime": "image/png",
+    "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals",
+    "check": "verified"
+  }
+}

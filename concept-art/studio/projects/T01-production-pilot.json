@@ -1,0 +1,840 @@
+{
+  "format": "wsh-studio-project",
+  "id": "T01-production-pilot",
+  "revision": 1,
+  "template": {
+    "id": "environment-tree",
+    "revision": 1,
+    "options": {
+      "counts": {
+        "look-closer": 4,
+        "modules": 9,
+        "materials": 7
+      }
+    }
+  },
+  "asset": {
+    "code": "T01",
+    "title": "Cloudblossom Tree",
+    "category": "tree",
+    "plan": "concept-art/engine/plans/T01-species-turnaround-r01.md",
+    "assetIds": [
+      "T01"
+    ],
+    "sheetAssignment": "T01-species-turnaround"
+  },
+  "status": "M3 pilot: planned from T01 r01; panels are crops of the founder-approved T01 reference plate, placed as reference. Not new art, not accepted, not measured.",
+  "sources": {
+    "t01-plate": {
+      "path": "concept-art/environment/T01-cloudblossom-tree.png",
+      "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+      "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+      "width": 1536,
+      "height": 1024,
+      "mime": "image/png",
+      "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals"
+    }
+  },
+  "slots": {
+    "identity.header.title": {
+      "text": "T01 — Cloudblossom Tree",
+      "rev": 1
+    },
+    "identity.sidebar.identity-text": {
+      "text": "Preserve broad billowing rose-pink and cream five-petal blossoms, gently curved warm-brown trunk, spreading visible forks, flared roots and soft cloudlike…",
+      "rev": 1
+    },
+    "identity.sidebar.silhouette-text": {
+      "text": "Set height H=1.00 normalized; spring crown width approximately 1.20H, depth 0.85H, crown starts around 0.30H, first principal fork about 0.38H, root spread…",
+      "rev": 1
+    },
+    "identity.sidebar.seasonal-text": {
+      "text": "Spring: layered pink/cream blossoms with sparse green buds, canonical master silhouette. Summer: full sage/leaf-green canopy, sparse residual petals only if…",
+      "rev": 1
+    },
+    "identity.sidebar.sources-text": {
+      "text": "Plan T01 r01, plan-approved 2026-12-10; founder explicitly approved generation. Register T01-species-turnaround.",
+      "rev": 1
+    },
+    "construction.production-notes.text": {
+      "text": "Preserve actual see-through crown openings, fork gaps, space between arching lateral boughs and clear ground; only connect bark where branches actually join. Use Blender-led modular construction; no whole-tree fused mesh or global remesh that closes gaps. Ground pivot and optional wind/rocking transform; separate seasonal canopy, snow, decor, and particles. No humanoid-style rig required.",
+      "rev": 1
+    },
+    "construction.handoff.text": {
+      "text": "Hand off with the production package: asset spec, panels at native resolution, plan copy and a pending Asset Foundry record.",
+      "rev": 1
+    },
+    "construction.materials.swatch-1": {
+      "hex": "#C96872",
+      "name": "ROSE SHADOW",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-2": {
+      "hex": "#EAA1B0",
+      "name": "BLUSH",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-3": {
+      "hex": "#F4B5C3",
+      "name": "PETAL PINK",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-4": {
+      "hex": "#FFF3DF",
+      "name": "CREAM",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-5": {
+      "hex": "#E8BD77",
+      "name": "CENTERS",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-6": {
+      "hex": "#A6BD90",
+      "name": "FRESH GREEN",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "construction.materials.swatch-7": {
+      "hex": "#91AA78",
+      "name": "SAGE",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "identity.turnaround.front": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 195,
+        "y": 56,
+        "w": 265,
+        "h": 208
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 257
+    },
+    "identity.turnaround.three-quarter": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1245,
+        "y": 56,
+        "w": 268,
+        "h": 208
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 257
+    },
+    "identity.turnaround.left": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 479,
+        "y": 56,
+        "w": 214,
+        "h": 208
+      },
+      "fit": "contain",
+      "zoom": 0.9419,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 257
+    },
+    "identity.turnaround.back": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 719,
+        "y": 56,
+        "w": 266,
+        "h": 208
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 257
+    },
+    "identity.turnaround.right": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1007,
+        "y": 56,
+        "w": 229,
+        "h": 208
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 257
+    },
+    "identity.seasons.spring": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 219,
+        "y": 300,
+        "w": 284,
+        "h": 210
+      },
+      "fit": "contain",
+      "zoom": 0.9882,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 504
+    },
+    "identity.seasons.summer": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 525,
+        "y": 300,
+        "w": 289,
+        "h": 210
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 504
+    },
+    "identity.seasons.autumn": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 840,
+        "y": 300,
+        "w": 292,
+        "h": 210
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 504
+    },
+    "identity.seasons.winter": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1160,
+        "y": 300,
+        "w": 286,
+        "h": 210
+      },
+      "fit": "contain",
+      "zoom": 0.9948,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 504
+    },
+    "identity.overlays.cozy-off": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 15,
+        "y": 772,
+        "w": 186,
+        "h": 158
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 922
+    },
+    "identity.overlays.cozy-on": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 205,
+        "y": 772,
+        "w": 190,
+        "h": 158
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 922
+    },
+    "identity.overlays.festive-off": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 415,
+        "y": 772,
+        "w": 190,
+        "h": 158
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 922
+    },
+    "identity.overlays.festive-on": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 612,
+        "y": 772,
+        "w": 192,
+        "h": 158
+      },
+      "fit": "contain",
+      "zoom": 1,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "groundY": 922
+    },
+    "identity.look-closer.detail-1": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 818,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "fit": "contain",
+      "zoom": 0.3846,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "identity.look-closer.detail-1.label": {
+      "rev": 1,
+      "text": "BULB · UNLIT"
+    },
+    "identity.look-closer.detail-2": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 872,
+        "y": 786,
+        "w": 50,
+        "h": 60
+      },
+      "fit": "contain",
+      "zoom": 0.3846,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "identity.look-closer.detail-2.label": {
+      "rev": 1,
+      "text": "BULB · LIT"
+    },
+    "identity.look-closer.detail-3": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 816,
+        "y": 874,
+        "w": 112,
+        "h": 52
+      },
+      "fit": "contain",
+      "zoom": 0.8615,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "identity.look-closer.detail-3.label": {
+      "rev": 1,
+      "text": "SOCKET"
+    },
+    "identity.look-closer.detail-4": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1286,
+        "y": 812,
+        "w": 90,
+        "h": 92
+      },
+      "fit": "contain",
+      "zoom": 0.6923,
+      "feather": 3,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "identity.look-closer.detail-4.label": {
+      "rev": 1,
+      "text": "LOOK CLOSER"
+    },
+    "construction.structure.bare-front": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 16,
+        "y": 578,
+        "w": 166,
+        "h": 124
+      },
+      "fit": "contain",
+      "zoom": 0.8404,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.structure.bare-side": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 190,
+        "y": 578,
+        "w": 128,
+        "h": 124
+      },
+      "fit": "contain",
+      "zoom": 0.648,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.structure.root-plan": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 318,
+        "y": 596,
+        "w": 100,
+        "h": 80
+      },
+      "fit": "contain",
+      "zoom": 0.5063,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.scale.with-resident": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 946,
+        "y": 782,
+        "w": 150,
+        "h": 144
+      },
+      "fit": "contain",
+      "zoom": 0.7639,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.scale.with-resident.label": {
+      "rev": 1,
+      "text": "WITH THE PLAYER"
+    },
+    "construction.scale.camera": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1154,
+        "y": 782,
+        "w": 124,
+        "h": 144
+      },
+      "fit": "contain",
+      "zoom": 0.6315,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.scale.camera.label": {
+      "rev": 1,
+      "text": "WANDER VIEW"
+    },
+    "construction.scale.grove": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1384,
+        "y": 782,
+        "w": 140,
+        "h": 140
+      },
+      "fit": "contain",
+      "zoom": 0.713,
+      "feather": 8,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.scale.grove.label": {
+      "rev": 1,
+      "text": "LITTLE UNIVERSE"
+    },
+    "construction.modules.piece-1": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 440,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7075,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-1.label": {
+      "rev": 1,
+      "text": "TWIG"
+    },
+    "construction.modules.piece-2": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 512,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7075,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-2.label": {
+      "rev": 1,
+      "text": "LEAF SPRAY"
+    },
+    "construction.modules.piece-3": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 584,
+        "y": 582,
+        "w": 78,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7884,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-3.label": {
+      "rev": 1,
+      "text": "BLOSSOM PAD"
+    },
+    "construction.modules.piece-4": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 664,
+        "y": 582,
+        "w": 68,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.6873,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-4.label": {
+      "rev": 1,
+      "text": "FLOWER"
+    },
+    "construction.modules.piece-5": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 734,
+        "y": 582,
+        "w": 42,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.4245,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-5.label": {
+      "rev": 1,
+      "text": "PROFILE"
+    },
+    "construction.modules.piece-6": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 780,
+        "y": 582,
+        "w": 70,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7075,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-6.label": {
+      "rev": 1,
+      "text": "UNDERSIDE"
+    },
+    "construction.modules.piece-7": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 852,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7479,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-7.label": {
+      "rev": 1,
+      "text": "SUMMER"
+    },
+    "construction.modules.piece-8": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 930,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7479,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-8.label": {
+      "rev": 1,
+      "text": "AUTUMN"
+    },
+    "construction.modules.piece-9": {
+      "rev": 1,
+      "source": "t01-plate",
+      "crop": {
+        "x": 1006,
+        "y": 582,
+        "w": 74,
+        "h": 82
+      },
+      "fit": "contain",
+      "zoom": 0.7479,
+      "feather": 6,
+      "offset": {
+        "x": 0,
+        "y": 0
+      },
+      "align": "center"
+    },
+    "construction.modules.piece-9.label": {
+      "rev": 1,
+      "text": "SNOW CAP"
+    },
+    "identity.footer.status": {
+      "text": "T01 · M3 PRODUCTION PILOT · REFERENCE CROPS · NOT ACCEPTED ART",
+      "rev": 1
+    }
+  },
+  "parked": {
+    "construction.materials.swatch-8": {
+      "hex": "#779755",
+      "name": "LEAF",
+      "valueSource": "plan T01 r01 · plan text, proposed",
+      "rev": 1
+    }
+  },
+  "history": [],
+  "production": {
+    "identity": {
+      "assignment": "T01-species-turnaround",
+      "subjects": [
+        "T01"
+      ]
+    },
+    "plan": {
+      "id": "T01-species-turnaround-r01",
+      "code": "T01",
+      "revision": 1,
+      "purpose": "species-turnaround",
+      "assignment": "T01-species-turnaround",
+      "status": "plan-approved",
+      "statusDate": "2026-12-10; founder explicitly approved generation",
+      "markdown": "concept-art/engine/plans/T01-species-turnaround-r01.md",
+      "json": "concept-art/engine/plans/T01-species-turnaround-r01.json",
+      "sha256": {
+        "json": "e13ca6512a93c229e8cd377b32c3d4e68d189a312e65ceceb69a89a67b1c84e2",
+        "markdown": "b7b6ddd26f7a02f26e81756e3d445316daf2e8ac96a21a5f9a33013776a11711"
+      },
+      "linkedAt": "2026-12-10T14:49:11.906Z"
+    },
+    "requirements": [
+      {
+        "id": "scale-1",
+        "kind": "scale",
+        "text": "Set height H=1.00 normalized; spring crown width approximately 1.20H, depth 0.85H, crown starts around 0.30H, first principal fork about 0.38H, root spread about 0.35H. Provisional artistic anchors, not measured runtime dimensions. Maintain ground line, height, projection and branch landmarks; front = supplied facing; both profiles and rear rotate one tree. Include neutral player-scale silhouette (proposed 0.40H; confirm against game), Look Closer, Wander and Little Universe reads.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · scale"
+      },
+      {
+        "id": "negative-space-2",
+        "kind": "negative-space",
+        "text": "Preserve actual see-through crown openings, fork gaps, space between arching lateral boughs and clear ground; only connect bark where branches actually join. Expose bare/open technical skeleton and reusable clusters with attachment stems, separation, top and underside. Use Blender-led modular construction; no whole-tree fused mesh or global remesh that closes gaps. All visible components must follow established whole-tree fade and pass-through gameplay.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · clearances"
+      },
+      {
+        "id": "articulation-3",
+        "kind": "articulation",
+        "text": "Ground pivot and optional wind/rocking transform; separate seasonal canopy, snow, decor, and particles. No humanoid-style rig required; test actual branch/overlay clearances for any motion.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · clearances"
+      },
+      {
+        "id": "material-4",
+        "kind": "material",
+        "text": "Painted wood with longitudinal carved grain, layered felt-like foliage, dimensional rounded five-petal fabric blossoms with cream/gold centers, matte muted surface and sparse real silhouette petals. Anchor parchment #FFF3DF, apple rose #C96872, sage #91AA78, honey amber #E8BD77, moon pearl #E8E4F5; pink extensions and wood swatches are proposed. No plastic gloss, photorealism, opaque fused canopy, baked lighting, stars or emissive blossoms.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · materials"
+      },
+      {
+        "id": "state-5",
+        "kind": "state",
+        "text": "Spring: layered pink/cream blossoms with sparse green buds, canonical master silhouette. Summer: full sage/leaf-green canopy, sparse residual petals only if needed; autumn: honey amber/russet foliage with partial leaf loss; winter: exposed same deciduous branches, pearl frost/snow caps and lavender shadow. All states share trunk/root skeleton and ground origin. Cozy and holiday overlays separate from season; demonstrate spring overlay off/on and winter festive off/on, including lit/unlit attachment and static reduced-motion equivalent.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · states"
+      },
+      {
+        "id": "variation-6",
+        "kind": "variation",
+        "text": "Only view, season, lighting in explicitly labeled studies, permitted cluster density and seasonal foliage/snow/overlay state may vary. Retain root map, branch topology, crown family and flower design. No fruit, hanging willow foliage, lanterns built into bark, permanent holiday ornaments, new gameplay, unrelated environment assets or old individual T01 design.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan T01-species-turnaround-r01 · variation"
+      }
+    ],
+    "review": {},
+    "reviewLog": []
+  },
+  "savedAt": "2026-12-10T14:49:16.678Z"
+}

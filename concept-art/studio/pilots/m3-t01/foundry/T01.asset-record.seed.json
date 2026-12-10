@@ -1,0 +1,71 @@
+{
+  "assetId": "T01",
+  "sourceRevision": "Studio sheet T01-production-pilot r1 (package T01-package-2026-12-10); assignment T01-species-turnaround; plan T01-species-turnaround-r01 sha256 b7b6ddd26f7a02f2",
+  "route": "REPLACE: blender / hybrid / other",
+  "intent": {
+    "requiredGaps": [
+      "Preserve actual see-through crown openings, fork gaps, space between arching lateral boughs and clear ground; only connect bark where branches actually join. Expose bare/open technical skeleton and reusable clusters with attachment stems, separation, top and underside. Use Blender-led modular construction; no whole-tree fused mesh or global remesh that closes gaps. All visible components must follow established whole-tree fade and pass-through gameplay. [proposed]"
+    ],
+    "allowedConnections": [],
+    "movingParts": [
+      "Ground pivot and optional wind/rocking transform; separate seasonal canopy, snow, decor, and particles. No humanoid-style rig required; test actual branch/overlay clearances for any motion. [proposed]"
+    ],
+    "rangeOfMotion": [],
+    "targetCamera": "",
+    "budgetBasis": "Not set by the concept sheet. Measure on representative game and phone before fixing budgets."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": null,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "Studio sheet T01-production-pilot r1 (package T01-package-2026-12-10); assignment T01-species-turnaround; plan T01-species-turnaround-r01 sha256 b7b6ddd26f7a02f2",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [
+      "Spring: layered pink/cream blossoms with sparse green buds, canonical master silhouette. Summer: full sage/leaf-green canopy, sparse residual petals only if needed; autumn: honey amber/russet foliage with partial leaf loss; winter: exposed same deciduous branches, pearl frost/snow caps and lavender shadow. All states share trunk/root skeleton and ground origin. Cozy and holiday overlays separate from season; demonstrate spring overlay off/on and winter festive off/on, including lit/unlit attachment and static reduced-motion equivalent. [proposed]"
+    ],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

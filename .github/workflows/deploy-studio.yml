@@ -10,6 +10,8 @@ on:
     branches: [main]
     paths:
       - 'concept-art/**'
+      - 'design/asset-register.json'
+      - 'asset-foundry/templates/asset-record.json'
       - '.github/workflows/deploy-studio.yml'
   workflow_dispatch:
 
@@ -50,8 +52,10 @@ jobs:
         if: steps.guard.outputs.go == 'true'
         run: |
           node validate.mjs
-          node tools/build-library.mjs --check
-          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs
+          # The library index carries derived digests of the Master Asset Register and the Foundry record template;
+          # if either changed without a Studio rebuild, rebuild the index for this deploy rather than fail.
+          if ! node tools/build-library.mjs --check; then echo "::notice::library/index.json was stale; rebuilt for this deploy"; node tools/build-library.mjs; fi
+          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs test/production.test.mjs
           node tools/build-site.mjs
 
       - name: Deploy

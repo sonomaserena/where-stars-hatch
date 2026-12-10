@@ -27,6 +27,7 @@
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></symbol>
   <symbol id="i-artwork" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 5 5 3-3 5 5"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
   <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="i-handoff" viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/><path d="m8.5 6.3 8 4.5"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
   <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M10 9v11.5"/></symbol>
   <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M15 5.5h3.5v15h-13v-15H9"/><path d="m9 14 2 2 4-4"/></symbol>
@@ -92,10 +93,17 @@
         <h3 class="ph">Project and revisions</h3><div id="project-panel"></div>
         <h3 class="ph">Sources</h3><div id="sources"></div>
       </div>
+      <div class="tp" data-panel="handoff" hidden><div id="handoff"></div></div>
       <div class="tp" data-panel="export" hidden>
-        <h3 class="ph">Export</h3>
-        <div class="row"><select id="export-scale" aria-label="PNG scale"><option value="1">PNG 1×</option><option value="2">PNG 2×</option></select><label class="row muted"><input type="checkbox" id="export-all"> all pages</label></div>
+        <h3 class="ph">Sheet</h3>
+        <div class="row"><select id="export-scale" aria-label="PNG scale"><option value="1">PNG 1×</option><option value="2">PNG 2×</option><option value="3">PNG 3×</option></select><label class="row muted"><input type="checkbox" id="export-all"> all pages</label></div>
         <div class="row"><button id="export-png" class="primary">Export PNG</button><button id="export-svg">Export SVG</button></div>
+        <div class="row"><button id="export-pdf">PDF, this page</button><button id="export-pdf-all">PDF, all pages</button></div>
+        <p class="muted">PDFs keep type, ornaments and colours as vectors with the fonts embedded; each picture is embedded once at its source's full resolution.</p>
+        <h3 class="ph">Production</h3>
+        <div class="row"><button id="export-package" class="primary">Production package (ZIP)</button></div>
+        <div class="row"><button id="export-panels">Panels at native size (ZIP)</button><button id="export-spec">Asset spec (JSON)</button></div>
+        <p class="muted">The package holds sheets, panels, sources, plan copies, the asset spec and a pending Asset Foundry record. Review readiness under Handoff first.</p>
         <h3 class="ph">Project file</h3>
         <label class="row muted"><input type="checkbox" id="embed-sources" checked> embed images (opens on any device)</label>
         <div class="row"><button id="save-project">Save project file</button></div>
@@ -109,6 +117,7 @@
       <button data-tool="layers"><svg class="i"><use href="#i-layers"/></svg>Layers</button>
       <button data-tool="layout"><svg class="i"><use href="#i-layout"/></svg>Layout</button>
       <button data-tool="sheet"><svg class="i"><use href="#i-sheet"/></svg>Sheet</button>
+      <button data-tool="handoff"><svg class="i"><use href="#i-handoff"/></svg>Handoff</button>
     </nav>
   </div>
 </section>

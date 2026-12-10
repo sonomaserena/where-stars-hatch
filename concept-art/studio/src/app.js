@@ -9,6 +9,10 @@ import { fillPlaceholders, clearPlaceholders } from './placeholders.js';
 import { validateTemplate, validateProject, updateSlot, addSource, serializeProject, parseProject, sha256Hex, rasterReport, provenance,
   coverageStatus, reconcileSlots, newProject } from './model.js';
 import * as store from './store.js';
+import { svgPagesToPdf } from './pdf.js';
+import { makeZip } from './zip.js';
+import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
+  requirementsFromPlan, setRequirements, assetSpec, foundrySeeds, panelBrief, panelFile, packageRoot, packageReadme, revisionHistory } from './production.js';
 
 const STUDIO = new URL('../', import.meta.url);
 const REPO_ROOT = new URL('../../', STUDIO); // repository root as served by serve.mjs
@@ -107,6 +111,7 @@ async function setProject(project, { resolve = false, history = true } = {}) {
 function refresh() {
   state.checks.errors = validateProject(state.project, state.template);
   render(); renderPages(); renderLists(); renderEditor(); renderLayoutPanel(); renderProjectPanel();
+  if (state.tool === 'handoff') renderHandoff();
   const a = state.project.asset ?? {};
   $('project-name').textContent = `${[a.code, a.title].filter(Boolean).join(' — ') || state.project.id}`;
   $('project-name').title = `${CATALOG[`${state.template.id}@${state.template.revision}`]?.title ?? state.template.id} r${state.template.revision}`;
@@ -206,8 +211,8 @@ async function runChecks() {
     const [x, y, w, h] = el.dataset.box.split(' ').map(Number);
     const bb = el.getBBox();
     if (bb.width === 0) continue;
-    const tol = 1.5;
-    if (bb.x < x - tol || bb.x + bb.width > x + w + tol || bb.y < y - tol - 2 || bb.y + bb.height > y + h + tol + 2) overflow.push(el.closest('[data-slot]')?.dataset.slot ?? '?');
+    const tol = 1.5; // the left edge allows 2.5 more: italic capitals overhang their start point by a few units
+    if (bb.x < x - tol - 2.5 || bb.x + bb.width > x + w + tol || bb.y < y - tol - 2 || bb.y + bb.height > y + h + tol + 2) overflow.push(el.closest('[data-slot]')?.dataset.slot ?? '?');
   }
   state.checks.overflow = [...new Set(overflow)];
   state.checks.raster = rasterReport(state.template, state.project, placeImage, Number($('export-scale').value));
@@ -296,6 +301,7 @@ function renderEditor() {
   html += `<label class="row"><input type="checkbox" id="ed-visible" ${a.visible === false ? '' : 'checked'} ${lock}> visible</label>
     <label class="row"><input type="checkbox" id="ed-locked" ${a.locked ? 'checked' : ''}> locked (protects approved content from edits)</label>
     <div class="row"><button id="ed-revert" ${canRevert && !a.locked ? '' : 'disabled'}>Restore previous revision</button></div>`;
+  if (slot.kind === 'image') html = html.includes('<h3 class="ph">Precise values</h3>') ? html.replace('<h3 class="ph">Precise values</h3>', reviewControls(id) + '<h3 class="ph">Precise values</h3>') : html + reviewControls(id);
   $('editor').innerHTML = html;
 }
 
@@ -408,6 +414,7 @@ function renderPlans() {
   const art = lib.artwork.filter((a) => a.plans.includes(p.id));
   $('plan-detail').innerHTML = `<button class="close ghost" data-close-detail>Close</button><h3>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.title)}</h3>
     <div class="row"><span class="pill">${esc(p.status)}${p.statusDate ? ' · ' + esc(p.statusDate) : ''}</span><span class="muted">category ${esc(p.category)}${cov ? ' · ' + esc(cov.category) : ''}</span></div>
+    ${(() => { const a = p.assignment && state.library.register?.assignments.find((x) => x.id === p.assignment); return a ? `<p class="muted">Register: <b>${esc(a.id)}</b> · ${esc(a.approach)} · assets ${esc(a.subjects.join(', '))} · status ${esc(a.status)}</p>` : ''; })()}
     <p class="muted">Plan approval is not artistic acceptance of any output. <a href="${esc(new URL(p.markdown, REPO_ROOT).href)}" target="_blank" rel="noopener">Plan text</a> · <a href="${esc(new URL(p.json, REPO_ROOT).href)}" target="_blank" rel="noopener">Brief JSON</a></p>
     ${cov ? `<h4>Required panels for this category</h4><p>${esc(cov.panels)}</p>` : ''}
     <h4>Generation brief</h4>${p.brief ? `<pre id="plan-brief">${esc(p.brief)}</pre><div class="row"><button id="copy-brief">Copy brief</button></div>` : `<p class="warn">${esc(p.briefError)}</p>`}
@@ -609,7 +616,7 @@ function bindCanvas() {
 
 // ---------- contextual tools ----------
 
-const TOOL_TITLES = { artwork: 'Artwork', text: 'Text', layers: 'Layers', layout: 'Layout', sheet: 'Sheet', export: 'Export and save' };
+const TOOL_TITLES = { artwork: 'Artwork', text: 'Text', layers: 'Layers', layout: 'Layout', sheet: 'Sheet', handoff: 'Production handoff', export: 'Export and save' };
 function showTool(tool, { open = true } = {}) {
   state.tool = tool;
   const panel = tool === 'artwork' || tool === 'text' ? 'edit' : tool;
@@ -619,6 +626,7 @@ function showTool(tool, { open = true } = {}) {
   if (open) state.toolOpen = true;
   $('tools-wrap').classList.toggle('open', state.toolOpen);
   if (panel === 'edit' && state.project) { renderEditPicker(); renderEditor(); }
+  if (panel === 'handoff' && state.project) loadLibrary().then(renderHandoff).catch((e) => toast('Library unavailable: ' + e.message));
 }
 function closeTool() { state.toolOpen = false; $('tools-wrap').classList.remove('open'); }
 function renderEditPicker() {
@@ -797,6 +805,43 @@ export async function exportPngBlob(scale, page = state.page) {
   } finally { URL.revokeObjectURL(url); }
 }
 
+// Vector PDF of one or more pages: shapes and type stay vector (embedded fonts), artwork panels are embedded at
+// their sources' native resolution. Pages render off-screen in this document so the walker can read layout.
+let pdfFonts;
+async function loadPdfFonts() {
+  if (pdfFonts) return pdfFonts;
+  const metrics = await loadJson('fonts/pdf/metrics.json');
+  const fontBytes = {};
+  for (const [family, m] of Object.entries(metrics)) fontBytes[family] = new Uint8Array(await (await fetch(new URL('fonts/' + m.file, STUDIO))).arrayBuffer());
+  return (pdfFonts = { metrics, fontBytes });
+}
+export async function exportPdfBlob(pages = [state.page]) {
+  const { metrics, fontBytes } = await loadPdfFonts();
+  await document.fonts.ready;
+  const host = document.createElement('div');
+  host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
+  document.body.appendChild(host);
+  try {
+    const rendered = pages.map((pg) => {
+      const holder = document.createElement('div');
+      holder.innerHTML = renderSheet(state.template, state.project, state.sources, { page: pg });
+      host.appendChild(holder);
+      const label = state.template.pages?.find((x) => x.id === pg)?.title ?? pg ?? 'Sheet';
+      return { svg: holder.firstElementChild, label, page: pg };
+    });
+    const prov = pages.map((pg) => provenance(state.template, state.project, 1, placeImage, pg));
+    const asset = state.project.asset ?? {};
+    const { bytes, warnings, images } = await svgPagesToPdf(rendered, {
+      metrics, fontBytes, title: [asset.code, asset.title ?? state.project.id].filter(Boolean).join(' '),
+      subject: `Concept sheet ${state.project.id}, template ${state.project.template?.id ?? state.project.template}`, keywords: 'Where Stars Hatch; concept sheet; Concept Art Studio',
+      attachments: [{ name: 'provenance.json', text: JSON.stringify(pages.length === 1 ? prov[0] : prov, null, 2), description: 'Concept Art Studio provenance' }],
+    });
+    state.lastPdf = { warnings, images, pages: pages.length, bytes: bytes.length };
+    return new Blob([bytes], { type: 'application/pdf' });
+  } finally { host.remove(); }
+}
+
 const pageSuffix = (page) => (page && (state.template.pages?.length ?? 0) > 1 ? '-' + page : '');
 
 async function saveProjectFile() {
@@ -809,10 +854,271 @@ async function saveProjectFile() {
   toast('Project file saved' + ($('embed-sources').checked ? ' with embedded images' : ' (images by repository path)'));
 }
 
+// ---------- production handoff (M3) ----------
+// Identity, plan link, requirements and panel reviews live in project.production. The readiness review reports
+// documentation completeness only; it never accepts art, validates geometry or stands in for founder approval.
+
+const STATUS_TEXT = { missing: 'missing', empty: 'empty (optional)', placeholder: 'placeholder', draft: 'draft', approved: 'approved', 'needs-changes': 'needs changes', hidden: 'hidden' };
+const READY_TEXT = { incomplete: 'Incomplete', 'in-review': 'In review', 'ready-for-handoff': 'Ready for handoff' };
+const currentPlan = () => state.library?.plans.find((x) => x.id === state.project.production?.plan?.id) ?? null;
+function readiness() {
+  return readinessReview(state.template, state.project, { register: state.library?.register, currentPlan: currentPlan(),
+    sheetChecks: { overflow: state.checks.overflow, sourceStatus: state.sourceStatus } });
+}
+async function copyText(text, what = 'Brief') {
+  try { await navigator.clipboard.writeText(text); toast(`${what} copied`); }
+  catch {
+    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove();
+    toast(ok ? `${what} copied` : 'Copy failed: select the text and copy it by hand');
+  }
+}
+
+function reviewControls(id) {
+  const p = panels(state.template, state.project, state.sourceStatus).find((x) => x.id === id);
+  if (!p) return '';
+  const r = p.review;
+  const canReview = !['missing', 'empty', 'placeholder', 'hidden'].includes(p.status);
+  return `<h3 class="ph">Review</h3>
+    <div class="row"><span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span>${r ? `<span class="muted">${esc(r.status)} ${new Date(r.at).toLocaleDateString()}${r.stale ? ' · art changed since' : ''}</span>` : ''}</div>
+    ${canReview ? `<div class="row"><select id="rv-status" aria-label="Review decision">${REVIEW_STATES.map((s) => `<option value="${s}" ${(r && !r.stale ? r.status : 'draft') === s ? 'selected' : ''}>${esc(STATUS_TEXT[s])}</option>`).join('')}</select>
+      <input type="text" id="rv-note" placeholder="Note (optional)" value="${esc(r?.note ?? '')}" style="flex:1"></div>
+      <div class="row"><button id="rv-save">Record review</button></div>
+      <p class="muted">Your panel decision for this sheet, recorded with the date. Changing the art reopens it.</p>` : '<p class="muted">Add real artwork to review this panel.</p>'}
+    <div class="row"><button id="rv-brief">Copy generation brief</button></div>`;
+}
+
+function renderHandoff() {
+  const el = $('handoff');
+  if (!el || !state.project) return;
+  const lib = state.library;
+  const r = readiness();
+  const id = identityOf(state.project, lib?.register);
+  const link = state.project.production?.plan;
+  const cur = currentPlan();
+  const ps = panels(state.template, state.project, state.sourceStatus);
+  const reqs = state.project.production?.requirements ?? [];
+  const sections = [...new Set(ps.filter((p) => p.status !== 'hidden').map((p) => `${p.page ?? ''}|${p.section ?? ''}`))];
+  const planOpts = (lib?.plans ?? []).map((p) => `<option value="${esc(p.id)}" ${link?.id === p.id ? 'selected' : ''}>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.status)}</option>`).join('');
+  const assignOpts = (lib?.register?.assignments ?? []).filter((a) => !state.project.asset?.category || a.category === state.project.asset.category || a.id === id.assignment)
+    .map((a) => `<option value="${esc(a.id)}"></option>`).join('');
+  el.innerHTML = `
+    <div class="ready-card rc-${r.state}"><b>${esc(READY_TEXT[r.state])}</b><span>${r.counts.approved} approved · ${r.counts.draft} draft · ${r.counts.needsChanges} to change · ${r.counts.placeholder} placeholder · ${r.counts.missing} missing</span></div>
+    <p class="muted">${esc(r.disclaimer)}</p>
+    ${r.blockers.length ? `<ul class="checks">${r.blockers.map((b) => `<li class="warn">${b.slot ? `<a href="#" data-goto="${esc(b.slot)}">${esc(b.text)}</a>` : esc(b.text)}</li>`).join('')}</ul>` : '<ul class="checks"><li class="ok">No blockers.</li></ul>'}
+    ${r.warnings.length ? `<details><summary class="muted">${r.warnings.length} note${r.warnings.length > 1 ? 's' : ''}</summary><ul class="checks">${r.warnings.map((w) => `<li>${w.slot ? `<a href="#" data-goto="${esc(w.slot)}">${esc(w.text)}</a>` : esc(w.text)}</li>`).join('')}</ul></details>` : ''}
+
+    <h3 class="ph">Identity</h3>
+    <div class="row"><label for="ho-assign">Sheet</label><input type="text" id="ho-assign" list="ho-assign-list" value="${esc(id.assignment ?? '')}" placeholder="register assignment, e.g. T03-species-turnaround" style="flex:1"><datalist id="ho-assign-list">${assignOpts}</datalist></div>
+    <p class="muted">${id.record ? `${esc(id.record.approach)} · ${esc(id.record.requirement)} · register status ${esc(id.record.status)} · ` : ''}assets ${id.assets.map((a) => `<b>${esc(a.id)}</b>${a.record ? ' ' + esc(a.record.displayName ?? a.record.name) : ' (not in register)'}`).join(', ') || 'none'}</p>
+
+    <h3 class="ph">Plan</h3>
+    <div class="row"><select id="ho-plan" style="flex:1"><option value="">No plan linked</option>${planOpts}</select><button id="ho-link">${link ? 'Relink' : 'Link'}</button></div>
+    ${link ? `<p class="muted">${esc(link.id)}: ${esc(link.status)}${link.statusDate ? ' ' + esc(link.statusDate) : ''}, linked ${new Date(link.linkedAt).toLocaleDateString()}${cur && cur.sha256?.markdown !== link.sha256?.markdown ? ' · <span class="warn">plan changed since; relink</span>' : ''}</p>` : ''}
+
+    <h3 class="ph">Panels</h3>
+    <div class="pick-list">${ps.map((p) => `<button data-goto="${esc(p.id)}">${esc(p.label)}<span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span></button>`).join('')}</div>
+
+    <h3 class="ph">Briefs for groups of panels</h3>
+    <div class="row wrap">${sections.map((k) => { const [pg, sec] = k.split('|'); return `<button data-group-brief="${esc(k)}">${esc(sec || pg || 'sheet')}</button>`; }).join('')}</div>
+
+    <h3 class="ph">Construction requirements</h3>
+    <p class="muted">Proposed until measured. Verified needs an evidence path in the repository. Not-applicable needs a reason.</p>
+    ${reqs.map((q, i) => `<div class="req" data-req="${i}">
+      <div class="row"><select data-rq="kind">${REQUIREMENT_KINDS.map((k) => `<option ${q.kind === k ? 'selected' : ''}>${k}</option>`).join('')}</select>
+      <select data-rq="basis">${['proposed', 'verified', 'not-applicable'].map((k) => `<option ${q.basis === k ? 'selected' : ''}>${k}</option>`).join('')}</select><button class="ghost" data-rq-remove>Remove</button></div>
+      <textarea data-rq="text" style="min-height:54px">${esc(q.text)}</textarea>
+      ${q.basis === 'verified' ? `<input type="text" data-rq="evidence" value="${esc(q.evidence ?? '')}" placeholder="evidence path, e.g. asset-foundry/records/…" style="width:100%">` : ''}
+      ${q.source ? `<div class="muted">from ${esc(q.source)}</div>` : ''}</div>`).join('')}
+    <div class="row"><button id="rq-add">Add requirement</button><button id="rq-plan" ${cur ? '' : 'disabled'}>Propose from plan</button></div>
+
+    <h3 class="ph">Deliver</h3>
+    <div class="row"><button id="ho-package" class="primary">Production package (ZIP)</button></div>
+    <p class="muted">${r.state === 'ready-for-handoff' ? 'Documentation is complete for handoff.' : 'You can still export: the package records this readiness state and its blockers.'}</p>`;
+}
+
+function bindHandoff() {
+  const el = $('handoff');
+  el.addEventListener('click', async (e) => {
+    const t = e.target.closest('button,a');
+    if (!t) return;
+    if (t.dataset.goto) {
+      e.preventDefault();
+      const slot = slotById(t.dataset.goto);
+      if (slot?.page && slot.page !== state.page) setPage(slot.page);
+      select(t.dataset.goto); showTool(slot?.kind === 'image' ? 'artwork' : 'text');
+      return;
+    }
+    if (t.dataset.groupBrief) {
+      const [pg, sec] = t.dataset.groupBrief.split('|');
+      const ids = panels(state.template, state.project).filter((p) => (p.page ?? '') === pg && (p.section ?? '') === sec && p.status !== 'hidden').map((p) => p.id);
+      return copyText(panelBrief(state.template, state.project, ids, { plan: currentPlan(), register: state.library?.register }));
+    }
+    if (t.id === 'ho-link') {
+      const plan = state.library.plans.find((p) => p.id === $('ho-plan').value);
+      const prod = { ...(state.project.production ?? {}) };
+      if (plan) { prod.plan = planLink(plan); prod.identity = { ...(prod.identity ?? {}), assignment: prod.identity?.assignment ?? plan.assignment }; } else delete prod.plan;
+      await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, plan: plan?.markdown ?? '' } });
+      toast(plan ? `Linked ${plan.id} (${plan.status})` : 'Plan unlinked');
+    }
+    if (t.id === 'rq-add') await setProject(setRequirements(state.project, [...(state.project.production?.requirements ?? []), { id: 'r' + Date.now(), kind: 'negative-space', text: '', basis: 'proposed', evidence: '' }]));
+    if (t.id === 'rq-plan') {
+      const fresh = requirementsFromPlan(currentPlan());
+      const have = new Set((state.project.production?.requirements ?? []).map((q) => q.kind + '|' + q.text));
+      await setProject(setRequirements(state.project, [...(state.project.production?.requirements ?? []), ...fresh.filter((q) => !have.has(q.kind + '|' + q.text))]));
+    }
+    if (t.dataset.rqRemove !== undefined) {
+      const i = Number(t.closest('[data-req]').dataset.req);
+      await setProject(setRequirements(state.project, (state.project.production?.requirements ?? []).filter((_, k) => k !== i)));
+    }
+    if (t.id === 'ho-package') await runExport(t, buildPackage);
+  });
+  el.addEventListener('change', async (e) => {
+    const t = e.target;
+    if (t.id === 'ho-assign') {
+      const v = t.value.trim();
+      const rec = registerAssignment(state.library?.register, v);
+      const prod = { ...(state.project.production ?? {}), identity: v ? { assignment: v, subjects: rec?.subjects ?? state.project.production?.identity?.subjects ?? [] } : undefined };
+      await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, ...(rec ? { code: state.project.asset?.code || rec.code, assetIds: rec.subjects, sheetAssignment: v, category: state.project.asset?.category || rec.category } : { sheetAssignment: v }) } });
+      if (v && !rec) toast(`${v} is not in the Master Asset Register; check design/asset-register.json`);
+      return;
+    }
+    const box = t.closest('[data-req]');
+    if (box && t.dataset.rq) {
+      const list = structuredClone(state.project.production?.requirements ?? []);
+      list[Number(box.dataset.req)][t.dataset.rq] = t.value;
+      await setProject(setRequirements(state.project, list));
+    }
+  });
+}
+
+// ---------- production exports ----------
+
+async function runExport(button, fn) {
+  const label = button.textContent;
+  button.disabled = true; button.textContent = 'Preparing…';
+  try { await fn(); } catch (err) { console.error(err); toast('Export failed: ' + err.message); }
+  finally { button.disabled = false; button.textContent = label; }
+}
+const allPages = () => state.template.pages?.map((p) => p.id) ?? [null];
+const extOf = (mime) => ({ 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/svg+xml': 'svg' }[mime] ?? 'bin');
+const blobOf = (text, type = 'application/json') => new Blob([text], { type });
+const json = (v) => JSON.stringify(v, null, 2) + '\n';
+
+// One panel's artwork exactly as cropped from its source, at the source's own pixels (no sheet scaling, no feather).
+async function panelPng(p) {
+  const s = state.sources[p.source.id];
+  if (!s?.blob || !p.crop) return null;
+  const img = new Image();
+  const url = URL.createObjectURL(s.blob);
+  try {
+    img.src = url; await img.decode();
+    const kx = img.naturalWidth / s.width, ky = img.naturalHeight / s.height;
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(p.crop.w * kx)); c.height = Math.max(1, Math.round(p.crop.h * ky));
+    c.getContext('2d').drawImage(img, p.crop.x * kx, p.crop.y * ky, p.crop.w * kx, p.crop.h * ky, 0, 0, c.width, c.height);
+    return await new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(Error('PNG encoding failed'))), 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function collectPanels() {
+  const out = [];
+  for (const p of panels(state.template, state.project, state.sourceStatus)) {
+    if (!p.source || p.status === 'placeholder' || p.status === 'hidden') continue;
+    const blob = await panelPng(p);
+    if (blob) out.push({ p, blob, path: panelFile(p) });
+  }
+  return out;
+}
+
+async function sheetSnapshots() { try { return await store.listSnapshots(state.project.id); } catch { return []; } }
+
+// The production reference package: everything an authorized agent needs, each file with its checksum and basis.
+async function buildPackage() {
+  await loadLibrary();
+  await saveNow();
+  const p = state.project;
+  const generatedAt = new Date().toISOString();
+  const root = packageRoot(p, generatedAt);
+  const files = [];
+  const add = async (path, data, kind, basis, description) => {
+    const blob = data instanceof Blob ? data : blobOf(data);
+    files.push({ path, blob, kind, basis, description });
+  };
+  const pages = allPages();
+  for (const pg of pages) {
+    const suffix = pageSuffix(pg);
+    await add(`sheets/${p.id}${suffix}@2x.png`, await exportPngBlob(2, pg), 'sheet', 'artistic-reference', `Finished sheet${pg ? ', page ' + pg : ''}, PNG at 2×`);
+    await add(`sheets/${p.id}${suffix}.svg`, blobOf(await exportSvgString(1, pg), 'image/svg+xml'), 'sheet', 'artistic-reference', `Finished sheet${pg ? ', page ' + pg : ''}, self-contained SVG`);
+  }
+  await add(`sheets/${p.id}.pdf`, await exportPdfBlob(pages), 'sheet', 'artistic-reference', `All ${pages.length} page${pages.length > 1 ? 's' : ''}, vector PDF with embedded fonts`);
+  const panelFiles = {};
+  for (const x of await collectPanels()) {
+    panelFiles[x.p.id] = x.path;
+    await add(x.path, x.blob, 'panel', x.p.status === 'approved' ? 'studio-review' : 'artistic-reference', `${x.p.label} (${x.p.status}), ${x.p.crop.w} × ${x.p.crop.h} source pixels from ${x.p.source.id}`);
+  }
+  for (const [id, s] of Object.entries(p.sources)) {
+    const b = state.sources[id]?.blob;
+    if (b && s.status !== 'placeholder') await add(`sources/${id}.${extOf(s.mime ?? b.type)}`, b, 'source', 'artistic-reference', `Original source ${s.path ?? s.name ?? id}: ${s.status}`);
+  }
+  await add('sources/provenance.json', json(Object.fromEntries(Object.entries(p.sources).map(([id, s]) => [id, { ...s, data: undefined, check: state.sourceStatus[id] ?? null }]))), 'provenance', 'artistic-reference', 'Source paths, checksums, revisions and status');
+  const link = p.production?.plan;
+  const planFiles = [];
+  if (link) for (const [kind, path] of [['markdown', link.markdown], ['json', link.json]]) {
+    try {
+      const buf = new Uint8Array(await (await fetch(new URL(path, REPO_ROOT), { cache: 'no-store' })).arrayBuffer());
+      const sha = await sha256Hex(buf);
+      const name = `plan/${path.split('/').pop()}`;
+      planFiles.push({ path: name, repositoryPath: path, sha256: sha, matchesLink: sha === link.sha256?.[kind] });
+      await add(name, new Blob([buf]), 'plan', 'plan-record', `Copy of ${path}${sha === link.sha256?.[kind] ? '' : ' (changed since linked)'}`);
+    } catch { /* recorded below as missing */ }
+  }
+  const lib = state.library;
+  const seeds = lib?.foundry ? foundrySeeds(p, lib.foundry, { register: lib.register, sheetRef: `package ${root}` }) : [];
+  for (const s of seeds) await add(s.file, json(s.record), 'foundry', 'proposed', `Pending Asset Foundry record for ${s.assetId}, from ${lib.foundry.path}`);
+  const r = readiness();
+  const spec = assetSpec(state.template, p, { register: lib?.register, currentPlan: currentPlan(), readiness: r, foundryTemplate: lib?.foundry, generatedAt,
+    files: { sheets: files.filter((f) => f.kind === 'sheet').map((f) => f.path), panels: panelFiles, plan: planFiles, foundry: seeds.map((s) => s.file) } });
+  await add('asset-spec.json', json(spec), 'spec', 'mixed: see basis on each value', 'Machine-readable asset specification');
+  await add('readiness.json', json(r), 'readiness', 'documentation completeness', 'Production-readiness review at export');
+  await add('palette.json', json(spec.palette), 'palette', 'proposed', 'Palette values on the sheet with their sources');
+  const full = structuredClone(p);
+  for (const [id, s] of Object.entries(full.sources)) if (!s.data && state.sources[id]?.blob) s.data = await toDataUrl(state.sources[id].blob);
+  await add(`project/${p.id}.wsh-studio.json`, serializeProject(full), 'project', 'editable source', 'Editable Studio project with embedded images; opens in the Studio on any device');
+  await add('history/revisions.json', json(revisionHistory(p, await sheetSnapshots())), 'history', 'record', 'Named revisions, slot changes and panel reviews');
+  const manifest = { format: PACKAGE_FORMAT, version: 1, root, generatedAt, project: p.id, assetIds: spec.identity.assetIds, sheetAssignment: spec.identity.sheetAssignment?.id ?? null,
+    readiness: r.state, disclaimer: r.disclaimer, files: [] };
+  for (const f of files) manifest.files.push({ path: f.path, bytes: f.blob.size, sha256: await sha256Hex(await f.blob.arrayBuffer()), kind: f.kind, basis: f.basis, description: f.description });
+  const readme = packageReadme(spec, manifest);
+  const zip = await makeZip([{ name: `${root}/README.md`, data: readme }, { name: `${root}/manifest.json`, data: json(manifest) },
+    ...files.map((f) => ({ name: `${root}/${f.path}`, data: f.blob }))], { date: new Date(generatedAt) });
+  state.lastPackage = { root, files: manifest.files.length + 2, bytes: zip.size, readiness: r.state };
+  deliver(`${root}.zip`, zip);
+  toast(`Package ready: ${manifest.files.length + 2} files, ${(zip.size / 1e6).toFixed(1)} MB, ${READY_TEXT[r.state].toLowerCase()}`);
+  return zip;
+}
+
+async function exportPanelsZip() {
+  const list = await collectPanels();
+  if (!list.length) { toast('No real artwork panels to export yet'); return; }
+  const root = `${state.project.id}-panels`;
+  deliver(`${root}.zip`, await makeZip(list.map((x) => ({ name: `${root}/${x.path}`, data: x.blob }))));
+}
+async function exportSpecJson() {
+  await loadLibrary();
+  const spec = assetSpec(state.template, state.project, { register: state.library?.register, currentPlan: currentPlan(), readiness: readiness(), foundryTemplate: state.library?.foundry });
+  deliver(`${state.project.id}.asset-spec.json`, blobOf(json(spec)));
+}
+
 // ---------- events ----------
 
 function bind() {
-  bindCanvas(); bindCrop(); bindReady();
+  bindCanvas(); bindCrop(); bindReady(); bindHandoff();
+  $('export-pdf').addEventListener('click', (e) => runExport(e.target, async () => deliver(`${state.project.id}${pageSuffix(state.page)}.pdf`, await exportPdfBlob([state.page]))));
+  $('export-pdf-all').addEventListener('click', (e) => runExport(e.target, async () => deliver(`${state.project.id}.pdf`, await exportPdfBlob(allPages()))));
+  $('export-package').addEventListener('click', (e) => runExport(e.target, buildPackage));
+  $('export-panels').addEventListener('click', (e) => runExport(e.target, exportPanelsZip));
+  $('export-spec').addEventListener('click', (e) => runExport(e.target, exportSpecJson));
   $('tools').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tool]'); if (!b) return;
     if (narrow() && state.toolOpen && state.tool === b.dataset.tool) closeTool(); else showTool(b.dataset.tool);
@@ -850,6 +1156,7 @@ function bind() {
   $('editor').addEventListener('change', async (e) => {
     const id = e.target.id;
     const slot = slotById(state.selected);
+    if (id.startsWith('rv-')) return;
     if (id === 'ed-locked') return commit({ locked: e.target.checked }, e.target.checked ? 'locked' : 'unlocked');
     if (id === 'ed-import') { if (e.target.files[0]) await importIntoSlot(e.target.files[0]); return; }
     if (id === 'ed-visible') return commit({ visible: e.target.checked }, e.target.checked ? 'shown' : 'hidden');
@@ -882,6 +1189,14 @@ function bind() {
     if (e.target.id === 'ed-library') { state.libPick = state.selected; showView('library'); return; }
     if (e.target.id === 'ed-crop') { openCrop(); return; }
     if (e.target.id === 'ed-reset') { commit({ zoom: 1, offset: { x: 0, y: 0 } }, 'position reset'); return; }
+    if (e.target.id === 'rv-save') {
+      setProject(setReview(state.project, state.selected, $('rv-status').value, $('rv-note').value));
+      toast('Review recorded'); return;
+    }
+    if (e.target.id === 'rv-brief') {
+      loadLibrary().then(() => copyText(panelBrief(state.template, state.project, [state.selected], { plan: currentPlan(), register: state.library?.register })));
+      return;
+    }
     if (e.target.id !== 'ed-revert') return;
     const h = [...(state.project.history ?? [])].reverse().find((x) => x.slot === state.selected);
     if (h) commit({ ...(h.assignment ?? { source: null, crop: null, text: undefined, hex: undefined }) }, 'restored rev ' + h.rev);
@@ -967,7 +1282,8 @@ function bind() {
         const p = state.library.plans.find((x) => x.id === t.dataset.newForPlan);
         const key = Object.keys(CATALOG).find((k) => CATALOG[k].kind === 'layout' && k.startsWith({ tree: 'environment-tree', ground: 'ground-cover', people: 'character-turnaround', companion: 'character-turnaround' }[p.category] ?? 'object-turnaround'));
         await newSheet(key);
-        await setProject({ ...state.project, asset: { ...state.project.asset, code: p.code, title: p.title.split(' — ')[0], plan: p.markdown } });
+        await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
+        toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
       }
     } catch (err) { toast(err.message); }
   });
@@ -1002,7 +1318,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { exportSvgString, exportPngBlob, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };

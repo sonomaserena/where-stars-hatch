@@ -1,0 +1,391 @@
+{
+  "format": "wsh-studio-package",
+  "version": 1,
+  "root": "T01-package-2026-12-10",
+  "generatedAt": "2026-12-10T14:49:12.649Z",
+  "project": "T01-production-pilot",
+  "assetIds": [
+    "T01"
+  ],
+  "sheetAssignment": "T01-species-turnaround",
+  "readiness": "incomplete",
+  "disclaimer": "Documentation completeness only. Not artistic acceptance, not geometry or runtime validation, and not founder approval of the asset. Asset Foundry gates start pending.",
+  "files": [
+    {
+      "path": "sheets/T01-production-pilot-identity@2x.png",
+      "bytes": 7137763,
+      "sha256": "4f63bbd6fef7b944d3c8a1b6ee703bf641e0e95e4efa7ce2de7beb24c4df3753",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page identity, PNG at 2×"
+    },
+    {
+      "path": "sheets/T01-production-pilot-identity.svg",
+      "bytes": 3805294,
+      "sha256": "062a31f1158eda9dea12430e59629a023afe1146c167aac5b40ca4508d7f099d",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page identity, self-contained SVG"
+    },
+    {
+      "path": "sheets/T01-production-pilot-construction@2x.png",
+      "bytes": 4606512,
+      "sha256": "e73405e70ce38394610c3721b02167bea01039cb7075f3197e8ac17208d018bf",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page construction, PNG at 2×"
+    },
+    {
+      "path": "sheets/T01-production-pilot-construction.svg",
+      "bytes": 3808182,
+      "sha256": "ea10cd0553f3378fed741eecf5ac6cfd8266aa2dd46417f68447cf3f6166f23c",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "Finished sheet, page construction, self-contained SVG"
+    },
+    {
+      "path": "sheets/T01-production-pilot.pdf",
+      "bytes": 1866927,
+      "sha256": "45fc100dc9fc1d571e960361a1cab2bd96b00cd8ed64bbc045760aeada289dd6",
+      "kind": "sheet",
+      "basis": "artistic-reference",
+      "description": "All 2 pages, vector PDF with embedded fonts"
+    },
+    {
+      "path": "panels/identity/turnaround-front.png",
+      "bytes": 137247,
+      "sha256": "f20ee5b7827c3de10d84e8e28d9fe2dff014ccc3963c765872b7a1b2d7667e64",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "FRONT (draft), 265 × 208 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/turnaround-three-quarter.png",
+      "bytes": 139403,
+      "sha256": "ad6bddd3479caa5082b7ef43bce71b6585b98c9f852e75a3e9c2ce1d0c5c7712",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "THREE-QUARTER (draft), 268 × 208 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/turnaround-left.png",
+      "bytes": 111196,
+      "sha256": "863df9f4a5c81d8096a6334ef7c6d606ef09002f48c6ed7e3a417dda2b98f0ac",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "LEFT (draft), 214 × 208 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/turnaround-back.png",
+      "bytes": 138151,
+      "sha256": "d0b3750282f74d57125b5daf2288dd7c70d05198d9b575c9b8eb0f2d29e593c6",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BACK (draft), 266 × 208 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/turnaround-right.png",
+      "bytes": 117140,
+      "sha256": "828629849d75b374d855c1f1251e5307bcc7de885cb998ec411919156dbabee6",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "RIGHT (draft), 229 × 208 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/seasons-spring.png",
+      "bytes": 148876,
+      "sha256": "bd260a341184858a18ce329b64c17aa287364442c3db4e07ba6580e9edee4a48",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "SPRING (draft), 284 × 210 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/seasons-summer.png",
+      "bytes": 156767,
+      "sha256": "912ccd5e7980997750fb5382362d77862768c523a452c2071b688212812a294a",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "SUMMER (draft), 289 × 210 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/seasons-autumn.png",
+      "bytes": 157841,
+      "sha256": "d8c5dbfc43892a8769c1bf44afcd6b9f007f688bdd7fef0addb6e748c6cf4f56",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "AUTUMN (draft), 292 × 210 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/seasons-winter.png",
+      "bytes": 145878,
+      "sha256": "fc0e008e80dd1d9b2f368e09c487fccad02cf2828f87f22439ec88b365b28213",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "WINTER (draft), 286 × 210 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/overlays-cozy-off.png",
+      "bytes": 75342,
+      "sha256": "b183761777c948d73b61fbe5e8d634d09f40d7ecbcd7b98c8db5f0fa2a1d9a7a",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "COZY · OFF (draft), 186 × 158 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/overlays-cozy-on.png",
+      "bytes": 76349,
+      "sha256": "65c388aab60d4f8bd4613ebfbc83fe7980f584c05ac520acd5e308a3fbd58d1e",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "COZY · ON (draft), 190 × 158 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/overlays-festive-off.png",
+      "bytes": 75443,
+      "sha256": "9d50e9380580ebcd8c0a7d7a333f36f35b3ad2e54394c183c1757746c391766d",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "FESTIVE · OFF (draft), 190 × 158 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/overlays-festive-on.png",
+      "bytes": 78216,
+      "sha256": "93c319146b9f477e61ce7c32a6f6fd1291c695a118e1df5e0badf30b206e8fb6",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "FESTIVE · ON (draft), 192 × 158 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/look-closer-detail-1.png",
+      "bytes": 6722,
+      "sha256": "58057640ef8960a60dbc1403c13179416dedd6420f487b69f156d9eb29432822",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BULB · UNLIT (draft), 50 × 60 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/look-closer-detail-2.png",
+      "bytes": 6868,
+      "sha256": "6f4552c5c73f3ffb4399422c22ff105a20bcfb0af2158f20508f9aa0131a459a",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BULB · LIT (draft), 50 × 60 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/look-closer-detail-3.png",
+      "bytes": 13323,
+      "sha256": "9f590892f257d13228cdae264f2d252f5589b77dd3547cff8a8d72e535c567d3",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "SOCKET (draft), 112 × 52 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/identity/look-closer-detail-4.png",
+      "bytes": 22621,
+      "sha256": "f16d7759f847c657feb207828eb8aff0b73cc6a8c02c07816adaad7fcfdeb02f",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "LOOK CLOSER (draft), 90 × 92 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/structure-bare-front.png",
+      "bytes": 52230,
+      "sha256": "89f406800b97e9b0b83b2ea7f5b852b2f6766cf12ba6b52e51e95e0db13adee9",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BARE · FRONT (draft), 166 × 124 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/structure-bare-side.png",
+      "bytes": 39574,
+      "sha256": "de8af81b40ce10b93043e12b62d591873d7a7e695ed36ab3729f5ee9c11133b9",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BARE · SIDE (draft), 128 × 124 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/structure-root-plan.png",
+      "bytes": 19628,
+      "sha256": "de895046f5d8d8d20adeae0e91bd491d3497b52fc09841e0d7806626d8e17300",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "ROOT & BRANCH PLAN (draft), 100 × 80 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/scale-with-resident.png",
+      "bytes": 54946,
+      "sha256": "3978f98a7214523af96ab639a02645afd82d101ade024ee5fbcb7b0bb609a53c",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "WITH THE PLAYER (draft), 150 × 144 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/scale-camera.png",
+      "bytes": 43370,
+      "sha256": "ea6945a5514fa8bdcfb0fb4973045a004e2c9a2c2800e804da05fb37f02c8749",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "WANDER VIEW (draft), 124 × 144 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/scale-grove.png",
+      "bytes": 50496,
+      "sha256": "0e6ccc1b13aeda2fabdeb6f0f0c27dd387226c1e3fa54a3d91b24197829c8943",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "LITTLE UNIVERSE (draft), 140 × 140 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-1.png",
+      "bytes": 13647,
+      "sha256": "cd2323e7e481230916991e8de608939fb511a133ec9d02654302fb93a1f16da9",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "TWIG (draft), 70 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-2.png",
+      "bytes": 14128,
+      "sha256": "da36c6dda8ca129b6f970c9cb2fec96bbbd2326471966b8e311fd32af84e805e",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "LEAF SPRAY (draft), 70 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-3.png",
+      "bytes": 15665,
+      "sha256": "b8371d0ac112208313ac2085e1b7e5fb958881f78bf1f99536db6ed7edf93960",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "BLOSSOM PAD (draft), 78 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-4.png",
+      "bytes": 12350,
+      "sha256": "98a74e545e8cf5092e1356103878df14bbd4020d2e2842b3ac111daf75d6ccaa",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "FLOWER (draft), 68 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-5.png",
+      "bytes": 7487,
+      "sha256": "f4827af3b66a285deb3538ee9aaec44b6f1144da0d41b9cdba414a7ac5077bf0",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "PROFILE (draft), 42 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-6.png",
+      "bytes": 11948,
+      "sha256": "14f32712d809a7c247bc9f2801ade4a3869c44a3abf53ee7d18c915b8c2920ee",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "UNDERSIDE (draft), 70 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-7.png",
+      "bytes": 15016,
+      "sha256": "6009efad70f452ca483361a852561a7221d408846c97602a4ec0131098460b5a",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "SUMMER (draft), 74 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-8.png",
+      "bytes": 14708,
+      "sha256": "b3f67ec00267feb2a9ebbb1b5be949a8e136e62bffa1dc0404fb7ad5a1e1ef35",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "AUTUMN (draft), 74 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "panels/construction/modules-piece-9.png",
+      "bytes": 12967,
+      "sha256": "a4e2ac1d1f91a2ebf90e0c2bb50cedb43695cd58e6770270e7887383f8ac3d9e",
+      "kind": "panel",
+      "basis": "artistic-reference",
+      "description": "SNOW CAP (draft), 74 × 82 source pixels from t01-plate"
+    },
+    {
+      "path": "sources/t01-plate.png",
+      "bytes": 2718400,
+      "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+      "kind": "source",
+      "basis": "artistic-reference",
+      "description": "Original source concept-art/environment/T01-cloudblossom-tree.png: founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals"
+    },
+    {
+      "path": "sources/provenance.json",
+      "bytes": 442,
+      "sha256": "2d7f5c7eb499852e4bba9f6ea57c62c7da09bb9b577640d1ee682b0bac196260",
+      "kind": "provenance",
+      "basis": "artistic-reference",
+      "description": "Source paths, checksums, revisions and status"
+    },
+    {
+      "path": "plan/T01-species-turnaround-r01.md",
+      "bytes": 23349,
+      "sha256": "b7b6ddd26f7a02f26e81756e3d445316daf2e8ac96a21a5f9a33013776a11711",
+      "kind": "plan",
+      "basis": "plan-record",
+      "description": "Copy of concept-art/engine/plans/T01-species-turnaround-r01.md"
+    },
+    {
+      "path": "plan/T01-species-turnaround-r01.json",
+      "bytes": 6266,
+      "sha256": "e13ca6512a93c229e8cd377b32c3d4e68d189a312e65ceceb69a89a67b1c84e2",
+      "kind": "plan",
+      "basis": "plan-record",
+      "description": "Copy of concept-art/engine/plans/T01-species-turnaround-r01.json"
+    },
+    {
+      "path": "foundry/T01.asset-record.seed.json",
+      "bytes": 2908,
+      "sha256": "6a747dd47c9a5b214acca8d6ffbecd6fdad78c51e4debdb9988eac1558ffe1c8",
+      "kind": "foundry",
+      "basis": "proposed",
+      "description": "Pending Asset Foundry record for T01, from asset-foundry/templates/asset-record.json"
+    },
+    {
+      "path": "asset-spec.json",
+      "bytes": 44918,
+      "sha256": "5757e0ab6e5d42ddd35489ddc1c67fd5bd607f54d18132b3f9bbf57e9e8a20bd",
+      "kind": "spec",
+      "basis": "mixed: see basis on each value",
+      "description": "Machine-readable asset specification"
+    },
+    {
+      "path": "readiness.json",
+      "bytes": 1502,
+      "sha256": "3e24f1d80d02e2ba9c1e60fb0d461a1456309e13eac5a25c6adefa7d4d7c9726",
+      "kind": "readiness",
+      "basis": "documentation completeness",
+      "description": "Production-readiness review at export"
+    },
+    {
+      "path": "palette.json",
+      "bytes": 1288,
+      "sha256": "9d02aad26d91cb9057333cc59444036baec2d857d242934e2b925acf451fb078",
+      "kind": "palette",
+      "basis": "proposed",
+      "description": "Palette values on the sheet with their sources"
+    },
+    {
+      "path": "project/T01-production-pilot.wsh-studio.json",
+      "bytes": 3645655,
+      "sha256": "fe631e5ca09bb494eb3bda45eabf47a0d269228869f3d27bfb3cb0f07c4cc32e",
+      "kind": "project",
+      "basis": "editable source",
+      "description": "Editable Studio project with embedded images; opens in the Studio on any device"
+    },
+    {
+      "path": "history/revisions.json",
+      "bytes": 133,
+      "sha256": "e41342221a406ef97f722a60710b280eeb0f28e0d99c56f73becc14da34c02de",
+      "kind": "history",
+      "basis": "record",
+      "description": "Named revisions, slot changes and panel reviews"
+    }
+  ]
+}

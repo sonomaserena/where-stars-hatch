@@ -1,0 +1,24 @@
+{
+  "root": "T01-package-2026-12-10",
+  "zipBytes": 26567480,
+  "files": 49,
+  "readiness": "incomplete",
+  "counts": {
+    "missing": 1,
+    "placeholder": 0,
+    "draft": 32,
+    "approved": 0,
+    "needsChanges": 0,
+    "empty": 0,
+    "hidden": 0,
+    "requirements": 6,
+    "proposed": 6,
+    "verified": 0
+  },
+  "blockers": [
+    "art-missing",
+    "draft"
+  ],
+  "foundryPreflight": "{\n  \"ok\": false,\n  \"errors\": [\n    \"preflight: missing, failed or pending\"\n  ]\n}",
+  "problems": []
+}

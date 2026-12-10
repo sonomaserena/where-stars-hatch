@@ -18,6 +18,55 @@ function pngSize(buf) {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 const titleCase = (s) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+const repo = new URL('../../../', import.meta.url);
+
+// Palette values named in a plan. Table rows (| Name | `#HEX` | basis |) are read exactly; otherwise colours
+// are read from the plan's palette prose and materials field with the words just before each value as its
+// name. Every value keeps the plan's own basis: a proposal until the plan or later evidence says otherwise.
+const NOISE = /^(proposed|anchor|and|or|the|a|with|from|canonical|observed|actual|retain|richer|muted)$/i;
+export function planPalette(md, json) {
+  const out = [], seen = new Set();
+  const push = (name, hex, basis) => {
+    hex = '#' + hex.toUpperCase();
+    if (seen.has(hex)) return;
+    seen.add(hex);
+    out.push({ name: name.trim().replace(/\s+/g, ' ') || hex, hex, basis });
+  };
+  for (const m of md.matchAll(/^\|\s*([^|`#]+?)\s*\|\s*`#([0-9A-Fa-f]{6})`\s*\|\s*([^|]*?)\s*\|/gm)) push(m[1], m[2], m[3] || 'plan');
+  if (out.length) return out;
+  const section = /^##+ [^\n]*(palette|materials?)[^\n]*\n([\s\S]*?)(?=^##+ |$(?![\s\S]))/im.exec(md)?.[2] ?? '';
+  for (const text of [section, json.materials ?? '']) {
+    for (const m of text.matchAll(/((?:[A-Za-z][A-Za-z'-]*\s+){0,3})`?#([0-9A-Fa-f]{6})\b/g)) {
+      const words = m[1].trim().split(/\s+/).filter(Boolean);
+      while (words.length && NOISE.test(words[0])) words.shift();
+      push(words.join(' '), m[2], 'plan text, proposed');
+    }
+  }
+  return out;
+}
+
+// Derived, read-only digest of the Master Asset Register (design/asset-register.json, D-026) so the hosted
+// Studio can resolve stable identities and sheet assignments. The register itself stays the source of truth;
+// the digest carries its checksum and is rebuilt (and --check verified) whenever it changes.
+function registerDigest() {
+  const path = 'design/asset-register.json';
+  const buf = read(new URL(path, repo));
+  const r = JSON.parse(buf);
+  const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+  return { path, sha256: sha(buf), version: r.version, approvedDate: r.approvedDate,
+    note: 'Derived from the Master Asset Register for identity lookup. Register status is a planning pointer, not approval; approvals live in their authoritative records.',
+    assets: r.assets.map((a) => pick(a, ['id', 'name', 'displayName', 'category', 'kind', 'identityStatus', 'parentId', 'planCode', 'purposePrefix', 'specification', 'note'])),
+    collections: r.collections.map((c) => pick(c, ['id', 'name', 'category', 'members', 'planCode', 'additionalCategories'])),
+    assignments: r.sheetAssignments };
+}
+
+// The Asset Foundry record template, carried verbatim so packages can seed a record without a second schema.
+function foundryTemplate() {
+  const path = 'asset-foundry/templates/asset-record.json';
+  const buf = read(new URL(path, repo));
+  return { path, sha256: sha(buf), record: JSON.parse(buf) };
+}
 
 export function buildLibrary() {
   const rows = read(new URL('manifest.tsv', art)).toString('utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
@@ -27,14 +76,22 @@ export function buildLibrary() {
   for (const f of readdirSync(planDir).filter((f) => f.endsWith('.json')).sort()) {
     const json = JSON.parse(read(new URL(f, planDir)));
     const mdName = f.replace(/\.json$/, '.md');
-    const md = existsSync(new URL(mdName, planDir)) ? read(new URL(mdName, planDir)).toString('utf8') : '';
+    const jsonBuf = read(new URL(f, planDir));
+    const mdBuf = existsSync(new URL(mdName, planDir)) ? read(new URL(mdName, planDir)) : null;
+    const md = mdBuf ? mdBuf.toString('utf8') : '';
+    const stem = f.replace(/\.json$/, '');
+    const purpose = stem.startsWith(json.code + '-') ? stem.slice(json.code.length + 1).replace(/-r\d+$/, '') : null;
     const status = /^- Status: `([^`]+)`(?: \(([^)]*)\))?/m.exec(md);
     let brief = null, briefError = null;
     try { brief = compile(json); } catch (e) { briefError = e.message; }
     plans.push({ id: f.replace(/\.json$/, ''), code: json.code, revision: json.revision, category: json.category, title: json.title,
       status: status?.[1] ?? 'unrecorded', statusDate: status?.[2] ?? null,
       markdown: `concept-art/engine/plans/${mdName}`, json: `concept-art/engine/plans/${f}`,
-      references: json.references ?? [], brief, briefError });
+      references: json.references ?? [], brief, briefError,
+      purpose, assignment: purpose ? `${json.code}-${purpose}` : null,
+      sha256: { json: sha(jsonBuf), markdown: mdBuf ? sha(mdBuf) : null },
+      spec: Object.fromEntries(['identity', 'materials', 'scale', 'states', 'clearances', 'variation', 'sourceStatus'].filter((k) => json[k]).map((k) => [k, json[k]])),
+      palette: planPalette(md, json) });
   }
   const artwork = rows.map(([path, driveName, bytes, sha256]) => {
     const buf = read(new URL(path, art));
@@ -54,7 +111,7 @@ export function buildLibrary() {
   return {
     format: 'wsh-studio-library', note: 'Generated by tools/build-library.mjs from concept-art/manifest.tsv and concept-art/engine. Do not edit by hand.',
     artwork, plans, coverage: Object.fromEntries(Object.entries(coverage).map(([k, v]) => [k, { category: v.category, panels: v.panels, required: v.required }])),
-    projects,
+    projects, register: registerDigest(), foundry: foundryTemplate(),
   };
 }
 

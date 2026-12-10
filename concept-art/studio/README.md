@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). M3 production integration and handoff is built and deployed (D-028); see [M3: production integration and handoff](#m3-production-integration-and-handoff). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
@@ -48,21 +48,21 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | Template system | Complete for four families; more families wait for production need (D-024) |
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
-| M3 integration | Partly started: plans, briefs and coverage are visible read-only. Handoff packages, PDF and a Foundry test remain |
+| M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder test pending |
 | M4 expansion | Deferred until needed |
 
 | Module | Where it stands |
 | --- | --- |
-| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; Foundry links not yet |
-| 2. Concept Planner | Read-only plans with status, category coverage and copyable briefs; a new sheet can start from a plan |
+| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; stable identities from the Master Asset Register (read-only digest); a browsable register view waits for M4 |
+| 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group |
 | 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
 | 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, four template families |
-| 5. Revisions and approval | Per-slot history and restore, named project revisions, slot locks, separate plan, output and technical status text; no approval is ever automatic |
-| 6. Production Handoff | Provenance in every export; packaged handoff waits for M3 |
+| 5. Revisions and approval | Per-slot history and restore, named revisions, slot locks, and a dated founder review per panel (draft, approved, needs changes) that reopens when the art changes; no approval is ever automatic |
+| 6. Production Handoff | Readiness review, asset spec JSON, production package ZIP with checksummed manifest and a pending Asset Foundry record, vector PDF |
 
 ## Immediate handoff
 
-Next writer: M2b founder functional testing passed; M3 production handoff is the recommended next assignment when directed by the founder. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M3 is built and deployed; the founder's functional test of M3 is next (checklist in the M3 section). M4, including the register browser, waits for the founder's direction. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -229,3 +229,111 @@ Built December 10, 2026 by Claude Code under [D-025](../../design/decisions.md#d
 - Each device keeps its own drafts. Nothing syncs, so move work with backup or project files.
 - Pinch on artwork scales it around the panel's own anchor, not exactly under the fingers.
 - The phone sheet canvas is small in portrait because sheets are landscape; turn the phone or zoom in.
+
+## M3: production integration and handoff
+
+Built December 10, 2026 by Claude Code under [D-028](../../design/decisions.md#d-028--concept-art-studio-production-integration-and-handoff), on top of the accepted M2b workspace. Still plain modules with no build step and no new service. Every M2b feature and test hook is kept.
+
+**What a sheet now knows about itself.** Each project carries a `production` record next to its slots. It holds the sheet's identity, the plan link, the construction requirements and the panel reviews.
+
+- **Identity.** Stable IDs come from the [Master Asset Register](../../design/asset-register.md) (D-026): the sheet assignment (for example `T01-species-turnaround`), its subjects (`T01`) and its approach (focus, group or system). The Studio reads a derived, checksummed digest of `design/asset-register.json` from `library/index.json`. The register stays the only source of truth, and editing it remains outside the Studio until M4.
+- **Plan link.** The plan's ID, revision, status line and date, and the SHA-256 of its Markdown and JSON at the moment of linking. If the plan changes later, the readiness review says so.
+- **Requirements.** Scale, negative space, articulation, material, state, construction and variation, each marked proposed, verified (with an evidence path in the repository) or not applicable (with a reason).
+- **Panel reviews.** The founder's decision on each picture panel (draft, approved or needs changes), with a note and the date. A review records the panel's revision, so moving, recropping or replacing the art reopens it as a draft.
+
+**From plan to sheet.** In Plans, a plan shows its register assignment. "New sheet for this plan" opens the right template and fills what the plan already decides. That covers the title from the register name, short excerpts for the sidebar (the full text travels in the spec), the palette swatches with their stated basis, the plan status and proposed requirements drawn from the plan's scale, clearances, materials, states and variation. Sentences about motion become articulation requirements. Artwork stays empty.
+
+**Briefs.** In the Artwork tool, "Copy generation brief" gives a plain-text brief for the selected panel. In the Handoff tool, one button per section gives a brief for a coordinated group of panels. A brief carries the identity, the plan and its approval, each panel's proportions and a minimum pixel size that stays sharp at 3× export, the plan text that matters for that section, and the negative-space and articulation requirements. If the plan isn't approved, the brief opens with "NOT FOR GENERATION YET". Nothing is sent anywhere. Briefs are for pasting into an outside generator, and the generator, date and prompt go back in with the file.
+
+**Handoff tool (sixth tool).** The Handoff tool opens with a readiness card: Incomplete, In review or Ready for handoff, with counts of approved, draft, to-change, placeholder and missing panels. Below it sit the blockers (each tappable to jump to its panel), then notes, identity, plan, the panel list with status chips, group briefs and the requirement editor, and finally the package button. It keeps eight kinds of production status distinct:
+
+- missing required artwork;
+- placeholder art;
+- draft illustrations;
+- approved panels;
+- unverified technical values;
+- verified references;
+- outstanding construction statements;
+- handoff readiness.
+
+A physical asset category with no negative-space or articulation statement is a blocker; "not applicable, because…" satisfies it. The card always says what it is: documentation completeness only, not artistic acceptance, geometry validation or founder approval of the asset.
+
+**Exports.** These sit in the Export panel (and the package button also sits in Handoff). Every file is delivered through the share sheet on iPhone and iPad.
+
+- **PNG and SVG**, as before (PNG now also at 3×).
+- **PDF of one page or all pages** (`src/pdf.js`). The writer walks the live SVG and writes the same geometry as PDF operators. Shapes, ornaments, rules, strokes and dashes, the parchment gradient (as a smooth shading) and the diagram grid (as a vector tiling pattern) stay vector. Text stays text in the bundled OFL fonts, embedded as TrueType (`fonts/pdf/`, built by `tools/build-pdf-fonts.py` with the same lining figures the sheets use). Each glyph sits where the browser laid it out, so it is selectable and searchable. Only the artwork inside each picture panel is raster, embedded once at its source's own resolution with its feathered edge. The page is 16 × 10.67 in. Provenance JSON rides along as a PDF attachment.
+- **Panels at native size (ZIP).** Each panel's crop at the source's own pixels, with no sheet scaling and no feather.
+- **Asset spec (JSON)** on its own.
+- **Production package (ZIP)** (`src/zip.js` writes it, with no dependency). Its folder `CODE-package-DATE/` holds:
+  - `README.md` and `manifest.json`, with every file's SHA-256, kind and basis;
+  - `asset-spec.json`, `readiness.json` and `palette.json`;
+  - `sheets/` (PNG at 2×, SVG and the vector PDF);
+  - `panels/` at native resolution;
+  - `sources/` (the originals plus provenance);
+  - `plan/` (byte copies of the plan Markdown and JSON, checked against the link);
+  - `foundry/CODE.asset-record.seed.json`;
+  - `project/` (the editable project with images embedded);
+  - `history/revisions.json` (named revisions, slot changes and reviews).
+
+**The asset spec** (`wsh-studio-asset-spec` v1) labels every value with a basis. *Artistic reference* means look and intent, never a measurement. *Proposed* means plan text, plan palette or sheet values. *Verified* cites evidence. *Studio review* is the founder's panel decision. *Register pointer* is the register's planning status, which is not an approval. *Plan record* is the plan's own status line. The spec also links the Concept Engine, coverage, register, Asset Foundry, the record template, the hybrid workflow, the Negative Space and Articulation Protocol, visual development, the material library and the visual specification.
+
+**Asset Foundry seed.** Each subject gets one record. It is built from `asset-foundry/templates/asset-record.json` itself (carried verbatim with its checksum in the library index), so there is no second schema. The record has the asset ID, a source revision naming the sheet, the assignment and the plan checksum, required gaps and moving parts from the requirements with their basis, the concept revision and the season states. The route stays for the Foundry to choose. Every gate is pending, and the Foundry's own validator accordingly reports `preflight: missing, failed or pending` and nothing else. The Studio never builds, validates or accepts geometry.
+
+**Pilot (December 10, 2026).** `tools/run-pilot.mjs` drives the real page. It goes through Plans to T01 r01, then "New sheet for this plan". It places the same crops of the founder-approved T01 plate the reference sheet uses (reference art, not new art, and not reopening T01), runs the readiness review and builds the package. Outputs:
+
+- [`projects/T01-production-pilot.json`](projects/T01-production-pilot.json), which opens from Projects → Repository;
+- the package's text records in [`pilots/m3-t01/`](pilots/m3-t01/README.md).
+
+The package held 49 files (26.6 MB), unzipped cleanly and matched every manifest checksum. Readiness is **incomplete**, which is the correct result:
+
+- the plate has no 64 px silhouette read, so one required panel is missing;
+- 32 panels are drafts, because no review was recorded (panel approval is the founder's);
+- 6 requirements and 7 palette values remain proposals;
+- one sidebar field still shows its template prompt.
+
+The Foundry seed validates in shape and fails only its open preflight gate.
+
+**Hosting changes.** The service worker cache moves to `wsh-studio-v3` and shells the new modules and PDF fonts. The deploy workflow also runs on changes to `design/asset-register.json` and `asset-foundry/templates/asset-record.json`. If the library index is stale, it rebuilds it for that deploy, and it runs `test/production.test.mjs`. Hosting, Access, the guard and the game are otherwise unchanged.
+
+**Acceptance evidence** (December 10, 2026):
+
+- **Automated, Node.** `test/production.test.mjs` (7 tests) covers:
+  - the register digest, the Foundry template and plan checksums in the library;
+  - plan inheritance;
+  - review state and staleness;
+  - readiness from incomplete through in review to ready, using a clearly marked synthetic fixture for the missing panel;
+  - spec bases;
+  - the Foundry seed against the Foundry's own `checkRecord`;
+  - briefs and the plan gate;
+  - the ZIP checked by `unzip` and Python `zipfile`, plus the CRC-32 check value.
+- **Simulated, headless Chromium.** `test/handoff.test.mjs` (9 checks) covers:
+  - a new T02 sheet from its plan;
+  - linking the plan and proposing requirements through the UI;
+  - recording a review that reopens on a nudge and returns on undo;
+  - briefs;
+  - the PDF: `pdfinfo` gives 2 pages at 1152 × 768 pt; `pdffonts` shows the three fonts as embedded CID TrueType; `pdftotext` finds the title; a `pdftoppm` render differs from the PNG export by a mean channel difference of about 5.6 of 255 on page 1 (the test allows 12), the residue of antialiasing and resampling;
+  - the full package (every manifest checksum, the spec, plan copies, native panel pixel size, the embedded project and the Foundry seed);
+  - panels ZIP and spec;
+  - the blank-sheet grid pattern drawn as vector;
+  - the Handoff tool on an emulated iPhone 13, with no sideways overflow.
+- **Whole suite.** The full suite runs 90 tests, all passing, including the earlier M1, M2a, M2b and guard tests. Pixel parity of the M1 pilot is unchanged.
+- **Physical devices.** Not tested by Claude Code. Founder functional testing of M3 is the next step.
+
+**Limits.**
+
+- The PDF feathered edge is a linear ramp standing in for the Gaussian blur. It is visually matched, but not identical at the pixel level.
+- Group opacity isn't used by the templates and isn't drawn.
+- Fonts are embedded whole rather than subset (about 190 KB per PDF).
+- PDF and package export run in the browser, so a very large sheet at 2× may be slow on an older phone.
+- The register digest is read-only, and the Studio cannot edit the register. M4 adds browsing and validation.
+- Reviews are founder decisions as entered in the Studio on that device. They travel in project files and backups, not by sync.
+- Briefs are text only, by design: there is no generator integration and no paid service.
+
+**Founder checklist for M3.**
+
+1. Open the Studio. Under Projects → In the repository, open the T01 entry whose status begins "M3 pilot". Open the Handoff tool, read the card and tap a blocker.
+2. Select a panel. In Artwork → Review, choose a decision and record it. Then nudge the picture and see it return to draft.
+3. Copy a panel brief and a group brief, and paste one into Notes.
+4. Export → PDF, all pages. Open it in Files: zoom into the title and labels (they should stay crisp) and try selecting text.
+5. Export → Production package. Save it to Files and open the ZIP; README.md is the starting point.
+6. Optional: Plans → T02 → "New sheet for this plan", and look at what it carries over.

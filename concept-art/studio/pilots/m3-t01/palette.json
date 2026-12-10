@@ -1,0 +1,51 @@
+[
+  {
+    "slot": "construction.materials.swatch-1",
+    "name": "ROSE SHADOW",
+    "hex": "#C96872",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-2",
+    "name": "BLUSH",
+    "hex": "#EAA1B0",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-3",
+    "name": "PETAL PINK",
+    "hex": "#F4B5C3",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-4",
+    "name": "CREAM",
+    "hex": "#FFF3DF",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-5",
+    "name": "CENTERS",
+    "hex": "#E8BD77",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-6",
+    "name": "FRESH GREEN",
+    "hex": "#A6BD90",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  },
+  {
+    "slot": "construction.materials.swatch-7",
+    "name": "SAGE",
+    "hex": "#91AA78",
+    "valueSource": "plan T01 r01 · plan text, proposed",
+    "basis": "proposed"
+  }
+]
