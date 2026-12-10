@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024) and the first workspace milestone, M2a, are implemented and tested locally; see [Workspace milestone M2a](#workspace-milestone-m2a). Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025); see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
@@ -47,7 +47,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M1 compositor | Complete and tested |
 | Template system | Complete for four families; more families wait for production need (D-024) |
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
-| M2b usable Studio | Next: direct touch cropping and panning on the sheet, slot lock by layer, project backup reminders, founder iPad test, iOS Safari qualification, then separately authorized private Cloudflare deployment |
+| M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Awaiting the founder's iPhone and iPad test, which is the iOS Safari qualification |
 | M3 integration | Partly started: plans, briefs and coverage are visible read-only. Handoff packages, PDF and a Foundry test remain |
 | M4 expansion | Deferred until needed |
 
@@ -191,3 +191,41 @@ Built December 10, 2026 by Claude Code. Still plain HTML, CSS and JavaScript mod
 - Library entries carry no per-sheet approval status, because the inventory does not record one consistently. Plans do carry theirs.
 - The service worker serves the shell offline only after the Studio has been opened once online. Artwork works offline only after it has been opened.
 - Not deployed. Private Cloudflare hosting needs separate founder authorization and access verification.
+
+## M2b: mobile workspace and private hosting
+
+Built December 10, 2026 by Claude Code under [D-025](../../design/decisions.md#d-025--concept-art-studio-private-hosting-and-the-mobile-workspace). Still plain modules with no build step. Every M2a feature and test hook is kept.
+
+**Address.** `https://where-stars-hatch-studio.neptune-archives.workers.dev/` (it opens the Studio). Sign-in is by Cloudflare Access: enter the founder's email and the code it receives, or use the Cloudflare login. Nobody else can pass. Sessions last 30 days.
+
+**The workspace.**
+
+- **Layout.** A mulberry top bar with the four sections (Projects, Studio, Library, Plans), which move to a bottom tab bar on phones and portrait iPads. The Studio shows the sheet title, page and save state, then undo, redo and export, a large canvas, zoom (− · Fit to screen · +) with page dots, and a tool strip: Artwork, Text, Layers, Layout, Sheet. On wide screens the active tool stays open beside the canvas. On narrow ones it opens as a sheet over the strip and closes with Done.
+- **Canvas.** Pinch or Ctrl/⌘-scroll to zoom, drag or scroll to pan, and tap a panel to select it. The sheet keeps its true size and is only moved and scaled, so zooming never redraws it.
+- **Direct editing.** With a picture panel selected, drag it to move the artwork and pinch it to scale it. On a desktop, ⌥-scroll scales it. Each gesture is one undo step. The whole panel area is grabbable, even where the picture has moved away. Locked panels can't be moved.
+- **Crop editor.** Artwork → Crop… shows the whole source with a frame. Drag the frame to move it and a corner to resize it, optionally at the panel's own proportions; "Whole image" resets it. The crop is stored in source pixels, as before. Scale, Reset position, Fit or Fill, and the exact numbers stay in the Artwork panel.
+- **Undo and redo.** Up to 100 steps per open sheet, including layout changes. ⌘Z, ⇧⌘Z and Ctrl+Y work on a keyboard.
+- **Backup and recovery.** Projects opens with "Continue where you left off". "Back up all drafts" writes one file with every draft and named revision. "Restore a backup" merges it back: a newer draft already on the device is kept, and revisions are never duplicated. Named revisions no longer use a pop-up.
+- **iPhone and iPad.** Files are delivered through the share sheet, so you can save to Files, Photos or iCloud Drive. Because iOS needs a fresh tap for that, a prepared file waits as a "Save or share" row. PNG export draws twice to work around WebKit painting embedded images late. The layout uses dynamic viewport height and safe-area insets, inputs are 16 px so Safari doesn't zoom, and Safari's page pinch is blocked over the canvas. The page can be added to the Home Screen as a standalone app.
+- **Offline.** The service worker (cache `wsh-studio-v2`) keeps the shell and everything opened. Offline, the top bar says so and edits keep saving on the device.
+
+**Hosting.** The deployment is independent of the game:
+
+- `wrangler.jsonc` defines the Worker `where-stars-hatch-studio`, with workers.dev on, preview URLs off and static assets.
+- `deploy/worker.js` serves files only when Access has run for the request (`ctx.access`); otherwise it returns 403 "locked". It is read-only, with no-index and no-framing headers.
+- `tools/build-site.mjs` builds `dist-host/` (ignored by git). It mirrors repository paths and holds the Studio app plus every library artwork and plan file, each checksum-checked: 166 files, 158.6 MB.
+- `.github/workflows/deploy-studio.yml` runs on pushes to main that touch `concept-art/**`. It validates, tests, builds and deploys, then checks that four representative paths refuse a visitor who isn't signed in. Cloud sessions can't upload Worker assets themselves, because the proxy replaces wrangler's upload ticket.
+- The Access application ("Concept Art Studio (where-stars-hatch-studio)") is attached to the Worker, not to a hostname, so preview and future addresses are covered too. It was created through the API; the email lives only in that policy, not in git.
+
+**Acceptance evidence** (December 10, 2026):
+
+- **Simulated, headless Chromium.** 53 checks pass: 27 Node tests, the 8 M1 pilot checks with pixel parity unchanged, the 12 M2a workspace checks, and 6 new M2b checks. The M2b checks cover a desktop drag that changes only its panel and undoes and redoes exactly; tap-to-select and zoom; the crop editor; backup, delete and restore; and Chromium's iPhone 13 and iPad Pro 11 emulations. On both emulations, a two-finger pinch zooms the view, tapping selects, a one-finger drag moves the picture, a pinch on it scales it, the tool sheet opens and closes, the library detail opens, nothing scrolls sideways, no text overflows and there are no page errors. Touch was synthesized through the DevTools protocol.
+- **Live deployment.** Without sign-in, `/`, the Studio, its scripts and an artwork file each redirect to the Access login. A visitor with neither an Access session nor a valid code reaches nothing, and a made-up preview address answers 404. The game's address still answers 404 without its own key, and the game's Worker and workflow were not changed.
+- **Not yet tested.** Real iOS Safari, the Home Screen app and the founder's devices; the signed-in hosted Studio, which needs the founder's sign-in; and touch on real hardware.
+
+**Limits.**
+
+- Real iPhone and iPad behaviour is unverified until the founder tests it. That includes the share sheet, PNG export memory at 2×, offline use of the installed app, and how Access sign-in behaves inside the Home Screen app.
+- Each device keeps its own drafts. Nothing syncs, so move work with backup or project files.
+- Pinch on artwork scales it around the panel's own anchor, not exactly under the fingers.
+- The phone sheet canvas is small in portrait because sheets are landscape; turn the phone or zoom in.

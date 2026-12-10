@@ -1,11 +1,11 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
 // index and the artwork you have opened can reopen offline. The shell is cached on install.
-const CACHE = 'wsh-studio-v1';
+const CACHE = 'wsh-studio-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
-  'src/app.js', 'src/catalog.js', 'src/compose.js', 'src/fonts.js', 'src/layout.js', 'src/model.js', 'src/placeholders.js', 'src/store.js',
+  'src/app.js', 'src/studio.css', 'src/catalog.js', 'src/compose.js', 'src/fonts.js', 'src/layout.js', 'src/model.js', 'src/placeholders.js', 'src/store.js',
   'design-system/tokens.json', 'library/index.json',
   'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/character-turnaround.layout.json',
   'templates/object-turnaround.layout.json', 'templates/tree-species-v1.json',

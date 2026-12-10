@@ -74,6 +74,7 @@ test('M1 pilot in the Studio page (Chromium)', { skip: !chromium && 'Playwright 
 
     await t.test('saved project reopens to an identical sheet', async () => {
       const edited = await stageGroups();
+      await page.evaluate(() => window.studio.api.showTool('export'));
       const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#save-project')]);
       const file = await dl.path();
       const saved = JSON.parse(readFileSync(file, 'utf8'));
@@ -135,6 +136,7 @@ test('M1 pilot in the Studio page (Chromium)', { skip: !chromium && 'Playwright 
     });
 
     await t.test('PNG export at 2x is flagged as enlargement, not added detail', async () => {
+      await page.evaluate(() => window.studio.api.showTool('export'));
       await page.selectOption('#export-scale', '2');
       await settle();
       const r = await page.evaluate(async () => { const b = await window.studio.api.exportPngBlob(2); const bm = await createImageBitmap(b); return { w: bm.width, h: bm.height, bytes: b.size, up: window.studio.checks.raster.filter((x) => x.upsampled).length, total: window.studio.checks.raster.length }; });
@@ -201,7 +203,7 @@ test('Studio workspace in Chromium', { skip: !chromium && 'Playwright not availa
     await t.test('layout controls hide sections, change counts and reflow without losing work', async () => {
       await S(() => window.studio.api.select('identity.look-closer.detail-1.label'));
       await page.fill('#ed-text', 'KEEP ME'); await page.locator('#ed-text').dispatchEvent('change');
-      await page.click('summary:has-text("Sheet layout")');
+      await S(() => window.studio.api.showTool('layout'));
       await page.uncheck('[data-opt-section="look-closer"]');
       await page.waitForFunction(() => !window.studio.template.slots.some((s) => s.section === 'look-closer'));
       assert.equal(await S(() => window.studio.project.parked['identity.look-closer.detail-1.label'].text), 'KEEP ME');

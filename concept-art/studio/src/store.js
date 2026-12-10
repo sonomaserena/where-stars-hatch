@@ -50,3 +50,30 @@ export async function listSnapshots(projectId) {
 export async function requestPersistence() {
   try { return navigator.storage?.persist ? await navigator.storage.persist() : false; } catch { return false; }
 }
+
+// Whole-device backup: every draft and named revision in one file, and a merge that never overwrites a
+// newer local draft or duplicates a revision already present.
+export const BACKUP_FORMAT = 'wsh-studio-backup';
+export async function exportAll() {
+  const drafts = await run('drafts', 'readonly', (s) => s.getAll());
+  const snapshots = (await run('snapshots', 'readonly', (s) => s.getAll())).map(({ key, ...rest }) => rest);
+  return { format: BACKUP_FORMAT, version: 1, exportedAt: new Date().toISOString(), drafts, snapshots };
+}
+export async function importAll(bundle) {
+  if (bundle?.format !== BACKUP_FORMAT || !Array.isArray(bundle.drafts)) throw Error('This file is not a Studio backup');
+  const result = { added: 0, updated: 0, keptNewer: 0, revisions: 0 };
+  for (const d of bundle.drafts) {
+    if (!d?.id || !d.project?.template) continue;
+    const local = await getDraft(d.id);
+    if (local && local.updatedAt >= d.updatedAt) { result.keptNewer++; continue; }
+    await run('drafts', 'readwrite', (s) => s.put(d));
+    result[local ? 'updated' : 'added']++;
+  }
+  const existing = new Set((await run('snapshots', 'readonly', (s) => s.getAll())).map((s) => `${s.projectId}|${s.at}|${s.label}`));
+  for (const s of bundle.snapshots ?? []) {
+    if (!s?.project || existing.has(`${s.projectId}|${s.at}|${s.label}`)) continue;
+    await run('snapshots', 'readwrite', (st) => st.add(s));
+    result.revisions++;
+  }
+  return result;
+}

@@ -19,7 +19,10 @@ const state = {
   view: 'projects', template: null, layout: null, project: null, page: null, sources: {}, sourceStatus: {}, selected: null,
   guides: false, zoom: 'fit', library: null, libFilter: { folder: '', q: '' }, libPick: null, plan: null,
   checks: { overflow: [], raster: [], errors: [], coverage: [] }, saveState: '', storage: 'unknown',
+  tool: 'artwork', toolOpen: false, cam: { s: 1, x: 0, y: 0 }, fitView: true, undo: [], redo: [], outbox: [],
 };
+const narrow = () => matchMedia('(max-width: 900px)').matches;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 window.studio = state; // inspection hook for local tests
 
 function toast(msg) {
@@ -58,7 +61,10 @@ async function resolveSource(id, s) {
     } catch (e) { c = { status: 'missing: ' + e.message }; }
     if (c.status === 'verified') sourceCache.set(s.sha256, c);
   }
-  if (c.blob) state.sources[id] = { href: c.href, width: s.width, height: s.height, blob: c.blob };
+  if (c.blob) {
+    if (!c.view) c.view = c.href.startsWith('data:') ? URL.createObjectURL(c.blob) : c.href;
+    state.sources[id] = { href: c.view, width: s.width, height: s.height, blob: c.blob };
+  }
   state.sourceStatus[id] = c.status;
 }
 async function resolveSources(project) {
@@ -78,15 +84,18 @@ async function openProject(project, { note } = {}) {
   state.template = template; state.layout = layout;
   state.project = reconcileSlots(project, template);
   state.page = template.pages?.[0]?.id ?? null;
-  state.selected = null;
+  state.selected = null; state.undo = []; state.redo = []; state.fitView = true;
+  state.saveState = 'No changes yet'; clearTimeout(saveTimer);
   await resolveSources(state.project);
   showView('sheet');
-  refresh();
+  refresh(); renderSaveState();
+  fitStage();
   if (note) toast(note);
 }
 
 // Replace the whole project (layout change, placeholders, restore) and keep everything in step.
-async function setProject(project, { resolve = false } = {}) {
+async function setProject(project, { resolve = false, history = true } = {}) {
+  if (history && state.project && project !== state.project) remember();
   state.project = project;
   if (resolve) {
     const missing = Object.entries(project.sources).filter(([id]) => !state.sourceStatus[id]);
@@ -99,7 +108,15 @@ function refresh() {
   state.checks.errors = validateProject(state.project, state.template);
   render(); renderPages(); renderLists(); renderEditor(); renderLayoutPanel(); renderProjectPanel();
   const a = state.project.asset ?? {};
-  $('project-name').textContent = `${[a.code, a.title].filter(Boolean).join(' ') || state.project.id} · ${CATALOG[`${state.template.id}@${state.template.revision}`]?.title ?? state.template.id} r${state.template.revision}`;
+  $('project-name').textContent = `${[a.code, a.title].filter(Boolean).join(' — ') || state.project.id}`;
+  $('project-name').title = `${CATALOG[`${state.template.id}@${state.template.revision}`]?.title ?? state.template.id} r${state.template.revision}`;
+  renderPageState();
+}
+function renderPageState() {
+  const pages = state.template?.pages ?? [];
+  const i = Math.max(0, pages.findIndex((p) => p.id === state.page));
+  $('page-state').textContent = pages.length ? `Page ${i + 1} of ${pages.length}` : 'One page';
+  $('undo').disabled = !state.undo.length; $('redo').disabled = !state.redo.length;
 }
 
 async function setOptions(options) {
@@ -114,9 +131,29 @@ async function setOptions(options) {
 function commit(patch, note, id = state.selected) {
   const a = state.project.slots[id];
   if (a?.locked && !('locked' in patch)) { toast('This slot is locked. Unlock it to edit.'); renderEditor(); return; }
+  remember();
   state.project = updateSlot(state.project, id, patch, note);
   refresh(); scheduleSave();
 }
+
+// ---------- undo / redo (whole-project states; a gesture is one step) ----------
+
+function remember() {
+  state.undo.push(state.project);
+  if (state.undo.length > 100) state.undo.shift();
+  state.redo = [];
+}
+async function applyProject(p) {
+  if (JSON.stringify(p.template) !== JSON.stringify(state.project.template)) {
+    const { template } = await resolveTemplate(p.template, loadJson);
+    state.template = template;
+    if (state.page && !template.pages.some((x) => x.id === state.page)) state.page = template.pages[0].id;
+  }
+  if (state.selected && !slotById(state.selected)) state.selected = null;
+  await setProject(p, { resolve: true, history: false });
+}
+async function undo() { if (!state.undo.length) return; state.redo.push(state.project); await applyProject(state.undo.pop()); toast('Undone'); }
+async function redo() { if (!state.redo.length) return; state.undo.push(state.project); await applyProject(state.redo.pop()); toast('Redone'); }
 
 async function newSheet(key) {
   const entry = CATALOG[key];
@@ -132,7 +169,7 @@ async function newSheet(key) {
 let saveTimer;
 function scheduleSave() {
   clearTimeout(saveTimer);
-  state.saveState = 'unsaved changes';
+  state.saveState = 'Unsaved changes';
   renderSaveState();
   saveTimer = setTimeout(saveNow, 500);
 }
@@ -141,20 +178,21 @@ async function saveNow() {
   if (!state.project) return;
   try {
     await store.saveDraft(state.project);
-    state.saveState = 'saved on this device ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    state.saveState = 'Draft saved on this device ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   } catch (e) { state.saveState = 'not saved locally: ' + e.message; }
   renderSaveState();
 }
 state.saved = () => saveNow();
-function renderSaveState() { $('save-state').textContent = state.saveState; }
+function renderSaveState() { $('save-state').textContent = state.saveState; if (state.template) renderPageState(); }
 
 // ---------- rendering ----------
 
 function render() {
   const svg = renderSheet(state.template, state.project, state.sources, { guides: state.guides, highlight: state.selected, page: state.page });
   $('stage').innerHTML = svg;
-  const el = $('stage').querySelector('svg');
-  if (state.zoom !== 'fit') el.style.width = `${state.template.canvas.width * Number(state.zoom)}px`;
+  applyCam();
+  $('stage-wrap').classList.toggle('art-mode', artTarget() !== null);
+  $('art-hint').textContent = artTarget() ? (matchMedia('(pointer: coarse)').matches ? 'Drag to move · pinch to scale · Artwork for crop' : 'Drag to move · scroll with ⌥ to scale · Artwork for crop') : '';
   runChecks();
 }
 
@@ -197,7 +235,7 @@ function renderChecks() {
 
 function renderPages() {
   const pages = state.template.pages ?? [];
-  $('pages').innerHTML = pages.length > 1 ? pages.map((p, i) => `<button data-page="${p.id}" class="${p.id === state.page ? 'sel' : ''}" role="tab" aria-selected="${p.id === state.page}">${i + 1}. ${esc(p.title)}</button>`).join('') : '';
+  $('pages').innerHTML = pages.length > 1 ? pages.map((p, i) => `<button data-page="${p.id}" class="${p.id === state.page ? 'sel' : ''}" role="tab" aria-selected="${p.id === state.page}" title="${esc(p.title)}"><span class="dot"></span>Page ${i + 1}</button>`).join('') : '';
 }
 
 function renderLists() {
@@ -220,8 +258,11 @@ function field(label, id, value, type = 'number', extra = '') {
 
 function renderEditor() {
   const id = state.selected;
-  if (!id) { $('editor').innerHTML = '<p class="muted">Tap a panel, label or swatch on the sheet, or pick one from the slot list.</p>'; return; }
-  const slot = slotById(id);
+  const slot0 = id && slotById(id);
+  const want = state.tool === 'text' ? ['text', 'swatch'] : state.tool === 'artwork' ? ['image'] : null;
+  if (!id || (want && !want.includes(slot0.kind))) { $('editor').innerHTML = ''; renderEditPicker(); return; }
+  $('edit-picker').innerHTML = '';
+  const slot = slot0;
   const a = state.project.slots[id] ?? {};
   const lock = a.locked ? 'disabled' : '';
   let html = `<div class="row"><strong>${esc(id)}</strong><span class="muted">${slot.kind} · rev ${a.rev ?? 0}${slot.required ? ' · required' : ''}${a.placeholder ? ' · placeholder' : ''}</span></div>`;
@@ -230,9 +271,14 @@ function renderEditor() {
     html += `<div class="row"><label>Source</label><select id="ed-source" ${lock}>${opts}</select></div>
       <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button></div>`;
     if (a.source) {
-      html += `<div class="muted" style="margin-top:6px">Crop on source (x, y, w, h)</div>
+      const z = a.zoom ?? 1;
+      html += `<div class="row"><button id="ed-crop" class="primary" ${lock}>Crop…</button><button id="ed-reset" ${lock}>Reset position</button></div>
+      <div class="row"><label for="ed-zoom-range">Scale</label><input type="range" id="ed-zoom-range" min="0.2" max="4" step="0.01" value="${z}" ${lock}><span class="muted" style="min-width:44px">${Math.round(z * 100)}%</span></div>
+      <p class="muted">On the sheet: drag the picture to move it, pinch to scale it.</p>
+      <h3 class="ph">Precise values</h3>
+      <div class="muted">Crop on source (x, y, w, h)</div>
       <div class="grid4">${['x', 'y', 'w', 'h'].map((k) => `<input type="number" id="ed-crop-${k}" value="${a.crop?.[k] ?? 0}" aria-label="crop ${k}" ${lock}>`).join('')}</div>
-      <div class="row"><label>Fit</label><select id="ed-fit" ${lock}><option ${a.fit !== 'cover' ? 'selected' : ''}>contain</option><option ${a.fit === 'cover' ? 'selected' : ''}>cover</option></select></div>
+      <div class="row"><label>Fit</label><select id="ed-fit" ${lock}><option value="contain" ${a.fit !== 'cover' ? 'selected' : ''}>Fit whole crop</option><option value="cover" ${a.fit === 'cover' ? 'selected' : ''}>Fill the panel</option></select></div>
       ${field('Ground y', 'ed-ground', a.groundY ?? '', 'number', `placeholder="${slot.baseline ? 'baseline: ' + esc(slot.baseline) : 'no shared baseline'}" ${lock}`)}
       ${field('Zoom', 'ed-zoom', a.zoom ?? 1, 'number', `step="0.05" min="0.1" ${lock}`)}
       ${field('Offset x', 'ed-ox', a.offset?.x ?? 0, 'number', lock)}${field('Offset y', 'ed-oy', a.offset?.y ?? 0, 'number', lock)}
@@ -276,7 +322,7 @@ async function renderProjectPanel() {
     ${field('Plan', 'pj-plan', a.plan ?? '', 'text', 'style="flex:1" placeholder="concept-art/engine/plans/…"')}
     <div class="row"><label>Status</label></div><textarea id="pj-status" style="min-height:48px">${esc(p.status ?? '')}</textarea>
     <div class="row"><button id="placeholders-fill">Fill empty slots with placeholders</button><button id="placeholders-clear">Clear placeholders</button></div>
-    <div class="row"><button id="snapshot-save">Save named revision</button></div><div id="snapshots" class="muted">…</div>`;
+    <div class="row"><input type="text" id="snapshot-label" placeholder="Name this revision" style="flex:1"><button id="snapshot-save">Save revision</button></div><div id="snapshots" class="muted">…</div>`;
   $('project-panel').innerHTML = html;
   try {
     const snaps = await store.listSnapshots(p.id);
@@ -296,7 +342,9 @@ async function importIntoSlot(file) {
     const data = await toDataUrl(blob);
     state.project = addSource(state.project, id, { name: file.name, mime: file.type, sha256: sha, width, height, data,
       status: 'imported in Studio, unreviewed; not approved artwork', importedAt: new Date().toISOString() });
-    state.sources[id] = { href: data, width, height, blob };
+    const view = URL.createObjectURL(blob);
+    sourceCache.set(sha, { href: data, view, blob, status: 'verified' });
+    state.sources[id] = { href: view, width, height, blob };
     state.sourceStatus[id] = 'verified';
   }
   commit({ source: id, crop: { x: 0, y: 0, w: width, h: height }, fit: 'contain', groundY: undefined, align: 'center', zoom: 1, offset: { x: 0, y: 0 }, feather: 0, placeholder: false }, 'imported ' + file.name);
@@ -339,7 +387,8 @@ function renderLibrary() {
 function renderArtworkDetail(path) {
   const a = state.library.artwork.find((x) => x.path === path);
   const canUse = state.project && (state.libPick || (state.selected && slotById(state.selected)?.kind === 'image'));
-  $('library-detail').innerHTML = `<img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="${esc(a.title)}" style="width:100%">
+  $('library-detail').classList.add('open');
+  $('library-detail').innerHTML = `<button class="close ghost" data-close-detail>Close</button><img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="${esc(a.title)}" style="width:100%">
     <h3>${esc(a.code ?? '')} ${esc(a.title)}</h3>
     <div class="muted">${esc(a.path)}<br>${a.width}×${a.height} · ${(a.bytes / 1e6).toFixed(2)} MB · SHA-256 ${a.sha256.slice(0, 16)}…</div>
     <p class="muted">Registered reference. Being in the library is not approval: check the sheet's own plan or inventory record.</p>
@@ -353,10 +402,11 @@ function renderPlans() {
   if (!lib) return;
   $('plan-list').innerHTML = lib.plans.map((p) => `<button data-plan="${esc(p.id)}" class="${state.plan === p.id ? 'sel' : ''}"><strong>${esc(p.code)} r${String(p.revision).padStart(2, '0')}</strong> ${esc(p.title)}<span class="kind">${esc(p.status)}</span></button>`).join('');
   const p = lib.plans.find((x) => x.id === state.plan);
+  $('plan-detail').classList.toggle('open', !!p);
   if (!p) { $('plan-detail').innerHTML = '<p class="muted">Choose a plan. Plans stay authoritative in the Concept Engine; the Studio shows them read-only.</p>'; return; }
   const cov = lib.coverage[p.category];
   const art = lib.artwork.filter((a) => a.plans.includes(p.id));
-  $('plan-detail').innerHTML = `<h3>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.title)}</h3>
+  $('plan-detail').innerHTML = `<button class="close ghost" data-close-detail>Close</button><h3>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.title)}</h3>
     <div class="row"><span class="pill">${esc(p.status)}${p.statusDate ? ' · ' + esc(p.statusDate) : ''}</span><span class="muted">category ${esc(p.category)}${cov ? ' · ' + esc(cov.category) : ''}</span></div>
     <p class="muted">Plan approval is not artistic acceptance of any output. <a href="${esc(new URL(p.markdown, REPO_ROOT).href)}" target="_blank" rel="noopener">Plan text</a> · <a href="${esc(new URL(p.json, REPO_ROOT).href)}" target="_blank" rel="noopener">Brief JSON</a></p>
     ${cov ? `<h4>Required panels for this category</h4><p>${esc(cov.panels)}</p>` : ''}
@@ -370,16 +420,19 @@ async function renderHome() {
   const layouts = layoutEntries();
   $('home-templates').innerHTML = layouts.map((e) => {
     const [id] = e.key.split('@');
-    return `<div class="tcard"><img src="${esc(new URL(`previews/${id}-${firstPage[id] ?? ''}.png`, STUDIO).href)}" alt="" loading="lazy" onerror="this.remove()"><div><strong>${esc(e.title)}</strong><br><button data-new="${e.key}">New blank sheet</button></div></div>`;
+    return `<div class="tcard"><img src="${esc(new URL(`previews/${id}-${firstPage[id] ?? ''}.png`, STUDIO).href)}" alt="" loading="lazy" onerror="this.remove()"><div><strong>${esc(e.title)}</strong><button data-new="${e.key}">New sheet</button></div></div>`;
   }).join('');
   try {
     const drafts = await store.listDrafts();
-    $('home-drafts').innerHTML = drafts.length ? `<table><tr><th>Sheet</th><th>Template</th><th>Saved</th><th></th></tr>${drafts.map((d) => `<tr><td>${esc(d.title)}</td><td class="muted">${esc(d.template)}</td><td class="muted">${new Date(d.updatedAt).toLocaleString()}</td><td><button data-draft="${esc(d.id)}">Open</button> <button data-delete-draft="${esc(d.id)}">Delete</button></td></tr>`).join('')}</table>`
+    const last = drafts[0];
+    $('home-continue').innerHTML = last ? `<div class="t"><div class="muted">Continue where you left off</div><b>${esc(last.title)}</b><div class="muted">${esc(last.template)} · saved ${new Date(last.updatedAt).toLocaleString()}</div></div><button class="primary" data-draft="${esc(last.id)}">Continue</button>` : '';
+    $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
       : '<p class="muted">No drafts on this device yet. Every change you make is saved here automatically.</p>';
   } catch (e) { $('home-drafts').innerHTML = `<p class="warn">Local storage unavailable: ${esc(e.message)}</p>`; }
   const lib = await loadLibrary().catch(() => null);
   $('home-repo').innerHTML = lib ? lib.projects.map((p) => `<div class="row"><button data-repo-project="${esc(p.path)}">Open</button><span><strong>${esc([p.asset?.code, p.asset?.title].filter(Boolean).join(' ') || p.id)}</strong> <span class="muted">${esc(p.template.id)} r${p.template.revision} · ${esc(p.status)}</span></span></div>`).join('') : '';
   $('storage-note').textContent = state.storage;
+  renderReady();
 }
 const firstPage = { 'environment-tree': 'identity', 'ground-cover': 'patch', 'character-turnaround': 'identity', 'object-turnaround': 'object' };
 
@@ -390,10 +443,316 @@ function showView(v) {
     document.querySelector(`[data-view="${id}"]`).classList.toggle('sel', id === v);
   }
   document.querySelector('[data-view="sheet"]').disabled = !state.project;
+  if (v === 'sheet') requestAnimationFrame(() => { if (state.fitView) fitStage(); });
+  if (v !== 'sheet') closeTool();
   if (v === 'projects') renderHome();
   if (v === 'library') loadLibrary().then(renderLibrary).catch((e) => toast(e.message));
   if (v === 'plans') loadLibrary().then(renderPlans).catch((e) => toast(e.message));
 }
+
+// ---------- canvas: camera, gestures, artwork manipulation ----------
+// The sheet keeps its true size (template canvas units = CSS px) and a camera transform places it in the
+// viewport, so zooming never re-renders. One finger pans (or, on the selected artwork, moves it); two fingers
+// pinch the view (or scale the selected artwork). A tap selects a slot. A whole gesture is one undo step.
+
+function applyCam() {
+  const c = state.cam;
+  $('stage').style.transform = `translate(${c.x}px, ${c.y}px) scale(${c.s})`;
+}
+function fitScale() {
+  const r = $('stage-wrap').getBoundingClientRect();
+  const { width, height } = state.template.canvas;
+  return { s: Math.max(0.05, Math.min((r.width - 20) / width, (r.height - 20) / height)), r };
+}
+function fitStage() {
+  if (!state.template || $('view-sheet').hidden) return;
+  const { s, r } = fitScale();
+  const { width, height } = state.template.canvas;
+  state.cam = { s, x: (r.width - width * s) / 2, y: (r.height - height * s) / 2 };
+  state.fitView = true;
+  applyCam(); renderZoom();
+}
+function zoomAt(factor, px, py) {
+  const c = state.cam;
+  const min = fitScale().s * 0.5;
+  const s = Math.min(8, Math.max(min, c.s * factor));
+  state.cam = { s, x: px - (px - c.x) * (s / c.s), y: py - (py - c.y) * (s / c.s) };
+  state.fitView = false;
+  applyCam(); renderZoom();
+}
+function zoomBy(factor) { const r = $('stage-wrap').getBoundingClientRect(); zoomAt(factor, r.width / 2, r.height / 2); }
+function renderZoom() { $('zoom-fit').textContent = state.fitView ? 'Fit to screen' : `${Math.round(state.cam.s * 100)}% · Fit`; }
+
+// The selected image slot can be moved and scaled directly when it holds artwork and is not locked.
+function artTarget() {
+  const id = state.selected;
+  if (!id || !state.project) return null;
+  const slot = slotById(id);
+  const a = state.project.slots[id];
+  if (slot?.kind !== 'image' || !a?.source || a.locked || !state.sources[a.source]) return null;
+  return { id, slot: pageSlots().find((s) => s.id === id || s.contentFrom === id) ?? slot, a };
+}
+function previewArt(id, a) {
+  for (const g of $('stage').querySelectorAll('[data-slot]')) {
+    const slot = slotById(g.dataset.slot);
+    if ((slot.contentFrom ?? slot.id) !== id) continue;
+    const el = g.querySelector('g[clip-path] > svg');
+    if (!el) continue;
+    const p = placeImage(slot, a, state.template);
+    el.setAttribute('x', p.x); el.setAttribute('y', p.y); el.setAttribute('width', p.w); el.setAttribute('height', p.h);
+  }
+}
+
+const pointers = new Map();
+let gesture = null;
+let wheelArt = null;
+function stagePoint(e) { const r = $('stage-wrap').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function twoFinger() {
+  const [a, b] = [...pointers.values()];
+  return { cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 };
+}
+function startGesture(e) {
+  const t = artTarget();
+  // Grab by panel area, not painted pixels, so a picture moved partly out of its panel can still be caught.
+  const pt = stagePoint(e), c = state.cam, sx = (pt.x - c.x) / c.s, sy = (pt.y - c.y) / c.s;
+  const onArt = !!t && pageSlots().some((sl) => (sl.contentFrom ?? sl.id) === t.id && sx >= sl.box.x && sx <= sl.box.x + sl.box.w && sy >= sl.box.y && sy <= sl.box.y + sl.box.h);
+  gesture = { mode: onArt ? 'art' : 'pan', cam: { ...state.cam }, art: t && onArt ? { zoom: t.a.zoom ?? 1, offset: { x: t.a.offset?.x ?? 0, y: t.a.offset?.y ?? 0 } } : null,
+    id: t?.id, start: stagePoint(e), t0: performance.now(), moved: false, target: e.target, pinch: null, live: null };
+}
+function bindCanvas() {
+  const wrap = $('stage-wrap');
+  wrap.addEventListener('gesturestart', (e) => e.preventDefault()); // Safari page zoom
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    wrap.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, stagePoint(e));
+    if (pointers.size === 1) startGesture(e);
+    if (pointers.size === 2 && gesture) {
+      const f = twoFinger();
+      gesture.pinch = { ...f, cam: { ...state.cam }, art: gesture.live ? { ...gesture.live, offset: { ...gesture.live.offset } } : gesture.art && { ...gesture.art, offset: { ...gesture.art.offset } } };
+      gesture.moved = true;
+    }
+  });
+  wrap.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId) || !gesture) return;
+    pointers.set(e.pointerId, stagePoint(e));
+    const p = stagePoint(e);
+    if (!gesture.moved && Math.hypot(p.x - gesture.start.x, p.y - gesture.start.y) > 6) gesture.moved = true;
+    if (!gesture.moved) return;
+    if (pointers.size >= 2 && gesture.pinch) {
+      const f = twoFinger(), k = f.d / gesture.pinch.d, pc = gesture.pinch.cam;
+      if (gesture.mode === 'art') {
+        const base = gesture.pinch.art;
+        const zoom = Math.min(8, Math.max(0.1, base.zoom * k));
+        gesture.live = { zoom, offset: { x: base.offset.x + (f.cx - gesture.pinch.cx) / state.cam.s, y: base.offset.y + (f.cy - gesture.pinch.cy) / state.cam.s } };
+        previewArt(gesture.id, { ...state.project.slots[gesture.id], ...gesture.live });
+      } else {
+        const s = Math.min(8, Math.max(fitScale().s * 0.5, pc.s * k));
+        state.cam = { s, x: f.cx - (gesture.pinch.cx - pc.x) * (s / pc.s), y: f.cy - (gesture.pinch.cy - pc.y) * (s / pc.s) };
+        state.fitView = false; applyCam(); renderZoom();
+      }
+      return;
+    }
+    const dx = p.x - gesture.start.x, dy = p.y - gesture.start.y;
+    if (gesture.mode === 'art') {
+      const base = gesture.art;
+      gesture.live = { zoom: gesture.live?.zoom ?? base.zoom, offset: { x: base.offset.x + dx / state.cam.s, y: base.offset.y + dy / state.cam.s } };
+      previewArt(gesture.id, { ...state.project.slots[gesture.id], ...gesture.live });
+    } else {
+      state.cam = { ...state.cam, x: gesture.cam.x + dx, y: gesture.cam.y + dy };
+      state.fitView = false; applyCam(); renderZoom();
+    }
+  });
+  const end = (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size === 1 && gesture?.pinch) { // lift one finger of a pinch: carry on as a one-finger drag
+      const [rest] = pointers.values();
+      gesture.start = rest; gesture.cam = { ...state.cam }; if (gesture.live) gesture.art = { ...gesture.live, offset: { ...gesture.live.offset } };
+      gesture.pinch = null; return;
+    }
+    if (pointers.size || !gesture) return;
+    const g = gesture; gesture = null;
+    if (!g.moved && e.type === 'pointerup') {
+      const el = document.elementFromPoint(e.clientX, e.clientY)?.closest('#stage [data-slot]');
+      if (el) { const slot = slotById(el.dataset.slot); select(slot.contentFrom ?? slot.id, { fromCanvas: true }); }
+      return;
+    }
+    if (g.mode === 'art' && g.live) {
+      const r = (n) => Math.round(n * 1000) / 1000;
+      commit({ zoom: r(g.live.zoom), offset: { x: r(g.live.offset.x), y: r(g.live.offset.y) } }, 'moved on canvas', g.id);
+    }
+  };
+  wrap.addEventListener('pointerup', end);
+  wrap.addEventListener('pointercancel', end);
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const p = stagePoint(e);
+    const t = artTarget();
+    if (e.altKey && t) { // desktop: scale the selected artwork; the burst of wheel events is one undo step
+      const a = state.project.slots[t.id];
+      const w = wheelArt && wheelArt.id === t.id ? wheelArt : (wheelArt = { id: t.id, zoom: a.zoom ?? 1 });
+      w.zoom = Math.min(8, Math.max(0.1, w.zoom * Math.exp(-e.deltaY * 0.002)));
+      previewArt(t.id, { ...a, zoom: w.zoom });
+      clearTimeout(w.timer);
+      w.timer = setTimeout(() => { wheelArt = null; commit({ zoom: Math.round(w.zoom * 1000) / 1000 }, 'scaled on canvas', t.id); }, 350);
+      return;
+    }
+    if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.01), p.x, p.y);
+    else { state.cam = { ...state.cam, x: state.cam.x - e.deltaX, y: state.cam.y - e.deltaY }; state.fitView = false; applyCam(); renderZoom(); }
+  }, { passive: false });
+  new ResizeObserver(() => { if (state.fitView) fitStage(); }).observe(wrap);
+  $('zoom-in').addEventListener('click', () => zoomBy(1.25));
+  $('zoom-out').addEventListener('click', () => zoomBy(0.8));
+  $('zoom-fit').addEventListener('click', fitStage);
+}
+
+// ---------- contextual tools ----------
+
+const TOOL_TITLES = { artwork: 'Artwork', text: 'Text', layers: 'Layers', layout: 'Layout', sheet: 'Sheet', export: 'Export and save' };
+function showTool(tool, { open = true } = {}) {
+  state.tool = tool;
+  const panel = tool === 'artwork' || tool === 'text' ? 'edit' : tool;
+  for (const el of document.querySelectorAll('#tool-panels .tp')) el.hidden = el.dataset.panel !== panel;
+  for (const b of document.querySelectorAll('#tools [data-tool]')) b.classList.toggle('sel', b.dataset.tool === tool);
+  $('panel-title').textContent = TOOL_TITLES[tool];
+  if (open) state.toolOpen = true;
+  $('tools-wrap').classList.toggle('open', state.toolOpen);
+  if (panel === 'edit' && state.project) { renderEditPicker(); renderEditor(); }
+}
+function closeTool() { state.toolOpen = false; $('tools-wrap').classList.remove('open'); }
+function renderEditPicker() {
+  const want = state.tool === 'text' ? ['text', 'swatch'] : ['image'];
+  const sel = state.selected && slotById(state.selected);
+  if (sel && want.includes(sel.kind)) { $('edit-picker').innerHTML = ''; return; }
+  const items = pageSlots().filter((s) => !s.contentFrom && want.includes(s.kind));
+  const label = (s) => { const a = state.project.slots[s.id]; return s.kind === 'image' ? (a?.source ? (a.placeholder ? 'placeholder' : 'artwork') : 'empty') : s.kind === 'swatch' ? (a?.hex ?? 'swatch') : (a?.text ?? s.default ?? '').slice(0, 28); };
+  $('edit-picker').innerHTML = `<p class="muted">${state.tool === 'text' ? 'Tap a label, note or swatch on the sheet, or choose one here.' : 'Tap a picture panel on the sheet, or choose one here.'}</p>
+    <div class="pick-list">${items.map((s) => `<button data-pick="${esc(s.id)}">${esc(s.id)}<span class="kind">${esc(label(s))}</span></button>`).join('') || '<p class="muted" style="padding:8px">Nothing of this kind on this page.</p>'}</div>`;
+}
+
+// ---------- crop editor ----------
+// Shows the whole source with a frame in source pixels. Drag inside to move, drag a corner to resize;
+// "panel shape" keeps the frame at the panel's proportions so Fill and Fit agree.
+
+const crop = { id: null, src: null, rect: null, scale: 1, ox: 0, oy: 0, drag: null };
+function openCrop() {
+  const t = state.selected && state.project.slots[state.selected];
+  if (!t?.source || t.locked) return;
+  const s = state.project.sources[t.source];
+  crop.id = state.selected; crop.src = s; crop.rect = { ...(t.crop ?? { x: 0, y: 0, w: s.width, h: s.height }) };
+  $('crop-img').src = state.sources[t.source].href;
+  $('crop-lock').checked = false;
+  $('crop-dialog').hidden = false;
+  requestAnimationFrame(layoutCrop);
+}
+function layoutCrop() {
+  const area = $('crop-area').getBoundingClientRect();
+  const { width, height } = crop.src;
+  crop.scale = Math.min(area.width / width, area.height / height);
+  crop.ox = (area.width - width * crop.scale) / 2; crop.oy = (area.height - height * crop.scale) / 2;
+  Object.assign($('crop-img').style, { left: crop.ox + 'px', top: crop.oy + 'px', width: width * crop.scale + 'px', height: height * crop.scale + 'px' });
+  drawCrop();
+}
+function drawCrop() {
+  const r = crop.rect, k = crop.scale;
+  Object.assign($('crop-box').style, { left: crop.ox + r.x * k + 'px', top: crop.oy + r.y * k + 'px', width: r.w * k + 'px', height: r.h * k + 'px' });
+}
+function panelAspect() { const b = slotById(crop.id).box; return b.w / b.h; }
+function clampCrop(r) {
+  const { width: W, height: H } = crop.src;
+  r.w = Math.max(16, Math.min(W, r.w)); r.h = Math.max(16, Math.min(H, r.h));
+  r.x = Math.max(0, Math.min(W - r.w, r.x)); r.y = Math.max(0, Math.min(H - r.h, r.y));
+  return r;
+}
+function lockAspect(r, anchor = 'se') {
+  const a = panelAspect();
+  let { x, y, w, h } = r;
+  if (w / h > a) w = h * a; else h = w / a;
+  if (anchor.includes('w')) x = r.x + r.w - w;
+  if (anchor.includes('n')) y = r.y + r.h - h;
+  return { x, y, w, h };
+}
+function bindCrop() {
+  const box = $('crop-box');
+  box.addEventListener('pointerdown', (e) => {
+    box.setPointerCapture(e.pointerId);
+    crop.drag = { h: e.target.dataset.h ?? 'move', x: e.clientX, y: e.clientY, r: { ...crop.rect } };
+  });
+  box.addEventListener('pointermove', (e) => {
+    const d = crop.drag; if (!d) return;
+    const dx = (e.clientX - d.x) / crop.scale, dy = (e.clientY - d.y) / crop.scale;
+    let r = { ...d.r };
+    if (d.h === 'move') { r.x += dx; r.y += dy; }
+    else {
+      if (d.h.includes('e')) r.w += dx;
+      if (d.h.includes('s')) r.h += dy;
+      if (d.h.includes('w')) { r.x += dx; r.w -= dx; }
+      if (d.h.includes('n')) { r.y += dy; r.h -= dy; }
+      if (r.w < 16) { if (d.h.includes('w')) r.x -= 16 - r.w; r.w = 16; }
+      if (r.h < 16) { if (d.h.includes('n')) r.y -= 16 - r.h; r.h = 16; }
+      if ($('crop-lock').checked) r = lockAspect(r, d.h);
+    }
+    crop.rect = clampCrop(r); drawCrop();
+  });
+  const up = () => { crop.drag = null; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  $('crop-lock').addEventListener('change', (e) => { if (e.target.checked) { crop.rect = clampCrop(lockAspect(crop.rect)); drawCrop(); } });
+  $('crop-full').addEventListener('click', () => { crop.rect = { x: 0, y: 0, w: crop.src.width, h: crop.src.height }; if ($('crop-lock').checked) crop.rect = clampCrop(lockAspect(crop.rect)); drawCrop(); });
+  $('crop-cancel').addEventListener('click', () => { $('crop-dialog').hidden = true; });
+  $('crop-apply').addEventListener('click', () => {
+    const r = crop.rect, R = Math.round;
+    $('crop-dialog').hidden = true;
+    commit({ crop: { x: R(r.x), y: R(r.y), w: R(r.w), h: R(r.h) }, zoom: 1, offset: { x: 0, y: 0 } }, 'cropped', crop.id);
+  });
+  addEventListener('resize', () => { if (!$('crop-dialog').hidden) layoutCrop(); });
+}
+
+// ---------- delivering files (downloads, or the share sheet on iPhone and iPad) ----------
+// iOS needs a fresh tap to open the share sheet, so a file prepared there waits as a "Save or share" row.
+
+function deliver(name, blob, where = 'ready') {
+  if (!isIOS() || !navigator.canShare) { download(name, blob); return; }
+  const file = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+  if (!navigator.canShare({ files: [file] })) { download(name, blob); return; }
+  state.outbox.push({ name, file, where });
+  renderReady();
+  toast(`${name} is ready: tap Save or share`);
+}
+function renderReady() {
+  for (const where of ['ready', 'home-ready']) {
+    $(where).innerHTML = state.outbox.map((r, i) => r.where === where ? `<div class="row"><span>${esc(r.name)} · ${(r.file.size / 1e6).toFixed(2)} MB</span><button class="primary" data-share="${i}">Save or share</button><button data-unready="${i}">✕</button></div>` : '').join('');
+  }
+}
+function bindReady() {
+  for (const where of ['ready', 'home-ready']) $(where).addEventListener('click', async (e) => {
+    const i = e.target.closest('[data-share],[data-unready]');
+    if (!i) return;
+    const k = Number(i.dataset.share ?? i.dataset.unready);
+    const r = state.outbox[k];
+    if (i.dataset.share !== undefined) {
+      try { await navigator.share({ files: [r.file], title: r.name }); } catch (err) { if (err.name !== 'AbortError') { toast('Sharing failed, downloading instead'); download(r.name, r.file); } }
+    }
+    state.outbox.splice(k, 1); renderReady();
+  });
+}
+
+// ---------- whole-device backup ----------
+
+async function backupAll() {
+  const bundle = await store.exportAll();
+  const day = new Date().toISOString().slice(0, 10);
+  deliver(`wsh-studio-backup-${day}.json`, new Blob([JSON.stringify(bundle)], { type: 'application/json' }), 'home-ready');
+  toast(`Backup holds ${bundle.drafts.length} drafts and ${bundle.snapshots.length} named revisions`);
+}
+async function restoreBackup(file) {
+  const r = await store.importAll(JSON.parse(await file.text()));
+  await renderHome();
+  toast(`Restored: ${r.added} new, ${r.updated} updated, ${r.keptNewer} kept (newer here), ${r.revisions} revisions`);
+  return r;
+}
+
+function renderNet() { $('net-state').textContent = navigator.onLine ? '' : 'Offline · saving on this device'; }
 
 // ---------- export ----------
 
@@ -415,7 +774,7 @@ async function embeddedFontCss() {
 // Self-contained SVG of one page: embedded fonts and images, provenance metadata, no UI layers.
 export async function exportSvgString(scale = 1, page = state.page) {
   const sources = {};
-  for (const [id, s] of Object.entries(state.sources)) sources[id] = { ...s, href: s.href.startsWith('data:') ? s.href : await toDataUrl(s.blob) };
+  for (const [id, s] of Object.entries(state.sources)) sources[id] = { ...s, href: await toDataUrl(s.blob) };
   return renderSheet(state.template, state.project, sources, { page, fontCss: await embeddedFontCss(), metadata: provenance(state.template, state.project, scale, placeImage, page) });
 }
 
@@ -429,7 +788,11 @@ export async function exportPngBlob(scale, page = state.page) {
     await img.decode();
     const c = document.createElement('canvas');
     c.width = Math.round(width * scale); c.height = Math.round(height * scale);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0, c.width, c.height);
+    await new Promise((r) => setTimeout(r, isIOS() || /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent) ? 250 : 0));
+    g.clearRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height); // second pass: WebKit may paint embedded images only after the first
     return await new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(Error('PNG encoding failed'))), 'image/png'));
   } finally { URL.revokeObjectURL(url); }
 }
@@ -442,22 +805,37 @@ async function saveProjectFile() {
     for (const [id, s] of Object.entries(p.sources)) if (!s.data && state.sources[id]?.blob) s.data = await toDataUrl(state.sources[id].blob);
   }
   p.savedAt = new Date().toISOString();
-  download(`${p.id}.wsh-studio.json`, new Blob([serializeProject(p)], { type: 'application/json' }));
+  deliver(`${p.id}.wsh-studio.json`, new Blob([serializeProject(p)], { type: 'application/json' }));
   toast('Project file saved' + ($('embed-sources').checked ? ' with embedded images' : ' (images by repository path)'));
 }
 
 // ---------- events ----------
 
 function bind() {
-  document.querySelector('header nav').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && !b.disabled) showView(b.dataset.view); });
-  $('stage').addEventListener('click', (e) => {
-    const g = e.target.closest('[data-slot]');
-    if (!g) return;
-    const slot = slotById(g.dataset.slot);
-    select(slot.contentFrom ?? slot.id);
+  bindCanvas(); bindCrop(); bindReady();
+  $('tools').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tool]'); if (!b) return;
+    if (narrow() && state.toolOpen && state.tool === b.dataset.tool) closeTool(); else showTool(b.dataset.tool);
   });
+  $('panel-close').addEventListener('click', closeTool);
+  $('export-open').addEventListener('click', () => { if (narrow() && state.toolOpen && state.tool === 'export') closeTool(); else showTool('export'); });
+  $('undo').addEventListener('click', undo); $('redo').addEventListener('click', redo);
+  document.addEventListener('keydown', (e) => {
+    if (state.view !== 'sheet' || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return;
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
+  });
+  $('edit-picker').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) select(b.dataset.pick); });
+  $('backup-all').addEventListener('click', () => backupAll().catch((err) => toast('Backup failed: ' + err.message)));
+  $('restore-backup').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { await restoreBackup(f); } catch (err) { toast('Could not restore: ' + err.message); }
+    e.target.value = '';
+  });
+  addEventListener('online', renderNet); addEventListener('offline', renderNet); renderNet();
+  for (const id of ['library-detail', 'plan-detail']) $(id).addEventListener('click', (e) => { if (e.target.closest('[data-close-detail]')) $(id).classList.remove('open'); });
+  document.querySelector('header nav').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && !b.disabled) showView(b.dataset.view); });
   $('pages').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) setPage(b.dataset.page); });
-  $('zoom').addEventListener('change', (e) => { state.zoom = e.target.value; render(); });
   $('slot-list').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) select(b.dataset.pick); });
   $('slot-filter').addEventListener('input', renderLists);
   $('layers').addEventListener('change', (e) => {
@@ -482,6 +860,7 @@ function bind() {
         const s = state.project.sources[src];
         return commit({ source: src, crop: { x: 0, y: 0, w: s.width, h: s.height }, fit: 'contain', groundY: undefined, align: 'center', zoom: 1, offset: { x: 0, y: 0 }, feather: 0, placeholder: s.status === 'placeholder' }, 'source ' + src);
       }
+      if (id === 'ed-zoom-range') $('ed-zoom').value = e.target.value;
       const n = (k) => Number($(k).value);
       return commit({ crop: { x: n('ed-crop-x'), y: n('ed-crop-y'), w: n('ed-crop-w'), h: n('ed-crop-h') }, fit: $('ed-fit').value, zoom: n('ed-zoom') || 1,
         offset: { x: n('ed-ox'), y: n('ed-oy') }, feather: n('ed-feather'), groundY: $('ed-ground').value === '' ? undefined : n('ed-ground') }, 'edited ' + state.selected);
@@ -494,8 +873,15 @@ function bind() {
       return commit({ name: $('ed-name').value, hex, valueSource: $('ed-vsrc').value || 'entered in Studio', placeholder: false }, 'swatch edited');
     }
   });
+  $('editor').addEventListener('input', (e) => {
+    if (e.target.id !== 'ed-zoom-range' || !state.selected) return;
+    previewArt(state.selected, { ...state.project.slots[state.selected], zoom: Number(e.target.value) });
+    e.target.nextElementSibling.textContent = Math.round(Number(e.target.value) * 100) + '%';
+  });
   $('editor').addEventListener('click', (e) => {
     if (e.target.id === 'ed-library') { state.libPick = state.selected; showView('library'); return; }
+    if (e.target.id === 'ed-crop') { openCrop(); return; }
+    if (e.target.id === 'ed-reset') { commit({ zoom: 1, offset: { x: 0, y: 0 } }, 'position reset'); return; }
     if (e.target.id !== 'ed-revert') return;
     const h = [...(state.project.history ?? [])].reverse().find((x) => x.slot === state.selected);
     if (h) commit({ ...(h.assignment ?? { source: null, crop: null, text: undefined, hex: undefined }) }, 'restored rev ' + h.rev);
@@ -528,9 +914,8 @@ function bind() {
     if (e.target.id === 'placeholders-fill') { await setProject(await fillPlaceholders(state.project, state.template), { resolve: true }); toast('Empty slots filled with placeholder art'); }
     if (e.target.id === 'placeholders-clear') { await setProject(clearPlaceholders(state.project)); toast('Placeholders cleared'); }
     if (e.target.id === 'snapshot-save') {
-      const label = prompt('Name this revision', `revision ${new Date().toLocaleString()}`);
-      if (label === null) return;
-      await saveNow(); await store.addSnapshot(state.project, label || 'unnamed revision'); renderProjectPanel(); toast('Revision saved on this device');
+      const label = $('snapshot-label').value.trim() || `revision ${new Date().toLocaleString()}`;
+      await saveNow(); await store.addSnapshot(state.project, label); renderProjectPanel(); toast('Revision saved on this device');
     }
     const key = e.target.dataset.restore;
     if (key) {
@@ -548,11 +933,13 @@ function bind() {
     try { await openProject(parseProject(await f.text()), { note: 'Opened ' + f.name }); } catch (err) { toast('Could not open: ' + err.message); }
     e.target.value = '';
   });
-  $('export-svg').addEventListener('click', async () => download(`${state.project.id}${pageSuffix(state.page)}.svg`, new Blob([await exportSvgString(1)], { type: 'image/svg+xml' })));
+  $('export-svg').addEventListener('click', async () => deliver(`${state.project.id}${pageSuffix(state.page)}.svg`, new Blob([await exportSvgString(1)], { type: 'image/svg+xml' })));
   $('export-png').addEventListener('click', async () => {
     const scale = Number($('export-scale').value);
     const pages = $('export-all').checked && state.template.pages ? state.template.pages.map((p) => p.id) : [state.page];
-    try { for (const pg of pages) download(`${state.project.id}${pageSuffix(pg)}@${scale}x.png`, await exportPngBlob(scale, pg)); } catch (err) { toast('PNG export failed: ' + err.message); }
+    $('export-png').disabled = true; $('export-png').textContent = 'Rendering…';
+    try { for (const pg of pages) deliver(`${state.project.id}${pageSuffix(pg)}@${scale}x.png`, await exportPngBlob(scale, pg)); } catch (err) { toast('PNG export failed: ' + err.message); }
+    finally { $('export-png').disabled = false; $('export-png').textContent = 'Export PNG'; }
   });
 
   $('view-projects').addEventListener('click', async (e) => {
@@ -584,13 +971,23 @@ function bind() {
       }
     } catch (err) { toast(err.message); }
   });
-  window.addEventListener('beforeunload', () => { if (state.saveState === 'unsaved changes') saveNow(); });
+  window.addEventListener('beforeunload', () => { if (state.saveState === 'Unsaved changes') saveNow(); });
 }
 
-function select(id) { state.selected = id; render(); renderLists(); renderEditor(); }
-function setPage(page) { state.page = page; state.selected = null; render(); renderPages(); renderLists(); renderEditor(); renderLayoutPanel(); }
+function select(id, { fromCanvas = false } = {}) {
+  state.selected = id;
+  const kind = id && slotById(id)?.kind;
+  const tool = kind === 'image' ? 'artwork' : kind ? 'text' : state.tool;
+  // On a phone, tapping a picture on the canvas keeps the canvas clear for dragging; anything else opens its editor.
+  const open = !narrow() || !(fromCanvas && kind === 'image') || (state.toolOpen && state.tool === tool);
+  render(); renderLists();
+  showTool(tool, { open });
+  if (!open) closeTool();
+}
+function setPage(page) { state.page = page; state.selected = null; render(); renderPages(); renderLists(); renderEditor(); renderLayoutPanel(); renderPageState(); if (state.tool === 'artwork' || state.tool === 'text') renderEditPicker(); }
 
 bind();
+showTool('artwork', { open: false });
 state.ready = (async () => {
   store.requestPersistence().then((ok) => { state.storage = ok ? 'This browser has agreed to keep Studio storage.' : 'This browser may clear Studio storage under pressure: keep project files as backups.'; });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !new URLSearchParams(location.search).has('nosw')) {
@@ -606,5 +1003,6 @@ state.ready = (async () => {
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
 state.api = { exportSvgString, exportPngBlob, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+  showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };
