@@ -2,7 +2,9 @@
 // Worker, its own files (dist-host, built by tools/build-site.mjs), its own Access application.
 // Build and deploy from this folder: `node tools/build-site.mjs && npx wrangler@4.172.1 deploy`.
 // Cloudflare Access is attached to the Worker itself (dashboard: Workers & Pages > this Worker > Access),
-// so every address it answers on requires sign-in; deploy/worker.js refuses requests Access did not see.
+// so every address it answers on requires sign-in; deploy/worker.js then verifies the Access JWT itself
+// (signature, issuer, audience, expiry) against the team domain and application audience below. These two
+// values identify the Access application; they are not secrets.
 // Version (preview) addresses stay off. Free plan only: no bindings beyond static assets.
 {
   "name": "where-stars-hatch-studio",
@@ -11,5 +13,9 @@
   "workers_dev": true,
   "preview_urls": false,
   "send_metrics": false,
+  "vars": {
+    "TEAM_DOMAIN": "https://yellow-morning-f0a9.cloudflareaccess.com",
+    "POLICY_AUD": "00b50ff80c7a8f816da92726e915a682bdc25d5324a5ff7cbc1a02fb7bbe7a72"
+  },
   "assets": { "directory": "./dist-host", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none", "html_handling": "auto-trailing-slash" }
 }

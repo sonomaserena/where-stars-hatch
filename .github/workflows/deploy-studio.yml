@@ -2,7 +2,7 @@
 # Independent of the game: its own trigger paths, concurrency group, Worker, files and Access application.
 # GitHub's network leaves wrangler's asset-upload ticket alone, so the artwork uploads normally (cloud
 # sessions can't do that step). Needs the repository secret CLOUDFLARE_API_TOKEN; without it nothing runs.
-# Cloudflare Access is attached to the Worker; deploy/worker.js also refuses any request Access did not see.
+# Cloudflare Access is attached to the Worker; deploy/worker.js also verifies the Access JWT on every request.
 name: Deploy Concept Art Studio
 
 on:
@@ -51,7 +51,7 @@ jobs:
         run: |
           node validate.mjs
           node tools/build-library.mjs --check
-          node --test test/layout.test.mjs test/compose.test.mjs
+          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs
           node tools/build-site.mjs
 
       - name: Deploy
