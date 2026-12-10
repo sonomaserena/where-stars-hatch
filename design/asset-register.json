@@ -1,18 +1,20 @@
 {
-  "version": 1,
+  "version": 2,
   "approvedDate": "2026-12-10",
   "source": {
     "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
     "repositoryBase": "45480b767c839fed63df21739c967335b1f9dfd3",
     "coverage": "concept-art/engine/coverage.json",
-    "inventory": "concept-art/README.md"
+    "inventory": "concept-art/README.md",
+    "cottageDecision": "D-027 (2026-12-10)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
     "Legacy CH/LM/CF artwork codes are preserved; some represent family, collection or reference plates rather than individual mesh IDs.",
     "New sheet IDs are revisionless logical keys. Proposed r01 filename is for new work only after resolving existing files/revisions. No empty or generated plan exists merely because this record exists.",
     "Individual production coverage can span pages; collection overview and focused coverage are independently tracked. All non-established approvals remain in authoritative source records.",
-    "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes."
+    "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes.",
+    "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied."
   ],
   "assets": [
     {
@@ -385,7 +387,12 @@
       "name": "Cottage",
       "category": "architecture",
       "kind": "type",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md",
+      "referencePaths": [
+        "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+        "concept-art/places/LM-04-building-kit.png"
+      ]
     },
     {
       "id": "ARC-002",
@@ -553,7 +560,8 @@
       "name": "Companion cushion",
       "category": "furniture",
       "kind": "type",
-      "identityStatus": "reserved"
+      "identityStatus": "reserved",
+      "note": "Primary indoor growth bed for all families/stages; reuse for separate outdoor garden rest variant. See D-027."
     },
     {
       "id": "FUR-003",
@@ -1359,6 +1367,255 @@
       "category": "cosmos",
       "kind": "system",
       "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-012",
+      "name": "Loft staircase and railing",
+      "category": "architecture",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "parentId": "ARC-001",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "ARC-013",
+      "name": "Porch and entry steps",
+      "category": "architecture",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "parentId": "ARC-001",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "ARC-014",
+      "name": "Interior shell and loft structure",
+      "category": "architecture",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "parentId": "ARC-001",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-012",
+      "name": "Writing desk",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-013",
+      "name": "Personal storage chest",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-014",
+      "name": "Keepsake chest",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-015",
+      "name": "Woodstove and hearth",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-016",
+      "name": "Washroom fixtures",
+      "category": "furniture",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-017",
+      "name": "Guest seating",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "FUR-004",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-018",
+      "name": "Dressing mirror and clothing hooks",
+      "category": "furniture",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "FUR-019",
+      "name": "Keepsake display shelf",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "parentId": "FUR-008",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-010",
+      "name": "Garden Orrery",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-011",
+      "name": "Mercury letters and writing set",
+      "category": "prop",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-012",
+      "name": "Venus painted ceramic vase and keepsakes",
+      "category": "prop",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-013",
+      "name": "Saturn clock",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-014",
+      "name": "Neptune aquatic bowl",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-015",
+      "name": "Wish jar and folded stars",
+      "category": "prop",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-016",
+      "name": "Yarn and knitting basket",
+      "category": "prop",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-017",
+      "name": "Certificate and framed memory display",
+      "category": "prop",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-018",
+      "name": "Naturalist wall plate",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-019",
+      "name": "Crescent nightlight",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "parentId": "PRP-009",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-020",
+      "name": "Warm pleated lamp",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "parentId": "PRP-009",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-021",
+      "name": "Uranus radio",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "PRP-022",
+      "name": "Pluto round hatch motif",
+      "category": "prop",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "parentId": "PRP-007",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-013",
+      "name": "Embroidered round rug",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-014",
+      "name": "Celestial stained-glass window treatment",
+      "category": "decor",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "parentId": "ARC-005",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-015",
+      "name": "Ceiling medallion",
+      "category": "decor",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-016",
+      "name": "Paired-star emblem",
+      "category": "decor",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-017",
+      "name": "Doormat",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "DEC-018",
+      "name": "Knitted companion rug",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "specification": "design/cottage-spec.md"
     }
   ],
   "collections": [
@@ -1746,6 +2003,100 @@
         "FX-007"
       ],
       "planCode": "COL-030"
+    },
+    {
+      "id": "COL-ARC-02",
+      "name": "Cottage structural and entry kit",
+      "category": "architecture",
+      "members": [
+        "ARC-012",
+        "ARC-013",
+        "ARC-014",
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006",
+        "ARC-011"
+      ],
+      "planCode": "COL-031",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "COL-FUR-04",
+      "name": "Cottage domestic furniture",
+      "category": "furniture",
+      "members": [
+        "FUR-001",
+        "FUR-002",
+        "FUR-003",
+        "FUR-004",
+        "FUR-005",
+        "FUR-006",
+        "FUR-007",
+        "FUR-008",
+        "FUR-009",
+        "FUR-010",
+        "FUR-011",
+        "FUR-012",
+        "FUR-013",
+        "FUR-014",
+        "FUR-015",
+        "FUR-016",
+        "FUR-017",
+        "FUR-018",
+        "FUR-019"
+      ],
+      "planCode": "COL-032",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "COL-PRP-04",
+      "name": "Planetary furnishings and cottage keepsakes",
+      "category": "prop",
+      "members": [
+        "PRP-010",
+        "PRP-011",
+        "PRP-012",
+        "PRP-013",
+        "PRP-014",
+        "PRP-015",
+        "PRP-016",
+        "PRP-017",
+        "PRP-018",
+        "PRP-019",
+        "PRP-020",
+        "PRP-021",
+        "PRP-022",
+        "FUR-015",
+        "FUR-004",
+        "PRP-005",
+        "PRP-006",
+        "FOD-007"
+      ],
+      "planCode": "COL-033",
+      "specification": "design/cottage-spec.md"
+    },
+    {
+      "id": "COL-DEC-04",
+      "name": "Cottage celestial and domestic textiles",
+      "category": "decor",
+      "members": [
+        "DEC-013",
+        "DEC-014",
+        "DEC-015",
+        "DEC-016",
+        "DEC-017",
+        "DEC-018",
+        "DEC-008",
+        "DEC-012",
+        "DEC-002",
+        "DEC-003",
+        "DEC-006",
+        "DEC-011"
+      ],
+      "planCode": "COL-034",
+      "specification": "design/cottage-spec.md"
     }
   ],
   "sheetAssignments": [
@@ -2141,7 +2492,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Match approved scaled blueprint, all exterior states."
     },
     {
       "id": "ARC-001-interior",
@@ -2154,7 +2507,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Empty shell and cutaways after scaled blueprint; no final loose furniture."
     },
     {
       "id": "COL-013-overview",
@@ -3752,6 +4107,324 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified"
+    },
+    {
+      "id": "ARC-001-blueprint",
+      "code": "ARC-001",
+      "purpose": "blueprint",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Empty plans, sections, elevations and separately labelled scaled blockout overlay. Prerequisite to final furniture dimensions."
+    },
+    {
+      "id": "ARC-001-furnished",
+      "code": "ARC-001",
+      "purpose": "furnished",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Ground and loft, starting and lived-in variants; reference registered furniture."
+    },
+    {
+      "id": "ARC-001-synastry",
+      "code": "ARC-001",
+      "purpose": "synastry",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "12 domestic anchors, both chart perspectives, planetary objects, contextual encounters, selected threads and Inhabitable Chart."
+    },
+    {
+      "id": "ARC-001-atmosphere",
+      "code": "ARC-001",
+      "purpose": "atmosphere",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Fixed views day/season/weather, Cottage Window, rest, decor layers and accessibility."
+    },
+    {
+      "id": "ARC-012-stair-clearance",
+      "code": "ARC-012",
+      "purpose": "stair-clearance",
+      "category": "architecture",
+      "subjects": [
+        "ARC-012"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is ARC-012; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "FUR-001-sleeping-arrangements",
+      "code": "FUR-001",
+      "purpose": "sleeping-arrangements",
+      "category": "furniture",
+      "subjects": [
+        "FUR-001",
+        "FUR-013",
+        "FUR-003"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is FUR-001; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "FUR-002-growth-bed",
+      "code": "FUR-002",
+      "purpose": "growth-bed",
+      "category": "furniture",
+      "subjects": [
+        "FUR-002",
+        "FUR-003"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is FUR-002; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "FUR-015-hearth-and-cake",
+      "code": "FUR-015",
+      "purpose": "hearth-and-cake",
+      "category": "furniture",
+      "subjects": [
+        "FUR-015",
+        "FUR-009",
+        "PRP-006",
+        "FOD-003"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is FUR-015; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "FUR-018-dressing-nook",
+      "code": "FUR-018",
+      "purpose": "dressing-nook",
+      "category": "furniture",
+      "subjects": [
+        "FUR-018",
+        "FUR-002",
+        "DEC-018"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is FUR-018; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "FUR-012-correspondence",
+      "code": "FUR-012",
+      "purpose": "correspondence",
+      "category": "furniture",
+      "subjects": [
+        "FUR-012",
+        "PRP-011"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is FUR-012; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "PRP-010-working-orrery",
+      "code": "PRP-010",
+      "purpose": "working-orrery",
+      "category": "prop",
+      "subjects": [
+        "PRP-010"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is PRP-010; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "PRP-013-clock-motion",
+      "code": "PRP-013",
+      "purpose": "clock-motion",
+      "category": "prop",
+      "subjects": [
+        "PRP-013"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is PRP-013; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "PRP-014-aquatic-bowl",
+      "code": "PRP-014",
+      "purpose": "aquatic-bowl",
+      "category": "prop",
+      "subjects": [
+        "PRP-014"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "note": "Primary identity is PRP-014; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+    },
+    {
+      "id": "COL-031-overview",
+      "code": "COL-031",
+      "purpose": "overview",
+      "category": "architecture",
+      "subjects": [
+        "ARC-012",
+        "ARC-013",
+        "ARC-014",
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006",
+        "ARC-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "collectionId": "COL-ARC-02"
+    },
+    {
+      "id": "COL-032-overview",
+      "code": "COL-032",
+      "purpose": "overview",
+      "category": "furniture",
+      "subjects": [
+        "FUR-001",
+        "FUR-002",
+        "FUR-003",
+        "FUR-004",
+        "FUR-005",
+        "FUR-006",
+        "FUR-007",
+        "FUR-008",
+        "FUR-009",
+        "FUR-010",
+        "FUR-011",
+        "FUR-012",
+        "FUR-013",
+        "FUR-014",
+        "FUR-015",
+        "FUR-016",
+        "FUR-017",
+        "FUR-018",
+        "FUR-019"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "collectionId": "COL-FUR-04"
+    },
+    {
+      "id": "COL-033-overview",
+      "code": "COL-033",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-010",
+        "PRP-011",
+        "PRP-012",
+        "PRP-013",
+        "PRP-014",
+        "PRP-015",
+        "PRP-016",
+        "PRP-017",
+        "PRP-018",
+        "PRP-019",
+        "PRP-020",
+        "PRP-021",
+        "PRP-022",
+        "FUR-015",
+        "FUR-004",
+        "PRP-005",
+        "PRP-006",
+        "FOD-007"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "collectionId": "COL-PRP-04"
+    },
+    {
+      "id": "COL-034-overview",
+      "code": "COL-034",
+      "purpose": "overview",
+      "category": "decor",
+      "subjects": [
+        "DEC-013",
+        "DEC-014",
+        "DEC-015",
+        "DEC-016",
+        "DEC-017",
+        "DEC-018",
+        "DEC-008",
+        "DEC-012",
+        "DEC-002",
+        "DEC-003",
+        "DEC-006",
+        "DEC-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/cottage-spec.md",
+      "collectionId": "COL-DEC-04"
     }
   ],
   "legacyReferences": [

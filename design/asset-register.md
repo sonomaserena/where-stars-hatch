@@ -14,9 +14,13 @@ Founder-approved December 10, 2026 (D-026). [Machine-readable register](asset-re
 
 Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (botanical), NAT (natural), MAT (material), TER (terrain), ARC (architecture), FUR (furniture), PRP (prop), FOD (food), WLD (wildlife), WAR (wearables, future allocation), DEC (decor), LGT (lighting), FX (effects), SKY (sky) use three digits, monotonically allocated after checking current registry and inventory. COL-nnn document codes are permanent and distinct from human collection IDs. Existing CF scene codes and CH-08 expression overview remain legacy reference codes, not mesh IDs. Keep naming changes as metadata/aliases; do not recycle or silently replace identifiers. The register does not allocate unspecified individual variants, species, clothing designs or models yet.
 
-## Initial scope
+## Current scope
 
-161 identity/type/family/system records, 30 collection records, 130 distinct sheet assignments (121 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 19 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
+191 identity/type/family/system records, 34 collection records, 147 distinct sheet assignments (138 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 19 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
+
+## Cottage production (D-027)
+
+[ARC-001 architecture and gameplay brief](cottage-spec.md) governs the six required cottage sheets and new component/furniture/prop/decor assignments. Blueprint and shared-scale blockout precede final furniture dimensions. Reuse existing IDs and material/prop families; the extra collection sheets may share artwork with earlier collections. The indoor growth bed, outdoor resting variant, loft and all approved domestic/synastry features are required scope. Other categories' existing optional/conditional assignments remain unchanged. No accepted art or measured geometry is implied.
 
 ## Studio integration boundary
 
