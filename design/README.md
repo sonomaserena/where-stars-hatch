@@ -3,6 +3,7 @@
 The current creative and product design for Where Stars Hatch.
 
 - [Game design](game-design.md): what the game is and how it plays, with each part marked as approved direction, exploratory, deferred or an open technical decision.
+- [Canonical visual specification](visual-spec.md): required seasonal, decorative, expressive, celestial and concept-production systems; [rollout](visual-rollout.md).
 - [Resident Character Bible](narrative/README.md): the three canonical volumes about the residents and their community.
 - [Commercial sustainability](commercial-sustainability.md): the monetization principles, player protections, planned premium offerings and business-model research plan.
 - [Decision log](decisions.md): consequential design and product decisions with their reasons.

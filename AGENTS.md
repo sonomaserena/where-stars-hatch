@@ -54,6 +54,8 @@ The current game design lives in [design/](design/README.md).
 
 - **Celestial Folkcraft visual development (D-021):** Use the [visual-development standard](asset-foundry/rendering/visual-development.md) for new or revised visual assets. Reuse the starter material library and approved artistic sheets, preserve genetic tint and geometry/rig checkpoints, bake/export portable PBR maps, and verify actual PlayCanvas appearance and phone performance. Qualify the garden benchmark incrementally; no engine migration, speculative rebuild, unapproved spending or public deployment. Bring shared guidance into active branches at safe checkpoints.
 
+- **Canonical visual systems (D-022):** Follow [WSH Visual Specification v1](design/visual-spec.md) and the [visual rollout](design/visual-rollout.md). All listed creative features and production standards are required, not exploratory or optional scope; respect player preferences and reduced-motion alternatives. Retrieve the concept-generation contract for future sheets once established, preserve accepted designs, and implement incrementally without interrupting active assignments. Update rollout with actual evidence and blockers. No new repository, engine migration, paid generation, restricted transfer or deployment is implied.
+
 ### Blender-specific safeguards
 
 - For separately authorized Blender assignments, preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.

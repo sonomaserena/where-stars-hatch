@@ -109,7 +109,7 @@ The two players' colours tint the coat. The Moon sets its markings (a crescent p
 
 ### Expressions
 
-Eight states, shown through the eyes, posture, ears or frills, breathing and timing, never through text: curious, delighted, sleepy, surprised, content, affectionate, determined and mischievous. Each family also has its own sleepy stretch, which is the welcome-back moment.
+The original eight states (curious, delighted, sleepy, surprised, content, affectionate, determined and mischievous) and family-specific sleepy stretch remain. D-022 expands the mandatory expression library for every family and growth phase, player and residents; see [visual specification, expressions](visual-spec.md#3-facial-and-embodied-expression) for the full canonical set, anatomical cues and accessibility. Express emotion through eyes, posture, ears/frills, breathing and timing; preserve the welcome-back stretch.
 
 ### The egg and the hatching
 
@@ -333,7 +333,7 @@ Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy some
 
 ## 10 · Look, sound and feel
 
-**Approved direction for the creative target. The technology that achieves it is an open technical decision.**
+**Approved direction for the creative target. The technology that achieves it is an open technical decision within the selected PlayCanvas engine.** D-022 establishes the [canonical visual specification](visual-spec.md), including mandatory production-aware concept sheets, four seasons and decorative layers, character expressions, natural and personalized symbolic cosmos, and celestial events. All are required; implement in dependency order with the [visual rollout](visual-rollout.md).
 
 ### Celestial Folkcraft
 

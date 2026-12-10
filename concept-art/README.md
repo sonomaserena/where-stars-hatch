@@ -8,6 +8,10 @@ The nine single-view images under `characters/turnarounds` carry no caption. The
 
 Custody: this repository is private. Don't copy these images to public sites or previews without the founder's decision. Their generation source and rights were not recorded at intake.
 
+## Production-aware concept sheets (D-022)
+
+All future sheets follow the mandatory [visual specification, concept coverage](../design/visual-spec.md#5-mandatory-production-aware-art-and-image-generation) and forthcoming Stage 02 Concept Engine contract. Existing approved sheets remain valid; register actual new images and supplement material gaps as production needs them. The full coverage is required over development, not a prerequisite to every current asset. Retrieve the applicable contract before generation; technical derivatives remain the agent's responsibility.
+
 ## Technical production references
 
 Preserve the artistic source sheets. For new or revised 3D assets, follow the [mandatory Negative Space and Articulation Protocol](../research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol). Derive clean, unobstructed technical views, open rest poses, component diagrams or Blender blockouts as applicable; record their source revision and keep the final artistic pose as the appearance target. A technical derivative preserves approved proportions, anatomy, materials and attachment locations, and does not by itself revise the artistic design. Do not upload restricted references externally without existing authorization.
