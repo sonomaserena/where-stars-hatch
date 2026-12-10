@@ -72,8 +72,8 @@
   "architecture": {
     "category": "Cottage, landmarks and modular buildings",
     "referenceIndex": "LM-01–04, LM-06–08, LM-10, CF-03",
-    "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge",
-    "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident.",
+    "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge; D-033 railway track, concealed portals and route/encounter (design/midnight-railway.md).",
+    "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.",
     "status": "reference indexed; production coverage open"
   },
   "furniture": {
@@ -86,8 +86,8 @@
   "prop": {
     "category": "Everyday props",
     "referenceIndex": "LM-08, CF-05A",
-    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).",
-    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable.",
+    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments; D-030 Starpost mailbox, Correspondence Book/UI, stationery, seals/stamps, parcels, postcards, paper bird, message bottle and system coverage (design/starpost.md).; D-033 locomotive and carriage (design/midnight-railway.md).",
+    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant. For Starpost: physical states/scale, mobile and accessible interface views, delivery transformation, unified inbox/parcel flow and privacy states where applicable. Train: wheels, couplings, motion clearance, lamp/steam states, scale and quiet visual equivalents.",
     "status": "reference indexed; production coverage open"
   },
   "food": {
@@ -138,5 +138,12 @@
     "required": "BRD-001 wordmark/emblem/icons; BRD-002 Where Wonder Sleeps master illustration, modular components and atmosphere/transition; BRD-003 responsive menu. Six assignments per register; all required.",
     "panels": "Wordmark: letterform exploration, stacked/horizontal/small/mono, independent emblem/icon and clear space; scene: composition, silhouette hierarchy, palette, light/shadow and separable transparent layers, matched toy identities and stillness; UI: phone/tablet portrait and landscape, desktop, safe areas, first/returning states, focus/contrast and save-safe navigation; motion: keyframes and static equivalent. Use 2D/brand-specific equivalents for orthographic, scale, articulation, season and mesh fields; no forced 3D derivatives.",
     "status": "approved creative direction; plans and artwork pending"
+  },
+  "interface": {
+    "category": "Illustrated game interfaces",
+    "referenceIndex": "D-034; design/book-of-two-stars.md; CH-03; existing game/src/app/births.js",
+    "required": "UI-001 three-step birth-entry, confirmation, responsive/accessibility and Button guide illustration; UI-002 celestial icons; five assignments per register.",
+    "panels": "Live UI states, phone/tablet portrait and landscape/desktop, field and error/focus/search states, historical DST, unknown time, sample, consent, long names, calculated chart summaries, independent transparent artwork, editable icon vectors and accessible static equivalents. Use synthetic data; no 3D fields required.",
+    "status": "approved direction; plans/art pending"
   }
 }

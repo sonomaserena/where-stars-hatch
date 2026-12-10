@@ -383,6 +383,10 @@ Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field 
 
 Trees and roofs that block the view fade selectively, the camera adjusts modestly, and paths stay clear.
 
+### The Midnight Railway
+
+**Approved (D-033).** [Rare ambient railway](midnight-railway.md) expands The Living Rhythm: a tiny handcrafted steam locomotive and carriages appear on roughly one or two nights per week, with distant quiet whistle, short scenic woodland passage and concealed departure. Sometimes coincides with resident travel or Starpost postcards. Stable schedule, no forced waits, no boarding/tickets/playable destinations, visual and quiet alternatives. Verify scale and route on actual planet before construction.
+
 ### Light, sky and sound
 
 Morning is pearl-blue and gold, afternoon warm and clear, dusk peach and lavender with lanterns, night indigo with moonlit foliage and enough light to see the path. The sun and moon follow the real sky; symbolic weather is labelled as such. Occasional meteors, auroras and full moons. **Astral Horizon**: a subtle warm dawn and pearl-violet night rim around the planet, strongest in Little Universe. Glow is local, never a heavy global bloom.
@@ -391,7 +395,7 @@ Morning is pearl-blue and gold, afternoon warm and clear, dusk peach and lavende
 
 Gentle motion everywhere (leaves and petals, chimney smoke, curtains, lanterns, pond ripples, insects, the telescope turning), all with a reduced-motion option. Each place has its own soundscape: orchard leaves and birds, pond water and frogs, the cottage fire, footsteps on wood and a clock, wind, stone, night crickets.
 
-**Music and sound: approved direction.** The founder wants the music ambient and deeply soothing: something that settles a nervous system and makes a player want to curl up and forget the world's stress for a while. It should suit players with anxiety or ADHD, without the game ever being framed as therapy. The earlier Astral Bloom prototype is the reference the founder liked: a music-box lullaby over the opening and the hatching; then a slow garden piece of soft pads and scattered plucked notes that never quite repeats, darker and sparser at night and muffled indoors; soft wooden taps for things you touch, small chimes for discoveries, a knock on the egg and a sparkle when it hatches. Its music was generated in the browser and is the project's own work, so re-creating or adapting it raises no third-party rights question. Whether to keep it or write new music is decided at the audio stage (D-009).
+**Music and sound: approved direction (D-032).** [The Sound of Little Stars](audio-spec.md) establishes three themes: restore Astral Bloom's original C-major 64 BPM lullaby for title, birth entry, chart confirmation and hatching; preserve current garden pads/plucks; compose Little Portraits for character creation, Look Closer and dedicated appearance customization. Keep continuous music through same-theme screens and ordinary overlays, crossfade gently, preserve hatching/Bloom cues and quiet intervals. Independent Music, Ambience, Sound Effects and Voices controls; no forced sound. The [audio register](audio-register.json) tracks production separately from visual sheets.
 
 These working principles guide that stage. They are hypotheses to check against the research on music and stress, and against players, not established findings:
 
@@ -400,7 +404,7 @@ These working principles guide that stage. They are hypotheses to check against 
 - warm, soft timbres in the middle and low registers, with room between phrases
 - predictable shapes that change slowly, so the music never demands attention and never turns monotonous
 - no sung words while playing, since words compete with reading
-- separate volume for music, sounds and voices, and a fully quiet option, because steady background sound helps some people focus and distracts others
+- separate volume for music, ambience, sound effects and voices, and a fully quiet option, because steady background sound helps some people focus and distracts others
 
 **Original voices.** Tapping a resident, another player's character or the hatchling plays a brief invented phrase alongside readable text: low bubbly notes for the Angler, rising whistles for Mrs. Birdsong, a scolding chirp for Button, a sleepy trill or interrupted-puddle squeak for the hatchling. A separate **Voices** mute keeps music and garden sounds.
 
@@ -433,6 +437,10 @@ Exports and shared images leave out raw birth details, private relationship labe
 ### The first minutes
 
 Before a newcomer enters a birth record, a brief skippable introduction shows the real miniature world, its hatchling and the premise, so they understand within seconds what two charts create. Play and a sample couple are easy to find. The form explains in plain words why each field is needed, and unknown birth times are fine. No mandatory tutorial, account, invite, autoplay audio or long cinematic. Returning players go straight back to their garden.
+
+### The Book of Two Stars
+
+**Approved refinement (D-034).** [Illustrated birth entry and confirmation](book-of-two-stars.md) retains the existing three-step calculator, actual chart logic, local search and privacy, unknown times and sample flow. Your First Star, Another Star and A Sky Shared by Two use restrained parchment/paired-star styling, Button's quiet illustrated presence, compact accessible forms and celestial Sun/Moon/rising portraits; retain full chart, editable birth review and explicit optional account storage consent. The restored opening lullaby continues throughout. This is separate from the title-screen artwork hold.
 
 ### Learning through play
 

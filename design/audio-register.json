@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "decision": "D-032–D-034",
+  "scope": "Audio production identities, separate from visual asset register. Required scope; source exists where indicated; no audio acceptance or runtime implementation implied.",
+  "specification": "design/audio-spec.md",
+  "entries": [
+    {
+      "id": "AUD-001",
+      "name": "Where Wonder Sleeps",
+      "category": "music",
+      "action": "restore-original",
+      "context": "Title, births, onboarding chart, intro/hatching",
+      "source": "Astral Bloom source blob eff64facdc18f0c8388b83d5b0f1785018df83de",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-002",
+      "name": "The Little Universe",
+      "category": "music",
+      "action": "retain-existing",
+      "context": "Garden, indoor and normal overlays",
+      "source": "game/src/platform/audio.js",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-003",
+      "name": "Little Portraits",
+      "category": "music",
+      "action": "new-composition",
+      "context": "Character creation, Look Closer, appearance customization",
+      "source": "Original felt piano/harp and warm accompaniment",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-004",
+      "name": "Mourning dove coos",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Dawn/day; eligible habitat",
+      "source": "WLD-008",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-005",
+      "name": "Other gentle birdsong",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Day, habitat and season",
+      "source": "Existing chirp reference; not a new wildlife identity",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-006",
+      "name": "Wind and leaves",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Orchard, woodland, hill, weather",
+      "source": "Sparse breeze/rustle",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-007",
+      "name": "Daytime insects",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Suitable seasons and habitat",
+      "source": "Bees and other appropriate insects",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-008",
+      "name": "Frogs",
+      "category": "ambience",
+      "action": "adapt-existing",
+      "context": "Pond, dusk/night, suitable weather",
+      "source": "WLD-005; existing croak",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-009",
+      "name": "Crickets",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Dusk/night, suitable seasons",
+      "source": "Sound-only cue",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-010",
+      "name": "Owl calls",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Eligible nights, woodland",
+      "source": "WLD-007; title ambience symbolic",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-011",
+      "name": "Water and reeds",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Pond/dock",
+      "source": "Soft water",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-012",
+      "name": "Hearth crackle",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Cottage",
+      "source": "FUR-015",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-013",
+      "name": "Clock ticks",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Cottage",
+      "source": "PRP-013",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-014",
+      "name": "Wings and nocturnal insects",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Eligible evenings/night",
+      "source": "Moths etc.; quiet wing/flutter",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-015",
+      "name": "Wooden and ground footsteps",
+      "category": "sfx",
+      "action": "adapt-existing",
+      "context": "Movement and surface",
+      "source": "Existing movement sound families; not continuous ambience",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-016",
+      "name": "Distant railway whistle",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Eligible railway event only",
+      "source": "D-033",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-017",
+      "name": "Railway rolling and steam",
+      "category": "ambience",
+      "action": "produce",
+      "context": "Eligible railway event only",
+      "source": "D-033",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-018",
+      "name": "Existing interaction and milestone effects",
+      "category": "sfx",
+      "action": "retain-existing",
+      "context": "Tap, discovery, egg/hatching, orchard, growth and other existing cues",
+      "source": "game/src/platform/audio.js; preserve cues",
+      "requirement": "required",
+      "status": "pending-verification"
+    },
+    {
+      "id": "AUD-019",
+      "name": "Existing invented character voices",
+      "category": "voice",
+      "action": "retain-existing",
+      "context": "Resident and companion interactions",
+      "source": "game/src/platform/audio.js; separate Voices mute",
+      "requirement": "required",
+      "status": "pending-verification"
+    }
+  ]
+}

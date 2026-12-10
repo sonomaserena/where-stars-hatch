@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
     "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
@@ -9,7 +9,8 @@
     "cottageDecision": "D-027 (2026-12-10)",
     "livingRhythmDecision": "D-029 (2026-12-10)",
     "starpostDecision": "D-030 (2026-12-10)",
-    "titleScreenDecision": "D-031 (2026-12-10)"
+    "titleScreenDecision": "D-031 (2026-12-10)",
+    "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
@@ -20,7 +21,8 @@
     "D-027 cottage scope: all cottage assignments required, player use voluntary. Existing IDs unchanged, new reservations do not authorize modeling. See design/cottage-spec.md; no final measured dimensions or accepted art implied.",
     "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
     "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied.",
-    "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required."
+    "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required.",
+    "D-032–D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched."
   ],
   "assets": [
     {
@@ -2082,6 +2084,69 @@
       "identityStatus": "reserved",
       "specification": "design/title-screen.md",
       "note": "Responsive live controls, first/returning player states and safe transitions; not baked into scene art."
+    },
+    {
+      "id": "PRP-031",
+      "name": "Midnight Railway steam locomotive",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/midnight-railway.md",
+      "note": "Handcrafted locomotive, articulated wheels and quiet light/steam."
+    },
+    {
+      "id": "PRP-032",
+      "name": "Midnight Railway passenger carriage",
+      "category": "prop",
+      "kind": "asset",
+      "identityStatus": "reserved",
+      "specification": "design/midnight-railway.md",
+      "note": "Repeatable carriage; coupling, warm windows and clearance."
+    },
+    {
+      "id": "ARC-015",
+      "name": "Railway track kit",
+      "category": "architecture",
+      "kind": "kit",
+      "identityStatus": "reserved",
+      "specification": "design/midnight-railway.md",
+      "note": "Modular track, sleepers, curves, grades and safe separation."
+    },
+    {
+      "id": "ARC-016",
+      "name": "Concealed railway passage",
+      "category": "architecture",
+      "kind": "component",
+      "identityStatus": "reserved",
+      "specification": "design/midnight-railway.md",
+      "note": "Reusable arrival/departure arch or tunnel and foliage concealment."
+    },
+    {
+      "id": "ARC-017",
+      "name": "Midnight Railway route and encounter",
+      "category": "architecture",
+      "kind": "system",
+      "identityStatus": "reserved",
+      "specification": "design/midnight-railway.md",
+      "note": "Short scenic route, whole-planet concealment and scheduled state composition; not standalone mesh."
+    },
+    {
+      "id": "UI-001",
+      "name": "The Book of Two Stars onboarding",
+      "category": "interface",
+      "kind": "interface",
+      "identityStatus": "reserved",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Existing three-step calculator, live UI and decorative illustration."
+    },
+    {
+      "id": "UI-002",
+      "name": "Celestial chart icon family",
+      "category": "interface",
+      "kind": "family",
+      "identityStatus": "reserved",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Sun/Moon/rising and related accessible chart symbols; editable vectors."
     }
   ],
   "collections": [
@@ -6166,6 +6231,187 @@
       "status": "unverified",
       "specification": "design/title-screen.md",
       "note": "Static and subtle motion keyframes, paired-star reveal, window/curtain/light overlays and Play-to-intro transition, audio onset and reduced-motion equivalent."
+    },
+    {
+      "id": "PRP-031-locomotive-turnaround",
+      "code": "PRP-031",
+      "purpose": "locomotive-turnaround",
+      "category": "prop",
+      "subjects": [
+        "PRP-031"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Turnaround, chassis, wheels, light/steam, relative scale and motion."
+    },
+    {
+      "id": "PRP-032-carriage-turnaround",
+      "code": "PRP-032",
+      "purpose": "carriage-turnaround",
+      "category": "prop",
+      "subjects": [
+        "PRP-032",
+        "PRP-031"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Carriage, wheels, coupling, windows, curvature and clearance."
+    },
+    {
+      "id": "ARC-015-track-modules",
+      "code": "ARC-015",
+      "purpose": "track-modules",
+      "category": "architecture",
+      "subjects": [
+        "ARC-015",
+        "PRP-031",
+        "PRP-032"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Track kit, modules, curves, slopes, joints, clearance."
+    },
+    {
+      "id": "ARC-016-portal-construction",
+      "code": "ARC-016",
+      "purpose": "portal-construction",
+      "category": "architecture",
+      "subjects": [
+        "ARC-016",
+        "ARC-015"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Concealed arrival/departure, arch/tunnel, foliage, cross section and sweep."
+    },
+    {
+      "id": "ARC-017-route-composition",
+      "code": "ARC-017",
+      "purpose": "route-composition",
+      "category": "architecture",
+      "subjects": [
+        "ARC-017",
+        "ARC-015",
+        "ARC-016",
+        "PRP-031",
+        "PRP-032"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Scaled scenic route and whole planet views, no blocked paths."
+    },
+    {
+      "id": "ARC-017-encounter-states",
+      "code": "ARC-017",
+      "purpose": "encounter-states",
+      "category": "architecture",
+      "subjects": [
+        "ARC-017",
+        "PRP-031",
+        "PRP-032",
+        "FX-007"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/midnight-railway.md",
+      "note": "Before/during/after, nighttime light, steam, motion, sound/visual and static alternatives."
+    },
+    {
+      "id": "UI-001-birth-entry",
+      "code": "UI-001",
+      "purpose": "birth-entry",
+      "category": "interface",
+      "subjects": [
+        "UI-001",
+        "CH-03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/book-of-two-stars.md",
+      "note": "First/second star forms, fields, progress, help, search and consent."
+    },
+    {
+      "id": "UI-001-chart-confirmation",
+      "code": "UI-001",
+      "purpose": "chart-confirmation",
+      "category": "interface",
+      "subjects": [
+        "UI-001",
+        "UI-002",
+        "CH-03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Paired chart portraits, actual data/unknowns, review, full chart and storage consent."
+    },
+    {
+      "id": "UI-001-responsive-accessibility",
+      "code": "UI-001",
+      "purpose": "responsive-accessibility",
+      "category": "interface",
+      "subjects": [
+        "UI-001",
+        "UI-002"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Phone/tablet orientations, desktop, keyboard, errors, DST, samples, focus, controls."
+    },
+    {
+      "id": "UI-001-guide-illustration",
+      "code": "UI-001",
+      "purpose": "guide-illustration",
+      "category": "interface",
+      "subjects": [
+        "UI-001",
+        "CH-03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Existing Button, first-star perch, ribbon and final-page states, transparent art and static equivalent."
+    },
+    {
+      "id": "UI-002-celestial-icons",
+      "code": "UI-002",
+      "purpose": "celestial-icons",
+      "category": "interface",
+      "subjects": [
+        "UI-002"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "specification": "design/book-of-two-stars.md",
+      "note": "Editable icon shapes, Sun/Moon/rising, legibility, contrast, text equivalents."
     }
   ],
   "legacyReferences": [
