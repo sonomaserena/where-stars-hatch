@@ -1,0 +1,71 @@
+{
+  "code": "T02",
+  "revision": 1,
+  "category": "tree",
+  "title": "Lantern Willow — species turnaround and seasonal production study",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/manifest.tsv",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "concept-art/engine/plans/T01-species-turnaround-r01.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "research/hybrid-asset-production-plan.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "asset-foundry/materials/library.json",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "48eff372fa4ad9037ec212979ef180fd85e1321f"
+    }
+  ],
+  "identity": "Founder-attached Trees & Ground Cover master (1536 × 1024 PNG, SHA-256 bf5fa1fce983e0bb4380412f42d63a434569dc67b22ae96ed8c48f599c9bddd6), byte-identical to concept-art/environment/trees-and-ground-cover.png; T02 top centre is the only identity source. Preserve the broad bell silhouette with soft double-domed crown (lower hump viewer's left, taller hump viewer's centre-right), long cascading strands of two-ranked overlapping pendant-shaped leaves falling nearly to the ground, a front parting revealing the trunk, an open shaded interior room, rosy-lavender colour, a stout leaning twisting warm-brown trunk with carved grain and sage moss, a fork near 0.40H with one climbing leader and one near-horizontal sweeping limb, and a five-toed root flare. 'Lantern' names the leaf form; the core tree has no lanterns or glow. Unseen sides, rear parting P2 and branch map B0–B4 are proposed design decisions.",
+  "materials": "Matte painted wood trunk and branches with deep vertical carved grain (starter painted-wood, roughness 0.75); pendant leaves as cut felt with a fine stitched midrib (starter felt-foliage, 0.82, retinted). Leaf faces blush #F6C6CE, pale lilac #D5A5C0, orchid #C480B4, lilac-mauve #AD79AC, plum interior #97598F; undersides lavender #A99BC9; midrib #F5DBCD. Spring leaf #A6BD90, bud #FFF3DF; autumn #E8BD77, #C98A93, #9C7387; winter whip #C9A06A, frost #E8E4F5, shadow #A99BC9. Bark #67443B, #906351, #A87F6C, groove #7A5E57; moss #91AA78. Observed values are samples, others proposed; none approved final. No gloss, photorealism, glitter, blue-violet, neon or emissive leaves.",
+  "scale": "H=1 ground to crown top. Hem width about 1.35H, shoulder width 1.20H, depth 1.10H; domes 1.00H and 0.92H with 0.88H saddle; fork 0.40H; sweeping limb near 0.52H reaching 0.45H from axis; trunk 0.13H wide at 0.20H; root flare 0.38–0.40H; strand tips 0.06–0.12H above ground; front parting to 0.50H, 0.30H wide; strands 0.25–0.75H long; leaves 0.035–0.05H. Provisional artistic proportions. True 90/180/270 rotations, no mirroring; one ground line per row; player silhouette 0.40H (confirm in game); Wander, Look Closer and Little Universe reads.",
+  "states": "Fixed skeleton: trunk, roots, B0–B4, arches, hanger points and persistent strand spines in every season. Spring: airy, smaller paler lilac and young green leaves on the upper ~60% of each spine, bare lower whips, cream catkin-buds on arches. Summer (identity): full master curtain. Autumn: honey-gold and dusky-rose leaves, loss from tips upward and hem inward, bare whip ends. Winter: bare golden-ochre whips still hanging, frost beads, snow only on upward branch surfaces, lavender shadows, beautiful undecorated. Cozy overlay: 5–7 teardrop paper lanterns on cords in strand gaps plus optional light thread on B1, unlit/lit. Festive overlay: string lights on arches and upper whips, muted baubles at whip tips, ribbon bow at fork. Static equivalents for lit states.",
+  "clearances": "Keep open: front parting P and rear parting P2, the interior room under the dome, slivers between strands across the whole curtain, hem clearance above ground and water, fork gap B0/B1 and arc under B1. Leaves overlap only within a strand; bark joins only at real branch joins. Prohibited: fused strands, strands welded to trunk, tips merged into ground or water, inflated canopy. Moving parts: strands sway as pendulums from arch-underside hangers (vertex sway weighted from hanger recommended, static for reduced motion; bone chain only if measured necessary); whole tree rocks about ground pivot for shake with strand lag. Overlay sockets on arch tops and fork. Woody skeleton static: rig not applicable. Whole-tree D-017 stipple fade includes curtain, overlays and snow; no blocking collider. Blender-led modular build; no fused mesh or global remesh.",
+  "variation": "Only view, season, overlay state, rest versus breeze and in-season strand density may vary, as labelled. Fixed: root map, B0–B4, hangers, dome profile, partings, pendant leaf shape, rosy-lavender identity. Not allowed: built-in lanterns or glowing leaves, summer blossoms or fruit, wisteria racemes, green blade-leaf willow, blue-violet or neon, filled canopy, strands touching ground or water, permanent holiday dressing, scenery or other assets in isolated views, invented gameplay.",
+  "sourceStatus": "Attached master inspected at full view and in enlarged T02 crops; checksum computed locally and matched to the registered repository copy and manifest line 61. Colours sampled from the attachment. No earlier individual T02 art exists. CF-01, CF-05A, CF-06A, CF-06B and the T01 production sheet were not opened; written standards cover them. Plan awaiting founder approval; no image generated."
+}
