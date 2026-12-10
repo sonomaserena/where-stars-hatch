@@ -1,0 +1,135 @@
+{
+  "tree": {
+    "category": "Species turnaround",
+    "referenceIndex": "CF-01, CF-06B",
+    "required": "T01 Cloudblossom, T02 Lantern Willow, T03 Orchard Apple; verify founder sheets at authorized source",
+    "panels": "Front, rear, left and right on one ground line; three-quarter; same tree in all four seasons; bare branching, reusable cluster, overlay off/on.",
+    "status": "reference indexed; production coverage open"
+  },
+  "ground": {
+    "category": "Grass and ground cover",
+    "referenceIndex": "CF-01, CF-06B",
+    "required": "grasses, moss, clover, litter, snowy edge",
+    "panels": "Top and grazing views of a repeatable patch; tuft section, seam at two densities, four seasons and path clearance.",
+    "status": "reference indexed; production coverage open"
+  },
+  "botanical": {
+    "category": "Botanical collection",
+    "referenceIndex": "LM-01, CF-06B",
+    "required": "flowers, shrubs, ferns, vines, fungi, reeds, lily pads and aquatic plants",
+    "panels": "Front, side, back and three-quarter; stem attachment, leaf underside, repeatable clump and waterline; flowering and dormant states.",
+    "status": "reference indexed; production coverage open"
+  },
+  "people": {
+    "category": "Player and residents",
+    "referenceIndex": "CH-01–03, CH-10, CH-17–27",
+    "required": "player; residents by character ID",
+    "panels": "Front, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance.",
+    "status": "reference indexed; production coverage open"
+  },
+  "companion": {
+    "category": "Companion lineage",
+    "referenceIndex": "CH-04–09; D-015, D-017, D-018",
+    "required": "fox, bear, bunny, axolotl × Hatchling, Budling, Bloom",
+    "panels": "Matched turnarounds and three-quarter per stage; growth lineup, open joints/ears/frills and independent wings/buds, genetic channels and sleepy stretch.",
+    "status": "reference indexed; production coverage open"
+  },
+  "expression": {
+    "category": "Expressions",
+    "referenceIndex": "CH-08, character identity sheet",
+    "required": "one sheet per family × stage; player and each resident",
+    "panels": "Fixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.",
+    "status": "reference indexed; production coverage open"
+  },
+  "wardrobe": {
+    "category": "Wearables",
+    "referenceIndex": "CH-10–12, CH-14–16",
+    "required": "hair, wardrobe, accessories and seasonal variants",
+    "panels": "Front, side, back on approved wearer; detached interior, attachment and clipping at joint extremes, swatches and tint masks.",
+    "status": "reference indexed; production coverage open"
+  },
+  "natural": {
+    "category": "Natural objects",
+    "referenceIndex": "LM-02, LM-08",
+    "required": "stones, branches, logs, stumps, pinecones, leaf litter",
+    "panels": "Front, rear, side, three-quarter, underside/contact patch, size against path, variation within one silhouette family.",
+    "status": "reference indexed; production coverage open"
+  },
+  "terrain": {
+    "category": "Terrain and paths",
+    "referenceIndex": "LM-03, CF-01",
+    "required": "dirt, stone, stepping stones, sand, pond bank and snow",
+    "panels": "Tiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.",
+    "status": "reference indexed; production coverage open"
+  },
+  "wildlife": {
+    "category": "Ambient wildlife",
+    "referenceIndex": "CF-01, CF-05A",
+    "required": "butterfly, moth, bee, firefly, frog, snail",
+    "panels": "Matched turnarounds, wing/leg clearance, rest and motion extremes, read at game distance, static accessible equivalent.",
+    "status": "reference indexed; production coverage open"
+  },
+  "architecture": {
+    "category": "Cottage, landmarks and modular buildings",
+    "referenceIndex": "LM-01–04, LM-06–08, LM-10, CF-03",
+    "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge",
+    "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident.",
+    "status": "reference indexed; production coverage open"
+  },
+  "furniture": {
+    "category": "Furniture",
+    "referenceIndex": "LM-04, CF-03",
+    "required": "bed, chair, table, cabinet, shelf, cushion, kitchen furniture",
+    "panels": "Front, side, rear, three-quarter and contact section; seating height, drawer sweep, hand/paw access.",
+    "status": "reference indexed; production coverage open"
+  },
+  "prop": {
+    "category": "Everyday props",
+    "referenceIndex": "LM-08, CF-05A",
+    "required": "lantern, watering can, basket, book, cookware, garden tools, ornaments",
+    "panels": "Turnaround and grip/underside; articulated states and light off/on when relevant.",
+    "status": "reference indexed; production coverage open"
+  },
+  "food": {
+    "category": "Food and collectibles",
+    "referenceIndex": "LM-06",
+    "required": "ingredients, berries, cakes, pastries, drinks, gifts and discoveries",
+    "panels": "Turnaround and cross-section; portion versus paw, pickup outline and surface recipe.",
+    "status": "reference indexed; production coverage open"
+  },
+  "material": {
+    "category": "Materials and fabrics",
+    "referenceIndex": "CF-06A",
+    "required": "felt, knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water",
+    "panels": "Flat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.",
+    "status": "reference indexed; production coverage open"
+  },
+  "decor": {
+    "category": "Seasonal, cozy and holiday kits",
+    "referenceIndex": "CF-03, CF-06B",
+    "required": "planters, fairy lights, lantern strings, Christmas tree, ornaments, wreaths, ribbons, garland, windows, gifts, candles, table/path dressing",
+    "panels": "Matched season-only, cozy-only, festive-only and combined views; mounts, lit/unlit, clearance and static alternative.",
+    "status": "reference indexed; production coverage open"
+  },
+  "lighting": {
+    "category": "Lighting and atmosphere",
+    "referenceIndex": "CF-03, CF-04, CF-05A",
+    "required": "dawn, afternoon, dusk, night × seasons; fog, shadow, glow, Astral Horizon",
+    "panels": "One fixed garden camera at each phase; neutral swatches, path and face values; Wander and Little Universe rim comparison.",
+    "status": "reference indexed; production coverage open"
+  },
+  "effect": {
+    "category": "Ambient effects",
+    "referenceIndex": "CF-06B, CF-05A",
+    "required": "rain, snow, leaves, petals, fireflies, ripples, smoke, sky particles",
+    "panels": "Start, middle, end over fixed ground; particle footprint, density ceiling, frozen equivalent and gameplay exclusion.",
+    "status": "reference indexed; production coverage open"
+  },
+  "cosmos": {
+    "category": "Sky and symbolic cosmos",
+    "referenceIndex": "CF-04",
+    "required": "natural phases, aurora, comet, meteor, real full moon and distinct symbolic gardens",
+    "panels": "Fixed horizon and three camera crops; label real versus symbolic; two synthetic derived profiles, paired accents, clusters and arcs.",
+    "status": "reference indexed; production coverage open"
+  }
+}

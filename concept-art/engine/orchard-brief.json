@@ -1,0 +1,23 @@
+{
+  "code": "T03",
+  "revision": 1,
+  "category": "tree",
+  "title": "Orchard Apple — supplementary production study",
+  "references": [
+    {
+      "path": "design/visual-spec.md",
+      "commit": "2006aafd6aa2f445f39f7e8765571701450d38a7"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "2006aafd6aa2f445f39f7e8765571701450d38a7"
+    }
+  ],
+  "identity": "Use the actual founder T03 turnaround before generation; preserve its exact trunk fork, crown contour, apple scale and branch positions.",
+  "materials": "Painted wood trunk; grouped felt foliage; fruit as separate geometry. Swatch against moss sage and apple rose.",
+  "scale": "Align trunk base and crown height across views. Show one player silhouette for scale and one Wander thumbnail.",
+  "states": "Spring blossom, summer leaf, autumn apples and leaf fall, winter exposed branching. Same camera and branch skeleton.",
+  "clearances": "Show space between branches and fruit stems; label trunk, foliage cluster, fruit socket and decor attachment.",
+  "variation": "Change only season, view and lighting as labelled; preserve all species identifiers.",
+  "sourceStatus": "Awaiting verified T03 image reference for this brief."
+}

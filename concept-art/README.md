@@ -10,7 +10,7 @@ Custody: this repository is private. Don't copy these images to public sites or 
 
 ## Production-aware concept sheets (D-022)
 
-All future sheets follow the mandatory [visual specification, concept coverage](../design/visual-spec.md#5-mandatory-production-aware-art-and-image-generation) and forthcoming Stage 02 Concept Engine contract. Existing approved sheets remain valid; register actual new images and supplement material gaps as production needs them. The full coverage is required over development, not a prerequisite to every current asset. Retrieve the applicable contract before generation; technical derivatives remain the agent's responsibility.
+All future sheets follow the mandatory [visual specification, concept coverage](../design/visual-spec.md#5-mandatory-production-aware-art-and-image-generation) and [Stage 02 Concept Engine contract](engine/README.md). Existing approved sheets remain valid; register actual new images and supplement material gaps as production needs them. The full coverage is required over development, not a prerequisite to every current asset. Retrieve the applicable contract before generation; technical derivatives remain the agent's responsibility.
 
 ## Technical production references
 
