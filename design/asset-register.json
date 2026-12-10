@@ -1,0 +1,3840 @@
+{
+  "version": 1,
+  "approvedDate": "2026-12-10",
+  "source": {
+    "roadmap": "Where Stars Hatch Concept Art Roadmap v2 (founder-approved in conversation)",
+    "repositoryBase": "45480b767c839fed63df21739c967335b1f9dfd3",
+    "coverage": "concept-art/engine/coverage.json",
+    "inventory": "concept-art/README.md"
+  },
+  "notes": [
+    "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
+    "Legacy CH/LM/CF artwork codes are preserved; some represent family, collection or reference plates rather than individual mesh IDs.",
+    "New sheet IDs are revisionless logical keys. Proposed r01 filename is for new work only after resolving existing files/revisions. No empty or generated plan exists merely because this record exists.",
+    "Individual production coverage can span pages; collection overview and focused coverage are independently tracked. All non-established approvals remain in authoritative source records.",
+    "WAR-nnn reserved for future individual wearable identities. Human collection IDs retain approved names; separate COL-nnn document codes satisfy the current compiler. Hatchling aliases are identity-only, using legacy family code with hatchling-prefixed purposes."
+  ],
+  "assets": [
+    {
+      "id": "T01",
+      "name": "Cloudblossom Tree",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "Lantern Willow",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Orchard Apple Tree",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T04",
+      "name": "Woodland Tree",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T05",
+      "name": "Whispering Tree",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T06",
+      "name": "Moonleaf Tree",
+      "category": "tree",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G01",
+      "name": "Meadow Grass",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "Tall Wild Grass",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "Golden Seedgrass",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "Pondside Reeds",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "Clover Ground Cover",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "Moonlit Grass",
+      "category": "ground",
+      "kind": "asset",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "BOT-001",
+      "name": "Flowers",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-002",
+      "name": "Shrubs",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-003",
+      "name": "Ferns",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-004",
+      "name": "Vines",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-005",
+      "name": "Mushrooms/fungi",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-006",
+      "name": "Moss",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-007",
+      "name": "Lily pads",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "BOT-008",
+      "name": "Other aquatic plants",
+      "category": "botanical",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-001",
+      "name": "Stone",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-002",
+      "name": "Pebble",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-003",
+      "name": "Fallen branch",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-004",
+      "name": "Log",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-005",
+      "name": "Stump",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-006",
+      "name": "Pinecone",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "NAT-007",
+      "name": "Leaf litter",
+      "category": "natural",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-001",
+      "name": "Felt",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-002",
+      "name": "Knit",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-003",
+      "name": "Yarn",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-004",
+      "name": "Linen",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-005",
+      "name": "Woven fabric",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-006",
+      "name": "Embroidery",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-007",
+      "name": "Painted wood",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-008",
+      "name": "Ceramic",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-009",
+      "name": "Muted brass/metal",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-010",
+      "name": "Stone",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-011",
+      "name": "Parchment",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-012",
+      "name": "Roofing/shingles",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-013",
+      "name": "Soil/grass",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-014",
+      "name": "Water/pond surface",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-001",
+      "name": "Dirt path",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-002",
+      "name": "Stone path",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-003",
+      "name": "Stepping stones",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-004",
+      "name": "Sand",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-005",
+      "name": "Pond bank",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "TER-006",
+      "name": "Snow edge",
+      "category": "terrain",
+      "kind": "kit-component",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-001",
+      "name": "Cottage",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-002",
+      "name": "Roof module",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-003",
+      "name": "Shingle",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-004",
+      "name": "Door",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-005",
+      "name": "Window",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-006",
+      "name": "Chimney",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-007",
+      "name": "Fence",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-008",
+      "name": "Gate",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-009",
+      "name": "Bridge",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-010",
+      "name": "Exterior accent",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "ARC-011",
+      "name": "Shutter",
+      "category": "architecture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "LM-01",
+      "name": "Moon Garden",
+      "category": "architecture",
+      "kind": "landmark",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-01-moon-garden.png"
+      ]
+    },
+    {
+      "id": "LM-02",
+      "name": "Lanternwood",
+      "category": "architecture",
+      "kind": "landmark",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-02-lanternwood.png"
+      ]
+    },
+    {
+      "id": "LM-03",
+      "name": "Paths, rests and waymarks",
+      "category": "architecture",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+      ],
+      "note": "Legacy reference grouping, not a single model."
+    },
+    {
+      "id": "LM-04",
+      "name": "Building kit",
+      "category": "architecture",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-04-building-kit.png"
+      ],
+      "note": "Legacy reference grouping, not a single model."
+    },
+    {
+      "id": "LM-06",
+      "name": "Little Bakery",
+      "category": "architecture",
+      "kind": "landmark",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-06-little-bakery.png"
+      ]
+    },
+    {
+      "id": "LM-07",
+      "name": "Grove and Hollow",
+      "category": "architecture",
+      "kind": "landmark",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-07-grove-and-hollow.png"
+      ]
+    },
+    {
+      "id": "LM-08",
+      "name": "Wayside objects and small mysteries",
+      "category": "architecture",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+      ],
+      "note": "Legacy reference grouping, not a single model."
+    },
+    {
+      "id": "LM-10",
+      "name": "Quiet places",
+      "category": "architecture",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/places/LM-10-quiet-places.png"
+      ],
+      "note": "Legacy reference grouping, not a single model."
+    },
+    {
+      "id": "FUR-001",
+      "name": "Bed",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-002",
+      "name": "Companion cushion",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-003",
+      "name": "Blanket",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-004",
+      "name": "Soft seat",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-005",
+      "name": "Chair",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-006",
+      "name": "Table",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-007",
+      "name": "Cabinet",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-008",
+      "name": "Shelf",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-009",
+      "name": "Counter",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-010",
+      "name": "Kitchen seat",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FUR-011",
+      "name": "Kitchen storage",
+      "category": "furniture",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-001",
+      "name": "Watering can",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-002",
+      "name": "Garden tools",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-003",
+      "name": "Basket",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-004",
+      "name": "Pot",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-005",
+      "name": "Book",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-006",
+      "name": "Cookware",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-007",
+      "name": "Ornament",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-008",
+      "name": "Lantern",
+      "category": "prop",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "PRP-009",
+      "name": "Practical light",
+      "category": "prop",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-001",
+      "name": "Ingredient family",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-002",
+      "name": "Berries",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-003",
+      "name": "Cake",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-004",
+      "name": "Pastry",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-005",
+      "name": "Drink",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-006",
+      "name": "Gift",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FOD-007",
+      "name": "Small discovery",
+      "category": "food",
+      "kind": "family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-001",
+      "name": "Butterfly",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-002",
+      "name": "Moth",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-003",
+      "name": "Bee",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-004",
+      "name": "Firefly",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-005",
+      "name": "Frog",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "WLD-006",
+      "name": "Snail",
+      "category": "wildlife",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "CH-01",
+      "name": "The Angler",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-01-the-angler.png"
+      ]
+    },
+    {
+      "id": "CH-02",
+      "name": "Mrs. Birdsong",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-02-mrs-birdsong.png"
+      ]
+    },
+    {
+      "id": "CH-03",
+      "name": "Button",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-03-button.png"
+      ]
+    },
+    {
+      "id": "CH-17",
+      "name": "The Gardener",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-17-the-gardener.png"
+      ]
+    },
+    {
+      "id": "CH-18",
+      "name": "The Cartographer",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-18-the-cartographer.png"
+      ]
+    },
+    {
+      "id": "CH-19",
+      "name": "The Mothkeeper",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-19-the-mothkeeper.png"
+      ]
+    },
+    {
+      "id": "CH-20",
+      "name": "Juniper",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-20-juniper.png"
+      ]
+    },
+    {
+      "id": "CH-21",
+      "name": "Bramble",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-21-bramble.png"
+      ]
+    },
+    {
+      "id": "CH-22",
+      "name": "Mallow",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-22-mallow.png"
+      ]
+    },
+    {
+      "id": "CH-23",
+      "name": "Clover",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-23-clover.png"
+      ]
+    },
+    {
+      "id": "CH-24",
+      "name": "Peregrine",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-24-peregrine.png"
+      ]
+    },
+    {
+      "id": "CH-25",
+      "name": "Fern",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-25-fern.png"
+      ]
+    },
+    {
+      "id": "CH-26",
+      "name": "Nettle",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-26-nettle.png"
+      ]
+    },
+    {
+      "id": "CH-27",
+      "name": "Wisp",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/characters/CH-27-wisp.png"
+      ]
+    },
+    {
+      "id": "CH-10",
+      "name": "Player",
+      "category": "people",
+      "kind": "identity",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png"
+      ]
+    },
+    {
+      "id": "CH-04",
+      "name": "Fox family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-04-fox-family.png"
+      ]
+    },
+    {
+      "id": "CH-04:Hatchling",
+      "name": "Fox Hatchling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "reserved",
+      "parentId": "CH-04",
+      "planCode": "CH-04",
+      "purposePrefix": "hatchling-",
+      "referencePaths": [
+        "concept-art/companions/CH-04-fox-family.png"
+      ]
+    },
+    {
+      "id": "CH-34",
+      "name": "Fox Budling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-04",
+      "displayName": "Emberheart",
+      "referencePaths": [
+        "concept-art/companions/CH-34-fox-budling.png"
+      ],
+      "artisticScope": "acceptance unconfirmed"
+    },
+    {
+      "id": "CH-35",
+      "name": "Fox Bloom",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-04",
+      "displayName": "The Cinderveil",
+      "referencePaths": [
+        "concept-art/companions/CH-35-fox-bloom.png"
+      ],
+      "artisticScope": "acceptance unconfirmed"
+    },
+    {
+      "id": "CH-05",
+      "name": "Bear family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-05-bear-family.png"
+      ]
+    },
+    {
+      "id": "CH-05:Hatchling",
+      "name": "Bear Hatchling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "reserved",
+      "parentId": "CH-05",
+      "planCode": "CH-05",
+      "purposePrefix": "hatchling-",
+      "referencePaths": [
+        "concept-art/companions/CH-05-bear-family.png"
+      ]
+    },
+    {
+      "id": "CH-30",
+      "name": "Bear Budling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-05",
+      "displayName": "The Woodland Bear",
+      "referencePaths": [
+        "concept-art/companions/CH-30-bear-budling.png"
+      ],
+      "artisticScope": "line look accepted; see inventory"
+    },
+    {
+      "id": "CH-31",
+      "name": "Bear Bloom",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-05",
+      "displayName": "The Clover Guardian",
+      "referencePaths": [
+        "concept-art/companions/CH-31-bear-bloom.png"
+      ],
+      "artisticScope": "line look accepted; see inventory"
+    },
+    {
+      "id": "CH-06",
+      "name": "Bunny family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-06-bunny-family.png"
+      ]
+    },
+    {
+      "id": "CH-06:Hatchling",
+      "name": "Bunny Hatchling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "reserved",
+      "parentId": "CH-06",
+      "planCode": "CH-06",
+      "purposePrefix": "hatchling-",
+      "referencePaths": [
+        "concept-art/companions/CH-06-bunny-family.png"
+      ]
+    },
+    {
+      "id": "CH-28",
+      "name": "Bunny Budling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-06",
+      "displayName": "Bunny Budling",
+      "referencePaths": [
+        "concept-art/companions/CH-28-bunny-budling.png"
+      ],
+      "artisticScope": "line look accepted; see inventory"
+    },
+    {
+      "id": "CH-29",
+      "name": "Bunny Bloom",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-06",
+      "displayName": "The Dandelion Fairy",
+      "referencePaths": [
+        "concept-art/companions/CH-29-bunny-bloom.png"
+      ],
+      "artisticScope": "line look accepted; see inventory"
+    },
+    {
+      "id": "CH-07",
+      "name": "Axolotl family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-07-axolotl-family.png"
+      ]
+    },
+    {
+      "id": "CH-07:Hatchling",
+      "name": "Axolotl Hatchling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "reserved",
+      "parentId": "CH-07",
+      "planCode": "CH-07",
+      "purposePrefix": "hatchling-",
+      "referencePaths": [
+        "concept-art/companions/CH-07-axolotl-family.png"
+      ]
+    },
+    {
+      "id": "CH-32",
+      "name": "Axolotl Budling",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-07",
+      "displayName": "The Pond Blossom",
+      "referencePaths": [
+        "concept-art/companions/CH-32-axolotl-budling.png"
+      ],
+      "artisticScope": "direction approved; particular art unconfirmed"
+    },
+    {
+      "id": "CH-33",
+      "name": "Axolotl Bloom",
+      "category": "companion",
+      "kind": "stage",
+      "identityStatus": "legacy",
+      "parentId": "CH-07",
+      "displayName": "The Moonveil Dragon",
+      "referencePaths": [
+        "concept-art/companions/CH-33-axolotl-bloom.png"
+      ],
+      "artisticScope": "direction approved; particular art unconfirmed"
+    },
+    {
+      "id": "CH-13",
+      "name": "Egg and hatching",
+      "category": "companion",
+      "kind": "system",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png"
+      ]
+    },
+    {
+      "id": "CH-09",
+      "name": "Inherited traits",
+      "category": "companion",
+      "kind": "system",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/companions/CH-09-what-the-charts-change.png"
+      ]
+    },
+    {
+      "id": "CH-11",
+      "name": "Hair",
+      "category": "wardrobe",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-11-hair.png"
+      ]
+    },
+    {
+      "id": "CH-14",
+      "name": "Hair second sheet",
+      "category": "wardrobe",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-14-hair-second-sheet.png"
+      ]
+    },
+    {
+      "id": "CH-12",
+      "name": "Clothing and accessories",
+      "category": "wardrobe",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-12-clothing-and-accessories.png"
+      ]
+    },
+    {
+      "id": "CH-15",
+      "name": "Clothing second sheet",
+      "category": "wardrobe",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-15-clothing-second-sheet.png"
+      ]
+    },
+    {
+      "id": "CH-16",
+      "name": "Capes",
+      "category": "wardrobe",
+      "kind": "legacy-collection",
+      "identityStatus": "legacy",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-16-capes.png"
+      ]
+    },
+    {
+      "id": "DEC-001",
+      "name": "Planter",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-002",
+      "name": "Fairy lights",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-003",
+      "name": "Lantern string",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-004",
+      "name": "Ribbon",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-005",
+      "name": "Bunting",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-006",
+      "name": "Candle",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-007",
+      "name": "Garland",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-008",
+      "name": "Warm-window treatment",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-009",
+      "name": "Table/path accents",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-010",
+      "name": "Holiday tree",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved",
+      "note": "Conditional identity; reuse existing tree + overlay instead of a separate model where applicable."
+    },
+    {
+      "id": "DEC-011",
+      "name": "Wreath",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "DEC-012",
+      "name": "Festive-window treatment",
+      "category": "decor",
+      "kind": "type",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "LGT-001",
+      "name": "Day-phase study",
+      "category": "lighting",
+      "kind": "system",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "LGT-002",
+      "name": "Atmosphere / Astral Horizon",
+      "category": "lighting",
+      "kind": "system",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-001",
+      "name": "Rain",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-002",
+      "name": "Snow",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-003",
+      "name": "Leaves",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-004",
+      "name": "Petals",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-005",
+      "name": "Firefly effect",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved",
+      "relatedIds": [
+        "WLD-004"
+      ]
+    },
+    {
+      "id": "FX-006",
+      "name": "Pond ripples",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-007",
+      "name": "Chimney smoke",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "FX-008",
+      "name": "Celestial particles",
+      "category": "effect",
+      "kind": "effect",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "SKY-001",
+      "name": "Natural sky",
+      "category": "cosmos",
+      "kind": "system",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "SKY-002",
+      "name": "Personalized Little Universe",
+      "category": "cosmos",
+      "kind": "system",
+      "identityStatus": "reserved"
+    }
+  ],
+  "collections": [
+    {
+      "id": "COL-TREES-GROUND",
+      "name": "Trees & Ground Cover",
+      "category": "tree",
+      "members": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "planCode": "COL-001",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ],
+      "additionalCategories": [
+        "ground"
+      ]
+    },
+    {
+      "id": "COL-BOT-01",
+      "name": "Garden plants",
+      "category": "botanical",
+      "members": [
+        "BOT-001",
+        "BOT-002",
+        "BOT-003"
+      ],
+      "planCode": "COL-002"
+    },
+    {
+      "id": "COL-BOT-02",
+      "name": "Woodland plants",
+      "category": "botanical",
+      "members": [
+        "BOT-004",
+        "BOT-005",
+        "BOT-006"
+      ],
+      "planCode": "COL-003"
+    },
+    {
+      "id": "COL-BOT-03",
+      "name": "Aquatic plants",
+      "category": "botanical",
+      "members": [
+        "G04",
+        "BOT-007",
+        "BOT-008"
+      ],
+      "planCode": "COL-004"
+    },
+    {
+      "id": "COL-NAT-01",
+      "name": "Stones",
+      "category": "natural",
+      "members": [
+        "NAT-001",
+        "NAT-002"
+      ],
+      "planCode": "COL-005"
+    },
+    {
+      "id": "COL-NAT-02",
+      "name": "Woodland debris",
+      "category": "natural",
+      "members": [
+        "NAT-003",
+        "NAT-004",
+        "NAT-005"
+      ],
+      "planCode": "COL-006"
+    },
+    {
+      "id": "COL-NAT-03",
+      "name": "Forest floor",
+      "category": "natural",
+      "members": [
+        "NAT-006",
+        "NAT-007"
+      ],
+      "planCode": "COL-007"
+    },
+    {
+      "id": "COL-MAT-01",
+      "name": "Soft textiles",
+      "category": "material",
+      "members": [
+        "MAT-001",
+        "MAT-002",
+        "MAT-003",
+        "MAT-004",
+        "MAT-005",
+        "MAT-006"
+      ],
+      "planCode": "COL-008"
+    },
+    {
+      "id": "COL-MAT-02",
+      "name": "Hard materials",
+      "category": "material",
+      "members": [
+        "MAT-007",
+        "MAT-008",
+        "MAT-009",
+        "MAT-010",
+        "MAT-011"
+      ],
+      "planCode": "COL-009"
+    },
+    {
+      "id": "COL-MAT-03",
+      "name": "Exterior surfaces",
+      "category": "material",
+      "members": [
+        "MAT-012",
+        "MAT-013",
+        "MAT-014"
+      ],
+      "planCode": "COL-010"
+    },
+    {
+      "id": "COL-TER-01",
+      "name": "Path kit",
+      "category": "terrain",
+      "members": [
+        "TER-001",
+        "TER-002",
+        "TER-003",
+        "TER-004"
+      ],
+      "planCode": "COL-011"
+    },
+    {
+      "id": "COL-TER-02",
+      "name": "Bank and snow transitions",
+      "category": "terrain",
+      "members": [
+        "TER-005",
+        "TER-006"
+      ],
+      "planCode": "COL-012"
+    },
+    {
+      "id": "COL-ARC-01",
+      "name": "Building kit",
+      "category": "architecture",
+      "members": [
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006",
+        "ARC-007",
+        "ARC-008",
+        "ARC-009",
+        "ARC-010",
+        "ARC-011"
+      ],
+      "planCode": "COL-013"
+    },
+    {
+      "id": "COL-FUR-01",
+      "name": "Bedroom & comfort",
+      "category": "furniture",
+      "members": [
+        "FUR-001",
+        "FUR-002",
+        "FUR-003",
+        "FUR-004"
+      ],
+      "planCode": "COL-014"
+    },
+    {
+      "id": "COL-FUR-02",
+      "name": "Living & storage",
+      "category": "furniture",
+      "members": [
+        "FUR-005",
+        "FUR-006",
+        "FUR-007",
+        "FUR-008"
+      ],
+      "planCode": "COL-015"
+    },
+    {
+      "id": "COL-FUR-03",
+      "name": "Kitchen",
+      "category": "furniture",
+      "members": [
+        "FUR-009",
+        "FUR-010",
+        "FUR-011"
+      ],
+      "planCode": "COL-016"
+    },
+    {
+      "id": "COL-PRP-01",
+      "name": "Garden & utility",
+      "category": "prop",
+      "members": [
+        "PRP-001",
+        "PRP-002",
+        "PRP-003",
+        "PRP-004"
+      ],
+      "planCode": "COL-017"
+    },
+    {
+      "id": "COL-PRP-02",
+      "name": "Household",
+      "category": "prop",
+      "members": [
+        "PRP-005",
+        "PRP-006",
+        "PRP-007"
+      ],
+      "planCode": "COL-018"
+    },
+    {
+      "id": "COL-PRP-03",
+      "name": "Practical lights",
+      "category": "prop",
+      "members": [
+        "PRP-008",
+        "PRP-009"
+      ],
+      "planCode": "COL-019"
+    },
+    {
+      "id": "COL-FOD-01",
+      "name": "Ingredients",
+      "category": "food",
+      "members": [
+        "FOD-001",
+        "FOD-002"
+      ],
+      "planCode": "COL-020"
+    },
+    {
+      "id": "COL-FOD-02",
+      "name": "Bakery & drinks",
+      "category": "food",
+      "members": [
+        "FOD-003",
+        "FOD-004",
+        "FOD-005"
+      ],
+      "planCode": "COL-021"
+    },
+    {
+      "id": "COL-FOD-03",
+      "name": "Gifts & discoveries",
+      "category": "food",
+      "members": [
+        "FOD-006",
+        "FOD-007"
+      ],
+      "planCode": "COL-022"
+    },
+    {
+      "id": "COL-WLD-01",
+      "name": "Wildlife overview",
+      "category": "wildlife",
+      "members": [
+        "WLD-001",
+        "WLD-002",
+        "WLD-003",
+        "WLD-004",
+        "WLD-005",
+        "WLD-006"
+      ],
+      "planCode": "COL-023"
+    },
+    {
+      "id": "COL-RES-01",
+      "name": "Resident lineup",
+      "category": "people",
+      "members": [
+        "CH-10",
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-17",
+        "CH-18",
+        "CH-19",
+        "CH-20",
+        "CH-21",
+        "CH-22",
+        "CH-23",
+        "CH-24",
+        "CH-25",
+        "CH-26",
+        "CH-27"
+      ],
+      "planCode": "COL-024",
+      "requirement": "optional"
+    },
+    {
+      "id": "COL-WAR-01",
+      "name": "Seasonal looks",
+      "category": "wardrobe",
+      "members": [],
+      "planCode": "COL-025",
+      "note": "Actual outfit and accessory identities TBD; allocate WAR-nnn when defined."
+    },
+    {
+      "id": "COL-DEC-01",
+      "name": "Four-season dressing",
+      "category": "decor",
+      "members": [
+        "DEC-001",
+        "NAT-007",
+        "TER-006",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "planCode": "COL-026"
+    },
+    {
+      "id": "COL-DEC-02",
+      "name": "Cozy decor",
+      "category": "decor",
+      "members": [
+        "DEC-002",
+        "DEC-003",
+        "DEC-004",
+        "DEC-005",
+        "DEC-006",
+        "DEC-007",
+        "DEC-008",
+        "DEC-009"
+      ],
+      "planCode": "COL-027"
+    },
+    {
+      "id": "COL-DEC-03",
+      "name": "Holiday kit",
+      "category": "decor",
+      "members": [
+        "DEC-010",
+        "DEC-011",
+        "DEC-012",
+        "DEC-002",
+        "DEC-003",
+        "DEC-007",
+        "PRP-007",
+        "FOD-006"
+      ],
+      "planCode": "COL-028"
+    },
+    {
+      "id": "COL-FX-01",
+      "name": "Weather",
+      "category": "effect",
+      "members": [
+        "FX-001",
+        "FX-002",
+        "FX-003",
+        "FX-004"
+      ],
+      "planCode": "COL-029"
+    },
+    {
+      "id": "COL-FX-02",
+      "name": "Living atmosphere",
+      "category": "effect",
+      "members": [
+        "FX-005",
+        "FX-006",
+        "FX-007"
+      ],
+      "planCode": "COL-030"
+    }
+  ],
+  "sheetAssignments": [
+    {
+      "id": "COL-001-overview",
+      "code": "COL-001",
+      "purpose": "overview",
+      "category": "tree",
+      "subjects": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "collectionId": "COL-TREES-GROUND",
+      "referencePaths": [
+        "concept-art/environment/trees-and-ground-cover.png"
+      ]
+    },
+    {
+      "id": "T01-species-turnaround",
+      "code": "T01",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T01"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/environment/T01-cloudblossom-tree.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/T01-species-turnaround-r01.md"
+      ],
+      "note": "Existing reference/pilot only; founder clarified it is not definitive accepted production art. Fresh r01 plan approval separate."
+    },
+    {
+      "id": "T02-species-turnaround",
+      "code": "T02",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T02"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "needs-correction",
+      "referencePaths": [
+        "concept-art/environment/T02-species-turnaround-r01.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/T02-species-turnaround-r01.md"
+      ],
+      "note": "Plan approved; output review needs correction; founder artistic verdict pending."
+    },
+    {
+      "id": "T03-species-turnaround",
+      "code": "T03",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Verify external holdings before planning."
+    },
+    {
+      "id": "T04-species-turnaround",
+      "code": "T04",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T04"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Verify external holdings before planning."
+    },
+    {
+      "id": "T05-species-turnaround",
+      "code": "T05",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T05"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Verify external holdings before planning."
+    },
+    {
+      "id": "T06-species-turnaround",
+      "code": "T06",
+      "purpose": "species-turnaround",
+      "category": "tree",
+      "subjects": [
+        "T06"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Verify external holdings before planning."
+    },
+    {
+      "id": "G01-patch-study",
+      "code": "G01",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G01"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "G02-patch-study",
+      "code": "G02",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G02"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "G03-patch-study",
+      "code": "G03",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "G04-patch-study",
+      "code": "G04",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G04"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "G05-patch-study",
+      "code": "G05",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G05"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "G06-patch-study",
+      "code": "G06",
+      "purpose": "patch-study",
+      "category": "ground",
+      "subjects": [
+        "G06"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "COL-002-overview",
+      "code": "COL-002",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "BOT-001",
+        "BOT-002",
+        "BOT-003"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-BOT-01"
+    },
+    {
+      "id": "COL-003-overview",
+      "code": "COL-003",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "BOT-004",
+        "BOT-005",
+        "BOT-006"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-BOT-02"
+    },
+    {
+      "id": "COL-004-overview",
+      "code": "COL-004",
+      "purpose": "overview",
+      "category": "botanical",
+      "subjects": [
+        "G04",
+        "BOT-007",
+        "BOT-008"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-BOT-03"
+    },
+    {
+      "id": "COL-005-overview",
+      "code": "COL-005",
+      "purpose": "overview",
+      "category": "natural",
+      "subjects": [
+        "NAT-001",
+        "NAT-002"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-NAT-01"
+    },
+    {
+      "id": "COL-006-overview",
+      "code": "COL-006",
+      "purpose": "overview",
+      "category": "natural",
+      "subjects": [
+        "NAT-003",
+        "NAT-004",
+        "NAT-005"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-NAT-02"
+    },
+    {
+      "id": "COL-007-overview",
+      "code": "COL-007",
+      "purpose": "overview",
+      "category": "natural",
+      "subjects": [
+        "NAT-006",
+        "NAT-007"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-NAT-03"
+    },
+    {
+      "id": "COL-008-overview",
+      "code": "COL-008",
+      "purpose": "overview",
+      "category": "material",
+      "subjects": [
+        "MAT-001",
+        "MAT-002",
+        "MAT-003",
+        "MAT-004",
+        "MAT-005",
+        "MAT-006"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-MAT-01"
+    },
+    {
+      "id": "COL-009-overview",
+      "code": "COL-009",
+      "purpose": "overview",
+      "category": "material",
+      "subjects": [
+        "MAT-007",
+        "MAT-008",
+        "MAT-009",
+        "MAT-010",
+        "MAT-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-MAT-02"
+    },
+    {
+      "id": "COL-010-overview",
+      "code": "COL-010",
+      "purpose": "overview",
+      "category": "material",
+      "subjects": [
+        "MAT-012",
+        "MAT-013",
+        "MAT-014"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-MAT-03"
+    },
+    {
+      "id": "COL-011-overview",
+      "code": "COL-011",
+      "purpose": "overview",
+      "category": "terrain",
+      "subjects": [
+        "TER-001",
+        "TER-002",
+        "TER-003",
+        "TER-004"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-TER-01"
+    },
+    {
+      "id": "COL-012-overview",
+      "code": "COL-012",
+      "purpose": "overview",
+      "category": "terrain",
+      "subjects": [
+        "TER-005",
+        "TER-006"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-TER-02"
+    },
+    {
+      "id": "ARC-001-exterior",
+      "code": "ARC-001",
+      "purpose": "exterior",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "ARC-001-interior",
+      "code": "ARC-001",
+      "purpose": "interior",
+      "category": "architecture",
+      "subjects": [
+        "ARC-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "COL-013-overview",
+      "code": "COL-013",
+      "purpose": "overview",
+      "category": "architecture",
+      "subjects": [
+        "ARC-002",
+        "ARC-003",
+        "ARC-004",
+        "ARC-005",
+        "ARC-006",
+        "ARC-007",
+        "ARC-008",
+        "ARC-009",
+        "ARC-010",
+        "ARC-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-ARC-01"
+    },
+    {
+      "id": "LM-01-supplement",
+      "code": "LM-01",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-01"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-01-moon-garden.png"
+      ]
+    },
+    {
+      "id": "LM-02-supplement",
+      "code": "LM-02",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-02"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-02-lanternwood.png"
+      ]
+    },
+    {
+      "id": "LM-03-supplement",
+      "code": "LM-03",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-03"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+      ]
+    },
+    {
+      "id": "LM-06-supplement",
+      "code": "LM-06",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-06"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-06-little-bakery.png"
+      ]
+    },
+    {
+      "id": "LM-07-supplement",
+      "code": "LM-07",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-07"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-07-grove-and-hollow.png"
+      ]
+    },
+    {
+      "id": "LM-08-supplement",
+      "code": "LM-08",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-08"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+      ]
+    },
+    {
+      "id": "LM-10-supplement",
+      "code": "LM-10",
+      "purpose": "supplement",
+      "category": "architecture",
+      "subjects": [
+        "LM-10"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "referencePaths": [
+        "concept-art/places/LM-10-quiet-places.png"
+      ]
+    },
+    {
+      "id": "COL-014-overview",
+      "code": "COL-014",
+      "purpose": "overview",
+      "category": "furniture",
+      "subjects": [
+        "FUR-001",
+        "FUR-002",
+        "FUR-003",
+        "FUR-004"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FUR-01"
+    },
+    {
+      "id": "COL-015-overview",
+      "code": "COL-015",
+      "purpose": "overview",
+      "category": "furniture",
+      "subjects": [
+        "FUR-005",
+        "FUR-006",
+        "FUR-007",
+        "FUR-008"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FUR-02"
+    },
+    {
+      "id": "COL-016-overview",
+      "code": "COL-016",
+      "purpose": "overview",
+      "category": "furniture",
+      "subjects": [
+        "FUR-009",
+        "FUR-010",
+        "FUR-011"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FUR-03"
+    },
+    {
+      "id": "COL-017-overview",
+      "code": "COL-017",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-001",
+        "PRP-002",
+        "PRP-003",
+        "PRP-004"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-PRP-01"
+    },
+    {
+      "id": "COL-018-overview",
+      "code": "COL-018",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-005",
+        "PRP-006",
+        "PRP-007"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-PRP-02"
+    },
+    {
+      "id": "COL-019-overview",
+      "code": "COL-019",
+      "purpose": "overview",
+      "category": "prop",
+      "subjects": [
+        "PRP-008",
+        "PRP-009"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-PRP-03"
+    },
+    {
+      "id": "PRP-008-light-and-mount",
+      "code": "PRP-008",
+      "purpose": "light-and-mount",
+      "category": "prop",
+      "subjects": [
+        "PRP-008"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "PRP-009-light-and-mount",
+      "code": "PRP-009",
+      "purpose": "light-and-mount",
+      "category": "prop",
+      "subjects": [
+        "PRP-009"
+      ],
+      "approach": "focus",
+      "requirement": "conditional",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Allocate distinct model IDs when designs and mounts are defined."
+    },
+    {
+      "id": "COL-020-overview",
+      "code": "COL-020",
+      "purpose": "overview",
+      "category": "food",
+      "subjects": [
+        "FOD-001",
+        "FOD-002"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FOD-01"
+    },
+    {
+      "id": "COL-021-overview",
+      "code": "COL-021",
+      "purpose": "overview",
+      "category": "food",
+      "subjects": [
+        "FOD-003",
+        "FOD-004",
+        "FOD-005"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FOD-02"
+    },
+    {
+      "id": "COL-022-overview",
+      "code": "COL-022",
+      "purpose": "overview",
+      "category": "food",
+      "subjects": [
+        "FOD-006",
+        "FOD-007"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FOD-03"
+    },
+    {
+      "id": "COL-023-overview",
+      "code": "COL-023",
+      "purpose": "overview",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-001",
+        "WLD-002",
+        "WLD-003",
+        "WLD-004",
+        "WLD-005",
+        "WLD-006"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-WLD-01"
+    },
+    {
+      "id": "WLD-001-anatomy-motion",
+      "code": "WLD-001",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-001"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "WLD-002-anatomy-motion",
+      "code": "WLD-002",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-002"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "WLD-003-anatomy-motion",
+      "code": "WLD-003",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-003"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "WLD-004-anatomy-motion",
+      "code": "WLD-004",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-004"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "WLD-005-anatomy-motion",
+      "code": "WLD-005",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-005"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "WLD-006-anatomy-motion",
+      "code": "WLD-006",
+      "purpose": "anatomy-motion",
+      "category": "wildlife",
+      "subjects": [
+        "WLD-006"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-10-identity-turnaround",
+      "code": "CH-10",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-10"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png"
+      ]
+    },
+    {
+      "id": "CH-10-expressions",
+      "code": "CH-10",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-10"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-01-identity-turnaround",
+      "code": "CH-01",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-01"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-01-the-angler.png"
+      ]
+    },
+    {
+      "id": "CH-01-expressions",
+      "code": "CH-01",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-01"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-02-identity-turnaround",
+      "code": "CH-02",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-02"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-02-mrs-birdsong.png"
+      ]
+    },
+    {
+      "id": "CH-02-expressions",
+      "code": "CH-02",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-02"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-03-identity-turnaround",
+      "code": "CH-03",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-03-button.png"
+      ]
+    },
+    {
+      "id": "CH-03-expressions",
+      "code": "CH-03",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-03"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-17-identity-turnaround",
+      "code": "CH-17",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-17"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-17-the-gardener.png"
+      ]
+    },
+    {
+      "id": "CH-17-expressions",
+      "code": "CH-17",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-17"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-18-identity-turnaround",
+      "code": "CH-18",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-18"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-18-the-cartographer.png"
+      ]
+    },
+    {
+      "id": "CH-18-expressions",
+      "code": "CH-18",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-18"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-19-identity-turnaround",
+      "code": "CH-19",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-19"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-19-the-mothkeeper.png"
+      ]
+    },
+    {
+      "id": "CH-19-expressions",
+      "code": "CH-19",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-19"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-20-identity-turnaround",
+      "code": "CH-20",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-20"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-20-juniper.png"
+      ]
+    },
+    {
+      "id": "CH-20-expressions",
+      "code": "CH-20",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-20"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-21-identity-turnaround",
+      "code": "CH-21",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-21"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-21-bramble.png"
+      ]
+    },
+    {
+      "id": "CH-21-expressions",
+      "code": "CH-21",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-21"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-22-identity-turnaround",
+      "code": "CH-22",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-22"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-22-mallow.png"
+      ]
+    },
+    {
+      "id": "CH-22-expressions",
+      "code": "CH-22",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-22"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-23-identity-turnaround",
+      "code": "CH-23",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-23"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-23-clover.png"
+      ]
+    },
+    {
+      "id": "CH-23-expressions",
+      "code": "CH-23",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-23"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-24-identity-turnaround",
+      "code": "CH-24",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-24"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-24-peregrine.png"
+      ]
+    },
+    {
+      "id": "CH-24-expressions",
+      "code": "CH-24",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-24"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-25-identity-turnaround",
+      "code": "CH-25",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-25"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-25-fern.png"
+      ]
+    },
+    {
+      "id": "CH-25-expressions",
+      "code": "CH-25",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-25"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-26-identity-turnaround",
+      "code": "CH-26",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-26"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-26-nettle.png"
+      ]
+    },
+    {
+      "id": "CH-26-expressions",
+      "code": "CH-26",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-26"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-27-identity-turnaround",
+      "code": "CH-27",
+      "purpose": "identity-turnaround",
+      "category": "people",
+      "subjects": [
+        "CH-27"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/characters/CH-27-wisp.png"
+      ]
+    },
+    {
+      "id": "CH-27-expressions",
+      "code": "CH-27",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-27"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "COL-024-overview",
+      "code": "COL-024",
+      "purpose": "overview",
+      "category": "people",
+      "subjects": [
+        "CH-10",
+        "CH-01",
+        "CH-02",
+        "CH-03",
+        "CH-17",
+        "CH-18",
+        "CH-19",
+        "CH-20",
+        "CH-21",
+        "CH-22",
+        "CH-23",
+        "CH-24",
+        "CH-25",
+        "CH-26",
+        "CH-27"
+      ],
+      "approach": "group",
+      "requirement": "optional",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-RES-01"
+    },
+    {
+      "id": "CH-04-growth-lineup",
+      "code": "CH-04",
+      "purpose": "growth-lineup",
+      "category": "companion",
+      "subjects": [
+        "CH-04:Hatchling",
+        "CH-34",
+        "CH-35"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-04-fox-family.png"
+      ]
+    },
+    {
+      "id": "CH-04-hatchling-turnaround",
+      "code": "CH-04",
+      "purpose": "hatchling-turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-04:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-04-fox-family.png"
+      ]
+    },
+    {
+      "id": "CH-04-hatchling-expressions",
+      "code": "CH-04",
+      "purpose": "hatchling-expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-04:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-34-turnaround",
+      "code": "CH-34",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-34"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-34-fox-budling.png"
+      ]
+    },
+    {
+      "id": "CH-34-expressions",
+      "code": "CH-34",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-34"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-35-turnaround",
+      "code": "CH-35",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-35"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-35-fox-bloom.png"
+      ]
+    },
+    {
+      "id": "CH-35-expressions",
+      "code": "CH-35",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-35"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-05-growth-lineup",
+      "code": "CH-05",
+      "purpose": "growth-lineup",
+      "category": "companion",
+      "subjects": [
+        "CH-05:Hatchling",
+        "CH-30",
+        "CH-31"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-05-bear-family.png"
+      ]
+    },
+    {
+      "id": "CH-05-hatchling-turnaround",
+      "code": "CH-05",
+      "purpose": "hatchling-turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-05:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-05-bear-family.png"
+      ]
+    },
+    {
+      "id": "CH-05-hatchling-expressions",
+      "code": "CH-05",
+      "purpose": "hatchling-expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-05:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-30-turnaround",
+      "code": "CH-30",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-30"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-30-bear-budling.png"
+      ]
+    },
+    {
+      "id": "CH-30-expressions",
+      "code": "CH-30",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-30"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-31-turnaround",
+      "code": "CH-31",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-31"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-31-bear-bloom.png"
+      ]
+    },
+    {
+      "id": "CH-31-expressions",
+      "code": "CH-31",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-31"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-06-growth-lineup",
+      "code": "CH-06",
+      "purpose": "growth-lineup",
+      "category": "companion",
+      "subjects": [
+        "CH-06:Hatchling",
+        "CH-28",
+        "CH-29"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-06-bunny-family.png"
+      ]
+    },
+    {
+      "id": "CH-06-hatchling-turnaround",
+      "code": "CH-06",
+      "purpose": "hatchling-turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-06:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-06-bunny-family.png"
+      ]
+    },
+    {
+      "id": "CH-06-hatchling-expressions",
+      "code": "CH-06",
+      "purpose": "hatchling-expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-06:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-28-turnaround",
+      "code": "CH-28",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-28"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-28-bunny-budling.png"
+      ]
+    },
+    {
+      "id": "CH-28-expressions",
+      "code": "CH-28",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-28"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-29-turnaround",
+      "code": "CH-29",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-29"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-29-bunny-bloom.png"
+      ]
+    },
+    {
+      "id": "CH-29-expressions",
+      "code": "CH-29",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-29"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-07-growth-lineup",
+      "code": "CH-07",
+      "purpose": "growth-lineup",
+      "category": "companion",
+      "subjects": [
+        "CH-07:Hatchling",
+        "CH-32",
+        "CH-33"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-07-axolotl-family.png"
+      ]
+    },
+    {
+      "id": "CH-07-hatchling-turnaround",
+      "code": "CH-07",
+      "purpose": "hatchling-turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-07:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-07-axolotl-family.png"
+      ]
+    },
+    {
+      "id": "CH-07-hatchling-expressions",
+      "code": "CH-07",
+      "purpose": "hatchling-expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-07:Hatchling"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-32-turnaround",
+      "code": "CH-32",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-32"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-32-axolotl-budling.png"
+      ]
+    },
+    {
+      "id": "CH-32-expressions",
+      "code": "CH-32",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-32"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-33-turnaround",
+      "code": "CH-33",
+      "purpose": "turnaround",
+      "category": "companion",
+      "subjects": [
+        "CH-33"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-33-axolotl-bloom.png"
+      ]
+    },
+    {
+      "id": "CH-33-expressions",
+      "code": "CH-33",
+      "purpose": "expressions",
+      "category": "expression",
+      "subjects": [
+        "CH-33"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "CH-13-hatching",
+      "code": "CH-13",
+      "purpose": "hatching",
+      "category": "companion",
+      "subjects": [
+        "CH-13"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png"
+      ]
+    },
+    {
+      "id": "CH-09-genetics",
+      "code": "CH-09",
+      "purpose": "genetics",
+      "category": "companion",
+      "subjects": [
+        "CH-09"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/companions/CH-09-what-the-charts-change.png"
+      ]
+    },
+    {
+      "id": "CH-11-collection",
+      "code": "CH-11",
+      "purpose": "collection",
+      "category": "wardrobe",
+      "subjects": [
+        "CH-11"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-11-hair.png"
+      ]
+    },
+    {
+      "id": "CH-14-collection",
+      "code": "CH-14",
+      "purpose": "collection",
+      "category": "wardrobe",
+      "subjects": [
+        "CH-14"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-14-hair-second-sheet.png"
+      ]
+    },
+    {
+      "id": "CH-12-collection",
+      "code": "CH-12",
+      "purpose": "collection",
+      "category": "wardrobe",
+      "subjects": [
+        "CH-12"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-12-clothing-and-accessories.png"
+      ]
+    },
+    {
+      "id": "CH-15-collection",
+      "code": "CH-15",
+      "purpose": "collection",
+      "category": "wardrobe",
+      "subjects": [
+        "CH-15"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-15-clothing-second-sheet.png"
+      ]
+    },
+    {
+      "id": "CH-16-collection",
+      "code": "CH-16",
+      "purpose": "collection",
+      "category": "wardrobe",
+      "subjects": [
+        "CH-16"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "reference-registered",
+      "referencePaths": [
+        "concept-art/wardrobe/CH-16-capes.png"
+      ]
+    },
+    {
+      "id": "COL-025-overview",
+      "code": "COL-025",
+      "purpose": "overview",
+      "category": "wardrobe",
+      "subjects": [],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-WAR-01"
+    },
+    {
+      "id": "COL-026-overview",
+      "code": "COL-026",
+      "purpose": "overview",
+      "category": "decor",
+      "subjects": [
+        "DEC-001",
+        "NAT-007",
+        "TER-006",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-DEC-01"
+    },
+    {
+      "id": "COL-027-overview",
+      "code": "COL-027",
+      "purpose": "overview",
+      "category": "decor",
+      "subjects": [
+        "DEC-002",
+        "DEC-003",
+        "DEC-004",
+        "DEC-005",
+        "DEC-006",
+        "DEC-007",
+        "DEC-008",
+        "DEC-009"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-DEC-02"
+    },
+    {
+      "id": "COL-028-overview",
+      "code": "COL-028",
+      "purpose": "overview",
+      "category": "decor",
+      "subjects": [
+        "DEC-010",
+        "DEC-011",
+        "DEC-012",
+        "DEC-002",
+        "DEC-003",
+        "DEC-007",
+        "PRP-007",
+        "FOD-006"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-DEC-03"
+    },
+    {
+      "id": "COL-028-overlay-comparison",
+      "code": "COL-028",
+      "purpose": "overlay-comparison",
+      "category": "decor",
+      "subjects": [
+        "DEC-001",
+        "DEC-002",
+        "DEC-003",
+        "DEC-004",
+        "DEC-005",
+        "DEC-006",
+        "DEC-007",
+        "DEC-008",
+        "DEC-009",
+        "DEC-010",
+        "DEC-011",
+        "DEC-012"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "note": "Season-only, cozy-only, festive-only, combined, lit/unlit; same camera."
+    },
+    {
+      "id": "LGT-001-phase-comparison",
+      "code": "LGT-001",
+      "purpose": "phase-comparison",
+      "category": "lighting",
+      "subjects": [
+        "LGT-001"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "LGT-002-atmosphere",
+      "code": "LGT-002",
+      "purpose": "atmosphere",
+      "category": "lighting",
+      "subjects": [
+        "LGT-002"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "COL-029-overview",
+      "code": "COL-029",
+      "purpose": "overview",
+      "category": "effect",
+      "subjects": [
+        "FX-001",
+        "FX-002",
+        "FX-003",
+        "FX-004"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FX-01"
+    },
+    {
+      "id": "COL-030-overview",
+      "code": "COL-030",
+      "purpose": "overview",
+      "category": "effect",
+      "subjects": [
+        "FX-005",
+        "FX-006",
+        "FX-007"
+      ],
+      "approach": "group",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "collectionId": "COL-FX-02"
+    },
+    {
+      "id": "FX-008-particle-study",
+      "code": "FX-008",
+      "purpose": "particle-study",
+      "category": "effect",
+      "subjects": [
+        "FX-008"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "SKY-001-sky-comparison",
+      "code": "SKY-001",
+      "purpose": "sky-comparison",
+      "category": "cosmos",
+      "subjects": [
+        "SKY-001"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    },
+    {
+      "id": "SKY-002-symbolic-gardens",
+      "code": "SKY-002",
+      "purpose": "symbolic-gardens",
+      "category": "cosmos",
+      "subjects": [
+        "SKY-002"
+      ],
+      "approach": "system",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified"
+    }
+  ],
+  "legacyReferences": [
+    {
+      "code": "LM-01",
+      "name": "Moon Garden",
+      "path": "concept-art/places/LM-01-moon-garden.png"
+    },
+    {
+      "code": "LM-01",
+      "name": "Moon Garden (earlier version)",
+      "path": "concept-art/places/LM-01-moon-garden-earlier-version.png"
+    },
+    {
+      "code": "LM-02",
+      "name": "Lanternwood",
+      "path": "concept-art/places/LM-02-lanternwood.png"
+    },
+    {
+      "code": "LM-03",
+      "name": "Paths, rests and waymarks",
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png"
+    },
+    {
+      "code": "LM-04",
+      "name": "Building kit",
+      "path": "concept-art/places/LM-04-building-kit.png"
+    },
+    {
+      "code": "LM-06",
+      "name": "Little Bakery",
+      "path": "concept-art/places/LM-06-little-bakery.png"
+    },
+    {
+      "code": "LM-07",
+      "name": "Grove and Hollow",
+      "path": "concept-art/places/LM-07-grove-and-hollow.png"
+    },
+    {
+      "code": "LM-08",
+      "name": "Wayside objects and small mysteries",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png"
+    },
+    {
+      "code": "LM-10",
+      "name": "Quiet places",
+      "path": "concept-art/places/LM-10-quiet-places.png"
+    },
+    {
+      "code": "CH-08",
+      "name": "Hatchling expressions",
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "note": "Overview reference; does not replace 27 focused expression studies."
+    },
+    {
+      "code": "CF-01",
+      "name": "Orchard approach",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png"
+    },
+    {
+      "code": "CF-03",
+      "name": "Cottage at twilight",
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png"
+    },
+    {
+      "code": "CF-04",
+      "name": "Little planet at night",
+      "path": "concept-art/scenes/CF-04-the-little-planet-at-night.png"
+    },
+    {
+      "code": "CF-05A",
+      "name": "Lantern dock",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png"
+    },
+    {
+      "code": "CF-06A",
+      "name": "Material language",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png"
+    },
+    {
+      "code": "CF-06B",
+      "name": "Four seasons",
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png"
+    }
+  ]
+}

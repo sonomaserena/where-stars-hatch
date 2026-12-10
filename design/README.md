@@ -6,6 +6,7 @@ The current creative and product design for Where Stars Hatch.
 - [Canonical visual specification](visual-spec.md): required seasonal, decorative, expressive, celestial and concept-production systems; [rollout](visual-rollout.md).
 - [Resident Character Bible](narrative/README.md): the three canonical volumes about the residents and their community.
 - [Commercial sustainability](commercial-sustainability.md): the monetization principles, player protections, planned premium offerings and business-model research plan.
+- [Master Asset Register](asset-register.md): stable asset identities, collection codes and concept sheet assignments; [machine-readable register](asset-register.json).
 - [Decision log](decisions.md): consequential design and product decisions with their reasons.
 
 Concept art lives in [concept-art](../concept-art/README.md) and is reference only. Technology research lives in [research](../research/README.md). Nothing in these documents authorises implementation on its own.
