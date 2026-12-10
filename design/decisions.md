@@ -56,7 +56,7 @@ None of this authorizes reusing the prototype's code or assets. It sets directio
 
 ## D-010 · Project files live in the repository
 
-**December 4, 2026. Founder direction.** The repository is private, and it is where the project's files belong. Meshy-derived meshes, Blender masters and game files are committed to it, starting with the doll in [assets/doll](../assets/doll/README.md). They had been kept out of Git and stored only in temporary session workspaces, which meant every new session either lost them or had to rebuild them. Files over GitHub's 100 MB limit will need their own plan when one appears. Masters are still never overwritten.
+**December 4, 2026. Founder direction.** The repository is where the project's files belong. Its current public custody authorization is recorded in [AGENTS.md](../AGENTS.md). Meshy-derived meshes, Blender masters and game files are committed to it, starting with the doll in [assets/doll](../assets/doll/README.md). They had been kept out of Git and stored only in temporary session workspaces, which meant every new session either lost them or had to rebuild them. Files over GitHub's 100 MB limit will need their own plan when one appears. Masters are still never overwritten.
 
 ## D-011 · PlayCanvas for the next prototype stage
 
@@ -118,3 +118,7 @@ The founder explicitly approved the full aquatic evolution direction on December
 ## D-022 · Canonical visual systems and production-aware concept engine
 
 **December 9, 2026. Founder approval and delegated staged implementation.** Adopt every requirement in [WSH Visual Specification v1](visual-spec.md): the production-aware concept sheet and image-generation contract, expanded concept categories, four-season environmental changes, year-round cozy decor, Christmas/winter holiday overlay, full player/resident and companion-stage expression sets, beautiful natural sky and stable synastry-inspired symbolic cosmos, shooting stars, comets and auroras. All are mandatory eventual deliverables; decorative display choices, rare event cadence and accessibility alternatives remain player-friendly. Preserve established gameplay, artistic identity, genetic traits, astronomical accuracy, privacy, approved assets and PlayCanvas. Implement in the recorded [six-stage sequence](visual-rollout.md) inside Where Stars Hatch only. Routine choices are delegated; spending, restricted transfers, public deployment and interference with active writers remain constrained. Canonization is not evidence of implemented runtime behavior.
+
+## Founder repository governance · December 10, 2026
+
+Adopt the [shared founder directive](../AGENTS.md#founder-repository-governance). The [branch reconciliation](../governance/branches.md) records dispositions. Historical D-numbers in the playable branch use the [playable-slice decision lineage](playable-slice-decisions.md). Preserve the original scope of each approval.

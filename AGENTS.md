@@ -2,6 +2,20 @@
 
 Start with [README.md](README.md) and the [research agenda](research/README.md). Follow the owner's current assignment and verified repository state. Where Stars Hatch is in development: the current stage is building the first playable slice of the game in PlayCanvas ([D-013](design/decisions.md)). Phases 1–3 (retrospective, industry research, feasibility) are closed.
 
+## Founder repository governance
+
+Effective December 10, 2026, until the founder explicitly amends or revokes it. This governs all development, research, design, asset work, documentation and maintenance by ChatGPT, Claude Chat, Claude Code, Codex, subagents, automation and future contributors.
+
+**Session startup.** Retrieve current remote `main:AGENTS.md` before substantive work, including in ordinary chat. Follow this file, applicable project instructions and the founder’s assignment. Read the [branch reconciliation](governance/branches.md) and check current heads and open assignments before editing. When repository access is unavailable, disclose the limitation and hand off the exact repository, paths, revision if known, outstanding changes and verification needed. Claim completion only for work actually verified.
+
+**Repository custody.** Public visibility is intentional for infrastructure, storage and resource limits. Store and develop founder-owned project code, art, design, research, editable masters, models, development assets and internal documentation here with the same authorization as when private. Visibility alone never justifies a refusal, delay, scope reduction, repeated warning, approval request, temporary-only storage or alternate repository. Use established secret stores for credentials, API keys and authentication tokens. Keep real player data out of Git. Respect actual third-party confidentiality, license terms and restricted transfers. Public repository custody grants no separate permission for deployment, commercial release or redistribution.
+
+**Integration and completion.** Fetch latest remote main, read instructions, reconcile concurrent work, make the authorized changes and run applicable validation. Direct commits to main are preferred for routine work. Commit and push or merge completed, validated work into main during the assignment. Verify the resulting SHA and files on remote main and report them with test scope and any limitations. A branch, patch or local commit alone cannot close an integrated deliverable.
+
+Use a temporary branch only for an actual platform constraint, concurrent writer isolation, disruptive experiment or pre-integration validation. Its originating contributor owns the full lifecycle: record its purpose and owner at handoff, integrate validated work, verify on remote main, and clean it up when safe and authorized. Seek explicit authorization for destructive cleanup when needed. Never force-push over other work, bypass checks, merge unknown changes or transfer branch tracking to the founder. When blocked, preserve the branch and record its name, SHA, blocker, responsible contributor and precise resolution in the reconciliation record. Keep active authoring and historical evidence intact.
+
+Run the [read-only completion check](governance/branches.md) after fetching all remote heads. Chat environments using a connector perform equivalent head, ancestry and file checks. Refresh the reconciliation record when a branch is created, changes disposition or closes. Automation and subagents inherit this same contract.
+
 ## Working principles
 
 - Prioritize emotional attachment, compelling gameplay and artistic quality, in that order.
@@ -41,7 +55,7 @@ The current game design lives in [design/](design/README.md).
 ### Handoffs and interruptions
 
 - On completion, transfer or interruption of substantive work, record the branch and commit, completed and remaining work, decisions, evidence, known defects, source revisions and artifact checksums where applicable, remaining measurable resource allowances, authorization boundaries and exact continuation instructions.
-- Commit project masters and working files, including Meshy-derived meshes, blends and GLBs, to this private repository so every session can reach them (D-010). Files over 100 MB need a separate plan. Record dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
+- Commit project masters and working files, including Meshy-derived meshes, blends and GLBs, to this repository so every session can reach them (D-010). Files over 100 MB need a separate plan. Record dependencies and accessibility qualifications. Verify source integrity and destination access before resuming dependent work. Do not assume a previous session's private filesystem remains accessible or is a durable sole copy. Record independent retention and recovery as outstanding until verified. Do not transfer restricted material outside authorized custody.
 - Keep shared guidance in this file and substantive project state in the repository, including character masters and game files. Preserve existing evidence and masters.
 
 ### Hybrid asset production

@@ -1,0 +1,101 @@
+// Builds the game two ways (D-034). By default, into ONE self-contained page, dist/index.html, for the private
+// test page: on iPhone the private host cannot serve a page's separate files, so the game code and the doll
+// travel inside it. With --host, into dist-host/ for the private Cloudflare deployment: the same page, with the
+// code and each packed asset as its own file (named by its content, so a new build never serves a stale one),
+// and no page-size ceiling.
+// The doll comes from assets/doll and must match its recorded SHA-256. Code and doll are gzip-compressed
+// and base85-encoded (an alphabet with no '<', so the text can never close its script element); the
+// doll's bytes are split into byte planes before gzip, which compresses its geometry better.
+import { build } from 'esbuild';
+import { createHash } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-slim-half-light.glb', sha: 'f5411ee191bc6116589cf7b2eac1c015d2c85fb57e4c94e2b8b8f88effac6af2' };
+// the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
+// the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
+const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
+// the four sculpted hatchling families (D-016, D-024), each checked against its recorded SHA-256
+const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
+  bunny: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
+  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
+// the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
+const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
+  fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
+const LIMIT = 16 * 1024 * 1024; // the private test page's limit
+const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
+const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
+const sha256 = b => createHash('sha256').update(b).digest('hex');
+export const B85 = [...Array(94)].map((_, i) => String.fromCharCode(33 + i)).filter(c => !'<>&"\'`\\'.includes(c)).slice(0, 85).join('');
+function b85(bytes) {
+  const n = Math.ceil(bytes.length / 4), padded = Buffer.alloc(n * 4); bytes.copy(padded);
+  const out = Buffer.alloc(n * 5);
+  for (let i = 0; i < n; i++) { let v = padded.readUInt32BE(i * 4); for (let k = 4; k >= 0; k--) { out[i * 5 + k] = B85.charCodeAt(v % 85); v = Math.floor(v / 85); } }
+  return out.toString('latin1');
+}
+const pack = bytes => { const z = gzipSync(bytes, { level: 9 }); return { text: b85(z), length: z.length }; };
+function shuffle(bytes) {
+  const m = Math.floor(bytes.length / 4), out = Buffer.alloc(bytes.length);
+  for (let i = 0; i < m; i++) for (let k = 0; k < 4; k++) out[k * m + i] = bytes[i * 4 + k];
+  bytes.copy(out, m * 4, m * 4);
+  return out;
+}
+const walkFiles = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walkFiles(p) : [p]; });
+
+// the build ID covers every source file, so a changed byte means a new ID
+const sources = ['package.json', 'package-lock.json', 'build.mjs', 'index.html', ...walkFiles('src').sort(), '../assets/places/places.json'];
+const digest = createHash('sha256');
+for (const f of sources) digest.update(f + '\0').update(readFileSync(f));
+const id = 'game-' + digest.digest('hex').slice(0, 10);
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT + '/a', { recursive: true });
+const manifest = { assets: {} };
+const blocks = [];
+const end = id => `<i id="${id}-end" hidden></i>`;
+const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
+  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude') } });
+const codeBytes = Buffer.from(r.outputFiles[0].contents);
+// each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
+function asset(key, bytes, meta, shuffled) {
+  const z = gzipSync(shuffled ? shuffle(bytes) : bytes, { level: 9 });
+  if (HOSTED) {
+    if (z.length > FILE_LIMIT) throw new Error(key + ' is over the 25 MiB file limit: ' + z.length);
+    const url = 'a/' + key + '.' + sha256(z).slice(0, 12) + '.gz.bin';
+    writeFileSync(OUT + '/' + url, z);
+    manifest.assets[key] = { url, gz: z.length, shuffled: shuffled ? 1 : 0, ...meta };
+    return;
+  }
+  const attrs = Object.entries(meta).map(([k, v]) => ` data-${k}="${v}"`).join('');
+  blocks.push(`<script type="text/plain" id="${key}"${attrs}${shuffled ? ' data-shuffled="1"' : ''} data-gz="${z.length}">${b85(z)}</script>` + end(key));
+}
+let codeBlock;
+if (HOSTED) {
+  manifest.code = 'game.' + sha256(codeBytes).slice(0, 12) + '.js';
+  writeFileSync(OUT + '/' + manifest.code, codeBytes);
+} else {
+  const code = pack(codeBytes);
+  codeBlock = `<script type="text/plain" id="code-game" data-gz="${code.length}">${code.text}</script>` + end('code-game');
+}
+const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
+if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
+asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, true);
+for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
+  const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
+  if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
+  asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
+}
+for (const [family, sha] of Object.entries(BUDLINGS.files)) {
+  const file = 'budling-' + family + '.glb', bytes = readFileSync(BUDLINGS.dir + file), got = sha256(bytes);
+  if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
+  asset('budling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
+}
+const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
+if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
+asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
+if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.stringify(manifest)}</script>`;
+const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
+if (!HOSTED && Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));
+writeFileSync(OUT + '/index.html', page);
+console.log(id, HOSTED ? 'hosted' : 'single page', 'doll ' + sum.slice(0, 12), 'code ' + codeBytes.length + ' bytes', 'index.html ' + Buffer.byteLength(page) + ' bytes');

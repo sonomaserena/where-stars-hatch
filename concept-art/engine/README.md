@@ -1,6 +1,6 @@
 # Celestial Folkcraft Concept Engine
 
-Retrieve this contract, the [coverage and panel templates](coverage.json), the [inventory](../README.md), the current [visual spec](../../design/visual-spec.md) and the exact approved identity reference before each new sheet. The category index tracks required coverage; its reference codes point to starting material, not finished category sheets. The original manifest remains the intake record. Add an actual delivered sheet to the inventory with its path, revision, checksum, source, review scope and superseded revision where applicable. Track art held elsewhere by custody and verification status without copying it to a public destination.
+Retrieve this contract, the [coverage and panel templates](coverage.json), the [inventory](../README.md), the current [visual spec](../../design/visual-spec.md) and the exact approved identity reference before each new sheet. The category index tracks required coverage; its reference codes point to starting material, not finished category sheets. The original manifest remains the intake record. Add an actual delivered sheet to the inventory with its path, revision, checksum, source, review scope and superseded revision where applicable. Track art held elsewhere by custody and verification status and register founder-owned material in this repository under the shared custody policy.
 
 ## Build and use a brief
 

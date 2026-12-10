@@ -1,0 +1,63 @@
+{
+ "source": "concept-art/companions/CH-34-fox-budling.png",
+ "source_sha256": "2e75d3eb2bc7718e0be60d8bfb8ae76b20038885f628bfb7281a1bd374310987",
+ "edits": "cropped to one view; a 16 px border band (and the top 14 px) filled with the sheet parchment colour to remove neighbouring ornaments and the stage-label box; upscaled 2.5x with Lanczos",
+ "crops": {
+  "front": {
+   "box": [
+    20,
+    118,
+    415,
+    505
+   ],
+   "file": "assets/budlings/fox/reference/CH-34-front.png",
+   "size": [
+    987,
+    967
+   ],
+   "sha256": "ea7606fc2c02c4d8af130d9c5d1613c83133829b513e46aa49153f189249881f"
+  },
+  "three-quarter": {
+   "box": [
+    405,
+    118,
+    790,
+    505
+   ],
+   "file": "assets/budlings/fox/reference/CH-34-three-quarter.png",
+   "size": [
+    962,
+    967
+   ],
+   "sha256": "76620ba45419a9528acdcedb2c42f173dd083fa2fe7b732c7e28f028f0a2a3e5"
+  },
+  "side": {
+   "box": [
+    770,
+    118,
+    1185,
+    505
+   ],
+   "file": "assets/budlings/fox/reference/CH-34-side.png",
+   "size": [
+    1037,
+    967
+   ],
+   "sha256": "f04bbb3437e723d66fc0b1599d658b984fd0f711a8837c6620dfa6991c348cc4"
+  },
+  "back": {
+   "box": [
+    1190,
+    118,
+    1530,
+    505
+   ],
+   "file": "assets/budlings/fox/reference/CH-34-back.png",
+   "size": [
+    850,
+    967
+   ],
+   "sha256": "354eb6695f106981f553aa5c9780adf4370601ea78eea9cf23b1d51dcb9577e2"
+  }
+ }
+}

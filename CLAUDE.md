@@ -1,5 +1,5 @@
-# Where Stars Hatch — Claude Code guidance
+# Where Stars Hatch — Claude instructions
 
 @AGENTS.md
 
-Follow the shared repository instructions in [AGENTS.md](AGENTS.md) and the owner's current authorized assignment. The shared guidance is authoritative for both Claude Code and Codex.
+Claude Code imports the shared file above. In Claude Chat, retrieve the current [AGENTS.md on main](https://github.com/sonomaserena/where-stars-hatch/blob/main/AGENTS.md) before project work. Follow its startup, handoff and completion policy.

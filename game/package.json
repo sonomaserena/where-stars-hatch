@@ -1,0 +1,17 @@
+{
+  "name": "where-stars-hatch",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19",
+    "playcanvas": "2.24.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0"
+  }
+}

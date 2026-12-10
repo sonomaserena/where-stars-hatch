@@ -1,0 +1,269 @@
+// The drawing layer: the only file that knows about PlayCanvas (D-014). It turns the core's plain mesh
+// arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
+// statistics. Changing engines means rewriting this file and nothing in src/core.
+import {
+  Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
+  FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version,
+} from 'playcanvas';
+
+export const FOV = 50;
+
+export function createRenderer(canvas) {
+  const app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' } });
+  app.graphicsDevice.maxPixelRatio = Math.min(devicePixelRatio || 1, 2);
+  app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
+  app.setCanvasResolution(RESOLUTION_AUTO);
+  addEventListener('resize', () => app.resizeCanvas());
+
+  const camera = new Entity('camera');
+  camera.addComponent('camera', { clearColor: new Color(0, 0, 0, 0), fov: FOV, nearClip: 0.05, farClip: 200, toneMapping: TONEMAP_ACES, gammaCorrection: GAMMA_SRGB });
+  app.root.addChild(camera);
+  const sun = new Entity('sun');
+  sun.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 1.1, castShadows: true, shadowResolution: 1024,
+    shadowDistance: 8, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05 });
+  app.root.addChild(sun);
+
+  // ---------- materials ----------
+  const glowMats = [];
+  function material(kind) {
+    const m = new StandardMaterial();
+    m.useMetalness = true; m.metalness = 0;
+    if (kind === 'lit' || kind === 'prop' || kind === 'felt') {
+      m.gloss = 0.08; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
+      if (kind !== 'lit') m.cull = CULLFACE_NONE;
+      // felt: the same soft sheen as the hatchlings' coats
+      if (kind === 'felt') { m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; }
+    } else if (kind === 'water') {
+      m.gloss = 0.55; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
+    } else if (kind === 'glow' || kind === 'firefly') {
+      m.diffuse = new Color(0, 0, 0); m.emissive = new Color(1, 1, 1); m.emissiveVertexColor = true; m.vertexColorGamma = false;
+      m.useLighting = false; m.useSkybox = false; m.emissiveIntensity = 1;
+      if (kind === 'glow') glowMats.push(m);
+    } else if (kind === 'halo' || kind === 'ripple') {
+      m.diffuse = new Color(0, 0, 0); m.emissive = new Color(1, 1, 1); m.emissiveVertexColor = true; m.vertexColorGamma = false;
+      m.useLighting = false; m.useSkybox = false; m.opacityVertexColor = true; m.opacityVertexColorChannel = 'a';
+      m.blendType = kind === 'halo' ? BLEND_ADDITIVEALPHA : BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE;
+    }
+    m.update();
+    return m;
+  }
+  function meshOf(d) {
+    const mesh = new Mesh(app.graphicsDevice);
+    mesh.setPositions(d.positions); mesh.setNormals(d.normals); mesh.setColors(d.colors, 4); mesh.setIndices(d.indices);
+    mesh.update(PRIMITIVE_TRIANGLES);
+    return mesh;
+  }
+  const q = new Quat(), shadowKinds = { prop: true, felt: true };
+  function wrap(e, mat) {
+    return {
+      entity: e, material: mat,
+      set(p, r, s) { if (p) e.setPosition(p[0], p[1], p[2]); if (r) e.setRotation(q.set(r[0], r[1], r[2], r[3])); if (s) e.setLocalScale(s[0], s[1], s[2]); },
+      local(p, r, s) { if (p) e.setLocalPosition(p[0], p[1], p[2]); if (r) e.setLocalRotation(q.set(r[0], r[1], r[2], r[3])); if (s) e.setLocalScale(s[0], s[1], s[2]); },
+      show(b) { if (e.enabled !== b) e.enabled = b; },
+      brightness(k) { if (mat) { if (mat.blendType === BLEND_NORMAL && mat.opacityVertexColor) mat.opacity = k; else mat.emissiveIntensity = k; mat.update(); } },
+    };
+  }
+
+  // Look Closer's stage (D-031): its own layer, which only the camera in stage mode draws, with its own
+  // warm key light and a soft fill. The world stays where it is, unseen, while the stage is up.
+  const stageLayer = new Layer({ name: 'Stage' });
+  app.scene.layers.push(stageLayer);
+  const worldLayers = camera.camera.layers.slice();
+  const stageKey = new Entity('stageKey'), stageFill = new Entity('stageFill');
+  stageKey.addComponent('light', { type: 'directional', color: new Color(1, 0.94, 0.86), intensity: 1.15, castShadows: true, shadowResolution: 1024,
+    shadowDistance: 4, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [stageLayer.id] });
+  stageFill.addComponent('light', { type: 'directional', color: new Color(0.92, 0.93, 1), intensity: 0.45, castShadows: false, layers: [stageLayer.id] });
+  stageKey.setEulerAngles(-58, 28, 0); stageFill.setEulerAngles(-20, 200, 0);
+  stageKey.enabled = stageFill.enabled = false;
+  app.root.addChild(stageKey); app.root.addChild(stageFill);
+  const onStage = e => { for (const r of e.findComponents('render')) if (!r.layers.includes(stageLayer.id)) r.layers = [...r.layers, stageLayer.id]; };
+
+  app.start();
+  let dolls = [];
+
+  return {
+    name: 'PlayCanvas', version, fov: FOV,
+    addStatic(d, kind) {
+      const mat = material(kind), e = new Entity(kind);
+      e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: false, receiveShadows: kind !== 'glow' });
+      app.root.addChild(e);
+    },
+    // trees, one mesh each, sharing a stippled material; fade(i, k) sets one tree's visibility (D-017)
+    addTrees(list, at = []) {
+      const mat = material('lit');
+      mat.opacityDither = DITHER_BAYER8; mat.update();
+      // each tree hangs from a pivot at the foot of its trunk, so a shaken tree can sway (D-023)
+      const mis = [], pivots = [], q = new Quat();
+      list.forEach((d, i) => {
+        const p = at[i] || [0, 0, 0], pivot = new Entity('tree'), e = new Entity('treeMesh'), mi = new MeshInstance(meshOf(d), mat);
+        e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: true });
+        pivot.setPosition(p[0], p[1], p[2]); e.setLocalPosition(-p[0], -p[1], -p[2]);
+        pivot.addChild(e); app.root.addChild(pivot); mis.push(mi); pivots.push(pivot);
+      });
+      return {
+        fade(i, k) { mis[i].setParameter('material_opacity', k); },
+        turn(i, r) { pivots[i]?.setRotation(q.set(r[0], r[1], r[2], r[3])); },
+      };
+    },
+    // a movable mesh (or an empty group when d is null), optionally inside a parent node
+    node(d, kind = 'prop', parent = null) {
+      const e = new Entity('node');
+      let mat = null;
+      if (d) {
+        mat = material(kind);
+        e.addComponent('render', { meshInstances: [new MeshInstance(meshOf(d), mat)], castShadows: !!shadowKinds[kind], receiveShadows: kind === 'prop' });
+      }
+      (parent ? parent.entity : app.root).addChild(e);
+      return wrap(e, mat);
+    },
+    // a mesh whose vertices the core changes (the egg's petals): update() uploads the new arrays
+    morph(d, kind = 'felt') {
+      const mesh = meshOf(d), mat = material(kind), e = new Entity('morph');
+      e.addComponent('render', { meshInstances: [new MeshInstance(mesh, mat)], castShadows: !!shadowKinds[kind], receiveShadows: true });
+      app.root.addChild(e);
+      const w = wrap(e, mat);
+      w.update = ({ moved, lit }) => {
+        if (moved) { mesh.setPositions(d.positions); mesh.setNormals(d.normals); }
+        if (lit) mesh.setColors(d.colors, 4);
+        if (moved || lit) mesh.update(PRIMITIVE_TRIANGLES);
+      };
+      w.destroy = () => { e.destroy(); mesh.destroy(); };
+      return w;
+    },
+    // copies of the doll from one file: each its own skeleton and clips, sharing mesh and textures
+    async loadDolls(bytes, count, loops = {}) {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      const asset = new Asset('doll', 'container', { url, filename: 'doll.glb' });
+      app.assets.add(asset);
+      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
+      URL.revokeObjectURL(url);
+      const durations = {};
+      for (const a of asset.resource.animations) durations[a.resource.name] = a.resource.duration;
+      dolls = Array.from({ length: count }, (_, i) => {
+        const holder = new Entity('doll' + i), e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+        e.addComponent('anim', { activate: true });
+        for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, loops[a.resource.name] ?? true);
+        holder.addChild(e); app.root.addChild(holder);
+        let current = '', rot = new Quat();
+        const boneCache = {}, tq = new Quat(), hq = new Quat();
+        return {
+          clips: Object.keys(durations), durations,
+          play(name, rate = 1, phase = null, fade = 0.25) {
+            e.anim.speed = rate;
+            if (current !== name) { e.anim.baseLayer.transition(name, fade); current = name; }
+            if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
+          },
+          rate(r) { e.anim.speed = r; },
+          // after the clip has posed the bones, turn some of them toward a held pose: bone -> local quaternion,
+          // blended by k (0 leaves the clip alone, 1 is the held pose)
+          hold(pose, k) {
+            for (const name in pose) {
+              const b = boneCache[name] ??= e.findByName(name); if (!b) continue;
+              const t = pose[name]; tq.set(t[0], t[1], t[2], t[3]);
+              b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
+            }
+          },
+          get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
+          set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
+          // hang a node on a bone, with a local offset in the bone's space
+          attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
+            const b = e.findByName(bone); if (!b) return false;
+            b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true;
+          },
+          // give this copy its own colour on the materials whose names contain `match`
+          tint(match, rgb) {
+            for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+              if (!mi.material.name.includes(match)) continue;
+              const m = mi.material.clone(); m.diffuse = new Color(rgb[0], rgb[1], rgb[2]); m.update(); mi.material = m;
+            }
+          },
+          shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
+          // a resident out of sight is switched off, which also stops its skinning and animation
+          show(on) { if (holder.enabled !== on) holder.enabled = on; },
+        };
+      });
+      return dolls;
+    },
+    // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame
+    async loadCreature(bytes, fit) {
+      const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      const asset = new Asset('creature', 'container', { url, filename: 'creature.glb' });
+      app.assets.add(asset);
+      await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); });
+      URL.revokeObjectURL(url);
+      const holder = new Entity('creature'), inner = new Entity('fit'), e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+      inner.setLocalScale(fit.scale, fit.scale, fit.scale); inner.setLocalPosition(0, fit.floor, 0);
+      inner.addChild(e); holder.addChild(inner); app.root.addChild(holder);
+      for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+        const m = mi.material; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; m.update();
+      }
+      const bones = {}, rest = {}, restScale = {};
+      e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
+      const rot = new Quat(), q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat();
+      return {
+        set(p, r, s = [1, 1, 1]) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); holder.setLocalScale(s[0], s[1], s[2]); },
+        attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) { const b = bones[bone]; if (!b) return false; b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true; },
+        // turns: bone -> [x, y, z] radians after the rest turn; chest: [bone, scale]
+        pose(turns, chest) {
+          for (const name in turns) {
+            const b = bones[name]; if (!b) continue; const [x, y, z] = turns[name];
+            qx.setFromAxisAngle(Vec3.RIGHT, x * 57.29578); qy.setFromAxisAngle(Vec3.UP, y * 57.29578); qz.setFromAxisAngle(Vec3.BACK, z * 57.29578);
+            q.copy(rest[name]).mul(qx).mul(qy).mul(qz); b.setLocalRotation(q);
+          }
+          if (chest && bones[chest[0]]) { const k = chest[1], s0 = restScale[chest[0]]; bones[chest[0]].setLocalScale(s0.x * k[0], s0.y * k[1], s0.z * k[2]); }
+        },
+        show(on) { holder.enabled = on; },
+        entity: holder,
+      };
+    },
+    setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
+    // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
+    setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow }) {
+      sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
+      sun.light.intensity = intensity;
+      app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
+      const up = [-dir[0], -dir[1], -dir[2]], side = Math.abs(up[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
+      const f = norm(cross(side, up)), r = cross(up, f);
+      sun.setRotation(quatFromBasis(r, up, f));
+      sun.setPosition(focus[0], focus[1], focus[2]);
+      for (const m of glowMats) if (Math.abs(m.emissiveIntensity - glow) > 0.01) { m.emissiveIntensity = glow; m.update(); }
+    },
+    // stage mode: draw only the stage layer, lit by its own lights and a soft ambient
+    stage: {
+      add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
+      include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
+      show(on, ambient = [0.62, 0.58, 0.66]) {
+        camera.camera.layers = on ? [stageLayer.id] : worldLayers;
+        stageKey.enabled = stageFill.enabled = on; sun.enabled = !on;
+        if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
+      },
+    },
+    start(step) { app.on('update', dt => step(dt)); },
+    // draw what the camera sees now, at once, and keep the middle square of it as a small JPEG on a
+    // backdrop (the canvas is see-through where the sky is). The frame on screen is drawn again before
+    // the page shows it, so nothing flickers.
+    snapshot(size, backdrop) {
+      app.render();
+      const c = app.graphicsDevice.canvas, s = Math.min(c.width, c.height), out = document.createElement('canvas');
+      out.width = out.height = size;
+      const g = out.getContext('2d'); backdrop(g, size);
+      g.drawImage(c, (c.width - s) / 2, (c.height - s) / 2, s, s, 0, 0, size, size);
+      return out.toDataURL('image/jpeg', 0.84);
+    },
+    stats() { return { drawCalls: app.stats?.drawCalls?.total, width: app.graphicsDevice.width, height: app.graphicsDevice.height }; },
+    get aspect() { return app.graphicsDevice.width / Math.max(1, app.graphicsDevice.height); },
+  };
+}
+
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
+function quatFromBasis(r, u, f) {
+  const m00 = r[0], m01 = u[0], m02 = f[0], m10 = r[1], m11 = u[1], m12 = f[1], m20 = r[2], m21 = u[2], m22 = f[2], tr = m00 + m11 + m22;
+  let x, y, z, w;
+  if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); w = 0.25 / s; x = (m21 - m12) * s; y = (m02 - m20) * s; z = (m10 - m01) * s; }
+  else if (m00 > m11 && m00 > m22) { const s = 2 * Math.sqrt(1 + m00 - m11 - m22); w = (m21 - m12) / s; x = 0.25 * s; y = (m01 + m10) / s; z = (m02 + m20) / s; }
+  else if (m11 > m22) { const s = 2 * Math.sqrt(1 + m11 - m00 - m22); w = (m02 - m20) / s; x = (m01 + m10) / s; y = 0.25 * s; z = (m12 + m21) / s; }
+  else { const s = 2 * Math.sqrt(1 + m22 - m00 - m11); w = (m10 - m01) / s; x = (m02 + m20) / s; y = (m12 + m21) / s; z = 0.25 * s; }
+  return new Quat(x, y, z, w);
+}

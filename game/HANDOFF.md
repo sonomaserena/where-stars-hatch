@@ -1,0 +1,138 @@
+# Handoff: the hill and Mrs. Birdsong
+
+Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
+
+> **Update, December 10, 2026: the Bunny Budling (D-040), Gate D's first family, round 1 of at most 2, awaiting the founder's yes.** `assets/budlings/budling-bunny.glb`, SHA-256 `a491d874…186cd3`, from Meshy task `01a25d62` (20 credits, balance 825 to 805), built by `assets/budlings/bunny/scripts/build_budling.py` (two builds, identical bytes). Its petal buds are its own felt with their own bones; its lop-ear swing is capped by `bones.earIn`. 0 ear or bud crossings in twelve poses with `assets/budlings/fox/scripts/part_clearance.py`. The founder menu now has a button per budling. Record: `research/budlings/bunny-budling.md`. **Next:** on the founder's yes, the bear from CH-30, then the axolotl from CH-32, one at a time, at most two rounds each.
+>
+> **Update, December 10, 2026: the founder accepted the Fox Budling in game after round 2 (deployed by run 48434153455, commit `009bd16`). Gate D is next.**
+>
+> **Update, December 9, 2026: round 2 of the Fox Budling (D-038): the wing buds.** The founder accepted round 1 except for the buds, which didn't match CH-34 and had felt poking through. They are now folded wings of four gold-veined almond feathers (`budMesh`/`budRest` in `src/core/props.js`, placement in `prepareCreature`), measured at 0 bud vertices inside the felt in all ten test poses with `assets/budlings/fox/scripts/bud_clearance.py`. The model is unchanged. Record: `research/budlings/fox-budling-revision.md`, round 2. This was the last revision round. **Next:** on the founder's yes, Gate D (bunny CH-28, bear CH-30, axolotl CH-32, about 20 credits each).
+>
+> **Update, December 9, 2026: deploys now go through GitHub (D-037).** `.github/workflows/deploy.yml` deploys any push that changes the game, provided its history includes the live build (tag `deployed`; until the first run, `f81aa70`). The founder added the repository secret `CLOUDFLARE_API_TOKEN`, and the first GitHub deploy (run 48413569302, attempt 2) published commit `485bd64` as version `0cb5bcaa-b9ca-46d2-9f8c-8b608aad723e`: tests, build, deploy, 404 without the key and the `deployed` tag all passed, and `GATE_KEY` is still set. `deploy-bundle.mjs` remains the fallback from a session. Sessions push, then check the run in the Actions tab.
+>
+> **Update, December 9, 2026: the Fox Budling now follows CH-34 above the shoulders (D-038), round 1 of at most 2, awaiting the founder's yes.** Branch `claude/fox-budling-concept-redesign-ak2d1i`. The model is `assets/budlings/budling-fox.glb`, SHA-256 `704fe1af…bd42997`, made from the draft's own head, mirrored, with ember rims, cream cups, ruff and lower face, and cocoa paws. The tail is unchanged. No credits were spent. Record: `research/budlings/fox-budling-revision.md`. **Next:** on the founder's yes, Gate D builds the bunny (CH-28), bear (CH-30) and axolotl (CH-32), each from its own sheet with the same recipe (about 20 credits each). If they ask for changes, there is one round left. If it still isn't right after that, stop and report why.
+
+> **Update, December 9, 2026: growing up to Budling (D-036) is live as Cloudflare version `53f7fc1e-18da-4954-b8fb-fb7ff2be4db1`, build `game-bfbf44d99c` (hosted page SHA-256 `a263d9a7…1a722d39`, matching the deployed Worker), awaiting the founder's test.** Branch `claude/hatchling-to-budling-kmcarq`.
+>
+> - **What's in it.** The growth moment: sleepy after the last Bond Book page, home to the cushion, tucked in, waking bigger with two buds; then the doorframe mark, the portraits and the apple carried in its mouth. It lives in `src/core/growth.js` and `game.js`, with the drawing in `src/app/main.js`. Gate B's Fox Budling, `assets/budlings/budling-fox.glb`, SHA-256 `ae740535…2dac8b`, is built by `assets/budlings/fox/scripts/build_budling.py`. The founder menu has "See the fox budling" for founders whose own companion is another family.
+> - **Spend.** One Meshy task, `01a25a05`, cost 20 credits, taking the balance from 845 to 825. Nothing else was spent. The record is in `research/budlings/fox-budling-pilot.md`.
+> - **Deploying from here.** A plain `wrangler deploy` fails at the asset upload, because the proxy replaces wrangler's upload ticket with the account token. Use `node deploy-bundle.mjs index.html game.<hash>.js a/<new asset>`, then deploy with `--config dist-deploy/wrangler.jsonc`. The game README's hosting section has the full steps and the checks. A lasting fix needs the environment's Cloudflare secret to leave that one request alone, or the founder to deploy once from their own machine; either way, plain deploys work again afterwards. `GATE_KEY` is unchanged.
+> - **Next.** Record the founder's answers to the three questions on the results card. Gate D, the bunny, bear and axolotl budlings, waits on the founder's view of the pilot: the same recipe, about 20 credits each. Keep the hatchling files unchanged. After that come the Budling's cellar recipe and the Bloom.
+>
+> **Update, December 9, 2026: the founder accepted the private Cloudflare deployment (D-034) on iPhone; it is now the test build. Next: the Hatchling-to-Budling milestone (design section 5, Budling).** Meshy credits for the Budling models are authorized under the hybrid asset plan (D-035): run the Gate A preflight, then the Gate B Fox Budling pilot, without asking again. Record each task's spend.
+>
+> **Update, December 9, 2026: the game is deployed privately on the founder's Cloudflare account (D-034).** It's at `where-stars-hatch.neptune-archives.workers.dev`, behind a private-link gate (`game/worker/gate.js`, key in the Worker secret `GATE_KEY`). The founder has the link; the address alone gives a 404. Build with `node build.mjs --host`, deploy with `npx wrangler@4.172.1 deploy` from `game/` (see the game README). The Cloudflare account is one the founder made for Claude and ChatGPT to manage directly, and they chose to keep the token they shared (founder decision, December 9). It is saved as this environment's network secret for `api.cloudflare.com`, so sessions here can deploy without asking. Run wrangler with `CLOUDFLARE_API_TOKEN=proxy-injected` (the proxy supplies the real token) and `CLOUDFLARE_ACCOUNT_ID=4a2df916bb8abcd3bd9d13d9c043ca3e`. It is never in the repository. The Claude test page (version `1796799016-063a`) stays until the founder confirms the Cloudflare version. Next: the Budling, whose models need the founder's choice of Meshy (credits) or hand-modelling in Blender.
+>
+> **Update, December 9, 2026: D-033 was accepted by the founder on iPhone (page version `1796799016-063a`).** Next: the Budling, which needs new models for four families, and the page has about 2 MB of room left, so the private Cloudflare hosting plan comes first. It is written up for the founder's approval, and nothing has been deployed.
+>
+> **Update, December 9, 2026: D-033 (Admire, a tap card that closes on an outside tap, and the pocket toolbar) is published as page version `1796799016-063a`, build `game-f9dc44aecf` (SHA-256 `bd9f6089…2252dd`, confirmed on the page), awaiting the founder's test.** The founder accepted D-032 as revised (version `1796797300-42ef`). Admire is `admire()`/`updateAdmire()`/`admirePose()` in `src/core/game.js`, with its lines in `HATCHLING.admire` in `src/core/content.js`. The toolbar is `nav#pocket` in `index.html`, with the `--pocket` offset that keeps the stick, pad and cards above it, and `pocketState()` in `src/app/main.js`. Next: the founder's answers. After that, the sleepy walk home and the Budling growth once all pages are found. "Go to bed" (9 PM–6 AM, a mat in the bedroom) waits for the cottage interior.
+>
+> **Update, December 9, 2026: D-032 revised after the founder's test and published as page version `1796797300-42ef`, build `game-ee9a45a1a4` (SHA-256 `ca29305d…7b4ba`, confirmed on the page), awaiting the founder's test.** The founder accepted the Bond Book's pages, wording and See the connection. They asked for habits you can see (now body language: `hatch.pose` pitch, roll, ears and tall, set by each habit in `updateQuirk`) and a slower pace (`PACE` in `game.js`: one page an evening, never the hatching evening, 150 s into an evening, 600 s together for the first page and 1,200 s more for each later one; time together is `garden.bond.together`). The founder's menu has "Show me a habit now" (`act('quirk:test')`). 90 tests and the browser regressions pass. Next, after their answers: the sleepy walk home and the Budling growth once all pages are found. Later, more Bond Book pages as residents and astrology arrive.
+>
+> **Update, December 9, 2026: quirks, their encounters and the Bond Book (D-032) are published as page version `1796794908-a248`, build `game-23b61ed9e7` (SHA-256 `452e1bf6…f9d25`, confirmed on the page), awaiting the founder's test.** Quirk selection and page text live in `src/core/quirks.js`, the words in `BOND` in `content.js`, and the encounters in `game.js` (`startQuirk`, `updateQuirk`, `respondQuirk`). The quirk list is kept on `garden.hatched.quirks` and the pages found in `garden.bond.pages`. 90 tests and the browser regressions pass. Next, after their answers: once all pages are found, the sleepy walk home and the Budling growth. The page is 14.72 MB of 16 MiB.
+>
+> **Update, December 9, 2026: Look Closer as a stage with field notes (D-031), page version `1796792406-eb2d`, build `game-fcd9df1bc1`, was accepted by the founder on iPhone.** D-030 (Venus ornaments, favourite spot, saved profile) was accepted on iPhone. The stage is a separate PlayCanvas layer (`R.stage` in the renderer), and the world pauses while it is open. Silhouettes live in `src/core/silhouettes.js`, one line per family. 80 tests and the browser regressions pass. Next, after their answers: quirks from the hard aspects, with the encounters and the Bond Book.
+>
+> **Update, December 9, 2026: the genetics pass, second part (D-030), is published as page version `1796790776-488f`, build `game-a7ae0a36bf` (SHA-256 `1458b991…fb73ef`, confirmed on the page), awaiting the founder's test.** It adds the Venus ear and frill ornaments, the favourite spot from the strongest contact, and the saved, versioned genetic profile (appearance only, mirrored with the account; no signs or birth data). 77 tests and the browser regressions pass. The questions are on the results card and in the game README. Next, after their answers: quirks from the hard aspects, with the encounters and the Bond Book (the Budling gate). The page is 14.70 MB of 16 MiB.
+>
+> **Update, December 9, 2026: the genetics pass, first part (D-025), page version `1796782787-6c20`, was accepted by the founder on iPhone.** `main` has been merged into this branch, bringing in the companion growth design, the hybrid asset production plan and four decisions, renumbered D-026 to D-029. The Budling and Bloom concept sheets CH-28 to CH-35 are in `concept-art/companions` with review notes. Next: the genetics pass, second part.
+>
+> **Hybrid asset production plan (research/hybrid-asset-production-plan.md).** Consult it for any companion, resident, wardrobe, building, vegetation, furniture or prop asset. Gate A facts from this session's container, December 9:
+>
+> - Blender 4.3.2 is installed at `/usr/local/bin/blender`.
+> - No Meshy connection is configured.
+>
+> The genetics work so far needs no new assets: marks, ornaments and tints are built in code on the existing hatchling GLBs. No generation, spending or pilot has been authorized. The Fox Budling pilot (Gate B) waits for the founder's go-ahead.
+>
+> **Update, December 9, 2026: the four hatchling families (D-024) (page version `1796780120-ef6c`, build `game-0ed52635f2`) were accepted by the founder on iPhone. Next: the genetics pass (design section 4).** The page is 14.69 MB of its 16 MiB, so the next large asset needs the hosting plan: a private deployment on the founder's existing free Cloudflare account (they hosted Astral Bloom there), written up for their approval before anything is deployed.
+>
+> **Update, December 8, 2026: the orchard (D-023), page version `1796756051-45ec`, build `game-e7d084ddfe`, was accepted by the founder on iPhone.** The first look found the shake invisible (the tree faded) and the apple badly placed in the hand; both are fixed (see the game README). After their answers: the fox, bear and axolotl hatchling families. **Hosting:** the founder already has a free Cloudflare account (they hosted Astral Bloom on it). When the real character models push the page past the 16 MiB private-page limit, write a migration plan to a private Cloudflare deployment starting from that account, and get the founder's approval before deploying anything.
+>
+> **Update, December 8, 2026, earlier: Mrs. Birdsong's chart question (D-022), page version `1796751337-1f3e`, build `game-86003567f2`, was accepted by the founder on iPhone. Next: the orchard. Hosting outside the private page is an open founder decision; see the founder conversation of December 8.**
+>
+> **Update, December 8, 2026, later: front door round two (the egg and the hatching, D-021) was accepted by the founder on iPhone.** The egg now lands in front of the cottage steps instead of in a bush (page version `1796749668-8894`, build `game-96ac6ace48`). Next, after their answers: Mrs. Birdsong's chart question, then the orchard. The fox, bear and axolotl models come later, with a page-size plan.
+>
+> **Update, December 8, 2026: built, published and accepted by the founder on iPhone.** The cottage-step fix is live as page version `1796729602-f287`; its first opening carried the founder's three evenings across the new build, confirming D-018. Front door round one (two births and Our chart, D-020) is published as page version `1796730879-4031` and was accepted by the founder on iPhone. Next is round two: the title's falling stars and lullaby, the egg and the hatching from the Astral Bloom scene (D-016). After that come Mrs. Birdsong's chart question and then the orchard.
+>
+> Earlier note: Branch `claude/trusting-cerf-yxvfun`. The save carry-over fix is D-018 and the hill is D-019. Build `game-db064f4979` is private page version `1796728034-7273` (see [the game README](README.md#published-december-8-2026-the-hill-and-mrs-birdsong)). Next steps:
+>
+> 1. Record the founder's answers and results card in `game/README.md` and under D-018 and D-019.
+> 2. On the next build, confirm that the "Account copy" line shows the garden carried over (`opened the account copy`). That is the first real test of D-018 across a new build.
+> 3. Then the orchard.
+>
+> The text below is the original handoff, kept as it was.
+
+December 8, 2026. Repository `sonomaserena/where-stars-hatch`, branch `claude/engine-comparison-handoff-k20yx9`, from the commit that adds this file. Read [AGENTS.md](../AGENTS.md), then [the game README](README.md), then this.
+
+## Where things stand
+
+The first playable slice is an evening at the dock, built in PlayCanvas 2.24.2 (D-011, D-013, D-015). The founder has accepted four rounds on iPhone, all at about 52–56 fps:
+
+- the first evening;
+- coming back on a later evening (doorstep, bench and reeds scenes; the Angler's snag; Conversational Curiosity);
+- the sculpted CH-06 bunny hatchling (D-016);
+- trees you walk through that melt away when they are in the way (D-017).
+
+Each acceptance is recorded in `game/README.md` and under its decision in `design/decisions.md`.
+
+The live private test page is artifact `8315fdc5-e859-4836-b599-aeb4f0ecf52b`, version `1796725960-6a61`, build `game-ae707b58b2`. Its `dist/index.html` SHA-256 is `2a2501b55d9b4862c97a1b8dec301185ae760e3cacb9a60c268e5ac41789d32f`.
+
+## The assignment
+
+Build the next pass: **the stargazing hill and Mrs. Birdsong.** Extend the loop from the dock up to the hill at dusk, where Mrs. Birdsong sets up her telescope. The founder tests it on iPhone and answers the results-card questions.
+
+Read these first:
+
+- [Volume I](../design/narrative/Volume-I-Founding-Residents.md), "Mrs. Birdsong · The woman who wants the next chapter", sections A–H. It is canon for her voice, her roughly 70/30 everyday-to-guidance rhythm, her Conversational Curiosity, and the Mr. Birdsong rules.
+- The Angler's section of Volume I, for their standing debate with her about whether fish appreciate the stars.
+- [The game design](../design/game-design.md), sections 3 (the loop: cottage, dock, hill, orchard; the telescope's silhouette draws you uphill), 7 (residents, her day, three ways of speaking) and 10 (look and sound, including her rising-whistle voice).
+
+What already exists:
+
+- `PLACES.hill` is at `fromLatLon(-48, 115)`, on the far side of the planet. It has a stand-in telescope and an obstacle in `game/src/core/world.js`.
+- The path loop already runs dock → hill → orchard.
+
+Sensible defaults, to change if the work shows better:
+
+- **Her model.** She is a stand-in built from the test doll, the way the Angler is: recoloured, with round brass glasses, an oversized knit and a hat. Her real character comes later.
+- **The lure.** Once the frog is found, the telescope silhouette and something lit on the hill draw you on from the dock.
+- **Her lines.** One ambient line or gesture as you approach. She is distracted at the telescope, as section 7 says. Tap her for ordinary talk; after that, follow her Curiosity rules.
+- **What waits for charts.** Her chart question ("What did you notice about our charts?") needs the chart engine (D-016), which isn't in yet. Leave it out. Don't fake it.
+- **Mr. Birdsong** shows only through objects: a second teacup, enormous slippers, a crossword. The player's question about him follows Volume I exactly, if it fits this pass.
+- **Tests.** Keep everything in `src/core` engine-independent and covered by `node --test`, as the existing tests are.
+
+## How to build, check and publish
+
+- In `game/`, run `npm install`, `npm test` (23 pass at handoff) and `npm run build`. The build writes `dist/index.html`, one self-contained page of about 10.2 MB (the host limit is 16 MiB). It checks the doll and bunny files against their recorded SHA-256s.
+- Check headless with the pre-installed Playwright Chromium.
+  - Serve `dist/` with `python3 -m http.server 8765 --bind 127.0.0.1`. Stop the server afterwards.
+  - `window.__wsh.game` exposes the game for scripted placement. `player.w.n` is the position, `player.w.f` the facing, and `camera.heading` the camera direction; set `player.auto = null` first.
+  - Seeding `localStorage` with an init script reproduces a returning player.
+- Publish with `publish_files` to the artifact above:
+  - pass `base_version` (the live version) and `index.html` pointing at `game/dist/index.html`;
+  - then confirm the SHA-256 with `list_files`;
+  - the `downloads` capability is already declared (for exporting a garden copy). Don't redeclare it unless the capabilities change.
+- Put the pass's questions on the results card in `game/index.html` (the `<ol>` under "Tell me, in your own words"), and ask the same questions in the message.
+- Record each publish and each founder test in `game/README.md`. Record decisions as short entries in `design/decisions.md`. Commit with only the `Claude-Session:` trailer: no model names in commits or files. Push only to this branch, with `git push -u origin`, retrying with backoff. No pull request unless asked.
+
+## Open items
+
+1. **Saves don't survive a new build. Recommend fixing this pass.** The last results card read "Saves: opened new" on a phone that had played earlier evenings. The likeliest cause is that the host gives each published version fresh `localStorage`. That is an inference and hasn't been tested.
+   - The host's `db` capability keeps per-person state between visits (see `describe_capabilities`). The recommended fix is to mirror the garden save to `db` per-person state and keep `localStorage` as the local copy. Load whichever is newer by `seq`.
+   - The save holds no birth data today. Before charts arrive, birth data must stay local-first (AGENTS.md): it must not go into `db` without an informed opt-in. That is a privacy decision to bring to the founder with a recommendation.
+   - Without the fix, every new build resets the founder's garden.
+2. **Stand-ins.** The player and the Angler are the test doll (D-012). Their real characters, and Mrs. Birdsong's, are still to be made. Trees, cottage, dock, frog and bench are simple built shapes. The art-direction pass remakes them in the game's own look (design section 10). Don't polish them now.
+3. **The bunny's chart tint isn't applied**, because there are no charts yet. The bunny wears its own cream felt.
+
+## Later, in order
+
+- The orchard.
+- Bringing in the chart engine, the other sculpted families and the Field notes page (D-016).
+- The egg-hatching opening, made more fun (design section 4).
+- The seasonal nights, residents' comings and goings, and the distinct look (design sections 7 and 10), each of which still needs brainstorming.
+
+## Boundaries
+
+Keep the game private: the founder plays through the private test page. Ask the founder before releasing to players, spending money, buying assets or deploying publicly. Never overwrite the doll or hatchling files in `assets/`. Use synthetic data only.
+
+Founder bandwidth (AGENTS.md): decide routine things yourself. Don't send menus of options. Escalate only real money, privacy, public release or identity, each with a recommendation and a default. Write to the founder in conversational prose; use they/them for the founder, and "he" for the doll.

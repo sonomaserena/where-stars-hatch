@@ -1,0 +1,14 @@
+// The private Cloudflare deployment (D-034): the game's static files, behind a small gate (worker/gate.js)
+// that serves them only to someone who has opened the private link. No stored player data.
+// Deploy only with the founder's approval: `node build.mjs --host && npx wrangler@4.172.1 deploy`.
+// The link's key is the Worker secret GATE_KEY (`npx wrangler@4.172.1 secret put GATE_KEY`), never committed.
+// Version (preview) addresses stay off, so no ungated copy exists.
+{
+  "name": "where-stars-hatch",
+  "main": "worker/gate.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "send_metrics": false,
+  "assets": { "directory": "./dist-host", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none" }
+}

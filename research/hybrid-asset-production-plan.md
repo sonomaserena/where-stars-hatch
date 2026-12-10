@@ -35,7 +35,7 @@ Use Meshy only when it is expected to save net effort compared with a Blender-on
 - Inspect whether Meshy MCP, CLI or API is already available and authenticated. Prefer the official supported interface that works in the actual Claude Code environment. Remote MCP supports account authentication and balance checks; a remote tool returning a URL does not prove local file retrieval works. Verify a permitted retrieval path before generating. If user authentication or file transfer is needed, request only that action. Never expose API keys in chat, git, logs or generated assets.
 - Official connection example (only if authorized and no existing equivalent connection): `claude mcp add -s user --transport http meshy https://mcp.meshy.ai/mcp`, then use `/mcp` to authenticate. Cloud sessions may have different authentication and persistence constraints. Do not remove an existing working integration without permission.
 - Check balance without spending; record live cost estimates, plan/license rights, account retention and privacy terms, allowed uploads, task model/version and output formats. Obtain explicit founder authorization for credit-consuming tasks, external transfers and any new expenditure, with a maximum credit allowance and retry limit. No unbounded retries, parallel batches or automatic purchases. Check actual remaining allowance before every new task.
-- Inspect existing private repository assets and verify required bytes and hashes. Newly approved companion sheets discussed in chat may not be committed. Ask for missing references once or provide a consolidated list of required files; do not invent their contents or upload private art without authorization.
+- Inspect existing repository assets and verify required bytes and hashes. Newly approved companion sheets discussed in chat may not be committed. Ask for missing references once or provide a consolidated list of required files; do not invent their contents or upload private art without authorization.
 
 ## 4. Repeatable asset workflow
 
@@ -74,7 +74,7 @@ Use Meshy only when it is expected to save net effort compared with a Blender-on
 
 ## 5. Family-specific companion production
 
-Read design sections 4–5 and D-015 through D-018 (and newer applicable decisions). Retain the approved hatchling identity and any accepted concept stages. Examine existing authorized masters before generating new ones; earlier Astral Bloom references do not authorize direct asset import. Use original work or explicitly authorized assets only.
+Read design sections 4–5 and D-026 through D-029 (recorded on main as D-015 through D-018; renumbered on merge) and newer applicable decisions. Retain the approved hatchling identity and any accepted concept stages. Examine existing authorized masters before generating new ones; earlier Astral Bloom references do not authorize direct asset import. Use original work or explicitly authorized assets only.
 
 Build a lineage contract for each of fox, bear, bunny and axolotl. Shared conventions within a family should cover face landmarks, material channels, naming, anatomy, skeleton semantics, movement and attachment interfaces. Distinct stage meshes or rigs are acceptable if evolution or deformation requires them; don't force one mesh or a morph-only transformation. Preserve stored celestial genetic profile across stages: colours, Moon markings, Mars tail type, side-specific Venus ornamentation, and strongest-contact wing motifs. Implement stage progression and portraits according to approved game design, with no new gates or paid growth.
 
@@ -112,7 +112,7 @@ Use existing repository conventions rather than creating competing folders or pa
 
 ## References
 
-Repository (private; check current revisions before work):
+Repository (check current revisions before work):
 - https://github.com/sonomaserena/where-stars-hatch/blob/main/AGENTS.md
 - https://github.com/sonomaserena/where-stars-hatch/blob/main/design/game-design.md
 - https://github.com/sonomaserena/where-stars-hatch/blob/main/design/decisions.md
