@@ -1,6 +1,6 @@
 # The Founder’s Guide
 
-Where Stars Hatch · Concept Art Studio · First edition (M4, revision `716ea37b`)
+Where Stars Hatch · Concept Art Studio · First edition (M4, revision `716ea37b`), with the M5 generation and Sunburst sections added
 
 [Open the private Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
 
@@ -14,6 +14,10 @@ The screenshots below are actual local renders of the deployed source revision, 
 - [Choose your next assignment](#choose-your-next-assignment)
 - [Prepare and approve a plan](#prepare-and-approve-a-plan)
 - [Create the sheet and copy briefs](#create-the-sheet-and-copy-briefs)
+- [Make a generation package](#make-a-generation-package)
+- [Generate with Sunburst](#generate-with-sunburst)
+- [Edit artwork with Sunburst](#edit-artwork-with-sunburst)
+- [Check Sunburst spending or turn it off](#check-sunburst-spending-or-turn-it-off)
 - [Import and position artwork](#import-and-position-artwork)
 - [Edit text, color and layout](#edit-text-color-and-layout)
 - [Review artwork](#review-artwork)
@@ -101,7 +105,7 @@ For actual production, begin with the approved plan. A blank practice sheet is u
 1. **Open the approved plan.** Plans → code and revision. Confirm the dated status and required panels.
 2. **Make your project.** Tap New sheet for this plan. The Studio selects the layout and inherits the plan information, including proposed colors and requirements.
 3. **Choose a generation brief.** For one picture, select its panel → Artwork → Review → Copy generation brief. For a section, Handoff → Briefs for groups of panels → section name.
-4. **Generate artwork outside the Studio.** Paste the brief into your ChatGPT image-generation chat with the actual approved reference images. Generate only when authorized. Save the resulting files and their source details.
+4. **Generate artwork.** Paste the brief into your ChatGPT image-generation chat with the actual approved reference images, or use the fuller package from [Make a generation package](#make-a-generation-package). Generate only when authorized. Save the resulting files and their source details.
 
 **Keep in mind:** For all missing pictures, Handoff → Every panel still without art. Copying instructions does not generate images. Do not use a brief marked NOT FOR GENERATION YET.
 
@@ -113,6 +117,93 @@ For actual production, begin with the approved plan. A blank practice sheet is u
 - group briefs: [iPad](screenshots/ipad-group-briefs.png) · [iPhone](screenshots/iphone-group-briefs.png)
 
 ![Simulated iPad view: create from plan](screenshots/ipad-create-from-plan.png)
+
+## Make a generation package
+
+*Create art*
+
+The Generate tool gathers everything an image generator needs for this sheet into one package:
+
+- the approved plan's brief;
+- the references, as actual pictures;
+- the layout;
+- the Celestial Folkcraft rules;
+- the palette and materials;
+- the Blender, Meshy and PlayCanvas needs;
+- the things that must never appear.
+
+ChatGPT stays the main way to make art. The same package also feeds Sunburst, so both routes get the same words and pictures.
+
+1. **Open Generate.** Open a sheet whose plan is approved, then tap Generate in the tool bar. Choose The whole sheet, the selected panel, or its section. New artwork starts from the plan.
+2. **Check the references.** The pictures the plan names start ticked, in its order. Image 1 matters most. Tick another reference only when it shows something the plan's pictures don't. Four is a sensible ceiling. Add a reference from the library brings in any saved picture.
+3. **Read the prompt.** What goes into the prompt lists every part. Open one to read it, or untick it to leave it out; rarely drop the restriction lists. You can change any word in the Prompt box. Back to the assembled prompt undoes your changes.
+4. **Take it to ChatGPT.** Copy prompt, then References (ZIP). Or tap Generation package (ZIP) to save the prompt, numbered references, plan and a short README together. In ChatGPT, attach the references in their numbered order and paste the prompt.
+5. **Bring the art back.** Under Import artwork made elsewhere, choose ChatGPT, then tap Import artwork and pick the picture.
+
+**Keep in mind:** Generate waits while the plan is unapproved, and shows only a reminder for anything under a founder hold. New pictures go to the generated-artwork list, each with a record of its plan, prompt, references, date and Studio build. Place in selected panel adds one to the panel as a draft for you to crop and review. Nothing is approved automatically, and a panel with approved art is never replaced.
+
+**Done when:** The picture is in the generated-artwork list and placed in its panel as a draft.
+
+## Generate with Sunburst
+
+*Create art, optional*
+
+Sunburst is OpenAI's GPT-Image-2.6 Sunburst model, reached through the Studio's own server. It costs a little each time, out of your OpenAI credit. It is temporary and optional. Everything in the section above works without it.
+
+1. **Make the package.** Follow steps 1 to 3 above.
+2. **Choose settings.** Leave Quality and Complexity on High for real concept sheets. Tap ? beside any setting for a reminder.
+   - Quality is how carefully the picture is finished. Low and Medium are for quick sketches. Extra High and Maximum spend more, their price is a guess until first used, and OpenAI may refuse them. A refusal costs nothing.
+   - Complexity is how hard the model works to follow a crowded brief. Low suits a single simple object.
+   - Size follows the sheet's shape: 2048 × 1360 for a 3:2 sheet, 2048 × 1152 for widescreen. Smaller sizes cost less.
+3. **Read the estimate.** The card shows the most this request can cost, split into prompt words, pictures in and picture out. It also shows what is left of the $2.00 Studio budget and about how many more requests like it fit.
+4. **Confirm.** Tap Generate with Sunburst. Read the confirmation, then tap Spend up to $… or Cancel.
+5. **Wait.** A sheet can take a minute or two. Keep the page open. The button stays locked so nothing is sent twice.
+6. **Review the result.** The picture arrives in the generated-artwork list with its cost. Place it, crop it and review it like any draft.
+
+**Keep in mind:**
+
+- Until the first real generation, estimates are deliberately high, because OpenAI doesn't publish exact counts for this model. A whole sheet at the defaults with four references estimates at about seventy cents. After that, the Studio learns from the real charge.
+- The $2.00 is the Studio's own budget, shared by all your devices. It is not a limit on your OpenAI account.
+- The Studio never tries again on its own:
+  - a request OpenAI refuses costs nothing;
+  - a server failure or dropped connection keeps the estimate counted until you check.
+- If the page closed, come back and tap Check for a result.
+
+**Done when:** The picture is placed as a draft and Sunburst history shows its actual cost beside the estimate.
+
+### Your first Sunburst generation
+
+This is the M5 acceptance test and the first time any OpenAI credit is spent.
+
+1. Open the T02 sheet, or another sheet with an approved plan, and tap Generate.
+2. Keep The whole sheet and New artwork. Check that Image 1 is the picture the plan names.
+3. Leave Quality and Complexity on High. Read the estimate.
+4. Tap Generate with Sunburst, then Spend up to $….
+5. When the picture arrives, tap Place in selected panel, then crop and review it.
+6. Open Sunburst history and note the actual cost beside the estimate.
+
+## Edit artwork with Sunburst
+
+*Revise art, optional*
+
+1. **Choose the picture.** In Generate, tap Edit artwork and pick the artwork to change.
+2. **Say what changes.** Write a sentence or two, for example "warm the lantern glow and remove the second path." Everything else is kept.
+3. **Add references if needed.** The artwork goes in as Image 1; any ticked references follow it.
+4. **Confirm.** Tap Edit with Sunburst, read the estimate and confirm, as when generating.
+
+**Done when:** The edited picture is in the generated-artwork list. The original is unchanged.
+
+## Check Sunburst spending or turn it off
+
+*Look after the budget*
+
+1. **See the history.** Open Sunburst history for every request, its estimate and, when known, its actual cost.
+2. **Settle an unconfirmed request.** If a request is marked unconfirmed, find its cost on your OpenAI usage page for that time. Tap Reconcile and enter that amount. The budget then counts the real figure instead of the estimate.
+3. **Turn it off.** Tap Turn Sunburst off at the bottom of the Sunburst section. It is off on every device: the buttons disappear and nothing is sent to OpenAI. Turn Sunburst on brings it back.
+
+**Keep in mind:** Turning Sunburst off keeps your history, artwork, plans and templates. The package and import keep working. To remove Sunburst completely, delete the OPENAI_API_KEY secret from the Studio Worker in Cloudflare. The Studio then says Sunburst is unavailable, and nothing else changes.
+
+**Done when:** The history matches your OpenAI usage page, or Sunburst shows as turned off.
 
 ## Import and position artwork
 
@@ -341,4 +432,4 @@ Read only the entry that matches what you see. Most problems can be resolved wit
 
 ## Source and maintenance
 
-Prepared from the [technical reference](technical-reference.md), [workflow reference](workflow-reference.md), [troubleshooting reference](troubleshooting-reference.md) and [screenshot index](screenshot-index.md) at `8fa99b7`. This is the user-facing instructional draft for founder review. Use this as the single content source for the later built-in Help workspace and fully illustrated PDF. The current repository records and founder decisions govern actual work.
+Prepared from the [technical reference](technical-reference.md), [workflow reference](workflow-reference.md), [troubleshooting reference](troubleshooting-reference.md) and [screenshot index](screenshot-index.md) at `8fa99b7`; the M5 generation and Sunburst sections follow the [Studio README](../README.md#m5-optional-sunburst-provider) and have no screenshots yet. This is the user-facing instructional draft for founder review. Use this as the single content source for the later built-in Help workspace and fully illustrated PDF. The current repository records and founder decisions govern actual work.

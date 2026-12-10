@@ -1,0 +1,59 @@
+{
+  "format": "wsh-generation-context",
+  "version": 1,
+  "note": "Generation-facing excerpt of the canonical rules, assembled into every generation package by the Concept Art Studio (D-036). Provider-independent: the same text goes to ChatGPT by hand and to Sunburst. The cited documents remain the source of truth; when they change, update this file in the same commit.",
+  "sections": {
+    "folkcraft": {
+      "title": "Celestial Folkcraft direction",
+      "sources": ["design/visual-spec.md#1-artistic-and-production-identity", "asset-foundry/rendering/visual-development.md"],
+      "text": "Celestial Folkcraft: handcrafted miniature forms made of felt, knitted and woven textiles, yarn, embroidery, painted wood, ceramic, muted brass, mottled stone and parchment, with layered botanical detail and quiet local celestial light. Soft tactile surfaces, rounded readable silhouettes, warm parchment ground and muted mulberry serif labels. The established palette anchors and character face language stay authoritative. Avoid plastic gloss, heavy black outlines, flat uniform surfaces, visual noise, excessive bloom, glitter, neon and photorealism. Shapes must read at Wander and Little Universe distance and reward a closer look."
+    },
+    "standard": {
+      "title": "Production-aware concept sheet standard",
+      "sources": ["design/visual-spec.md#5-mandatory-production-aware-art-and-image-generation", "concept-art/engine/README.md"],
+      "text": "One professional production concept sheet, every panel labelled outside the artwork, uncropped and unobstructed, with clear space between panels. Consistent camera, ground line, proportions and neutral even light with soft contact shadows across all views; true orthographic front, side and rear views where the template asks for them, plus a three-quarter view. Show both sides of anything asymmetrical. Keep the same identity, proportions, palette and materials in every panel. Show material swatches with their names and values, functional and seasonal states as matched panels, scale against the standard figure, and separated or open parts where pieces move, attach or leave gaps. Clean backgrounds; no scenery in turnaround panels."
+    },
+    "negative": {
+      "title": "Negative space and articulation",
+      "sources": ["research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol", "design/decisions.md#d-019--mandatory-negative-space-and-articulation-across-asset-builds"],
+      "text": "Intended gaps, cavities, openings and moving parts must be visibly open, never fused or filled. Limbs, straps, handles, hinges, lids, wings and hanging parts stay separate from the body with visible clearance. Attachment points are shown where they are, not hidden by pose or texture."
+    },
+    "preserve": {
+      "title": "Preservation requirements",
+      "sources": ["design/visual-spec.md", "concept-art/engine/README.md#build-and-use-a-brief"],
+      "text": "Match the approved identity reference exactly: silhouette, proportions, colour, materials and side-specific traits. Do not redesign, restyle, simplify or add features the plan does not ask for. Do not copy unrelated items, scenery, borders or other assets that appear in a reference image. Genetic tint, faces and accepted designs stay as approved."
+    },
+    "avoid": {
+      "title": "Do not include",
+      "sources": ["design/visual-spec.md#1-artistic-and-production-identity"],
+      "text": "No photorealism, plastic shine, thick black outlines, glitter, neon colours, heavy bloom, lens effects, cluttered scenery, invented characters, logos, watermarks or text other than the requested labels. No dramatic lighting in reference panels."
+    },
+    "decisions": {
+      "title": "Relevant decisions",
+      "sources": ["design/decisions.md"],
+      "text": "D-019 negative space and articulation are mandatory for every built asset. D-021 Celestial Folkcraft materials and palette govern all visual work. D-022 every new sheet is production-aware and follows its approved plan. D-026 the Master Asset Register assigns each sheet. Plan approval is not artwork approval: every generated image enters review as unreviewed."
+    }
+  },
+  "destinations": {
+    "3d": {
+      "title": "Production considerations (Blender, Meshy, PlayCanvas)",
+      "text": "This sheet guides a 3D build in Blender, sometimes started from a Meshy draft, and shipped to PlayCanvas on phones. Make real geometry legible: separate silhouette shapes from surface pattern, show which detail is mesh and which is painted, embroidered or baked relief, and keep glow as a separate local effect. Views must agree so a modeller can rebuild the form without guessing; illustrative detail must not imply expensive geometry."
+    },
+    "2d": {
+      "title": "Production considerations (2D layers and PlayCanvas UI)",
+      "text": "This sheet guides 2D artwork assembled in PlayCanvas. Keep layers separable and flat-lit, live type and controls apart from the illustration, generous clearance for text and touch targets, and states shown side by side at the same scale."
+    },
+    "scene": {
+      "title": "Production considerations (lighting and scene setup in PlayCanvas)",
+      "text": "This sheet guides lighting, sky and effect setup in PlayCanvas on phones. Show matched views of the same scene across phases or states, separate the light and particle layers from the scenery, and keep glow soft and local."
+    },
+    "material": {
+      "title": "Production considerations (materials and textures)",
+      "text": "This sheet guides tileable materials baked to portable PBR maps. Show flat, evenly lit swatches with visible repeat, scale against a known object, and matched views at the same scale; no perspective distortion in swatches."
+    },
+    "reference": {
+      "title": "Production considerations (reference sheet)",
+      "text": "This sheet is a reference for other work. Keep views clean, comparable and labelled."
+    }
+  }
+}

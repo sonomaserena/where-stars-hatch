@@ -1,12 +1,12 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
-// index and the artwork you have opened can reopen offline. The shell is cached on install.
-const CACHE = 'wsh-studio-v7';
+// index and the artwork you have opened can reopen offline. Nothing under api/ is cached. The shell is cached on install.
+const CACHE = 'wsh-studio-v9';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
   'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
   'src/app.js', 'src/studio.css', 'src/catalog.js', 'src/compose.js', 'src/fonts.js', 'src/layout.js', 'src/model.js', 'src/placeholders.js', 'src/store.js',
-  'src/production.js', 'src/pdf.js', 'src/zip.js', 'src/register.js', 'src/assets-view.js', 'src/batch.js', 'src/batch-ui.js', 'src/library-view.js', 'fonts/pdf/metrics.json', 'fonts/pdf/cormorant-garamond-latin-700-normal.ttf',
+  'src/production.js', 'src/pdf.js', 'src/zip.js', 'src/register.js', 'src/assets-view.js', 'src/batch.js', 'src/batch-ui.js', 'src/library-view.js', 'src/generation.js', 'src/generate-view.js', 'src/sunburst-cost.js', 'src/holds.js', 'fonts/pdf/metrics.json', 'fonts/pdf/cormorant-garamond-latin-700-normal.ttf',
   'fonts/pdf/eb-garamond-latin-500-normal.ttf', 'fonts/pdf/eb-garamond-latin-400-italic.ttf',
   'design-system/tokens.json', 'library/index.json', 'library/production.json',
   'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/botanical-study.layout.json',
@@ -27,7 +27,9 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  // Sunburst status, results and ledger (M5) always go to the network and are never cached.
+  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.includes('/api/')) return;
   e.respondWith(fetch(req).then((res) => {
     if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;

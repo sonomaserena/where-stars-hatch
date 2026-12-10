@@ -1,10 +1,10 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). M3 production integration and handoff (D-028) is accepted: the founder confirmed a successful functional test on iPad and iPhone on December 10, 2026; see [M3: production integration and handoff](#m3-production-integration-and-handoff). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). M3 production integration and handoff (D-028) is accepted: the founder confirmed a successful functional test on iPad and iPhone on December 10, 2026; see [M3: production integration and handoff](#m3-production-integration-and-handoff). M4 production expansion (D-035) is accepted: the founder confirmed iPhone and iPad testing went well on December 10, 2026. M5, the optional Sunburst image provider (D-036), is built and deployed and waits for the founder's first paid generation as its acceptance test; see [M5](#m5-optional-sunburst-provider). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
-Keep the Studio in this repository under `concept-art/studio/`, independently built and eventually privately hosted on Cloudflare at a separate address from the game. Do not change game code, its deployment workflow or its access gate. Browser-first, local-first, touch-friendly on iPad and iPhone; eventual installable PWA with offline editing of cached/locally imported assets. No new repository, spending, paid generation, credential handling, automated image-generation integration, or deployment is authorized by this planning record. Actual hosting setup and private access must be verified before deployment; browser storage is a draft cache, not sole durable custody.
+Keep the Studio in this repository under `concept-art/studio/`, independently built and eventually privately hosted on Cloudflare at a separate address from the game. Do not change game code, its deployment workflow or its access gate. Browser-first, local-first, touch-friendly on iPad and iPhone; eventual installable PWA with offline editing of cached/locally imported assets. No new repository, spending, paid generation, credential handling, automated image-generation integration, or deployment is authorized by this planning record. M5 (D-036) later authorized one optional paid provider, Sunburst, within a $2.00 Studio budget; see [M5](#m5-optional-sunburst-provider). Actual hosting setup and private access must be verified before deployment; browser storage is a draft cache, not sole durable custody.
 
 The [Concept Engine](../engine/README.md) remains authoritative for plans, approved identity, category coverage and approval gates; [visual specification](../../design/visual-spec.md) governs art direction; [Asset Foundry](../../asset-foundry/README.md) owns technical 3D construction, negative-space/articulation and runtime validation. Reuse existing [inventory](../README.md), plan JSON and artwork paths. No duplicate canonical library. Keep original flattened master artwork unchanged; cropped derivatives record original path, source revision, crop bounds and checksum when available.
 
@@ -49,12 +49,13 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
-| M4 expansion | Built and deployed (D-035): Assets workspace, eighteen template families with destination-aware handoff, artwork library and batch work, five workflow pilots with a synthetic baseline. Awaiting the founder's functional test on iPad and iPhone. See [M4](#m4-production-expansion) |
+| M4 expansion | Built and deployed (D-035): Assets workspace, eighteen template families with destination-aware handoff, artwork library and batch work, five workflow pilots with a synthetic baseline. Founder-confirmed functional pass on iPhone and iPad (December 10, 2026); accepted for reported test scope. See [M4](#m4-production-expansion) |
+| M5 Sunburst | Built and deployed (D-036): a generation package for every sheet, import of artwork made elsewhere, and the optional Sunburst provider with a $2.00 Studio budget ledger. Tested with mocked API responses only; the first paid generation is the founder's acceptance test. See [M5](#m5-optional-sunburst-provider) |
 
 | Module | Where it stands |
 | --- | --- |
 | 1. Asset Library | Registered artwork with provenance, recorded status, register citations, usage and duplicate checks; favourites, tags, collections and derived crops on this device (M4c); stable identities from the Master Asset Register (verbatim, checksummed copy); the Assets workspace browses identities, sheets, collections, coverage and production state (M4a) |
-| 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group |
+| 2. Concept Planner | Read-only plans with status, register assignment, coverage and copyable briefs; a new sheet from a plan inherits identity, status, palette, written specs and proposed requirements; briefs per panel or group; a generation package per sheet, panel or section with inspectable context and chosen references (M5) |
 | 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
 | 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, eighteen template families, layout presets and shared palettes |
 | 5. Revisions and approval | Per-slot history and restore, named revisions, slot locks, and a dated founder review per panel (draft, approved, needs changes) that reopens when the art changes; no approval is ever automatic |
@@ -62,7 +63,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 ## Immediate handoff
 
-Next writer: M3 is accepted. M4 is built and deployed and waits for the founder's functional test; see the [continuation record](#continuation-record). Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M4 is accepted. M5 is built and deployed and waits for the founder's first paid Sunburst generation; see the [continuation record](#continuation-record). Never send a paid request yourself. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -436,15 +437,164 @@ The pilots found nine problems and fixed eight. Asset pages can now open a *Blan
 
 - **Automated (Node):** layout, compose, worker, production, register, families and batch logic; all in the deploy workflow.
 - **Simulated device (Chromium emulation):** browser workflow, Assets workspace, library and batch work at iPhone 13 size, every family's text fit, pilots at iPad Pro 11 and phone width. Full suite: `node --test test/*.test.mjs`.
-- **Physical device:** none by an agent. M2b and M3 device acceptance stands; M4 has not been tried on a real iPad or iPhone.
-- **Founder acceptance:** M4 is not yet accepted. The founder checklist in the M4 handoff report covers the test.
+- **Physical device:** none by an agent. M2b and M3 device acceptance stands; the founder tested M4 on iPhone and iPad.
+- **Founder acceptance:** accepted. The founder confirmed on December 10, 2026 that iPhone and iPad testing went well and approved M4.
 
 **Limitations.** Perceptual duplicate detection is a heuristic on 64-bit hashes of whole sheets. A library organisation lives on one device until restored from a backup elsewhere. Packages run to 9–15 MB because each page is rendered at 2×. The pilot baseline has no human timing yet.
 
 **Deferred.** Register editing through a reviewable change-set: nothing in M4 needed it, so the register stays read-only in the Studio. Real-art pilot timing. The character turnaround's maximum-count label. The separate Where Wonder Sleeps artwork and production work, now released from its temporary hold.
 
-### Continuation record
+## M5: optional Sunburst provider
 
-- Last completed checkpoint: M4d, which completes M4. Revision: the commit that adds the M4d section on main.
-- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/overflow.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`; pilots with `node tools/run-m4d-pilots.mjs`.
-- Next: the founder's functional test of M4 on iPad and iPhone. Then, by founder direction, either a real-art pilot to replace the synthetic baseline's open fields or the next assignment. The Where Wonder Sleeps hold was released by the founder on December 10, 2026; its approved plans may resume at 04B.
+Founder authorization: December 10, 2026 (D-036). ChatGPT's native generator stays the primary tool. Everything in this milestone except the Sunburst section itself works without Sunburst, without an OpenAI key and without paid access. The plain-language walkthrough is in the [Founder’s Guide](guide/founders-guide.md#make-a-generation-package).
+
+### Generation package
+
+The **Generate** tool sits beside Handoff. For the whole sheet, the selected panel or that panel's section, it assembles a package from these parts:
+
+- **Task:** the sheet's identity and register assignment.
+- **References:** each one numbered with its role, and sent as an actual image. The images the approved plan names start chosen. Register pointers and related registered art are offered after them, because the plan is the asset-specific authority. The T01 plan, for instance, excludes the older individual T01 sheet that the register still points to.
+- **Plan brief:** the approved plan's own image-generation brief, verbatim.
+- **Sheet layout:** sections, panel labels and their shapes.
+- **Canonical context:** the [generation context](../engine/generation-context.json), a short generation-facing excerpt of the canonical rules with its sources cited. It covers Celestial Folkcraft, the production-aware sheet standard, negative space and articulation, preservation, exclusions and relevant decisions.
+- **Palette, materials and proportions:** the sheet's swatches, plus the plan's materials and proportions with custody notes left out.
+- **Requirements:** the sheet's construction requirements.
+- **Destination notes:** Blender, Meshy and PlayCanvas considerations for 3D, with other notes for 2D, scene and material work.
+- **Closing line:** the critical constraints, repeated at the end.
+
+Every part can be read and switched off, and the final prompt can be edited, with the package recording that you did. Edit mode sends a short "change only this" prompt with the artwork as Image 1.
+
+The same package goes either way:
+
+- **By hand:** Copy prompt, References (ZIP), or the Generation package (ZIP) with its README, prompt, `package.json`, numbered references and a plan copy.
+- **To Sunburst:** the same prompt and the same images.
+
+Generation waits for an approved plan. The package is also withheld entirely for any assignment under a founder hold in [`holds.json`](holds.json); the browser and the server both read the holds from the published `library/production.json`, and the server refuses if it cannot read them. The Where Wonder Sleeps hold was released on December 10, 2026, so BRD-001 to BRD-003 now generate under their approved plans like any other sheet.
+
+Artwork made elsewhere comes back through **Import artwork**, choosing the tool used. Generated and imported pictures are kept on the device and in backups, in the `generation` library kind. Each carries a record (`wsh-studio-generated-artwork`) with these fields:
+
+- asset, sheet assignment, plan id, revision, status and checksum;
+- provider, model and settings;
+- the prompt and whether it was edited;
+- the references, by path and checksum;
+- the repository revision, from `build.json`, written at build;
+- estimated and actual cost, request id and ledger key;
+- the date, the image checksum and size;
+- `review: unreviewed`.
+
+Placing a picture in a panel makes it a project source with that record attached. The panel starts as a draft, and production packages carry the record in `sources/provenance.json`. A panel with approved art is never replaced, and nothing is approved automatically.
+
+### Sunburst
+
+**Routes.** [deploy/sunburst.js](deploy/sunburst.js) adds routes under `/concept-art/studio/api/sunburst/` to the existing Worker. They run only after the same Access JWT check. POSTs also need the Studio's own header and a same-origin page. Every other path stays read-only.
+
+**The key.** The OpenAI key is the Worker secret `OPENAI_API_KEY`. It is used only in the Worker's request to OpenAI. Error text from OpenAI is scrubbed of anything shaped like a key before it reaches the browser.
+
+**Endpoints.** A text-only generation goes to `images/generations` as JSON. References and edits go to `images/edits` as multipart `image[]`, with the artwork first for an edit. The model is `gpt-image-2.6-sunburst`, with `n: 1`, PNG output, and quality and complexity as chosen.
+
+**Defaults:**
+
+- Quality High and Complexity High.
+- Size 2048 × 1152 when the target is near 16:9. Otherwise the target's own shape at a 2048 long edge: 2048 × 1360 for the 3:2 sheets.
+- 2048 × 1152 and cheaper fixed sizes stay on offer.
+
+**Labels and the values sent:**
+
+| Label | Value sent |
+| --- | --- |
+| Quality: Low, Medium, High, Extra High, Maximum | `low`, `medium`, `high`, `xhigh`, `max` |
+| Complexity: Low, Medium, High | `low`, `medium`, `high` |
+
+**Budget ledger.** The ledger is one SQLite-backed Durable Object, `SunburstLedger`, which the Workers Free plan allows; nothing else was provisioned. Every request works like this:
+
+1. The browser shows an estimate covering prompt text, images in and picture out.
+2. The founder confirms that amount explicitly. The confirmation also shows what the budget leaves afterwards.
+3. The server recomputes the estimate and refuses if it rose.
+4. The server reserves the estimate against the $2.00 budget (`SUNBURST_BUDGET_USD`) and sends exactly one request. Only one request can run at a time, and a reused request key is refused.
+
+**Settlement:**
+
+| Outcome | How it is counted |
+| --- | --- |
+| Finished | Settled from the `usage` OpenAI returns, priced at the published rates |
+| Clear refusal (4xx) | Released, nothing counted |
+| Server error, timeout, cut-off answer, or a reservation silent for six minutes | Unconfirmed: counted at the estimate until the founder reconciles it from the OpenAI usage page |
+
+**No retries.** Nothing retries automatically, and nothing runs in the background.
+
+**Recovery.** The Worker keeps the finished response until the device confirms it has the image, so a dropped page can use *Check for a result*.
+
+**What the budget is not.** The Studio budget is the Studio's own limit, not an OpenAI account limit, and the Studio says so wherever it shows money.
+
+**Estimates.** Per-image token counts for this model are not published. Until real usage is measured, each estimate is an upper bound:
+
+- Picture out: the previous model's published High rate (4,160 tokens per 1024 × 1024), scaled by area. Extra High and Maximum are assumed at 2× and 3× High.
+- Images in: 6,500 tokens per image.
+- Prompt text: one token per three characters.
+- All of these get 25 % headroom.
+
+After a real generation, the largest measured rate plus 15 % replaces each assumption.
+
+At the defaults, a whole-sheet request with four references estimates at about $0.70. That is two generations within the budget before any measurement.
+
+**Turning it off.** *Turn Sunburst off* applies to every device. Requests stop, and history, artwork, plans and templates stay. The package and import keep working.
+
+**Without the key.** If the key is removed, or on the local server, Sunburst reports itself unavailable and nothing else changes.
+
+### M5 test record
+
+**Automated (Node):** [test/sunburst.test.mjs](test/sunburst.test.mjs), 21 tests:
+
+- labels, defaults, sizes and estimates;
+- actual cost and calibration;
+- request construction;
+- validation;
+- Access on every route, plus the header and origin checks;
+- the read-only remainder;
+- behaviour without a key;
+- a full generation with stored result and acknowledgement;
+- references and edits;
+- duplicate and concurrent refusals, budget and stale-confirmation refusals;
+- refusals that release, and server errors and network failures counted until reconciled, with no retry;
+- the stale reservation;
+- turning Sunburst off, founder holds read from the published index (refusing when unreadable) and the plan gate;
+- a scan showing the key never appears in any response.
+
+**Automated (Node):** [test/generation.test.mjs](test/generation.test.mjs), 8 tests: brief extraction, reference order, selective assembly, panel targets, the gates, edit packages, the artwork record and the context file's sources.
+
+Both files run in the deploy workflow. OpenAI is mocked in every test.
+
+**Simulated device (Chromium):** [test/generate.test.mjs](test/generate.test.mjs) at iPhone 13 and iPad Pro 11 sizes, against a mocked API:
+
+- the package without the hosted API, with its ZIP contents checked;
+- inspecting and changing the context and the references;
+- disabled and enabled states;
+- estimate, tooltip, cancel, confirm and the running-request lock;
+- the stored record, placement as a draft, and the approved panel left unreplaced;
+- ChatGPT import and edit mode;
+- an error shown with no retry;
+- the hold;
+- no key configured;
+- no horizontal overflow and no page errors.
+
+**Not tested:** a real OpenAI request (by instruction: no credit was spent), a real iPhone or iPad, and real Worker CPU time on a multi-megabyte image. The full suite is 201 of 201. `test/assets.test.mjs` was brought in line with the founder's release of the Where Wonder Sleeps hold: it now checks the released state, and checks hold behaviour against a synthetic hold served in place of the real index.
+
+**Limitations.**
+
+- The cost estimate rests on assumed token counts until the first real generation.
+- Quality `xhigh` and `max` and the `complexity` field are documented for this model, but the API reference is inconsistent about `xhigh` and `max`. A refusal of either is released at no cost.
+- The Workers Free plan allows 10 ms of CPU per request, and waiting on OpenAI does not count. Reading a multi-megabyte form and response is mostly native work, but it has not been measured on Cloudflare.
+- If the page closes while Sunburst works, the Worker keeps going only for the platform's grace period. Past that, the request is counted at the estimate and *Check for a result* may find nothing.
+- Reconciling against OpenAI's own usage records is manual, because the Costs API needs an admin key the Studio does not have.
+
+## Continuation record
+
+- **Last completed checkpoint:** M5, built and deployed. Revision: the commit that adds this section on main.
+- **Tests:**
+  - `node --test test/*.test.mjs`
+  - `node validate.mjs`
+  - `node tools/build-library.mjs --check`
+  - `node tools/build-site.mjs`
+- **Rule:** never send a real Sunburst request from an agent session.
+- **Next:** the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
+- **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

@@ -61,7 +61,7 @@ export async function listSnapshots(projectId) {
 
 // The device library layer (M4c): favourites, tags, collections, derived crops, layout presets and shared
 // palettes. Personal working aids on this device, never repository records; they travel in backups.
-export const LIBRARY_KINDS = ['fav', 'tags', 'collection', 'crop', 'preset', 'palette'];
+export const LIBRARY_KINDS = ['fav', 'tags', 'collection', 'crop', 'preset', 'palette', 'generation'];
 export const listLibrary = async (kind) => (await run('library', 'readonly', (s) => (kind ? s.index('kind').getAll(kind) : s.getAll())))
   .sort((a, b) => (a.createdAt ?? '').localeCompare(b.createdAt ?? '') || a.id.localeCompare(b.id));
 export const putLibrary = (item) => {

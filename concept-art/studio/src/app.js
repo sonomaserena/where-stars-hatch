@@ -14,6 +14,7 @@ import { gridRects, sectionImageSlots, planFill, applyFill, paletteOf, applyPale
 import { indexes, stateOf } from './register.js';
 import { createBatchUI } from './batch-ui.js';
 import { createLibraryView } from './library-view.js';
+import { createGenerateView } from './generate-view.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -730,7 +731,7 @@ function bindCanvas() {
 
 // ---------- contextual tools ----------
 
-const TOOL_TITLES = { artwork: 'Artwork', text: 'Text', layers: 'Layers', layout: 'Layout', sheet: 'Sheet', handoff: 'Production handoff', export: 'Export and save' };
+const TOOL_TITLES = { artwork: 'Artwork', text: 'Text', layers: 'Layers', layout: 'Layout', sheet: 'Sheet', handoff: 'Production handoff', generate: 'Generate artwork', export: 'Export and save' };
 function showTool(tool, { open = true } = {}) {
   state.tool = tool;
   const panel = tool === 'artwork' || tool === 'text' ? 'edit' : tool;
@@ -741,6 +742,7 @@ function showTool(tool, { open = true } = {}) {
   $('tools-wrap').classList.toggle('open', state.toolOpen);
   if (panel === 'edit' && state.project) { renderEditPicker(); renderEditor(); }
   if (panel === 'handoff' && state.project) loadLibrary().then(renderHandoff).catch((e) => toast('Library unavailable: ' + e.message));
+  if (panel === 'generate' && state.project) loadLibrary().then(() => generate.open()).catch((e) => toast('Generate unavailable: ' + e.message));
 }
 function closeTool() { state.toolOpen = false; $('tools-wrap').classList.remove('open'); }
 function renderEditPicker() {
@@ -842,12 +844,12 @@ function deliver(name, blob, where = 'ready') {
   toast(`${name} is ready: tap Save or share`);
 }
 function renderReady() {
-  for (const where of ['ready', 'home-ready', 'assets-ready']) {
+  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready']) {
     $(where).innerHTML = state.outbox.map((r, i) => r.where === where ? `<div class="row"><span>${esc(r.name)} · ${(r.file.size / 1e6).toFixed(2)} MB</span><button class="primary" data-share="${i}">Save or share</button><button data-unready="${i}">✕</button></div>` : '').join('');
   }
 }
 function bindReady() {
-  for (const where of ['ready', 'home-ready', 'assets-ready']) $(where).addEventListener('click', async (e) => {
+  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready']) $(where).addEventListener('click', async (e) => {
     const i = e.target.closest('[data-share],[data-unready]');
     if (!i) return;
     const k = Number(i.dataset.share ?? i.dataset.unready);
@@ -1538,10 +1540,36 @@ const library = createLibraryView({ $, esc, toast, store, STUDIO, REPO_ROOT,
   openAssignment: async (id) => { showView('assets'); await assets.show(); assets.openAssignment(id); },
 });
 
+// Generated or imported artwork into the selected picture panel (M5). An approved panel is never replaced;
+// the placed picture becomes a project source with its full generation record and starts as a draft.
+async function placeGenerated(g) {
+  const slotId = imageTarget();
+  if (!slotId) return toast('Select the picture panel to place it in');
+  const p = panels(state.template, state.project).find((x) => x.id === slotId);
+  if (p?.status === 'approved') return toast(`${p.label} has approved art; it is not replaced. Choose another panel, or change its review first.`);
+  const r = g.record;
+  const id = 'gen-' + r.sha256.slice(0, 10);
+  if (!state.project.sources[id]) {
+    const blob = await (await fetch(g.data)).blob();
+    state.project = addSource(state.project, id, { name: `${r.providerLabel} ${r.generatedAt.slice(0, 10)}`, mime: 'image/png', sha256: r.sha256, width: r.width, height: r.height, data: g.data,
+      status: `generated with ${r.providerLabel}${r.model ? ' (' + r.model + ')' : ''}, unreviewed; not approved artwork`, importedAt: new Date().toISOString(), generation: r });
+    const view = URL.createObjectURL(blob);
+    sourceCache.set(r.sha256, { href: g.data, view, blob, status: 'verified' });
+    state.sources[id] = { href: view, width: r.width, height: r.height, blob };
+    state.sourceStatus[id] = 'verified';
+  }
+  state.selected = slotId;
+  commit(slotPatch(id, { x: 0, y: 0, w: r.width, h: r.height }), `${r.provider} artwork ${r.sha256.slice(0, 8)}`);
+  toast(`Placed in ${p?.label ?? slotId} as a draft. Set its crop, then review it.`);
+}
+const generate = createGenerateView({ state, $, esc, toast, STUDIO, REPO_ROOT, loadLibrary, panelPng, toDataUrl, imageSize, sha256Hex, makeZip, copyText, runExport, placeGenerated,
+  deliver: (name, blob) => deliver(name, blob, 'gen-ready') });
+
 function select(id, { fromCanvas = false } = {}) {
   state.selected = id;
   const kind = id && slotById(id)?.kind;
-  const tool = kind === 'image' ? 'artwork' : kind ? 'text' : state.tool;
+  // While generating, picking a picture panel chooses the generation target instead of opening its editor.
+  const tool = kind === 'image' ? (state.tool === 'generate' ? 'generate' : 'artwork') : kind ? 'text' : state.tool;
   // On a phone, tapping a picture on the canvas keeps the canvas clear for dragging; anything else opens its editor.
   const open = !narrow() || !(fromCanvas && kind === 'image') || (state.toolOpen && state.tool === tool);
   render(); renderLists();
@@ -1566,7 +1594,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { assets, library, batchUI, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { assets, library, batchUI, generate, placeGenerated, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };

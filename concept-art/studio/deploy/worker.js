@@ -3,7 +3,11 @@
 // do not receive ctx.access, so the guard verifies the Access JWT itself (Cf-Access-Jwt-Assertion):
 // RS256 signature against the team's published keys, issuer, audience, expiry and not-before. Anything
 // missing, malformed or unverifiable gets 403 "locked", so if Access were ever detached the Studio would
-// stay closed rather than go public. No dependencies: Web Crypto only. Read-only: GET/HEAD.
+// stay closed rather than go public. No dependencies: Web Crypto only. Read-only (GET/HEAD) everywhere
+// except the optional Sunburst routes under /concept-art/studio/api/sunburst/ (M5, deploy/sunburst.js),
+// which run only after the same Access check and never expose the OpenAI key.
+import { handleSunburst } from './sunburst.js';
+export { SunburstLedger } from './sunburst.js';
 const LOCKED = `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Concept Art Studio · locked</title><body style="font:17px Georgia,serif;background:#EFE4D4;color:#4F202B;padding:40px">
 <h1 style="font-weight:700">Concept Art Studio</h1><p>This private workspace is locked. Sign-in protection is not active for this address.</p>`;
@@ -62,12 +66,19 @@ export function resetKeyCache() { jwks = { url: '', at: 0, keys: new Map() }; }
 const locked = () => new Response(LOCKED, { status: 403, headers: { 'Content-Type': 'text/html; charset=utf-8', ...HARDEN } });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
       await verifyAccessJwt(request.headers.get('Cf-Access-Jwt-Assertion'), { teamDomain: env.TEAM_DOMAIN, aud: env.POLICY_AUD });
     } catch { return locked(); }
-    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Read-only', { status: 405, headers: { Allow: 'GET, HEAD' } });
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/concept-art/studio/api/')) {
+      if (url.pathname.startsWith('/concept-art/studio/api/sunburst/')) {
+        try { return await handleSunburst(request, env, ctx, url); }
+        catch { return new Response(JSON.stringify({ error: 'server', plain: 'The Studio server hit an error. Nothing further was sent.' }), { status: 500, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }); }
+      }
+      return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') return new Response('Read-only', { status: 405, headers: { Allow: 'GET, HEAD' } });
     if (url.pathname === '/' || url.pathname === '/index.html') return Response.redirect(new URL('/concept-art/studio/', url), 302);
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
