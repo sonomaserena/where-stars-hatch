@@ -1,0 +1,81 @@
+{
+  "assetId": "D022-cottage-dressing-study",
+  "sourceRevision": "game da08c9afaba7fa8bfd4e3a187e87e9415ea8ab93; visual spec 2006aafd6aa2f445f39f7e8765571701450d38a7",
+  "route": "procedural PlayCanvas cottage study",
+  "intent": {
+    "requiredGaps": [
+      "door approach and step headroom",
+      "wreath center",
+      "space between hanging bulbs"
+    ],
+    "allowedConnections": [
+      "strand to eave",
+      "bulbs to strand",
+      "wreath to door",
+      "ornaments to potted fir"
+    ],
+    "movingParts": [
+      "ambient motes in a separate layer"
+    ],
+    "rangeOfMotion": [
+      "static dressing; bounded motion offset for motes only"
+    ],
+    "targetCamera": "Wander and Little Universe",
+    "budgetBasis": "compare the pinned cottage scene on founder iPhone"
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Study anchors, required gaps and comparison build recorded; static kit does not alter interaction geometry.",
+      "evidence": [
+        "asset-foundry/integration/README.md",
+        "asset-foundry/integration/garden.patch"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Automated approach and topology checks passed. Full art and clearance review outstanding.",
+      "evidence": []
+    },
+    "articulation": {
+      "status": "not-applicable",
+      "note": "Decorative props are static. Motes translate as a batch without rig or physical contact.",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Desktop smoke passed; physical phone benchmark and visual review outstanding.",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": null,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

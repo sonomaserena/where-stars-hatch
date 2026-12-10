@@ -1,0 +1,518 @@
+diff --git a/game/index.html b/game/index.html
+index 1ab82c9cec84977551b304edb6f2076ca3ba2656..da25e78a525e65f1c28e3a9fe64892929c4edc71 100644
+--- a/game/index.html
++++ b/game/index.html
+@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
+ #game{position:fixed;inset:0;display:none;touch-action:none;-webkit-user-select:none;user-select:none;background:var(--sky,linear-gradient(180deg,#9fb0e0,#c3cdee 40%,#ecdfe6 70%,#fbead6))}
+ #game.on{display:block}
+ #stars{position:absolute;inset:0;opacity:0;pointer-events:none;background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 28% 8%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 47% 22%,#fff8e0 60%,transparent 61%),radial-gradient(1px 1px at 63% 12%,#fff 60%,transparent 61%),radial-gradient(1.6px 1.6px at 81% 26%,#ffeec8 60%,transparent 61%),radial-gradient(1px 1px at 91% 7%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 37% 34%,#fff 60%,transparent 61%),radial-gradient(1.2px 1.2px at 7% 40%,#fff 60%,transparent 61%),radial-gradient(1px 1px at 72% 40%,#fff 60%,transparent 61%),radial-gradient(1.3px 1.3px at 55% 4%,#fff 60%,transparent 61%)}
++#cosmos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#game.spot #cosmos{visibility:hidden}
+ #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+ .top{position:absolute;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px calc(env(safe-area-inset-left) + 10px);pointer-events:none}
+ .top>*{pointer-events:auto}.top .grow{flex:1}
+@@ -266,6 +267,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
+ 
+ <section id="game" aria-label="The planet">
+   <div id="stars"></div>
++  <canvas id="cosmos" role="img" aria-label="Garden sky"></canvas>
+   <canvas id="scene"></canvas>
+   <div id="fade"></div>
+   <div id="night" hidden aria-live="polite"><p class="name" id="night-text"></p></div>
+@@ -318,6 +320,8 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
+     <label class="toggle">Music<input type="checkbox" data-set="music"></label>
+     <label class="toggle">Sounds<input type="checkbox" data-set="sounds"></label>
+     <label class="toggle">Voices<input type="checkbox" data-set="voices"></label>
++    <label class="toggle">Cozy garden decorations<input type="checkbox" data-set="cozyDecor"></label>
++    <label class="toggle">Festive decorations<input type="checkbox" data-set="festiveDecor"></label>
+     <label class="toggle">Reduce motion<input type="checkbox" data-set="reducedMotion"></label>
+     <div id="births-menu" hidden>
+     <h3>Your two births</h3>
+diff --git a/game/src/app/garden-sky.js b/game/src/app/garden-sky.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..25024cf24c2b3094e103f850fa25ccb54614f1e7
+--- /dev/null
++++ b/game/src/app/garden-sky.js
+@@ -0,0 +1,53 @@
++// Paint only on a changed identity, camera mode, viewport or event. Opacity follows existing sky timing.
++import { cosmosV1, skyEvent } from '../core/cosmos.mjs';
++export function gardenSky(canvas, profile) {
++  const sky = cosmosV1(profile);
++  let previous = '';
++  return function update(night, wide, time, fullMoon) {
++    const w = canvas.clientWidth, h = canvas.clientHeight;
++    if (!w || !h) return;
++    canvas.style.opacity = night.toFixed(2);
++    const event = skyEvent(sky.seed,time);
++    const visible = night > 0.25;
++    const key = [w,h,wide,event,fullMoon,visible].join('/');
++    if (key === previous) return;
++    previous = key;
++    canvas.setAttribute('aria-label', visible ? 'Symbolic garden sky' + (event ? ' with a ' + event : '') + (fullMoon ? '. Moon near full.' : '.') : 'Daylight over the garden');
++    canvas.width = w; canvas.height = h;
++    const ctx = canvas.getContext('2d');
++    if (!ctx) return;
++    const dot = (x,y,r,color) => { ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x*w,y*h,r,0,2*Math.PI); ctx.fill(); };
++    sky.clouds.forEach(({x,y,r},i) => {
++      const wash = ctx.createRadialGradient(x*w,y*h,0,x*w,y*h,w*r);
++      wash.addColorStop(0,sky.colors[i%2]+(wide?'48':'20')); wash.addColorStop(1,sky.colors[i%2]+'00');
++      ctx.fillStyle=wash; ctx.fillRect(0,0,w,h);
++    });
++    for (const star of sky.stars.slice(0,wide?48:20)) dot(star.x,star.y,star.r,'#fff3dfb8');
++    const {x,y} = sky.clouds[0], size = wide ? 0.055 : 0.026;
++    const ends = [[x-size,y],[x+size,y]];
++    ctx.strokeStyle=sky.colors[0]+'85'; ctx.lineWidth=0.9; ctx.beginPath();
++    ctx.moveTo((x-size)*w,y*h);
++    switch(sky.motif){
++      case 'square': ctx.lineTo(x*w,y*h-size*w);ctx.lineTo((x+size)*w,y*h);ctx.lineTo(x*w,y*h+size*w);ctx.closePath();break;
++      case 'trine': ctx.lineTo(x*w,y*h-size*w);ctx.lineTo((x+size)*w,y*h);ctx.closePath();break;
++      case 'opposition': ctx.quadraticCurveTo(x*w,y*h+size*w,(x+size)*w,y*h);break;
++      case 'conjunction': ctx.arc(x*w,y*h,size*w,Math.PI,Math.PI*3);break;
++      default: ctx.quadraticCurveTo(x*w,y*h-size*w*0.45,(x+size)*w,y*h);
++    }
++    ctx.stroke(); ends.forEach(([a,b],i)=>dot(a,b,wide?2.2:1.5,sky.colors[i]));
++    // The Moon itself remains in the telescope. The synthetic field has no astronomical coordinates.
++    if (!event) return;
++    ctx.beginPath();
++    if(event==='aurora'){
++      ctx.strokeStyle=sky.colors[1]+'65';ctx.lineWidth=5;
++      ctx.moveTo(0,h*0.2);ctx.bezierCurveTo(w*0.3,h*0.03,w*0.6,h*0.32,w,h*0.09);
++    }else{
++      const comet=event==='comet';
++      ctx.strokeStyle=comet?'#e8bd7799':'#fff3df99';ctx.lineWidth=comet?2:1;
++      dot(0.62,0.19,comet?2.5:1.4,'#fff3df');
++      // dot starts its own path; draw the tail after the head.
++      ctx.beginPath();ctx.moveTo(w*0.62,h*0.19);ctx.quadraticCurveTo(w*0.68,h*0.17,w*0.72,h*(comet?0.16:0.13));
++    }
++    ctx.stroke();
++  };
++}
+diff --git a/game/src/app/main.js b/game/src/app/main.js
+index 5e77ef74c88c8b02a1b54c7bbe067c2f125ff346..4e0e5134efd1205c7c41de168f94968beed00799 100644
+--- a/game/src/app/main.js
++++ b/game/src/app/main.js
+@@ -14,7 +14,9 @@ import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, fr
+ import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
+ import { JOURNAL, BOND, GROWTH } from '../core/content.js';
+ import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
+-import { clockText, season } from '../core/sky.js';
++import { gardenSky } from './garden-sky.js';
++import { gardenLayers, SEASONS } from '../core/seasons.mjs';
++import { clockText, season, moonTonight } from '../core/sky.js';
+ import { createRenderer } from '../render/playcanvas.js';
+ import { createAudio } from '../platform/audio.js';
+ import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
+@@ -108,12 +110,18 @@ function confirmFresh() {
+ }
+ 
+ // ---------- starting the evening ----------
+-let R, game, trees, parts = {};
++let R, game, trees, parts = {}, cozyLayer, festiveLayer, ambientPatch, drawCosmos;
++const visitDate = new Date();
++function applyGardenDecor() {
++  const layers = gardenLayers(SEASON, garden.settings, visitDate.getMonth()+1);
++  cozyLayer.show(layers.cozy);
++  festiveLayer.show(layers.festive);
++}
+ async function begin(g) {
+   garden = g; started = true;
+   $('births').hidden = true;
+   audio.start();
+-  for (const [k, on] of Object.entries(garden.settings)) if (k !== 'reducedMotion') audio.set(k, on);
++  for (const [k, on] of Object.entries(garden.settings)) if (['music','voices','sounds'].includes(k)) audio.set(k, on);
+   $('start').hidden = true; $('loading').hidden = false;
+   const say = (t, p) => { $('loading-text').textContent = t; if (p != null) $('bar').style.width = p + '%'; };
+   say('Unpacking the doll…', 30);
+@@ -124,7 +132,13 @@ async function begin(g) {
+   $('game').classList.add('on');
+   R = createRenderer($('scene'));
+   const decor = buildDecor({ season: SEASON });
+-  R.addStatic(buildPlanet(), 'lit');
++  const terrain = buildPlanet(SEASON);
++  R.addStatic(terrain, 'lit');
++  cozyLayer = R.node(decor.cozy, 'glow');
++  festiveLayer = R.node(decor.festive, 'lit');
++  ambientPatch = R.node(decor.motes, SEASON === 'summer' ? 'firefly' : 'lit');
++  applyGardenDecor();
++  drawCosmos = gardenSky($('cosmos'), lookNow());
+   R.addStatic(decor.lit, 'lit');
+   R.addStatic(decor.water, 'water');
+   R.addStatic(decor.glow, 'glow');
+@@ -145,7 +159,7 @@ async function begin(g) {
+   bird.tint('Knit sweater', [0.7, 0.62, 0.86]);
+   bird.tint('Corduroy', [0.56, 0.66, 0.5]);
+   bird.tint('Coiled hair', [0.86, 0.78, 0.62]);
+-  bird.attach('Head', R.node(birdsongHat(season(new Date())), 'prop'), [0, 0.5, -0.04], quatAxis([1, 0, 0], -0.1));
++  bird.attach('Head', R.node(birdsongHat(SEASON), 'prop'), [0, 0.5, -0.04], quatAxis([1, 0, 0], -0.1));
+   bird.attach('Head', R.node(bunsMesh(), 'prop'), [0, 0.3, -0.3]);
+   bird.attach('Head', R.node(glassesMesh(), 'prop'), [0, 0.3, 0.36]);
+   parts = makeProps();
+@@ -176,7 +190,7 @@ async function begin(g) {
+   $('title').hidden = true;
+   $('fps').hidden = !/[?&#]fps/.test(location.href);
+   R.start(step);
+-  sceneTris = buildPlanet().indices.length / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
++  sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
+   dollTris = dollTriangles(doll.bytes);
+   dollInfo = doll;
+ }
+@@ -191,15 +205,15 @@ async function readyCreature(family, stage) {
+   return { c, prep, b, family };
+ }
+ function showCreature({ c, prep, b, family }, keepOld = false) {
+-  const old = parts.creature, eyes = [];
+-  for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); }
++  const old = parts.creature, eyes = [], mouths = [];
++  for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); if (pin.name === 'mouth') mouths.push([n,pin]); }
+   // growing up (design 5): two wing buds, one in each person's colour, riding its chest from the budling on;
+   // and at its mouth, the apple it carries once it can
+   const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
+   parts.buds = prep.buds.map((d, i) => { const n = R.node(budMesh(coat[i] || coat[0], i ? -1 : 1), 'prop'); c.attach(d.bone, n, d.p, d.r); n.show(false); return [n, d, i ? -1 : 1]; });
+   parts.mouthApple = null;
+   if (prep.hold) { const n = parts.mouthApple = R.node(appleMesh(), 'prop'); c.attach(prep.hold.bone, n, prep.hold.p); n.local(null, null, [1.4, 1.4, 1.4]); n.show(false); }
+-  Object.assign(parts, { creature: c, creatureEyes: eyes, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
++  Object.assign(parts, { creature: c, creatureEyes: eyes, creatureMouths: mouths, creatureFamily: family, creatureStage: prep.stage, creatureBones: prep.bones, creatureTail: prep.tail });
+   creatureInfo = b.name + ', ' + Math.round(b.total / 1024) + ' KB, ' + b.check;
+   R.stage.include(c);
+   if (!keepOld) old?.entity.destroy();
+@@ -229,7 +243,8 @@ function endPreview() {
+ // how much bigger than its model to draw it: 1 with its stage's own model, more while one stands in
+ const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
+ // the real season (northern hemisphere for now); a local-only override exists for layout checks
+-const SEASON = (() => { try { return localStorage.getItem('wsh-season') || season(new Date()); } catch { return season(new Date()); } })();
++const SEASON = (() => { try { const override = localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
++const nearFull = moonTonight(visitDate).lit >= 0.995;
+ const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+ function makeProps() {
+@@ -301,6 +316,7 @@ function takePortrait(stage) {
+     const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
+     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, 1, 1]);
++    for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+     drawBuds(stage !== 'hatchling', 0, 0); P.mouthApple?.show(false);
+     const half = 0.44 * STAGE_SCALE.budling, tan = Math.tan(R.fov * Math.PI / 360) * Math.min(1, R.aspect), d = half / tan;
+     const centre = [floor[0], floor[1] + 0.33 * STAGE_SCALE.budling, floor[2]];
+@@ -494,9 +510,10 @@ function draw(f, dt = 1 / 60) {
+     P.creature.set(H.pos, H.quat, hs);
+     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
+     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
+-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail });
++    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail });
+     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
++    for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+   }
+   P.eyes.local(P.H.eyesAt, null, [1, Math.max(0.1, H.eyes), 1]);
+   P.earL.local([-P.H.earAt[0], P.H.earAt[1], P.H.earAt[2]], quatMul(quatAxis([0, 0, 1], 0.22 + H.ears[0] * 0.5), quatAxis([1, 0, 0], -0.18 - H.ears[0] * 0.3)));
+@@ -524,6 +541,12 @@ function draw(f, dt = 1 / 60) {
+   const s = f.sky;
+   R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow });
+   skyCss(s);
++  ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));
++  if (!reduced()) {
++    const t = H.t;
++    ambientPatch.set([0.10*Math.sin(t*0.52),0.08*Math.sin(t*0.73),0]);
++  }
++  drawCosmos(s.stars, game.camera.view === 'planet', visitDate.getTime(), nearFull);
+   audio.night((s.hour - 18.4) / 2);
+   actionButton(f.action);
+ }
+@@ -636,9 +659,10 @@ function spotTick(dt) {
+   const stage = spot.preview?.stage || garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
+   P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
+   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
+-  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
++  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
+   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
++  for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+   // the camera: from the whole of it to its face, with the little one framed in the stage's part of the screen
+   const z = spot.zoom, D = (1.85 - z * 0.8) * (0.3 + S * 0.7), ch = (0.3 + z * 0.08) * S, aspect = R.aspect, wide = aspect > 1;
+   const fit = wide ? 1 : Math.max(1, 0.62 / aspect);   // a narrow phone stands a little further back
+@@ -982,7 +1006,8 @@ function bindInput() {
+   for (const el of document.querySelectorAll('.veil')) el.addEventListener('click', e => { if (e.target === el) el.hidden = true; });
+   for (const box of document.querySelectorAll('[data-set]')) box.onchange = () => {
+     const k = box.dataset.set; garden.settings[k] = box.checked;
+-    if (k !== 'reducedMotion') audio.set(k, box.checked);
++    if (['music','voices','sounds'].includes(k)) audio.set(k, box.checked);
++    if (k === 'cozyDecor' || k === 'festiveDecor') applyGardenDecor();
+     savePending = clock + 0.1;
+   };
+   $('export').onclick = exportGarden;
+diff --git a/game/src/core/creatures.js b/game/src/core/creatures.js
+index 1e43bb975e604559da72b23a34476c99efed0b3d..9db126c67628bd0d8012b52246ef41aeeb8ce22d 100644
+--- a/game/src/core/creatures.js
++++ b/game/src/core/creatures.js
+@@ -430,22 +430,25 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
+ //      tail ('curl' bends it up along its length, 'sweep' swings it wider) }
+ // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
+ // breathing scale and the eyes' height scale.
++import { targetPose } from './expressions.mjs';
+ export function creaturePose(bones, s) {
+   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;
++  const face = targetPose('companion', s.expression || 'delighted', s.expression ? (s.intensity ?? 1) : (sleep ? 0 : s.delight || 0));
+   const turns = {};
+   const br = Math.sin(t * (sleep ? 1.3 : 2.1)) * (still ? 0.008 : sleep ? 0.03 : 0.02);
+   turns[bones.head] = [sleep ? 0.22 : 0, still ? 0 : Math.sin(t * 0.7) * 0.06 + Math.sin(t * 14) * 0.14 * wig, still ? 0 : Math.sin(t * 0.9) * 0.05 + Math.sin(t * 11) * 0.1 * wig];
++  turns[bones.head][2] += face.tilt * 0.22;
+   const curl = s.tail === 'curl' ? 0.32 * (bones.curl ?? 1) : 0, swing = s.tail === 'sweep' ? 1.7 : 1;   // (bones.curl: less, for a tail that already rises)
+   bones.tail.forEach((b, i) => { turns[b] = [(i < 4 ? curl * (i + 1) * 0.5 : 0) + (sleep ? 0.05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2) * swing, 0]; });
+   const sway = [...bones.sway.left.map(b => [b, -1, 0]), ...bones.sway.right.map(b => [b, 1, 1])];
+   // (positive is outward. bones.earIn caps how far in an ear that hangs beside the body may come. When the head
+   // tilts toward that ear's shoulder the flap drops as well as turns, so each unit of tilt costs about two of swing)
+   sway.forEach(([b, side, k], i) => {
+-    const out = (sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35;
++    const out = face.lift * 0.07 + (sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35;
+     turns[b] = [0, 0, side * (bones.earIn === undefined ? out : Math.max(2.2 * Math.max(0, -side * turns[bones.head][2]) - bones.earIn, out))];
+   });
+   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });
+   // buds that are the felt's own (the bunny's petals) lift a little with each breath, and flutter when it's happy
+   (bones.buds || []).forEach((b, i) => { turns[b] = [0, 0, (i ? -1 : 1) * (still ? 0 : br * 1.5 + wig * 0.22 * (0.5 + 0.5 * Math.sin(t * 30 + i)))]; });
+-  return { turns, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: 1.0 * Math.max(0.14, sleep ? 0.14 : s.eyes ?? 1) };
++  return { turns, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: face.lid * Math.max(0.14, sleep ? 0.14 : s.eyes ?? 1) };
+ }
+diff --git a/game/src/core/save.js b/game/src/core/save.js
+index c234d0e88a265713be5aa808dea06a65d3903332..cf28950325dff9110e936c09c2f6818eaaf7d303 100644
+--- a/game/src/core/save.js
++++ b/game/src/core/save.js
+@@ -38,7 +38,7 @@ export function newGarden(now = Date.now()) {
+     flags: { satTogether: false, eveningsEnded: 0 },
+     hints: [],                                    // hint ids already shown
+     history: [],                                  // the last few evenings, briefly, for the results card
+-    settings: { music: true, sounds: true, voices: true, reducedMotion: null }, // null: follow the device
++    settings: { music: true, sounds: true, voices: true, cozyDecor: true, festiveDecor: true, reducedMotion: null }, // null: follow the device
+     birthSync: false,                             // the player's choice: births go with the account copy too
+     // birth: { a, b, enteredAt } and charts: { a, b, choice } arrive when the two births are entered
+   };
+diff --git a/game/src/core/world.js b/game/src/core/world.js
+index bd28f02a8976cd1906deee48a0683f59cf280270..e4589ec53a7230408489eeb872b50f09636d960a 100644
+--- a/game/src/core/world.js
++++ b/game/src/core/world.js
+@@ -5,6 +5,8 @@
+ import { v, rotate, tangent, rng, mix, hex, fromLatLon } from './math.js';
+ import { MeshBuilder, place, dirOf, subFrame, lathe, ball, ellipsoid, box, disc, tube } from './mesh.js';
+ 
++import { SEASONS } from './seasons.mjs';
++
+ export const RADIUS = 7;            // metres; the doll is 1.7 m tall
+ // Gaits, as accepted in P3-04B: the walk runs ahead of its short stride; the jog plants its feet at 2 m/s.
+ export const WALK_RATE = 2.8;
+@@ -61,7 +63,8 @@ export const P = {
+ };
+ 
+ // ---------- the planet ----------
+-export function buildPlanet() {
++export function buildPlanet(season = 'summer') {
++  const [shade, light] = SEASONS[season].ground.map(hex);
+   const t = (1 + Math.sqrt(5)) / 2;
+   let verts = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map(v.norm);
+   let faces = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
+@@ -75,7 +78,7 @@ export function buildPlanet() {
+   for (const p of verts) {
+     const pd = pathDistance(p);
+     const n1 = 0.5 + 0.5 * Math.sin(p[0] * 3.1 + p[1] * 1.7) * Math.cos(p[2] * 2.6 - p[0] * 1.3);
+-    let c = mix(P.moss, P.grass2, n1 * 0.8 + 0.1);
++    let c = mix(shade, light, n1 * 0.8 + 0.1);
+     if (pd < 0.6) c = mix(P.path, c, Math.max(0, (pd - 0.38) / 0.22));
+     mb.vertex(v.mul(p, RADIUS), p, c);
+   }
+@@ -171,6 +174,7 @@ export function buildDecor({ season = 'autumn' } = {}) {
+   const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
+   OBSTACLES.length = 0; TREES.length = 0;
+   const treeMeshes = [];
++  const cozy = new MeshBuilder(), festive = new MeshBuilder(), motes = new MeshBuilder();
+ 
+   // cottage at the north pole: stone plinth, round cream walls, a curved rose roof, plum door,
+   // three round windows (which glow), a chimney, and the pair's star on the door
+@@ -178,7 +182,7 @@ export function buildDecor({ season = 'autumn' } = {}) {
+     const fr = COTTAGE_FRAME;
+     lathe(mb, fr, [[1.72, -0.3], [1.72, 0.32], [1.62, 0.4]], P.stone, 36);
+     lathe(mb, fr, [[1.6, 0.38], [1.6, 2.5]], P.wall, 36);
+-    lathe(mb, fr, [[1.55, 2.46], [2.1, 2.3], [1.85, 2.72], [1.45, 3.3], [1.0, 3.95], [0.55, 4.6], [0.22, 5.15], [0.02, 5.45]], P.roof, 36);
++    lathe(mb, fr, [[1.55, 2.46], [2.1, 2.3], [1.85, 2.72], [1.45, 3.3], [1.0, 3.95], [0.55, 4.6], [0.22, 5.15], [0.02, 5.45]], season === 'winter' ? mix(P.roof, P.frost, 0.82) : P.roof, 36);
+     lathe(mb, fr, [[0.24, 3.4], [0.24, 4.75], [0.3, 4.8], [0.3, 4.95], [0.001, 4.95]], P.brick, 12, [0.75, 0, -0.55]);
+     box(mb, fr, [0, 1.3, 1.56], [0.52, 0.98, 0.1], P.timber);
+     box(mb, fr, [0, 1.26, 1.6], [0.43, 0.9, 0.1], P.door);
+@@ -196,12 +200,45 @@ export function buildDecor({ season = 'autumn' } = {}) {
+       lathe(mb, fw, [[0.36, 0], [0.36, 0.16], [0.001, 0.16]], P.timber, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
+       lathe(glow, fw, [[0.27, 0], [0.27, 0.2], [0.001, 0.2]], P.window, 24, [0, 1.55, 1.5], [[1, 0, 0], Math.PI / 2]);
+     }
++    // Static eave bulbs hang above the door. Wreath opening and bell silhouettes stay clear.
++    const strand = Array.from({length:13}, (_,i) => {
++      const a = (i-6)*0.12;
++      return [2.06*Math.sin(a),2.34-0.08*Math.cos(a*4),2.06*Math.cos(a)];
++    });
++    tube(cozy,fr,strand,0.016,P.brass,5);
++    strand.forEach(([x,y,z],i) => ball(cozy,fr,x,y-0.042,z,0.045,i%3?P.lantern:P.cream,8));
++    const ring = Array.from({length:17},(_,i) => [0.19*Math.cos(i*Math.PI/8),1.96+0.19*Math.sin(i*Math.PI/8),1.75]);
++    tube(festive,fr,ring,0.047,P.fir,8);
++    for (const i of [2,6,10,14]) ball(festive,fr,ring[i][0],ring[i][1],1.80,0.037,P.apple,8);
++    // A potted holiday fir, outside the left door jamb and its steps. All ornaments
++    // ride the same static batch. Build the seasonal layer independently of this pot.
++    const pot = groundFrame(fr, -1.42, 1.68);
++    lathe(festive,pot,[[0.12,0],[0.18,0.23],[0.16,0.26]],P.brick,10);
++    for (const [y,r] of [[0.20,0.30],[0.43,0.24],[0.63,0.17]]) {
++      lathe(festive,pot,[[0.06,y],[r,y+0.04],[0.01,y+0.37]],P.fir,12);
++      for (let i=0;i<5;i++) {
++        const angle=i*Math.PI*2/5+y*4;
++        ball(festive,pot,Math.cos(angle)*r*0.88,y+0.09,Math.sin(angle)*r*0.88,0.033,i%2?P.apple:P.gold,6);
++      }
++    }
++    for (const [x,z] of [[-0.24,0.18],[0.20,0.12]]) {
++      box(festive,pot,[x,0.08,z],[0.09,0.08,0.075],P.lavender);
++      box(festive,pot,[x,0.08,z],[0.023,0.081,0.076],P.gold);
++    }
++    // A small ambient patch on either side of the cottage, kept clear of the approach.
++    const air = rng(316);
++    for(let i=0;i<30;i++) {
++      const x=(i%2 ? 1 : -1)*(1.15+air()*1.5), y=0.45+air()*1.7, z=1.6+air()*1.6;
++      const radius=season==='winter'?0.021:season==='summer'?0.018:0.042;
++      const color=season==='winter'?P.frost:season==='summer'?P.lantern:season==='spring'?P.blossom:P.gold;
++      ellipsoid(motes,fr,[x,y,z],[radius,radius*(season==='autumn'?0.4:0.75),radius*0.7],color,6);
++    }
+     // pots beside the door
+     for (const x of [-0.85, 0.85]) {
+       const g = groundFrame(fr, x, 1.95);   // on the ground itself, which has dropped ~30 cm here
+       lathe(mb, g, [[0.001, -0.04], [0.16, -0.04], [0.2, 0.26], [0.18, 0.28], [0.001, 0.24]], P.brick, 12);
+       ball(mb, g, 0, 0.38, 0, 0.17, P.leaf2, 10);
+-      for (let k = 0; k < 4; k++) ball(mb, g, (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, (rand() - 0.5) * 0.2, 0.045, P.flowers[k % 5], 8);
++      for (let k = 0; k < 4; k++) ball(mb, g, (rand() - 0.5) * 0.22, 0.46 + rand() * 0.08, (rand() - 0.5) * 0.2, 0.045, hex(SEASONS[season].planter), 8);
+     }
+     OBSTACLES.push([PLACES.cottage, 2.0, 5.6]);
+   }
+@@ -347,6 +384,16 @@ export function buildDecor({ season = 'autumn' } = {}) {
+   };
+   const roundTree = (mb, fr, s, color, fruit) => {
+     lathe(mb, fr, [[0.2 * s, -0.1], [0.14 * s, 1.2 * s], [0.1 * s, 1.8 * s]], P.trunk, 10);
++    if (season === 'winter') {
++      for (let i=0;i<5;i++) {
++        const a = i*Math.PI*2/5;
++        const x = Math.cos(a)*s, z = Math.sin(a)*s;
++        tube(mb,fr,[[0,1.22*s,0],[0.52*x,1.78*s,0.52*z],[0.88*x,2.34*s,0.88*z]],0.065*s,P.trunk,6);
++        tube(mb,fr,[[0.52*x,1.78*s,0.52*z],[0.65*x-0.18*z,2.13*s,0.65*z+0.18*x]],0.032*s,P.trunk,5);
++      }
++      return;
++    }
++    color = mix(color,hex(SEASONS[season].canopy),season === 'autumn' ? 0.78 : 0.22);
+     ball(mb, fr, 0, 2.15 * s, 0, 1.0 * s, color, 18);
+     ball(mb, fr, 0.62 * s, 1.85 * s, 0.2 * s, 0.68 * s, mix(color, P.cream, 0.06), 14);
+     ball(mb, fr, -0.5 * s, 1.95 * s, -0.35 * s, 0.72 * s, mix(color, P.moss, 0.12), 14);
+@@ -491,7 +538,7 @@ export function buildDecor({ season = 'autumn' } = {}) {
+   for (const h of held) OBSTACLES.splice(OBSTACLES.indexOf(h), 1);
+   OBSTACLES.push(...late);
+   DECOR_COUNTS.trees = trees.length; DECOR_COUNTS.bushes = bushSpots.length;
+-  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes };
++  return { lit: mb.finish(), glow: glow.finish(), water: water.finish(), trees: treeMeshes, cozy: cozy.finish(), festive: festive.finish(), motes: motes.finish() };
+ }
+ 
+ export { place, dirOf, subFrame, disc };
+diff --git a/game/test/visual-rollout.test.js b/game/test/visual-rollout.test.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..5d94f4030aad732d3f9bd1433b8b3ca0e88743ac
+--- /dev/null
++++ b/game/test/visual-rollout.test.js
+@@ -0,0 +1,52 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { buildDecor,buildPlanet,COTTAGE_FRAME,OBSTACLES,TREES } from '../src/core/world.js';
++import { modelFor,creaturePose } from '../src/core/creatures.js';
++import { SEASONS } from '../src/core/seasons.mjs';
++import { expressions } from '../src/core/expressions.mjs';
++import { v } from '../src/core/math.js';
++import { encode,decode,newGarden } from '../src/core/save.js';
++
++test('four seasons preserve terrain topology, required routes and finite decoration batches', () => {
++  const baseline=buildPlanet('summer');
++  let layout;
++  for(const season of Object.keys(SEASONS)) {
++    const terrain=buildPlanet(season), kit=buildDecor({season});
++    assert.deepEqual(terrain.positions,baseline.positions);
++    assert.deepEqual(terrain.indices,baseline.indices);
++    const positions=JSON.stringify({obstacles:OBSTACLES,trees:TREES});
++    if(layout) assert.equal(positions,layout); else layout=positions;
++    for(const mesh of [kit.cozy,kit.festive,kit.motes]) {
++      assert.ok(mesh.positions.every(Number.isFinite));
++      assert.ok(mesh.indices.length>0 && mesh.indices.every(i => i<mesh.positions.length/3));
++    }
++    // The approach between the step edges is clear up to a 1.7 m player's head.
++    // The wreath is on the door plane, behind the approach.
++    const f=COTTAGE_FRAME;
++    for(const mesh of [kit.cozy,kit.festive]) for(let i=0;i<mesh.positions.length;i+=3){
++      const p=v.sub(mesh.positions.subarray(i,i+3),f.o);
++      assert.ok(Math.abs(v.dot(p,f.r))>0.65 || v.dot(p,f.f)<1.84 || v.dot(p,f.u)>1.7);
++    }
++  }
++});
++test('legacy saves gain switchable decor without changing other settings',()=>{
++  const g=newGarden();delete g.settings.cozyDecor;delete g.settings.festiveDecor;
++  g.settings.music=false;
++  const a=decode(encode(g)).data;
++  assert.equal(a.settings.cozyDecor,true);assert.equal(a.settings.festiveDecor,true);
++  a.settings.festiveDecor=false;
++  const b=decode(encode(a)).data;
++  assert.equal(b.settings.festiveDecor,false);assert.equal(b.settings.music,false);
++});
++test('every available dedicated rig has finite rest-relative expression targets',()=>{
++  for(const [family,stage] of [['bear','hatchling'],['fox','hatchling'],['axolotl','hatchling'],['bunny','hatchling'],['fox','budling'],['bunny','budling']]){
++    const {spec}=modelFor(family,stage);
++    const s={t:0.2,eyes:1,reduced:true,ears:[0,0]};
++    const rest=creaturePose(spec.bones,s);
++    for(const expression of Object.keys(expressions.companion)){
++      const pose=creaturePose(spec.bones,{...s,expression});
++      assert.ok(Object.values(pose.turns).flat().every(Number.isFinite));
++      assert.deepEqual(creaturePose(spec.bones,{...s,expression,intensity:0}),rest);
++    }
++  }
++});
+diff --git a/game/tools/expression-study.js b/game/tools/expression-study.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..f34bfa6fea2dd67861d30c23cec8f6b637061abb
+--- /dev/null
++++ b/game/tools/expression-study.js
+@@ -0,0 +1,46 @@
++// Local production tool. Bundle with the game's pinned esbuild and serve ONLY on loopback.
++// One actual rig per page; no save, account, third-party calls or fallback to another growth stage.
++import { createRenderer } from '../src/render/playcanvas.js';
++import { modelFor, prepareCreature, creaturePose } from '../src/core/creatures.js';
++import { expressions } from '../src/core/expressions.mjs';
++import { budMesh, budRest } from '../src/core/props.js';
++import { quatMul } from '../src/core/math.js';
++
++export async function expressionStudy(family, stage, bytes, canvas) {
++  const model = modelFor(family,stage);
++  if (!model.spec || model.stage !== stage) throw Error('Stage has no dedicated runtime mesh');
++  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
++  const sha = [...digest].map(v => v.toString(16).padStart(2,'0')).join('');
++  if (sha !== model.spec.sha256) throw Error('Unexpected mesh revision');
++  const prep = prepareCreature(bytes,family,null,stage);
++  const renderer = createRenderer(canvas);
++  const actor = await renderer.loadCreature(prep.glb,prep);
++  actor.set([0,0,0],[0,0,0,1]);
++  const pins = prep.pins.map(pin => {
++    const node = renderer.node(pin.mesh,'prop');
++    if (!actor.attach(pin.bone,node,pin.p,pin.r)) throw Error('Missing face attachment '+pin.bone);
++    return {node,pin};
++  });
++  if(stage === 'budling') prep.buds.forEach((bud,i) => {
++    const side = i ? -1 : 1;
++    const node = renderer.node(budMesh(i?'#a99bc9':'#e8bd77',side),'prop');
++    actor.attach(bud.bone,node,bud.p,quatMul(bud.r,budRest(side,0)));
++  });
++  renderer.stage.include(actor); renderer.stage.show(true);
++  const height = model.spec.height;
++  renderer.setCamera([height*0.14,height*0.63,height*1.70],[0,height*0.48,0],[0,1,0]);
++  const panels = [];
++  for(const expression of [...Object.keys(expressions.companion),'neutral']) {
++    const pose = creaturePose(prep.bones,{expression,t:0,eyes:1,reduced:true,tail:prep.tail});
++    actor.pose(pose.turns,[prep.bones.chest,pose.chest]);
++    for(const {node,pin} of pins){
++      if(pin.name==='eyeL' || pin.name==='eyeR') node.local(pin.p,pin.r,[1,pose.eyes,1]);
++      if(pin.name==='mouth') node.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
++    }
++    panels.push({expression,image:renderer.snapshot(220,(ctx,n)=>{
++      ctx.fillStyle='#fff3df';ctx.fillRect(0,0,n,n);
++    })});
++  }
++  if(panels[0].image !== panels.at(-1).image) throw Error('Neutral return changed visible pixels');
++  return panels;
++}

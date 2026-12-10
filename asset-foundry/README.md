@@ -37,6 +37,8 @@ The Node checks enforce evidence-path existence, hashes, mandatory record status
 
 D-022 requires the [visual specification](../design/visual-spec.md) and [staged rollout](../design/visual-rollout.md): concept engine, seasonal and decorative systems, expressions, personalized natural/symbolic sky, and integration. Follow the existing material and asset gates; qualify reusable production methods incrementally. Do not mistake required design scope for already implemented functionality.
 
+The [playable garden handoff](integration/README.md) records the pinned candidate, local reproduction and outstanding device/art checks.
+
 ## Celestial Folkcraft visual development
 
 Use the [visual-development pipeline](rendering/visual-development.md), [material library](materials/library.json), [Blender starting recipes](materials/blender_recipes.py), [lighting/quality profiles](rendering/quality-profiles.json) and [garden benchmark](rendering/garden-benchmark.md). These are starting recipes and measurement inputs, not already accepted visuals. Run `node asset-foundry/regressions/visual.test.mjs` after changing the library or profile contract. Preserve original approved artwork and existing masters; do not require the founder to author technical texture maps or production derivatives.
