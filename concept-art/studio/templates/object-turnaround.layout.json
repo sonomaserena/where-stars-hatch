@@ -25,7 +25,7 @@
      {
       "kind": "body",
       "id": "identity-text",
-      "default": "[What it is, who uses it and\nwhere it lives.]",
+      "default": "[What it is, who uses it and where it lives.]",
       "height": 62
      },
      {
@@ -39,7 +39,7 @@
      {
       "kind": "body",
       "id": "use-text",
-      "default": "[How hands or paws meet it.\nWhat opens, lights or moves.]",
+      "default": "[How hands or paws meet it. What opens, lights or moves.]",
       "height": 62
      },
      {
@@ -53,7 +53,7 @@
      {
       "kind": "body",
       "id": "family-text",
-      "default": "[Related pieces that should\nshare its silhouette.]",
+      "default": "[Related pieces that should share its silhouette.]",
       "height": 48
      },
      {
@@ -67,7 +67,7 @@
      {
       "kind": "body",
       "id": "sources-text",
-      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
       "height": 78
      }
     ]

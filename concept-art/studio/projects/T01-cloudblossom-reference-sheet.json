@@ -1,0 +1,767 @@
+{
+ "format": "wsh-studio-project",
+ "id": "T01-cloudblossom-reference-sheet",
+ "revision": 1,
+ "template": {
+  "id": "environment-tree",
+  "revision": 1,
+  "options": {
+   "counts": {
+    "look-closer": 4,
+    "modules": 9,
+    "materials": 7
+   }
+  }
+ },
+ "asset": {
+  "code": "T01",
+  "title": "Cloudblossom Tree",
+  "category": "tree",
+  "plan": "concept-art/engine/plans/T01-species-turnaround-r01.md"
+ },
+ "status": "Template test: crops of the founder-approved T01 plate placed on the standardized tree template as reference material. Not a new concept, not artistic acceptance, not verified geometry, not the template standard.",
+ "sources": {
+  "t01-plate": {
+   "path": "concept-art/environment/T01-cloudblossom-tree.png",
+   "sha256": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+   "revision": "25929274616519fa4f2bcbceeb828b6eec204a8b",
+   "width": 1536,
+   "height": 1024,
+   "mime": "image/png",
+   "status": "founder-approved T01 plate (D-023); crops are cut from the flattened sheet, not clean isolated originals"
+  }
+ },
+ "slots": {
+  "identity.header.title": {
+   "rev": 1,
+   "text": "T01 — Cloudblossom Tree"
+  },
+  "identity.footer.status": {
+   "rev": 1,
+   "text": "T01 · TEMPLATE TEST WITH REFERENCE CROPS · NOT ACCEPTED ART"
+  },
+  "identity.sidebar.identity-text": {
+   "rev": 1,
+   "text": "Billowing pink and cream blossoms, a gently curved trunk and a soft, cloudlike crown with one taller central lobe."
+  },
+  "identity.sidebar.silhouette-text": {
+   "rev": 1,
+   "text": "Broad, low, billowing crown; substantial left shoulder and a rightward bough; flared roots."
+  },
+  "identity.sidebar.feeling-text": {
+   "rev": 1,
+   "text": "A soft, generous canopy to rest beneath, at its most joyful in spring."
+  },
+  "identity.sidebar.seasonal-text": {
+   "rev": 1,
+   "text": "Spring blossom, summer sage leaf, thinning amber autumn, bare snowy forks in winter. The wood never changes."
+  },
+  "identity.sidebar.sources-text": {
+   "rev": 1,
+   "text": "Plan T01 r01, plan-approved 10 Dec 2026. Panels are crops of the founder-approved T01 plate (2592927), used here as reference."
+  },
+  "identity.turnaround.front": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 195,
+    "y": 56,
+    "w": 265,
+    "h": 208
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 257
+  },
+  "identity.turnaround.three-quarter": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1245,
+    "y": 56,
+    "w": 268,
+    "h": 208
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 257
+  },
+  "identity.turnaround.left": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 479,
+    "y": 56,
+    "w": 214,
+    "h": 208
+   },
+   "fit": "contain",
+   "zoom": 0.9419,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 257
+  },
+  "identity.turnaround.back": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 719,
+    "y": 56,
+    "w": 266,
+    "h": 208
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 257
+  },
+  "identity.turnaround.right": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1007,
+    "y": 56,
+    "w": 229,
+    "h": 208
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 257
+  },
+  "identity.seasons.spring": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 219,
+    "y": 300,
+    "w": 284,
+    "h": 210
+   },
+   "fit": "contain",
+   "zoom": 0.9882,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 504
+  },
+  "identity.seasons.summer": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 525,
+    "y": 300,
+    "w": 289,
+    "h": 210
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 504
+  },
+  "identity.seasons.autumn": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 840,
+    "y": 300,
+    "w": 292,
+    "h": 210
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 504
+  },
+  "identity.seasons.winter": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1160,
+    "y": 300,
+    "w": 286,
+    "h": 210
+   },
+   "fit": "contain",
+   "zoom": 0.9948,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 504
+  },
+  "identity.overlays.cozy-off": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 15,
+    "y": 772,
+    "w": 186,
+    "h": 158
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 922
+  },
+  "identity.overlays.cozy-on": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 205,
+    "y": 772,
+    "w": 190,
+    "h": 158
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 922
+  },
+  "identity.overlays.festive-off": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 415,
+    "y": 772,
+    "w": 190,
+    "h": 158
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 922
+  },
+  "identity.overlays.festive-on": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 612,
+    "y": 772,
+    "w": 192,
+    "h": 158
+   },
+   "fit": "contain",
+   "zoom": 1,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "groundY": 922
+  },
+  "identity.look-closer.detail-1": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 818,
+    "y": 786,
+    "w": 50,
+    "h": 60
+   },
+   "fit": "contain",
+   "zoom": 0.3846,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "identity.look-closer.detail-1.label": {
+   "rev": 1,
+   "text": "BULB · UNLIT"
+  },
+  "identity.look-closer.detail-2": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 872,
+    "y": 786,
+    "w": 50,
+    "h": 60
+   },
+   "fit": "contain",
+   "zoom": 0.3846,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "identity.look-closer.detail-2.label": {
+   "rev": 1,
+   "text": "BULB · LIT"
+  },
+  "identity.look-closer.detail-3": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 816,
+    "y": 874,
+    "w": 112,
+    "h": 52
+   },
+   "fit": "contain",
+   "zoom": 0.8615,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "identity.look-closer.detail-3.label": {
+   "rev": 1,
+   "text": "SOCKET"
+  },
+  "identity.look-closer.detail-4": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1286,
+    "y": 812,
+    "w": 90,
+    "h": 92
+   },
+   "fit": "contain",
+   "zoom": 0.6923,
+   "feather": 3,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "identity.look-closer.detail-4.label": {
+   "rev": 1,
+   "text": "LOOK CLOSER"
+  },
+  "construction.structure.bare-front": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 16,
+    "y": 578,
+    "w": 166,
+    "h": 124
+   },
+   "fit": "contain",
+   "zoom": 0.8404,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.structure.bare-side": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 190,
+    "y": 578,
+    "w": 128,
+    "h": 124
+   },
+   "fit": "contain",
+   "zoom": 0.648,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.structure.root-plan": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 318,
+    "y": 596,
+    "w": 100,
+    "h": 80
+   },
+   "fit": "contain",
+   "zoom": 0.5063,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.scale.with-resident": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 946,
+    "y": 782,
+    "w": 150,
+    "h": 144
+   },
+   "fit": "contain",
+   "zoom": 0.7639,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.scale.with-resident.label": {
+   "rev": 1,
+   "text": "WITH THE PLAYER"
+  },
+  "construction.scale.camera": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1154,
+    "y": 782,
+    "w": 124,
+    "h": 144
+   },
+   "fit": "contain",
+   "zoom": 0.6315,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.scale.camera.label": {
+   "rev": 1,
+   "text": "WANDER VIEW"
+  },
+  "construction.scale.grove": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1384,
+    "y": 782,
+    "w": 140,
+    "h": 140
+   },
+   "fit": "contain",
+   "zoom": 0.713,
+   "feather": 8,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.scale.grove.label": {
+   "rev": 1,
+   "text": "LITTLE UNIVERSE"
+  },
+  "construction.modules.piece-1": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 440,
+    "y": 582,
+    "w": 70,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7075,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-1.label": {
+   "rev": 1,
+   "text": "TWIG"
+  },
+  "construction.modules.piece-2": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 512,
+    "y": 582,
+    "w": 70,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7075,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-2.label": {
+   "rev": 1,
+   "text": "LEAF SPRAY"
+  },
+  "construction.modules.piece-3": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 584,
+    "y": 582,
+    "w": 78,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7884,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-3.label": {
+   "rev": 1,
+   "text": "BLOSSOM PAD"
+  },
+  "construction.modules.piece-4": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 664,
+    "y": 582,
+    "w": 68,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.6873,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-4.label": {
+   "rev": 1,
+   "text": "FLOWER"
+  },
+  "construction.modules.piece-5": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 734,
+    "y": 582,
+    "w": 42,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.4245,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-5.label": {
+   "rev": 1,
+   "text": "PROFILE"
+  },
+  "construction.modules.piece-6": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 780,
+    "y": 582,
+    "w": 70,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7075,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-6.label": {
+   "rev": 1,
+   "text": "UNDERSIDE"
+  },
+  "construction.modules.piece-7": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 852,
+    "y": 582,
+    "w": 74,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7479,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-7.label": {
+   "rev": 1,
+   "text": "SUMMER"
+  },
+  "construction.modules.piece-8": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 930,
+    "y": 582,
+    "w": 74,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7479,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-8.label": {
+   "rev": 1,
+   "text": "AUTUMN"
+  },
+  "construction.modules.piece-9": {
+   "rev": 1,
+   "source": "t01-plate",
+   "crop": {
+    "x": 1006,
+    "y": 582,
+    "w": 74,
+    "h": 82
+   },
+   "fit": "contain",
+   "zoom": 0.7479,
+   "feather": 6,
+   "offset": {
+    "x": 0,
+    "y": 0
+   },
+   "align": "center"
+  },
+  "construction.modules.piece-9.label": {
+   "rev": 1,
+   "text": "SNOW CAP"
+  },
+  "construction.materials.swatch-1": {
+   "rev": 1,
+   "name": "BARK\n(WOOD)",
+   "hex": "#A47755",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-2": {
+   "rev": 1,
+   "name": "ROSE\nPETAL",
+   "hex": "#F4B5C3",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-3": {
+   "rev": 1,
+   "name": "CREAM\nPETAL",
+   "hex": "#FFF3DF",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-4": {
+   "rev": 1,
+   "name": "HONEY\nCENTER",
+   "hex": "#E8BD77",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-5": {
+   "rev": 1,
+   "name": "SAGE\nLEAF",
+   "hex": "#91AA78",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-6": {
+   "rev": 1,
+   "name": "AMBER\nLEAF",
+   "hex": "#C58F56",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.swatch-7": {
+   "rev": 1,
+   "name": "MOON\nFROST",
+   "hex": "#E8E4F5",
+   "valueSource": "T01 plan r01 section 4 (proposed values, not approved final materials)",
+   "locked": true
+  },
+  "construction.materials.note": {
+   "rev": 1,
+   "text": "T01 plan r01 values · proposed"
+  },
+  "construction.production-notes.text": {
+   "rev": 1,
+   "text": "This sheet tests the standardized tree template with real artwork. Every panel is a crop of the flattened T01 plate, so neighbouring art is feathered away and nothing is enlarged past its source pixels. Small crops therefore sit small in their panels: proper per-panel illustrations will fill them. Crops are not clean isolated originals and not measured geometry."
+  },
+  "construction.handoff.text": {
+   "rev": 1,
+   "text": "Coverage gap shown by the template: no 64 px silhouette read on the T01 plate. Swatches are locked to the plan values."
+  }
+ },
+ "parked": {},
+ "history": []
+}

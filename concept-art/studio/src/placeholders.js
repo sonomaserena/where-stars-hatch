@@ -76,7 +76,7 @@ export async function fillPlaceholders(project, template, { replace = false } = 
       const { id, source, groundY } = await placeholderSource(shape, TINTS[i % TINTS.length].name);
       sources[id] = source;
       slots[slot.id] = { ...(a ?? {}), source: id, crop: { x: 0, y: 0, w: source.width, h: source.height }, fit: 'contain', zoom: 0.9,
-        ...(slot.baseline && groundY ? { groundY } : { groundY: undefined }), offset: { x: 0, y: 0 }, feather: 0, placeholder: true, rev: (a?.rev ?? 0) + 1 };
+        ...(slot.baseline && groundY ? { groundY, align: undefined } : { groundY: undefined, align: 'center' }), offset: { x: 0, y: 0 }, feather: 0, placeholder: true, rev: (a?.rev ?? 0) + 1 };
     }
     if (slot.kind === 'swatch' && (replace || !a?.hex)) {
       slots[slot.id] = { ...(a ?? {}), name: a?.name ?? slot.default?.name ?? 'SWATCH', hex: palette[(i * 5 + 3) % palette.length], valueSource: 'placeholder test value, not a plan value', placeholder: true, rev: (a?.rev ?? 0) + 1 };

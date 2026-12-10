@@ -62,7 +62,7 @@ export function compileLayout(layout, tokens, options = {}) {
     text('header.brand', 'headings', 'brand', box(W / 2 - 300, 20, 600, 18), 'WHERE STARS HATCH', { share: true });
     deco({ layer: 'frame', type: 'star', cx: W / 2 - 150, cy: 29, size: 6, stroke: 'ink', width: 0.9 });
     deco({ layer: 'frame', type: 'star', cx: W / 2 + 150, cy: 29, size: 6, stroke: 'ink', width: 0.9 });
-    text('header.title', 'headings', 'title', box(W / 2 - 520, 38, 1040, 44), layout.header?.title ?? '[Asset ID] — [Asset Name]', { share: true });
+    text('header.title', 'headings', 'title', box(W / 2 - 520, 33, 1040, 51), layout.header?.title ?? '[Asset ID] — [Asset Name]', { share: true });
     text('header.kicker', 'headings', 'kicker', box(W / 2 - 420, 84, 840, 15), `PRODUCTION CONCEPT SHEET · ${family}`, { share: true });
     const ruleY = P.headerHeight + 12;
     deco({ layer: 'rules', type: 'orule', x1: P.margin, x2: W - P.margin, y: ruleY });
@@ -85,7 +85,7 @@ export function compileLayout(layout, tokens, options = {}) {
         if (b.kind === 'divider') { deco({ layer: 'rules', type: 'orule', x1: cx0 + 4, x2: cx0 + sw - 8, y: y + 8, small: true }); y += 18; continue; }
         const style = b.kind === 'heading' ? 'sideHeading' : 'body';
         const h = b.height ?? (b.kind === 'heading' ? 24 : 120);
-        add({ id: `${pg}.sidebar.${b.id}`, kind: 'text', layer: b.kind === 'heading' ? 'headings' : 'labels', style, anchor: 'start', valign: 'top', box: box(cx0, y, sw - 6, h), default: b.default ?? '' });
+        add({ id: `${pg}.sidebar.${b.id}`, kind: 'text', layer: b.kind === 'heading' ? 'headings' : 'labels', style, anchor: 'start', valign: 'top', box: box(cx0, y, sw - 6, h), default: b.default ?? '', ...(b.kind === 'heading' ? {} : { wrap: true }) });
         y += h + 8;
       }
       deco({ layer: 'rules', type: 'line', x1: cx0 + sw + P.sidebarGap / 2, x2: cx0 + sw + P.sidebarGap / 2, y1: cy0, y2: cy1, stroke: 'dash', dash: '4 5' });
@@ -94,11 +94,11 @@ export function compileLayout(layout, tokens, options = {}) {
 
     const rows = page.rows.map((row) => ({ ...row, sections: row.sections.filter((s) => !(s.optional && hiddenSections.has(s.id))) })).filter((r) => r.sections.length);
     const weights = rows.map((r) => options.rowWeights?.[r.id] ?? r.weight ?? 1);
-    const totalW = weights.reduce((a, b) => a + b, 0);
     const avail = cy1 - cy0 - P.sectionGap * (rows.length - 1);
+    const heights = rowHeights(weights, rows.map((r) => Math.max(...r.sections.map((sec) => sectionMinHeight(sec, tokens)))), avail);
     let y = cy0;
     rows.forEach((row, ri) => {
-      const rh = avail * weights[ri] / totalW;
+      const rh = heights[ri];
       if (ri > 0) deco({ layer: 'rules', type: 'line', x1: cx0, x2: cx1, y1: y - P.sectionGap / 2, y2: y - P.sectionGap / 2, stroke: 'rule', width: 0.9 });
       const spans = row.sections.map((s) => s.span ?? Math.max(1, sectionPanels(s, options).reduce((a, p) => a + p.span, 0) || (s.swatches ? Math.ceil((options.counts?.[s.id] ?? s.swatches.default) / 2) : 2)));
       const spanTotal = spans.reduce((a, b) => a + b, 0);
@@ -122,6 +122,28 @@ export function compileLayout(layout, tokens, options = {}) {
     canvas: { width: W, height: H }, pages: pages.map((p) => ({ id: p.id, title: p.title ?? p.id })),
     layers: LAYERS, baselines, theme: themeFromTokens(tokens), coverage, decor, slots,
   };
+}
+
+// The least height a section needs: its title, captions and the smallest useful art or chips.
+function sectionMinHeight(sec, tokens) {
+  const base = tokens.sectionTitleHeight + 4 + (sec.frame ? 10 : 0);
+  if (sec.swatches) return base + tokens.swatch.minChip + 40;
+  if (sec.notes) return base + 40;
+  const c = tokens.caption;
+  return base + c.gap + c.labelHeight + c.sublabelHeight + tokens.minArtHeight;
+}
+
+// Share the available height by weight, but never squeeze a row below its minimum.
+export function rowHeights(weights, mins, avail) {
+  const fixed = new Set();
+  for (;;) {
+    const freeW = weights.reduce((a, w, i) => a + (fixed.has(i) ? 0 : w), 0);
+    const freeH = avail - mins.reduce((a, m, i) => a + (fixed.has(i) ? m : 0), 0);
+    const h = weights.map((w, i) => (fixed.has(i) ? mins[i] : freeH * w / freeW));
+    const under = h.findIndex((x, i) => !fixed.has(i) && x < mins[i]);
+    if (under < 0) return h;
+    fixed.add(under);
+  }
 }
 
 function normalizeOptions(o) {
@@ -193,7 +215,7 @@ function compileSection(sec, pg, b, tokens, options, ctx) {
     return;
   }
   if (sec.notes) {
-    ctx.add({ id: `${id}.text`, kind: 'text', layer: 'labels', style: 'body', anchor: 'start', valign: 'top', box: box(inner.x, inner.y, inner.w, inner.h), default: sec.notes, section: sec.id });
+    ctx.add({ id: `${id}.text`, kind: 'text', layer: 'labels', style: 'body', anchor: 'start', valign: 'top', wrap: true, box: box(inner.x, inner.y, inner.w, inner.h), default: sec.notes, section: sec.id });
     return;
   }
 

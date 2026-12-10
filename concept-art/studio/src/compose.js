@@ -31,7 +31,7 @@ export function placeImage(slot, assignment, template) {
   const baseline = slot.baseline ? template.baselines[slot.baseline] : undefined;
   if (baseline !== undefined && Number.isFinite(assignment.groundY)) {
     y = baseline - (assignment.groundY - crop.y) * s;
-  } else if (fit === 'cover') {
+  } else if (fit === 'cover' || assignment.align === 'center') {
     y = box.y + (box.h - h) / 2;
   } else {
     y = box.y + box.h - h; // bottom-align when no ground line is given
@@ -66,9 +66,30 @@ function textAttrs(style, theme) {
     ` fill="${themeColor(theme, st.color)}" style="font-variant-numeric:lining-nums"` };
 }
 
+// Deterministic word wrap for paragraph slots, from an estimate of glyph widths. The page measures
+// the real rendering afterwards and flags any line that still overflows.
+const GLYPH = (ch) => /[A-Z]/.test(ch) ? 0.64 : /[mw]/.test(ch) ? 0.7 : /[ilj.,;:'!|]/.test(ch) ? 0.27 : ch === ' ' ? 0.25 : /[0-9]/.test(ch) ? 0.5 : 0.45;
+export function estimateWidth(text, st) {
+  let w = 0;
+  for (const ch of text) w += GLYPH(ch) * st.size + (st.tracking ?? 0);
+  return w;
+}
+export function wrapText(text, width, st) {
+  const out = [];
+  for (const para of String(text).split('\n')) {
+    let line = '';
+    for (const word of para.split(/\s+/).filter(Boolean)) {
+      const next = line ? line + ' ' + word : word;
+      if (line && estimateWidth(next, st) > width) { out.push(line); line = word; } else line = next;
+    }
+    out.push(line);
+  }
+  return out;
+}
+
 function textMarkup(slot, a, theme) {
   const { st, attrs } = textAttrs(slot.style, theme);
-  const lines = String(a.text ?? '').split('\n');
+  const lines = slot.wrap ? wrapText(a.text ?? '', slot.box.w, st) : String(a.text ?? '').split('\n');
   const lh = st.lineHeight ?? Math.round(st.size * 1.2);
   const anchor = slot.anchor ?? 'middle';
   const b = slot.box;
@@ -233,7 +254,7 @@ export function renderSheet(template, project, sources, options = {}) {
   }).join('');
   const bg = theme.background;
   const out = [];
-  out.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`);
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" text-rendering="geometricPrecision">`);
   if (options.metadata) out.push(`<metadata id="wsh-studio-provenance">${esc(JSON.stringify(options.metadata))}</metadata>`);
   if (options.fontCss) out.push(`<style>${options.fontCss}</style>`);
   out.push(`<defs><radialGradient id="parchment" cx="50%" cy="48%" r="75%"><stop offset="0" stop-color="${bg.center}"/><stop offset="1" stop-color="${bg.edge}"/></radialGradient>${defs}</defs>`);
@@ -247,7 +268,7 @@ export function renderSheet(template, project, sources, options = {}) {
   }
   if (options.guides) out.push(guidesMarkup(template, pageSlots));
   if (options.highlight) {
-    const s = pageSlots.find((x) => x.id === options.highlight);
+    const s = pageSlots.find((x) => x.id === options.highlight) ?? pageSlots.find((x) => x.contentFrom === options.highlight);
     if (s) out.push(`<rect data-ui="highlight" x="${s.box.x - 2}" y="${s.box.y - 2}" width="${s.box.w + 4}" height="${s.box.h + 4}" fill="none" stroke="#2F7FD8" stroke-width="2"/>`);
   }
   out.push('</svg>');

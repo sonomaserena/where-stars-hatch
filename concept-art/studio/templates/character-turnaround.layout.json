@@ -25,7 +25,7 @@
      {
       "kind": "body",
       "id": "identity-text",
-      "default": "[Who they are, in a few lines.\nWhat makes them unmistakable.]",
+      "default": "[Who they are, in a few lines. What makes them unmistakable.]",
       "height": 62
      },
      {
@@ -39,7 +39,7 @@
      {
       "kind": "body",
       "id": "silhouette-text",
-      "default": "[Shapes that must survive at\nWander distance.]",
+      "default": "[Shapes that must survive at Wander distance.]",
       "height": 48
      },
      {
@@ -81,7 +81,7 @@
      {
       "kind": "body",
       "id": "sources-text",
-      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
       "height": 78
      }
     ]

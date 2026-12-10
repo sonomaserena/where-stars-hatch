@@ -1,0 +1,28 @@
+// Offline support for the Studio. Network first, so a reachable server always wins and nothing
+// goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
+// index and the artwork you have opened can reopen offline. The shell is cached on install.
+const CACHE = 'wsh-studio-v1';
+const SHELL = [
+  './', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-180.png',
+  'fonts/fonts.css', 'fonts/cormorant-garamond-latin-700-normal.woff2', 'fonts/eb-garamond-latin-500-normal.woff2', 'fonts/eb-garamond-latin-400-italic.woff2',
+  'src/app.js', 'src/catalog.js', 'src/compose.js', 'src/fonts.js', 'src/layout.js', 'src/model.js', 'src/placeholders.js', 'src/store.js',
+  'design-system/tokens.json', 'library/index.json',
+  'templates/environment-tree.layout.json', 'templates/ground-cover.layout.json', 'templates/character-turnaround.layout.json',
+  'templates/object-turnaround.layout.json', 'templates/tree-species-v1.json',
+];
+self.SHELL = SHELL;
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(fetch(req).then((res) => {
+    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit ?? Response.error())));
+});

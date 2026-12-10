@@ -25,7 +25,7 @@
      {
       "kind": "body",
       "id": "identity-text",
-      "default": "[What this species is, where it\ngrows and how it should feel\nup close.]",
+      "default": "[What this species is, where it grows and how it should feel up close.]",
       "height": 78
      },
      {
@@ -39,7 +39,7 @@
      {
       "kind": "body",
       "id": "silhouette-text",
-      "default": "[Crown, trunk and outline in\na few words, as read at\nWander distance.]",
+      "default": "[Crown, trunk and outline in a few words, as read at Wander distance.]",
       "height": 78
      },
      {
@@ -53,8 +53,8 @@
      {
       "kind": "body",
       "id": "feeling-text",
-      "default": "[The moment this tree should\ncreate for the player.]",
-      "height": 58
+      "default": "[The moment this tree should create for the player.]",
+      "height": 78
      },
      {
       "kind": "divider"
@@ -67,8 +67,8 @@
      {
       "kind": "body",
       "id": "seasonal-text",
-      "default": "[What changes across the year,\nand what never changes.]",
-      "height": 58
+      "default": "[What changes across the year, and what never changes.]",
+      "height": 78
      },
      {
       "kind": "divider"
@@ -81,7 +81,7 @@
      {
       "kind": "body",
       "id": "sources-text",
-      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
       "height": 78
      }
     ]
@@ -319,7 +319,7 @@
        "id": "handoff",
        "title": "HANDOFF",
        "span": 1,
-       "notes": "[Asset Foundry record · negative space\nand articulation gate · open questions]"
+       "notes": "[Asset Foundry record · negative space and articulation gate · open questions]"
       }
      ]
     }

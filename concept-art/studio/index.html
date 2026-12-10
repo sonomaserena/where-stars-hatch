@@ -2,72 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDF3E4">
 <title>Concept Art Studio · Where Stars Hatch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  :root { --ink: #4F202B; --paper: #FDF3E4; --line: #D9C2A5; --accent: #2F7FD8; --warn: #B3541E; --ok: #3E7B4F; }
+  :root { --ink: #4F202B; --paper: #FDF3E4; --line: #D9C2A5; --accent: #2F7FD8; --warn: #B3541E; --ok: #3E7B4F; --bg: #EFE4D4; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #EFE4D4; color: var(--ink); font: 15px/1.4 'WSH Text', Georgia, serif; }
-  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
-  header h1 { font: 700 21px 'WSH Display', Georgia, serif; margin: 0 12px 0 0; letter-spacing: .5px; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.4 'WSH Text', Georgia, serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--paper); border-bottom: 1px solid var(--line); }
+  header h1 { font: 700 21px 'WSH Display', Georgia, serif; margin: 0 8px 0 0; letter-spacing: .5px; }
+  header nav { display: flex; gap: 4px; }
+  header nav button.sel, #pages button.sel, #plan-list button.sel { background: var(--ink); color: #fff; border-color: var(--ink); }
   header .project { font-style: italic; margin-right: auto; }
+  #save-state { font-size: 13px; opacity: .7; }
   button, select, input, textarea { font: inherit; color: inherit; }
-  button, .filebtn { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
+  button, .filebtn { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
   button:hover, .filebtn:hover { border-color: var(--ink); }
+  button:disabled { opacity: .45; cursor: default; }
   .filebtn input { display: none; }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; height: calc(100% - 58px); }
-  #stage-wrap { overflow: auto; padding: 14px; }
+  .view { flex: 1; min-height: 0; }
+  .view[hidden] { display: none !important; }
+  #view-sheet { display: grid; grid-template-columns: minmax(0, 1fr) 370px; }
+  #sheet-main { display: flex; flex-direction: column; min-height: 0; }
+  #sheet-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 14px 0; }
+  #pages { display: flex; gap: 4px; flex-wrap: wrap; margin-right: auto; }
+  #stage-wrap { overflow: auto; padding: 10px 14px 14px; flex: 1; -webkit-overflow-scrolling: touch; }
   #stage svg { width: 100%; height: auto; display: block; box-shadow: 0 2px 14px rgba(60, 30, 20, .18); background: #fff; }
   #stage [data-slot] { cursor: pointer; }
-  aside { overflow: auto; border-left: 1px solid var(--line); background: var(--paper); padding: 10px 12px 40px; }
-  aside h2 { font: 700 16px 'WSH Display', Georgia, serif; letter-spacing: 1px; margin: 14px 0 6px; text-transform: uppercase; }
+  aside { overflow: auto; border-left: 1px solid var(--line); background: var(--paper); padding: 6px 12px 40px; }
+  details { border-bottom: 1px solid var(--line); padding: 6px 0; }
+  summary { font: 700 15px 'WSH Display', Georgia, serif; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
   .row { display: flex; gap: 6px; align-items: center; margin: 4px 0; flex-wrap: wrap; }
   .row label { min-width: 74px; }
   .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .grid4 input, .row input[type=number] { width: 100%; min-height: 36px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; }
+  .row input[type=number] { width: 90px; }
   textarea { width: 100%; min-height: 80px; border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
-  select, input[type=text] { min-height: 36px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; max-width: 100%; }
-  #slot-list { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-  #slot-list button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #F1E6D6; border-radius: 0; min-height: 34px; padding: 4px 8px; }
+  select, input[type=text], input[type=search] { min-height: 36px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; max-width: 100%; }
+  input[type=range] { flex: 1; min-height: 32px; }
+  #slot-list, #plan-list { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  #slot-list button, #plan-list button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #F1E6D6; border-radius: 0; min-height: 34px; padding: 4px 8px; }
   #slot-list button.sel { background: #E6F0FB; }
-  #slot-list .kind { float: right; font-size: 12px; opacity: .6; }
-  .muted { opacity: .7; font-size: 13px; }
+  .kind { float: right; font-size: 12px; opacity: .6; margin-left: 8px; }
+  .muted { opacity: .72; font-size: 13px; }
   .warn { color: var(--warn); }
   .ok { color: var(--ok); }
+  .pill { border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; background: #fff; }
   ul.checks { padding-left: 18px; margin: 4px 0; font-size: 13px; }
-  #toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; display: none; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } aside { border-left: 0; border-top: 1px solid var(--line); } }
+  .page { max-width: 1180px; margin: 0 auto; padding: 16px; overflow: auto; height: 100%; }
+  .page h2 { font: 700 22px 'WSH Display', Georgia, serif; letter-spacing: 1px; margin: 18px 0 8px; }
+  #home-templates { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .tcard { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .tcard img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+  .tcard > div { padding: 8px 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--paper); }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  #view-library .page, #view-plans .page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; max-width: none; }
+  #library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; align-content: start; }
+  .card { display: flex; flex-direction: column; align-items: stretch; padding: 0; overflow: hidden; text-align: left; }
+  .card img { width: 100%; height: auto; display: block; }
+  .card span { padding: 6px 8px; font-size: 13px; }
+  .grid-mini { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  #library-detail, #plan-detail { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; align-self: start; position: sticky; top: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 13px; }
+  #toast { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 8px; display: none; z-index: 10; max-width: 90vw; }
+  @media (max-width: 900px) {
+    html, body { height: auto; min-height: 100%; }
+    .view { flex: none; }
+    #view-sheet { grid-template-columns: 1fr; }
+    #stage-wrap { flex: none; overflow-x: auto; padding: 8px; }
+    #sheet-bar { padding: 8px 8px 0; }
+    #sheet-bar button, #sheet-bar select { min-height: 36px; padding: 4px 10px; }
+    aside { border-left: 0; border-top: 1px solid var(--line); }
+    #view-library .page, #view-plans .page { grid-template-columns: 1fr; }
+    #library-detail, #plan-detail { position: static; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Concept Art Studio</h1>
-  <span class="project" id="project-name">loading…</span>
-  <label class="filebtn">Open project<input type="file" id="open-project" accept=".json,application/json"></label>
-  <button id="save-project">Save project</button>
-  <label class="row muted"><input type="checkbox" id="embed-sources" checked> embed images</label>
-  <button id="export-svg">Export SVG</button>
-  <select id="export-scale" aria-label="PNG scale"><option value="1">PNG 1×</option><option value="2">PNG 2×</option></select>
-  <button id="export-png">Export PNG</button>
-  <label class="row muted"><input type="checkbox" id="guides"> guides</label>
+  <nav aria-label="Studio views">
+    <button data-view="projects">Projects</button>
+    <button data-view="sheet" disabled>Sheet</button>
+    <button data-view="library">Library</button>
+    <button data-view="plans">Plans</button>
+  </nav>
+  <span class="project" id="project-name"></span>
+  <span id="save-state" role="status"></span>
 </header>
-<main>
-  <div id="stage-wrap"><div id="stage" aria-label="Sheet preview"></div></div>
+
+<section id="view-projects" class="view" hidden>
+  <div class="page">
+    <h2>Start a sheet</h2>
+    <div id="home-templates"></div>
+    <h2>On this device</h2>
+    <div id="home-drafts"></div>
+    <p class="muted" id="storage-note"></p>
+    <div class="row"><label class="filebtn">Open a project file<input type="file" id="open-project" accept=".json,application/json"></label></div>
+    <h2>In the repository</h2>
+    <div id="home-repo"></div>
+  </div>
+</section>
+
+<section id="view-sheet" class="view" hidden>
+  <div id="sheet-main">
+    <div id="sheet-bar">
+      <div id="pages" role="tablist" aria-label="Sheet pages"></div>
+      <select id="zoom" aria-label="Zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="2">200%</option></select>
+      <label class="row muted"><input type="checkbox" id="guides"> guides</label>
+      <button id="save-project">Save project file</button>
+      <label class="row muted"><input type="checkbox" id="embed-sources" checked> embed images</label>
+      <button id="export-svg">Export SVG</button>
+      <select id="export-scale" aria-label="PNG scale"><option value="1">PNG 1×</option><option value="2">PNG 2×</option></select>
+      <label class="row muted"><input type="checkbox" id="export-all"> all pages</label>
+      <button id="export-png">Export PNG</button>
+    </div>
+    <div id="stage-wrap"><div id="stage" aria-label="Sheet preview"></div></div>
+  </div>
   <aside>
-    <h2>Selected slot</h2>
-    <div id="editor"><p class="muted">Tap a panel, label or swatch on the sheet, or pick one below.</p></div>
-    <h2>Slots</h2>
-    <input type="text" id="slot-filter" placeholder="Filter slots" style="width:100%;margin-bottom:4px">
-    <div id="slot-list"></div>
-    <h2>Layers</h2>
-    <div id="layers"></div>
-    <h2>Sources</h2>
-    <div id="sources"></div>
-    <h2>Checks</h2>
-    <div id="checks"></div>
+    <details open><summary>Selected slot</summary><div id="editor"></div></details>
+    <details open><summary>Checks</summary><div id="checks"></div></details>
+    <details><summary>Sheet layout</summary><div id="layout-panel"></div></details>
+    <details><summary>Project and revisions</summary><div id="project-panel"></div></details>
+    <details><summary>Slots on this page</summary><input type="search" id="slot-filter" placeholder="Filter slots" style="width:100%;margin:4px 0"><div id="slot-list"></div></details>
+    <details><summary>Layers</summary><div id="layers"></div></details>
+    <details><summary>Sources</summary><div id="sources"></div></details>
   </aside>
-</main>
+</section>
+
+<section id="view-library" class="view" hidden>
+  <div class="page">
+    <div>
+      <div class="row"><select id="lib-folder" aria-label="Folder"><option value="">All folders</option></select><input type="search" id="lib-search" placeholder="Search code or title" style="flex:1"></div>
+      <p id="lib-pick" class="muted"></p>
+      <div id="library-grid"></div>
+    </div>
+    <div id="library-detail"><p class="muted">Choose a sheet to see its details. Thumbnails are previews; the Studio always composes from the checksummed original.</p></div>
+  </div>
+</section>
+
+<section id="view-plans" class="view" hidden>
+  <div class="page">
+    <div><div id="plan-list"></div></div>
+    <div id="plan-detail"></div>
+  </div>
+</section>
+
 <div id="toast"></div>
 <script type="module" src="src/app.js"></script>
 </body>

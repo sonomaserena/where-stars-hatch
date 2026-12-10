@@ -14,7 +14,7 @@ try { ({ chromium } = createRequire(import.meta.url)('playwright')); } catch { /
 const fixture = fileURLToPath(new URL('fixtures/test-fixture-panel.png', import.meta.url));
 const plate = readFileSync(new URL('../../environment/T01-cloudblossom-tree.png', import.meta.url));
 
-test('Studio page in Chromium', { skip: !chromium && 'Playwright not available' }, async (t) => {
+test('M1 pilot in the Studio page (Chromium)', { skip: !chromium && 'Playwright not available' }, async (t) => {
   const server = await startServer(0);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, acceptDownloads: true });
@@ -26,7 +26,7 @@ test('Studio page in Chromium', { skip: !chromium && 'Playwright not available' 
   const select = (id) => page.evaluate((x) => window.studio.api.select(x), id);
   const settle = () => page.waitForTimeout(300);
   try {
-    await page.goto(`http://127.0.0.1:${server.address().port}/concept-art/studio/`);
+    await page.goto(`http://127.0.0.1:${server.address().port}/concept-art/studio/?nosw&project=projects/T01-cloudblossom-pilot.json`);
     await page.evaluate(() => window.studio.ready);
     await page.evaluate(() => document.fonts.ready);
     await settle();
@@ -159,3 +159,161 @@ test('Studio page in Chromium', { skip: !chromium && 'Playwright not available' 
   }
 });
 
+// The Studio workspace: projects, blank sheets, layout controls, placeholders, autosave, library,
+// plans, the populated reference sheet and offline reopening.
+test('Studio workspace in Chromium', { skip: !chromium && 'Playwright not available' }, async (t) => {
+  const server = await startServer(0);
+  const base = `http://127.0.0.1:${server.address().port}/concept-art/studio/`;
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, acceptDownloads: true });
+  const page = await context.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+  const ready = async () => { await page.evaluate(() => window.studio.ready); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(400); };
+  const S = (fn, arg) => page.evaluate(fn, arg);
+  const groups = async () => slotGroups(await S(() => document.querySelector('#stage svg').outerHTML.replace(/<rect data-ui="highlight"[^>]*\/>/, '')));
+  try {
+    await page.goto(base + '?nosw');
+    await ready();
+
+    await t.test('home offers four blank templates and the repository projects', async () => {
+      assert.equal(await page.locator('[data-new]').count(), 4);
+      assert.equal(await page.locator('#view-projects').isVisible(), true);
+      const repo = await page.locator('#home-repo').innerText();
+      assert.match(repo, /T01 Cloudblossom Tree/);
+    });
+
+    await t.test('a new blank sheet opens with page tabs, placeholders and an autosaved draft', async () => {
+      await page.click('[data-new="environment-tree@1"]');
+      await page.waitForFunction(() => window.studio.project && window.studio.view === 'sheet');
+      await ready();
+      assert.equal(await page.locator('#pages [data-page]').count(), 2);
+      const s = await S(() => ({ errors: window.studio.checks.errors, overflow: window.studio.checks.overflow, ph: document.querySelectorAll('#stage [data-placeholder="true"]').length,
+        images: window.studio.template.slots.filter((x) => x.page === window.studio.page && x.kind === 'image').length }));
+      assert.deepEqual(s.errors, []); assert.deepEqual(s.overflow, []);
+      assert.equal(s.ph, s.images);
+      await page.waitForFunction(() => /saved on this device/.test(document.getElementById('save-state').textContent));
+      const drafts = await S(() => window.studio.api.store.listDrafts());
+      assert.equal(drafts.length, 1);
+    });
+
+    await t.test('layout controls hide sections, change counts and reflow without losing work', async () => {
+      await S(() => window.studio.api.select('identity.look-closer.detail-1.label'));
+      await page.fill('#ed-text', 'KEEP ME'); await page.locator('#ed-text').dispatchEvent('change');
+      await page.click('summary:has-text("Sheet layout")');
+      await page.uncheck('[data-opt-section="look-closer"]');
+      await page.waitForFunction(() => !window.studio.template.slots.some((s) => s.section === 'look-closer'));
+      assert.equal(await S(() => window.studio.project.parked['identity.look-closer.detail-1.label'].text), 'KEEP ME');
+      await page.check('[data-opt-section="look-closer"]');
+      await page.waitForFunction(() => window.studio.project.slots['identity.look-closer.detail-1.label']?.text === 'KEEP ME');
+      await page.fill('#cnt-look-closer', '2'); await page.locator('#cnt-look-closer').dispatchEvent('change');
+      await page.waitForFunction(() => window.studio.template.slots.filter((s) => s.section === 'look-closer' && s.kind === 'image').length === 2);
+      await ready();
+      assert.deepEqual(await S(() => window.studio.checks.overflow), []);
+    });
+
+    await t.test('placeholder art fills every empty slot and never counts as coverage', async () => {
+      await S(() => window.studio.api.fillPlaceholders());
+      await ready();
+      const s = await S(() => ({ errors: window.studio.checks.errors, cov: window.studio.checks.coverage.reduce((n, c) => n + c.filled, 0), status: Object.values(window.studio.sourceStatus),
+        missing: document.querySelectorAll('#stage [data-missing]').length, empty: document.querySelectorAll('#stage rect[data-placeholder="true"]').length }));
+      assert.deepEqual(s.errors, []); assert.equal(s.cov, 0); assert.equal(s.missing, 0); assert.equal(s.empty, 0);
+      assert.ok(s.status.length > 0 && s.status.every((x) => x === 'verified'));
+      assert.match(await page.locator('#checks').innerText(), /placeholders do not count/);
+    });
+
+    await t.test('page two renders, and every page exports at full size', async () => {
+      await page.click('[data-page="construction"]');
+      await ready();
+      assert.equal(await S(() => window.studio.page), 'construction');
+      assert.ok((await page.locator('#stage').innerText()).includes('MODULAR PIECES'));
+      const sizes = await S(async () => Promise.all(window.studio.template.pages.map(async (p) => { const b = await window.studio.api.exportPngBlob(1, p.id); const bm = await createImageBitmap(b); return [bm.width, bm.height]; })));
+      assert.deepEqual(sizes, [[1536, 1024], [1536, 1024]]);
+      const svg = await S(() => window.studio.api.exportSvgString(1, 'construction'));
+      assert.ok(svg.includes('&quot;page&quot;:&quot;construction&quot;'), 'provenance names the page');
+      assert.ok(!/href="(?!data:|#)/.test(svg));
+    });
+
+    await t.test('the draft survives a reload and reopens identically', async () => {
+      await page.click('[data-page="identity"]'); await ready();
+      const before = await groups();
+      await S(() => window.studio.saved());
+      await page.goto(base + '?nosw'); await ready();
+      await page.click('[data-draft]');
+      await page.waitForFunction(() => window.studio.view === 'sheet'); await ready();
+      const norm = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.replace(/href="[^"]*"/g, '')]));
+      assert.deepEqual(norm(await groups()), norm(before));
+      assert.equal(await S(() => window.studio.project.slots['identity.look-closer.detail-1.label'].text), 'KEEP ME');
+    });
+
+    await t.test('a library artwork goes into the chosen slot, verified by checksum', async () => {
+      await S(() => window.studio.api.select('identity.seasons.spring'));
+      await page.click('#ed-library');
+      await page.waitForFunction(() => document.querySelectorAll('#library-grid [data-art]').length > 50);
+      await page.fill('#lib-search', 'cloudblossom');
+      await page.click('#library-grid [data-art="concept-art/environment/T01-cloudblossom-tree.png"]');
+      await page.click('[data-use-art]');
+      await page.waitForFunction(() => window.studio.sourceStatus['art-796f7dd2c7'] === 'verified');
+      const a = await S(() => window.studio.project.slots['identity.seasons.spring']);
+      assert.equal(a.source, 'art-796f7dd2c7');
+      assert.equal(a.placeholder, false);
+      assert.deepEqual(a.crop, { x: 0, y: 0, w: 1536, h: 1024 });
+    });
+
+    await t.test('locked slots refuse edits until unlocked', async () => {
+      await S(() => window.studio.api.select('identity.seasons.spring'));
+      await page.check('#ed-locked');
+      await page.waitForFunction(() => window.studio.project.slots['identity.seasons.spring'].locked === true);
+      assert.equal(await page.locator('#ed-zoom').isDisabled(), true);
+    });
+
+    await t.test('plans show status and a copyable brief', async () => {
+      await page.click('[data-view="plans"]');
+      await page.click('[data-plan="T02-species-turnaround-r01"]');
+      const text = await page.locator('#plan-detail').innerText();
+      assert.match(text, /approved/);
+      assert.match(await page.locator('#plan-brief').innerText(), /^T02-r01 · Lantern Willow/);
+    });
+
+    await t.test('the populated T01 reference sheet loads verified, unclipped and never enlarged', async () => {
+      await page.goto(base + '?nosw&project=projects/T01-cloudblossom-reference-sheet.json'); await ready();
+      for (const pg of ['identity', 'construction']) {
+        await S((p) => window.studio.api.setPage(p), pg); await ready();
+        const s = await S(() => ({ errors: window.studio.checks.errors, overflow: window.studio.checks.overflow, status: window.studio.sourceStatus, up: window.studio.checks.raster.filter((r) => r.upsampled).length }));
+        assert.deepEqual(s, { errors: [], overflow: [], status: { 't01-plate': 'verified' }, up: 0 }, pg);
+      }
+    });
+
+    await t.test('no page errors', () => assert.deepEqual(problems, []));
+
+    await t.test('installed shell reopens offline', async () => {
+      const off = await context.newPage();
+      await off.goto(base);
+      await off.evaluate(() => window.studio.ready);
+      await off.evaluate(() => navigator.serviceWorker.ready);
+      await off.reload(); await off.evaluate(() => window.studio.ready);
+      await off.waitForFunction(() => !!navigator.serviceWorker.controller);
+      await off.click('[data-view="library"]'); await off.waitForTimeout(800); // warms the cache with the library index and thumbnails
+      await context.setOffline(true);
+      await off.reload();
+      await off.evaluate(() => window.studio.ready);
+      assert.equal(await off.locator('[data-new]').count(), 4);
+      await off.click('[data-new="ground-cover@1"]');
+      await off.waitForFunction(() => window.studio.view === 'sheet');
+      assert.ok(await off.evaluate(() => document.querySelectorAll('#stage [data-slot]').length > 20));
+      await context.setOffline(false);
+    });
+
+    if (process.env.STUDIO_SHOTS) {
+      const dir = process.env.STUDIO_SHOTS;
+      await page.screenshot({ path: join(dir, 'workspace-sheet.png') });
+      const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+      await phone.goto(base + '?nosw&project=projects/T01-cloudblossom-reference-sheet.json'); await phone.evaluate(() => window.studio.ready); await phone.waitForTimeout(800);
+      await phone.screenshot({ path: join(dir, 'workspace-phone.png') });
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

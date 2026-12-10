@@ -25,7 +25,7 @@
      {
       "kind": "body",
       "id": "identity-text",
-      "default": "[What grows here, how dense\nit is and how it moves.]",
+      "default": "[What grows here, how dense it is and how it moves.]",
       "height": 62
      },
      {
@@ -39,7 +39,7 @@
      {
       "kind": "body",
       "id": "read-text",
-      "default": "[How the patch reads at\nWander distance and where\npaths must stay clear.]",
+      "default": "[How the patch reads at Wander distance and where paths must stay clear.]",
       "height": 78
      },
      {
@@ -53,7 +53,7 @@
      {
       "kind": "body",
       "id": "planting-text",
-      "default": "[Density, spacing, edges and\nwhat it may grow beside.]",
+      "default": "[Density, spacing, edges and what it may grow beside.]",
       "height": 62
      },
      {
@@ -81,7 +81,7 @@
      {
       "kind": "body",
       "id": "sources-text",
-      "default": "[Plan path and revision.\nApproved references.\nOutput and technical status.]",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
       "height": 78
      }
     ]

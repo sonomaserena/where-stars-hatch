@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 (working modular compositor) implemented and tested locally; see [M1 implementation](#m1-implementation). The founder's December 10 clarification and the work started under it are recorded in [Template system](#template-system-in-progress). M2–M4 not started. Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024) and the first workspace milestone, M2a, are implemented and tested locally; see [Workspace milestone M2a](#workspace-milestone-m2a). Nothing is deployed or hosted. The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
@@ -40,9 +40,29 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 **M4 — expansion.** Resident, companion growth/expression, architecture, furniture, props, vegetation, materials, decor, atmosphere and other category templates per coverage.json, using existing registered sheets as layout evidence. Add search, batch exports and reusable libraries only as production needs justify. Preserve approved work and measure repeat corrections, generation attempts, elapsed time and interruptions using actual comparable assignments.
 
+**Roadmap status, December 10, 2026.** The founder reaffirmed that the Studio is a comprehensive production workspace, with templates as one supporting part. The original milestone text above stands as approved; this is where each part has reached.
+
+| Milestone | Status |
+| --- | --- |
+| M1 compositor | Complete and tested |
+| Template system | Complete for four families; more families wait for production need (D-024) |
+| M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
+| M2b usable Studio | Next: direct touch cropping and panning on the sheet, slot lock by layer, project backup reminders, founder iPad test, iOS Safari qualification, then separately authorized private Cloudflare deployment |
+| M3 integration | Partly started: plans, briefs and coverage are visible read-only. Handoff packages, PDF and a Foundry test remain |
+| M4 expansion | Deferred until needed |
+
+| Module | Where it stands |
+| --- | --- |
+| 1. Asset Library | Registered artwork with checksums, thumbnails, folders, search and plan links; Foundry links not yet |
+| 2. Concept Planner | Read-only plans with status, category coverage and copyable briefs; a new sheet can start from a plan |
+| 3. Sheet Composer | Full: slots, layers, pages, layout controls, imports, library art, placeholders, exports |
+| 4. Art Direction | Shared design tokens, bundled fonts, vector ornaments, four template families |
+| 5. Revisions and approval | Per-slot history and restore, named project revisions, slot locks, separate plan, output and technical status text; no approval is ever automatic |
+| 6. Production Handoff | Provenance in every export; packaged handoff waits for M3 |
+
 ## Immediate handoff
 
-Assigned capable agent (Claude Code or Codex) reads AGENTS.md, governance/branches.md, this README, engine/README.md, coverage.json, design/visual-spec.md and T01 plan/art. Check current writers and main before edits. Implement M1 as a bounded prototype under this directory; use existing runtime and avoid new services or paid tools. Run applicable tests and verify remote main, report remaining limitations. Do not build all modules at once. No implementation or deployment claim until verified.
+Next writer: continue M2b from the table above. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -92,39 +112,82 @@ The 32 image panels are crops of the founder-approved plate (`concept-art/enviro
 - Saved projects embed images by default (about 3.7 MB for the pilot). Turn this off to reference repository paths only.
 - The edit history grows with every edit and is not pruned.
 
-## Template system (in progress)
+## Template system
 
-**Founder clarification, December 10, 2026.** Existing concept sheets, T01 and T02 included, are visual references and starting points only. Their layouts, typography, measurements and technical illustrations may contain errors. The Studio establishes its own refined, standardized templates, informed by the strongest qualities of those sheets and the visual specification. Artistic identities and recorded approvals stay as they are. The founder gave advance approval to refine or restructure any architectural, technical, organizational or visual-template decision where a better approach is demonstrable, provided the core vision holds: separate, browser-based, local-first, mobile-friendly, eventually a PWA on private Cloudflare hosting. Material improvements are documented here. Templates are native, blank and reusable, rendered as SVG from editable layout components, with empty artwork placeholders, adjustable panels, optional sections, extra pages and category-specific requirements, all in one shared Celestial Folkcraft design system. Placeholder art tests the compositor before real illustrations go in. The illustrative blank template the founder attached is a reference, not an approved or mandatory layout.
+**Founder clarification, December 10, 2026.** Existing concept sheets, T01 and T02 included, are visual references and starting points only. Their layouts, typography, measurements and technical illustrations may contain errors. The Studio establishes its own refined, standardized templates, informed by the strongest qualities of those sheets and the visual specification. Artistic identities and recorded approvals stay as they are. The founder gave advance approval to refine or restructure any architectural, technical, organizational or visual-template decision where a better approach is demonstrable, provided the core vision holds: separate, browser-based, local-first, mobile-friendly, eventually a PWA on private Cloudflare hosting. The founder later approved retaining the improvements below and reaffirmed the workspace direction (D-024).
 
-**Refinements made under that approval, with reasons.**
+**Improvements, with reasons.**
 
-- Templates are now described as layouts, compiled to geometry, rather than hand-placed coordinates. The M1 template had 102 absolute boxes shaped around T01's counts, so a species with six materials instead of seven needed a new template. A layout is a set of pages, rows, sections and panels. The compiler (`src/layout.js`) computes every box, so hiding a section, changing a panel count or reweighting a row reflows the page with no overlaps.
-- One design system for every template: `design-system/tokens.json` holds page geometry, colours, type styles, radii and ornament sizes. The colours come from the canonical palette and the T01 plate's parchment and inks. Changing it is a new tokens revision, and each layout names the revision it was drawn for.
-- No text smaller than 11 pt. T01's smallest labels were 9.5 pt and hard to read at sheet size, so the validator now rejects any style below the minimum.
-- Two pages per sheet set instead of one crowded page. Page one carries identity, views and seasons. Page two carries construction, scale, modules, materials and notes. Later pages can be marked optional and switched off. The header and status footer repeat on every page from a single editable source.
-- Ornaments are vector, drawn by code: corner sprigs with leaves and five-petal blossoms, and an ornamental rule with a centre diamond. They stay sharp at any export size and cost nothing to restyle.
-- Empty slots are first-class. An unfilled panel draws a quiet dashed placeholder naming what belongs there, with its ground line. Diagram panels carry a faint construction grid and the note "Illustrative construction — not measured", so artistic views are never mistaken for measured orthographics.
-- Coverage maps to `concept-art/engine/coverage.json` categories. Each section declares which of its panels are required, and the model reports how much required coverage holds real artwork, counting placeholders separately.
-- Changing a layout never loses work. Assignments for slots a layout change removes are parked and come back when the slot returns.
-- The 1536 × 1024 page stays, matching the 3:2 sheets the image generator delivers. The M1 `tree-species` template stays in the catalog as pilot evidence, not as the standard.
+- Templates are layouts compiled to geometry, not hand-placed coordinates. The M1 template had 102 absolute boxes shaped around T01's counts. A layout is a set of pages, rows, sections and panels, and the compiler (`src/layout.js`) computes every box. Hiding a section, changing a panel count or reweighting a row reflows the page without overlaps, and no row is squeezed below the height its contents need.
+- One design system for every template: `design-system/tokens.json` holds page geometry, colours, type styles, radii and ornament sizes. Each layout names the tokens revision it was drawn for.
+- No text smaller than 11 pt. T01's smallest labels were 9.5 pt. The validator rejects any style below the minimum.
+- Two pages per sheet set instead of one crowded page. Pages can be optional. The header and status footer repeat on every page from a single editable source.
+- Paragraph text wraps automatically; the page still measures the real rendering and flags any overflow.
+- Ornaments are vector and drawn by code: corner sprigs with leaves and five-petal blossoms, and an ornamental rule. They stay sharp at any export size.
+- Empty slots are first-class placeholders. Diagram panels carry a faint construction grid and are labelled illustrative, not measured.
+- Coverage follows the Concept Engine categories. Placeholders and placeholder swatch values never count toward it.
+- Changing a layout never loses work. Content of slots a layout change removes is parked and returns with the slot.
+- The 1536 × 1024 page stays, matching generator output. The M1 `tree-species` template stays in the catalog as pilot evidence, not as the standard.
 
-**Built so far (not yet wired into the page).**
+**Files.**
 
-| Path | What it is |
+| Path | Role |
 | --- | --- |
-| `design-system/tokens.json` | Shared design tokens, revision 1 |
-| `src/layout.js` | Layout compiler: pages, rows, sections, panels, sidebar, header, footer, ornaments, placeholders, layout controls |
-| `src/catalog.js` | Every template this build can open, and how to compile a layout with a project's options |
-| `src/placeholders.js` | Programmatic placeholder art (tree, tuft, figure, object, diagram, detail), marked PLACEHOLDER, with known ground lines |
-| `src/compose.js`, `src/model.js` | Renderer and model extended: pages, shared header text, vector ornaments, placeholder panels and swatches, optional empty slots, minimum type size, coverage status, slot parking |
-| `templates/*.layout.json` | Four blank layouts: environment tree, ground cover, resident or companion, prop or object |
-| `previews/*.png`, `tools/preview-blank.mjs` | Blank renders of every page of the four layouts, and the script that makes them |
+| `design-system/tokens.json` | Shared design tokens |
+| `src/layout.js`, `src/catalog.js` | Layout compiler and the catalog of templates this build can open |
+| `templates/*.layout.json` | Four layouts: environment tree, ground cover, resident or companion, prop or object |
+| `src/placeholders.js` | Placeholder art (tree, tuft, figure, object, diagram, detail), marked PLACEHOLDER, with known ground lines |
+| `previews/*.png`, `tools/preview-blank.mjs` | Blank renders of every page, and the script that makes them |
+| `projects/T01-cloudblossom-reference-sheet.json`, `tools/make-t01-reference-sheet.mjs` | The populated test sheet and its generator |
 
-**Verified.** All five catalog templates compile and validate, with no overlapping panels and no style under 11 pt. The M1 tests still pass, and the M1 pilot still validates and renders as before. The blank previews were rendered in headless Chromium and reviewed by eye.
+**Populated test sheet.** `T01-cloudblossom-reference-sheet` places crops of the founder-approved T01 plate on the tree template as reference material. It tests the template with real art. It is not a new concept, not artistic acceptance and not the template standard. No crop is enlarged past its source pixels, so small crops sit small in their panels; proper per-panel illustrations will fill them. A few crops are trimmed where the old sheet's rules or lettering intruded. Swatches carry the T01 plan r01 values and are locked. The template exposed one real gap: the T01 plate has no 64 px silhouette read, so that panel stays an empty placeholder and coverage reports 27 of 28.
 
-**Not done yet.** The page still opens only the M1 template. Next steps, in order:
+## Workspace milestone M2a
 
-1. Wire the catalog into `app.js`: a new blank sheet, page tabs and per-page export, controls for sections, counts and rows, and placeholder fill and clear.
-2. Add Node and browser tests for layout invariants and placeholder composition.
-3. Rebuild T01 on the new tree template from the approved plate crops, never enlarging a crop past its source pixels.
-4. Record D-024 in `design/decisions.md`.
+Built December 10, 2026 by Claude Code. Still plain HTML, CSS and JavaScript modules, with no build step and no dependencies. Nothing in `game/` was touched.
+
+**Run it.** From the repository root, `node concept-art/studio/serve.mjs`, then open `http://localhost:4173/concept-art/studio/`. The page opens on Projects.
+
+**What works.**
+
+- **Projects.** Start a blank sheet from any of the four templates, reopen drafts saved on this device, delete them, open a project file, or open a repository project.
+- **Autosave and revisions.** Every change is saved to this browser's storage half a second later. "Save named revision" keeps an immutable snapshot that can be restored; restoring first snapshots the current state. Each slot also keeps its own history. "Save project file" downloads a portable backup with images embedded.
+- **Sheet.** Page tabs; zoom; tap any panel, label or swatch to edit it; import an image; choose artwork from the library; lock a slot to protect approved content. Sheet layout controls switch optional pages and sections, set panel counts within each template's limits, and adjust row heights. "Fill empty slots with placeholders" tests a layout before real art exists, and "Clear placeholders" removes them.
+- **Checks.** Template match, text overflow on the current page, source checksums, required coverage (real art only), and raster enlargement at the chosen export size.
+- **Export.** SVG or PNG of the current page, or PNG of every page, each with provenance naming the page, template options and token revision.
+- **Library.** All 62 registered sheets from `concept-art/manifest.tsv`, with thumbnails, folder filter, search, checksums and plan links. "Use in" places the checksummed original in the chosen slot. Being in the library is not approval.
+- **Plans.** Concept Engine plans with status, the category's required panels, the compiled brief with a copy button, references and registered artwork. "New sheet for this plan" starts the matching template with the asset code filled in.
+- **Install and offline.** A web app manifest, icons and a service worker. The network is always tried first; whatever has been opened is cached, so the Studio reopens and starts new sheets offline.
+
+**Library index.** `library/index.json` is generated by `node concept-art/studio/tools/build-library.mjs` and must be rebuilt when artwork, plans or repository projects change; a test fails if it is stale. Thumbnails come from `python3 concept-art/studio/tools/build-thumbs.py` (Pillow). Both are static files, so private static hosting needs no server.
+
+**Acceptance evidence** (headless Chromium via Playwright, Linux):
+
+- All tests pass: 27 Node tests and 20 browser checks (8 for the M1 pilot, 12 for the workspace).
+- Every template variant stays inside the frame with no text over art: all optional parts hidden, every count at its minimum and maximum, and extreme row heights.
+- Blank sheets validate and show a placeholder in every empty image slot. Placeholder art is deterministic, checksummed, marked, never counted as coverage and never flagged as enlarged.
+- One slot edit changes only that slot. Layout changes park and restore content.
+- Browser checks cover the whole round trip:
+  - a new blank sheet autosaves
+  - hiding and showing a section keeps edited text
+  - placeholders fill every empty slot
+  - both pages export at 1536 × 1024
+  - the draft survives a reload and reopens identically
+  - a library sheet lands in its chosen slot, checksum verified
+  - locked slots refuse edits
+  - plans show status and brief
+  - the T01 reference sheet loads verified, with no clipped text and nothing enlarged
+  - the installed shell reopens offline and starts a new sheet
+  - no page errors
+- The M1 pilot checks still pass unchanged, including pixel parity with the approved plate.
+- Chromium's iPhone 13 and iPad Pro 11 emulations render both T01 pages with no text overflow.
+
+**Limits and open items.**
+
+- Tested only in Chromium, including its phone and tablet emulation. Real iOS Safari and the founder's iPad are untested. They are the first M2b task.
+- Cropping uses number fields. Direct touch cropping and panning on the sheet are not built yet.
+- Browser storage can be cleared by the system. The home page says whether the browser agreed to keep it. Project files remain the backup, and committed files remain the record.
+- Revisions are kept per device. Nothing syncs between devices; move work with project files.
+- Library entries carry no per-sheet approval status, because the inventory does not record one consistently. Plans do carry theirs.
+- The service worker serves the shell offline only after the Studio has been opened once online. Artwork works offline only after it has been opened.
+- Not deployed. Private Cloudflare hosting needs separate founder authorization and access verification.
