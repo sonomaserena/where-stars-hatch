@@ -1,6 +1,6 @@
 # T01 — Cloudblossom Tree | Species turnaround r01
 
-- Status: `awaiting-approval` (2026-12-10). Fresh assignment; no previous revision of this new plan/output is relied upon or superseded. Do not look up the prior individual T01 sheet.
+- Status: `plan-approved` (2026-12-10; founder explicitly approved generation). Fresh assignment; no previous revision of this new plan/output is relied upon or superseded. Do not look up the prior individual T01 sheet.
 - Category: tree / species turnaround. Output: `T01-species-turnaround-r01.png` (proposed destination `concept-art/environment/T01-species-turnaround-r01.png`; register the actual location and checksum only upon delivery).
 - Structured brief: [T01-species-turnaround-r01.json](T01-species-turnaround-r01.json).
 - Source repository revision: `e77557213a1c42709496b457266ed855b6bd4981` (main). Exact sources listed in the brief and compiler output below. D-019/D-020/D-021/D-022 in design/decisions.md; playable-slice D-017 tree fade/pass-through remains in force. The active Bunny assignment is untouched; branch heads matched the reconciliation register's non-main tips, no open PRs were returned, and main was ahead of the audited baseline.
@@ -64,7 +64,7 @@ Use the actual supplied master image, crop/visually isolate upper-left T01 for i
 - Check surfaces at zoomed detail and thumbnail scale; actual silhouette geometry distinct from maps and particles. No glossy plastic or noisy fibers. Verify proposed relative proportions and consistent ground contact; confirm real player scale against game during technical work.
 - Review technical panels for believable 3D volumes, stable attachments, separable modules and genuine branch openings. Do not assume concept-image consistency guarantees a correct mesh. Create clean reference crops/Blender blockout and review before any final modeling or credit spend.
 - Save actual delivered art, hash, source/revision and artistic review to inventory after generation. Separate founder plan approval, artistic acceptance and independent production/runtime gates. If a panel fails, correct the affected panel only where possible.
-- No image generation, external service transfer, Meshy spend, code/asset changes, or deployment authorized by plan preparation. Exact next action: await explicit founder approval of this saved r01; record approval and date on this plan before generation. Reopen actual master in authorized custody and verify current standards; if a required identity reference cannot be retrieved, stop rather than generate from a filename. Supplemental image display/custody limits above remain recorded.
+- No image generation, external service transfer, Meshy spend, code/asset changes, or deployment authorized by plan preparation. Founder approval received 2026-12-10 in ChatGPT; proceed with fresh generation using the reattached Trees & Ground Cover master. Artistic acceptance remains pending. Reopen actual master in authorized custody and verify current standards; if a required identity reference cannot be retrieved, stop rather than generate from a filename. Supplemental image display/custody limits above remain recorded.
 
 ## 8. Compiler output and validation scope
 
