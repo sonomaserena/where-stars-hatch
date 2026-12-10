@@ -1,6 +1,6 @@
 # T02 — Lantern Willow | Species turnaround r01
 
-- Status: `awaiting-approval`. Prepared 2026-12-10 by Claude Code under the cross-agent planning and image-generation handoff pilot. Plan preparation does not authorize generation.
+- Status: `approved` (2026-12-10). The founder replied "Approved!" in the Claude Code planning session to the request to approve T02 Lantern Willow plan revision r01 at commit `f4ee4c2cf5c81b3363e3cab377a1a50603bd81da` for image generation. That commit is the immutable approval target. Prepared 2026-12-10 by Claude Code under the cross-agent planning and image-generation handoff pilot. Plan approval is not artistic acceptance of the output, production validation, or authorization to spend or transfer restricted references.
 - Category: tree / species turnaround. Asset code T02 (existing master-sheet ID; retained).
 - Intended output: `T02-species-turnaround-r01.png`, proposed destination `concept-art/environment/T02-species-turnaround-r01.png`. Register the actual location and checksum only on delivery.
 - Previous revision: none. This is the first T02 plan; no earlier individual T02 sheet exists in the inventory, and none was searched for or used.
@@ -225,8 +225,8 @@ Attach the Trees & Ground Cover master before using this prompt. The words below
 ## Handoff
 
 - Saved plan: `concept-art/engine/plans/T02-species-turnaround-r01.md`, revision r01, with `T02-species-turnaround-r01.json`. The immutable plan commit is given in the handoff message after saving, not inside this file.
-- Approval status: `awaiting-approval`. Founder approval of this exact revision is required and must be recorded in this file before generation. Approval may be given in either chat if it names this revision.
+- Approval status: `approved` 2026-12-10 for r01 at `f4ee4c2`; recorded above. Do not request approval again for this revision.
 - Attach for generation: the Trees & Ground Cover master (`concept-art/environment/trees-and-ground-cover.png`, SHA-256 `bf5fa1fce983e0bb4380412f42d63a434569dc67b22ae96ed8c48f599c9bddd6`), required. Optionally the T01 production sheet (`concept-art/environment/T01-cloudblossom-tree.png`) as a layout reference only.
 - Blockers: none.
-- Next action: await founder approval of r01. After approval and generation, register the delivered image with path, checksum and source, review it against §11, and record the artistic review separately. No generation, spending, external transfer, 3D construction or deployment is authorized by this plan.
+- Next action: generate in ChatGPT from Part 2 with the master attached. After generation, register the delivered image with path, checksum and source, review it against §11, and record the artistic review separately. No generation, spending, external transfer, 3D construction or deployment is authorized by this plan.
 - Compiler: `node concept-art/engine/brief.mjs concept-art/engine/plans/T02-species-turnaround-r01.json` was run in a checkout at `48eff37` and passed schema validation (formatting only; it establishes neither artistic nor runtime acceptance).
