@@ -1,6 +1,6 @@
 # Where Stars Hatch — Concept Art Studio
 
-Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025); see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
+Status: founder-approved plan, December 10, 2026. M1 complete. The standardized template system (D-024), the workspace (M2a) and the mobile workspace (M2b) are implemented. The Studio is hosted privately on Cloudflare behind Access (D-025), and the founder confirmed successful iPad and iPhone functional testing on December 10, 2026; see [M2b: mobile workspace and private hosting](#m2b-mobile-workspace-and-private-hosting). The founder approved the full proposal and clarified that this is exclusively a separate internal creative application, with no player-facing features or game runtime integration. See [D-023](../../design/decisions.md#d-023--internal-concept-art-studio) and [D-024](../../design/decisions.md#d-024--concept-art-studio-standardized-templates-and-workspace-architecture).
 
 ## Scope and authority
 
@@ -47,7 +47,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M1 compositor | Complete and tested |
 | Template system | Complete for four families; more families wait for production need (D-024) |
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
-| M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Awaiting the founder's iPhone and iPad test, which is the iOS Safari qualification |
+| M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Partly started: plans, briefs and coverage are visible read-only. Handoff packages, PDF and a Foundry test remain |
 | M4 expansion | Deferred until needed |
 
@@ -62,7 +62,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 ## Immediate handoff
 
-Next writer: continue M2b from the table above. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M2b founder functional testing passed; M3 production handoff is the recommended next assignment when directed by the founder. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -221,11 +221,11 @@ Built December 10, 2026 by Claude Code under [D-025](../../design/decisions.md#d
 
 - **Simulated, headless Chromium.** 53 checks pass: 27 Node tests, the 8 M1 pilot checks with pixel parity unchanged, the 12 M2a workspace checks, and 6 new M2b checks. The M2b checks cover a desktop drag that changes only its panel and undoes and redoes exactly; tap-to-select and zoom; the crop editor; backup, delete and restore; and Chromium's iPhone 13 and iPad Pro 11 emulations. On both emulations, a two-finger pinch zooms the view, tapping selects, a one-finger drag moves the picture, a pinch on it scales it, the tool sheet opens and closes, the library detail opens, nothing scrolls sideways, no text overflows and there are no page errors. Touch was synthesized through the DevTools protocol.
 - **Live deployment.** Without sign-in, `/`, the Studio, its scripts and an artwork file each redirect to the Access login. A visitor with neither an Access session nor a valid code reaches nothing, and a made-up preview address answers 404. The game's address still answers 404 without its own key, and the game's Worker and workflow were not changed.
-- **Not yet tested.** Real iOS Safari, the Home Screen app and the founder's devices; the signed-in hosted Studio, which needs the founder's sign-in; and touch on real hardware.
+- **Founder functional acceptance (December 10, 2026).** After the authentication fix at `2a58a22`, the founder confirmed successful access and reported: “Did both an iPad test and iPhone test and it works perfectly”. Both real-device functional tests are accepted under AGENTS.md. No defects reported. This is firsthand founder evidence, not independently instrumented per-feature measurements.
 
 **Limits.**
 
-- Real iPhone and iPad behaviour is unverified until the founder tests it. That includes the share sheet, PNG export memory at 2×, offline use of the installed app, and how Access sign-in behaves inside the Home Screen app.
+- Founder testing on both devices passed. Individual stress measurements (e.g. peak memory for large 2× exports) and itemized results for share sheet, installed-app offline use and sign-in were not separately recorded; do not treat this as a failed or outstanding functional acceptance gate. Revisit only for material defects, new scope or specific measurement needs.
 - Each device keeps its own drafts. Nothing syncs, so move work with backup or project files.
 - Pinch on artwork scales it around the panel's own anchor, not exactly under the fingers.
 - The phone sheet canvas is small in portrait because sheets are landscape; turn the phone or zoom in.
