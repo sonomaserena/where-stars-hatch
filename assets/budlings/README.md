@@ -1,10 +1,11 @@
 # Budlings
 
-Each family's second stage (design section 5), built under the [hybrid asset plan](../../research/hybrid-asset-production-plan.md) and [D-036](../../design/decisions.md). Like the hatchlings, every budling is one skinned model with no materials. Its head is its own Budling sheet's, not its hatchling's (D-038). The game paints its felt from the pair's genetics, places its face and grows its two wing buds in code. The game fetches a budling only for a companion of that family that has grown up. A family without its own budling yet keeps its hatchling, drawn larger, as a stand-in.
+Each family's second stage (design section 5), built under the [hybrid asset plan](../../research/hybrid-asset-production-plan.md) and [D-036](../../design/decisions.md). Like the hatchlings, every budling is one skinned model with no materials. Its head is its own Budling sheet's, not its hatchling's (D-038). The game paints its felt from the pair's genetics and places its face. It grows the fox's two wing buds in code; the bunny's petal buds are the model's own felt, painted in the pair's colours (D-040). The game fetches a budling only for a companion of that family that has grown up. A family without its own budling yet keeps its hatchling, drawn larger, as a stand-in.
 
 | File | SHA-256 | Made from |
 | --- | --- | --- |
 | `budling-fox.glb` (482,352 bytes) | `704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997` | A Meshy draft from CH-34 (task `01a25a05`, 20 credits), head and all, mirrored, with its carved face smoothed and a brush tail made in Blender (D-038). It is fused, rigged and exported by `fox/scripts/build_budling.py`. |
+| `budling-bunny.glb` (482,560 bytes) | `a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3` | A Meshy draft from CH-28 (task `01a25d62`, 20 credits), mirrored, with its carved face smoothed and its petal buds kept (D-040). It is fused, rigged and exported by `bunny/scripts/build_budling.py`. |
 
 `fox/` holds the editable master (`budling-fox.blend`), the build report (`budling-fox.json`), the CH-34 crops sent to Meshy with their record (`reference/`), the Meshy task as delivered (`meshy/01a25a05/`) and these scripts:
 
@@ -14,5 +15,8 @@ Each family's second stage (design section 5), built under the [hybrid asset pla
 - `preview.mjs`: paints a model with the game's own code and bakes in its face and buds, for `turntable.py --paint`
 - `poses.json`: the poses `pose_check.py` checks, from the game's own `creaturePose`
 - `bud_clearance.py`: counts wing-bud vertices inside the felt, for a `preview.mjs` GLB against each `pose_check.py` pose
+- `part_clearance.py`: counts triangles of a moving part (ears, buds) that cross the still felt, for a model against each `pose_check.py` pose
+
+`bunny/` holds the same kinds of files for the bunny (`budling-bunny.blend`, `budling-bunny.json`, `reference/`, `meshy/01a25d62/`), with its own `scripts/build_budling.py` and `scripts/poses.mjs`, which writes its `poses.json`. It uses the fox's other scripts as they are. Its record is [Bunny Budling](../../research/budlings/bunny-budling.md).
 
 The current model's record is [revision 1](../../research/budlings/fox-budling-revision.md); the route, spend and earlier negative results are in [the pilot record](../../research/budlings/fox-budling-pilot.md). Never overwrite the hatchling files these are built from. A rebuild with changed bytes is a new model: record its checksum here, in `game/src/core/creatures.js` and in `game/build.mjs`.

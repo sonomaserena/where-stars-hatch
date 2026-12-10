@@ -80,6 +80,17 @@ test('every family has a place for its two wing buds and for something carried',
   for (const d of [budMesh('#d99258'), cushionMesh(), cushionMesh(['#ff0000', '#00ff00']), blanketMesh(), blanketMesh(['#ff0000', '#00ff00'])]) assert.ok(d.indices.length > 300);
 });
 
+// a budling GLB's numbers: one accessor as a typed array, and where a pin sits in the world from its bone's
+// inverse bind matrix (a turn and a shift)
+const viewOf = (g, a, n, T) => { const A = g.json.accessors[a], v = g.json.bufferViews[A.bufferView], o = g.bin.byteOffset + (v.byteOffset || 0) + (A.byteOffset || 0);
+  return new T(g.bin.buffer.slice(o, o + A.count * n * T.BYTES_PER_ELEMENT)); };
+const worldAt = (g, p, bone) => {
+  const skin = g.json.skins[0], j = skin.joints.findIndex(i => g.json.nodes[i].name === bone), a = g.json.accessors[skin.inverseBindMatrices], bv = g.json.bufferViews[a.bufferView];
+  const m = new Float32Array(g.bin.buffer.slice(g.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64, g.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64 + 64));
+  const q = [p[0] - m[12], p[1] - m[13], p[2] - m[14]];
+  return [0, 1, 2].map(r => m[r * 4] * q[0] + m[r * 4 + 1] * q[1] + m[r * 4 + 2] * q[2]);
+};
+
 // The Fox Budling (D-036, D-038): CH-34's own head on its grown body. Its felt must show the sheet's ember
 // rims, cream ear cups, cream ruff and cocoa paws; its face sits where CH-34's does; its rig, buds and
 // brush are as the game expects; and only a family with a made budling draws one (the others stand in with
@@ -99,13 +110,7 @@ test('the fox budling: its recorded file, CH-34\'s felt and face, rig, brush and
   const g = readGlb(prep.glb), names = new Set(g.json.nodes.map(n => n.name));
   for (const b of [spec.bones.nub, spec.bones.head, spec.bones.chest, ...spec.bones.tail, ...spec.bones.sway.left, ...spec.bones.sway.right, ...spec.bones.legs.map(([b]) => b)]) assert.ok(names.has(b), 'no bone ' + b);
   assert.deepEqual(g.json.nodes.find(n => n.name === spec.bones.nub).scale, [0.62, 0.62, 0.62]);   // a short tail shrinks here
-  // where a pin sits in the world, from its bone's inverse bind matrix (a turn and a shift)
-  const world = (p, bone) => {
-    const skin = g.json.skins[0], j = skin.joints.findIndex(i => g.json.nodes[i].name === bone), a = g.json.accessors[skin.inverseBindMatrices], bv = g.json.bufferViews[a.bufferView];
-    const m = new Float32Array(g.bin.buffer.slice(g.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64, g.bin.byteOffset + (bv.byteOffset || 0) + (a.byteOffset || 0) + j * 64 + 64));
-    const q = [p[0] - m[12], p[1] - m[13], p[2] - m[14]];
-    return [0, 1, 2].map(r => m[r * 4] * q[0] + m[r * 4 + 1] * q[1] + m[r * 4 + 2] * q[2]);
-  };
+  const world = (p, bone) => worldAt(g, p, bone);
   // the face as CH-34 draws it: the eyes either side of the muzzle, level with the top of the nose, on the
   // front of the face; the blush lower and further out, on the cheeks
   const pin = name => prep.pins.filter(p => p.name === name).map(p => world(p.p, spec.bones.head));
@@ -115,8 +120,7 @@ test('the fox budling: its recorded file, CH-34\'s felt and face, rig, brush and
   // the felt, in the family's own colours: CH-34's ember at the ear tips, cream in the cups, a cream ruff and
   // cocoa paws, on apricot
   const prim = g.json.meshes[0].primitives[0];
-  const view = (a, n, T) => { const A = g.json.accessors[a], v = g.json.bufferViews[A.bufferView], o = g.bin.byteOffset + (v.byteOffset || 0) + (A.byteOffset || 0);
-    return new T(g.bin.buffer.slice(o, o + A.count * n * T.BYTES_PER_ELEMENT)); };
+  const view = (a, n, T) => viewOf(g, a, n, T);
   const P = view(prim.attributes.POSITION, 3, Float32Array), Jn = view(prim.attributes.JOINTS_0, 4, Uint16Array), Wn = view(prim.attributes.WEIGHTS_0, 4, Float32Array);
   const n = P.length / 3, own = coatColours(P, spec, feltColours(spec)), C = feltColours(spec);
   const rgb = i => [own[i * 4] / 255, own[i * 4 + 1] / 255, own[i * 4 + 2] / 255], near = (a, b, e = 0.06) => a.every((x, k) => Math.abs(x - b[k]) < e);
@@ -160,8 +164,70 @@ test('the fox budling: its recorded file, CH-34\'s felt and face, rig, brush and
   assert.notEqual(walk.turns[spec.bones.tail[0]][1], 0);
   assert.ok(sleep.turns['ear.L'][2] !== 0 && sleep.turns['ear.R'][2] !== 0);
   // which model a family draws at each stage
-  assert.deepEqual([modelFor('fox', 'budling').key, modelFor('fox').key, modelFor('fox', 'hatchling').key, modelFor('bunny', 'budling').key, modelFor('bear', 'bloom').key],
-    ['budling-fox', 'hatchling-fox', 'hatchling-fox', 'hatchling-bunny', 'hatchling-bear']);
+  assert.deepEqual([modelFor('fox', 'budling').key, modelFor('fox').key, modelFor('fox', 'hatchling').key, modelFor('bunny', 'budling').key, modelFor('bear', 'budling').key, modelFor('bear', 'bloom').key],
+    ['budling-fox', 'hatchling-fox', 'hatchling-fox', 'budling-bunny', 'hatchling-bear', 'hatchling-bear']);
+});
+
+// The Bunny Budling (D-040): CH-28's lop ears hanging beside the body, cupped pink inside; its two petal buds
+// are the felt's own, lavender and peach, and flutter on their own bones; its face sits where CH-28's does.
+test('the bunny budling: its recorded file, CH-28\'s felt and face, its hanging ears and petal buds', async () => {
+  const { BUDLINGS, coatColours, feltColours } = await import('../src/core/creatures.js');
+  const spec = BUDLINGS.bunny, file = new Uint8Array(readFileSync(new URL('../../assets/budlings/' + spec.file, import.meta.url)));
+  assert.equal(createHash('sha256').update(file).digest('hex'), spec.sha256);
+  const report = JSON.parse(readFileSync(new URL('../../assets/budlings/bunny/budling-bunny.json', import.meta.url), 'utf8'));
+  assert.ok(Math.abs(report.bounds.min[1] - spec.bounds.floor) < 0.001 && Math.abs(report.bounds.max[1] - spec.bounds.top) < 0.001);
+  assert.ok(report.triangles <= 16000);
+  const prep = prepareCreature(file.slice(), 'bunny', { coat: ['#e8bd77', '#a99bc9'], tail: 'short' }, 'budling');
+  assert.equal(prep.stage, 'budling');
+  assert.ok(Math.abs(prep.scale * (spec.bounds.top - spec.bounds.floor) - spec.height) < 1e-9 && Math.abs(spec.height / FAMILIES.bunny.height - 1.25) < 1e-9);
+  assert.equal(prep.buds.length, 0, 'its buds are its own felt, so none are added');
+  const g = readGlb(prep.glb), names = new Set(g.json.nodes.map(n => n.name));
+  for (const b of [spec.bones.nub, spec.bones.head, spec.bones.chest, ...spec.bones.tail, ...spec.bones.sway.left, ...spec.bones.sway.right, ...spec.bones.legs.map(([b]) => b), ...spec.bones.buds]) assert.ok(names.has(b), 'no bone ' + b);
+  // the face as CH-28 draws it: tall eyes level and wide apart above the nose, the blush below and outside them
+  const pin = name => prep.pins.filter(p => p.name === name).map(p => worldAt(g, p.p, spec.bones.head));
+  const [eL, eR] = [pin('eyeL')[0], pin('eyeR')[0]], nose = pin('nose')[0];
+  assert.ok(Math.abs(eL[0] + eR[0]) < 0.01 && Math.abs(eL[1] - eR[1]) < 0.01 && Math.abs(eL[1] - 1.46) < 0.04 && eL[2] > 0.65, 'eyes at ' + eL.map(x => x.toFixed(2)));
+  assert.ok(Math.abs(nose[0]) < 0.02 && nose[1] < eL[1] - 0.08 && nose[2] > eL[2], 'nose at ' + nose.map(x => x.toFixed(2)));
+  for (const b of pin('blush')) assert.ok(Math.abs(b[0]) > Math.abs(eL[0]) + 0.1 && b[1] < eL[1] - 0.1, 'blush at ' + b.map(x => x.toFixed(2)));
+  // the felt: cream outside each hanging ear and pink in its cup, the buds lavender and peach, a paler belly and pom-pom
+  const prim = g.json.meshes[0].primitives[0];
+  const P = viewOf(g, prim.attributes.POSITION, 3, Float32Array), N = viewOf(g, prim.attributes.NORMAL, 3, Float32Array);
+  const Jn = viewOf(g, prim.attributes.JOINTS_0, 4, Uint16Array), Wn = viewOf(g, prim.attributes.WEIGHTS_0, 4, Float32Array);
+  const n = P.length / 3, C = feltColours(spec), own = coatColours(P, spec, C, N);
+  const rgb = i => [own[i * 4] / 255, own[i * 4 + 1] / 255, own[i * 4 + 2] / 255], near = (a, b, e = 0.06) => a.every((x, k) => Math.abs(x - b[k]) < e);
+  const pick = (test, score) => { let best = -1; for (let i = 0; i < n; i++) { const q = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]; if (test(q) && (best < 0 || score(q) > score([P[best * 3], P[best * 3 + 1], P[best * 3 + 2]]))) best = i; } return best; };
+  assert.deepEqual(spec.zones.map(z => z.color), ['belly', 'inner', 'tip', 'budA', 'budB']);
+  for (const s of [1, -1]) {
+    let ear = 0, cup = 0;
+    for (let i = 0; i < n; i++) if (P[i * 3] * s > 0.62 && P[i * 3 + 1] > 0.55 && P[i * 3 + 1] < 0.95) { ear++; if (near(rgb(i), C.inner)) cup++; }
+    assert.ok(cup > ear * 0.15 && cup < ear * 0.5, 'pink in the cup: ' + cup + ' of ' + ear);
+    assert.ok(near(rgb(pick(q => q[0] * s > 0.62 && q[1] > 0.55 && q[1] < 0.95, q => q[0] * s)), C.base), 'the outside of the ear is cream');
+  }
+  const joint = name => g.json.skins[0].joints.findIndex(i => g.json.nodes[i].name === name);
+  const moved = (bone, w) => { const j = joint(bone), out = []; for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) if (Jn[i * 4 + k] === j && Wn[i * 4 + k] > w) out.push(i); return out; };
+  for (const [bone, colour] of [['bud.L', 'budA'], ['bud.R', 'budB']]) {
+    const felt = moved(bone, 0.5);
+    assert.ok(felt.filter(i => near(rgb(i), C[colour])).length > felt.length * 0.8, bone + ' is ' + colour);
+  }
+  assert.ok(near(rgb(pick(q => Math.abs(q[0]) < 0.05 && Math.abs(q[1] - 0.55) < 0.03, q => q[2])), C.belly), 'belly');
+  assert.ok(near(rgb(pick(q => Math.abs(q[0]) < 0.05, q => -q[2])), C.tip), 'pom-pom');
+  assert.ok(near(rgb(pick(q => Math.abs(q[0]) < 0.05, q => q[1])), C.base), 'crown');
+  // each ear bone moves only its own flap, below where it leaves the cheek; each bud bone only its petal, behind the neck
+  for (const [bone, s] of [['ear.L', 1], ['ear.R', -1]]) for (const i of moved(bone, 0.05)) assert.ok(P[i * 3] * s > 0.5 && P[i * 3 + 1] < 1.12, bone + ' moves ' + [...P.slice(i * 3, i * 3 + 3)]);
+  for (const [bone, s] of [['bud.L', 1], ['bud.R', -1]]) for (const i of moved(bone, 0.05)) assert.ok(P[i * 3] * s > 0 && P[i * 3 + 2] < -0.1 && P[i * 3 + 1] > 0.65, bone + ' moves ' + [...P.slice(i * 3, i * 3 + 3)]);
+  // the flaps never swing in past the cap, which tightens as the head tilts toward their shoulder (the clearance
+  // check in assets/budlings/bunny shows they meet the shoulder beyond it)
+  const inward = (p, ear, side) => -side * p.turns[ear][2], tilt = (p, side) => Math.max(0, -side * p.turns[spec.bones.head][2]);
+  for (let t = 0; t < 8; t += 0.01) for (const s of [{ asleep: true }, { wiggle: 1 }, { wiggle: 1, moving: true }]) {
+    const p = creaturePose(spec.bones, { t, ...s });
+    for (const [ear, side] of [['ear.R', -1], ['ear.L', 1]]) assert.ok(-inward(p, ear, side) >= 2.2 * tilt(p, side) - spec.bones.earIn - 1e-9, ear + ' at ' + t);
+  }
+  // asleep, the flaps droop in to the cap; happy, the buds flutter; held still, nothing moves
+  const sleep = creaturePose(spec.bones, { t: 0, asleep: true, eyes: 1 }), still = creaturePose(spec.bones, { t: 0.1, wiggle: 1, reduced: true });
+  const lift = bone => Math.max(...Array.from({ length: 100 }, (_, k) => Math.abs(creaturePose(spec.bones, { t: k * 0.01, wiggle: 1 }).turns[bone][2])));
+  assert.ok(sleep.turns['ear.L'][2] < 0 && sleep.turns['ear.R'][2] > 0);
+  assert.ok(lift('bud.L') > 0.15 && lift('bud.R') > 0.15, 'the buds lift ' + lift('bud.L'));
+  assert.deepEqual([still.turns['bud.L'][2], still.turns['bud.R'][2]].map(Math.abs), [0, 0]);
 });
 
 test('felt masks across a tilted plane, and an ellipsoid on each side', async () => {

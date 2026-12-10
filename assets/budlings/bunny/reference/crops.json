@@ -1,0 +1,63 @@
+{
+ "source": "concept-art/companions/CH-28-bunny-budling.png",
+ "source_sha256": "e3df8b9dd3a4e401789fcfbcf58b829e8884bb0ec8a0923671dbc65d5524e6a9",
+ "edits": "cropped to one view; a 12 px border band filled with the sheet parchment colour to remove neighbouring figures and labels; upscaled 2.5x with Lanczos",
+ "crops": {
+  "front": {
+   "box": [
+    25,
+    100,
+    420,
+    448
+   ],
+   "file": "assets/budlings/bunny/reference/CH-28-front.png",
+   "size": [
+    987,
+    870
+   ],
+   "sha256": "9cce12ed45ae85729a446261181d6641435a61dbd0a6da03ded7b480676bd2f4"
+  },
+  "three-quarter": {
+   "box": [
+    405,
+    100,
+    770,
+    448
+   ],
+   "file": "assets/budlings/bunny/reference/CH-28-three-quarter.png",
+   "size": [
+    912,
+    870
+   ],
+   "sha256": "99caed5b1cc1dfe85ada34f5e579fccfee49e06865c825b9a9b15a8af9366394"
+  },
+  "side": {
+   "box": [
+    765,
+    100,
+    1110,
+    448
+   ],
+   "file": "assets/budlings/bunny/reference/CH-28-side.png",
+   "size": [
+    862,
+    870
+   ],
+   "sha256": "bf2a24406ea0d72d39d191d776089fec1c90afaed329689fbef2771d5f2a1700"
+  },
+  "back": {
+   "box": [
+    1105,
+    100,
+    1470,
+    448
+   ],
+   "file": "assets/budlings/bunny/reference/CH-28-back.png",
+   "size": [
+    912,
+    870
+   ],
+   "sha256": "dc774351f3ee33b4ca30a8210a3b9a14d02622050adc8acebd9e616b9237f8ef"
+  }
+ }
+}

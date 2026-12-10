@@ -482,3 +482,13 @@ December 9, 2026. **Founder direction:** the Fox Budling didn't follow its conce
 ## D-039 · Textured materials for the whole game, later
 
 December 9, 2026. **Founder direction:** the game will eventually change from flat colour with no fibre texture to better-quality colour with textures, across the whole game. It came out of the Fox Budling revision (D-038), where the sheet's felt fibre and depth were the one gap the model couldn't close. The direction is in the [game design](game-design.md), section 10. It is deferred and planned as one game-wide pass with the art-direction stage. Genetics keep colouring the companions, and the pass must fit the phone's budgets. It doesn't hold up Gate D or other current work. The method is an open technical decision.
+
+## D-040 · The Bunny Budling keeps its petal buds as felt
+
+December 10, 2026. **Founder direction:** build the remaining budlings one at a time, the bunny first, from its own sheet with the fox's recipe (D-038), and show it beside CH-28 and the stand-in before the bear. At most two revision rounds each.
+
+- **The buds are the felt's own.** The Meshy draft (task `01a25d62`, 20 credits, balance 825 to 805) made CH-28's two petal buds at the nape. Cutting them off for code buds failed three ways, each leaving a bolster, ledge or hollow shell. Kept, they match the sheet and felt cannot poke through them. The game paints them lavender and peach, each leaning toward one of the pair's colours, and gives them bones to lift with breath and flutter when happy. A budling spec with `bud: null` gets no code buds. Other families still choose per sheet.
+- **The lop ears hang beside the body,** fused to the cheeks as on the sheet, and swing from below the cheek. A per-family cap on inward swing (`bones.earIn`), tightened as the head tilts toward that shoulder, keeps each flap out of the shoulder in every tested pose.
+- **New felt and face tools,** usable by every family: a mask that reads which way the felt faces, for the pink inside a cupped ear, and a per-sheet eye scale for CH-28's taller eyes.
+- **The founder menu** offers every budling made so far. Record: [Bunny Budling](../research/budlings/bunny-budling.md).
+

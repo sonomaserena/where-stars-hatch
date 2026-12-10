@@ -5,7 +5,7 @@ import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, T
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
-import { prepareCreature, creaturePose, modelFor } from '../core/creatures.js';
+import { prepareCreature, creaturePose, modelFor, BUDLINGS } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
@@ -652,7 +652,7 @@ function renderNotes(formOpen = false) {
     const name = esc(garden.hatched?.name || 'your little one'), Fam = spot.preview.family[0].toUpperCase() + spot.preview.family.slice(1);
     $('closer-body').innerHTML = `<p class="kicker">For the founder</p><h2 class="name" id="spot-name">The ${esc(Fam)} Budling</h2>
       <p class="sub">${esc(Fam)} family · Budling · a preview</p>
-      <p>The first budling with a model of its own, wearing ${name}'s colours and markings so you can see the genetics carry over. Turn it round, look at its face, and see its buds and its tail from the back.</p>
+      <p>A budling with a model of its own, wearing ${name}'s colours and markings so you can see the genetics carry over. Turn it round, look at its face, and see its buds and its tail from the back.</p>
       <p class="hint">Nothing in your garden changes. Close this and ${name} is back.</p>`;
     return;
   }
@@ -1011,8 +1011,12 @@ function bindInput() {
     const name = garden.hatched?.name || 'Your hatchling';
     showHint(game.act('grow:test') ? `${name} is getting sleepy. Follow it home to its cushion by the door, and tuck it in.` : garden.hatched?.stage === 'budling' ? `${name} has already grown up.` : `${name} is already asleep by the door.`);
   };
-  // for the founder: the budlings made so far, for a family other than their own little one's
-  $('preview-btn').onclick = () => { $('menu').hidden = true; previewBudling('fox'); };
+  // for the founder: the budlings made so far, each but their own little one's once it has grown into it
+  for (const fam of Object.keys(BUDLINGS)) {
+    const b = document.createElement('button'); b.textContent = `See the ${fam} budling`; b.dataset.budling = fam;
+    b.onclick = () => { $('menu').hidden = true; previewBudling(fam); };
+    $('preview-row').append(b);
+  }
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText($('report').textContent); $('copy').textContent = 'Copied'; }
     catch { const r = document.createRange(); r.selectNodeContents($('report')); getSelection().removeAllRanges(); getSelection().addRange(r); $('copy').textContent = 'Selected: copy it'; }
@@ -1034,7 +1038,9 @@ function openMenu() {
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
   $('births-menu').hidden = !garden.birth; $('birth-sync').checked = !!garden.birthSync;
   $('grow-row').hidden = !garden.hatched || (garden.hatched.stage && garden.hatched.stage !== 'hatchling') || !!game.opening;
-  $('preview-row').hidden = !garden.hatched || !garden.charts?.a || !garden.birth || !!game.opening || (parts.creatureFamily === 'fox' && parts.creatureStage === 'budling');
+  const own = b => parts.creatureFamily === b.dataset.budling && parts.creatureStage === 'budling';
+  for (const b of $('preview-row').children) b.hidden = own(b);
+  $('preview-row').hidden = !garden.hatched || !garden.charts?.a || !garden.birth || !!game.opening || [...$('preview-row').children].every(own);
   $('menu').hidden = false;
 }
 function checkImport() {

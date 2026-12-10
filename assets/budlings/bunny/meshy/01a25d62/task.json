@@ -1,0 +1,27 @@
+{
+ "id": "01a25d62-dd20-74b3-ba07-e2d1af6c5c38",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "created_at": 1796863093616,
+ "started_at": 1796863093634,
+ "finished_at": 1796863117773,
+ "consumed_credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "multi_view_thumbnails": true,
+  "origin_at": "bottom",
+  "should_remesh": true,
+  "should_texture": false,
+  "target_formats": [
+   "glb"
+  ],
+  "target_polycount": 16000,
+  "topology": "triangle",
+  "images": [
+   "reference/CH-28-front.png",
+   "reference/CH-28-three-quarter.png",
+   "reference/CH-28-side.png",
+   "reference/CH-28-back.png"
+  ]
+ }
+}

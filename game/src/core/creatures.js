@@ -10,7 +10,8 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
 // zones: colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask multiplies
 // factors [axis, e0, e1] (smoothstep, or step when e0 == e1; axis x, y, z, 'ax' for |x|, '-y' and similar),
-// ['ell', e0, e1, centre, radii, 'ax'?] (distance inside an ellipsoid, mirrored to both sides with 'ax') or ['dot', e0, e1, direction] (across a tilted plane).
+// ['ell', e0, e1, centre, radii, 'ax'?] (distance inside an ellipsoid, mirrored to both sides with 'ax'), ['dot', e0, e1, direction] (across a tilted plane)
+// or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
 export const FAMILIES = {
@@ -119,6 +120,24 @@ export const BUDLINGS = {
     bud: [0.22, 0.82, -0.36],   // (high on the back either side of the spine, where CH-34's folded wings grow)
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3'], curl: 0.5, sway: { left: ['ear.R'], right: ['ear.L'] }, legs: [['leg.L', 1], ['leg.R', -1]] },
   }),
+  bunny: budlingOf('bunny', { // CH-28: long lop ears cupped pink inside, a fuller pom-pom, two petal buds at the nape
+    file: 'budling-bunny.glb', sha256: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3',
+    height: 0.775, bounds: { floor: 0.0003, top: 1.934 },   // (1.25 times the hatchling, floor to the crown, as on CH-28's growth line)
+    // the petal buds are the felt's own, as CH-28 draws them: lavender and peach, each leaning toward its person's colour
+    coat: { budA: '#C9B3DC', budB: '#F3BF98' },
+    tint: { budA: ['A', 0.6], budB: ['B', 0.6] },
+    zones: [
+      { color: 'belly', amount: 0.6, mask: [['ell', 1.0, 0.7, [0, 0.55, 0.42], [0.36, 0.42, 0.4]]] },
+      // the inside of each ear's cup: the felt that faces forward and in, on the hanging ear, clear of the head
+      { color: 'inner', amount: 0.92, mask: [['n', 0.5, 0.75, [-0.9, 0, 0.44], 'ax'], ['ax', 0.52, 0.6], ['y', 0.5, 0.58], ['ell', 1.0, 1.05, [0, 1.45, 0.33], [0.6, 0.5, 0.62]]] },
+      { color: 'tip', amount: 0.85, mask: [['-z', 0.58, 0.68], ['-y', -0.66, -0.56]] },   // the pom-pom, paler
+      { color: 'budA', amount: 1, mask: [['ell', 1.0, 0.85, [0.3, 0.84, -0.25], [0.3, 0.2, 0.14]], ['-z', 0.17, 0.21], ['x', 0.03, 0.08]] },
+      { color: 'budB', amount: 1, mask: [['ell', 1.0, 0.85, [-0.3, 0.84, -0.25], [0.3, 0.2, 0.14]], ['-z', 0.17, 0.21], ['-x', 0.03, 0.08]] },
+    ],
+    face: { eyes: [0.26, 1.46], eye: [1.08, 1.25], cheeks: [0.4, 1.25], mouth: [0.036, 1.255], nose: [0, 1.33], spots: [[0.1, 0.35, 1], [-0.12, 0.2, 0.9], [0.05, 0.05, 0.8], [-0.04, 0.5, 0.8]], brow: 1.63 },
+    bud: null,
+    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2'], sway: { left: ['ear.R'], right: ['ear.L'] }, earIn: 0.2, legs: [['leg.L', 1], ['leg.R', -1]], buds: ['bud.L', 'bud.R'] },   // (the flaps meet the shoulders past 0.22 in, sooner as the head tilts)
+  }),
 };
 // the model drawn for a family at a stage: its own, or the hatchling standing in for one not yet made
 export const modelFor = (family, stage = 'hatchling') => (stage === 'budling' && BUDLINGS[family] ? { stage: 'budling', spec: BUDLINGS[family], key: 'budling-' + family } : { stage: 'hatchling', spec: FAMILIES[family], key: 'hatchling-' + family });
@@ -164,9 +183,15 @@ export function feltColours(spec, look = null) {
   return C;
 }
 const sstep = (e0, e1, x) => { if (e0 === e1) return x >= e0 ? 1 : 0; const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-function maskAt(mask, q) {
+function maskAt(mask, q, nrm = null) {
   let m = 1;
   for (const f of mask) {
+    if (f[0] === 'n') {   // which way the felt faces: ['n', e0, e1, direction, 'ax'?]
+      if (!nrm) { m = 0; continue; }
+      const [, e0, e1, d, side] = f, dx = side === 'ax' && q[0] < 0 ? -d[0] : d[0];
+      m *= sstep(e0, e1, nrm[0] * dx + nrm[1] * d[1] + nrm[2] * d[2]);
+      continue;
+    }
     if (f[0] === 'ell') {   // distance inside an ellipsoid: ['ell', e0, e1, centre, radii], with 'ax' after for one on each side
       const [, e0, e1, c, r, side] = f, x = side === 'ax' ? Math.abs(q[0]) : q[0];
       m *= sstep(e0, e1, Math.hypot((x - c[0]) / r[0], (q[1] - c[1]) / r[1], (q[2] - c[2]) / r[2]));
@@ -183,12 +208,12 @@ function maskAt(mask, q) {
   }
   return m;
 }
-export function coatColours(positions, spec, C = feltColours(spec)) {
+export function coatColours(positions, spec, C = feltColours(spec), normals = null) {
   const n = positions.length / 3, out = new Uint8Array(n * 4);
   for (let i = 0; i < n; i++) {
-    const q = [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]];
+    const q = [positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]], nrm = normals && [normals[i * 3], normals[i * 3 + 1], normals[i * 3 + 2]];
     let c = C.base;
-    for (const z of spec.zones) c = mix(c, C[z.color], maskAt(z.mask, q) * z.amount);
+    for (const z of spec.zones) c = mix(c, C[z.color], maskAt(z.mask, q, nrm) * z.amount);
     out[i * 4] = Math.round(c[0] * 255); out[i * 4 + 1] = Math.round(c[1] * 255); out[i * 4 + 2] = Math.round(c[2] * 255); out[i * 4 + 3] = 255;
   }
   return out;
@@ -244,8 +269,8 @@ const mat4Dir = (m, d) => v.norm([m[0] * d[0] + m[4] * d[1] + m[8] * d[2], m[1] 
 
 // small face pieces, each built round its own origin facing +z (out of the surface)
 function piece(build) { const mb = new MeshBuilder(); build(mb); return mb.finish(); }
-function facePieces(C) {
-  const eye = piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [0.075, 0.0915, 0.034], C.eye, 14); ball(mb, LOCAL, 0.02, 0.035, 0.03, 0.022, [1, 1, 1], 8); });
+function facePieces(C, [ew, eh] = [1, 1]) {   // (a budling's sheet can draw its eyes larger: face.eye [width, height])
+  const eye = piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [0.075 * ew, 0.0915 * eh, 0.034], C.eye, 14); ball(mb, LOCAL, 0.02 * ew, 0.035 * eh, 0.03, 0.022 * Math.min(ew, eh), [1, 1, 1], 8); });
   const blush = piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.085, 0.053, 0.016], mix(C.blush, C.base, 0.25), 12));
   const mouth = piece(mb => { const pts = []; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI; pts.push([Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0]); } tube(mb, LOCAL, pts, 0.009, C.eye, 5); });
   const nose = C.nose ? piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.032, 0.022, 0.016], C.nose, 10)) : null;
@@ -317,7 +342,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
   const C = feltColours(spec, look);
   // vertex colours, appended to the binary chunk
-  const colours = coatColours(positions, spec, C);
+  const colours = coatColours(positions, spec, C, prim.attributes.NORMAL !== undefined ? accessor(g, prim.attributes.NORMAL) : null);
   const start = g.bin.length + ((4 - g.bin.length % 4) % 4), bin = new Uint8Array(start + colours.length);
   bin.set(g.bin); bin.set(colours, start);
   json.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: colours.length, target: 34962 });
@@ -336,7 +361,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const skin = json.skins[0], ibm = accessor(g, skin.inverseBindMatrices);
   const headIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.head);
   if (headIndex < 0) throw new Error('the head bone ' + spec.bones.head + ' is missing');
-  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C);
+  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C, F.eye);
   const pins = [];
   const place = (name, mesh, h, lift, up = [0, 1, 0], bone = spec.bones.head, m = inv) => {
     if (!h) return;
@@ -385,7 +410,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   // behind and a little above, and riding the chest; and where it holds something it carries, at its mouth
   const chestIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.chest);
   const chestInv = chestIndex < 0 ? inv : ibm.subarray(chestIndex * 16, chestIndex * 16 + 16), chestBone = chestIndex < 0 ? spec.bones.head : spec.bones.chest;
-  const buds = [1, -1].map(side => {
+  const buds = !spec.bud ? [] : [1, -1].map(side => {   // (a budling whose buds are its own felt, the bunny's, has none to add)
     const at = [spec.bud[0] * side, spec.bud[1], spec.bud[2]], d = v.norm([0, -0.45, 1]);
     // the root sits on the felt where a ray from behind and above meets it, lifted a hair off it; the bud
     // itself is posed against the body, facing back and upright (budRest swings it out), so tufted felt
@@ -413,7 +438,14 @@ export function creaturePose(bones, s) {
   const curl = s.tail === 'curl' ? 0.32 * (bones.curl ?? 1) : 0, swing = s.tail === 'sweep' ? 1.7 : 1;   // (bones.curl: less, for a tail that already rises)
   bones.tail.forEach((b, i) => { turns[b] = [(i < 4 ? curl * (i + 1) * 0.5 : 0) + (sleep ? 0.05 : 0), still ? 0 : Math.sin(t * (moving ? 6 : 2.4) - i * 0.7) * (moving ? 0.22 : 0.12) * (1 + wig * 2) * swing, 0]; });
   const sway = [...bones.sway.left.map(b => [b, -1, 0]), ...bones.sway.right.map(b => [b, 1, 1])];
-  sway.forEach(([b, side, k], i) => { turns[b] = [0, 0, side * ((sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35)]; });
+  // (positive is outward. bones.earIn caps how far in an ear that hangs beside the body may come. When the head
+  // tilts toward that ear's shoulder the flap drops as well as turns, so each unit of tilt costs about two of swing)
+  sway.forEach(([b, side, k], i) => {
+    const out = (sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35;
+    turns[b] = [0, 0, side * (bones.earIn === undefined ? out : Math.max(2.2 * Math.max(0, -side * turns[bones.head][2]) - bones.earIn, out))];
+  });
   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });
+  // buds that are the felt's own (the bunny's petals) lift a little with each breath, and flutter when it's happy
+  (bones.buds || []).forEach((b, i) => { turns[b] = [0, 0, (i ? -1 : 1) * (still ? 0 : br * 1.5 + wig * 0.22 * (0.5 + 0.5 * Math.sin(t * 30 + i)))]; });
   return { turns, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: 1.0 * Math.max(0.14, sleep ? 0.14 : s.eyes ?? 1) };
 }

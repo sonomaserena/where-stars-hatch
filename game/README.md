@@ -542,7 +542,7 @@ Build `game-bfbf44d99c` is live on the private Cloudflare deployment as version 
 
 - **Growing up.** After the last Bond Book page, the little one gets sleepy and walks you home to a cushion by the door, where you tuck it in. It wakes bigger, in the morning or on your next visit, with two wing buds in your two colours. It stands for a new pencil mark on the doorframe and gets a Bond Book portrait, and now it can carry an apple in its mouth. The founder menu's "Grow it up now" (tap twice; it's for good) makes it sleepy at once.
 - **The Fox Budling** has a model of its own: the fox hatchling's head on a grown body, with a brush tail, made with Meshy (20 credits) and Blender ([pilot record](../research/budlings/fox-budling-pilot.md)). The other families grow with their hatchling drawn larger as a stand-in.
-- **"See the fox budling"** in the founder menu shows the fox budling on Look Closer's stage, in your garden's colours, whatever family your own little one is. Nothing in the garden changes.
+- **"See the fox budling" and "See the bunny budling"** in the founder menu show each budling made so far on Look Closer's stage, in your garden's colours, whatever family your own little one is (your own grown family's button hides). Nothing in the garden changes.
 - The results card's creature line is now "Companion".
 
 Checks:
