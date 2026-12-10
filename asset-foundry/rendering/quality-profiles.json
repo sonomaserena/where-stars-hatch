@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "status": "candidate settings; measure against current renderer before use",
+  "dayPhases": {
+    "morning": {
+      "key": "#FFE3B2",
+      "fill": "#C3D7EC",
+      "intent": "pearl-blue and gold"
+    },
+    "afternoon": {
+      "key": "#FFF0D4",
+      "fill": "#E3E6EC",
+      "intent": "warm clear daylight"
+    },
+    "dusk": {
+      "key": "#F2B49D",
+      "fill": "#A99BC9",
+      "intent": "peach lavender and local lanterns"
+    },
+    "night": {
+      "key": "#B4BBE4",
+      "fill": "#73799F",
+      "intent": "indigo with legible paths and warm local windows"
+    }
+  },
+  "profiles": {
+    "baseline": {
+      "textureMax": 512,
+      "heroTextureMax": 1024,
+      "shadowMap": 1024,
+      "maxPixelRatio": 1,
+      "screenSpaceAO": false,
+      "bloom": false
+    },
+    "detail": {
+      "textureMax": 1024,
+      "heroTextureMax": 2048,
+      "shadowMap": 1024,
+      "maxPixelRatio": 1.5,
+      "screenSpaceAO": false,
+      "bloom": false
+    },
+    "fallback": {
+      "textureMax": 256,
+      "heroTextureMax": 512,
+      "shadowMap": 512,
+      "maxPixelRatio": 1,
+      "screenSpaceAO": false,
+      "bloom": false
+    }
+  },
+  "notes": "Starting comparison profiles only; preserve current settings until tested. Existing light timing, actual sun/moon and accessibility remain authoritative."
+}

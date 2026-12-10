@@ -52,6 +52,8 @@ The current game design lives in [design/](design/README.md).
 
 - **Asset Foundry (D-020):** For every new or materially revised 3D asset, start at [asset-foundry/README.md](asset-foundry/README.md). Use its asset record and staged checks, preserve recoverable checkpoints and record actual failures and qualified reusable methods. Run the starter GLB/record checks in the available Node environment and the applicable Blender diagnostics; report missing capability as a blocker or explicit qualification, not a pass. A successful script does not establish artistic or motion acceptance. Grow tools alongside authorized production work; no unrelated refactors, spending, or replacement of accepted assets.
 
+- **Celestial Folkcraft visual development (D-021):** Use the [visual-development standard](asset-foundry/rendering/visual-development.md) for new or revised visual assets. Reuse the starter material library and approved artistic sheets, preserve genetic tint and geometry/rig checkpoints, bake/export portable PBR maps, and verify actual PlayCanvas appearance and phone performance. Qualify the garden benchmark incrementally; no engine migration, speculative rebuild, unapproved spending or public deployment. Bring shared guidance into active branches at safe checkpoints.
+
 ### Blender-specific safeguards
 
 - For separately authorized Blender assignments, preserve source, scripts, export settings, provenance and evidence; never overwrite a master or duplicate an active assignment without owner approval.

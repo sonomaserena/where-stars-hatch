@@ -12,6 +12,10 @@ Custody: this repository is private. Don't copy these images to public sites or 
 
 Preserve the artistic source sheets. For new or revised 3D assets, follow the [mandatory Negative Space and Articulation Protocol](../research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol). Derive clean, unobstructed technical views, open rest poses, component diagrams or Blender blockouts as applicable; record their source revision and keep the final artistic pose as the appearance target. A technical derivative preserves approved proportions, anatomy, materials and attachment locations, and does not by itself revise the artistic design. Do not upload restricted references externally without existing authorization.
 
+## Tree, environment and material sheets
+
+New founder-supplied tree turnarounds and four-season sheets, and material/fabric sheets, establish artistic targets for the [Celestial Folkcraft visual-development pipeline](../asset-foundry/rendering/visual-development.md). Register actual supplied files and revisions when received; do not invent missing art or assume a sheet has been committed. Agents derive technical geometry references, UVs, procedural material recipes and baked textures. Preserve species-specific silhouettes and seasonal changes; concept pixels remain reference only. No additional technical sheets are required from the founder for routine production.
+
 ## Residents
 
 - [CH-01-the-angler](characters/CH-01-the-angler.png)

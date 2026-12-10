@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "status": "starter hypotheses; not visually accepted",
+  "palette": {
+    "parchment": "#FFF3DF",
+    "mulberry": "#4A3F5C",
+    "lavender": "#A99BC9",
+    "rose": "#C96872",
+    "sage": "#91AA78",
+    "amber": "#E8BD77",
+    "teal": "#87BDBD",
+    "indigo": "#34365F",
+    "pearl": "#E8E4F5"
+  },
+  "recipes": {
+    "needle-felt": {
+      "baseColor": "#E8D8C1",
+      "roughness": 0.88,
+      "metallic": 0,
+      "noiseScale": 65,
+      "detail": 2,
+      "variation": 0.07,
+      "bumpStrength": 0.22,
+      "bumpDistance": 0.012,
+      "pattern": "noise",
+      "usage": "companions and plush decorations; preserve genetic tint"
+    },
+    "felt-grass": {
+      "baseColor": "#91AA78",
+      "roughness": 0.89,
+      "metallic": 0,
+      "noiseScale": 36,
+      "detail": 3,
+      "variation": 0.14,
+      "bumpStrength": 0.24,
+      "bumpDistance": 0.022,
+      "pattern": "noise",
+      "usage": "terrain; use surface-coordinate mapping without pole/seam artifacts"
+    },
+    "felt-foliage": {
+      "baseColor": "#91AA78",
+      "roughness": 0.82,
+      "metallic": 0,
+      "noiseScale": 42,
+      "detail": 2,
+      "variation": 0.13,
+      "bumpStrength": 0.19,
+      "bumpDistance": 0.018,
+      "pattern": "noise",
+      "usage": "layered canopies and shrubs"
+    },
+    "knit-woven": {
+      "baseColor": "#A99BC9",
+      "roughness": 0.84,
+      "metallic": 0,
+      "noiseScale": 40,
+      "detail": 2,
+      "variation": 0.09,
+      "bumpStrength": 0.25,
+      "bumpDistance": 0.016,
+      "pattern": "weave",
+      "usage": "clothes and interior textiles; weave is a starter, not a knit stitch simulation"
+    },
+    "painted-wood": {
+      "baseColor": "#C9A67F",
+      "roughness": 0.75,
+      "metallic": 0,
+      "noiseScale": 8,
+      "detail": 3,
+      "variation": 0.12,
+      "bumpStrength": 0.19,
+      "bumpDistance": 0.013,
+      "pattern": "grain",
+      "usage": "doors, fences, trunks and furniture; orient grain to construction"
+    },
+    "roof-shingle": {
+      "baseColor": "#C96872",
+      "roughness": 0.83,
+      "metallic": 0,
+      "noiseScale": 24,
+      "detail": 2,
+      "variation": 0.11,
+      "bumpStrength": 0.18,
+      "bumpDistance": 0.015,
+      "pattern": "noise",
+      "usage": "roof surface; author actual overlapping shingle shapes separately"
+    },
+    "ceramic": {
+      "baseColor": "#FFF3DF",
+      "roughness": 0.43,
+      "metallic": 0,
+      "noiseScale": 15,
+      "detail": 2,
+      "variation": 0.055,
+      "bumpStrength": 0.1,
+      "bumpDistance": 0.004,
+      "pattern": "noise",
+      "usage": "restrained glaze; no plastic gloss"
+    },
+    "stone": {
+      "baseColor": "#B6AEA5",
+      "roughness": 0.83,
+      "metallic": 0,
+      "noiseScale": 12,
+      "detail": 3,
+      "variation": 0.15,
+      "bumpStrength": 0.24,
+      "bumpDistance": 0.023,
+      "pattern": "noise",
+      "usage": "rounded stone, paths and pottery bases"
+    },
+    "paper": {
+      "baseColor": "#FFF3DF",
+      "roughness": 0.91,
+      "metallic": 0,
+      "noiseScale": 53,
+      "detail": 2,
+      "variation": 0.045,
+      "bumpStrength": 0.11,
+      "bumpDistance": 0.006,
+      "pattern": "noise",
+      "usage": "physical books and parchment surfaces"
+    },
+    "muted-brass": {
+      "baseColor": "#B8965A",
+      "roughness": 0.55,
+      "metallic": 1,
+      "noiseScale": 22,
+      "detail": 2,
+      "variation": 0.07,
+      "bumpStrength": 0.1,
+      "bumpDistance": 0.005,
+      "pattern": "noise",
+      "usage": "small hardware and celestial accents"
+    }
+  },
+  "seasons": {
+    "spring": {
+      "foliage": "#A6BD90",
+      "grass": "#A9BD87",
+      "direction": "powdery buds and floral accents"
+    },
+    "summer": {
+      "foliage": "#779755",
+      "grass": "#91AA78",
+      "direction": "richer green"
+    },
+    "autumn": {
+      "foliage": "#C58F56",
+      "grass": "#A5A16F",
+      "direction": "woodland folktale; species-specific leaf loss"
+    },
+    "winter": {
+      "foliage": "#A5B0A3",
+      "grass": "#E8E4F5",
+      "direction": "pearl frost, lavender shadow; deciduous branches or evergreen form per sheet"
+    }
+  }
+}

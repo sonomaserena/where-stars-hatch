@@ -48,5 +48,18 @@
     "credits": null,
     "elapsedMinutes": null,
     "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
   }
 }
