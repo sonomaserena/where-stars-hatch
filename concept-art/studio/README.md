@@ -49,7 +49,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 | M2a workspace core | Complete and tested locally: projects, autosave drafts, named revisions, locks, asset library, plan viewer, page tabs, layout controls, placeholder testing, installable offline shell |
 | M2b usable Studio | Built and privately hosted: artwork-first layout, drag and pinch editing, crop editor, undo and redo, whole-device backup and restore, iOS share-sheet export. Founder-confirmed functional pass on both iPhone and iPad (December 10, 2026); accepted for reported test scope |
 | M3 integration | Built and deployed (D-028): register identity, plan inheritance, panel review, readiness review, per-panel and group briefs, vector PDF, native panel export and the production package with a pending Asset Foundry record. End-to-end pilot run on T01 reference crops. Founder-confirmed functional pass on iPad and iPhone (December 10, 2026); accepted for reported test scope |
-| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace and M4b template families built; M4c–M4d in progress. See [M4](#m4-production-expansion) |
+| M4 expansion | Authorized December 10, 2026 (D-035). M4a Assets workspace, M4b template families and M4c library and batch work built; M4d in progress. See [M4](#m4-production-expansion) |
 
 | Module | Where it stands |
 | --- | --- |
@@ -390,8 +390,44 @@ The four M2a families (tree, ground cover, resident or companion, prop or object
 
 Tests: `test/families.test.mjs` covers routing for every assignment, the accepted T01 and T02 routes, group, system and purpose overrides, 2D, scene, material and reference handoffs against a 3D control, and the architecture basis labels, all on synthetic in-memory sheets. `test/layout.test.mjs` already checks every family's variants for frame, overlap and minimum type size.
 
+### M4c: artwork library and batch work
+
+**What the repository says, and what is yours.** The Library keeps two kinds of fact apart. Repository facts come with the build: each artwork's provenance (path, original upload name and manifest, size, checksum), its status as the records state it, which register entries cite it, which repository sheets use it, and duplicates. Your own organisation lives on this device: favourites, tags, collections, derived crops, layout presets and palettes. It goes into every backup and merges back on restore, newer edits winning. Nothing here writes to the repository or changes a registered file.
+
+**Status never claims more than the records.** An artwork made from a plan shows the founder's recorded verdict ("Founder verdict: pending" for T02 today). Reference art the register cites is called a planning pointer, not an approval. Anything else says that no approval record links to it. Plan approval is shown beside it, labelled as not artwork approval.
+
+**Derived crops.** *Split into panels* cuts a multi-panel plate into equal cells, with optional edge trim and gutter, and saves each as a crop that keeps the source path, checksum, rectangle and how it was cut. A placed crop composes from the checksummed original every time; the file itself is never cut or copied. A crop opens back to its source, and an identical crop is found rather than saved twice.
+
+**Duplicates.** Byte-identical artwork is a fact, found by checksum at build time and listed under *Duplicates to check*; the register's checks raise it as a warning. Visual similarity is a heuristic: a 64-bit difference hash of each master (`library/thumbs/dhash.json`, made by `tools/build-thumbs.py`) flags pairs within 3 bits for a person to look at. Front and back turnarounds of one subject sit at 4 to 6 bits, which is why the threshold is tight. Today neither check finds anything. An image imported in the Studio whose bytes match registered artwork uses the registered entry, so the library keeps one record per image.
+
+**Batch work.**
+
+- *Fill several panels.* Choose files, or a plate's crops, and they go into the selected panel's section in sheet order. Filled, locked and approved panels are skipped and named. Whatever doesn't fit is reported as left over. Everything placed is one step of undo.
+- *Every panel still without art* copies one brief per section for all the empty panels at once, under the same plan gate as single briefs.
+- *Layout presets* save a family's optional sections, panel counts and row weights by name. Applying one to another sheet of that family names any part the target lacks.
+- *Shared palettes* save a sheet's swatches, or take a plan's proposed palette. Applying one fills swatches in sheet order and leaves locked swatches untouched; plan colours stay labelled as proposed.
+- *Package several drafts at once*, on the home screen, builds each draft's production package and puts them in one ZIP, named after their sheet assignments.
+
+All of these run through one progress dialog. It shows each step as it happens, lets you stop after the current step, carries on past a failure and lists it with the reason, and offers *Retry failed*. It stays open until you close it, so on an iPhone or iPad the outcome is still there when you come back to the app.
+
+**Safer saving, found while testing.** Three defects surfaced in the phone tests and are fixed. Two new sheets of one family started in the same minute shared a draft id, so the second overwrote the first; ids are now unique on the device. Opening another sheet, or leaving for the home screen, cancelled the pending autosave of the sheet being left; it now saves first, and also when the page is hidden, which is when iOS may suspend it. And on a phone, filtering the Library redrew an open artwork's detail sheet, losing half-typed tags and reopening a closed sheet; filters now redraw only the grid, and the sheet's Close button stays pinned at the top while you scroll.
+
+**Performance.** Library cards render 60 at a time with lazy thumbnails. Crop previews reuse the source thumbnail instead of decoding the master. The hosted copy leaves out build-only files.
+
+**Files.**
+
+| Path | Role |
+| --- | --- |
+| `src/batch.js` | Pure batch logic: grid splits, ordered fills, palettes, presets, all-briefs copy, duplicate checks, artwork status |
+| `src/batch-ui.js` | The shared progress dialog: steps, stop, retry, summary |
+| `src/library-view.js` | The Library tab: filters, artwork and crop detail, tags, collections, favourites, splitting |
+| `src/store.js` | Local store, now version 2 with a `library` store for this device's organisation, included in backups |
+| `library/thumbs/dhash.json` | Difference hashes of the masters, a build input for the similarity check |
+
+Tests: `test/batch.test.mjs` (Node) covers plate splitting, ordered fills that never overwrite, palettes and locked swatches, preset fit, the all-briefs copy, duplicate and crop checks, status wording and index enrichment. `test/library.test.mjs` runs the whole flow in Chromium at iPhone 13 size on synthetic images: favourite and tags, a 2 × 3 split placed in order and undone in one step, a three-file fill with a non-image that fails and is retried, preset and palette reuse across two sheets, the backup's library items, and two drafts packaged with progress. Both are emulation, not a physical-device test.
+
 ### Continuation record
 
-- Last completed checkpoint: M4b. Revision: the commit that adds the M4b section on main.
-- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs`, `test/assets.test.mjs` and `test/families.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
-- Next: M4c. Artwork library: collections, favourites, tags, duplicate detection and derived crops that keep their link to the source. Batch work: multi-panel import and assignment, reusable panel configurations, batch brief copy and multi-sheet packages, with clear progress and recovery on iOS. Then M4d: five pilots with baseline measurements, labelled synthetic or real.
+- Last completed checkpoint: M4c. Revision: the commit that adds the M4c section on main.
+- Tests: `node --test test/*.test.mjs` (Node and Chromium emulation, including `test/register.test.mjs`, `test/assets.test.mjs`, `test/families.test.mjs`, `test/batch.test.mjs` and `test/library.test.mjs`), `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
+- Next: M4d. Five pilots (an ordinary physical asset, an architectural or modular asset, a character or creature, a collection or system study, a 2D graphic or interface) with baseline measurements labelled synthetic or real; then the closing documentation, deployment and live checks.

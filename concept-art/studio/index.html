@@ -54,6 +54,11 @@
     <div id="home-templates"></div>
     <h2>On this device</h2>
     <div id="home-drafts" class="drafts"></div>
+    <details id="home-batch" class="batchbox" hidden><summary>Package several drafts at once</summary>
+      <p class="muted">Each draft gets its own production package, named after its sheet assignment, inside one ZIP. Progress and any failures show as it runs.</p>
+      <div id="home-batch-list" class="checklist"></div>
+      <div class="row"><button id="home-batch-run" class="primary">Package selected</button></div>
+    </details>
     <h2>Backup and recovery</h2>
     <div class="panelbox">
       <p class="muted" id="storage-note"></p>
@@ -132,7 +137,7 @@
   <div class="page">
     <div>
       <p id="lib-pick" class="muted"></p>
-      <div class="row"><select id="lib-folder" aria-label="Folder"><option value="">All folders</option></select><input type="search" id="lib-search" placeholder="Search code or title" style="flex:1;min-width:140px"></div>
+      <div class="row wrap"><select id="lib-show" aria-label="Show"></select><select id="lib-folder" aria-label="Folder"><option value="">All folders</option></select><input type="search" id="lib-search" placeholder="Search code, title or tag" style="flex:1;min-width:140px"></div>
       <div id="library-grid"></div>
     </div>
     <div id="library-detail" class="detail"><p class="muted">Choose a sheet to see its details. Thumbnails are previews; the Studio always composes from the checksummed original.</p></div>
@@ -146,6 +151,8 @@
   </div>
 </section>
 </main>
+
+<div id="batch-dialog" hidden role="dialog" aria-modal="true" aria-label="Batch progress"></div>
 
 <div id="crop-dialog" hidden role="dialog" aria-label="Crop artwork">
   <header><b>Crop</b><label class="row" style="margin:0"><input type="checkbox" id="crop-lock"> panel shape</label><button id="crop-full">Whole image</button><button id="crop-cancel">Cancel</button><button id="crop-apply" class="primary">Apply</button></header>

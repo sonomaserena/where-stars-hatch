@@ -120,6 +120,14 @@ export async function buildProduction(lib) {
     if (latest && /^(approved|plan-approved)$/.test(latest.status) && s.status === 'unverified' && !L.output.length) issue('info', 'register-pointer', s.id, `Plan ${latest.id} is approved; register status is still unverified (expected until artwork is registered).`, 'No action unless artwork exists.');
   }
 
+  // ---- library duplicates (M4c): checksums are fact; the visual hash is a prompt for a person ----
+  const seenDup = new Set();
+  for (const a of lib.artwork) {
+    if (a.duplicates?.length && !seenDup.has(a.sha256)) { seenDup.add(a.sha256); issue('warning', 'duplicate-artwork', a.path, `Identical bytes are registered at ${[a.path, ...a.duplicates].join(' and ')}.`, 'Keep one registered path and point every reference at it.'); }
+    for (const b of a.similar ?? []) if (a.path < b) issue('info', 'similar-artwork', a.path, `${a.path} and ${b} look nearly identical (difference hash).`, 'Check whether one is a re-export of the other; nothing is merged automatically.');
+    if (!a.dhash) issue('info', 'similar-artwork', a.path, 'No visual hash yet, so near-duplicates are not checked for this file.', 'Run tools/build-thumbs.py, then rebuild the library.');
+  }
+
   // ---- holds (pointers; the cited source decides) ----
   const holdsFile = JSON.parse(readFileSync(new URL('holds.json', studio)));
   const holds = holdsFile.holds.map((h) => {

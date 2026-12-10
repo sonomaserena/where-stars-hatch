@@ -17,7 +17,9 @@ const APP_ITEMS = ['index.html', 'sw.js', 'manifest.webmanifest', 'src', 'fonts'
 rmSync(OUT, { recursive: true, force: true });
 const put = (repoPath, from = join(REPO, repoPath)) => { const to = join(OUT, repoPath); mkdirSync(dirname(to), { recursive: true }); copyFileSync(from, to); };
 
-for (const item of APP_ITEMS) cpSync(join(STUDIO, item), join(OUT, 'concept-art/studio', item), { recursive: true });
+// Build inputs the app never reads stay out of the hosted copy (dhash.json feeds the library index only).
+const BUILD_ONLY = new Set([join(STUDIO, 'library/thumbs/dhash.json')]);
+for (const item of APP_ITEMS) cpSync(join(STUDIO, item), join(OUT, 'concept-art/studio', item), { recursive: true, filter: (src) => !BUILD_ONLY.has(src) });
 
 const lib = JSON.parse(readFileSync(join(STUDIO, 'library/index.json'), 'utf8'));
 const files = new Map();

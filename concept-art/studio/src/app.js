@@ -10,6 +10,9 @@ import { fillPlaceholders, clearPlaceholders } from './placeholders.js';
 import { validateTemplate, validateProject, updateSlot, addSource, serializeProject, parseProject, sha256Hex, rasterReport, provenance,
   coverageStatus, reconcileSlots, newProject } from './model.js';
 import * as store from './store.js';
+import { gridRects, sectionImageSlots, planFill, applyFill, paletteOf, applyPalette, presetOf, presetFits, allBriefs, registeredMatch, batchName } from './batch.js';
+import { createBatchUI } from './batch-ui.js';
+import { createLibraryView } from './library-view.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -22,7 +25,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 const state = {
   view: 'projects', template: null, layout: null, project: null, page: null, sources: {}, sourceStatus: {}, selected: null,
-  guides: false, zoom: 'fit', library: null, libFilter: { folder: '', q: '' }, libPick: null, plan: null,
+  guides: false, zoom: 'fit', library: null, libPick: null, plan: null,
   checks: { overflow: [], raster: [], errors: [], coverage: [] }, saveState: '', storage: 'unknown',
   tool: 'artwork', toolOpen: false, cam: { s: 1, x: 0, y: 0 }, fitView: true, undo: [], redo: [], outbox: [],
 };
@@ -83,6 +86,8 @@ const pageSlots = () => state.template.slots.filter((s) => !s.page || s.page ===
 const slotById = (id) => state.template.slots.find((s) => s.id === id);
 
 async function openProject(project, { note } = {}) {
+  // Save the sheet being left first: its pending autosave must not be cancelled by the switch.
+  if (state.project && state.saveState === 'Unsaved changes') await saveNow();
   const { template, layout } = await resolveTemplate(project.template, loadJson);
   const errors = validateTemplate(template);
   if (errors.length) throw Error('Template invalid: ' + errors.join('; '));
@@ -161,11 +166,19 @@ async function applyProject(p) {
 async function undo() { if (!state.undo.length) return; state.redo.push(state.project); await applyProject(state.undo.pop()); toast('Undone'); }
 async function redo() { if (!state.redo.length) return; state.undo.push(state.project); await applyProject(state.redo.pop()); toast('Redone'); }
 
+// A draft id no draft on this device already uses: two sheets started in the same minute must never share one.
+async function freshDraftId(base) {
+  const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
+  const taken = new Set((await store.listDrafts().catch(() => [])).map((d) => d.id));
+  let id = `${base}-${stamp}`;
+  for (let n = 2; taken.has(id) || id === state.project?.id; n++) id = `${base}-${stamp}-${n}`;
+  return id;
+}
+
 async function newSheet(key) {
   const entry = CATALOG[key];
   const [id, rev] = key.split('@');
-  const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
-  const project = newProject({ id, revision: Number(rev) }, { id: `${id}-${stamp}`, asset: { code: '', title: '', category: entry.title } });
+  const project = newProject({ id, revision: Number(rev) }, { id: await freshDraftId(id), asset: { code: '', title: '', category: entry.title } });
   await openProject(project, { note: `New blank ${entry.title.toLowerCase()} sheet` });
   scheduleSave();
 }
@@ -276,6 +289,10 @@ function renderEditor() {
     const opts = ['<option value="">(empty: show placeholder panel)</option>', ...Object.keys(state.project.sources).map((k) => `<option value="${esc(k)}" ${k === a.source ? 'selected' : ''}>${esc(k)}</option>`)].join('');
     html += `<div class="row"><label>Source</label><select id="ed-source" ${lock}>${opts}</select></div>
       <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button></div>`;
+    const sectionCount = sectionImageSlots(state.template, state.project, { page: slot.page, section: slot.section }).length;
+    if (sectionCount > 1) html += `<details class="batchbox"><summary>Fill several panels</summary>
+      <p class="muted">One image per empty panel in ${esc(slot.section)}, in sheet order from this one. Panels with art or locked are skipped and listed. One undo reverses it.</p>
+      <div class="row"><label class="filebtn">Choose files<input type="file" id="ed-batch-files" accept="image/png,image/jpeg,image/webp" multiple></label><button id="ed-batch-plate">Split a plate from the Library</button></div></details>`;
     if (a.source) {
       const z = a.zoom ?? 1;
       html += `<div class="row"><button id="ed-crop" class="primary" ${lock}>Crop…</button><button id="ed-reset" ${lock}>Reset position</button></div>
@@ -318,8 +335,36 @@ function renderLayoutPanel() {
   if (c.counts.length) html += `<div class="muted">Panel counts</div>` + c.counts.map((s) => `<div class="row"><label for="cnt-${s.id}" style="flex:1">${esc(s.title)}</label><input type="number" id="cnt-${s.id}" data-opt-count="${s.id}" min="${s.min}" max="${s.max}" value="${o.counts?.[s.id] ?? s.default}" style="width:70px"><span class="muted">${s.min}–${s.max}</span></div>`).join('');
   const rows = c.rows.filter((r) => !state.template.pages || state.template.pages.some((p) => p.id === r.page)).filter((r) => r.page === state.page);
   if (rows.length) html += `<div class="muted">Row heights on this page</div>` + rows.map((r) => `<div class="row"><label for="row-${r.id}" style="flex:1">${esc(r.id)}</label><input type="range" id="row-${r.id}" data-opt-row="${r.id}" min="0.4" max="2" step="0.05" value="${o.rowWeights?.[r.id] ?? r.weight}"></div>`).join('');
-  html += `<div class="row"><button id="layout-reset">Reset layout</button></div>`;
+  html += `<div class="row"><button id="layout-reset">Reset layout</button></div>
+    <h3 class="ph">Layout presets <span class="muted">(this device)</span></h3><div id="preset-box" class="muted">…</div>`;
   panel.innerHTML = html;
+  renderPresets();
+}
+
+// Reusable panel configurations: a layout's options saved by name and applied to any sheet of the same family.
+async function renderPresets() {
+  const box = $('preset-box');
+  if (!box || !state.layout) return;
+  try {
+    const mine = (await store.listLibrary('preset')).filter((x) => x.template === state.project.template.id);
+    box.innerHTML = `${mine.length ? `<div class="row"><select id="preset-pick" style="flex:1">${mine.map((x) => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><button id="preset-apply">Apply</button><button class="ghost" id="preset-delete">Delete</button></div>` : '<p class="muted">No presets for this family yet.</p>'}
+      <div class="row"><button id="preset-save">Save this layout as a preset</button></div>`;
+  } catch (e) { box.textContent = 'Presets unavailable: ' + e.message; }
+}
+
+// Shared palettes: a sheet's swatches saved by name, or a plan's palette, applied to swatches in sheet order.
+async function renderPalettes() {
+  const box = $('palette-box');
+  if (!box) return;
+  try {
+    const mine = await store.listLibrary('palette');
+    const plans = (state.library?.plans ?? []).filter((p) => p.palette?.length);
+    const opts = [...mine.map((x) => `<option value="${esc(x.id)}">${esc(x.name)} · ${x.colors.length} colours</option>`),
+      ...plans.map((p) => `<option value="plan:${esc(p.id)}">Plan ${esc(p.id)} · ${p.palette.length} proposed</option>`)].join('');
+    box.innerHTML = `${opts ? `<div class="row"><select id="palette-pick" style="flex:1">${opts}</select><button id="palette-apply">Apply to swatches</button></div>` : ''}
+      <div class="row"><button id="palette-save">Save this sheet's palette</button>${mine.length ? '<button class="ghost" id="palette-delete">Delete selected</button>' : ''}</div>
+      <p class="muted">Applies in sheet order; locked swatches keep their values. Plan colours stay proposed.</p>`;
+  } catch (e) { box.textContent = 'Palettes unavailable: ' + e.message; }
 }
 
 async function renderProjectPanel() {
@@ -329,8 +374,10 @@ async function renderProjectPanel() {
     ${field('Plan', 'pj-plan', a.plan ?? '', 'text', 'style="flex:1" placeholder="concept-art/engine/plans/…"')}
     <div class="row"><label>Status</label></div><textarea id="pj-status" style="min-height:48px">${esc(p.status ?? '')}</textarea>
     <div class="row"><button id="placeholders-fill">Fill empty slots with placeholders</button><button id="placeholders-clear">Clear placeholders</button></div>
-    <div class="row"><input type="text" id="snapshot-label" placeholder="Name this revision" style="flex:1"><button id="snapshot-save">Save revision</button></div><div id="snapshots" class="muted">…</div>`;
+    <div class="row"><input type="text" id="snapshot-label" placeholder="Name this revision" style="flex:1"><button id="snapshot-save">Save revision</button></div><div id="snapshots" class="muted">…</div>
+    <h3 class="ph">Shared palettes <span class="muted">(this device)</span></h3><div id="palette-box" class="muted">…</div>`;
   $('project-panel').innerHTML = html;
+  renderPalettes();
   try {
     const snaps = await store.listSnapshots(p.id);
     $('snapshots').innerHTML = snaps.length ? snaps.map((s) => `<div class="row"><span style="flex:1">${esc(s.label)} · ${new Date(s.at).toLocaleString()}</span><button data-restore="${s.key}">Restore</button></div>`).join('') : 'No named revisions yet.';
@@ -339,11 +386,17 @@ async function renderProjectPanel() {
 
 // ---------- imports and library ----------
 
-async function importIntoSlot(file) {
+// Read one image file into the project as a source. A file whose bytes match registered artwork uses the
+// registered entry (its path and checksum), so the library keeps one record per image.
+async function prepareImport(file) {
+  if (file.type && !file.type.startsWith('image/')) throw Error(`${file.name} is not an image`);
   const bytes = await file.arrayBuffer();
   const sha = await sha256Hex(bytes);
+  await loadLibrary().catch(() => null);
+  const reg = state.library ? registeredMatch(state.library.artwork, sha) : null;
+  if (reg) return { id: await registeredSource(reg), width: reg.width, height: reg.height, note: `same bytes as registered ${reg.path}; used the registered entry` };
   const blob = new Blob([bytes], { type: file.type });
-  const { width, height } = await imageSize(blob);
+  const { width, height } = await imageSize(blob).catch(() => { throw Error(`${file.name} could not be decoded as an image`); });
   const id = 'import-' + sha.slice(0, 10);
   if (!state.project.sources[id]) {
     const data = await toDataUrl(blob);
@@ -354,24 +407,86 @@ async function importIntoSlot(file) {
     state.sources[id] = { href: view, width, height, blob };
     state.sourceStatus[id] = 'verified';
   }
-  commit({ source: id, crop: { x: 0, y: 0, w: width, h: height }, fit: 'contain', groundY: undefined, align: 'center', zoom: 1, offset: { x: 0, y: 0 }, feather: 0, placeholder: false }, 'imported ' + file.name);
-  toast(`Imported ${file.name} (${width}×${height}) into ${state.selected}`);
+  return { id, width, height, note: `${width} × ${height}` };
 }
 
-async function useArtwork(path, slotId = state.libPick ?? state.selected) {
-  const art = state.library.artwork.find((x) => x.path === path);
-  const slot = slotId && slotById(slotId);
-  if (!art || !slot || slot.kind !== 'image') throw Error('Select an image slot on the sheet first');
+async function importIntoSlot(file) {
+  const r = await prepareImport(file);
+  commit(slotPatch(r.id, { x: 0, y: 0, w: r.width, h: r.height }), 'imported ' + file.name);
+  toast(`Imported ${file.name} (${r.note}) into ${state.selected}`);
+}
+
+// The image panel a library choice goes to: the one being picked for, else the selected image panel.
+function imageTarget() {
+  if (!state.project) return null;
+  const id = state.libPick ?? state.selected;
+  return id && slotById(id)?.kind === 'image' ? id : null;
+}
+
+// Add a registered artwork as a project source once (by checksum) and return its source id.
+async function registeredSource(art) {
   const id = 'art-' + art.sha256.slice(0, 10);
   if (!state.project.sources[id]) {
     state.project = addSource(state.project, id, { path: art.path, sha256: art.sha256, width: art.width, height: art.height,
       status: 'registered concept art used as reference material; approval scope as recorded in its own plan or inventory entry' });
     await resolveSource(id, state.project.sources[id]);
   }
+  return id;
+}
+const slotPatch = (source, rect) => ({ source, crop: { ...rect }, fit: 'contain', groundY: undefined, align: 'center', zoom: 1, offset: { x: 0, y: 0 }, feather: 0, placeholder: false });
+
+// crop: { rect, name } places a derived crop; the source stays the whole registered file.
+async function useArtwork(path, slotId = imageTarget(), crop = null) {
+  const art = state.library.artwork.find((x) => x.path === path);
+  const slot = slotId && slotById(slotId);
+  if (!art || !slot || slot.kind !== 'image') throw Error('Select an image slot on the sheet first');
+  const id = await registeredSource(art);
   state.selected = slotId; state.libPick = null;
-  commit({ source: id, crop: { x: 0, y: 0, w: art.width, h: art.height }, fit: 'contain', groundY: undefined, align: 'center', zoom: 1, offset: { x: 0, y: 0 }, feather: 0, placeholder: false }, 'library ' + art.path);
+  commit(slotPatch(id, crop?.rect ?? { x: 0, y: 0, w: art.width, h: art.height }), crop ? `library crop ${crop.name}` : 'library ' + art.path);
   showView('sheet');
-  toast(`${art.code ?? ''} ${art.title} placed in ${slotId}. Set its crop in the slot editor.`);
+  toast(`${crop?.name ?? `${art.code ?? ''} ${art.title}`} placed in ${slotId}.${crop ? '' : ' Set its crop in the slot editor.'}`);
+}
+
+// ---------- batch fill (M4c) ----------
+
+// Fill the selected panel's section, in sheet order from that panel, with derived crops or files. Filled,
+// approved or locked panels are skipped and listed; everything placed is one undoable change.
+function fillTargets() {
+  const from = imageTarget();
+  if (!from) throw Error('Open a sheet and select the first image panel to fill');
+  const slot = slotById(from);
+  return { from, slots: sectionImageSlots(state.template, state.project, { page: slot.page, section: slot.section, from }) };
+}
+async function fillFromCrops(crops) {
+  const { slots } = fillTargets();
+  const plan = planFill(slots, crops.filter(Boolean), state.project);
+  const steps = plan.placements.map(({ slot, item }) => ({ label: `${item.name.split(' · ').pop()} → ${slotById(slot).placeholder?.split(' · ').pop() ?? slot}`, item, slot,
+    run: async () => { const art = state.library.artwork.find((a) => a.sha256 === item.source.sha256); if (!art) throw Error('Source artwork is not in this build'); item.sourceId = await registeredSource(art); } }));
+  await runFill('Place crops in order', steps, plan, (st) => slotPatch(st.item.sourceId, st.item.rect), 'batch crops');
+}
+async function fillFromFiles(files) {
+  const { slots } = fillTargets();
+  const plan = planFill(slots, [...files], state.project);
+  const steps = plan.placements.map(({ slot, item }) => ({ label: `${item.name} → ${slotById(slot).placeholder?.split(' · ').pop() ?? slot}`, item, slot,
+    run: async () => { const r = await prepareImport(item); item.prepared = r; return r.note; } }));
+  await runFill('Fill section from files', steps, plan, (st) => slotPatch(st.item.prepared.id, { x: 0, y: 0, w: st.item.prepared.width, h: st.item.prepared.height }), 'batch import');
+}
+async function runFill(title, steps, plan, patchOf, note) {
+  const applied = new Set();
+  await batchUI.run(title, steps, { finish: async (all) => {
+    const ready = all.filter((s) => s.state === 'done' && !applied.has(s));
+    if (ready.length) {
+      remember();
+      state.project = applyFill(state.project, ready.map((s) => ({ slot: s.slot, item: s })), patchOf, note);
+      for (const s of ready) applied.add(s);
+      refresh(); scheduleSave();
+    }
+    const failed = all.filter((s) => s.state === 'failed').length;
+    return [`${applied.size} panel${applied.size === 1 ? '' : 's'} filled in one undoable step.`,
+      plan.skipped.length ? `Skipped ${plan.skipped.length}: ${plan.skipped.map((k) => `${slotById(k.slot).placeholder?.split(' · ').pop() ?? k.slot} (${k.reason})`).join(', ')}.` : '',
+      plan.leftover.length ? `${plan.leftover.length} left over: the section has no more empty panels.` : '',
+      failed ? `${failed} failed; Retry failed tries them again.` : ''].filter(Boolean).join(' ');
+  } });
 }
 
 // The library index and the production index load together; the register copy lives once, in the index.
@@ -384,31 +499,6 @@ async function loadLibrary() {
     return (state.library = lib);
   }).finally(() => { libraryLoad = null; });
   return libraryLoad;
-}
-
-function renderLibrary() {
-  const lib = state.library;
-  if (!lib) { $('library-grid').innerHTML = '<p class="muted">Loading…</p>'; return; }
-  const folders = [...new Set(lib.artwork.map((a) => a.folder))].sort();
-  const sel = $('lib-folder');
-  if (sel.options.length <= 1) sel.innerHTML = '<option value="">All folders</option>' + folders.map((f) => `<option>${esc(f)}</option>`).join('');
-  const q = state.libFilter.q.toLowerCase();
-  const items = lib.artwork.filter((a) => (!state.libFilter.folder || a.folder === state.libFilter.folder) && (!q || `${a.code} ${a.title} ${a.path}`.toLowerCase().includes(q)));
-  $('lib-pick').innerHTML = state.libPick ? `Choosing artwork for <strong>${esc(state.libPick)}</strong>. <button id="lib-cancel">Cancel</button>` : '';
-  $('library-grid').innerHTML = items.map((a) => `<button class="card" data-art="${esc(a.path)}"><img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="" loading="lazy" width="180" height="${Math.round(180 * a.height / a.width)}"><span><strong>${esc(a.code ?? '')}</strong> ${esc(a.title)}</span></button>`).join('') || '<p class="muted">Nothing matches.</p>';
-}
-
-function renderArtworkDetail(path) {
-  const a = state.library.artwork.find((x) => x.path === path);
-  const canUse = state.project && (state.libPick || (state.selected && slotById(state.selected)?.kind === 'image'));
-  $('library-detail').classList.add('open');
-  $('library-detail').innerHTML = `<button class="close ghost" data-close-detail>Close</button><img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="${esc(a.title)}" style="width:100%">
-    <h3>${esc(a.code ?? '')} ${esc(a.title)}</h3>
-    <div class="muted">${esc(a.path)}<br>${a.width}×${a.height} · ${(a.bytes / 1e6).toFixed(2)} MB · SHA-256 ${a.sha256.slice(0, 16)}…</div>
-    <p class="muted">Registered reference. Being in the library is not approval: check the sheet's own plan or inventory record.</p>
-    ${a.plans.length ? `<div class="row">Plans: ${a.plans.map((p) => `<button data-open-plan="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : ''}
-    <div class="row"><a class="filebtn" href="${esc(new URL(a.path, REPO_ROOT).href)}" target="_blank" rel="noopener">Open full image</a>
-    <button data-use-art="${esc(a.path)}" ${canUse ? '' : 'disabled title="Open a sheet and select an image slot first"'}>Use in ${esc(state.libPick ?? state.selected ?? 'selected slot')}</button></div>`;
 }
 
 function renderPlans() {
@@ -454,6 +544,8 @@ async function renderHome() {
     $('home-continue').innerHTML = last ? `<div class="t"><div class="muted">Continue where you left off</div><b>${esc(last.title)}</b><div class="muted">${esc(last.template)} · saved ${new Date(last.updatedAt).toLocaleString()}</div></div><button class="primary" data-draft="${esc(last.id)}">Continue</button>` : '';
     $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
       : '<p class="muted">No drafts on this device yet. Every change you make is saved here automatically.</p>';
+    $('home-batch').hidden = drafts.length < 2;
+    $('home-batch-list').innerHTML = drafts.map((d) => `<label class="row"><input type="checkbox" data-batch-draft="${esc(d.id)}"> <span><b>${esc(d.title)}</b> <span class="muted">${esc(d.assignment ?? d.template)}</span></span></label>`).join('');
   } catch (e) { $('home-drafts').innerHTML = `<p class="warn">Local storage unavailable: ${esc(e.message)}</p>`; }
   const lib = await loadLibrary().catch(() => null);
   $('home-repo').innerHTML = lib ? lib.projects.map((p) => `<div class="row"><button data-repo-project="${esc(p.path)}">Open</button><span><strong>${esc([p.asset?.code, p.asset?.title].filter(Boolean).join(' ') || p.id)}</strong> <span class="muted">${esc(p.template.id)} r${p.template.revision} · ${esc(p.status)}</span></span></div>`).join('') : '';
@@ -462,6 +554,8 @@ async function renderHome() {
 }
 
 function showView(v) {
+  // Leaving the sheet saves it, so the home screen and batch packaging see the latest draft.
+  const saved = v !== 'sheet' && state.saveState === 'Unsaved changes' ? saveNow() : Promise.resolve();
   state.view = v;
   for (const id of ['projects', 'sheet', 'assets', 'library', 'plans']) {
     $('view-' + id).hidden = id !== v;
@@ -470,8 +564,8 @@ function showView(v) {
   document.querySelector('[data-view="sheet"]').disabled = !state.project;
   if (v === 'sheet') requestAnimationFrame(() => { if (state.fitView) fitStage(); });
   if (v !== 'sheet') closeTool();
-  if (v === 'projects') renderHome();
-  if (v === 'library') loadLibrary().then(renderLibrary).catch((e) => toast(e.message));
+  if (v === 'projects') saved.then(renderHome);
+  if (v === 'library') loadLibrary().then(() => library.show()).catch((e) => toast(e.message));
   if (v === 'plans') loadLibrary().then(renderPlans).catch((e) => toast(e.message));
   if (v === 'assets') assets.show().catch((e) => toast(e.message));
 }
@@ -775,7 +869,7 @@ async function backupAll() {
 async function restoreBackup(file) {
   const r = await store.importAll(JSON.parse(await file.text()));
   await renderHome();
-  toast(`Restored: ${r.added} new, ${r.updated} updated, ${r.keptNewer} kept (newer here), ${r.revisions} revisions`);
+  toast(`Restored: ${r.added} new, ${r.updated} updated, ${r.keptNewer} kept (newer here), ${r.revisions} revisions, ${r.libraryItems} library items`);
   return r;
 }
 
@@ -940,6 +1034,7 @@ function renderHandoff() {
 
     <h3 class="ph">Briefs for groups of panels</h3>
     <div class="row wrap">${sections.map((k) => { const [pg, sec] = k.split('|'); return `<button data-group-brief="${esc(k)}">${esc(sec || pg || 'sheet')}</button>`; }).join('')}</div>
+    <div class="row"><button id="ho-all-briefs">Every panel still without art</button></div>
 
     <h3 class="ph">Construction requirements</h3>
     <p class="muted">Proposed until measured. Verified needs an evidence path in the repository. Not-applicable needs a reason.</p>
@@ -991,6 +1086,11 @@ function bindHandoff() {
       await setProject(setRequirements(state.project, (state.project.production?.requirements ?? []).filter((_, k) => k !== i)));
     }
     if (t.id === 'ho-package') await runExport(t, buildPackage);
+    if (t.id === 'ho-all-briefs') {
+      const b = allBriefs(state.template, state.project, { plan: currentPlan(), register: state.library?.register });
+      if (!b.panels) return toast('Every panel already has artwork');
+      return copyText(b.text, `${b.sections} brief${b.sections === 1 ? '' : 's'} for ${b.panels} panels`);
+    }
   });
   el.addEventListener('change', async (e) => {
     const t = e.target;
@@ -1053,7 +1153,7 @@ async function collectPanels() {
 async function sheetSnapshots() { try { return await store.listSnapshots(state.project.id); } catch { return []; } }
 
 // The production reference package: everything an authorized agent needs, each file with its checksum and basis.
-async function buildPackage() {
+async function buildPackage({ deliverTo = 'ready' } = {}) {
   await loadLibrary();
   await saveNow();
   const p = state.project;
@@ -1114,9 +1214,40 @@ async function buildPackage() {
   const zip = await makeZip([{ name: `${root}/README.md`, data: readme }, { name: `${root}/manifest.json`, data: json(manifest) },
     ...files.map((f) => ({ name: `${root}/${f.path}`, data: f.blob }))], { date: new Date(generatedAt) });
   state.lastPackage = { root, files: manifest.files.length + 2, bytes: zip.size, readiness: r.state };
-  deliver(`${root}.zip`, zip);
-  toast(`Package ready: ${manifest.files.length + 2} files, ${(zip.size / 1e6).toFixed(1)} MB, ${READY_TEXT[r.state].toLowerCase()}`);
-  return zip;
+  if (deliverTo) {
+    deliver(`${root}.zip`, zip, deliverTo);
+    toast(`Package ready: ${manifest.files.length + 2} files, ${(zip.size / 1e6).toFixed(1)} MB, ${READY_TEXT[r.state].toLowerCase()}`);
+  }
+  return { root, zip, readiness: r.state, files: manifest.files.length + 2 };
+}
+
+// Several drafts' production packages in one ZIP (M4c). Each draft is opened, packaged and closed in turn; a
+// failure is listed and the rest continue. On iPhone and iPad the single result waits under Save or share.
+async function packageDrafts(ids) {
+  if (!ids.length) return toast('Choose at least one draft');
+  const results = new Map();
+  const before = state.project ? structuredClone(state.project) : null;
+  const steps = [];
+  for (const id of ids) {
+    const meta = (await store.listDrafts()).find((d) => d.id === id);
+    steps.push({ label: meta?.title ?? id, run: async () => {
+      const d = await store.getDraft(id);
+      if (!d) throw Error('Draft is no longer on this device');
+      await openProject(d.project, { note: 'Packaging' });
+      const r = await buildPackage({ deliverTo: null });
+      results.set(id, { name: `${batchName(d.project)}.zip`, zip: r.zip });
+      return `${r.files} files · ${(r.zip.size / 1e6).toFixed(1)} MB · ${READY_TEXT[r.readiness].toLowerCase()}`;
+    } });
+  }
+  await batchUI.run(`Package ${ids.length} draft${ids.length === 1 ? '' : 's'}`, steps, { finish: async () => {
+    if (before) await openProject(before, { note: 'Back to your sheet' }).catch(() => {});
+    showView('projects');
+    if (!results.size) return 'Nothing was packaged.';
+    const date = new Date().toISOString().slice(0, 10);
+    const zip = results.size === 1 ? [...results.values()][0].zip : await makeZip([...results.values()].map((r) => ({ name: `studio-packages-${date}/${r.name}`, data: r.zip })), { date: new Date() });
+    deliver(results.size === 1 ? [...results.values()][0].name : `studio-packages-${date}.zip`, zip, 'home-ready');
+    return `${results.size} package${results.size === 1 ? '' : 's'} in one file, ${(zip.size / 1e6).toFixed(1)} MB. ${isIOS() ? 'Tap Save or share on the home screen.' : 'Downloaded.'}`;
+  } });
 }
 
 async function exportPanelsZip() {
@@ -1160,6 +1291,8 @@ function bind() {
     e.target.value = '';
   });
   addEventListener('online', renderNet); addEventListener('offline', renderNet); renderNet();
+  // iOS can suspend a backgrounded page before a pending autosave fires: save as the page is hidden.
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && state.saveState === 'Unsaved changes') saveNow(); });
   for (const id of ['library-detail', 'plan-detail']) $(id).addEventListener('click', (e) => { if (e.target.closest('[data-close-detail]')) $(id).classList.remove('open'); });
   document.querySelector('header nav').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && !b.disabled) showView(b.dataset.view); });
   $('pages').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) setPage(b.dataset.page); });
@@ -1180,6 +1313,7 @@ function bind() {
     if (id.startsWith('rv-')) return;
     if (id === 'ed-locked') return commit({ locked: e.target.checked }, e.target.checked ? 'locked' : 'unlocked');
     if (id === 'ed-import') { if (e.target.files[0]) await importIntoSlot(e.target.files[0]); return; }
+    if (id === 'ed-batch-files') { const files = [...e.target.files]; e.target.value = ''; if (files.length) await fillFromFiles(files).catch((err) => toast(err.message)); return; }
     if (id === 'ed-visible') return commit({ visible: e.target.checked }, e.target.checked ? 'shown' : 'hidden');
     if (slot.kind === 'image') {
       if (id === 'ed-source') {
@@ -1208,6 +1342,7 @@ function bind() {
   });
   $('editor').addEventListener('click', (e) => {
     if (e.target.id === 'ed-library') { state.libPick = state.selected; showView('library'); return; }
+    if (e.target.id === 'ed-batch-plate') { state.libPick = state.selected; showView('library'); toast('Open a multi-panel plate, then Split into panels and Place in order'); return; }
     if (e.target.id === 'ed-crop') { openCrop(); return; }
     if (e.target.id === 'ed-reset') { commit({ zoom: 1, offset: { x: 0, y: 0 } }, 'position reset'); return; }
     if (e.target.id === 'rv-save') {
@@ -1234,7 +1369,27 @@ function bind() {
     else return;
     setOptions(o);
   });
-  $('layout-panel').addEventListener('click', (e) => { if (e.target.id === 'layout-reset') setOptions({}); });
+  $('layout-panel').addEventListener('click', async (e) => {
+    const id = e.target.id;
+    try {
+      if (id === 'layout-reset') setOptions({});
+      if (id === 'preset-save') {
+        const name = (prompt('Name this layout preset', `${state.template.title} preset`) ?? '').trim();
+        if (!name) return;
+        await store.putLibrary({ id: 'preset:' + Date.now().toString(36), kind: 'preset', name, template: state.project.template.id, revision: state.project.template.revision, options: presetOf(state.template) });
+        renderPresets(); toast(`Preset ${name} saved on this device`);
+      }
+      if (id === 'preset-apply' || id === 'preset-delete') {
+        const preset = (await store.listLibrary('preset')).find((x) => x.id === $('preset-pick').value);
+        if (!preset) return;
+        if (id === 'preset-delete') { if (confirm(`Delete preset ${preset.name}?`)) { await store.deleteLibrary(preset.id); renderPresets(); } return; }
+        const fit = presetFits(preset.options, layoutControls(state.layout));
+        if (!fit.fits) toast(`Preset names parts this layout does not have (${fit.unknown.join(', ')}); applying the rest`);
+        await setOptions(preset.options);
+        toast(`Applied ${preset.name}. Undo reverses it.`);
+      }
+    } catch (err) { toast(err.message); }
+  });
 
   $('project-panel').addEventListener('change', (e) => {
     const p = state.project;
@@ -1249,6 +1404,26 @@ function bind() {
   $('project-panel').addEventListener('click', async (e) => {
     if (e.target.id === 'placeholders-fill') { await setProject(await fillPlaceholders(state.project, state.template), { resolve: true }); toast('Empty slots filled with placeholder art'); }
     if (e.target.id === 'placeholders-clear') { await setProject(clearPlaceholders(state.project)); toast('Placeholders cleared'); }
+    if (e.target.id === 'palette-save') {
+      const colors = paletteOf(state.template, state.project);
+      if (!colors.length) return toast('This sheet has no swatch values yet');
+      const name = (prompt('Name this palette', [state.project.asset?.code, state.project.asset?.title].filter(Boolean).join(' ') || 'Palette') ?? '').trim();
+      if (!name) return;
+      await store.putLibrary({ id: 'palette:' + Date.now().toString(36), kind: 'palette', name, colors, from: state.project.id });
+      renderPalettes(); toast(`Palette ${name} saved: ${colors.length} colours`);
+    }
+    if (e.target.id === 'palette-apply' || e.target.id === 'palette-delete') {
+      const v = $('palette-pick')?.value ?? '';
+      if (e.target.id === 'palette-delete') { if (!v.startsWith('plan:') && confirm('Delete this palette from this device?')) { await store.deleteLibrary(v); renderPalettes(); } return; }
+      const plan = v.startsWith('plan:') ? state.library.plans.find((p) => p.id === v.slice(5)) : null;
+      const pal = plan ? { name: `plan ${plan.id}`, colors: plan.palette.map((c) => ({ name: c.name, hex: c.hex, valueSource: `plan ${plan.id}: ${c.basis}` })) }
+        : (await store.listLibrary('palette')).find((x) => x.id === v);
+      if (!pal) return;
+      const r = applyPalette(state.template, state.project, pal.colors, { from: pal.name });
+      if (!r.applied) return toast(r.locked.length ? 'Every swatch is locked' : 'This sheet has no swatches');
+      remember(); state.project = r.project; refresh(); scheduleSave();
+      toast(`${r.applied} swatches from ${pal.name}${r.locked.length ? `; ${r.locked.length} locked kept` : ''}${r.unused ? `; ${r.unused} colours unused` : ''}. Undo reverses it.`);
+    }
     if (e.target.id === 'snapshot-save') {
       const label = $('snapshot-label').value.trim() || `revision ${new Date().toLocaleString()}`;
       await saveNow(); await store.addSnapshot(state.project, label); renderProjectPanel(); toast('Revision saved on this device');
@@ -1281,21 +1456,22 @@ function bind() {
   $('view-projects').addEventListener('click', async (e) => {
     const t = e.target;
     try {
+      if (t.id === 'home-batch-run') return await packageDrafts([...document.querySelectorAll('[data-batch-draft]:checked')].map((x) => x.dataset.batchDraft));
       if (t.dataset.new) await newSheet(t.dataset.new);
       if (t.dataset.draft) { const d = await store.getDraft(t.dataset.draft); await openProject(d.project, { note: 'Opened local draft' }); }
       if (t.dataset.deleteDraft && confirm('Delete this local draft? Download a project file first if you need it.')) { await store.deleteDraft(t.dataset.deleteDraft); renderHome(); }
       if (t.dataset.repoProject) await openProject(await loadJson(t.dataset.repoProject), { note: 'Opened repository project' });
     } catch (err) { toast(err.message); }
   });
-  $('lib-folder').addEventListener('change', (e) => { state.libFilter.folder = e.target.value; renderLibrary(); });
-  $('lib-search').addEventListener('input', (e) => { state.libFilter.q = e.target.value; renderLibrary(); });
+  library.bind();
   for (const id of ['view-library', 'view-plans']) $(id).addEventListener('click', async (e) => {
     const t = e.target.closest('button,a');
     if (!t) return;
     try {
       if (t.id === 'lib-cancel') { state.libPick = null; showView('sheet'); }
-      if (t.dataset.art) { if (state.view !== 'library') showView('library'); renderArtworkDetail(t.dataset.art); }
-      if (t.dataset.useArt) await useArtwork(t.dataset.useArt);
+      if (t.dataset.art && id === 'view-plans') { showView('library'); await library.openArtwork(t.dataset.art); }
+      if (id === 'view-library' && t.dataset.draft) { const d = await store.getDraft(t.dataset.draft); await openProject(d.project, { note: 'Opened local draft' }); }
+      if (id === 'view-library' && t.dataset.repoProject) await openProject(await loadJson(t.dataset.repoProject), { note: 'Opened repository project' });
       if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; showView('plans'); }
       if (t.dataset.plan) { state.plan = t.dataset.plan; renderPlans(); }
       if (t.id === 'copy-brief') { await navigator.clipboard.writeText($('plan-brief').textContent); toast('Brief copied'); }
@@ -1328,7 +1504,14 @@ const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadL
   openDraft: async (id) => { const d = await store.getDraft(id); await openProject(d.project, { note: 'Opened local draft' }); },
   openRepoProject: async (path) => openProject(await loadJson(path), { note: 'Opened repository project' }),
   openPlan: (id) => { state.plan = id; showView('plans'); },
-  openArtwork: (path) => { showView('library'); loadLibrary().then(() => renderArtworkDetail(path)); },
+  openArtwork: (path) => { showView('library'); loadLibrary().then(() => library.openArtwork(path)); },
+});
+
+const batchUI = createBatchUI({ $, esc });
+const library = createLibraryView({ $, esc, toast, store, STUDIO, REPO_ROOT,
+  library: () => state.library, state: () => state, imageTarget, useArtwork, fillFromCrops,
+  openAsset: async (id) => { showView('assets'); await assets.show(); assets.openAsset(id); },
+  openAssignment: async (id) => { showView('assets'); await assets.show(); assets.openAssignment(id); },
 });
 
 function select(id, { fromCanvas = false } = {}) {
@@ -1359,7 +1542,7 @@ state.ready = (async () => {
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
 })();
-state.api = { assets, newSheetForPlan, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
+state.api = { assets, library, batchUI, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
   clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };

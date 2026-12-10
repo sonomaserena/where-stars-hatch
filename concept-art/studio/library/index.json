@@ -12,7 +12,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/ff1902ded15ce902.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "3F416102-08BF-49C2-9CFD-BC14002B9208.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-01"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-01-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "e4d8dacaaaaad5d0",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-02-mrs-birdsong.png",
@@ -24,7 +42,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/9e590a51f140efdf.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "1765CA33-22CC-4EB4-BB7E-A3E2AD9F7402.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-02"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-02-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "a8a4a89a85519a9a",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-03-button.png",
@@ -36,7 +72,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/4fb3e949501d2365.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "61A2FF76-DEB6-4F62-A383-1EC238BA423F.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-03"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-03-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "58eaea5cbbd3d474",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-17-the-gardener.png",
@@ -48,7 +102,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/dfe43619e99e74cb.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9904.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-17"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-17-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "4c5a5bac494a26e1",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-18-the-cartographer.png",
@@ -60,7 +132,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/08189c105b51ad74.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9905.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-18"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-18-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "a8ecaaa114b680ec",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-19-the-mothkeeper.png",
@@ -72,7 +162,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/f9f3c177590faebf.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9908.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-19"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-19-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa9991d6c8c9",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-20-juniper.png",
@@ -84,7 +192,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/8f0461b742386f34.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9911.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-20"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-20-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa07646d8e28",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-21-bramble.png",
@@ -96,7 +222,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/f38a2a6b979454f8.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9920.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-21"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-21-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaaa6ca690200",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-22-mallow.png",
@@ -108,7 +252,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/e8f2d963ce32c61c.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9919.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-22"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-22-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaea052e232ece9",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-23-clover.png",
@@ -120,7 +282,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/7a3f48d26e491ec3.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9916.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-23"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-23-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa84a816e6ea",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-24-peregrine.png",
@@ -132,7 +312,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/ab74a064a8e2e891.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9915.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-24"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-24-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa80b25aacac",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-25-fern.png",
@@ -144,7 +342,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/8fc30562c6b74742.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9912.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-25"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-25-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa989a6b5858",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-26-nettle.png",
@@ -156,7 +372,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/f91bd16ccb128707.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9922.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-26"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-26-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa94922a4a68",
+   "similar": []
   },
   {
    "path": "concept-art/characters/CH-27-wisp.png",
@@ -168,7 +402,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/ea4e918e317b5b11.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9924.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-27"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-27-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa54751282f2",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-01-angler-back.png",
@@ -180,7 +432,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/a7eea584a543f587.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9974.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "63e0f03369697171",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-01-angler-front.png",
@@ -192,7 +453,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/0367a89a27815296.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9972.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3368e83369687171",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-01-angler-side.png",
@@ -204,7 +474,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/2a95110cca6008ab.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9973.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3079f1d2b1b1b2b2",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
@@ -216,7 +495,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/3ef97fc1b41bc1ea.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9968.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "e8cc7171e9e87171",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
@@ -228,7 +516,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/c7dbcf4d09df8fb2.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9966.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "c8cc6971e9e87170",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
@@ -240,7 +537,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/d0c588a20ddbc7ad.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9967.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "716161b33171b2b0",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-03-button-back.png",
@@ -252,7 +558,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/c3cc8c0456ab25d6.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9971.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "35b27169e8cce871",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-03-button-front.png",
@@ -264,7 +579,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/d702f39d7b5d27d6.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9969.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "52327169ccc4d471",
+   "similar": []
   },
   {
    "path": "concept-art/characters/turnarounds/CH-03-button-side.png",
@@ -276,7 +600,16 @@
    "width": 768,
    "height": 768,
    "thumb": "library/thumbs/cd58f560a78e79ce.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9970.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "5a5b317460f0f078",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-04-fox-family.png",
@@ -288,7 +621,33 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/a35d40c43b711175.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "94F9C0E0-64C3-4CA2-82D9-F8A3F23888DD.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-04"
+    },
+    {
+     "kind": "asset",
+     "id": "CH-04:Hatchling"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-04-growth-lineup"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-04-hatchling-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "9aeaecac864a8a95",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-05-bear-family.png",
@@ -300,7 +659,33 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/a6848b8e60ac9339.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "EC158CC6-92FF-4534-8047-34AAB7621DCF.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-05"
+    },
+    {
+     "kind": "asset",
+     "id": "CH-05:Hatchling"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-05-growth-lineup"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-05-hatchling-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "9ae2eaaa8a0a8a8c",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-06-bunny-family.png",
@@ -312,7 +697,33 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/7bed4deab9b89730.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9856.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-06"
+    },
+    {
+     "kind": "asset",
+     "id": "CH-06:Hatchling"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-06-growth-lineup"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-06-hatchling-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "1642c8ec994a4a88",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-07-axolotl-family.png",
@@ -324,7 +735,33 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/6a591540d216c019.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9855.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-07"
+    },
+    {
+     "kind": "asset",
+     "id": "CH-07:Hatchling"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-07-growth-lineup"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-07-hatchling-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3342acac984a8a8c",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-08-hatchling-expressions.png",
@@ -336,7 +773,16 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/c720478bae906018.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9857.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "93a499acbd8b8868",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-09-what-the-charts-change.png",
@@ -348,7 +794,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/c900c50afdaa8987.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9860.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-09"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-09-genetics"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "32328484a5a5a548",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
@@ -360,7 +824,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/2c6e6525237c5218.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9861.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-13"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-13-hatching"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "c8fa260e4ee6e1dc",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-01-moon-garden-earlier-version.png",
@@ -372,7 +854,16 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/84613159bed0ea1f.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9951.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "e4c450131a5a5d68",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-01-moon-garden.png",
@@ -384,7 +875,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/78524dad2ae5cce2.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "283D7F56-C69C-4BA9-B92A-D1C4E7826F58.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-01"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-01-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "c414d0333232d449",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-02-lanternwood.png",
@@ -396,7 +905,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/c37cdf1e21a32016.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "F24786FB-4AEA-4553-8F93-E6E6F36FA110.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-02"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-02-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "2386843c34949a98",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
@@ -408,7 +935,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/f2029f4c92567e18.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CB51CF4F-24BD-4DFD-A075-5A3A665077BC.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-03"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-03-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "b5a758dc8c8e9451",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-04-building-kit.png",
@@ -420,7 +965,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/9e8ddae871d8ee46.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "589225FA-DB3B-46D0-89C3-79CD3367D23F.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "ARC-001"
+    },
+    {
+     "kind": "asset",
+     "id": "LM-04"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "3168495aadaf6968",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-06-little-bakery.png",
@@ -432,7 +995,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/38724b3c3345a633.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "6F9E19D1-EABE-4C13-B1E8-C0754EEAE644.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-06"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-06-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "afa964640eccd4d1",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-07-grove-and-hollow.png",
@@ -444,7 +1025,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/94ed5d89ba0ba8d3.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "369C63F9-736B-4A82-8E1B-D20F6EAA71A1.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-07"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-07-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "38ab4c4c4eb64b75",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
@@ -456,7 +1055,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/c137eaf1c53722c4.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "E4CFB977-B39B-409F-BB7A-36424168D38B.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-08"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-08-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "1e18cad2c096b6f5",
+   "similar": []
   },
   {
    "path": "concept-art/places/LM-10-quiet-places.png",
@@ -468,7 +1085,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/aceb7e52e01262a3.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "E963C0B4-DC51-4AB8-8BAD-BD280A01598B.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "LM-10"
+    },
+    {
+     "kind": "assignment",
+     "id": "LM-10-supplement"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "302dd6d656b674c9",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-01-orchard-approach.png",
@@ -480,7 +1115,16 @@
    "width": 1199,
    "height": 1312,
    "thumb": "library/thumbs/d09b27959edd614c.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "23BF7E78-19B7-4825-BCE8-3D7CC803CF8F.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "868f8eb635970656",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
@@ -492,7 +1136,21 @@
    "width": 1254,
    "height": 1254,
    "thumb": "library/thumbs/91111f2e6848aac1.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "92FD9A45-DD34-48F7-B0C1-CE42AFF102E1.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "ARC-001"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "14145a33a695099c",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-04-the-little-planet-at-night.png",
@@ -504,7 +1162,16 @@
    "width": 1254,
    "height": 1254,
    "thumb": "library/thumbs/6db057bcf04f5a8c.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "27B8CCA0-90E2-4372-B373-79A9C639800D.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "1d0d39251f9bca69",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
@@ -516,7 +1183,16 @@
    "width": 1254,
    "height": 1254,
    "thumb": "library/thumbs/0e468d648989970f.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "CB8E74AD-E048-4AA3-B892-67A46D6C5461.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "9e963133585b5a16",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-06A-the-material-language.png",
@@ -528,7 +1204,16 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/fac4039d6f71e157.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "3B0FEAF0-54D7-4B18-8728-915C15B7177E 2.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "95b6dccacb4e1a2b",
+   "similar": []
   },
   {
    "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
@@ -540,7 +1225,16 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/0eb7c2d1fa8ede3e.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "D2D0004B-9BAC-407E-B5DE-2172F6C55687.PNG"
+   },
+   "plans": [],
+   "registerRefs": [],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "1858b89b1a002123",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
@@ -552,7 +1246,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/e92e73909552a4b3.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9867.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-10"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-10-identity-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaaaadeeace6c",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-11-hair.png",
@@ -564,7 +1276,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/6352d07c1e303c6e.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9868.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-11"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-11-collection"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaaaaaaaaaac4",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-12-clothing-and-accessories.png",
@@ -576,7 +1306,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/d61d9c1570104352.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9869.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-12"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-12-collection"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaaaaaaaa1150",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-14-hair-second-sheet.png",
@@ -588,7 +1336,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/1f01310df379ffc0.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9871.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-14"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-14-collection"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "d886a62aabd8a2a2",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-15-clothing-second-sheet.png",
@@ -600,7 +1366,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/49b860661db89c1b.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9873.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-15"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-15-collection"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "9296d4d2d2de0c6c",
+   "similar": []
   },
   {
    "path": "concept-art/wardrobe/CH-16-capes.png",
@@ -612,7 +1396,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/3d8d73ca5b6b03b6.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "IMG_9876.PNG"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-16"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-16-collection"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "212660a06e6a2a71",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-28-bunny-budling.png",
@@ -624,7 +1426,25 @@
    "width": 1491,
    "height": 1055,
    "thumb": "library/thumbs/e3df8b9dd3a4e401.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "B4242CEA-FF9A-41A3-AF55-B5A0B8F5054B.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-28"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-28-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "69aaaaaa9696d2d2",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-29-bunny-bloom.png",
@@ -636,7 +1456,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/809902c95c050bba.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "712E522E-4592-4BBD-8BED-70E800553902.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-29"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-29-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "2baaaac8b023b109",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-30-bear-budling.png",
@@ -648,7 +1486,25 @@
    "width": 1774,
    "height": 887,
    "thumb": "library/thumbs/ee1b6fb82d9186c5.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "D4C73AC7-5696-46CB-B8A3-A71BCEF6C7F9.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-30"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-30-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "a3aaaaaaaba93249",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-31-bear-bloom.png",
@@ -660,7 +1516,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/eff5930d0da558c1.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "AB51323B-6A44-4EFA-8D65-D310F20D3468.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-31"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-31-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaaaa2a90283911",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-32-axolotl-budling.png",
@@ -672,7 +1546,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/099e4139eec92c93.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "FC1B5797-5F13-428C-A828-CFF0CC6C9C30.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-32"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-32-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "2baa2a2a2aa9b047",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-33-axolotl-bloom.png",
@@ -684,7 +1576,25 @@
    "width": 1448,
    "height": 1086,
    "thumb": "library/thumbs/fb730b9ecb975f00.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "318F10C2-6694-427A-B7C0-7384996F419D.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-33"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-33-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "aaaa6ab5a53c644d",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-34-fox-budling.png",
@@ -696,7 +1606,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/2e75d3eb2bc7718e.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "2BF251F7-78C1-4F17-AFE5-9FF3A6DABC17.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-34"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-34-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "33abababbe144d41",
+   "similar": []
   },
   {
    "path": "concept-art/companions/CH-35-fox-bloom.png",
@@ -708,7 +1636,25 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/39e871f721e12834.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "D52DC876-1980-4808-B8E5-C63FCEFA8077.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "CH-35"
+    },
+    {
+     "kind": "assignment",
+     "id": "CH-35-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "31aa2aab3e165615",
+   "similar": []
   },
   {
    "path": "concept-art/environment/trees-and-ground-cover.png",
@@ -720,7 +1666,73 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/bf5fa1fce983e0bb.jpg",
-   "plans": []
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "19E0A7B5-11C8-4B38-A6F9-195EF1C4D056.png"
+   },
+   "plans": [],
+   "registerRefs": [
+    {
+     "kind": "asset",
+     "id": "T01"
+    },
+    {
+     "kind": "asset",
+     "id": "T02"
+    },
+    {
+     "kind": "asset",
+     "id": "T03"
+    },
+    {
+     "kind": "asset",
+     "id": "T04"
+    },
+    {
+     "kind": "asset",
+     "id": "T05"
+    },
+    {
+     "kind": "asset",
+     "id": "T06"
+    },
+    {
+     "kind": "asset",
+     "id": "G01"
+    },
+    {
+     "kind": "asset",
+     "id": "G02"
+    },
+    {
+     "kind": "asset",
+     "id": "G03"
+    },
+    {
+     "kind": "asset",
+     "id": "G04"
+    },
+    {
+     "kind": "asset",
+     "id": "G05"
+    },
+    {
+     "kind": "asset",
+     "id": "G06"
+    },
+    {
+     "kind": "collection",
+     "id": "COL-TREES-GROUND"
+    },
+    {
+     "kind": "assignment",
+     "id": "COL-001-overview"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "23b4b63424b45845",
+   "similar": []
   },
   {
    "path": "concept-art/environment/T01-cloudblossom-tree.png",
@@ -732,9 +1744,27 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/796f7dd2c7ef62ff.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "293F87F6-3237-4A8B-A27C-930A003B06FB.png"
+   },
    "plans": [
     "T01-species-turnaround-r01"
-   ]
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "T01-species-turnaround"
+    }
+   ],
+   "usedBy": [
+    "projects/T01-cloudblossom-pilot.json",
+    "projects/T01-cloudblossom-reference-sheet.json",
+    "projects/T01-production-pilot.json"
+   ],
+   "duplicates": [],
+   "dhash": "f197e8ea2e2c0733",
+   "similar": []
   },
   {
    "path": "concept-art/environment/T02-species-turnaround-r01.png",
@@ -746,9 +1776,23 @@
    "width": 1536,
    "height": 1024,
    "thumb": "library/thumbs/2ca33273a647317e.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "2FC7458B-30F9-4044-8B22-BFA63690F8CB.png"
+   },
    "plans": [
     "T02-species-turnaround-r01"
-   ]
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "T02-species-turnaround"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "b396a8aa16171a12",
+   "similar": []
   }
  ],
  "plans": [

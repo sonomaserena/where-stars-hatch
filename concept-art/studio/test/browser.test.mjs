@@ -256,7 +256,7 @@ test('Studio workspace in Chromium', { skip: !chromium && 'Playwright not availa
       await page.waitForFunction(() => document.querySelectorAll('#library-grid [data-art]').length > 50);
       await page.fill('#lib-search', 'cloudblossom');
       await page.click('#library-grid [data-art="concept-art/environment/T01-cloudblossom-tree.png"]');
-      await page.click('[data-use-art]');
+      await page.click('[data-lib-use]');
       await page.waitForFunction(() => window.studio.sourceStatus['art-796f7dd2c7'] === 'verified');
       const a = await S(() => window.studio.project.slots['identity.seasons.spring']);
       assert.equal(a.source, 'art-796f7dd2c7');
