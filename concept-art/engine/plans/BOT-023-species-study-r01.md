@@ -1,6 +1,6 @@
 # BOT-023 — Cream button mushroom | Species study r01
 
-- Status: `awaiting-approval` (2026-12-10). Prepared for G5 guided Studio production. Identity-source confirmation is outstanding: this is a complete proposed first design, not yet ready for approval or generation until the founder confirms it is a fresh design or supplies the existing approved reference. No generation, spending, external transfer, modeling or artwork acceptance is authorized.
+- Status: `approved` (2026-12-10). Founder approved the exact saved r01 on 2026-12-10 with “Original design. Approved r01.”, confirming a fresh design without a prior identity image. Immutable approval target: 632d3b7776177e58557712de68e9af1d986d11b5. Plan approval is not artwork acceptance, production validation or authorization to spend, transfer restricted references or model assets. Generation requires its separate instruction.
 - Assignment: BOT-023-species-study (focus, required); category botanical; parent BOT-005 Mushrooms/fungi; also member of COL-BOT-05 / COL-036 overview. Preserve existing register IDs.
 - Intended output: `BOT-023-species-study-r01.png` (composite if needed for review; Studio master is a two-page editable project, with page-specific PNG/SVG and all-pages PDF). Proposed inventory path `concept-art/environment/BOT-023-species-study-r01.png`; actual files, hashes and review scope recorded only on delivery.
 - Previous revision: none; no BOT-023 plan in main plan directory at source revision.
@@ -29,13 +29,13 @@ All written sources below are pinned to `a63389a18ed08d325383a7c55bce6109549f880
 - `concept-art/studio/templates/botanical-study.layout.json`
 - `concept-art/studio/holds.json`
 
-No founder identity attachment supplied; no BOT-023 or fungus-specific image or existing plan found in current registered manifest or plan directory. No image was inspected. The approved written identity is Cream button mushroom (D-029); visual specifics above are original proposals. Before approval/generation, founder must confirm this is a fresh design with no earlier identity image to preserve, or supply the exact approved image for inspection and revision if necessary. No required visual source is falsely claimed. Written sources pinned at a63389a18ed08d325383a7c55bce6109549f8802. Compiler field checks performed in chat against brief.mjs; compiler and repository test suite not executed in this environment. No generation, expenditure or external transfer authorized.
+No founder identity attachment supplied; no BOT-023 or fungus-specific image or existing plan found in current registered manifest or plan directory. No image was inspected. The approved written identity is Cream button mushroom (D-029). Founder approved the exact saved r01 on 2026-12-10 with “Original design. Approved r01.”, confirming a fresh design without a prior identity image. Immutable approval target: 632d3b7776177e58557712de68e9af1d986d11b5. No prior identity reference is required for this original design. No required visual source is falsely claimed. Written sources pinned at a63389a18ed08d325383a7c55bce6109549f8802. Compiler field checks performed in chat against brief.mjs; compiler and repository test suite not executed in this environment. No generation, expenditure or external transfer authorized.
 
 The canonical requirements are the named cream button species, cap/gills/underside, stem/attachment, substrate, size, clustered form and season/light coverage. COL-036 and BOT-037 reuse this species; their wider collection and fairy-ring composition work is outside this assignment. This plan does not reopen approved art or define actual spawn rates.
 
 ### 2. Artistic identity, proportion and materials
 
-PROPOSED original BOT-023 identity, pending founder confirmation of no earlier approved image or supply of that image: small squat cream button mushroom, broad soft dome with a gently rolled rounded rim, short stout slightly tapered ivory stem, underside warm dusty taupe radial gills recessed beneath cap; subtle fine felt-like grain and gently irregular hand-shaped contour. No spots, red cap, funnel, shelf shape, character face or emission. A closed button stage, slightly opened mature stage and small clusters retain this same identity. Ground/substrate is context, separate from the reusable mushroom.
+Founder-approved original BOT-023 design direction: small squat cream button mushroom, broad soft dome with a gently rolled rounded rim, short stout slightly tapered ivory stem, underside warm dusty taupe radial gills recessed beneath cap; subtle fine felt-like grain and gently irregular hand-shaped contour. No spots, red cap, funnel, shelf shape, character face or emission. A closed button stage, slightly opened mature stage and small clusters retain this same identity. Ground/substrate is context, separate from the reusable mushroom.
 
 Proposed normalized mature single specimen H=1 from ground to top, cap width 1.25H, cap thickness 0.55H, visible stem height 0.45H, stem width about 0.32H, cap depth approximately 1.15H. Keep ground and same 0/45/90/180-degree rotations and magnification across turnaround; back follows the same shape. Proposed illustrative height 0.12 of a standing resident (not measured game units); confirm in Foundry. Show resident silhouette scale, readable cap/stem contrast at Wander phone distance, detailed gills in Look Closer and subtle cream cluster read at Little Universe; no artificial enlargement.
 
@@ -65,7 +65,7 @@ Use `botanical-study@1`, both pages (keep the optional colony page and substrate
 | Seasons / dormant | WINTER; sparse/dormant context, partial frost/snow as appropriate |
 | Materials | Six Studio-editable named swatches with the exact proposed values in §2 |
 
-Sidebar text (short enough to edit for fit): Identity — "Small cream dome, ivory stem, recessed taupe gills. Handcrafted woodland fungus." Habitat & route — "Small spaced colonies beside woodland paths; keep routes clear." Adapted coverage — "Gills, growth stages and cap rim replace leaf, bloom and seed studies." Sources & status — "BOT-023 r01; Living Rhythm; proposed until founder approval; technical checks pending."
+Sidebar text (short enough to edit for fit): Identity — "Small cream dome, ivory stem, recessed taupe gills. Handcrafted woodland fungus." Habitat & route — "Small spaced colonies beside woodland paths; keep routes clear." Adapted coverage — "Gills, growth stages and cap rim replace leaf, bloom and seed studies." Sources & status — "BOT-023 r01; Living Rhythm; plan approved; art and technical checks pending."
 
 **Page 2 — Colonies, states and composition (7 image/diagram panels)**
 
@@ -104,7 +104,7 @@ Record proposed normalized proportions and real visual QA separately from measur
 
 ## Part 2 — Image-generation brief
 
-**DRAFT — NOT FOR GENERATION YET.** Apply the founder-approved version of the original identity or supplied identity reference only after the gate is cleared.
+**Approved plan r01.** Use the founder-approved original identity below when generation is separately authorized.
 
 Create isolated production-reference illustrations for Where Stars Hatch, BOT-023 Cream button mushroom, Celestial Folkcraft: handcrafted miniature, softly rounded cream dome and rolled rim, squat ivory stem, warm dusty taupe recessed radial gills, subtle matte felt-like grain, gentle hand-shaped irregularity. Neutral parchment or transparent ground, soft neutral light for turnarounds, generous margins. Preserve identical specimen across all matched views and states. Use proportional anchors H=1, cap width 1.25H, cap thickness 0.55H, visible stem 0.45H and stem width 0.32H. No spots, red cap, funnel, shelf shape, faces, glow, plastic gloss, heavy outlines or photorealism. Keep cap overhang open around stem; neighboring mushrooms remain separate. Soil and moss are contextual.
 
@@ -112,4 +112,4 @@ Use the exact page/section/panel arrangement in §3. For generation of one secti
 
 ## Handoff
 
-Saved path: `concept-art/engine/plans/BOT-023-species-study-r01.md`, with structured brief JSON alongside it. The saving commit is reported by the planning agent after verification; do not invent a commit inside the source file. Next action: founder confirms no existing approved identity image (fresh design) or supplies it; then explicitly approve the exact saved r01 if the fresh design is wanted, or revise and save before approval if the reference materially changes it. Record approval before generation. Once included in the deployed Studio plan index, open Plans → BOT-023 r01 → New sheet for this plan. No artwork or paid request has been made.
+Saved path: `concept-art/engine/plans/BOT-023-species-study-r01.md`, with structured brief JSON alongside it. The saving commit is reported by the planning agent after verification; do not invent a commit inside the source file. Next action: once the approved record appears in the deployed Studio plan index, open Plans → BOT-023 r01 → New sheet for this plan (or link the approved revision to an existing draft through Handoff). Obtain separate generation instruction before creating artwork. No artwork or paid request has been made.
