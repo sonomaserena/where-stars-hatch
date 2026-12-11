@@ -671,7 +671,7 @@ Focused, per the proportionate-testing direction:
 
 - `node --test test/panel-guide.test.mjs test/production.test.mjs`, `test/compose.test.mjs` and `test/guide.test.mjs` (the modules changed), all passing; `node validate.mjs`; `studio-agent/test/agent.test.mjs`, all passing after the scaffold records its layout.
 - One local Chromium pass: COL-008 prepared from its guide shows Generation ready and 15 pictures, the ruler and the "none" panel drawn, Copy all prompts in order, the card for RAKING LIGHT, and a synthetic 1536 × 1024 plate confirmed and split into RAKING LIGHT and NEUTRAL LIGHT in one undo, with no page errors.
-- Not tested: the hosted Studio, real iPhone and iPad, a real ChatGPT conversation, real artwork. Nothing generated; not deployed.
+- Deployed December 11, 2026 (`d38fe7d`); the deploy workflow's checks passed. Not yet tested by hand: the hosted Studio on real iPhone and iPad, a real ChatGPT conversation, real artwork. Nothing generated.
 
 ## Continuation record
 
@@ -686,6 +686,6 @@ Focused, per the proportionate-testing direction:
 - **G4:** accepted by the founder on December 10, 2026, after all seven acceptance checks passed on their iPad and iPhone.
 - **G5:** implemented, integrated and deployed on December 11, 2026; awaiting the founder's check on iPad and iPhone (open BOT-023, import and name a picture, choose and reorder references, preview, rename, and confirm Handoff offers only BOT-023's plan).
 - **M6 Stage 2:** the shared workspace is live on the hosted Studio (a read-only status check on December 11, 2026 answered available, with agent delivery enabled).
-- **M6 Studio Bridge:** panel guides, built on branch `claude/clever-lovelace-hctsq0` and held there, because pushing `concept-art/` to main deploys. It waits for the founder's deployment authorization; the device test is in the [v1.2 plan](../../research/studio-bridge-v1.2-plan.docx).
+- **M6 Studio Bridge:** panel guides, deployed on December 11, 2026 with the founder's authorization (merge `d38fe7d`; the deploy workflow passed). Awaiting the founder's device test, in the [v1.2 plan](../../research/studio-bridge-v1.2-plan.docx), and the third-asset test of the paste route with a fresh ChatGPT chat.
 - **Next:** the founder's G5 device check. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.
