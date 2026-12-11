@@ -142,12 +142,37 @@ export function renderSlot(slot, assignment, template, sources, theme, project) 
   const a = assignment ?? {};
   let inner = '';
   if (a.visible === false) inner = '';
-  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : placeholderMarkup(slot, template, theme, project);
+  else if (slot.kind === 'image') {
+    const drawn = project?.production?.guide?.panels?.[slot.id];
+    inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : drawn?.mode === 'drawn' && drawn.drawn ? drawnMarkup(slot, drawn.drawn, theme) : placeholderMarkup(slot, template, theme, project);
+  }
   else if (slot.kind === 'text') inner = textMarkup(slot, { text: slot.default ?? '', ...a }, theme);
   else if (slot.kind === 'swatch') inner = a.hex ? swatchMarkup(slot, a, template, sources, theme, gid) : emptySwatchMarkup(slot, a, theme);
   else throw Error('Unknown slot kind ' + slot.kind);
   const hidden = a.visible === false ? ' data-hidden="true"' : '';
   return `<g id="slot-${gid}" data-slot="${esc(slot.id)}" data-kind="${slot.kind}"${hidden}>${inner}</g>`;
+}
+
+// A panel the Studio draws itself, from its panel guide (D-044): a relative ruler, or a plain "none" panel.
+function drawnMarkup(slot, d, theme) {
+  const b = slot.box;
+  const c = (k) => themeColor(theme, k);
+  const r = theme.radii?.panel ?? 6;
+  const st = theme.styles.placeholder ?? theme.styles.annotation;
+  const font = `font-family="${esc(theme.fonts[st.font])}" font-size="${st.size}" fill="${c(st.color)}" text-anchor="middle" style="font-variant-numeric:lining-nums"`;
+  const frame = `<rect x="${num(b.x)}" y="${num(b.y)}" width="${num(b.w)}" height="${num(b.h)}" rx="${r}" fill="${c('placeholderFill')}" stroke="${c('placeholderStroke')}" stroke-width="0.9" data-drawn="${esc(d.kind)}"/>`;
+  const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+  if (d.kind !== 'ruler') return frame + `<text ${font} x="${num(cx)}" y="${num(cy + st.size / 3)}">${esc(d.text ?? 'None')}</text>`;
+  const marks = d.marks?.length ? d.marks : ['0', '1'];
+  const vals = marks.map(Number);
+  const numeric = vals.every(Number.isFinite) && vals[vals.length - 1] !== vals[0];
+  const x0 = b.x + b.w * 0.1, x1 = b.x + b.w * 0.9, y = cy - st.size * 0.4;
+  const xAt = (i) => (numeric ? x0 + ((vals[i] - vals[0]) / (vals[vals.length - 1] - vals[0])) * (x1 - x0) : x0 + (i / Math.max(1, marks.length - 1)) * (x1 - x0));
+  const stroke = `stroke="${c(st.color)}" stroke-width="1.1" stroke-linecap="round"`;
+  const tick = (i) => { const x = num(xAt(i)), h = i === 0 || i === marks.length - 1 ? 7 : 4.5; return `<line x1="${x}" x2="${x}" y1="${num(y - h)}" y2="${num(y + h)}" ${stroke}/>`; };
+  const label = (i) => `<text ${font} x="${num(xAt(i))}" y="${num(y + 9 + st.size)}">${esc(marks[i])}${i === marks.length - 1 && d.unit ? ' ' + esc(d.unit) : ''}</text>`;
+  return frame + `<line x1="${num(x0)}" x2="${num(x1)}" y1="${num(y)}" y2="${num(y)}" ${stroke}/>` + marks.map((_, i) => tick(i) + label(i)).join('') +
+    (d.text ? `<text ${font} x="${num(cx)}" y="${num(y - 12)}">${esc(d.text)}</text>` : '');
 }
 
 // Empty image slot: a quiet dashed panel naming what belongs there, with its ground line if any.

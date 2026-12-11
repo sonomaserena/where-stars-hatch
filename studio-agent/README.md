@@ -23,6 +23,8 @@ Composing makes no network requests, spends nothing and deploys nothing. Only th
 5. **Inspect and correct.** Read `report.md`, then open `previews/<page>.png` and `previews/<page>-panels.png` and look at every panel: is it the right picture, cropped sensibly, at a consistent scale, with nothing clipped? Fix the job and run again until the composition is right and the browser check passes. Add `--exports --package` on the last run to prove the Studio's own exports work.
 6. **Deliver** the project file, with the report, to the founder. The founder imports it, reviews each panel and decides.
 
+**Plans with a panel guide** ([D-044](../concept-art/engine/README.md#panel-guides)). `context` adds a `guide` section: each panel's mode, purpose and subject, and the generation order with canvases and plates. `scaffold` lays the sheet out as the guide does and fills each panel's `expect` from it, and `compose` prepares the sheet from the guide, so captions, notes, drawn panels and every prompt match what the founder sees in the Studio. A plate picture goes to each of its panels as a crop, as usual.
+
 When artwork is missing, deliver anyway if the founder wants to see progress: the project opens with labelled placeholders, and the report's **Artwork still needed** table gives each missing panel's page, caption, shape, minimum size and what the plan expects. When more pictures arrive, add them to the batch and the job and run again; to continue from the founder's edited project, set `"base"` to that file and the result is a child draft that keeps their protected panels.
 
 ## Commands

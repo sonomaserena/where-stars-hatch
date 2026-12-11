@@ -458,3 +458,14 @@ button.small { min-height: 36px; padding: 4px 10px; font-size: 14px; }
 @media (max-width: 520px) { .ref-thumb { width: 76px; height: 76px; } .ref-thumb.gen-thumb { width: 76px; height: 68px; } .ref-name, .gen-name { font-size: 15.5px; } }
 .gen-last { border-color: var(--mulberry); box-shadow: 0 0 0 2px rgba(79, 32, 43, .18); }
 @media (max-width: 900px) { #tools button { font-size: 11px; padding: 4px 0; } }
+
+/* Panel guide (D-044): the generation order and the panel card */
+.guide-box, .guide-card { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 10px; margin: 0 0 10px; }
+.guide-box > .row:first-child, .guide-card > .row:first-child { justify-content: space-between; }
+.guide-card p, .guide-box p { margin: 6px 0; }
+.guide-order { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.guide-order button { width: 100%; justify-content: space-between; text-align: left; gap: 8px; }
+.guide-order .t { display: flex; flex-direction: column; }
+.guide-order li.done b { text-decoration: line-through; text-decoration-color: var(--line); }
+.guide-prompt { max-height: 260px; overflow: auto; }
+.guide-paste textarea { width: 100%; }

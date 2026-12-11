@@ -1,0 +1,183 @@
+{
+ "format": "wsh-studio-panel-guide",
+ "version": 1,
+ "plan": "COL-008-overview-r01",
+ "family": "surface-study@1",
+ "author": "Claude Code, December 11, 2026, derived from the approved r01 plan (D-044 pilot). Organizes the plan per panel; adds no new content.",
+ "layout": { "counts": { "states": 4, "transitions": 6, "materials": 6 } },
+ "consistency": "Seven textile samples always appear in the same order and at the same relative scale: MAT-001 felt (cream, short even plush nap), MAT-002 knit (lavender, interlocking V loops and rib), MAT-003 yarn (amber, softly twisted strands), MAT-004 linen (parchment, fine cross-weave with slight slubs), MAT-005 woven fabric (sage, heavier regular warp and weft), MAT-006 embroidery (rose and mulberry running stitch, satin stitch and French knots on cloth), MAT-015 doll skin (fine, smooth, dense wool felt, flatter and finer than the companion felt). Arrange them as 4 + 3 where seven in a row would be cramped. All are matte, nonmetallic and do not glow. Doll skin keeps the eight CH-10 tones with identical fibre; deep skin stays warm and rich, never grey or ashy.",
+ "references": [
+  { "id": "cf06a", "path": "concept-art/scenes/CF-06A-the-material-language.png", "role": "material language for felt, knit, weave and embroidery", "required": false },
+  { "id": "ch10", "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png", "role": "doll skin, the eight tones, face and blush language", "required": false }
+ ],
+ "text": {
+  "surface.sidebar.sources-text": "COL-008 r01; CF-06A and CH-10; plan approved, reference comparison outstanding.\n\nSampler order · read across 4 + 3\nMAT-001  Felt · even nap\nMAT-002  Knit · rows of V loops\nMAT-003  Yarn · strand twist\nMAT-004  Linen · fine warp/weft\nMAT-005  Woven fabric · dense weave\nMAT-006  Embroidery · stitch direction\nMAT-015  Doll skin · fine, even felt\n\nDoll skin · CH-10 tone strip\nVery light · Light · Light medium · Medium · Warm tan · Brown · Dark brown · Deep",
+  "surface.sidebar.surface-text": "Seven soft textile families in one shared tactile language.",
+  "surface.sidebar.use-text": "Companions, human dolls, wardrobe, furniture and cottage soft furnishings.",
+  "surface.sidebar.scale-text": "Common sample width W; distinguish fiber grain, knit loops, twist, warp/weft and stitches; relative scale proposed.",
+  "surface.footer.status": "COL-008 · r01 · Concept target, not gameplay.",
+  "surface.states.note": "Very light + Deep",
+  "surface.maps.note": "Illustrative · seven samples per map",
+  "transitions.production-notes.text": "Use real silhouette and hems where visible, maps for tiny fibers and stitch relief, independent dye/tint channels, no emissive cloth. D-042 governs human skin. Relative swatch scale only. Verify actual bake, fit and device rendering later.\n\n1   MAT-001 / MAT-015   Compare short plush nap with finer, flatter doll felt at the same scale.\n2   MAT-002 / MAT-015   Follow the knit ribs to the cuff opening around the mitten hand.\n3   MAT-003 / MAT-015   Follow the yarn twist into the hairline. Keep the face free of seams.\n4   MAT-004   Follow the warp and weft through the thin linen hem and relaxed drape.\n5   MAT-005   Follow the denser weave around the cushion seam and compressed corner.\n6   MAT-006   Follow running stitch, satin stitch and French knots across the backing cloth.\n\nPhone read · At Wander distance, show two dolls (Very light and Deep), a companion, knit cuff, yarn hair, linen curtain, woven cushion and embroidered motif. Use a value-only Little Universe inset."
+ },
+ "swatches": {"surface.materials.swatch-1": {"name": "Parchment", "hex": "#FFF3DF", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-2": {"name": "LAVENDER", "hex": "#A99BC9", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-3": {"name": "SAGE", "hex": "#91AA78", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-4": {"name": "ROSE", "hex": "#C96872", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-5": {"name": "AMBER", "hex": "#E8BD77", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-6": {"name": "MULBERRY", "hex": "#4A3F5C", "valueSource": "plan COL-008 r01 · plan text, proposed"}},
+ "groups": {
+  "light": { "purpose": "Compare relief and true hue: identical samples, camera and sizes; only the light changes.", "panels": ["surface.light.raking", "surface.light.neutral"] },
+  "states-a": { "subject": "One compact strip of all seven samples beside a small Very light and Deep doll-skin pair, identical framing in both cells.", "panels": ["surface.states.state-1", "surface.states.state-2"] },
+  "states-b": { "subject": "The same strip of seven samples and the Very light and Deep doll-skin pair as the DAY and DUSK picture, identical framing in both cells.", "panels": ["surface.states.state-3", "surface.states.state-4"] },
+  "maps-a": { "subject": "Illustrative map diagrams, not exported textures: seven tiny sample thumbnails in each cell, same order and size.", "panels": ["surface.maps.base", "surface.maps.normal"] },
+  "maps-b": { "subject": "Illustrative map diagrams, not exported textures: seven tiny sample thumbnails in each cell, same order and size as the BASE COLOUR and NORMAL picture.", "panels": ["surface.maps.orm", "surface.maps.tint"] }
+ },
+ "panels": {
+  "surface.repeat.flat": {
+   "label": "FLAT REPEAT", "sublabel": "Seven samples · medium skin + tone strip", "required": true, "order": 1,
+   "purpose": "Show each material's surface, repeat and direction straight on; this picture sets the samples every other panel matches.",
+   "from": "Plan §3, page 1: FLAT REPEAT",
+   "subject": "Seven equal square textile samples in the order above, laid flat and seen straight on (orthographic, no perspective), each a seamless repeat showing its grain direction. Yarn as parallel strands; embroidery on visible base cloth; doll skin as a medium-tone sample with a small adjacent strip of the eight CH-10 tones in order: Very light, Light, Light medium, Medium, Warm tan, Brown, Dark brown, Deep, with identical fibre across every tone.",
+   "references": ["cf06a", "ch10"]
+  },
+  "surface.repeat.curved": {
+   "label": "CURVED OR OBLIQUE", "sublabel": "Same order · three-quarter view", "required": true,
+   "purpose": "Show how each material bends, folds and catches light on a form.",
+   "from": "Plan §3, page 1: CURVED OR OBLIQUE",
+   "subject": "The same seven samples in three-quarter view, draped over identical small rounded forms: felt as a padded curve, knit stretched over a curved form, yarn in a twisted loop, linen in a soft fold, woven fabric in a heavier fold, embroidery following a curve, doll skin as a smooth convex cheek-like sample.",
+   "match": ["surface.repeat.flat"]
+  },
+  "surface.repeat.edge": {
+   "label": "EDGE OR CROSS-SECTION", "sublabel": "Cut edge, fold or stitch relief", "required": true,
+   "purpose": "Expose each material's construction, separately from its surface grain.",
+   "from": "Plan §3, page 1: EDGE OR CROSS-SECTION",
+   "subject": "Seven matched cutaway diagrams in the same order: compressed felt, interlocked knit loops and rib, yarn strand twist, a thin linen hem, a heavier woven hem, embroidery thread sitting over its base cloth, fine doll skin over a rounded substrate. Show real folds and thread relief; no measurements or thickness figures.",
+   "match": ["surface.repeat.flat"]
+  },
+  "surface.scale.ruler": {
+   "label": "RULER", "sublabel": "0 · 0.25 · 0.5 · 0.75 · 1 W", "required": true, "mode": "drawn",
+   "purpose": "Common relative sample width W for every specimen; relative only, no millimetres.",
+   "from": "Plan §3, page 1: RULER",
+   "drawn": { "kind": "ruler", "marks": ["0", "0.25", "0.5", "0.75", "1"], "unit": "W" }
+  },
+  "surface.light.raking": {
+   "label": "RAKING LIGHT", "required": true, "mode": "plate", "group": "light",
+   "purpose": "Show stitch, loop, twist and nap relief.",
+   "from": "Plan §3, page 1: RAKING LIGHT",
+   "subject": "All seven samples in the same order, lit from the upper left at a low angle so relief casts soft, short shadows.",
+   "match": ["surface.repeat.flat"]
+  },
+  "surface.light.neutral": {
+   "label": "NEUTRAL LIGHT", "required": true, "mode": "plate", "group": "light",
+   "purpose": "Check true hue, with no light baked into the colours.",
+   "from": "Plan §3, page 1: NEUTRAL LIGHT",
+   "subject": "The same seven samples, same orientation, sizes and camera, under soft even frontal light with no cast shadows."
+  },
+  "surface.states.state-1": {
+   "label": "DAY", "required": true, "mode": "plate", "group": "states-a",
+   "purpose": "The palette and material identity in daylight.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Warm daylight.",
+   "match": ["surface.repeat.flat"]
+  },
+  "surface.states.state-2": {
+   "label": "DUSK", "required": true, "mode": "plate", "group": "states-a",
+   "purpose": "The same samples at dusk, identity unchanged.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Soft amber dusk light."
+  },
+  "surface.states.state-3": {
+   "label": "NIGHT", "required": true, "mode": "plate", "group": "states-b",
+   "purpose": "Night with lavender shadow; deep skin must stay warm, never ashy.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Night with soft lavender shadow and a little warm lamplight; deep doll skin stays warm and rich.",
+   "match": ["surface.states.state-1"]
+  },
+  "surface.states.state-4": {
+   "label": "LOOK CLOSER", "required": true, "mode": "plate", "group": "states-b",
+   "purpose": "The close, detailed view of the same arrangement.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Look Closer: a gentle closer view of the same arrangement, fibre and stitch detail legible, light as in DAY."
+  },
+  "surface.maps.base": {
+   "label": "BASE COLOUR", "required": true, "mode": "plate", "group": "maps-a",
+   "purpose": "Unlit tint of each material.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "Flat, unlit base colours of the seven samples, no shading.",
+   "match": ["surface.repeat.flat"]
+  },
+  "surface.maps.normal": {
+   "label": "NORMAL", "required": true, "mode": "plate", "group": "maps-a",
+   "purpose": "Directional relief of each material.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The seven samples as tangent-space normal-map style diagrams in soft blue-violet tones, showing directional relief."
+  },
+  "surface.maps.orm": {
+   "label": "ORM", "required": true, "mode": "plate", "group": "maps-b",
+   "purpose": "Occlusion, roughness and metallic; every textile is nonmetallic.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The seven samples as greyscale occlusion-roughness diagrams: high roughness throughout, no metallic areas.",
+   "match": ["surface.maps.base"]
+  },
+  "surface.maps.emissive": {
+   "label": "EMISSIVE", "required": true, "mode": "drawn",
+   "purpose": "Ordinary textiles do not glow.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN (EMISSIVE none)",
+   "drawn": { "kind": "none", "text": "None · no textile glows" }
+  },
+  "surface.maps.tint": {
+   "label": "TINT MASK", "required": true, "mode": "plate", "group": "maps-b",
+   "purpose": "Neutral reusable tint channels; embroidery thread separate from its backing; skin one shared fibre with full skin tint.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The seven samples as flat neutral tint-mask diagrams in a few clear greys, embroidery thread and its backing cloth in separate tones."
+  },
+  "transitions.transitions.transition-1": {
+   "label": "FELT / DOLL SKIN", "required": true,
+   "purpose": "Contrast plush companion felt with fine doll skin at the same scale, without implying shared anatomy.",
+   "from": "Plan §3, page 2: TRANSITIONS (1)",
+   "subject": "A tall detail study: a swatch of cream plush felt (MAT-001) beside a swatch of fine, flatter doll-skin felt (MAT-015), at the same scale, the difference in nap obvious.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.transitions.transition-2": {
+   "label": "CUFF / MITTEN", "required": true,
+   "purpose": "Show where a knitted cuff meets the doll's mitten hand, seam and opening clear.",
+   "from": "Plan §3, page 2: TRANSITIONS (2)",
+   "subject": "A tall detail study of a lavender knitted rib cuff (MAT-002) meeting a felt doll mitten hand (MAT-015): the cuff opening visibly open around the wrist, the seam clear, nothing fused.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.transitions.transition-3": {
+   "label": "YARN HAIRLINE", "required": true,
+   "purpose": "Show yarn hair meeting felt skin, with no seam across the face.",
+   "from": "Plan §3, page 2: TRANSITIONS (3)",
+   "subject": "A tall detail study of amber twisted yarn hair (MAT-003) meeting fine felt doll skin (MAT-015) at the hairline; the yarn twist legible and no seam across the face.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.transitions.transition-4": {
+   "label": "LINEN HEM", "required": true,
+   "purpose": "Show linen's light weight: a thin hem and relaxed drape.",
+   "from": "Plan §3, page 2: TRANSITIONS (4)",
+   "subject": "A tall detail study of parchment linen (MAT-004) hanging in a relaxed drape that ends in a thin, light hem, warp and weft visible through the fold.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.transitions.transition-5": {
+   "label": "CUSHION SEAM", "required": true,
+   "purpose": "Show heavier woven cloth at a cushion corner: visible seam, gentle compression.",
+   "from": "Plan §3, page 2: TRANSITIONS (5)",
+   "subject": "A tall detail study of a sage woven fabric (MAT-005) cushion corner, its seam visible and the corner gently compressed, the weave denser and heavier than linen.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.transitions.transition-6": {
+   "label": "STITCH / CLOTH", "required": true,
+   "purpose": "Show three embroidery stitches, thread clearly separate from its backing.",
+   "from": "Plan §3, page 2: TRANSITIONS (6)",
+   "subject": "A tall detail study of rose and mulberry embroidery (MAT-006) on backing cloth: a row of running stitch, a satin-stitch shape and a few French knots, the thread raised and separate from the cloth.",
+   "match": ["surface.repeat.flat"]
+  },
+  "transitions.phone.phone": {
+   "label": "PHONE READ", "required": true,
+   "purpose": "Prove legibility at Wander phone distance; texture simplifies while forms stay readable.",
+   "from": "Plan §3, page 2: PHONE READ",
+   "subject": "A small, cosy cottage textile vignette seen at phone distance: two small human dolls (one Very light, one Deep skin tone), a companion, a lavender knit cuff or blanket, yarn hair, a linen curtain, a woven cushion and a modest embroidered motif. Below it, a small value-only Little Universe thumbnail of the same scene where texture disappears and forms stay legible. Existing design language only; no character or room redesign.",
+   "match": ["surface.repeat.flat"]
+  }
+ },
+ "open": [
+  "CF-06A and CH-10 were not visually inspected when the plan was approved; compare during artwork review (non-blocking, per the approved plan)."
+ ]
+}

@@ -2136,6 +2136,7 @@
      "needsChanges": 0,
      "empty": 8,
      "hidden": 0,
+     "drawn": 0,
      "requirements": 5,
      "proposed": 5,
      "verified": 0
@@ -2163,6 +2164,7 @@
      "needsChanges": 0,
      "empty": 0,
      "hidden": 0,
+     "drawn": 0,
      "requirements": 0,
      "proposed": 0,
      "verified": 0
@@ -2191,6 +2193,7 @@
      "needsChanges": 0,
      "empty": 0,
      "hidden": 0,
+     "drawn": 0,
      "requirements": 0,
      "proposed": 0,
      "verified": 0
@@ -2221,6 +2224,7 @@
      "needsChanges": 0,
      "empty": 0,
      "hidden": 0,
+     "drawn": 0,
      "requirements": 6,
      "proposed": 6,
      "verified": 0

@@ -1,6 +1,6 @@
 {
  "format": "wsh-founders-guide-edition",
- "edition": "third edition (G5)",
+ "edition": "fourth edition (Studio Bridge)",
  "updated": "2026-12-11",
  "studioRevision": "d14fa9ef13a2a8889315e2765ff99d10c4ff19f0",
  "pdfs": [
@@ -8,24 +8,24 @@
    "path": "downloads/founders-guide.pdf",
    "title": "The Founder’s Guide",
    "description": "Every task with numbered steps and 35 illustrated iPad and iPhone figures",
-   "pages": 76,
-   "bytes": 14600830,
-   "sha256": "4857c462392932c8777a4611c400f07c0f592fb5b19993160c01c2b5468db571"
+   "pages": 78,
+   "bytes": 14617647,
+   "sha256": "d5f683a5d10544fe10a55a0ad0dc99fac0014ef881e6f7ef26e89f961f14af63"
   },
   {
    "path": "downloads/quick-reference.pdf",
    "title": "Quick Reference",
    "description": "One page: what to tap for each task",
    "pages": 1,
-   "bytes": 66747,
-   "sha256": "0d955271083af53ed3f1dfaf39acc4a824de47cd2067be14b02045d165e2be40"
+   "bytes": 67957,
+   "sha256": "c686d49de78db45abbe67d53818198c24b4317b7ed5679e13f86638bd0ee41e6"
   }
  ],
  "chromium": "158.0.8127.88",
  "pdfSources": {
-  "founders-guide.md": "67ce773324f17779db6afff050ac01199e9659db74e3955f3b7b6f19668202e4",
-  "quick-reference.md": "e6d3a82e863891a416cef49fbd16ff68dbde8adbf016021da3e5405c7d0e6f0b",
-  "contextual-help.md": "30b9e851dae33c57db32e9ccd8adab1bab7296c4de64a22e674eea25c0e271f8",
+  "founders-guide.md": "015796cd14490177d240b3f051a1cd18e0e9dd9f80ac0631ba93f36bfd2720e9",
+  "quick-reference.md": "963c864b370751dedc6ea2ca5a9dd54727c8533fef7fbc6eec251d318d965f16",
+  "contextual-help.md": "e0ce2192c3e2215e6371fc208e68e2eacfad718eab02c615a68d6412557bacdc",
   "troubleshooting-reference.md": "6da1ad9939198b4a0895bc2575d127ff470366da92f79974ba6aa45c5f911131",
   "screenshots/annotations.json": "dd080f56d6c04026e01fe1a86544deb0fdf79eda0482aa6795ed3546ea9238b3",
   "print/print.css": "9638138fccfeff53f433f830998e03269ff29944037fc25f028692d26e47e1ef",
@@ -33,5 +33,5 @@
   "tools/build-pdfs.mjs": "ced3ffb3510cce0aa3d466c357e858384f5a9fd7bd1cbc0dd346fa38a9b0d272",
   "../src/guide-parse.js": "e787b44caf8ecfb594fe93ceed315c8115ccf52bfd7b0ea0b443d783a27ef70c"
  },
- "pdfBuiltAt": "2026-12-11T02:46:28.237Z"
+ "pdfBuiltAt": "2026-12-11T07:01:23.973Z"
 }

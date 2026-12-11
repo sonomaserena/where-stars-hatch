@@ -1,0 +1,272 @@
+{
+ "format": "wsh-studio-panel-guide",
+ "version": 1,
+ "plan": "T01-species-turnaround-r01",
+ "family": "environment-tree@1",
+ "author": "Claude Code, December 11, 2026, derived from the approved r01 plan (D-044 pilot). Organizes the plan per panel; adds no new content.",
+ "layout": { "counts": { "look-closer": 4, "modules": 9, "materials": 7 } },
+ "consistency": "One coherent Cloudblossom tree throughout: broad, low, billowing rose-pink and cream blossom crown with one taller central lobe, a substantial left shoulder and a rightward bough; a gently curved, tapered warm-brown trunk with organic grain; four to six flared root toes, strongest front-right and left. Keep the same roots, trunk, branch map (central leader and four main boughs) and ground line in every view; seasons change foliage, never wood. Proportions: height H, crown width about 1.20H, depth about 0.85H, crown lower edge near 0.30H, first split near 0.38H. Neutral diffuse light, soft contact shadows, clean parchment ground. Soft tactile miniature craft: fine matte wood grain, layered felt-like foliage, dimensional five-petal blossoms with cream and honey centres, real see-through gaps under the boughs and between crown lobes. No fruit, no new species, no permanent holiday ornaments in the core seasons.",
+ "references": [
+  { "id": "master", "path": "concept-art/environment/trees-and-ground-cover.png", "role": "identity: T01 Cloudblossom at upper left; ignore the other trees, the border branch, grass and rocks", "required": true },
+  { "id": "cf01", "path": "concept-art/scenes/CF-01-orchard-approach.png", "role": "supplementary scene context", "required": false },
+  { "id": "cf06a", "path": "concept-art/scenes/CF-06A-the-material-language.png", "role": "supplementary material language", "required": false },
+  { "id": "cf06b", "path": "concept-art/scenes/CF-06B-the-four-seasons.png", "role": "supplementary seasonal language", "required": false }
+ ],
+ "text": {
+  "identity.header.title": "T01 — Cloudblossom Tree",
+  "identity.footer.status": "T01 · r01 · Concept target, not gameplay.",
+  "identity.sidebar.identity-text": "Billowing pink and cream blossoms, a gently curved trunk and a soft, cloudlike crown with one taller central lobe.",
+  "identity.sidebar.silhouette-text": "Broad, low, billowing crown; substantial left shoulder and a rightward bough; flared roots.",
+  "identity.sidebar.feeling-text": "A soft, generous canopy to rest beneath, at its most joyful in spring.",
+  "identity.sidebar.seasonal-text": "Spring blossom, summer sage leaf, thinning amber autumn, bare snowy forks in winter. The wood never changes.",
+  "identity.sidebar.sources-text": "Plan T01 r01, plan-approved 10 Dec 2026. Identity: T01 in the founder's Trees & Ground Cover master. CF-01, CF-06A and CF-06B supplementary.",
+  "identity.look-closer.title": "OVERLAY DETAIL",
+  "construction.scale.note": "Player scale and the three camera reads",
+  "construction.materials.note": "T01 plan r01 values · proposed",
+  "construction.production-notes.text": "Blender-led: one stable skeleton of tapered branches and shaped root flare, an open blockout before dense foliage. Keep real gaps under the boughs, between forks and between crown lobes; no fused or inflated crown. Separate parts: trunk, roots and branches; spring blossoms; summer, autumn and snow modules; optional light and ornament overlays; petals, leaves and frost as effects. Pivot at ground contact. All visible parts follow the D-017 whole-tree fade and pass-through. Provisional proportions, not runtime measurements.",
+  "construction.handoff.text": "Asset Foundry record and staged checks. Static articulation not applicable (no character rig); verify whole-tree motion and seasonal and overlay clearances. Open: confirm player scale against the game; no 64 px silhouette read in the plan."
+ },
+ "swatches": {
+  "construction.materials.swatch-1": { "name": "BARK\n(WOOD)", "hex": "#A47755", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-2": { "name": "ROSE\nPETAL", "hex": "#F4B5C3", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-3": { "name": "CREAM\nPETAL", "hex": "#FFF3DF", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-4": { "name": "HONEY\nCENTER", "hex": "#E8BD77", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-5": { "name": "SAGE\nLEAF", "hex": "#91AA78", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-6": { "name": "AMBER\nLEAF", "hex": "#C58F56", "valueSource": "plan T01 r01 · proposed" },
+  "construction.materials.swatch-7": { "name": "MOON\nFROST", "hex": "#E8E4F5", "valueSource": "plan T01 r01 · proposed" }
+ },
+ "groups": {
+  "turn-a": { "purpose": "The tree rotated, not mirrored: same height, root baseline and branch landmarks.", "panels": ["identity.turnaround.left", "identity.turnaround.back"] },
+  "turn-b": { "purpose": "The tree rotated, not mirrored: same height, root baseline and branch landmarks.", "panels": ["identity.turnaround.right", "identity.turnaround.three-quarter"] },
+  "seasons-a": { "subject": "The same tree from the same front three-quarter camera, same scale, same wood skeleton and ground origin in both cells.", "panels": ["identity.seasons.spring", "identity.seasons.summer"] },
+  "seasons-b": { "subject": "The same tree from the same front three-quarter camera, same scale, same wood skeleton and ground origin in both cells, matching the SPRING and SUMMER picture.", "panels": ["identity.seasons.autumn", "identity.seasons.winter"] },
+  "overlays": { "subject": "Small identical-angle comparisons of the same tree: four cells, same camera and scale.", "purpose": "Overlays are optional display layers, removable and attached at real twig sockets, never welded into bark.", "panels": ["identity.overlays.cozy-off", "identity.overlays.cozy-on", "identity.overlays.festive-off", "identity.overlays.festive-on"] },
+  "bulbs": { "subject": "Close detail of one warm micro-light bulb on its thin garland at a twig socket, same framing in both cells.", "panels": ["identity.look-closer.detail-1", "identity.look-closer.detail-2"] },
+  "bare": { "subject": "The bare wood skeleton as a clean construction drawing on parchment, same scale in both cells.", "panels": ["construction.structure.bare-front", "construction.structure.bare-side"] },
+  "modules-a": { "subject": "Exploded bloom module, separated pieces on parchment with clear gaps, same scale in every cell.", "panels": ["construction.modules.piece-1", "construction.modules.piece-2", "construction.modules.piece-3"] },
+  "modules-b": { "subject": "The hero blossom as separate studies, same scale in every cell.", "panels": ["construction.modules.piece-4", "construction.modules.piece-5", "construction.modules.piece-6"] },
+  "modules-c": { "subject": "Seasonal swap modules as separate pieces, same scale in every cell.", "panels": ["construction.modules.piece-7", "construction.modules.piece-8", "construction.modules.piece-9"] }
+ },
+ "panels": {
+  "identity.turnaround.front": {
+   "label": "FRONT", "sublabel": "0°", "required": true, "order": 1,
+   "purpose": "Set the tree: the front follows the supplied master view, and every other panel matches it.",
+   "from": "Plan §2 and §3, band A: FRONT",
+   "subject": "The complete spring-bloom Cloudblossom tree in orthographic front view, whole tree visible with no scenery: the trunk base rises near centre, sweeps subtly left and returns into the rising crown; long lateral forks reach both sides; short secondary forks show through breaks beneath the crown; flared roots on one ground line.",
+   "references": ["master", "cf06a"]
+  },
+  "identity.turnaround.left": {
+   "label": "LEFT", "sublabel": "90°", "required": true, "mode": "plate", "group": "turn-a",
+   "purpose": "Show the tree's own left side, rotated 90°, not mirrored.",
+   "from": "Plan §3, band A: LEFT",
+   "subject": "The same tree in orthographic view from its own left side (rotated 90°), equal height and root baseline as the front.",
+   "match": ["identity.turnaround.front"]
+  },
+  "identity.turnaround.back": {
+   "label": "REAR", "sublabel": "180°", "required": true, "mode": "plate", "group": "turn-a",
+   "purpose": "Resolve the unseen back of the tree consistently with the front.",
+   "from": "Plan §2 and §3, band A: REAR",
+   "subject": "The same tree in orthographic rear view (rotated 180°): the rear-diagonal bough and back roots visible, equal height and baseline."
+  },
+  "identity.turnaround.right": {
+   "label": "RIGHT", "sublabel": "270°", "required": true, "mode": "plate", "group": "turn-b",
+   "purpose": "Show the tree's own right side, rotated 270°, not mirrored.",
+   "from": "Plan §3, band A: RIGHT",
+   "subject": "The same tree in orthographic view from its own right side (rotated 270°), the rightward bough reaching toward the viewer, equal height and baseline.",
+   "match": ["identity.turnaround.front"]
+  },
+  "identity.turnaround.three-quarter": {
+   "label": "3/4", "sublabel": "35–45°", "required": true, "mode": "plate", "group": "turn-b",
+   "purpose": "Reveal the crown's depth.",
+   "from": "Plan §2 and §3, band A: 3/4",
+   "subject": "The same tree from a 35–45° front three-quarter view, showing crown depth and the near-diagonal bough, equal height and baseline."
+  },
+  "identity.seasons.spring": {
+   "label": "SPRING", "required": true, "mode": "plate", "group": "seasons-a",
+   "purpose": "The identity season.",
+   "from": "Plan §3 band B and §4: Spring",
+   "subject": "Spring: dense but layered pink clouds of five-petal blossoms, visible cream flowers with golden centres, a few fresh buds and small green leaf accents.",
+   "match": ["identity.turnaround.front"]
+  },
+  "identity.seasons.summer": {
+   "label": "SUMMER", "required": true, "mode": "plate", "group": "seasons-a",
+   "purpose": "Summer foliage on the same wood.",
+   "from": "Plan §3 band B and §4: Summer",
+   "subject": "Summer: full layered crown of the same rounded lobes in sage and richer green small oval leaves, few or no blossoms, no fruit."
+  },
+  "identity.seasons.autumn": {
+   "label": "AUTUMN", "required": true, "mode": "plate", "group": "seasons-b",
+   "purpose": "Autumn thinning on the same wood.",
+   "from": "Plan §3 band B and §4: Autumn",
+   "subject": "Autumn: a thinner, smaller crown with exposed branch pockets, amber, russet and muted rose-brown leaf tips.",
+   "match": ["identity.seasons.spring"]
+  },
+  "identity.seasons.winter": {
+   "label": "WINTER", "required": true, "mode": "plate", "group": "seasons-b",
+   "purpose": "Winter, beautiful and undecorated.",
+   "from": "Plan §3 band B and §4: Winter",
+   "subject": "Winter: bare deciduous forks of the same wood with small separate patches of pearl snow on upward branch surfaces, subtle frost and soft lavender shadow; no snow-sphere crown, no ornaments."
+  },
+  "identity.overlays.cozy-off": {
+   "label": "OVERLAY OFF", "required": true, "mode": "plate", "group": "overlays",
+   "purpose": "Plain spring, the base for the cozy overlay.",
+   "from": "Plan §3 band D and §5: OVERLAY OFF",
+   "subject": "Spring tree, plain, no lights.",
+   "match": ["identity.turnaround.front"]
+  },
+  "identity.overlays.cozy-on": {
+   "label": "COZY ON", "required": true, "mode": "plate", "group": "overlays",
+   "purpose": "Cozy overlay on: warm micro-lights on a thin removable garland.",
+   "from": "Plan §3 band D and §5: COZY ON",
+   "subject": "The same spring tree with warm, low-intensity amber micro-lights on a thin removable garland along the branches; no glow over the whole tree."
+  },
+  "identity.overlays.festive-off": {
+   "label": "WINTER OFF", "required": true, "mode": "plate", "group": "overlays",
+   "purpose": "Plain winter, the base for the festive overlay.",
+   "from": "Plan §3 band D and §5: WINTER OFF",
+   "subject": "The bare winter tree, plain, no lights or ornaments."
+  },
+  "identity.overlays.festive-on": {
+   "label": "FESTIVE ON", "required": true, "mode": "plate", "group": "overlays",
+   "purpose": "Festive overlay on: restrained holiday lights and a few removable ornaments.",
+   "from": "Plan §3 band D and §5: FESTIVE ON",
+   "subject": "The same winter tree with restrained warm holiday lights and a few small removable ornaments hung at twig sockets."
+  },
+  "identity.look-closer.detail-1": {
+   "label": "BULB · UNLIT", "required": true, "mode": "plate", "group": "bulbs",
+   "purpose": "The bulb unlit.",
+   "from": "Plan §3 band D and §5: warm bulbs off/on detail",
+   "subject": "The bulb unlit.",
+   "match": ["identity.overlays.cozy-on"]
+  },
+  "identity.look-closer.detail-2": {
+   "label": "BULB · LIT", "required": true, "mode": "plate", "group": "bulbs",
+   "purpose": "The bulb lit: warm amber, low intensity, no global bloom.",
+   "from": "Plan §3 band D and §5: warm bulbs off/on detail",
+   "subject": "The same bulb lit with a soft warm amber glow, low intensity."
+  },
+  "identity.look-closer.detail-3": {
+   "label": "MOUNT / PIVOT", "required": true,
+   "purpose": "Show how an overlay attaches: at a twig socket, never floating, never welded into bark.",
+   "from": "Plan §3 band D and §5: mount/pivot",
+   "subject": "A close detail of the garland clip seated in a small socket on a twig, clearly a separate removable part, with the twig's wood grain visible.",
+   "match": ["identity.overlays.cozy-on"]
+  },
+  "identity.look-closer.detail-4": {
+   "label": "STATIC", "required": true,
+   "purpose": "The static alternative for reduced motion: lights shown steady, no flashing.",
+   "from": "Plan §3 band D and §5: static version",
+   "subject": "A small section of the lit garland on the branches shown steady and evenly lit, as the static reduced-motion version.",
+   "match": ["identity.overlays.cozy-on"]
+  },
+  "construction.structure.bare-front": {
+   "label": "BARE · FRONT", "required": true, "mode": "plate", "group": "bare",
+   "purpose": "The wood skeleton from the front, with the open gaps.",
+   "from": "Plan §2 and §3 band C: BARE BRANCHING",
+   "subject": "The bare tree from the front: central leader and four main boughs (left, right, near and far) with subdivided tips, the open gaps under the boughs, flared roots and the ground pivot.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.structure.bare-side": {
+   "label": "BARE · SIDE", "required": true, "mode": "plate", "group": "bare",
+   "purpose": "The wood skeleton from the side.",
+   "from": "Plan §2 and §3 band C: BARE BRANCHING",
+   "subject": "The same bare tree from its left side, the near and far boughs separated in depth."
+  },
+  "construction.structure.root-plan": {
+   "label": "ROOT & BRANCH PLAN", "required": true,
+   "purpose": "Resolve the root and branch projection from above, with the pivot.",
+   "from": "Plan §2 and §3 band C: top diagram with root/pivot",
+   "subject": "A simple top-down diagram on parchment: the four to six root toes and the four main boughs projected from above, the trunk centre marked as the ground pivot. Clean lines, no lettering.",
+   "match": ["construction.structure.bare-front"]
+  },
+  "construction.scale.with-resident": {
+   "label": "SCALE", "required": true,
+   "purpose": "Player scale against the tree; provisional, to be confirmed against the game.",
+   "from": "Plan §2 and §3 band D: SCALE",
+   "subject": "The spring tree beside a neutral standing player silhouette about 0.40 of the tree's height, on one ground line.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.scale.camera": {
+   "label": "WANDER", "required": true,
+   "purpose": "The tree as read from the Wander camera.",
+   "from": "Plan §3 band D: WANDER",
+   "subject": "The spring tree as seen from the game's Wander camera distance, simplified so its crown and trunk silhouette read clearly.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.scale.silhouette": {
+   "label": "LOOK CLOSER", "required": true,
+   "purpose": "The tree as read up close, in Look Closer.",
+   "from": "Plan §3 band D: LOOK CLOSER",
+   "subject": "A closer view of part of the spring crown and a bough, blossoms and wood grain legible, as in Look Closer.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.scale.grove": {
+   "label": "LITTLE UNIVERSE", "required": true,
+   "purpose": "The tree as read from Little Universe distance: a tiny silhouette.",
+   "from": "Plan §3 band D: LITTLE UNIVERSE",
+   "subject": "The spring tree as a tiny, value-only silhouette read from Little Universe distance, crown and trunk still recognizable.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.modules.piece-1": {
+   "label": "TWIG", "required": true, "mode": "plate", "group": "modules-a",
+   "purpose": "The base of the bloom module.",
+   "from": "Plan §3 band C: CLUSTER BUILD (twig)",
+   "subject": "A short twig with its stem socket.",
+   "match": ["identity.turnaround.front"]
+  },
+  "construction.modules.piece-2": {
+   "label": "LEAF SPRAY", "required": true, "mode": "plate", "group": "modules-a",
+   "purpose": "The leaf layer of the bloom module.",
+   "from": "Plan §3 band C: CLUSTER BUILD (leaf spray)",
+   "subject": "A small spray of fresh green leaves."
+  },
+  "construction.modules.piece-3": {
+   "label": "BLOSSOM PAD", "required": true, "mode": "plate", "group": "modules-a",
+   "purpose": "The blossom layer of the bloom module.",
+   "from": "Plan §3 band C: CLUSTER BUILD (blossom pad)",
+   "subject": "A rounded pad of layered pink and cream five-petal blossoms."
+  },
+  "construction.modules.piece-4": {
+   "label": "FLOWER", "required": true, "mode": "plate", "group": "modules-b",
+   "purpose": "The hero flower face.",
+   "from": "Plan §3 band C: CLUSTER BUILD (hero flower, face)",
+   "subject": "One hero five-petal flower seen face on, cream and pink petals, golden centre.",
+   "match": ["construction.modules.piece-1"]
+  },
+  "construction.modules.piece-5": {
+   "label": "PROFILE", "required": true, "mode": "plate", "group": "modules-b",
+   "purpose": "The hero flower in profile.",
+   "from": "Plan §3 band C: CLUSTER BUILD (profile)",
+   "subject": "The same flower in side profile, showing petal depth and its stem."
+  },
+  "construction.modules.piece-6": {
+   "label": "UNDERSIDE", "required": true, "mode": "plate", "group": "modules-b",
+   "purpose": "The hero flower from below, with its stem socket.",
+   "from": "Plan §3 band C: CLUSTER BUILD (underside, stem socket)",
+   "subject": "The same flower from underneath, showing the sepals and the stem socket."
+  },
+  "construction.modules.piece-7": {
+   "label": "SUMMER", "required": true, "mode": "plate", "group": "modules-c",
+   "purpose": "The summer leaf cluster that swaps in for blossoms.",
+   "from": "Plan §3 band C and §4: summer leaf cluster",
+   "subject": "A summer leaf cluster of small oval sage and green leaves on a twig.",
+   "match": ["construction.modules.piece-1"]
+  },
+  "construction.modules.piece-8": {
+   "label": "AUTUMN", "required": true, "mode": "plate", "group": "modules-c",
+   "purpose": "The sparse autumn cluster.",
+   "from": "Plan §3 band C and §4: autumn sparse cluster",
+   "subject": "A sparse autumn cluster of amber and russet leaves on a twig."
+  },
+  "construction.modules.piece-9": {
+   "label": "SNOW CAP", "required": true, "mode": "plate", "group": "modules-c",
+   "purpose": "The detachable winter snow cap.",
+   "from": "Plan §3 band C and §4: winter snow cap",
+   "subject": "A small detachable pearl snow cap resting on a bare twig."
+  }
+ },
+ "open": [
+  "The plan's identity master was a 1536 × 1024 JPEG held in a chat (SHA-256 fa657df5…); the repository's trees-and-ground-cover.png is the registered master at the same size, but the two files were not compared byte for byte. Confirm it is the same picture before generating.",
+  "The sheet's silhouette panel carries the plan's LOOK CLOSER read; the plan has no separate 64 px silhouette. Player scale (0.40H) is provisional until checked against the game."
+ ]
+}

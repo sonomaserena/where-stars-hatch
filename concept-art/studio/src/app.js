@@ -19,6 +19,8 @@ import { displayName, sourceName, placementsOf, extensionOf } from './artwork-na
 import { planChoices, planState, linkMismatch, linkPlan } from './plan-link.js';
 import { createHelp, helpTip } from './help.js';
 import { createWorkspace } from './workspace.js';
+import { createGuideUI } from './guide-ui.js';
+import { applyPanelGuide, validatePanelGuide, parsePanelGuide, guideLayout } from './panel-guide.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -390,6 +392,7 @@ function renderEditor() {
   const lock = a.locked ? 'disabled' : '';
   let html = `<div class="row"><strong>${esc(id)}</strong><span class="muted">${slot.kind} · rev ${a.rev ?? 0}${slot.required ? ' · required' : ''}${a.placeholder ? ' · placeholder' : ''}</span></div>`;
   if (slot.kind === 'image') {
+    html += guide.cardHtml(id);
     const opts = ['<option value="">(empty: show placeholder panel)</option>', ...Object.keys(state.project.sources).map((k) => `<option value="${esc(k)}" ${k === a.source ? 'selected' : ''}>${esc(sourceLabel(k))}</option>`)].join('');
     html += `<div class="row"><label>Source</label><select id="ed-source" ${lock}>${opts}</select></div>
       <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button>${helpTip('import-artwork')}</div>`;
@@ -622,7 +625,10 @@ function renderPlans() {
     <h4>Generation brief</h4>${p.brief ? `<pre id="plan-brief">${esc(p.brief)}</pre><div class="row"><button id="copy-brief">Copy brief</button></div>` : `<p class="warn">${esc(p.briefError)}</p>`}
     <h4>References</h4><ul>${p.references.map((r) => `<li class="muted">${esc(r.path)} @ ${esc(r.commit.slice(0, 10))}</li>`).join('')}</ul>
     ${art.length ? `<h4>Registered artwork</h4><div class="grid-mini">${art.map((a) => `<button class="card" data-art="${esc(a.path)}"><img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="" width="160"><span>${esc(a.title)}</span></button>`).join('')}</div>` : ''}
-    <div class="row"><button data-new-for-plan="${esc(p.id)}">New sheet for this plan</button></div>`;
+    <h4>Panel guide</h4><p class="muted">${p.guide?.guide ? `This plan has a panel guide, so a new sheet arrives prepared: captions, notes and every panel's prompt. <a href="${esc(new URL(p.guide.path, REPO_ROOT).href)}" target="_blank" rel="noopener">Guide</a>` : p.guide ? `Its panel guide has problems: ${esc(p.guide.errors.slice(0, 2).join(' '))}` : 'No panel guide yet. Copy the guide request into any chat, then paste its reply below.'}</p>
+    <div class="row"><button data-new-for-plan="${esc(p.id)}" class="primary">New sheet for this plan</button><button data-guide-request="${esc(p.id)}">Copy guide request</button></div>
+    <details class="guide-paste"><summary>Paste a panel guide</summary><textarea id="plan-guide-text" placeholder="Paste the chat's whole reply" style="min-height:90px"></textarea>
+      <div class="row"><button data-guide-new="${esc(p.id)}">New sheet from this guide</button></div></details>`;
 }
 
 // The drafts on this device. The shared workspace redraws it when it adds or updates a draft in the background,
@@ -863,7 +869,7 @@ function renderEditPicker() {
   if (sel && want.includes(sel.kind)) { $('edit-picker').innerHTML = ''; return; }
   const items = pageSlots().filter((s) => !s.contentFrom && want.includes(s.kind));
   const label = (s) => { const a = state.project.slots[s.id]; return s.kind === 'image' ? (a?.source ? (a.placeholder ? 'placeholder' : 'artwork') : 'empty') : s.kind === 'swatch' ? (a?.hex ?? 'swatch') : (a?.text ?? s.default ?? '').slice(0, 28); };
-  $('edit-picker').innerHTML = `<p class="muted">${state.tool === 'text' ? 'Tap a label, note or swatch on the sheet, or choose one here.' : 'Tap a picture panel on the sheet, or choose one here.'}</p>
+  $('edit-picker').innerHTML = `${state.tool === 'text' ? '' : guide.overviewHtml()}<p class="muted">${state.tool === 'text' ? 'Tap a label, note or swatch on the sheet, or choose one here.' : 'Tap a picture panel on the sheet, or choose one here.'}</p>
     <div class="pick-list">${items.map((s) => `<button data-pick="${esc(s.id)}">${esc(s.id)}<span class="kind">${esc(label(s))}</span></button>`).join('') || '<p class="muted" style="padding:8px">Nothing of this kind on this page.</p>'}</div>`;
 }
 
@@ -1421,7 +1427,11 @@ function bind() {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
   });
-  $('edit-picker').addEventListener('click', (e) => { const b = e.target.closest('[data-pick]'); if (b) select(b.dataset.pick); });
+  $('edit-picker').addEventListener('click', async (e) => {
+    try { if (await guide.onClick(e)) return; } catch (err) { toast(err.message); return; }
+    const b = e.target.closest('[data-pick]'); if (b) select(b.dataset.pick);
+  });
+  $('edit-picker').addEventListener('change', (e) => guide.onChange(e).catch((err) => toast(err.message)));
   $('backup-all').addEventListener('click', () => backupAll().catch((err) => toast('Backup failed: ' + err.message)));
   $('restore-backup').addEventListener('change', async (e) => {
     const f = e.target.files[0]; if (!f) return;
@@ -1450,6 +1460,7 @@ function bind() {
   $('export-scale').addEventListener('change', runChecks);
 
   $('editor').addEventListener('change', async (e) => {
+    try { if (await guide.onChange(e)) return; } catch (err) { toast(err.message); return; }
     const id = e.target.id;
     const slot = slotById(state.selected);
     if (id.startsWith('rv-')) return;
@@ -1483,6 +1494,7 @@ function bind() {
     e.target.nextElementSibling.textContent = Math.round(Number(e.target.value) * 100) + '%';
   });
   $('editor').addEventListener('click', (e) => {
+    if (e.target.closest('.guide-card')) { guide.onClick(e).catch((err) => toast(err.message)); return; }
     if (e.target.id === 'ed-library') { state.libPick = state.selected; showView('library'); return; }
     if (e.target.id === 'ed-batch-plate') { state.libPick = state.selected; showView('library'); toast('Open a multi-panel plate, then Split into panels and Place in order'); return; }
     if (e.target.id === 'ed-crop') { openCrop(); return; }
@@ -1619,6 +1631,13 @@ function bind() {
       if (t.dataset.plan) { state.plan = t.dataset.plan; renderPlans(); }
       if (t.id === 'copy-brief') { await navigator.clipboard.writeText($('plan-brief').textContent); toast('Brief copied'); }
       if (t.dataset.newForPlan) await newSheetForPlan(t.dataset.newForPlan);
+      if (t.dataset.guideRequest) await guide.request(t.dataset.guideRequest);
+      if (t.dataset.guideNew) {
+        const { guide: g, errors } = parsePanelGuide($('plan-guide-text').value);
+        if (!g || errors.length) throw Error(errors.slice(0, 3).join(' '));
+        if (g.plan !== t.dataset.guideNew) throw Error(`This guide is for ${g.plan}, not ${t.dataset.guideNew}.`);
+        await newSheetForPlan(t.dataset.guideNew, { guide: g, source: 'pasted' });
+      }
     } catch (err) { toast(err.message); }
   });
   window.addEventListener('beforeunload', () => { if (state.saveState === 'Unsaved changes') saveNow(); });
@@ -1651,25 +1670,42 @@ async function newSheetForAssignment(assignmentId) {
   toast(`Blank ${CATALOG[key].title.toLowerCase()} sheet for ${assignmentId}. Link an approved plan before generating art.`);
 }
 
-async function newSheetForPlan(planId) {
+// A new sheet from a plan. With a panel guide (the plan's own, or one pasted) the sheet arrives prepared:
+// layout, captions, notes and every panel's prompt; without one, identity, palette and requirements carry over.
+async function newSheetForPlan(planId, { guide: pasted = null, source = 'repository' } = {}) {
   await loadLibrary();
   const p = state.library.plans.find((x) => x.id === planId);
   if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
   const hold = state.library.production.links[p.assignment]?.hold;
   if (hold) throw Error(`${p.assignment} is on hold (${state.library.production.holds.find((h) => h.id === hold)?.title}). Release the hold first.`);
-  if (planId === 'COL-008-overview-r01') {
-    const prepared = await loadJson('projects/COL-008-overview-r01.json');
-    prepared.id = await freshDraftId(planId);
-    await openProject(prepared, { note: 'Opened the prepared COL-008 sheet' });
-    scheduleSave();
+  const { family } = await familyFor(p);
+  const g = pasted ?? p.guide?.guide ?? null;
+  if (!g) {
+    await newSheet(family);
+    await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
+    toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
     return;
   }
+  const [id, rev] = family.split('@');
+  const ref = { id, revision: Number(rev), options: guideLayout(g) };
+  const { template, layout } = await resolveTemplate(ref, loadJson);
+  const r = validatePanelGuide(g, { template, layout, plan: p, family, artwork: state.library.artwork });
+  if (r.errors.length) throw Error(`The panel guide does not fit: ${r.errors.slice(0, 3).join(' ')}${r.errors.length > 3 ? ` (and ${r.errors.length - 3} more)` : ''}`);
+  const project = newProject(ref, { id: await freshDraftId(p.id), asset: { code: '', title: '', category: CATALOG[family]?.title ?? '' } });
+  await openProject(project, {});
+  await setProject(applyPanelGuide(state.project, state.template, g, { plan: p, register: state.library.register, source, path: pasted ? null : p.guide.path }), { history: false });
+  showTool('artwork');
+  toast(`Prepared from ${p.id} and its panel guide${r.warnings.length ? ` (${r.warnings.length} note${r.warnings.length === 1 ? '' : 's'})` : ''}. The generation order is under Artwork.`);
+}
+
+// The layout family a plan's sheet uses, compiled at its defaults.
+async function familyFor(p) {
   const a = state.library.register?.assignments.find((x) => x.id === p.assignment);
   const key = (a ? layoutForAssignment(a)?.key : null) ?? CATEGORY_LAYOUTS[p.category];
   if (!key) throw Error(`No Studio layout family serves category ${p.category} yet`);
-  await newSheet(key);
-  await setProject(inheritFromPlan(state.project, state.template, p, state.library.register), { history: false });
-  toast(`New sheet from ${p.id}: identity, palette and requirements carried over`);
+  const [id, rev] = key.split('@');
+  const { template, layout } = await resolveTemplate({ id, revision: Number(rev) }, loadJson);
+  return { template, layout, family: key };
 }
 
 const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadLibrary, copyText, newSheetForPlan, newSheetForAssignment,
@@ -1684,6 +1720,16 @@ const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadL
 });
 
 const batchUI = createBatchUI({ $, esc });
+const guide = createGuideUI({ $, esc, toast, copyText, batchUI, REPO_ROOT, loadLibrary, prepareImport, currentPlan, familyFor,
+  state: () => state,
+  rerender: () => { if (state.project) { renderEditPicker(); renderEditor(); } },
+  setProject: (p) => setProject(p),
+  placeAll: (list, note) => {
+    remember();
+    for (const x of list) state.project = updateSlot(state.project, x.slot, slotPatch(x.source, x.rect), `${note}: ${x.note}`);
+    refresh(); scheduleSave();
+  },
+});
 const library = createLibraryView({ $, esc, toast, store, STUDIO, REPO_ROOT,
   library: () => state.library, state: () => state, imageTarget, useArtwork, fillFromCrops,
   openAsset: async (id) => { showView('assets'); await assets.show(); assets.openAsset(id); },

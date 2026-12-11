@@ -49,5 +49,21 @@ export function createBatchUI({ $, esc }) {
     if (t.id === 'bd-retry') await runSteps(current.steps.filter((s) => s.state === 'failed' || s.state === 'skipped'));
   });
 
-  return { run, get running() { return !!current?.running; } };
+  // A confirmation screen before a batch: what goes where, with small previews. Resolves true or false.
+  function confirm(title, rows, { ok = 'Place them', note = '' } = {}) {
+    if (current?.running) return Promise.resolve(false);
+    current = null;
+    $('batch-dialog').hidden = false;
+    $('batch-dialog').innerHTML = `<div class="bd-card" role="document"><header><b>${esc(title)}</b></header>
+      ${note ? `<p class="muted">${esc(note)}</p>` : ''}
+      <ol class="bd-steps">${rows.map((r) => `<li>${r.thumb ? `<img src="${esc(r.thumb)}" alt="" width="44" height="44" style="object-fit:cover;border-radius:4px">` : '<span class="bd-dot" aria-hidden="true"></span>'}<span class="t">${esc(r.label)}${r.detail ? `<span class="muted">${esc(r.detail)}</span>` : ''}</span></li>`).join('')}</ol>
+      <footer><button id="bd-cancel">Cancel</button><button id="bd-ok" class="primary">${esc(ok)}</button></footer></div>`;
+    return new Promise((resolve) => {
+      const done = (v) => { $('batch-dialog').hidden = true; $('batch-dialog').removeEventListener('click', on); resolve(v); };
+      const on = (e) => { const t = e.target.closest('button'); if (t?.id === 'bd-ok') done(true); else if (t?.id === 'bd-cancel') done(false); };
+      $('batch-dialog').addEventListener('click', on);
+    });
+  }
+
+  return { run, confirm, get running() { return !!current?.running; } };
 }

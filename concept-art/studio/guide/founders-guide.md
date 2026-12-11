@@ -1,6 +1,6 @@
 # The Founder’s Guide
 
-Where Stars Hatch · Concept Art Studio · Third edition (G5), December 11, 2026
+Where Stars Hatch · Concept Art Studio · Fourth edition (Studio Bridge), December 11, 2026
 
 [Open the private Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
 
@@ -133,16 +133,17 @@ A plan describes what the art needs to show. The Studio prepares the assignment;
 
 *Start something new*
 
-For actual production, begin with the approved plan. A blank practice sheet is useful for exploring, but has no plan approval.
+For actual production, begin with the approved plan. A plan with a panel guide arrives as a prepared sheet that knows what every panel needs and writes every prompt. A blank practice sheet is useful for exploring, but has no plan approval.
 
-1. **Open the approved plan.** Plans → code and revision. Confirm the dated status and required panels.
-2. **Make your project.** Tap New sheet for this plan. The Studio selects the layout and inherits the plan information, including proposed colors and requirements.
-3. **Choose a generation brief.** For one picture, select its panel → Artwork → Review → Copy generation brief. For a section, Handoff → Briefs for groups of panels → section name.
-4. **Generate artwork.** Paste the brief into your ChatGPT image-generation chat with the actual approved reference images, or use the fuller package from [Make a generation package](#make-a-generation-package). Generate only when authorized. Save the resulting files and their source details.
+1. **Open the approved plan.** Plans → code and revision. Confirm the dated status and read the Panel guide line.
+2. **Get a panel guide if it has none.** Tap **Copy guide request**, paste it into any chat, and copy the chat's whole reply. Back in the plan, open **Paste a panel guide**, paste, and tap **New sheet from this guide**. If the Studio lists problems, paste them back into the chat and try again.
+3. **Make your project.** Tap **New sheet for this plan**. With a guide, the Studio sets the layout, captions, notes and colours, and opens Artwork with the pictures in order. Without one, it carries over the plan's information and requirements as before.
+4. **Make the pictures in order.** Choose your **Generator**, then tap **Copy all prompts in order** to keep the whole list, or tap a panel and **Copy prompt** for one picture. Use one chat for the whole sheet, and attach the reference images each prompt names. Some prompts make two or more panels in one picture; the Studio splits them.
+5. **Bring them back.** Tap **Add artwork here** on the panel, or **Import in order** with several pictures chosen in the order you made them. Check where each one goes on the confirmation screen, then place them.
 
-**Keep in mind:** For all missing pictures, Handoff → Every panel still without art. Copying instructions does not generate images. Do not use a brief marked NOT FOR GENERATION YET.
+**Keep in mind:** Copying prompts does not generate images. Do not use a prompt marked NOT FOR GENERATION YET. Placed pictures are drafts until you review them; locked and approved panels keep their art. Undo takes back a whole import.
 
-**Done when:** You have an open project and the correct brief for your next illustration or group.
+**Done when:** Every picture in the order shows placed, and the status reads Review ready.
 
 ### See it in the Studio
 

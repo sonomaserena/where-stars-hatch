@@ -114,14 +114,14 @@ async function main() {
     const lib = loadLibrary();
     const s = subjectFor(lib, target);
     if (s.hold) throw new Refusal([`${s.assignment} is on hold (${s.hold.title}).`]);
-    const { template, project } = await startingSheet(lib, s);
+    const { template, project, guide } = await startingSheet(lib, s);
     let intake = null;
     if (args.intake) {
       const i = openIntake(resolve(args.intake));
       const where = args.out ? relative(dirname(resolve(args.out)), resolve(args.intake)) : args.intake;
       intake = { location: where.split('\\').join('/'), items: i.inv.items };
     }
-    const { job, ambiguous } = scaffoldJob({ subject: s, template, project, intake });
+    const { job, ambiguous } = scaffoldJob({ subject: s, template, project, intake, guide });
     const text = JSON.stringify(job, null, 2) + '\n';
     if (args.out) { write(resolve(args.out), text); say(`Wrote ${rel(resolve(args.out))}: ${Object.keys(job.panels).length} panels, ${job.artwork.length} artwork files, ${Object.values(job.panels).filter((p) => p.art).length} mapped by file name.`); }
     else process.stdout.write(text);

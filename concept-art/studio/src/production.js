@@ -88,18 +88,22 @@ export function reviewOf(project, slotId) {
 // Every image panel with its production status: missing, empty (optional), placeholder, draft, approved,
 // needs-changes or hidden. An approval made before the panel's art last changed counts as draft again.
 export function panels(template, project, sourceStatus = {}) {
+  const guide = project.production?.guide?.panels ?? {};
   return template.slots.filter((s) => s.kind === 'image' && !s.contentFrom).map((slot) => {
     const a = project.slots[slot.id];
     const src = a?.source ? project.sources[a.source] : null;
+    // A panel guide (D-044) records what the plan requires, which can be more than the family's defaults.
+    const g = guide[slot.id];
+    const required = typeof g?.required === 'boolean' ? g.required || !!slot.required : !!slot.required;
     let status;
     if (a?.visible === false) status = 'hidden';
-    else if (!a?.source || !a.crop) status = slot.required ? 'missing' : 'empty';
+    else if (!a?.source || !a.crop) status = g?.mode === 'drawn' ? 'drawn' : required ? 'missing' : 'empty';
     else if (!src || src.status === 'placeholder' || a.placeholder) status = 'placeholder';
     else {
       const r = reviewOf(project, slot.id);
       status = r && !r.stale ? r.status : 'draft';
     }
-    return { id: slot.id, page: slot.page ?? null, section: slot.section ?? null, role: slot.role ?? 'art', required: !!slot.required,
+    return { id: slot.id, page: slot.page ?? null, section: slot.section ?? null, role: slot.role ?? 'art', required,
       label: labelOf(template, project, slot), box: slot.box, status, review: reviewOf(project, slot.id),
       source: src ? { id: a.source, path: src.path ?? null, name: src.name ?? null, sha256: src.sha256, revision: src.revision ?? null, status: src.status,
         check: sourceStatus[a.source] ?? null } : null,
@@ -256,7 +260,7 @@ export function readinessReview(template, project, { register = null, currentPla
   const hard = new Set(['identity', 'plan', 'art-missing', 'placeholder', 'source']);
   const state = !blockers.length ? 'ready-for-handoff' : blockers.some((b) => hard.has(b.code)) ? 'incomplete' : 'in-review';
   return { state, at: today(), disclaimer: DISCLAIMER, counts: { missing: count('missing'), placeholder: count('placeholder'), draft: count('draft'),
-    approved: count('approved'), needsChanges: count('needs-changes'), empty: count('empty'), hidden: count('hidden'), requirements: reqs.length,
+    approved: count('approved'), needsChanges: count('needs-changes'), empty: count('empty'), hidden: count('hidden'), drawn: count('drawn'), requirements: reqs.length,
     proposed, verified: reqs.filter((r) => r.basis === 'verified').length }, blockers, warnings };
 }
 
@@ -375,7 +379,7 @@ export function implementationPlan(template, project, { register = null, files =
 
 // The style line follows the sheet's destination (M4d): a screen or a material sample is not briefed like a mesh
 // reference. The 3D wording is unchanged from M3.
-const BRIEF_STYLE = {
+export const BRIEF_STYLE = {
   '3d': 'Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.',
   '2d': 'Celestial Folkcraft, flat and layered. Draw shapes so they separate cleanly into layers on a transparent or parchment-neutral ground. Leave interface text, numbers and labels out: the interface sets them live. Keep icons and controls as separate elements, nothing cropped.',
   scene: 'Celestial Folkcraft. One fixed camera and composition across panels, quiet local light, the light, sky or effect shown as it reads in play rather than as a set piece. No text or labels inside the image.',
