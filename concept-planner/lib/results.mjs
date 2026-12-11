@@ -5,47 +5,14 @@
 // files for "drafted" results that pass every check, records blockers for "blocked" ones, and refuses the rest.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { abs, exists, sha256 } from './evidence.mjs';
-import { checkAssignment, transition } from './batch.mjs';
+import { abs, exists, sha256, git, SHARED_SOURCES } from './evidence.mjs';
+import { checkAssignment, transition, listBatches, checkSelection, createBatch, Refusal } from './batch.mjs';
+import { inputsFor } from './context.mjs';
 import { readFileSync } from 'node:fs';
 
-export const RESULTS_FORMAT = 'wsh-concept-planner-results';
-export const RESULTS_VERSION = 1;
-export const RESULTS_MAX = 2 * 1024 * 1024;
-const TOP = ['format', 'version', 'batch', 'sourceCommit', 'author', 'results'];
-const ITEM = ['assignment', 'outcome', 'plan', 'brief', 'guide', 'blockers', 'notes'];
-const kind = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
-
-export function checkResultsShape(r) {
-  const errors = [];
-  if (kind(r) !== 'object') return ['The results file is not a JSON object.'];
-  for (const k of Object.keys(r)) if (!TOP.includes(k)) errors.push(`Unknown field "${k}". Allowed: ${TOP.join(', ')}.`);
-  if (r.format !== RESULTS_FORMAT) errors.push(`format must be "${RESULTS_FORMAT}".`);
-  if (r.version !== RESULTS_VERSION) errors.push(`version must be ${RESULTS_VERSION}.`);
-  if (!/^PB-\d{8}-\d{2}$/.test(r.batch ?? '')) errors.push('batch must name the batch id (PB-YYYYMMDD-NN).');
-  if (!/^[0-9a-f]{40}$/.test(r.sourceCommit ?? '')) errors.push('sourceCommit must be the batch\'s 40-character source commit.');
-  if (typeof r.author !== 'string' || !r.author.trim()) errors.push('author says who wrote the results.');
-  if (kind(r.results) !== 'array' || !r.results.length) { errors.push('results is a non-empty list.'); return errors; }
-  r.results.forEach((x, i) => {
-    const at = `results[${i}]`;
-    if (kind(x) !== 'object') { errors.push(`${at} is not an object.`); return; }
-    for (const k of Object.keys(x)) if (!ITEM.includes(k)) errors.push(`${at}: unknown field "${k}". Allowed: ${ITEM.join(', ')}.`);
-    if (typeof x.assignment !== 'string') errors.push(`${at}.assignment names a batch assignment.`);
-    if (!['drafted', 'blocked'].includes(x.outcome)) errors.push(`${at}.outcome is "drafted" or "blocked".`);
-    if (x.plan !== undefined && typeof x.plan !== 'string') errors.push(`${at}.plan is the plan Markdown as one string.`);
-    for (const k of ['brief', 'guide']) if (x[k] !== undefined && kind(x[k]) !== 'object') errors.push(`${at}.${k} is a JSON object.`);
-    if (x.blockers !== undefined && (kind(x.blockers) !== 'array' || x.blockers.some((b) => typeof b !== 'string'))) errors.push(`${at}.blockers is a list of strings.`);
-    if (x.notes !== undefined && typeof x.notes !== 'string') errors.push(`${at}.notes is a string.`);
-    if (x.outcome === 'blocked' && (x.plan || x.brief || x.guide)) errors.push(`${at}: a blocked result carries no files.`);
-    if (x.outcome === 'blocked' && !x.blockers?.length) errors.push(`${at}: a blocked result says what blocks it.`);
-  });
-  const ids = r.results.map((x) => x.assignment);
-  for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) errors.push(`${id} appears more than once.`);
-  return errors;
-}
-
-// The exact bytes the planner writes for each deliverable (Markdown as given; JSON pretty-printed, newline-ended).
-export const serialize = { plan: (t) => (t.endsWith('\n') ? t : t + '\n'), brief: (o) => JSON.stringify(o, null, 2) + '\n', guide: (o) => JSON.stringify(o, null, 2) + '\n' };
+// The format, its shape check and the exact bytes written are shared with the Studio.
+import { RESULTS_FORMAT, RESULTS_VERSION, RESULTS_MAX, checkResultsShape, serialize } from '../../concept-art/studio/src/planner-core.js';
+export { RESULTS_FORMAT, RESULTS_VERSION, RESULTS_MAX, checkResultsShape, serialize };
 
 export async function importResults(b, r, { ev, now, dryRun = false }) {
   const shape = checkResultsShape(r);
@@ -82,4 +49,45 @@ export async function importResults(b, r, { ev, now, dryRun = false }) {
     outcomes.push({ id: a.id, result: dryRun ? 'would write' : 'written', paths: a.deliverables.map((k) => a.paths[k]), warnings: check.warnings });
   }
   return { refused: [], outcomes };
+}
+
+// ---------- adopting a Studio request ----------
+// The Studio's Batch planning workspace builds a portable request from the deployed evidence, pinned to the
+// deployed commit, before any batch exists. Results for it name the request (SR-…), not a batch. Adopting them
+// creates the batch the command line would have prepared, but only when nothing those assignments depend on has
+// changed since the request's commit: the shared sources, each assignment's own files and its plan folder entries.
+// Then the results are imported exactly as for any batch. Nothing here can approve, generate or overwrite.
+export function changedSince(commit, rows, ids, ev) {
+  if (git('cat-file', '-e', `${commit}^{commit}`) === null) return { missing: true, paths: [] };
+  if (git('merge-base', '--is-ancestor', commit, 'HEAD') === null) return { missing: false, notAncestor: true, paths: [] };
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const paths = new Set(SHARED_SOURCES);
+  for (const id of ids) {
+    const r = byId.get(id);
+    if (!r) continue;
+    for (const k of Object.keys(inputsFor(r, ev))) if (!/^(register|coverage|plans):/.test(k)) paths.add(k.split('#')[0]);
+    paths.add(`:(glob)concept-art/engine/plans/${id}-r*`);
+  }
+  const out = git('diff', '--name-only', commit, 'HEAD', '--', ...paths);
+  if (out === null) return { missing: false, failed: true, paths: [] };
+  return { missing: false, paths: out.split('\n').filter(Boolean) };
+}
+
+export async function adoptResults(r, { ev, rows, now, dryRun = false }) {
+  const shape = checkResultsShape(r);
+  if (shape.length) return { refused: shape, outcomes: [] };
+  if (!/^SR-/.test(r.batch)) return { refused: [`${r.batch} is a planner batch; import it with: import ${r.batch} results.json`], outcomes: [] };
+  const ids = r.results.map((x) => x.assignment);
+  const since = changedSince(r.sourceCommit, rows, ids, ev);
+  if (since.missing) return { refused: [`Commit ${r.sourceCommit.slice(0, 12)} is not in this repository; fetch main and try again.`], outcomes: [] };
+  if (since.failed) return { refused: ['git could not compare the request commit with HEAD; nothing was adopted.'], outcomes: [] };
+  if (since.notAncestor) return { refused: [`Commit ${r.sourceCommit.slice(0, 12)} is not an ancestor of HEAD; the request was not built from this repository's main.`], outcomes: [] };
+  if (since.paths.length) return { refused: [`These inputs changed since the Studio request's commit ${r.sourceCommit.slice(0, 12)}, so the drafts may rest on old evidence: ${since.paths.join(', ')}. Prepare the batch again (Studio or prepare) and redo the affected drafts.`], outcomes: [] };
+  const batches = listBatches();
+  try { checkSelection(rows, ids, batches); } catch (e) { if (e instanceof Refusal) return { refused: e.reasons, outcomes: [] }; throw e; }
+  const b = createBatch({ rows, ids, ev, actor: r.author, now, purpose: `Adopted from Studio request ${r.batch}.` });
+  b.source.authoredAt = r.sourceCommit;
+  b.source.request = r.batch;
+  const out = await importResults(b, { ...r, batch: b.id, sourceCommit: b.source.commit }, { ev, now, dryRun });
+  return { ...out, batch: b };
 }

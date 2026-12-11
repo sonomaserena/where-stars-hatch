@@ -5,6 +5,7 @@ import { renderSheet, placeImage, panelPlaceholder } from './compose.js';
 import { FONT_FILES, fontFaceCss } from './fonts.js';
 import { CATALOG, CATEGORY_LAYOUTS, PURPOSE_LAYOUTS, layoutEntries, layoutForAssignment, resolveTemplate } from './catalog.js';
 import { createAssetsView, categoryName } from './assets-view.js';
+import { createPlannerView } from './planner-view.js';
 import { layoutControls } from './layout.js';
 import { fillPlaceholders, clearPlaceholders } from './placeholders.js';
 import { validateTemplate, validateProject, updateSlot, addSource, serializeProject, parseProject, sha256Hex, rasterReport, provenance,
@@ -696,7 +697,7 @@ function showView(v) {
   if (v !== 'sheet') closeTool();
   if (v === 'projects') saved.then(() => { renderHome(); workspace.flush().then(() => workspace.pull()); });
   if (v === 'library') loadLibrary().then(() => library.show()).catch((e) => toast(e.message));
-  if (v === 'plans') loadLibrary().then(renderPlans).catch((e) => toast(e.message));
+  if (v === 'plans') setPlansMode(state.plansMode ?? 'saved').catch((e) => toast(e.message));
   if (v === 'assets') assets.show().catch((e) => toast(e.message));
 }
 
@@ -972,12 +973,12 @@ function deliver(name, blob, where = 'ready') {
   toast(`${name} is ready: tap Save or share`);
 }
 function renderReady() {
-  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready']) {
+  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready', 'plans-ready']) {
     $(where).innerHTML = state.outbox.map((r, i) => r.where === where ? `<div class="row"><span>${esc(r.name)} · ${(r.file.size / 1e6).toFixed(2)} MB</span><button class="primary" data-share="${i}">Save or share</button><button data-unready="${i}">✕</button></div>` : '').join('');
   }
 }
 function bindReady() {
-  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready']) $(where).addEventListener('click', async (e) => {
+  for (const where of ['ready', 'home-ready', 'assets-ready', 'gen-ready', 'plans-ready']) $(where).addEventListener('click', async (e) => {
     const i = e.target.closest('[data-share],[data-unready]');
     if (!i) return;
     const k = Number(i.dataset.share ?? i.dataset.unready);
@@ -1623,7 +1624,7 @@ function bind() {
   $('view-projects').addEventListener('click', async (e) => {
     const t = e.target;
     try {
-      if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; showView('plans'); return; }
+      if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; state.plansMode = 'saved'; showView('plans'); return; }
       if (t.id === 'home-batch-run') return await packageDrafts([...document.querySelectorAll('[data-batch-draft]:checked')].map((x) => x.dataset.batchDraft));
       if (t.dataset.new) await newSheet(t.dataset.new);
       if (t.dataset.draft) { const d = await store.getDraft(t.dataset.draft); await openProject(d.project, { note: 'Opened local draft' }); }
@@ -1731,9 +1732,25 @@ const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadL
   newSheet: async (key) => { await newSheet(key); },
   openDraft: async (id) => { const d = await store.getDraft(id); await openProject(d.project, { note: 'Opened local draft' }); },
   openRepoProject: async (path) => openProject(await loadJson(path), { note: 'Opened repository project' }),
-  openPlan: (id) => { state.plan = id; showView('plans'); },
+  openPlan: (id) => { state.plan = id; state.plansMode = 'saved'; showView('plans'); },
   openArtwork: (path) => { showView('library'); loadLibrary().then(() => library.openArtwork(path)); },
 });
+
+// Plans has two modes: the saved plans (read-only, as before) and Batch planning (the planner workspace).
+const planner = createPlannerView({ $, esc, toast, copyText, textViewer, STUDIO, loadJson,
+  deliver: (name, blob) => deliver(name, blob, 'plans-ready'),
+  newSheetForPlan: async (id) => { await loadLibrary(); await newSheetForPlan(id); },
+});
+function setPlansMode(mode) {
+  state.plansMode = mode;
+  const batch = mode === 'batch';
+  for (const b of document.querySelectorAll('[data-plans-mode]')) { b.classList.toggle('sel', b.dataset.plansMode === mode); b.setAttribute('aria-pressed', String(b.dataset.plansMode === mode)); }
+  $('plan-list').hidden = batch; $('planner-root').hidden = !batch;
+  $('view-plans').classList.toggle('batch', batch);
+  if (batch) $('plan-detail').classList.remove('open');
+  return batch ? planner.show() : loadLibrary().then(renderPlans);
+}
+document.querySelector('.plans-mode').addEventListener('click', (e) => { const b = e.target.closest('[data-plans-mode]'); if (b) setPlansMode(b.dataset.plansMode).catch((err) => toast(err.message)); });
 
 const batchUI = createBatchUI({ $, esc });
 const guide = createGuideUI({ $, esc, toast, copyText, textViewer, batchUI, REPO_ROOT, loadLibrary, prepareImport, currentPlan, familyFor,

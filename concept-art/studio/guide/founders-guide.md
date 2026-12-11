@@ -118,7 +118,7 @@ A plan describes what the art needs to show. The Studio prepares the assignment;
 3. **Review the plan.** Read the saved revision the agent presents. Ask for corrections or explicitly approve that exact revision in the planning chat. Have the agent record your decision.
 4. **Return to the Studio.** After the updated records are included in a Studio build, open Plans and find that code and revision. If an approved plan already exists, start there instead.
 
-**Keep in mind:** Start concept plan does not save a canonical plan. NOT FOR GENERATION YET means stop; wait for an approved plan and authorization to generate.
+**Keep in mind:** Start concept plan does not save a canonical plan. NOT FOR GENERATION YET means stop; wait for an approved plan and authorization to generate. To plan several sheets at once, open Plans → **Batch planning**. **Select** picks three to five eligible assignments, **Request** copies one request for all of them, **Results** checks what a chat sends back, and **Review** turns your Approve, Correct or Exclude choices into one message. Nothing there writes a plan or records an approval: an agent imports the results and saves the plans.
 
 **Done when:** You can see the approved plan revision in Plans.
 

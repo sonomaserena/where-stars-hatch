@@ -9,18 +9,8 @@
 import { indexes, stateOf, STAGE } from '../../concept-art/studio/src/register.js';
 import { layoutForAssignment } from '../../concept-art/studio/src/catalog.js';
 
-export const DISPOSITIONS = {
-  'active-writer': { label: 'Active writer or hold', who: 'nobody here', planner: false },
-  deferred: { label: 'Deferred conditional or optional', who: 'founder', planner: false },
-  'preserve-accepted': { label: 'Preserve accepted scope', who: 'nobody', planner: false },
-  'artwork-correction': { label: 'Artwork correction', who: 'founder', planner: false },
-  'resume-plan': { label: 'Resume existing plan', who: 'founder', planner: false },
-  'add-guide': { label: 'Add missing guide', who: 'agent', planner: true },
-  'verify-reference': { label: 'Verify or await reference', who: 'founder', planner: false },
-  'await-dependency': { label: 'Await dependency', who: 'nobody yet', planner: false },
-  'new-plan': { label: 'New plan eligible', who: 'agent', planner: true },
-};
-export const ORDER = Object.keys(DISPOSITIONS);
+import { DISPOSITIONS, ORDER, recommend } from '../../concept-art/studio/src/planner-core.js';
+export { DISPOSITIONS, ORDER, recommend };
 const APPROVED = /^(approved|plan-approved)$/;
 // Audit reference findings that mean "check custody or identity before relying on it".
 const REFERENCE_UNVERIFIED = new Set(['external-individual-sheet-unverified', 'external-material-sheets-unverified',
@@ -167,19 +157,4 @@ export function summarize(ev, rows) {
     sources: { audit: ev.audit.meta, active: ev.active.map((e) => ({ id: e.id, codes: e.codes, verified: e.verified, source: e.source.path })),
       studioValidation: ev.production.validation?.counts ?? null },
   };
-}
-
-// A recommended batch: eligible assignments in priority order (the D-045 backlog batch, then register order), so
-// assignments that share a backlog batch and its context travel together. diverse takes at most one assignment per
-// category, for pilots that must exercise several kinds of sheet. Returns the picks and the next alternatives.
-export function recommend(rows, { size = 5, diverse = false, exclude = [] } = {}) {
-  const pool = rows.filter((r) => r.eligible && !exclude.includes(r.id))
-    .sort((a, b) => (a.priority.batch ?? 99) - (b.priority.batch ?? 99) || a.priority.order - b.priority.order);
-  const picks = [], cats = new Set();
-  for (const r of pool) {
-    if (picks.length >= size) break;
-    if (diverse && cats.has(r.category)) continue;
-    picks.push(r); cats.add(r.category);
-  }
-  return { picks, alternatives: pool.filter((r) => !picks.includes(r)).slice(0, 8), eligible: pool.length };
 }

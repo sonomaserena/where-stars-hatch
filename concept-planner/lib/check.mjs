@@ -15,29 +15,9 @@ import { sha256, git } from './evidence.mjs';
 const HEX40 = /^[0-9a-f]{40}$/;
 const SPEC_FIELDS = ['identity', 'materials', 'scale', 'states', 'clearances', 'variation', 'sourceStatus'];
 
-// The header lines and sections every newly authored plan carries. Also rendered into the request.
-export const PLAN_CONTRACT = {
-  lines: [
-    ['Status', 'exactly "- Status: `awaiting-approval` (YYYY-MM-DD). …" — a new plan never claims approval'],
-    ['Assignment', 'the register assignment id, approach, requirement, category and Studio family'],
-    ['Intended output', 'the output filename and proposed destination'],
-    ['Previous revision', 'the earlier revision, or "none" with how that was checked'],
-    ['Structured brief', 'a link to CODE-purpose-rNN.json'],
-    ['Panel guide', 'a link to CODE-purpose-rNN.guide.json'],
-    ['Source revision', 'the 40-character commit the sources were read at, in backticks'],
-  ],
-  sections: [
-    ['Production specification', 'sources and reference custody (what was and was not inspected), identity, the exact Studio arrangement panel by panel, scale, palette and materials, states, negative space and articulation (or a reasoned not-applicable), permitted variation, review criteria'],
-    ['Proposed creative choices', 'every design decision this plan proposes rather than inherits, one line each, so the founder can approve or change them by name'],
-    ['Open items', 'unresolved questions and missing references, each marked blocking or not; "None." when there are none'],
-    ['Image-generation brief', 'a standalone visual prompt that needs no repository access'],
-    ['Handoff', 'saved paths, approval boundary and the exact next action; never an invented commit'],
-  ],
-  forbidden: [
-    [/^## Generation and review record/m, 'a new plan cannot carry a generation and review record'],
-    [/Founder artistic verdict/i, 'a new plan cannot record an artistic verdict'],
-  ],
-};
+// The header lines and sections every newly authored plan carries (shared with the Studio).
+import { PLAN_CONTRACT } from '../../concept-art/studio/src/planner-core.js';
+export { PLAN_CONTRACT };
 
 const headerLine = (md, name) => new RegExp(`^- ${name}:\\s*(.+)$`, 'm').exec(md)?.[1] ?? null;
 const hasHeading = (md, name) => new RegExp(`^#{2,4} .*${name.replace(/[-]/g, '[- ]')}`, 'im').test(md);

@@ -57,7 +57,9 @@ jobs:
           # The library index carries derived digests of the Master Asset Register and the Foundry record template;
           # if either changed without a Studio rebuild, rebuild the index for this deploy rather than fail.
           if ! node tools/build-library.mjs --check; then echo "::notice::library/index.json was stale; rebuilt for this deploy"; node tools/build-library.mjs; fi
-          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs test/production.test.mjs test/register.test.mjs test/families.test.mjs test/batch.test.mjs test/generation.test.mjs test/sunburst.test.mjs test/g5.test.mjs test/guide.test.mjs
+          # Batch planning reads the planner's snapshot of the same evidence; rebuild it the same way rather than fail.
+          if ! node ../../concept-planner/cli.mjs snapshot --check; then echo "::notice::the planner snapshot was stale; rebuilt for this deploy"; node ../../concept-planner/cli.mjs snapshot; fi
+          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs test/production.test.mjs test/register.test.mjs test/families.test.mjs test/batch.test.mjs test/generation.test.mjs test/sunburst.test.mjs test/g5.test.mjs test/guide.test.mjs test/planner.test.mjs
           node tools/build-site.mjs
 
       - name: Deploy
@@ -69,7 +71,7 @@ jobs:
       - name: Check that a visitor without sign-in gets nothing
         if: steps.guard.outputs.go == 'true'
         run: |
-          for path in / /concept-art/studio/ /concept-art/studio/src/app.js /concept-art/studio/library/index.json /concept-art/studio/guide/downloads/founders-guide.pdf /concept-art/studio/api/sunburst/status; do
+          for path in / /concept-art/studio/ /concept-art/studio/src/app.js /concept-art/studio/library/index.json /concept-art/studio/library/planner.json /concept-art/studio/guide/downloads/founders-guide.pdf /concept-art/studio/api/sunburst/status; do
             code=$(curl -s -o body.txt -w '%{http_code}' "$STUDIO_URL$path")
             echo "$path without sign-in: $code"
             if [ "$code" = "200" ] || grep -q "Concept Art Studio page" body.txt; then echo "::error::$path answered $code without sign-in."; exit 1; fi

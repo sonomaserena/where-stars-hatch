@@ -9,7 +9,8 @@ import { loadEvidence, git, REPO } from './lib/evidence.mjs';
 import { reconcile, recommend, DISPOSITIONS, ORDER } from './lib/reconcile.mjs';
 import { assignmentContext, sharedContext } from './lib/context.mjs';
 import { listBatches, loadBatch, saveBatch, checkSelection, createBatch, validateBatch, refreshBatch, transition, Refusal, MAX_BATCH } from './lib/batch.mjs';
-import { importResults, RESULTS_MAX } from './lib/results.mjs';
+import { importResults, adoptResults, RESULTS_MAX } from './lib/results.mjs';
+import { snapshot, OVERVIEW_PATH, CONTEXT_PATH } from './lib/snapshot.mjs';
 import { renderRequest, renderPacket, renderReconciliation } from './lib/render.mjs';
 
 const USAGE = `Usage: node concept-planner/cli.mjs <command> [options]
@@ -23,6 +24,9 @@ const USAGE = `Usage: node concept-planner/cli.mjs <command> [options]
       duplicate or already-held assignments and never overwrites an existing plan file.
   import BATCH RESULTS.json [--dry-run]
       Check portable results as data and write only the batch's own deliverables that pass every check.
+  import --adopt RESULTS.json [--dry-run]
+      Results for a request made in the Studio (SR-…): create the batch, if nothing those assignments depend on
+      changed since the request's commit, then import exactly as above.
   validate BATCH [--remote [REF]] [--fetch]
       Check the deliverables on disk; detect stale inputs and concurrent writers; mark saved (in HEAD) and
       on-main (byte for byte on REF, default origin/main). --fetch fetches origin main first.
@@ -30,7 +34,10 @@ const USAGE = `Usage: node concept-planner/cli.mjs <command> [options]
   resume [BATCH]       What is done, what remains and the next command (all open batches without BATCH).
   packet BATCH         Write runs/<batch>/review-packet.md for the founder's consolidated decision.
   withdraw BATCH ID --reason TEXT
-      Release an assignment from a batch (founder exclusion or an abandoned draft). Files stay where they are.`;
+      Release an assignment from a batch (founder exclusion or an abandoned draft). Files stay where they are.
+  snapshot [--check]
+      Write the Studio's planner snapshot (concept-art/studio/library/planner.json and planner-context.json);
+      --check writes nothing and fails if either is out of date.`;
 
 function parse(argv) {
   const pos = [], opt = {};
@@ -38,7 +45,7 @@ function parse(argv) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const k = a.slice(2), v = argv[i + 1];
-      if (['json', 'diverse', 'dry-run', 'fetch'].includes(k)) opt[k] = true;
+      if (['json', 'diverse', 'dry-run', 'fetch', 'check'].includes(k)) opt[k] = true;
       else if (k === 'remote') { if (v && !v.startsWith('--') && !/^PB-/.test(v)) { opt.remote = v; i++; } else opt.remote = 'origin/main'; }
       else { opt[k] = v; i++; }
     } else pos.push(a);
@@ -52,7 +59,7 @@ const say = (s = '') => process.stdout.write(s + '\n');
 async function main() {
   const { cmd, pos, opt } = parse(process.argv.slice(2));
   if (!cmd || cmd === 'help' || opt.help) { say(USAGE); return 0; }
-  if (!['reconcile', 'recommend', 'prepare', 'import', 'validate', 'refresh', 'resume', 'packet', 'withdraw'].includes(cmd)) { process.stderr.write(`Unknown command ${cmd}.\n${USAGE}\n`); return 1; }
+  if (!['reconcile', 'recommend', 'prepare', 'import', 'validate', 'refresh', 'resume', 'packet', 'withdraw', 'snapshot'].includes(cmd)) { process.stderr.write(`Unknown command ${cmd}.\n${USAGE}\n`); return 1; }
 
   if (cmd === 'resume' && !pos[0]) {
     const open = listBatches().filter((b) => b.assignments.some((a) => !['approved', 'blocked', 'withdrawn'].includes(a.state)));
@@ -122,20 +129,51 @@ async function main() {
     return 0;
   }
 
-  const b = loadBatch(pos[0]);
+  if (cmd === 'snapshot') {
+    const { stale, bytes } = await snapshot(ev, rec, { check: !!opt.check });
+    if (opt.check) {
+      if (stale.length) { process.stderr.write(`Out of date: ${stale.join(', ')}. Run: node concept-planner/cli.mjs snapshot\n`); return 1; }
+      say('Planner snapshot is current.'); return 0;
+    }
+    say(`wrote ${OVERVIEW_PATH} (${bytes[OVERVIEW_PATH]} bytes), ${CONTEXT_PATH} (${bytes[CONTEXT_PATH]} bytes)${stale.length ? '' : ', unchanged'}`);
+    return 0;
+  }
 
-  if (cmd === 'import') {
-    if (!pos[1]) throw new Refusal(['Name the results file.']);
-    const text = readFileSync(resolve(pos[1]));
+  const readResults = (file) => {
+    if (!file) throw new Refusal(['Name the results file.']);
+    const text = readFileSync(resolve(file));
     if (text.length > RESULTS_MAX) throw new Refusal([`The results file is larger than ${RESULTS_MAX} bytes.`]);
-    let r; try { r = JSON.parse(text.toString('utf8')); } catch (e) { throw new Refusal([`Not readable JSON: ${e.message}`]); }
-    const out = await importResults(b, r, { ev, now: now(), dryRun: !!opt['dry-run'] });
+    try { return JSON.parse(text.toString('utf8')); } catch (e) { throw new Refusal([`Not readable JSON: ${e.message}`]); }
+  };
+  const report = (outcomes) => { for (const o of outcomes) say(`${o.id}: ${o.result}${o.paths ? ' → ' + o.paths.join(', ') : ''}${o.reasons?.length ? '\n    ' + o.reasons.join('\n    ') : ''}`); };
+
+  if (cmd === 'import' && opt.adopt) {
+    const r = readResults(opt.adopt);
+    const out = await adoptResults(r, { ev, rows: rec.rows, now: now(), dryRun: !!opt['dry-run'] });
     if (out.refused.length) throw new Refusal(out.refused);
-    for (const o of out.outcomes) say(`${o.id}: ${o.result}${o.paths ? ' → ' + o.paths.join(', ') : ''}${o.reasons?.length ? '\n    ' + o.reasons.join('\n    ') : ''}`);
-    if (!opt['dry-run']) saveBatch(b);
+    report(out.outcomes);
+    const kept = out.outcomes.some((o) => ['written', 'blocked'].includes(o.result));
+    if (!opt['dry-run'] && kept) {
+      const byId = new Map(rec.rows.map((x) => [x.id, x]));
+      const contexts = [];
+      for (const a of out.batch.assignments) contexts.push(await assignmentContext(byId.get(a.id), ev));
+      const shared = sharedContext(ev.commit);
+      saveBatch(out.batch, { 'context.json': JSON.stringify({ shared, assignments: contexts }, null, 1) + '\n', 'request.md': renderRequest(out.batch, shared, contexts) });
+      say(`Adopted ${r.batch} as ${out.batch.id}. Next: node concept-planner/cli.mjs validate ${out.batch.id}`);
+    } else if (!kept) say('Nothing passed, so no batch was created.');
     return out.outcomes.some((o) => o.result === 'refused') ? 1 : 0;
   }
 
+  const b = loadBatch(pos[0]);
+
+  if (cmd === 'import') {
+    const r = readResults(pos[1]);
+    const out = await importResults(b, r, { ev, now: now(), dryRun: !!opt['dry-run'] });
+    if (out.refused.length) throw new Refusal(out.refused);
+    report(out.outcomes);
+    if (!opt['dry-run']) saveBatch(b);
+    return out.outcomes.some((o) => o.result === 'refused') ? 1 : 0;
+  }
   if (cmd === 'validate') {
     const report = await validateBatch(b, { ev, rows: rec.rows, now: now(), remote: opt.remote ?? null, libPlans: ev.lib.plans });
     saveBatch(b);

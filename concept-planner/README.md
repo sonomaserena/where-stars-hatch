@@ -23,8 +23,9 @@ It lives outside `concept-art/` so that working on the planner never triggers th
 | Guide check | `src/panel-guide.js` (`validatePanelGuide`), against the compiled template |
 | Structured brief check | `concept-art/engine/brief.mjs` (`compile`) |
 | Accepted scope, reference custody, priority batches | `research/master-prompt-coverage/phase-1/coverage.json` with the Phase 2 overlay (D-045, D-046) |
+| Dispositions, recommendation, plan contract, portable request, results format | `concept-art/studio/src/planner-core.js`: one browser-safe copy that this tool and the Studio's Batch planning both run |
 
-Planner code: `cli.mjs`, and `lib/` holding `evidence`, `reconcile`, `context`, `check`, `batch`, `results` and `render`. Tests: `test/planner.test.mjs`. Other writers' work: `active-work.json`. Batch records: `runs/`.
+Planner code: `cli.mjs`, and `lib/` holding `evidence`, `reconcile`, `context`, `check`, `batch`, `results`, `render` and `snapshot`. Tests: `test/planner.test.mjs`. Other writers' work: `active-work.json`. Batch records: `runs/`.
 
 ## Dispositions
 
@@ -51,11 +52,13 @@ node concept-planner/cli.mjs reconcile [--json] [--report FILE] [--list eligible
 node concept-planner/cli.mjs recommend [--size N] [--diverse] [--exclude ID,ID]
 node concept-planner/cli.mjs prepare ID [ID ...] [--actor NAME] [--purpose TEXT]
 node concept-planner/cli.mjs import BATCH RESULTS.json [--dry-run]
+node concept-planner/cli.mjs import --adopt RESULTS.json [--dry-run]
 node concept-planner/cli.mjs validate BATCH [--remote [REF]] [--fetch]
 node concept-planner/cli.mjs refresh BATCH
 node concept-planner/cli.mjs resume [BATCH]
 node concept-planner/cli.mjs packet BATCH
 node concept-planner/cli.mjs withdraw BATCH ID --reason TEXT
+node concept-planner/cli.mjs snapshot [--check]
 ```
 
 Exit codes: **0** done; **1** refused, with every reason on stderr and nothing written; **2** tool or environment failure.
@@ -119,19 +122,23 @@ The Concept Engine's [persistence and approval gate](../concept-art/engine/READM
 
 A physical asset also needs a negative-space and articulation statement. A new plan never carries a generation and review record or an artistic verdict.
 
+- **import --adopt** takes results for a request made in the Studio (`SR-…`). It creates the batch only if the request's commit is on this history and nothing those assignments depend on changed since: the shared sources, each assignment's own files and its plan folder entries. Then it imports exactly as `import` does. The batch records the request and the commit the drafts were written at.
+- **snapshot** writes `concept-art/studio/library/planner.json` (the overview, every assignment's disposition, the recommendation and each batch with its review packet) and `planner-context.json` (each eligible assignment's authoring context). They hold no commit or timestamp; the deployed build names its commit. `--check` fails if either is out of date. The Studio deployment rebuilds a stale snapshot, as it does the library index.
+- **Existing production models.** For companion and people subjects, the context lists any model under `assets/` named for the subject's stage or named with its code in the folder's records, with its checksum, records and the files that mention it. A new plan must cite every such model the game loads, and plan against it, keeping recorded provenance, inspected evidence and unverified capability apart (founder correction, December 11, 2026, after CH-04 r01 missed `assets/hatchlings/hatchling-fox.glb`).
+
 ## Workflow
 
-1. `reconcile`, then `recommend` (or choose eligible assignments).
+1. `reconcile`, then `recommend` (or choose eligible assignments). In the Studio: Plans → **Batch planning**.
 2. `prepare` the batch. Give `request.md` to the authoring agent, or work from it yourself.
 3. Write each assignment's plan, brief and guide at the paths in the request, or `import` a chat's results.
 4. `validate` until clean. Commit each assignment's files together, plus the Studio library index rebuilt with `node concept-art/studio/tools/build-library.mjs`. Push to main, fetch, then `validate --remote`.
-5. `packet`, and present it with the exact revisions. Record the founder's decision in each plan file through the Concept Engine's existing approval mechanism. The next `validate` reads it.
+5. `packet`, and present it with the exact revisions. Run `snapshot` so the Studio's Batch planning shows the batch. Record the founder's decision in each plan file through the Concept Engine's existing approval mechanism. The next `validate` reads it.
 
-**Deployment note.** Saving plans under `concept-art/` on main triggers the Studio deployment workflow. Plan, guide and index data may be committed with `[skip ci]` when no deployment is authorized, as earlier guide backfills were. The next authorized Studio deployment then publishes them. Studio code changes never use that route.
+**Deployment note.** Saving plans under `concept-art/` on main triggers the private Studio deployment workflow, which the founder authorized for P3 on December 11, 2026. Plan, guide and index data may still be committed with `[skip ci]` when a deployment is not wanted; the next deployment publishes them.
 
 ## Tests
 
-`node --test concept-planner/test/planner.test.mjs` runs 14 focused tests against the real repository evidence, the real Studio checker and the real compiler. They write only to `concept-planner/test/.tmp`. They cover:
+`node --test concept-planner/test/planner.test.mjs` runs 18 focused tests against the real repository evidence, the real Studio checker and the real compiler. They write only to `concept-planner/test/.tmp`. They cover:
 
 - the reconciliation figures, reproduced with the P2 pilot's plans set aside, and the live state after it;
 - protected and prior work;
@@ -145,8 +152,16 @@ A physical asset also needs a negative-space and articulation statement. A new p
 - stale and concurrent changes;
 - injected approvals and instructions in imported results;
 - the plan gate;
-- a large JSON report piped whole to another program.
+- a large JSON report piped whole to another program;
+- existing production models found for character sheets and required in new plans;
+- an approved plan's guide re-pin, and nothing else, accepted;
+- the Studio snapshot's determinism, and a request built from it identical to the command line's;
+- adopting Studio results only when their inputs are unchanged.
 
-## Not built yet
+`node --test concept-art/studio/test/planner.test.mjs` checks the Studio side: request ids, the results first look, the decision message, and one pass through Batch planning on an emulated iPhone and iPad.
 
-**P3**, the Studio planning workspace, waits for the founder's review of the P2 pilot (blueprint §07). It will reuse these modules for the overview, selection, portable request and results import inside the Studio. A future authorized connector or inference adapter would call the same `prepare`, `import` and `validate` operations. None is built or implied.
+## The Studio workspace (P3)
+
+Plans → **Batch planning** in the Concept Art Studio reads the snapshot. **Overview** shows what is eligible, protected, blocked or waiting on the founder, and each batch. **Select** starts from the recommendation and keeps the choice on the device. **Request** builds the portable request offline, pinned to the build's commit, to copy, view or save; an agent with the repository runs `prepare` instead. **Results** gives a returned results file a first look (format, ids, commit, deliverables, plan contract, guide pin) and hands over the exact `import` command. **Review** shows each batch's exact revisions and states in words, composes the founder's Approve, Correct or Exclude choices into one message, and opens approved plans as new sheets. The workspace writes nothing to the repository, records no approval, starts no generation and stores no credential.
+
+A future authorized connector or inference adapter would call the same `prepare`, `import` and `validate` operations. None is built or implied.

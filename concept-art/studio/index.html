@@ -167,7 +167,8 @@
 
 <section id="view-plans" class="view" hidden>
   <div class="page">
-    <div><div id="plan-list"></div></div>
+    <div><div id="plans-ready" class="ready-list"></div><div class="seg plans-mode" role="group" aria-label="Plans"><button data-plans-mode="saved" class="sel" aria-pressed="true">Saved plans</button><button data-plans-mode="batch" aria-pressed="false">Batch planning</button></div>
+      <div id="plan-list"></div><div id="planner-root" hidden></div></div>
     <div id="plan-detail" class="detail"></div>
   </div>
 </section>

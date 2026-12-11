@@ -9,8 +9,8 @@
    "title": "The Founder’s Guide",
    "description": "Every task with numbered steps and 35 illustrated iPad and iPhone figures",
    "pages": 78,
-   "bytes": 14620763,
-   "sha256": "f056914effd397dc550383154e2d5ce602d427b7cbb5ba384a33c8b7c507a6b9"
+   "bytes": 14623550,
+   "sha256": "904b76e5338d80b4e5bc88ff61c18969affd9fdda0a0d17c513cc46f2da8ba63"
   },
   {
    "path": "downloads/quick-reference.pdf",
@@ -18,12 +18,12 @@
    "description": "One page: what to tap for each task",
    "pages": 1,
    "bytes": 67957,
-   "sha256": "a723b952697a977842fc0c192b957d6c8b942498a696edf303c7edbfa24bee0d"
+   "sha256": "6651ca3458f930b06a5e44a82366c5ee34c45b94b6dacdfc793707885f47a34c"
   }
  ],
  "chromium": "158.0.8127.88",
  "pdfSources": {
-  "founders-guide.md": "baa56d3e2650de3d9f09017fe75024819d091100c59c7dbf7e1312fee94a0a05",
+  "founders-guide.md": "ed9bde16a8110620ae650eeded19f82b0dbc907bec6f3679b25377c209a012bf",
   "quick-reference.md": "963c864b370751dedc6ea2ca5a9dd54727c8533fef7fbc6eec251d318d965f16",
   "contextual-help.md": "e0ce2192c3e2215e6371fc208e68e2eacfad718eab02c615a68d6412557bacdc",
   "troubleshooting-reference.md": "6da1ad9939198b4a0895bc2575d127ff470366da92f79974ba6aa45c5f911131",
@@ -33,5 +33,5 @@
   "tools/build-pdfs.mjs": "ced3ffb3510cce0aa3d466c357e858384f5a9fd7bd1cbc0dd346fa38a9b0d272",
   "../src/guide-parse.js": "e787b44caf8ecfb594fe93ceed315c8115ccf52bfd7b0ea0b443d783a27ef70c"
  },
- "pdfBuiltAt": "2026-12-11T08:27:43.431Z"
+ "pdfBuiltAt": "2026-12-11T12:52:53.366Z"
 }

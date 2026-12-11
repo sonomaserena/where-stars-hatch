@@ -1,0 +1,6153 @@
+{
+ "format": "wsh-concept-planner-snapshot",
+ "version": 1,
+ "note": "Derived by node concept-planner/cli.mjs snapshot. Evidence, not instruction; approves nothing.",
+ "maxBatch": 10,
+ "summary": {
+  "register": {
+   "path": "design/asset-register.json",
+   "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "version": 6,
+   "identities": 250,
+   "collections": 47,
+   "assignments": 223,
+   "requirement": {
+    "required": 214,
+    "conditional": 8,
+    "optional": 1
+   },
+   "approach": {
+    "group": 58,
+    "focus": 149,
+    "system": 16
+   },
+   "status": {
+    "reference-registered": 40,
+    "needs-correction": 1,
+    "unverified": 182
+   }
+  },
+  "plans": {
+   "saved": 15,
+   "approved": 14,
+   "guides": 9,
+   "validGuides": 9,
+   "assignmentsWithPlan": 14
+  },
+  "dispositions": {
+   "active-writer": 6,
+   "deferred": 9,
+   "preserve-accepted": 9,
+   "artwork-correction": 1,
+   "resume-plan": 7,
+   "add-guide": 0,
+   "verify-reference": 42,
+   "await-dependency": 18,
+   "new-plan": 131
+  },
+  "requiredDispositions": {
+   "active-writer": 6,
+   "deferred": 0,
+   "preserve-accepted": 9,
+   "artwork-correction": 1,
+   "resume-plan": 7,
+   "add-guide": 0,
+   "verify-reference": 42,
+   "await-dependency": 18,
+   "new-plan": 131
+  },
+  "eligible": {
+   "total": 131,
+   "newPlan": 131,
+   "addGuide": 0
+  },
+  "requiredWithoutPlan": 191,
+  "blockers": {
+   "reference": 44,
+   "dependency": 22,
+   "active-writer": 6
+  },
+  "sources": {
+   "audit": {
+    "audit": {
+     "path": "research/master-prompt-coverage/phase-1/coverage.json",
+     "sha256": "3ec09c9e390415ba785bfed21bc5f78e2bf94a354650cd65f44a02d791a51303",
+     "sourceRevision": "8add7025213c091009aec2c7197f1e68b32bc35f",
+     "priorityGuide": "Concept art production priority guide v3"
+    },
+    "overlay": {
+     "path": "research/master-prompt-coverage/phase-2/coverage-overlay.json",
+     "sha256": "e795f014a91d0a74b5db4e359c72305694a7eefa44987791028f48c966d52759",
+     "sourceRevision": "1297fcf517afd754631f56106c095561e75387e1",
+     "authority": "design/decisions.md D-046"
+    }
+   },
+   "active": [
+    {
+     "id": "brd-title-screen",
+     "codes": [
+      "BRD-001",
+      "BRD-002",
+      "BRD-003"
+     ],
+     "verified": true,
+     "source": "design/title-screen.md"
+    }
+   ],
+   "studioValidation": {
+    "error": 0,
+    "warning": 0,
+    "info": 26
+   }
+  }
+ },
+ "recommended": {
+  "picks": [
+   "COL-012-overview",
+   "COL-013-overview",
+   "CH-34-expressions",
+   "CH-35-expressions",
+   "CH-07-hatchling-expressions"
+  ],
+  "diverse": [
+   "COL-012-overview",
+   "COL-013-overview",
+   "CH-34-expressions",
+   "LGT-001-phase-comparison",
+   "SKY-001-sky-comparison"
+  ]
+ },
+ "rows": [
+  {
+   "id": "COL-001-overview",
+   "code": "COL-001",
+   "purpose": "overview",
+   "category": "tree",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 3,
+    "order": 0
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "T01-species-turnaround",
+   "code": "T01",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T01"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit reference status identity-equivalence-unverified."
+    }
+   ],
+   "next": "Resolve first: Coverage audit reference status identity-equivalence-unverified. Then: Generate artwork from approved plan T01-species-turnaround-r01, then register it for review.",
+   "priority": {
+    "batch": 3,
+    "order": 1
+   },
+   "target": "T01-species-turnaround-r01",
+   "plan": {
+    "id": "T01-species-turnaround-r01",
+    "status": "plan-approved"
+   }
+  },
+  {
+   "id": "T02-species-turnaround",
+   "code": "T02",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T02"
+   ],
+   "disposition": "artwork-correction",
+   "eligible": false,
+   "stage": "Needs correction",
+   "blockers": [],
+   "next": "Keep approved plan T02-species-turnaround-r01. Correct only the affected art when separately authorized. Give your artistic verdict on T02-species-turnaround-r01.png. The agent review found panels needing correction; your verdict is not recorded.",
+   "priority": {
+    "batch": 2,
+    "order": 2
+   },
+   "target": "T02-species-turnaround-r01",
+   "plan": {
+    "id": "T02-species-turnaround-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "T03-species-turnaround",
+   "code": "T03",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T03"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T03 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "priority": {
+    "batch": 4,
+    "order": 3
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "T04-species-turnaround",
+   "code": "T04",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T04"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T04 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "priority": {
+    "batch": 4,
+    "order": 4
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "T05-species-turnaround",
+   "code": "T05",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T05"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T05 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "priority": {
+    "batch": 4,
+    "order": 5
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "T06-species-turnaround",
+   "code": "T06",
+   "purpose": "species-turnaround",
+   "category": "tree",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "environment-tree@1",
+   "subjects": [
+    "T06"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T06 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "priority": {
+    "batch": 4,
+    "order": 6
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G01-patch-study",
+   "code": "G01",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G01"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G01 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G01 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 7
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G02-patch-study",
+   "code": "G02",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G02"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G02 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G02 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 8
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G03-patch-study",
+   "code": "G03",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G03"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G03 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G03 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 9
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G04-patch-study",
+   "code": "G04",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G04"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G04 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G04 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 10
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G05-patch-study",
+   "code": "G05",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G05"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G05 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G05 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 11
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "G06-patch-study",
+   "code": "G06",
+   "purpose": "patch-study",
+   "category": "ground",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "ground-cover@1",
+   "subjects": [
+    "G06"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Check external holdings for G06 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Check external holdings for G06 individual art, revision and acceptance against the master before drafting.",
+   "priority": {
+    "batch": 5,
+    "order": 12
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-002-overview",
+   "code": "COL-002",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "BOT-001",
+    "BOT-002",
+    "BOT-003"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-002-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 13
+   },
+   "target": "COL-002-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-003-overview",
+   "code": "COL-003",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "BOT-004",
+    "BOT-005",
+    "BOT-006"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-003-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 14
+   },
+   "target": "COL-003-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-004-overview",
+   "code": "COL-004",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "G04",
+    "BOT-007",
+    "BOT-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-004-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 15
+   },
+   "target": "COL-004-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-005-overview",
+   "code": "COL-005",
+   "purpose": "overview",
+   "category": "natural",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "NAT-001",
+    "NAT-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-005-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 16
+   },
+   "target": "COL-005-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-006-overview",
+   "code": "COL-006",
+   "purpose": "overview",
+   "category": "natural",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "NAT-003",
+    "NAT-004",
+    "NAT-005"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-006-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 17
+   },
+   "target": "COL-006-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-007-overview",
+   "code": "COL-007",
+   "purpose": "overview",
+   "category": "natural",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "NAT-006",
+    "NAT-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-007-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 18
+   },
+   "target": "COL-007-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-008-overview",
+   "code": "COL-008",
+   "purpose": "overview",
+   "category": "material",
+   "approach": "group",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "MAT-001",
+    "MAT-002",
+    "MAT-003",
+    "MAT-004",
+    "MAT-005",
+    "MAT-006",
+    "MAT-015"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan COL-008-overview-r01, then register it for review.",
+   "priority": {
+    "batch": 3,
+    "order": 19
+   },
+   "target": "COL-008-overview-r01",
+   "plan": {
+    "id": "COL-008-overview-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "COL-009-overview",
+   "code": "COL-009",
+   "purpose": "overview",
+   "category": "material",
+   "approach": "group",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "MAT-007",
+    "MAT-008",
+    "MAT-009",
+    "MAT-010",
+    "MAT-011"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Locate founder-supplied fabric/material sheets named in concept-art/README.md and compare each registered surface before commissioning gaps. Coverage audit reference status external-material-sheets-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Locate founder-supplied fabric/material sheets named in concept-art/README.md and compare each registered surface before commissioning gaps.",
+   "priority": {
+    "batch": 3,
+    "order": 20
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-010-overview",
+   "code": "COL-010",
+   "purpose": "overview",
+   "category": "material",
+   "approach": "group",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "MAT-012",
+    "MAT-013",
+    "MAT-014"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Coverage audit: Locate founder-supplied fabric/material sheets named in concept-art/README.md and compare each registered surface before commissioning gaps. Coverage audit reference status external-material-sheets-unverified."
+    }
+   ],
+   "next": "Verify before planning: Coverage audit: Locate founder-supplied fabric/material sheets named in concept-art/README.md and compare each registered surface before commissioning gaps.",
+   "priority": {
+    "batch": 3,
+    "order": 21
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "MAT-015-surface-study",
+   "code": "MAT-015",
+   "purpose": "surface-study",
+   "category": "material",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "MAT-015"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan MAT-015-surface-study-r01, then register it for review.",
+   "priority": {
+    "batch": 3,
+    "order": 22
+   },
+   "target": "MAT-015-surface-study-r01",
+   "plan": {
+    "id": "MAT-015-surface-study-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "COL-011-overview",
+   "code": "COL-011",
+   "purpose": "overview",
+   "category": "terrain",
+   "approach": "group",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "TER-001",
+    "TER-002",
+    "TER-003",
+    "TER-004"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan COL-011-overview-r01, then register it for review.",
+   "priority": {
+    "batch": 5,
+    "order": 23
+   },
+   "target": "COL-011-overview-r01",
+   "plan": {
+    "id": "COL-011-overview-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "COL-012-overview",
+   "code": "COL-012",
+   "purpose": "overview",
+   "category": "terrain",
+   "approach": "group",
+   "requirement": "required",
+   "family": "surface-study@1",
+   "subjects": [
+    "TER-005",
+    "TER-006"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-012-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 5,
+    "order": 24
+   },
+   "target": "COL-012-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-001-exterior",
+   "code": "ARC-001",
+   "purpose": "exterior",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint is accepted.",
+   "priority": {
+    "batch": 4,
+    "order": 25
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "ARC-001-interior",
+   "code": "ARC-001",
+   "purpose": "interior",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-exterior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-exterior are accepted.",
+   "priority": {
+    "batch": 4,
+    "order": 26
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-013-overview",
+   "code": "COL-013",
+   "purpose": "overview",
+   "category": "architecture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "ARC-002",
+    "ARC-003",
+    "ARC-004",
+    "ARC-005",
+    "ARC-006",
+    "ARC-007",
+    "ARC-008",
+    "ARC-009",
+    "ARC-010",
+    "ARC-011"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-013-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 7,
+    "order": 27
+   },
+   "target": "COL-013-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "LM-01-supplement",
+   "code": "LM-01",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-01"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 28
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-02-supplement",
+   "code": "LM-02",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-02"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 29
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-03-supplement",
+   "code": "LM-03",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-03"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 30
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-06-supplement",
+   "code": "LM-06",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-06"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 31
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-07-supplement",
+   "code": "LM-07",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-07"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 32
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-08-supplement",
+   "code": "LM-08",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-08"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 33
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "LM-10-supplement",
+   "code": "LM-10",
+   "purpose": "supplement",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "LM-10"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 34
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-014-overview",
+   "code": "COL-014",
+   "purpose": "overview",
+   "category": "furniture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FUR-001",
+    "FUR-002",
+    "FUR-003",
+    "FUR-004"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-014-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 11,
+    "order": 35
+   },
+   "target": "COL-014-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-015-overview",
+   "code": "COL-015",
+   "purpose": "overview",
+   "category": "furniture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FUR-005",
+    "FUR-006",
+    "FUR-007",
+    "FUR-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-015-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 11,
+    "order": 36
+   },
+   "target": "COL-015-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-016-overview",
+   "code": "COL-016",
+   "purpose": "overview",
+   "category": "furniture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FUR-009",
+    "FUR-010",
+    "FUR-011"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-016-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 11,
+    "order": 37
+   },
+   "target": "COL-016-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-017-overview",
+   "code": "COL-017",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-001",
+    "PRP-002",
+    "PRP-003",
+    "PRP-004"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-017-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 38
+   },
+   "target": "COL-017-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-018-overview",
+   "code": "COL-018",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-005",
+    "PRP-006",
+    "PRP-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-018-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 39
+   },
+   "target": "COL-018-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-019-overview",
+   "code": "COL-019",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-008",
+    "PRP-009"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-019-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 40
+   },
+   "target": "COL-019-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-008-light-and-mount",
+   "code": "PRP-008",
+   "purpose": "light-and-mount",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-008-light-and-mount-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 17,
+    "order": 41
+   },
+   "target": "PRP-008-light-and-mount-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-009-light-and-mount",
+   "code": "PRP-009",
+   "purpose": "light-and-mount",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "conditional",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-009"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Conditional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 42
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-020-overview",
+   "code": "COL-020",
+   "purpose": "overview",
+   "category": "food",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FOD-001",
+    "FOD-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-020-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 43
+   },
+   "target": "COL-020-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-021-overview",
+   "code": "COL-021",
+   "purpose": "overview",
+   "category": "food",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FOD-003",
+    "FOD-004",
+    "FOD-005"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-021-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 44
+   },
+   "target": "COL-021-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-022-overview",
+   "code": "COL-022",
+   "purpose": "overview",
+   "category": "food",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FOD-006",
+    "FOD-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-022-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 45
+   },
+   "target": "COL-022-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-023-overview",
+   "code": "COL-023",
+   "purpose": "overview",
+   "category": "wildlife",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "WLD-001",
+    "WLD-002",
+    "WLD-003",
+    "WLD-004",
+    "WLD-005",
+    "WLD-006",
+    "WLD-007",
+    "WLD-008",
+    "WLD-009",
+    "WLD-010",
+    "WLD-011",
+    "WLD-012",
+    "WLD-013",
+    "WLD-014",
+    "WLD-015",
+    "WLD-016"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-023-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 46
+   },
+   "target": "COL-023-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-001-anatomy-motion",
+   "code": "WLD-001",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-001"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-001-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 47
+   },
+   "target": "WLD-001-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-002-anatomy-motion",
+   "code": "WLD-002",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-002-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 48
+   },
+   "target": "WLD-002-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-003-anatomy-motion",
+   "code": "WLD-003",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-003"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-003-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 49
+   },
+   "target": "WLD-003-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-004-anatomy-motion",
+   "code": "WLD-004",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-004"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-004-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 50
+   },
+   "target": "WLD-004-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-005-anatomy-motion",
+   "code": "WLD-005",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-005"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-005-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 51
+   },
+   "target": "WLD-005-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-006-anatomy-motion",
+   "code": "WLD-006",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-006"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-006-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 52
+   },
+   "target": "WLD-006-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-10-identity-turnaround",
+   "code": "CH-10",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-10"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 7,
+    "order": 53
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-10-expressions",
+   "code": "CH-10",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-10"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-10-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 54
+   },
+   "target": "CH-10-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-01-identity-turnaround",
+   "code": "CH-01",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-01"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-01-the-angler.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-01-the-angler.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 7,
+    "order": 55
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-01-expressions",
+   "code": "CH-01",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-01"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-01-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 56
+   },
+   "target": "CH-01-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-02-identity-turnaround",
+   "code": "CH-02",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-02"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-02-mrs-birdsong.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-02-mrs-birdsong.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 7,
+    "order": 57
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-02-expressions",
+   "code": "CH-02",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-02"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-02-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 58
+   },
+   "target": "CH-02-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-03-identity-turnaround",
+   "code": "CH-03",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-03"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-03-button.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-03-button.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 7,
+    "order": 59
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-03-expressions",
+   "code": "CH-03",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-03"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-03-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 60
+   },
+   "target": "CH-03-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-17-identity-turnaround",
+   "code": "CH-17",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-17"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-17-the-gardener.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-17-the-gardener.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 22,
+    "order": 61
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-17-expressions",
+   "code": "CH-17",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-17"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-17-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 62
+   },
+   "target": "CH-17-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-18-identity-turnaround",
+   "code": "CH-18",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-18"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-18-the-cartographer.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-18-the-cartographer.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 22,
+    "order": 63
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-18-expressions",
+   "code": "CH-18",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-18"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-18-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 64
+   },
+   "target": "CH-18-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-19-identity-turnaround",
+   "code": "CH-19",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-19"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-19-the-mothkeeper.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-19-the-mothkeeper.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 22,
+    "order": 65
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-19-expressions",
+   "code": "CH-19",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-19"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-19-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 24,
+    "order": 66
+   },
+   "target": "CH-19-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-20-identity-turnaround",
+   "code": "CH-20",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-20"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-20-juniper.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-20-juniper.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 22,
+    "order": 67
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-20-expressions",
+   "code": "CH-20",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-20"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-20-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 68
+   },
+   "target": "CH-20-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-21-identity-turnaround",
+   "code": "CH-21",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-21"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-21-bramble.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-21-bramble.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 22,
+    "order": 69
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-21-expressions",
+   "code": "CH-21",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-21"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-21-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 70
+   },
+   "target": "CH-21-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-22-identity-turnaround",
+   "code": "CH-22",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-22"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-22-mallow.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-22-mallow.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 71
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-22-expressions",
+   "code": "CH-22",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-22"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-22-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 72
+   },
+   "target": "CH-22-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-23-identity-turnaround",
+   "code": "CH-23",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-23"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-23-clover.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-23-clover.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 73
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-23-expressions",
+   "code": "CH-23",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-23"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-23-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 74
+   },
+   "target": "CH-23-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-24-identity-turnaround",
+   "code": "CH-24",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-24"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-24-peregrine.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-24-peregrine.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 75
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-24-expressions",
+   "code": "CH-24",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-24"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-24-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 76
+   },
+   "target": "CH-24-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-25-identity-turnaround",
+   "code": "CH-25",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-25"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-25-fern.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-25-fern.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 77
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-25-expressions",
+   "code": "CH-25",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-25"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-25-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 78
+   },
+   "target": "CH-25-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-26-identity-turnaround",
+   "code": "CH-26",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-26"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-26-nettle.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-26-nettle.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 79
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-26-expressions",
+   "code": "CH-26",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-26"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-26-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 80
+   },
+   "target": "CH-26-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-27-identity-turnaround",
+   "code": "CH-27",
+   "purpose": "identity-turnaround",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-27"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/characters/CH-27-wisp.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-27-wisp.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 23,
+    "order": 81
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-27-expressions",
+   "code": "CH-27",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-27"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-27-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 25,
+    "order": 82
+   },
+   "target": "CH-27-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-024-overview",
+   "code": "COL-024",
+   "purpose": "overview",
+   "category": "people",
+   "approach": "group",
+   "requirement": "optional",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-10",
+    "CH-01",
+    "CH-02",
+    "CH-03",
+    "CH-17",
+    "CH-18",
+    "CH-19",
+    "CH-20",
+    "CH-21",
+    "CH-22",
+    "CH-23",
+    "CH-24",
+    "CH-25",
+    "CH-26",
+    "CH-27"
+   ],
+   "disposition": "deferred",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Optional assignment. Include only when its condition or a founder selection is recorded.",
+   "priority": {
+    "batch": 32,
+    "order": 83
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-04-growth-lineup",
+   "code": "CH-04",
+   "purpose": "growth-lineup",
+   "category": "companion",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-04:Hatchling",
+    "CH-34",
+    "CH-35"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 84
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-04-hatchling-turnaround",
+   "code": "CH-04",
+   "purpose": "hatchling-turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-04:Hatchling"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 85
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-04-hatchling-expressions",
+   "code": "CH-04",
+   "purpose": "hatchling-expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-04:Hatchling"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan CH-04-hatchling-expressions-r02, then register it for review.",
+   "priority": {
+    "batch": 8,
+    "order": 86
+   },
+   "target": "CH-04-hatchling-expressions-r02",
+   "plan": {
+    "id": "CH-04-hatchling-expressions-r02",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "CH-34-turnaround",
+   "code": "CH-34",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-34"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 87
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-34-expressions",
+   "code": "CH-34",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-34"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-34-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 8,
+    "order": 88
+   },
+   "target": "CH-34-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-35-turnaround",
+   "code": "CH-35",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-35"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 89
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-35-expressions",
+   "code": "CH-35",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-35"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-35-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 8,
+    "order": 90
+   },
+   "target": "CH-35-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-05-growth-lineup",
+   "code": "CH-05",
+   "purpose": "growth-lineup",
+   "category": "companion",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-05:Hatchling",
+    "CH-30",
+    "CH-31"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 91
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-05-hatchling-turnaround",
+   "code": "CH-05",
+   "purpose": "hatchling-turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-05:Hatchling"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 92
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-05-hatchling-expressions",
+   "code": "CH-05",
+   "purpose": "hatchling-expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-05:Hatchling"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-05-hatchling-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 93
+   },
+   "target": "CH-05-hatchling-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-30-turnaround",
+   "code": "CH-30",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-30"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 94
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-30-expressions",
+   "code": "CH-30",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-30"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-30-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 95
+   },
+   "target": "CH-30-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-31-turnaround",
+   "code": "CH-31",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-31"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 96
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-31-expressions",
+   "code": "CH-31",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-31"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-31-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 97
+   },
+   "target": "CH-31-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-06-growth-lineup",
+   "code": "CH-06",
+   "purpose": "growth-lineup",
+   "category": "companion",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-06:Hatchling",
+    "CH-28",
+    "CH-29"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 98
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-06-hatchling-turnaround",
+   "code": "CH-06",
+   "purpose": "hatchling-turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-06:Hatchling"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 99
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-06-hatchling-expressions",
+   "code": "CH-06",
+   "purpose": "hatchling-expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-06:Hatchling"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-06-hatchling-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 100
+   },
+   "target": "CH-06-hatchling-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-28-turnaround",
+   "code": "CH-28",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-28"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 101
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-28-expressions",
+   "code": "CH-28",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-28"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-28-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 102
+   },
+   "target": "CH-28-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-29-turnaround",
+   "code": "CH-29",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-29"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 103
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-29-expressions",
+   "code": "CH-29",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-29"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-29-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 9,
+    "order": 104
+   },
+   "target": "CH-29-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-07-growth-lineup",
+   "code": "CH-07",
+   "purpose": "growth-lineup",
+   "category": "companion",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-07:Hatchling",
+    "CH-32",
+    "CH-33"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 105
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-07-hatchling-turnaround",
+   "code": "CH-07",
+   "purpose": "hatchling-turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-07:Hatchling"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 6,
+    "order": 106
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-07-hatchling-expressions",
+   "code": "CH-07",
+   "purpose": "hatchling-expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-07:Hatchling"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-07-hatchling-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 8,
+    "order": 107
+   },
+   "target": "CH-07-hatchling-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-32-turnaround",
+   "code": "CH-32",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-32"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 108
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-32-expressions",
+   "code": "CH-32",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-32"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-32-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 8,
+    "order": 109
+   },
+   "target": "CH-32-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-33-turnaround",
+   "code": "CH-33",
+   "purpose": "turnaround",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-33"
+   ],
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
+   "priority": {
+    "batch": 1,
+    "order": 110
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-33-expressions",
+   "code": "CH-33",
+   "purpose": "expressions",
+   "category": "expression",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "expression-sheet@1",
+   "subjects": [
+    "CH-33"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-33-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 8,
+    "order": 111
+   },
+   "target": "CH-33-expressions-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-13-hatching",
+   "code": "CH-13",
+   "purpose": "hatching",
+   "category": "companion",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-13"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 10,
+    "order": 112
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-09-genetics",
+   "code": "CH-09",
+   "purpose": "genetics",
+   "category": "companion",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "CH-09"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/companions/CH-09-what-the-charts-change.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-09-what-the-charts-change.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 10,
+    "order": 113
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-11-collection",
+   "code": "CH-11",
+   "purpose": "collection",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "wardrobe-fitting@1",
+   "subjects": [
+    "CH-11"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-11-hair.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-11-hair.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 28,
+    "order": 114
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-14-collection",
+   "code": "CH-14",
+   "purpose": "collection",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "wardrobe-fitting@1",
+   "subjects": [
+    "CH-14"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-14-hair-second-sheet.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-14-hair-second-sheet.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 28,
+    "order": 115
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-12-collection",
+   "code": "CH-12",
+   "purpose": "collection",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "wardrobe-fitting@1",
+   "subjects": [
+    "CH-12"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-12-clothing-and-accessories.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-12-clothing-and-accessories.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 28,
+    "order": 116
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-15-collection",
+   "code": "CH-15",
+   "purpose": "collection",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "wardrobe-fitting@1",
+   "subjects": [
+    "CH-15"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-15-clothing-second-sheet.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-15-clothing-second-sheet.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 28,
+    "order": 117
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "CH-16-collection",
+   "code": "CH-16",
+   "purpose": "collection",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "wardrobe-fitting@1",
+   "subjects": [
+    "CH-16"
+   ],
+   "disposition": "verify-reference",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "reference",
+     "text": "Registered reference art (concept-art/wardrobe/CH-16-capes.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
+    }
+   ],
+   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-16-capes.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "priority": {
+    "batch": 28,
+    "order": 118
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-025-overview",
+   "code": "COL-025",
+   "purpose": "overview",
+   "category": "wardrobe",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-025-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 28,
+    "order": 119
+   },
+   "target": "COL-025-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-026-overview",
+   "code": "COL-026",
+   "purpose": "overview",
+   "category": "decor",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "DEC-001",
+    "NAT-007",
+    "TER-006",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-026-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 29,
+    "order": 120
+   },
+   "target": "COL-026-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-027-overview",
+   "code": "COL-027",
+   "purpose": "overview",
+   "category": "decor",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "DEC-002",
+    "DEC-003",
+    "DEC-004",
+    "DEC-005",
+    "DEC-006",
+    "DEC-007",
+    "DEC-008",
+    "DEC-009"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-027-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 29,
+    "order": 121
+   },
+   "target": "COL-027-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-028-overview",
+   "code": "COL-028",
+   "purpose": "overview",
+   "category": "decor",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "DEC-010",
+    "DEC-011",
+    "DEC-012",
+    "DEC-002",
+    "DEC-003",
+    "DEC-007",
+    "PRP-007",
+    "FOD-006"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-028-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 31,
+    "order": 122
+   },
+   "target": "COL-028-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-028-overlay-comparison",
+   "code": "COL-028",
+   "purpose": "overlay-comparison",
+   "category": "decor",
+   "approach": "system",
+   "requirement": "required",
+   "family": "overlay-comparison@1",
+   "subjects": [
+    "DEC-001",
+    "DEC-002",
+    "DEC-003",
+    "DEC-004",
+    "DEC-005",
+    "DEC-006",
+    "DEC-007",
+    "DEC-008",
+    "DEC-009",
+    "DEC-010",
+    "DEC-011",
+    "DEC-012"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-028-overlay-comparison-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 31,
+    "order": 123
+   },
+   "target": "COL-028-overlay-comparison-r01",
+   "plan": null
+  },
+  {
+   "id": "LGT-001-phase-comparison",
+   "code": "LGT-001",
+   "purpose": "phase-comparison",
+   "category": "lighting",
+   "approach": "system",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "LGT-001"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare LGT-001-phase-comparison-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 10,
+    "order": 124
+   },
+   "target": "LGT-001-phase-comparison-r01",
+   "plan": null
+  },
+  {
+   "id": "LGT-002-atmosphere",
+   "code": "LGT-002",
+   "purpose": "atmosphere",
+   "category": "lighting",
+   "approach": "system",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "LGT-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare LGT-002-atmosphere-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 10,
+    "order": 125
+   },
+   "target": "LGT-002-atmosphere-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-029-overview",
+   "code": "COL-029",
+   "purpose": "overview",
+   "category": "effect",
+   "approach": "group",
+   "requirement": "required",
+   "family": "effect-sequence@1",
+   "subjects": [
+    "FX-001",
+    "FX-002",
+    "FX-003",
+    "FX-004"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-029-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 29,
+    "order": 126
+   },
+   "target": "COL-029-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-030-overview",
+   "code": "COL-030",
+   "purpose": "overview",
+   "category": "effect",
+   "approach": "group",
+   "requirement": "required",
+   "family": "effect-sequence@1",
+   "subjects": [
+    "FX-005",
+    "FX-006",
+    "FX-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-030-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 29,
+    "order": 127
+   },
+   "target": "COL-030-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "FX-008-particle-study",
+   "code": "FX-008",
+   "purpose": "particle-study",
+   "category": "effect",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "effect-sequence@1",
+   "subjects": [
+    "FX-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare FX-008-particle-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 29,
+    "order": 128
+   },
+   "target": "FX-008-particle-study-r01",
+   "plan": null
+  },
+  {
+   "id": "SKY-001-sky-comparison",
+   "code": "SKY-001",
+   "purpose": "sky-comparison",
+   "category": "cosmos",
+   "approach": "system",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "SKY-001"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare SKY-001-sky-comparison-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 10,
+    "order": 129
+   },
+   "target": "SKY-001-sky-comparison-r01",
+   "plan": null
+  },
+  {
+   "id": "SKY-002-symbolic-gardens",
+   "code": "SKY-002",
+   "purpose": "symbolic-gardens",
+   "category": "cosmos",
+   "approach": "system",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "SKY-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare SKY-002-symbolic-gardens-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 10,
+    "order": 130
+   },
+   "target": "SKY-002-symbolic-gardens-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-001-blueprint",
+   "code": "ARC-001",
+   "purpose": "blueprint",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan ARC-001-blueprint-r01, then register it for review.",
+   "priority": {
+    "batch": 4,
+    "order": 131
+   },
+   "target": "ARC-001-blueprint-r01",
+   "plan": {
+    "id": "ARC-001-blueprint-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "ARC-001-furnished",
+   "code": "ARC-001",
+   "purpose": "furnished",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-interior, COL-031-overview, COL-032-overview, COL-033-overview, COL-034-overview, ARC-012-stair-clearance, FUR-001-sleeping-arrangements, FUR-002-growth-bed, FUR-015-hearth-and-cake, FUR-018-dressing-nook, FUR-012-correspondence, PRP-010-working-orrery, PRP-013-clock-motion, PRP-014-aquatic-bowl. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-interior, COL-031-overview, COL-032-overview, COL-033-overview, COL-034-overview, ARC-012-stair-clearance, FUR-001-sleeping-arrangements, FUR-002-growth-bed, FUR-015-hearth-and-cake, FUR-018-dressing-nook, FUR-012-correspondence, PRP-010-working-orrery, PRP-013-clock-motion, PRP-014-aquatic-bowl are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 132
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "ARC-001-synastry",
+   "code": "ARC-001",
+   "purpose": "synastry",
+   "category": "architecture",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-furnished. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-furnished are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 133
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "ARC-001-atmosphere",
+   "code": "ARC-001",
+   "purpose": "atmosphere",
+   "category": "architecture",
+   "approach": "system",
+   "requirement": "required",
+   "family": "atmosphere-phases@1",
+   "subjects": [
+    "ARC-001"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-synastry. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-synastry are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 134
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "ARC-012-stair-clearance",
+   "code": "ARC-012",
+   "purpose": "stair-clearance",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-012"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-interior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-interior are accepted.",
+   "priority": {
+    "batch": 4,
+    "order": 135
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "FUR-001-sleeping-arrangements",
+   "code": "FUR-001",
+   "purpose": "sleeping-arrangements",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-001",
+    "FUR-013",
+    "FUR-003"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 136
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "FUR-002-growth-bed",
+   "code": "FUR-002",
+   "purpose": "growth-bed",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-002",
+    "FUR-003"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 137
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "FUR-015-hearth-and-cake",
+   "code": "FUR-015",
+   "purpose": "hearth-and-cake",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-015",
+    "FUR-009",
+    "PRP-006",
+    "FOD-003"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 138
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "FUR-018-dressing-nook",
+   "code": "FUR-018",
+   "purpose": "dressing-nook",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-018",
+    "FUR-002",
+    "DEC-018"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 139
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "FUR-012-correspondence",
+   "code": "FUR-012",
+   "purpose": "correspondence",
+   "category": "furniture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "FUR-012",
+    "PRP-011"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 140
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "PRP-010-working-orrery",
+   "code": "PRP-010",
+   "purpose": "working-orrery",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-010"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 141
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "PRP-013-clock-motion",
+   "code": "PRP-013",
+   "purpose": "clock-motion",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-013"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 142
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "PRP-014-aquatic-bowl",
+   "code": "PRP-014",
+   "purpose": "aquatic-bowl",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-014"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 143
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-031-overview",
+   "code": "COL-031",
+   "purpose": "overview",
+   "category": "architecture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "ARC-012",
+    "ARC-013",
+    "ARC-014",
+    "ARC-002",
+    "ARC-003",
+    "ARC-004",
+    "ARC-005",
+    "ARC-006",
+    "ARC-011"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, ARC-001-interior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, ARC-001-interior are accepted.",
+   "priority": {
+    "batch": 4,
+    "order": 144
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-032-overview",
+   "code": "COL-032",
+   "purpose": "overview",
+   "category": "furniture",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "FUR-001",
+    "FUR-002",
+    "FUR-003",
+    "FUR-004",
+    "FUR-005",
+    "FUR-006",
+    "FUR-007",
+    "FUR-008",
+    "FUR-009",
+    "FUR-010",
+    "FUR-011",
+    "FUR-012",
+    "FUR-013",
+    "FUR-014",
+    "FUR-015",
+    "FUR-016",
+    "FUR-017",
+    "FUR-018",
+    "FUR-019"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 11,
+    "order": 145
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-033-overview",
+   "code": "COL-033",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-010",
+    "PRP-011",
+    "PRP-012",
+    "PRP-013",
+    "PRP-014",
+    "PRP-015",
+    "PRP-016",
+    "PRP-017",
+    "PRP-018",
+    "PRP-019",
+    "PRP-020",
+    "PRP-021",
+    "PRP-022",
+    "FUR-015",
+    "FUR-004",
+    "PRP-005",
+    "PRP-006",
+    "FOD-007"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 146
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-034-overview",
+   "code": "COL-034",
+   "purpose": "overview",
+   "category": "decor",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "DEC-013",
+    "DEC-014",
+    "DEC-015",
+    "DEC-016",
+    "DEC-017",
+    "DEC-018",
+    "DEC-008",
+    "DEC-012",
+    "DEC-002",
+    "DEC-003",
+    "DEC-006",
+    "DEC-011"
+   ],
+   "disposition": "await-dependency",
+   "eligible": false,
+   "stage": "Not started",
+   "blockers": [
+    {
+     "code": "dependency",
+     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+    }
+   ],
+   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "priority": {
+    "batch": 12,
+    "order": 147
+   },
+   "target": null,
+   "plan": null
+  },
+  {
+   "id": "COL-035-overview",
+   "code": "COL-035",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "BOT-009",
+    "BOT-010",
+    "BOT-011",
+    "BOT-012",
+    "BOT-013",
+    "BOT-014",
+    "BOT-015",
+    "BOT-016",
+    "BOT-017",
+    "BOT-018",
+    "BOT-019",
+    "BOT-020"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-035-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 148
+   },
+   "target": "COL-035-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-036-overview",
+   "code": "COL-036",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "BOT-021",
+    "BOT-022",
+    "BOT-023",
+    "BOT-024",
+    "BOT-025",
+    "BOT-026"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-036-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 149
+   },
+   "target": "COL-036-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-037-overview",
+   "code": "COL-037",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "BOT-027",
+    "BOT-028",
+    "BOT-029",
+    "BOT-030",
+    "BOT-031",
+    "BOT-032"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-037-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 150
+   },
+   "target": "COL-037-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-038-overview",
+   "code": "COL-038",
+   "purpose": "overview",
+   "category": "botanical",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "G04",
+    "BOT-007",
+    "BOT-033",
+    "BOT-034",
+    "BOT-035",
+    "BOT-036"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-038-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 151
+   },
+   "target": "COL-038-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-039-overview",
+   "code": "COL-039",
+   "purpose": "overview",
+   "category": "wildlife",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "WLD-007",
+    "WLD-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-039-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 152
+   },
+   "target": "COL-039-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-040-overview",
+   "code": "COL-040",
+   "purpose": "overview",
+   "category": "wildlife",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "WLD-001",
+    "WLD-002",
+    "WLD-003",
+    "WLD-004",
+    "WLD-011",
+    "WLD-012",
+    "WLD-013"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-040-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 153
+   },
+   "target": "COL-040-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-041-overview",
+   "code": "COL-041",
+   "purpose": "overview",
+   "category": "wildlife",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "WLD-009",
+    "WLD-010",
+    "WLD-014"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-041-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 154
+   },
+   "target": "COL-041-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-042-overview",
+   "code": "COL-042",
+   "purpose": "overview",
+   "category": "wildlife",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "WLD-013",
+    "WLD-015",
+    "WLD-016"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-042-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 155
+   },
+   "target": "COL-042-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-009-species-study",
+   "code": "BOT-009",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-009"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-009-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 156
+   },
+   "target": "BOT-009-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-010-species-study",
+   "code": "BOT-010",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-010"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-010-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 157
+   },
+   "target": "BOT-010-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-011-species-study",
+   "code": "BOT-011",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-011"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-011-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 158
+   },
+   "target": "BOT-011-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-012-species-study",
+   "code": "BOT-012",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-012"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-012-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 159
+   },
+   "target": "BOT-012-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-013-species-study",
+   "code": "BOT-013",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-013"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-013-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 160
+   },
+   "target": "BOT-013-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-014-species-study",
+   "code": "BOT-014",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-014"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-014-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 13,
+    "order": 161
+   },
+   "target": "BOT-014-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-015-species-study",
+   "code": "BOT-015",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-015"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-015-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 162
+   },
+   "target": "BOT-015-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-016-species-study",
+   "code": "BOT-016",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-016"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-016-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 163
+   },
+   "target": "BOT-016-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-017-species-study",
+   "code": "BOT-017",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-017"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-017-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 164
+   },
+   "target": "BOT-017-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-018-species-study",
+   "code": "BOT-018",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-018"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-018-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 165
+   },
+   "target": "BOT-018-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-019-species-study",
+   "code": "BOT-019",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-019"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-019-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 166
+   },
+   "target": "BOT-019-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-020-species-study",
+   "code": "BOT-020",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-020"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-020-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 167
+   },
+   "target": "BOT-020-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-021-species-study",
+   "code": "BOT-021",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-021"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-021-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 168
+   },
+   "target": "BOT-021-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-022-species-study",
+   "code": "BOT-022",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-022"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-022-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 169
+   },
+   "target": "BOT-022-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-023-species-study",
+   "code": "BOT-023",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-023"
+   ],
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [],
+   "next": "Generate artwork from approved plan BOT-023-species-study-r01, then register it for review.",
+   "priority": {
+    "batch": 2,
+    "order": 170
+   },
+   "target": "BOT-023-species-study-r01",
+   "plan": {
+    "id": "BOT-023-species-study-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BOT-024-species-study",
+   "code": "BOT-024",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-024"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-024-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 171
+   },
+   "target": "BOT-024-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-025-species-study",
+   "code": "BOT-025",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-025"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-025-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 172
+   },
+   "target": "BOT-025-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-026-species-study",
+   "code": "BOT-026",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-026"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-026-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 15,
+    "order": 173
+   },
+   "target": "BOT-026-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-027-species-study",
+   "code": "BOT-027",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-027"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-027-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 174
+   },
+   "target": "BOT-027-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-029-species-study",
+   "code": "BOT-029",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-029"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-029-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 175
+   },
+   "target": "BOT-029-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-030-species-study",
+   "code": "BOT-030",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-030"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-030-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 176
+   },
+   "target": "BOT-030-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-031-species-study",
+   "code": "BOT-031",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-031"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-031-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 177
+   },
+   "target": "BOT-031-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-033-species-study",
+   "code": "BOT-033",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-033"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-033-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 178
+   },
+   "target": "BOT-033-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-034-species-study",
+   "code": "BOT-034",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-034"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-034-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 179
+   },
+   "target": "BOT-034-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-035-species-study",
+   "code": "BOT-035",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-035"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-035-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 180
+   },
+   "target": "BOT-035-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-036-species-study",
+   "code": "BOT-036",
+   "purpose": "species-study",
+   "category": "botanical",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "botanical-study@1",
+   "subjects": [
+    "BOT-036"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-036-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 181
+   },
+   "target": "BOT-036-species-study-r01",
+   "plan": null
+  },
+  {
+   "id": "BOT-037-habitat-composition",
+   "code": "BOT-037",
+   "purpose": "habitat-composition",
+   "category": "botanical",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "BOT-037",
+    "BOT-021",
+    "BOT-022",
+    "BOT-023",
+    "BOT-024",
+    "BOT-025",
+    "BOT-026"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare BOT-037-habitat-composition-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 16,
+    "order": 182
+   },
+   "target": "BOT-037-habitat-composition-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-007-anatomy-motion",
+   "code": "WLD-007",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-007-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 183
+   },
+   "target": "WLD-007-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-008-anatomy-motion",
+   "code": "WLD-008",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-008"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-008-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 184
+   },
+   "target": "WLD-008-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-009-anatomy-motion",
+   "code": "WLD-009",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-009"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-009-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 185
+   },
+   "target": "WLD-009-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-010-anatomy-motion",
+   "code": "WLD-010",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-010"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-010-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 186
+   },
+   "target": "WLD-010-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-011-anatomy-motion",
+   "code": "WLD-011",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-011"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-011-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 187
+   },
+   "target": "WLD-011-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-012-anatomy-motion",
+   "code": "WLD-012",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-012"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-012-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 188
+   },
+   "target": "WLD-012-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-013-anatomy-motion",
+   "code": "WLD-013",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-013"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-013-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 20,
+    "order": 189
+   },
+   "target": "WLD-013-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-014-anatomy-motion",
+   "code": "WLD-014",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-014"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-014-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 190
+   },
+   "target": "WLD-014-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-015-anatomy-motion",
+   "code": "WLD-015",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-015"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-015-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 191
+   },
+   "target": "WLD-015-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "WLD-016-anatomy-motion",
+   "code": "WLD-016",
+   "purpose": "anatomy-motion",
+   "category": "wildlife",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wildlife-study@1",
+   "subjects": [
+    "WLD-016"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare WLD-016-anatomy-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 21,
+    "order": 192
+   },
+   "target": "WLD-016-anatomy-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-023-availability",
+   "code": "COL-023",
+   "purpose": "availability",
+   "category": "wildlife",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "WLD-001",
+    "WLD-002",
+    "WLD-003",
+    "WLD-004",
+    "WLD-005",
+    "WLD-006",
+    "WLD-007",
+    "WLD-008",
+    "WLD-009",
+    "WLD-010",
+    "WLD-011",
+    "WLD-012",
+    "WLD-013",
+    "WLD-014",
+    "WLD-015",
+    "WLD-016"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-023-availability-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 19,
+    "order": 193
+   },
+   "target": "COL-023-availability-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-035-meadow-composition",
+   "code": "COL-035",
+   "purpose": "meadow-composition",
+   "category": "botanical",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "BOT-009",
+    "BOT-010",
+    "BOT-011",
+    "BOT-012",
+    "BOT-013",
+    "BOT-014",
+    "BOT-015",
+    "BOT-016",
+    "BOT-017",
+    "BOT-018",
+    "BOT-019",
+    "BOT-020",
+    "G01",
+    "G02",
+    "G03",
+    "G05"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-035-meadow-composition-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 14,
+    "order": 194
+   },
+   "target": "COL-035-meadow-composition-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-023-mailbox-function",
+   "code": "PRP-023",
+   "purpose": "mailbox-function",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-023"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-023-mailbox-function-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 195
+   },
+   "target": "PRP-023-mailbox-function-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-024-book-and-interface",
+   "code": "PRP-024",
+   "purpose": "book-and-interface",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-024"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-024-book-and-interface-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 196
+   },
+   "target": "PRP-024-book-and-interface-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-029-fold-and-flight",
+   "code": "PRP-029",
+   "purpose": "fold-and-flight",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-029",
+    "PRP-025"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-029-fold-and-flight-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 197
+   },
+   "target": "PRP-029-fold-and-flight-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-030-bottle-function",
+   "code": "PRP-030",
+   "purpose": "bottle-function",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-030"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-030-bottle-function-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 198
+   },
+   "target": "PRP-030-bottle-function-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-043-overview",
+   "code": "COL-043",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-025",
+    "PRP-011"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-043-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 26,
+    "order": 199
+   },
+   "target": "COL-043-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-044-overview",
+   "code": "COL-044",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-026",
+    "PRP-025"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-044-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 26,
+    "order": 200
+   },
+   "target": "COL-044-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-045-overview",
+   "code": "COL-045",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-027",
+    "FOD-006",
+    "DEC-004"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-045-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 26,
+    "order": 201
+   },
+   "target": "COL-045-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-046-overview",
+   "code": "COL-046",
+   "purpose": "overview",
+   "category": "prop",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "PRP-028",
+    "PRP-025"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-046-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 26,
+    "order": 202
+   },
+   "target": "COL-046-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "COL-047-overview",
+   "code": "COL-047",
+   "purpose": "overview",
+   "category": "decor",
+   "approach": "group",
+   "requirement": "required",
+   "family": "collection-lineup@1",
+   "subjects": [
+    "DEC-019",
+    "PRP-017",
+    "FUR-014",
+    "FUR-012",
+    "PRP-025",
+    "PRP-028"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare COL-047-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 203
+   },
+   "target": "COL-047-overview-r01",
+   "plan": null
+  },
+  {
+   "id": "CH-03-delivery-motion",
+   "code": "CH-03",
+   "purpose": "delivery-motion",
+   "category": "people",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "character-turnaround@1",
+   "subjects": [
+    "CH-03",
+    "PRP-025",
+    "PRP-027"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare CH-03-delivery-motion-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 26,
+    "order": 204
+   },
+   "target": "CH-03-delivery-motion-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-024-starpost-system",
+   "code": "PRP-024",
+   "purpose": "starpost-system",
+   "category": "prop",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "PRP-023",
+    "PRP-024",
+    "PRP-025",
+    "PRP-026",
+    "PRP-027",
+    "PRP-028",
+    "PRP-029",
+    "PRP-030",
+    "DEC-019",
+    "CH-03",
+    "FUR-012",
+    "FUR-014",
+    "FOD-006"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-024-starpost-system-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 27,
+    "order": 205
+   },
+   "target": "PRP-024-starpost-system-r01",
+   "plan": null
+  },
+  {
+   "id": "BRD-001-wordmark",
+   "code": "BRD-001",
+   "purpose": "wordmark",
+   "category": "branding",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "brand-identity@1",
+   "subjects": [
+    "BRD-001"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 206
+   },
+   "target": "BRD-001-wordmark-r01",
+   "plan": {
+    "id": "BRD-001-wordmark-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BRD-001-emblem-icons",
+   "code": "BRD-001",
+   "purpose": "emblem-icons",
+   "category": "branding",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "brand-identity@1",
+   "subjects": [
+    "BRD-001"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    },
+    {
+     "code": "dependency",
+     "text": "Waits for BRD-001-wordmark."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 207
+   },
+   "target": "BRD-001-emblem-icons-r01",
+   "plan": {
+    "id": "BRD-001-emblem-icons-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BRD-002-bedroom-composition",
+   "code": "BRD-002",
+   "purpose": "bedroom-composition",
+   "category": "branding",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "illustration-master@1",
+   "subjects": [
+    "BRD-002",
+    "BRD-001",
+    "BRD-003"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    },
+    {
+     "code": "reference",
+     "text": "Coverage audit reference status original-master-custody-to-confirm."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 208
+   },
+   "target": "BRD-002-bedroom-composition-r01",
+   "plan": {
+    "id": "BRD-002-bedroom-composition-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BRD-002-modular-layers",
+   "code": "BRD-002",
+   "purpose": "modular-layers",
+   "category": "branding",
+   "approach": "group",
+   "requirement": "required",
+   "family": "component-library@1",
+   "subjects": [
+    "BRD-002",
+    "CH-04:Hatchling",
+    "CH-05:Hatchling",
+    "CH-06:Hatchling",
+    "CH-07:Hatchling",
+    "CH-02",
+    "CH-03",
+    "CH-13",
+    "ARC-001",
+    "T01",
+    "T02",
+    "PRP-025",
+    "PRP-026",
+    "PRP-008",
+    "PRP-005",
+    "FUR-003"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    },
+    {
+     "code": "dependency",
+     "text": "Waits for BRD-002-bedroom-composition."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 209
+   },
+   "target": "BRD-002-modular-layers-r01",
+   "plan": {
+    "id": "BRD-002-modular-layers-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BRD-003-responsive-menu",
+   "code": "BRD-003",
+   "purpose": "responsive-menu",
+   "category": "branding",
+   "approach": "system",
+   "requirement": "required",
+   "family": "responsive-screens@1",
+   "subjects": [
+    "BRD-003",
+    "BRD-001",
+    "BRD-002"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    },
+    {
+     "code": "dependency",
+     "text": "Waits for BRD-001-wordmark, BRD-002-bedroom-composition."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 210
+   },
+   "target": "BRD-003-responsive-menu-r01",
+   "plan": {
+    "id": "BRD-003-responsive-menu-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "BRD-002-atmosphere-transition",
+   "code": "BRD-002",
+   "purpose": "atmosphere-transition",
+   "category": "branding",
+   "approach": "system",
+   "requirement": "required",
+   "family": "motion-storyboard@1",
+   "subjects": [
+    "BRD-002",
+    "BRD-001",
+    "BRD-003"
+   ],
+   "disposition": "active-writer",
+   "eligible": false,
+   "stage": "Awaiting artwork",
+   "blockers": [
+    {
+     "code": "active-writer",
+     "text": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides is held by another writer (Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts)."
+    },
+    {
+     "code": "dependency",
+     "text": "Waits for BRD-002-bedroom-composition, BRD-002-modular-layers, BRD-001-wordmark."
+    }
+   ],
+   "next": "Leave to the active writer: Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides. Continue independent assignments.",
+   "priority": {
+    "batch": 2,
+    "order": 211
+   },
+   "target": "BRD-002-atmosphere-transition-r01",
+   "plan": {
+    "id": "BRD-002-atmosphere-transition-r01",
+    "status": "approved"
+   }
+  },
+  {
+   "id": "PRP-031-locomotive-turnaround",
+   "code": "PRP-031",
+   "purpose": "locomotive-turnaround",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-031"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-031-locomotive-turnaround-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 212
+   },
+   "target": "PRP-031-locomotive-turnaround-r01",
+   "plan": null
+  },
+  {
+   "id": "PRP-032-carriage-turnaround",
+   "code": "PRP-032",
+   "purpose": "carriage-turnaround",
+   "category": "prop",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "object-turnaround@1",
+   "subjects": [
+    "PRP-032",
+    "PRP-031"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare PRP-032-carriage-turnaround-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 213
+   },
+   "target": "PRP-032-carriage-turnaround-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-015-track-modules",
+   "code": "ARC-015",
+   "purpose": "track-modules",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-015",
+    "PRP-031",
+    "PRP-032"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare ARC-015-track-modules-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 214
+   },
+   "target": "ARC-015-track-modules-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-016-portal-construction",
+   "code": "ARC-016",
+   "purpose": "portal-construction",
+   "category": "architecture",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "architecture-documentation@1",
+   "subjects": [
+    "ARC-016",
+    "ARC-015"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare ARC-016-portal-construction-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 215
+   },
+   "target": "ARC-016-portal-construction-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-017-route-composition",
+   "code": "ARC-017",
+   "purpose": "route-composition",
+   "category": "architecture",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "ARC-017",
+    "ARC-015",
+    "ARC-016",
+    "PRP-031",
+    "PRP-032"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare ARC-017-route-composition-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 216
+   },
+   "target": "ARC-017-route-composition-r01",
+   "plan": null
+  },
+  {
+   "id": "ARC-017-encounter-states",
+   "code": "ARC-017",
+   "purpose": "encounter-states",
+   "category": "architecture",
+   "approach": "system",
+   "requirement": "required",
+   "family": "system-study@1",
+   "subjects": [
+    "ARC-017",
+    "PRP-031",
+    "PRP-032",
+    "FX-007"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare ARC-017-encounter-states-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 30,
+    "order": 217
+   },
+   "target": "ARC-017-encounter-states-r01",
+   "plan": null
+  },
+  {
+   "id": "UI-001-birth-entry",
+   "code": "UI-001",
+   "purpose": "birth-entry",
+   "category": "interface",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "interface-states@1",
+   "subjects": [
+    "UI-001",
+    "CH-03"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare UI-001-birth-entry-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 218
+   },
+   "target": "UI-001-birth-entry-r01",
+   "plan": null
+  },
+  {
+   "id": "UI-001-chart-confirmation",
+   "code": "UI-001",
+   "purpose": "chart-confirmation",
+   "category": "interface",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "interface-states@1",
+   "subjects": [
+    "UI-001",
+    "UI-002",
+    "CH-03"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare UI-001-chart-confirmation-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 219
+   },
+   "target": "UI-001-chart-confirmation-r01",
+   "plan": null
+  },
+  {
+   "id": "UI-001-responsive-accessibility",
+   "code": "UI-001",
+   "purpose": "responsive-accessibility",
+   "category": "interface",
+   "approach": "system",
+   "requirement": "required",
+   "family": "interface-states@1",
+   "subjects": [
+    "UI-001",
+    "UI-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare UI-001-responsive-accessibility-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 220
+   },
+   "target": "UI-001-responsive-accessibility-r01",
+   "plan": null
+  },
+  {
+   "id": "UI-001-guide-illustration",
+   "code": "UI-001",
+   "purpose": "guide-illustration",
+   "category": "interface",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "layered-graphic@1",
+   "subjects": [
+    "UI-001",
+    "CH-03"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare UI-001-guide-illustration-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 221
+   },
+   "target": "UI-001-guide-illustration-r01",
+   "plan": null
+  },
+  {
+   "id": "UI-002-celestial-icons",
+   "code": "UI-002",
+   "purpose": "celestial-icons",
+   "category": "interface",
+   "approach": "focus",
+   "requirement": "required",
+   "family": "wordmark-identity@1",
+   "subjects": [
+    "UI-002"
+   ],
+   "disposition": "new-plan",
+   "eligible": true,
+   "stage": "Not started",
+   "blockers": [],
+   "next": "Prepare UI-002-celestial-icons-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "priority": {
+    "batch": 18,
+    "order": 222
+   },
+   "target": "UI-002-celestial-icons-r01",
+   "plan": null
+  }
+ ],
+ "batches": [
+  {
+   "id": "PB-20261211-01",
+   "created": "2026-12-11T12:14:39.874Z",
+   "actor": "Claude Code",
+   "purpose": "P2 pilot: physical, collection and supplemental assignments",
+   "predecessor": null,
+   "source": {
+    "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc",
+    "authoredAt": null,
+    "request": null
+   },
+   "assignments": [
+    {
+     "id": "ARC-001-blueprint",
+     "target": "ARC-001-blueprint-r01",
+     "category": "architecture",
+     "family": "architecture-documentation@1",
+     "state": "approved",
+     "next": "Present ARC-001-blueprint-r01 for the founder's approval of that exact revision.",
+     "paths": {
+      "plan": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+      "brief": "concept-art/engine/plans/ARC-001-blueprint-r01.json",
+      "guide": "concept-art/engine/plans/ARC-001-blueprint-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {
+      "plan": "e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521",
+      "brief": "f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967",
+      "guide": "a982a24b24b003413c1ef6d0b2b1e6cf42c2503984a6acf41142bef36e019e70"
+     },
+     "verifiedOn": {
+      "ref": "origin/main",
+      "commit": "6f565e45531c0164184e9f5429a01305063683eb"
+     },
+     "open": [
+      {
+       "text": "All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.",
+       "blocking": false
+      },
+      {
+       "text": "Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.",
+       "blocking": false
+      },
+      {
+       "text": "CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.",
+       "blocking": false
+      },
+      {
+       "text": "No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.",
+       "blocking": false
+      },
+      {
+       "text": "Flue clearance to the loft beds is unresolved.",
+       "blocking": false
+      },
+      {
+       "text": "Current game screenshots were not available to inspect.",
+       "blocking": false
+      }
+     ],
+     "proposals": "- Two pages used; the states page and settings section hidden because the exterior and atmosphere sheets own those states.\n- Measured diagrams supplied as vector drawings, illustrations generated.\n- Provisional dimension table in §4, each value a proposed blockout starting point.\n- Loft placed over the back-right, above the washroom and stair head.\n- Stair along the right wall, rising to a small landing.\n- Door swings inward; hinge side settled in the blockout.\n- Openings as listed in §3: round window front-right and arched window front-left as in CF-03, kitchen window rear-left, circular stained-glass window on the left wall by the reading nook, small high washroom window rear-right, loft dormer over the loft.\n- Chimney flue from the back hearth, passing the loft edge and leaving the roof right of the apex as in CF-03.\n- Separation groups for the camera cutaway: roof and front wall arc.\n- Six swatches with the values in §5.",
+     "blockers": [],
+     "validation": {
+      "errors": 0,
+      "warnings": 0
+     }
+    },
+    {
+     "id": "COL-011-overview",
+     "target": "COL-011-overview-r01",
+     "category": "terrain",
+     "family": "surface-study@1",
+     "state": "approved",
+     "next": "Present COL-011-overview-r01 for the founder's approval of that exact revision.",
+     "paths": {
+      "plan": "concept-art/engine/plans/COL-011-overview-r01.md",
+      "brief": "concept-art/engine/plans/COL-011-overview-r01.json",
+      "guide": "concept-art/engine/plans/COL-011-overview-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {
+      "plan": "f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47",
+      "brief": "75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721",
+      "guide": "8ef26591d603a1b81ac3527ebfb0c026116ed800af6702509ee2559f7d843748"
+     },
+     "verifiedOn": {
+      "ref": "origin/main",
+      "commit": "6f565e45531c0164184e9f5429a01305063683eb"
+     },
+     "open": [
+      {
+       "text": "TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.",
+       "blocking": false
+      },
+      {
+       "text": "Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.",
+       "blocking": false
+      },
+      {
+       "text": "Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only.",
+       "blocking": false
+      }
+     ],
+     "proposals": "- Stone path as fitted irregular flagstones with moss joints, in the stepping stones' fieldstone.\n- Sand as fine warm pale sand with gentle ripples and a few pebble flecks.\n- Members shown as a 2 × 2 grid in register order.\n- States DRY, WET and FROSTED, with frost as a light dusting and full snow left to COL-012.\n- Four transitions: dirt to grass, stone to dirt, stepping stones in grass, sand to dirt.\n- Phone read on the planet's curve with a player doll and a fox hatchling.\n- Proposed widths and stone sizes in §4.\n- Five swatches with the values in §5, the sand value proposed without a reference.\n- Tint mask channels for moss, pebbles and a shared wet/frost overlay.",
+     "blockers": [],
+     "validation": {
+      "errors": 0,
+      "warnings": 0
+     }
+    },
+    {
+     "id": "CH-04-hatchling-expressions",
+     "target": "CH-04-hatchling-expressions-r01",
+     "category": "expression",
+     "family": "expression-sheet@1",
+     "state": "withdrawn",
+     "next": "Withdrawn; select it again in a new batch when wanted.",
+     "paths": {
+      "plan": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.md",
+      "brief": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.json",
+      "guide": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {
+      "plan": "4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71",
+      "brief": "f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11",
+      "guide": "543aa49431fbf590f39d2bc5cb3dcf5326b7d209c59208b1f5df89ca93f87e22"
+     },
+     "verifiedOn": {
+      "ref": "origin/main",
+      "commit": "6f565e45531c0164184e9f5429a01305063683eb"
+     },
+     "open": [
+      {
+       "text": "The Venus inner-ear ornament is canonical from hatching but not clearly shown in CH-04 or CH-08; the sheet keeps CH-04's plain inner ears and expressions must leave the ornament visible.",
+       "blocking": false
+      },
+      {
+       "text": "CH-04's identity status is legacy and its wingless turnaround is unlabelled; a fresh Hatchling identity, if wanted, would be a separate sheet this one follows.",
+       "blocking": false
+      },
+      {
+       "text": "No fox hatchling model exists yet to check motion and deformation limits against.",
+       "blocking": false
+      }
+     ],
+     "proposals": "- Facial direction for the five new states: happy, bashful, confused, proud and upset/pouty, as described in §3.\n- Grid order: the first six states in the main grid, the remaining seven in MORE EXPRESSIONS.\n- Body poses: sleepy stretch, curious head tilt, pounce and sweeping tail, adapted from the family's movements to hatchling anatomy.\n- MUTED shown with the happy state; REDUCED MOTION shown with the sleepy stretch.\n- Strip A delighted to neutral; Strip B startled to neutral; five steps each.\n- CH-04's unlabelled wingless turnaround treated as the Hatchling.",
+     "blockers": [],
+     "validation": {
+      "errors": 0,
+      "warnings": 0
+     }
+    }
+   ],
+   "packet": "# Review packet PB-20261211-01\n\nBatch source commit `5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc`. 0 of 3 assignment(s) are saved, verified on main and free of blocking open items. Batch completion is not approval: each plan becomes approved only when the founder approves that exact revision and the approval is recorded in the plan file.\n\n## ARC-001-blueprint-r01\n\nState: **approved**. Assignment ARC-001-blueprint (architecture, architecture-documentation@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/ARC-001-blueprint-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.md) — SHA-256 `e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521`\n- [concept-art/engine/plans/ARC-001-blueprint-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.json) — SHA-256 `f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967`\n- [concept-art/engine/plans/ARC-001-blueprint-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.guide.json) — SHA-256 `a982a24b24b003413c1ef6d0b2b1e6cf42c2503984a6acf41142bef36e019e70`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Two pages used; the states page and settings section hidden because the exterior and atmosphere sheets own those states.\n- Measured diagrams supplied as vector drawings, illustrations generated.\n- Provisional dimension table in §4, each value a proposed blockout starting point.\n- Loft placed over the back-right, above the washroom and stair head.\n- Stair along the right wall, rising to a small landing.\n- Door swings inward; hinge side settled in the blockout.\n- Openings as listed in §3: round window front-right and arched window front-left as in CF-03, kitchen window rear-left, circular stained-glass window on the left wall by the reading nook, small high washroom window rear-right, loft dormer over the loft.\n- Chimney flue from the back hearth, passing the loft edge and leaving the roof right of the apex as in CF-03.\n- Separation groups for the camera cutaway: roof and front wall arc.\n- Six swatches with the values in §5.\n\n### Panel coverage\n\n22 picture panels: 11 supplied, 11 generate. References: `concept-art/scenes/CF-03-the-cottage-at-twilight.png` (the cottage's silhouette, roof, door, windows and chimney (warm twilight light, not base colour)); `concept-art/places/LM-04-building-kit.png` (building-kit construction, materials and neutral swatches).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against architecture-documentation@1 (2026-12-11).\n\n### Open items\n\n- All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.\n- Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.\n- CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.\n- No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.\n- Flue clearance to the loft beds is unresolved.\n- Current game screenshots were not available to inspect.\n\n## COL-011-overview-r01\n\nState: **approved**. Assignment COL-011-overview (terrain, surface-study@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/COL-011-overview-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.md) — SHA-256 `f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47`\n- [concept-art/engine/plans/COL-011-overview-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.json) — SHA-256 `75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721`\n- [concept-art/engine/plans/COL-011-overview-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.guide.json) — SHA-256 `8ef26591d603a1b81ac3527ebfb0c026116ed800af6702509ee2559f7d843748`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Stone path as fitted irregular flagstones with moss joints, in the stepping stones' fieldstone.\n- Sand as fine warm pale sand with gentle ripples and a few pebble flecks.\n- Members shown as a 2 × 2 grid in register order.\n- States DRY, WET and FROSTED, with frost as a light dusting and full snow left to COL-012.\n- Four transitions: dirt to grass, stone to dirt, stepping stones in grass, sand to dirt.\n- Phone read on the planet's curve with a player doll and a fox hatchling.\n- Proposed widths and stone sizes in §4.\n- Five swatches with the values in §5, the sand value proposed without a reference.\n- Tint mask channels for moss, pebbles and a shared wet/frost overlay.\n\n### Panel coverage\n\n19 picture panels: 8 generate, 2 drawn, 9 plate; 4 shared picture group(s). References: `concept-art/places/LM-03-paths-rests-and-waymarks.png` (stepping stones, earth path edge, moss stone and seasonal path treatment); `concept-art/scenes/CF-01-orchard-approach.png` (stepping stones in grass over the planet's curve, in daylight); `concept-art/places/LM-04-building-kit.png` (neutral-lit fieldstone shared with the cottage plinth).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against surface-study@1 (2026-12-11).\n\n### Open items\n\n- TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.\n- Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.\n- Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only.\n\n## CH-04-hatchling-expressions-r01\n\nState: **withdrawn**. Assignment CH-04-hatchling-expressions (expression, expression-sheet@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.md) — SHA-256 `4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71`\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.json) — SHA-256 `f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11`\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json) — SHA-256 `543aa49431fbf590f39d2bc5cb3dcf5326b7d209c59208b1f5df89ca93f87e22`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Facial direction for the five new states: happy, bashful, confused, proud and upset/pouty, as described in §3.\n- Grid order: the first six states in the main grid, the remaining seven in MORE EXPRESSIONS.\n- Body poses: sleepy stretch, curious head tilt, pounce and sweeping tail, adapted from the family's movements to hatchling anatomy.\n- MUTED shown with the happy state; REDUCED MOTION shown with the sleepy stretch.\n- Strip A delighted to neutral; Strip B startled to neutral; five steps each.\n- CH-04's unlabelled wingless turnaround treated as the Hatchling.\n\n### Panel coverage\n\n30 picture panels: 30 generate. References: `concept-art/companions/CH-04-fox-family.png` (the fox's identity; the wingless turnaround treated as the Hatchling); `concept-art/companions/CH-08-hatchling-expressions.png` (the original eight hatchling states and sleepy stretch, fox row).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against expression-sheet@1 (2026-12-11).\n\n### Open items\n\n- The Venus inner-ear ornament is canonical from hatching but not clearly shown in CH-04 or CH-08; the sheet keeps CH-04's plain inner ears and expressions must leave the ornament visible.\n- CH-04's identity status is legacy and its wingless turnaround is unlabelled; a fresh Hatchling identity, if wanted, would be a separate sheet this one follows.\n- No fox hatchling model exists yet to check motion and deformation limits against.\n\n## Not in this decision\n\n- ARC-001-blueprint-r01: approved. Present ARC-001-blueprint-r01 for the founder's approval of that exact revision.\n- COL-011-overview-r01: approved. Present COL-011-overview-r01 for the founder's approval of that exact revision.\n- CH-04-hatchling-expressions-r01: withdrawn. Withdrawn; select it again in a new batch when wanted.\n\n"
+  }
+ ]
+}

@@ -318,3 +318,56 @@ test('an approved plan may re-pin its guide, and nothing else may change with it
   assert.equal(guideRePinOnly(before, Buffer.from(JSON.stringify({ format: 'wsh-studio-panel-guide', planSha256: 'wrong', text: { a: 'x' } })), plan), false);
   assert.equal(guideRePinOnly(null, pin(), plan), false);
 });
+
+// ---------- P3: the Studio's snapshot, its offline request and adopting Studio results ----------
+
+test('the Studio snapshot is deterministic and builds the same portable request as the command line', async () => {
+  const { buildSnapshot, OVERVIEW_PATH, CONTEXT_PATH } = await import('../lib/snapshot.mjs');
+  const { renderRequest } = await import('../lib/render.mjs');
+  const { sharedContext } = await import('../lib/context.mjs');
+  const { guideRequest } = await import('../../concept-art/studio/src/panel-guide.js');
+  const { guideStub } = await import('../../concept-art/studio/src/planner-core.js');
+  const { template: loadTemplate, refOf } = await import('../../studio-agent/lib/studio.mjs');
+  const a = await buildSnapshot(ev, rec), b = await buildSnapshot(ev, rec);
+  assert.deepEqual(a, b);
+  const overview = JSON.parse(a[OVERVIEW_PATH]), context = JSON.parse(a[CONTEXT_PATH]);
+  assert.ok(!a[OVERVIEW_PATH].includes(commit) && !a[CONTEXT_PATH].includes(commit), 'no commit inside: the build names it');
+  assert.equal(overview.rows.length, rows.length);
+  assert.equal(Object.keys(context.contexts).length, rows.filter((r) => r.eligible).length);
+  assert.deepEqual(overview.recommended.picks, recommend(rows, { size: 5 }).picks.map((r) => r.id));
+  assert.ok(overview.batches.some((x) => x.id === 'PB-20261211-01' && x.assignments.find((y) => y.id === 'CH-04-hatchling-expressions').state === 'withdrawn'));
+  // The browser's route: snapshot context plus the guide rules it compiles itself from the same template.
+  const ids = overview.recommended.picks.slice(0, 2);
+  const studio = [];
+  for (const id of ids) {
+    const c = context.contexts[id];
+    const { template, layout } = await loadTemplate(refOf(c.family));
+    studio.push({ ...c, guideRules: guideRequest(template, layout, guideStub(c), { family: c.family }) });
+  }
+  const full = [];
+  for (const id of ids) full.push(await assignmentContext(row(id), ev));
+  const batch = { id: 'PB-20990101-01', created: NOW, source: { commit }, assignments: ids.map((id) => ({ id })) };
+  assert.equal(renderRequest(batch, { ...context.shared, commit }, studio), renderRequest(batch, sharedContext(commit), full));
+});
+
+test('Studio results are adopted only when nothing they depend on changed since the request commit', async () => {
+  const { adoptResults, changedSince } = await import('../lib/results.mjs');
+  const id = recommend(rows, { size: 1 }).picks[0].id;
+  const results = (sourceCommit) => ({ format: 'wsh-concept-planner-results', version: 1, batch: 'SR-20261211-0badc0de', sourceCommit, author: 'test',
+    results: [{ assignment: id, outcome: 'blocked', blockers: ['A reference the test does not have.'] }] });
+  const ok = await adoptResults(results(commit), { ev, rows, now: NOW, dryRun: true });
+  assert.deepEqual(ok.refused, []);
+  assert.equal(ok.outcomes[0].result, 'blocked');
+  assert.equal(ok.batch.source.request, 'SR-20261211-0badc0de');
+  assert.equal(ok.batch.source.authoredAt, commit);
+  // Just before the last change to a shared source (AGENTS.md), drafts would rest on old evidence: refused.
+  const { git } = await import('../lib/evidence.mjs');
+  const old = git('rev-parse', `${git('log', '-1', '--format=%H', '--', 'AGENTS.md')}^`);
+  assert.ok(changedSince(old, rows, [id], ev).paths.length > 0);
+  const stale = await adoptResults(results(old), { ev, rows, now: NOW, dryRun: true });
+  assert.match(stale.refused[0], /changed since the Studio request's commit/);
+  const unknown = await adoptResults(results('f'.repeat(40)), { ev, rows, now: NOW, dryRun: true });
+  assert.match(unknown.refused[0], /not in this repository/);
+  const batchResults = await adoptResults({ ...results(commit), batch: 'PB-20261211-01' }, { ev, rows, now: NOW, dryRun: true });
+  assert.match(batchResults.refused[0], /is a planner batch/);
+});

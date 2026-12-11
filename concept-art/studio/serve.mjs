@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4173);
@@ -19,6 +20,12 @@ export function startServer(p = port) {
     if (path === '/') { res.writeHead(302, { Location: '/concept-art/studio/' }).end(); return; }
     // The shared workspace (M6 Stage 2) lives only on the hosted Studio; here the Studio is told so, quietly.
     if (path === '/concept-art/studio/api/workspace/status') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end('{"available":false}'); return; }
+    // Batch planning pins a request to a commit. The hosted build names its own (build.json); here, only for the
+    // planner, it is the checkout's HEAD, marked local. build.json stays absent so other records say "local".
+    if (path === '/concept-art/studio/api/local/head') {
+      let commit = null; try { commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify({ commit, local: true })); return;
+    }
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(root, path));
     if (!file.startsWith(root + sep) || file.split(sep).some((part) => part.startsWith('.') && part.length > 1)) { res.writeHead(403).end(); return; }

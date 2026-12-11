@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 15,
-   "sha256": "3bb6bfd9798f7e0aecf784112761bff1e63c89e1effa0130c083dada5eb7e385"
+   "sha256": "f8dfe30ef9146585e8ea57062f52d4710e5115cb75f6bd0b909420c7c4cfac6c"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -398,7 +398,7 @@
     {
      "id": "MAT-015-surface-study-r01",
      "revision": 1,
-     "status": "awaiting-approval",
+     "status": "approved",
      "statusDate": "2026-12-11",
      "path": "concept-art/engine/plans/MAT-015-surface-study-r01.md",
      "review": null
@@ -2290,7 +2290,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 25
+   "info": 26
   },
   "issues": [
    {
@@ -2459,6 +2459,13 @@
     "code": "register-pointer",
     "subject": "COL-011-overview",
     "text": "Plan COL-011-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "MAT-015-surface-study",
+    "text": "Plan MAT-015-surface-study-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
    },
    {

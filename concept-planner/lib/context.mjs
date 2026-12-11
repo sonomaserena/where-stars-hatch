@@ -4,6 +4,7 @@
 // dependencies and the audit's resolutions. Context is data for the authoring agent; it carries no authority.
 import { CATALOG } from '../../concept-art/studio/src/catalog.js';
 import { guideRequest } from '../../concept-art/studio/src/panel-guide.js';
+import { guideStub } from '../../concept-art/studio/src/planner-core.js';
 import { PHYSICAL } from '../../concept-art/studio/src/production.js';
 import { DESTINATION_TEXT, destinationOf } from '../../concept-art/studio/src/register.js';
 import { resolveSubject } from '../../studio-agent/lib/studio.mjs';
@@ -80,12 +81,25 @@ export const targetPaths = (target) => ({
 
 // Inputs whose change makes an unfinished assignment stale. Keys are stable names; values are checksums.
 // The batch's own target plan is excluded so its arrival does not stale itself.
+// The register's part of an assignment's inputs, from the register JSON alone, so it can be recomputed from the
+// register at any commit (import --adopt compares a Studio request's commit with now).
+export function registerInputs(reg, id) {
+  const s = reg.assignments.find((x) => x.id === id);
+  if (!s) return { [`register:assignment/${id}`]: null };
+  const assets = new Map(reg.assets.map((a) => [a.id, a]));
+  const subjects = s.subjects.flatMap((x) => [assets.get(x), assets.get(assets.get(x)?.parentId)]).filter(Boolean);
+  const coll = s.collectionId ? reg.collections.find((c) => c.id === s.collectionId) : null;
+  return {
+    [`register:assignment/${s.id}`]: valueSha(s),
+    [`register:subjects/${s.id}`]: valueSha(subjects),
+    ...(coll ? { [`register:collection/${coll.id}`]: valueSha(coll) } : {}),
+  };
+}
+
 export function inputsFor(row, ev) {
   const reg = ev.register;
   const s = reg.assignments.find((x) => x.id === row.id);
   const assets = new Map(reg.assets.map((a) => [a.id, a]));
-  const subjects = s.subjects.flatMap((id) => [assets.get(id), assets.get(assets.get(id)?.parentId)]).filter(Boolean);
-  const coll = s.collectionId ? reg.collections.find((c) => c.id === s.collectionId) : null;
   const refs = referencePaths(s, assets);
   const specs = specifications(s, assets);
   const layoutPath = row.family ? `concept-art/studio/${CATALOG[row.family].path}` : null;
@@ -93,9 +107,7 @@ export function inputsFor(row, ev) {
   const coverage = ev.production.coverage?.[s.category] ?? null;
   const production = productionFor(s.subjects.map((id) => assets.get(id)));
   return {
-    [`register:assignment/${s.id}`]: valueSha(s),
-    [`register:subjects/${s.id}`]: valueSha(subjects),
-    ...(coll ? { [`register:collection/${coll.id}`]: valueSha(coll) } : {}),
+    ...registerInputs(reg, s.id),
     [`coverage:${s.category}`]: valueSha(coverage),
     [`plans:${s.id}`]: valueSha(others),
     ...(layoutPath ? fingerprint([layoutPath]) : {}),
@@ -133,7 +145,7 @@ export async function assignmentContext(row, ev) {
   const target = row.target;
   // The Studio's own guide request for this sheet, with the plan named but not yet written.
   const { template, layout } = await loadTemplate({ ...refOf(row.family) });
-  const stub = { id: target, title: subj.plan?.title ?? `${s.code} ${s.purpose}`, status: row.disposition === 'add-guide' ? row.plan.status : 'to be written in this batch', markdown: targetPaths(target).plan };
+  const stub = guideStub({ target, disposition: row.disposition, approvedPlan: row.disposition === 'add-guide' ? { ...row.plan, title: subj.plan?.title ?? row.plan?.title } : null, register: s, paths: targetPaths(target) });
   const guideRules = guideRequest(template, layout, stub, { family: row.family });
   return {
     id: s.id, disposition: row.disposition, target, deliverables, paths: targetPaths(target), family: row.family,

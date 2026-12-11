@@ -61,4 +61,36 @@ Built in `concept-planner/`. It has the commands `reconcile`, `recommend`, `prep
 
 Batch PB-20261211-01 saved three plans to main for founder review: ARC-001-blueprint-r01, COL-011-overview-r01 and CH-04-hatchling-expressions-r01, all `awaiting-approval` and verified byte for byte at `6f565e4`. The pilot found three tooling defects, now fixed; the planner tests now number 14. See the [pilot record](pilot.md) and the [review packet](../../concept-planner/runs/PB-20261211-01/review-packet.md).
 
-**Gate.** P2 closes when the founder reviews the packet. P3 waits for that review, and P4 for founder acceptance of the pilot.
+**Founder decision, December 11, 2026.** ARC-001-blueprint-r01 and COL-011-overview-r01 approved with their briefs and guides; the plan files record it, at immutable approval target `6f565e4`, and each guide's `planSha256` was re-pinned to the approved bytes. CH-04's creative direction was approved subject to one targeted correction: r01 said no fox hatchling model exists, and `assets/hatchlings/hatchling-fox.glb` does. The P2 pilot was accepted for its demonstrated scope, and P3 authorized with a private Studio deployment after validation.
+
+**The CH-04 correction.** The miss came from a truncated file search during authoring. [CH-04-hatchling-expressions-r02](../../concept-art/engine/plans/CH-04-hatchling-expressions-r02.md) keeps r01's creative direction and anchors identity to the model as the game draws it. The anchor is the runtime study in the founder visual review, extracted as `asset-foundry/integration/fox-hatchling-runtime-study.png`. The plan keeps three kinds of evidence apart: recorded provenance (Meshy tasks, founder shape approval), what was inspected (GLB structure, game code, the rendered study), and what the rig cannot do today (open mouth, wink, arc eyes, gaze, leg poses). r01 is superseded and withdrawn from the batch. The lesson went into the planner: character contexts now list existing production models, and a new plan that omits a model the game loads is refused.
+
+## P3: Batch planning in the Studio
+
+Plans → **Batch planning**, beside Saved plans, so the main navigation is unchanged on a phone. It has five screens:
+
+- **Overview:** eligible, protected, blocked and waiting-on-the-founder counts, and each batch's states in words.
+- **Select:** 3–5 assignments from the recommendation.
+- **Request:** the portable request, built offline and pinned to the build's commit, with copy, view and save routes.
+- **Results:** a first look at a returned results file, plus the exact `import` command.
+- **Review:** exact revisions, proposed choices, open items, and a composed Approve / Correct / Exclude message. It also opens approved plans as new sheets.
+
+Nothing in the workspace writes to the repository, records an approval, generates, spends or stores a credential.
+
+**How.**
+
+- One browser-safe core (`concept-art/studio/src/planner-core.js`) now holds the dispositions, recommendation, plan contract, request renderer and results format for the command line and the Studio alike.
+- `snapshot` writes `library/planner.json` and `planner-context.json` deterministically, and the deployment rebuilds them when stale.
+- `import --adopt` turns results for a Studio request into a batch, but only if nothing those assignments depend on changed since the request's commit.
+- A test proves that a request built from the snapshot is byte-identical to the command line's.
+
+**Tests run.**
+
+- `concept-planner/test/planner.test.mjs`: 18 of 18 pass.
+- `concept-art/studio/test/planner.test.mjs`: pure checks, plus one pass on an emulated iPhone 13 and iPad (gen 7) in Chromium, covering overflow, touch targets of 38 px or more, request, results, review and no console errors. Both pass.
+- Once, at the deployment-ready checkpoint, the full Studio suite (`node --test test/*.test.mjs`, 280 tests). It found one regression: a local `build.json` route made the Generate tool record a commit for a local copy. That was fixed, and the affected files (`generate`, `planner`) were rerun and pass.
+- Also: `validate.mjs`, the library check and `snapshot --check`.
+
+Emulation is not a real-device test. A physical iPhone check remains the founder's.
+
+**Gate.** P4 large-scale planning, the cottage blockout and any generation stay unauthorized.
