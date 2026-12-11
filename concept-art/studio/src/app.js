@@ -660,16 +660,23 @@ async function renderHome() {
   const shelves = new Map();
   for (const e of layouts) { const g = e.group ?? 'Other'; if (!shelves.has(g)) shelves.set(g, []); shelves.get(g).push(e); }
   const narrow = matchMedia('(max-width: 700px)').matches; // phones open the first shelf only
-  $('home-templates').innerHTML = [...shelves].map(([g, list], i) => `<details class="shelf" ${!narrow || i === 0 ? 'open' : ''}><summary><b>${esc(g)}</b> <span class="muted">${list.length}</span></summary><div class="tgrid">${list.map((e) => {
+  const cards = (list) => list.map((e) => {
     const s = serves(e.key);
     return `<div class="tcard"><img data-preview="${esc(e.key)}" alt="" loading="lazy" width="768" height="512"><div><span class="t"><strong>${esc(e.title)}</strong>${s.length ? `<span class="muted">${esc(s.join(', '))}</span>` : ''}</span><button data-new="${e.key}">New sheet</button></div></div>`;
-  }).join('')}</div></details>`).join('');
+  }).join('');
+  $('experience-types').innerHTML = cards(shelves.get('Experience design') ?? []);
+  shelves.delete('Experience design');
+  $('home-templates').innerHTML = [...shelves].map(([g, list], i) => `<details class="shelf" ${!narrow || i === 0 ? 'open' : ''}><summary><b>${esc(g)}</b> <span class="muted">${list.length}</span></summary><div class="tgrid">${cards(list)}</div></details>`).join('');
   for (const e of layouts) loadJson(e.path).then((l) => {
     const img = document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`);
     if (img) { img.onerror = () => img.remove(); img.src = new URL(`previews/${l.id}-${l.pages[0].id}.jpg`, STUDIO).href; }
   }).catch(() => document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`)?.remove());
   await renderDrafts();
   const lib = await loadLibrary().catch(() => null);
+  const plans = lib?.plans.filter((p) => ['BRD-001', 'BRD-002', 'BRD-003'].includes(p.code)) ?? [];
+  $('experience-plans').innerHTML = plans.length
+    ? plans.map((p) => `<button data-open-plan="${esc(p.id)}">${esc(p.title)}</button>`).join('')
+    : '<p class="muted">The plan library is unavailable.</p>';
   $('home-repo').innerHTML = lib ? lib.projects.map((p) => `<div class="row"><button data-repo-project="${esc(p.path)}">Open</button><span><strong>${esc([p.asset?.code, p.asset?.title].filter(Boolean).join(' ') || p.id)}</strong> <span class="muted">${esc(p.template.id)} r${p.template.revision} · ${esc(p.status)}</span></span></div>`).join('') : '';
   $('storage-note').textContent = state.storage;
   renderShared();
@@ -1616,6 +1623,7 @@ function bind() {
   $('view-projects').addEventListener('click', async (e) => {
     const t = e.target;
     try {
+      if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; showView('plans'); return; }
       if (t.id === 'home-batch-run') return await packageDrafts([...document.querySelectorAll('[data-batch-draft]:checked')].map((x) => x.dataset.batchDraft));
       if (t.dataset.new) await newSheet(t.dataset.new);
       if (t.dataset.draft) { const d = await store.getDraft(t.dataset.draft); await openProject(d.project, { note: 'Opened local draft' }); }
