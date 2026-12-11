@@ -110,3 +110,4 @@ The tests use synthetic pictures that say SYN on them; no concept art is involve
 - Text widths are measured in Chromium. Safari's font rendering may differ slightly; the Studio's own check runs again on the founder's device when the sheet opens.
 - Physical iPhone and iPad import of very large files is untested.
 - Plans that give their panel arrangement as a table (BOT-023 does) still need an agent to read it and write the expectations; the tool does not parse plan prose.
+- An empty panel's placeholder shows the family's generic wording (for example "Detail · BUD & BLOOM"), even when the job or the founder has given the panel a different caption ("BUTTON & MATURE CAP"). The wording is part of the Studio's template code, not the project, so the agent cannot change it; the same happens when a panel is renamed by hand. Fixing it is a small Studio change that would deploy the Studio, so it waits for authorization.
