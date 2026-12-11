@@ -2,12 +2,12 @@
 // selectively from the approved plan, the canonical generation context, the register, the sheet and the
 // founder's reference choices. Provider-independent: the same package is copied into ChatGPT by hand or
 // sent to Sunburst, so both routes get identical prompts and references. Pure and DOM-free.
-import { panels, identityOf, sheetDestination, APPROVED_PLAN } from './production.js';
+import { panels, identityOf, sheetDestination, APPROVED_PLAN, SPEC_FOR_SECTION, NO_TEXT } from './production.js';
 import { paletteOf } from './batch.js';
 import { holdFor } from './holds.js';
 import { displayName, sourceName, placementsOf, distinguish } from './artwork-names.js';
 import { linkMismatch } from './plan-link.js';
-import { soloPanelPrompt } from './panel-guide.js';
+import { soloPanelPrompt, swatchName } from './panel-guide.js';
 
 export { holdFor };
 
@@ -130,20 +130,40 @@ export function replaceReferenceLines(prompt, lines) {
   return prompt.slice(0, start) + 'REFERENCE IMAGES\n' + (lines.join('\n') || 'None.') + prompt.slice(end);
 }
 
-// What the sheet or the chosen panels look like, in words a generator can follow.
-function layoutText(template, project, target) {
+// What the sheet or the chosen panels look like, in words a generator can follow. For chosen panels, each one says
+// what it shows: the panel guide's subject when there is one, otherwise its caption and the plan passages its
+// section draws on.
+function layoutText(template, project, target, plan = null) {
   const ps = panels(template, project).filter((p) => p.status !== 'hidden');
   const chosen = target.kind === 'panels' ? ps.filter((p) => target.ids.includes(p.id)) : ps;
   const shape = (b) => { const r = b.w / b.h; return r > 1.05 ? `landscape ${r.toFixed(2)}:1` : r < 0.95 ? `portrait 1:${(1 / r).toFixed(2)}` : 'square'; };
+  if (target.kind === 'panels') {
+    const gp = project.production?.guide?.panels ?? {};
+    const spec = plan?.spec ?? {};
+    const one = chosen.length === 1;
+    const head = one ? 'Make one picture for this panel. It is cropped into the sheet later, so fill the panel\'s shape.'
+      : `Make ${chosen.length} separate pictures, one per panel, in this order. Keep one scale, ground line and light across them so they read as a set.`;
+    // A guide's subject belongs to its panel; a plan passage shared by several panels is stated once for all of them.
+    const shared = new Map();
+    const body = chosen.map((p) => {
+      const g = gp[p.id];
+      const line = `${p.label}${p.sublabel ? ` — ${p.sublabel}` : ''} (${shape(p.box)}${p.section ? `, ${p.section.replace(/-/g, ' ')} section` : ''}).`;
+      if (g?.subject) return `${line} Show: ${g.subject.trim()}${g.purpose ? ` Purpose: ${g.purpose.trim()}` : ''}`;
+      const fields = (SPEC_FOR_SECTION[p.section] ?? ['identity']).filter((f) => spec[f]);
+      const passage = fields.map((f) => plainSentences(spec[f], 500)).join(' ');
+      if (passage) { if (!shared.has(passage)) shared.set(passage, []); shared.get(passage).push(p.label); }
+      return line;
+    });
+    for (const [passage, labels] of shared) body.push(`From the plan${labels.length > 1 ? `, for ${labels.join(', ')}` : ''}: ${passage}`);
+    return [head, ...body].join('\n');
+  }
   const groups = new Map();
   for (const p of chosen) {
     const k = p.section ?? 'sheet';
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(p);
   }
-  const head = target.kind === 'panels'
-    ? `Artwork for ${chosen.length} panel${chosen.length === 1 ? '' : 's'} of the sheet, each as its own clean picture with no labels inside it. Keep one scale, ground line and light across them.`
-    : `One complete production concept sheet, ${template.canvas.width} × ${template.canvas.height} (landscape ${(template.canvas.width / template.canvas.height).toFixed(2)}:1), with a title, the panels below in reading order and a labelled swatch strip. Labels sit outside the artwork.`;
+  const head = `One complete production concept sheet, ${template.canvas.width} × ${template.canvas.height} (landscape ${(template.canvas.width / template.canvas.height).toFixed(2)}:1), with a title, the panels below in reading order and a labelled swatch strip. Labels sit outside the artwork.`;
   return [head, ...[...groups].map(([sec, list]) => `${sec.replace(/-/g, ' ').toUpperCase()}: ${list.map((p) => `${p.label} (${shape(p.box)}${p.required ? '' : ', optional'})`).join('; ')}`)].join('\n');
 }
 
@@ -198,24 +218,39 @@ export function assemblePackage({ template, project, register = null, plan = nul
   } else if (guided) {
     add('guide', `Panel guide — ${guided.label}`, guided.prompt, project.production?.guide?.applied?.path ?? `panel guide (${project.production?.guide?.applied?.source ?? 'on this sheet'})`);
     add('references', 'Reference images', refLines.join('\n'), 'founder selection');
+    if (references.length) add('preserve', ctx.preserve?.title, ctx.preserve?.text, ctx.preserve?.sources?.join(', '));
   } else {
-    add('task', 'Task', `Create ${target.kind === 'panels' ? 'panel artwork' : 'a professional Where Stars Hatch production concept sheet'} for ${name}${id.assignment ? ` (sheet ${id.assignment})` : ''}.`, 'sheet identity');
+    const forPanels = target.kind === 'panels';
+    const n = forPanels ? target.ids.length : 0;
+    add('task', 'Task', forPanels
+      ? `Create the artwork for ${n === 1 ? 'one panel' : `${n} panels`} of the ${name} concept sheet${id.assignment ? ` (sheet ${id.assignment})` : ''}. ${n === 1 ? 'This is a single panel picture' : 'These are panel pictures'}, not the whole sheet: no sheet title, other panels, swatch strip, labels or captions.`
+      : `Create a professional Where Stars Hatch production concept sheet for ${name}${id.assignment ? ` (sheet ${id.assignment})` : ''}.`, 'sheet identity');
     add('references', 'Reference images', refLines.join('\n'), 'founder selection');
-    add('plan', `Approved concept plan${link ? ` — ${link.id}${link.statusDate ? ', ' + link.status + ' ' + link.statusDate : ''}` : ''}`, brief ?? [spec.identity, spec.states].filter(Boolean).map((s) => plainSentences(s, 1400)).join('\n'), link?.markdown);
-    add('layout', 'Sheet layout and panels', layoutText(template, project, target), `${template.id}@${template.revision}`);
+    add('layout', forPanels ? (n === 1 ? 'The panel to make' : 'The panels to make') : 'Sheet layout and panels', layoutText(template, project, target, plan), `${template.id}@${template.revision}`);
+    const planText = brief ?? [spec.identity, spec.states].filter(Boolean).map((s) => plainSentences(s, 1400)).join('\n');
+    add('plan', `Approved concept plan${link ? ` — ${link.id}${link.statusDate ? ', ' + link.status + ' ' + link.statusDate : ''}` : ''}${forPanels ? ' (context)' : ''}`,
+      forPanels && planText ? `The plan's brief for the whole sheet, for identity, palette and limits only. Make only what is described under ${n === 1 ? 'The panel to make' : 'The panels to make'}.\n${planText}` : planText, link?.markdown);
     add('folkcraft', ctx.folkcraft?.title, ctx.folkcraft?.text, ctx.folkcraft?.sources?.join(', '));
-    add('standard', ctx.standard?.title, ctx.standard?.text, ctx.standard?.sources?.join(', '));
+    if (!forPanels) add('standard', ctx.standard?.title, ctx.standard?.text, ctx.standard?.sources?.join(', '));
     add('materials', 'Palette, materials and proportions', [
-      pal.length ? `Swatches (name and value): ${pal.map((c) => `${c.name || 'unnamed'} ${c.hex}`).join(', ')}.` : '',
+      pal.length ? `Swatches (name and value): ${pal.map((c) => `${swatchName(c.name)} ${c.hex}`).join(', ')}.` : '',
       spec.materials ? `Materials: ${plainSentences(spec.materials)}` : '',
       spec.scale ? `Proportions and scale: ${plainSentences(spec.scale)}` : '',
     ].filter(Boolean).join('\n'), 'sheet swatches and plan specification');
-    add('negative', ctx.negative?.title, [ctx.negative?.text, ...reqs.map((r) => `${r.kind}: ${r.text}`)].filter(Boolean).join('\n'), ctx.negative?.sources?.join(', '));
+    // The general negative-space rule is about built 3D forms; the plan's own requirements apply everywhere.
+    // A requirement that only repeats the plan's scale text, already given above, is left out.
+    const shown = new Set([spec.scale, spec.materials].filter(Boolean).map((t) => plainSentences(t)));
+    const reqLines = reqs.filter((r) => !shown.has(plainSentences(r.text))).map((r) => `${r.kind}: ${r.text}`);
+    const general = dest === '3d' ? ctx.negative?.text : null;
+    add('negative', general ? ctx.negative?.title : 'Requirements from the plan', [general, ...reqLines].filter(Boolean).join('\n'), general ? ctx.negative?.sources?.join(', ') : 'plan requirements');
     add('production', context?.destinations?.[dest]?.title, context?.destinations?.[dest]?.text, `destination ${dest}`);
-    add('preserve', ctx.preserve?.title, [ctx.preserve?.text, spec.variation ? `Permitted variation only: ${plainSentences(spec.variation, 500)}` : ''].filter(Boolean).join('\n'), ctx.preserve?.sources?.join(', '));
-    add('avoid', ctx.avoid?.title, ctx.avoid?.text, ctx.avoid?.sources?.join(', '));
+    const keep = references.length ? ctx.preserve : ctx['preserve-unreferenced'] ?? ctx.preserve;
+    add('preserve', keep?.title, [keep?.text, spec.variation ? `Permitted variation only: ${plainSentences(spec.variation, 500)}` : ''].filter(Boolean).join('\n'), keep?.sources?.join(', '));
+    add('avoid', ctx.avoid?.title, [ctx.avoid?.text, forPanels ? NO_TEXT : ''].filter(Boolean).join('\n'), ctx.avoid?.sources?.join(', '));
     add('decisions', ctx.decisions?.title, ctx.decisions?.text, ctx.decisions?.sources?.join(', '));
-    add('repeat', 'Critical (repeated)', `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Every panel labelled outside the artwork, nothing cropped, nothing added that the plan does not ask for, the same design in every view.`, 'prompting practice');
+    add('repeat', 'Critical (repeated)', forPanels
+      ? `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Make only ${n === 1 ? 'this panel' : 'these panels'}: no text inside the picture, nothing cropped, nothing added that the plan does not ask for.`
+      : `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Every panel labelled outside the artwork, nothing cropped, nothing added that the plan does not ask for, the same design in every view.`, 'prompting practice');
   }
   const assembled = sections.filter((s) => s.on).map((s) => `${s.title.toUpperCase()}\n${s.text}`).join('\n\n');
   const prompt = promptOverride ?? assembled;

@@ -3,7 +3,7 @@
 // it shows, how it is made and what it must match. The Studio adds what only it knows (geometry, generator canvas,
 // palette, canonical context) and compiles every prompt the same way on every device and in the agent.
 // Pure and DOM-free. A guide is data: it is parsed as JSON and never executed. It cannot approve, lock or review.
-import { panels, identityOf, sheetDestination, APPROVED_PLAN, inheritFromPlan, BRIEF_STYLE } from './production.js';
+import { panels, identityOf, sheetDestination, APPROVED_PLAN, inheritFromPlan, BRIEF_STYLE, NO_TEXT } from './production.js';
 import { paletteOf } from './batch.js';
 import { layoutControls } from './layout.js';
 import { sizeOptions, parseSize } from './sunburst-cost.js';
@@ -332,6 +332,8 @@ export function generationPlan(template, project, { provider = 'chatgpt' } = {})
 
 // ---------- prompts ----------
 
+// Swatch names as words: 'MIDNIGHT INDIGO' reads as 'Midnight indigo'; names already in mixed case stay.
+export const swatchName = (n) => { const t = String(n || 'unnamed').replace(/\s+/g, ' ').trim(); return t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t; };
 const sentence = (s) => { const t = String(s ?? '').trim(); return !t ? '' : /[.!?)]$/.test(t) ? t : t + '.'; };
 const pct = (s) => `${Math.round((s / EXPORT_SCALE) * 100)}%`;
 
@@ -385,12 +387,14 @@ export function itemPrompt(template, project, item, { plan = null, register = nu
   lines.push('', `Style: ${BRIEF_STYLE[dest] ?? BRIEF_STYLE['3d']}`);
   if (ctx.folkcraft?.text) lines.push(ctx.folkcraft.text);
   const pal = paletteOf(template, project).filter((c) => c.hex);
-  if (pal.length) lines.push(`Palette: ${pal.map((c) => `${(c.name || 'unnamed').replace(/\n/g, ' ')} ${c.hex}`).join(', ')}.`);
+  if (pal.length) lines.push(`Palette: ${pal.map((c) => `${swatchName(c.name)} ${c.hex}`).join(', ')}.`);
   if (dest === '3d' && ctx.negative?.text) lines.push(ctx.negative.text);
-  if (ctx.preserve?.text) lines.push(ctx.preserve.text);
+  // The identity-matching rule needs a picture to match; Sunburst's references are added with the package.
+  const keep = refs.length && !sb ? ctx.preserve : ctx['preserve-unreferenced'] ?? ctx.preserve;
+  if (keep?.text) lines.push(keep.text);
   const exclude = item.ids.map((sid) => gp[sid]?.exclude).filter(Boolean);
   lines.push(`Avoid: ${[ctx.avoid?.text?.replace(/^(No|Avoid)\s/i, '').replace(/\.$/, ''), ...exclude].filter(Boolean).map((s) => s.replace(/\.$/, '')).join('; ')}.`);
-  lines.push('No text, labels, numbers or captions inside the picture: the Studio sets them.');
+  lines.push(NO_TEXT);
   const shape = (sid) => { const b = all.find((p) => p.id === sid).box; return shapeName(b.w, b.h); };
   const box0 = all.find((p) => p.id === item.ids[0]).box;
   const full = item.kind === 'panel' && Math.abs((W / H) / (box0.w / box0.h) - 1) < 0.03;

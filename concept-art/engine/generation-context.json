@@ -6,12 +6,12 @@
     "folkcraft": {
       "title": "Celestial Folkcraft direction",
       "sources": ["design/visual-spec.md#1-artistic-and-production-identity", "asset-foundry/rendering/visual-development.md"],
-      "text": "Celestial Folkcraft: handcrafted miniature forms made of felt, knitted and woven textiles, yarn, embroidery, painted wood, ceramic, muted brass, mottled stone and parchment, with layered botanical detail and quiet local celestial light. Soft tactile surfaces, rounded readable silhouettes, warm parchment ground and muted mulberry serif labels. The established palette anchors and character face language stay authoritative. Avoid plastic gloss, heavy black outlines, flat uniform surfaces, visual noise, excessive bloom, glitter, neon and photorealism. Shapes must read at Wander and Little Universe distance and reward a closer look."
+      "text": "Celestial Folkcraft: handcrafted miniature forms made of felt, knitted and woven textiles, yarn, embroidery, painted wood, ceramic, muted brass, mottled stone and parchment, with layered botanical detail and quiet local celestial light. Soft tactile surfaces, rounded readable silhouettes and a warm parchment ground. The established palette anchors and character face language stay authoritative. Shapes must read at Wander and Little Universe distance and reward a closer look."
     },
     "standard": {
       "title": "Production-aware concept sheet standard",
       "sources": ["design/visual-spec.md#5-mandatory-production-aware-art-and-image-generation", "concept-art/engine/README.md"],
-      "text": "One professional production concept sheet, every panel labelled outside the artwork, uncropped and unobstructed, with clear space between panels. Consistent camera, ground line, proportions and neutral even light with soft contact shadows across all views; true orthographic front, side and rear views where the template asks for them, plus a three-quarter view. Show both sides of anything asymmetrical. Keep the same identity, proportions, palette and materials in every panel. Show material swatches with their names and values, functional and seasonal states as matched panels, scale against the standard figure, and separated or open parts where pieces move, attach or leave gaps. Clean backgrounds; no scenery in turnaround panels."
+      "text": "One professional production concept sheet, every panel labelled outside the artwork in muted mulberry serif type, uncropped and unobstructed, with clear space between panels. Consistent camera, ground line, proportions and neutral even light with soft contact shadows across all views, unless a panel exists to show a particular light; true orthographic front, side and rear views where the template asks for them, plus a three-quarter view. Show both sides of anything asymmetrical. Keep the same identity, proportions, palette and materials in every panel. Show material swatches with their names and values, functional and seasonal states as matched panels, scale against the standard figure, and separated or open parts where pieces move, attach or leave gaps. Clean backgrounds; no scenery in turnaround panels. No text other than the sheet's title, panel labels and swatch names."
     },
     "negative": {
       "title": "Negative space and articulation",
@@ -26,12 +26,17 @@
     "avoid": {
       "title": "Do not include",
       "sources": ["design/visual-spec.md#1-artistic-and-production-identity"],
-      "text": "No photorealism, plastic shine, thick black outlines, glitter, neon colours, heavy bloom, lens effects, cluttered scenery, invented characters, logos, watermarks or text other than the requested labels. No dramatic lighting in reference panels."
+      "text": "No photorealism, plastic shine, thick black outlines, flat uniform surfaces, visual noise, glitter, neon colours, heavy bloom, lens effects, cluttered scenery, invented characters, logos or watermarks."
     },
     "decisions": {
       "title": "Relevant decisions",
       "sources": ["design/decisions.md"],
       "text": "D-019 negative space and articulation are mandatory for every built asset. D-021 Celestial Folkcraft materials and palette govern all visual work. D-022 every new sheet is production-aware and follows its approved plan. D-026 the Master Asset Register assigns each sheet. Plan approval is not artwork approval: every generated image enters review as unreviewed."
+    },
+    "preserve-unreferenced": {
+      "title": "Preservation requirements",
+      "text": "Do not redesign, restyle, simplify or add features the plan does not ask for. Genetic tint, faces and accepted designs stay as approved.",
+      "sources": ["design/visual-spec.md", "concept-art/engine/README.md#build-and-use-a-brief"]
     }
   },
   "destinations": {

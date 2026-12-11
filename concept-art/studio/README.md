@@ -710,6 +710,19 @@ Founder request, December 11, 2026: the founder could not find the prompt Sunbur
 - **Guide.** Sunburst task step 1 updated; PDFs rebuilt. Shell cache `wsh-studio-v15`.
 - **Tests (focused):** `test/panel-guide.test.mjs` (a new test: a guided plate panel, the whole sheet, a drawn panel, an edit and the unchanged ChatGPT prompt), `test/generation.test.mjs`, `test/generate.test.mjs` (Chromium, iPhone 13: the card's prompt line and the button that opens the Prompt box) and `test/guide.test.mjs`: 36 tests, all passing. No Sunburst request sent. The founder's own iPhone remains the acceptance device.
 
+### Prompt refinement pass
+
+Founder request, December 11, 2026: review every prompt the Studio produces for copies, errors and inconsistency between routes, and improve them.
+
+- **Corpus.** `node tools/prompt-corpus.mjs out.txt` renders every route for every plan in the library: Generate for the whole sheet, a selected panel, a section and an edit; Copy generation brief; each guided ChatGPT picture; the guided Sunburst panel; the guide request. Before and after (99 prompts, 11 plans) are in [research/studio-prompt-refinement](../../research/studio-prompt-refinement/).
+- **Selected panel or section without a guide** asked for the whole sheet. The plan's sheet brief led, the sheet standard and "every panel labelled" followed, and nothing said what the panel shows. Now the task asks for panel pictures only. The panels are listed with their captions and what they show: the guide's subject, or the plan passage for their section, stated once when several panels share it. The plan brief stays as labelled context, and the sheet standard is left out. The whole-sheet prompt is unchanged in shape.
+- **Contradictions removed** from the shared wording (`concept-art/engine/generation-context.json`): the Folkcraft paragraph asked for labels and repeated the avoid list; the avoid list allowed "requested labels" and forbade dramatic lighting even in light panels. Labels now live only in the sheet standard. Every panel prompt states the no-text rule once (`NO_TEXT`).
+- **Style lines** (`BRIEF_STYLE`) no longer carry their own text rule. The material style no longer forces flat, even light on panels that exist to show a form, an angle, a cutaway or a light.
+- **Identity matching** ("match the approved identity reference exactly") is used only when a reference image goes with the prompt. Otherwise a shorter rule says not to redesign or add.
+- **Smaller fixes:** the generic negative-space rule about limbs and hinges goes only to 3D sheets (the plan's own requirements still go everywhere); a plan requirement that only repeats the scale text is not printed twice; swatch names read as words (Midnight indigo, not MIDNIGHT INDIGO); Copy generation brief names each panel's caption and the guide's subject.
+- **Unchanged:** approved plan text, panel guides, the ChatGPT order and matching, Sunburst behaviour.
+- **Tests (focused):** `test/generation.test.mjs` (now checks the reported case), `test/panel-guide.test.mjs`, `test/production.test.mjs`, `test/batch.test.mjs`, `test/g5.test.mjs`, `test/generate.test.mjs` (Chromium), `studio-agent/test/agent.test.mjs`: all passing. Shell cache `wsh-studio-v16`. No generation.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).

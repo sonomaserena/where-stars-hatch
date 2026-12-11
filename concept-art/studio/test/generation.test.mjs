@@ -76,7 +76,18 @@ test('panel targets describe only those panels and take their shape', async () =
   const plan = planOf(project);
   const slot = template.slots.find((s) => s.kind === 'image' && !s.contentFrom && s.box.w / s.box.h < 0.95);
   const pkg = assemblePackage({ template, project, register: lib.register, plan, planMarkdown: md(plan), context, target: { kind: 'panels', ids: [slot.id] } });
-  assert.match(pkg.sections.find((s) => s.id === 'layout').text, /^Artwork for 1 panel/);
+  const layout = pkg.sections.find((s) => s.id === 'layout');
+  assert.equal(layout.title, 'The panel to make');
+  assert.match(layout.text, /^Make one picture for this panel\./);
+  // a selected panel asks for that panel, never the whole sheet (founder report, December 11, 2026)
+  assert.match(pkg.prompt, /^TASK\nCreate the artwork for one panel of .* not the whole sheet/);
+  assert.ok(!pkg.sections.some((s) => s.id === 'standard'), 'no sheet standard for a panel');
+  assert.match(pkg.sections.find((s) => s.id === 'plan').text, /^The plan's brief for the whole sheet, for identity, palette and limits only/);
+  assert.match(pkg.sections.find((s) => s.id === 'repeat').text, /Make only this panel/);
+  assert.doesNotMatch(pkg.prompt, /Every panel labelled/);
+  const sheet = assemblePackage({ template, project, register: lib.register, plan, planMarkdown: md(plan), context });
+  assert.ok(sheet.sections.some((s) => s.id === 'standard'));
+  assert.match(sheet.prompt, /Every panel labelled outside the artwork/);
   assert.ok(Math.abs(pkg.target.aspect - slot.box.w / slot.box.h) < 1e-9);
 });
 

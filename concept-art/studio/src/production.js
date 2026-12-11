@@ -29,7 +29,7 @@ export const BASIS = {
   'plan-record': 'Concept Engine plan file; its own status line records whether and when it was approved.',
 };
 
-const SPEC_FOR_SECTION = {
+export const SPEC_FOR_SECTION = {
   turnaround: ['identity', 'scale', 'variation'], seasons: ['states', 'identity'], states: ['states', 'identity'], overlays: ['states'],
   'look-closer': ['materials', 'identity'], details: ['materials', 'clearances'], modules: ['clearances', 'materials'], structure: ['clearances', 'scale'],
   scale: ['scale'], contact: ['clearances', 'scale'], materials: ['materials'], variations: ['variation', 'states'], expressions: ['identity', 'variation'],
@@ -73,6 +73,10 @@ export function identityOf(project, register) {
 
 // ---------- panels and review ----------
 
+const sublabelOf = (template, project, slot) => {
+  const t = project.slots[`${slot.id}.sublabel`]?.text ?? template.slots.find((s) => s.id === `${slot.id}.sublabel`)?.default;
+  return String(t ?? '').replace(/\s+/g, ' ').trim();
+};
 const labelOf = (template, project, slot) => {
   const t = project.slots[`${slot.id}.label`]?.text ?? template.slots.find((s) => s.id === `${slot.id}.label`)?.default;
   return String(t ?? String(slot.placeholder ?? slot.id).split(' · ').pop()).replace(/\s+/g, ' ').trim();
@@ -104,7 +108,7 @@ export function panels(template, project, sourceStatus = {}) {
       status = r && !r.stale ? r.status : 'draft';
     }
     return { id: slot.id, page: slot.page ?? null, section: slot.section ?? null, role: slot.role ?? 'art', required,
-      label: labelOf(template, project, slot), box: slot.box, status, review: reviewOf(project, slot.id),
+      label: labelOf(template, project, slot), sublabel: sublabelOf(template, project, slot), box: slot.box, status, review: reviewOf(project, slot.id),
       source: src ? { id: a.source, path: src.path ?? null, name: src.name ?? null, sha256: src.sha256, revision: src.revision ?? null, status: src.status,
         check: sourceStatus[a.source] ?? null } : null,
       crop: a?.crop ?? null };
@@ -380,12 +384,13 @@ export function implementationPlan(template, project, { register = null, files =
 // The style line follows the sheet's destination (M4d): a screen or a material sample is not briefed like a mesh
 // reference. The 3D wording is unchanged from M3.
 export const BRIEF_STYLE = {
-  '3d': 'Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, no text or labels inside the image, nothing cropped.',
-  '2d': 'Celestial Folkcraft, flat and layered. Draw shapes so they separate cleanly into layers on a transparent or parchment-neutral ground. Leave interface text, numbers and labels out: the interface sets them live. Keep icons and controls as separate elements, nothing cropped.',
-  scene: 'Celestial Folkcraft. One fixed camera and composition across panels, quiet local light, the light, sky or effect shown as it reads in play rather than as a set piece. No text or labels inside the image.',
-  material: 'Celestial Folkcraft. A flat, evenly lit surface sample with no perspective, vignette or cast shadow, seamless where the panel is a repeat. No text or labels inside the image.',
-  reference: 'Celestial Folkcraft. Retain the approved character exactly: proportions, face, palette and textile grain. Parchment-neutral background, no text or labels inside the image, nothing cropped.',
+  '3d': 'Celestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light. Parchment-neutral background, soft contact shadow, nothing cropped.',
+  '2d': 'Celestial Folkcraft, flat and layered. Draw shapes so they separate cleanly into layers on a transparent or parchment-neutral ground, with icons and controls as separate elements and nothing cropped.',
+  scene: 'Celestial Folkcraft. One fixed camera and composition across panels, quiet local light, the light, sky or effect shown as it reads in play rather than as a set piece.',
+  material: 'Celestial Folkcraft. Clean material samples on a parchment-neutral ground. A flat repeat is evenly lit, seen straight on, with no vignette or cast shadow, and tiles seamlessly; where the panel asks for a form, an angle, a cutaway or a particular light, show exactly that.',
+  reference: 'Celestial Folkcraft. Retain the approved character exactly: proportions, face, palette and textile grain. Parchment-neutral background, nothing cropped.',
 };
+export const NO_TEXT = 'No text, labels, numbers or captions inside the picture: the Studio and the game set them.';
 const BRIEF_SET = {
   '3d': 'Keep one scale, one ground line and one light across these panels so they read as a set.',
   '2d': 'Keep one palette, type scale and light across these panels so they read as one interface.',
@@ -415,7 +420,9 @@ export function panelBrief(template, project, slotIds, { plan = null, register =
     BRIEF_STYLE[dest] ?? BRIEF_STYLE['3d'],
     '',
     'Panels:',
-    ...ps.map((p) => `- ${p.label} (${p.role}${p.required ? ', required' : ''}): ${ratio(p.box)} panel; deliver at least ${Math.ceil(p.box.w * 3)} × ${Math.ceil(p.box.h * 3)} px so it stays sharp at 3× export.`),
+    ...ps.map((p) => { const g = project.production?.guide?.panels?.[p.id];
+      return `- ${p.label}${p.sublabel ? ` (${p.sublabel})` : ''}, ${p.role}${p.required ? ', required' : ''}: ${ratio(p.box)} panel; deliver at least ${Math.ceil(p.box.w * 3)} × ${Math.ceil(p.box.h * 3)} px so it stays sharp at 3× export.${g?.subject ? ` Show: ${g.subject.trim()}` : ''}`; }),
+    NO_TEXT,
     ps.length > 1 ? BRIEF_SET[dest] ?? BRIEF_SET['3d'] : null,
     '',
     ...fields.map((f) => `${f}: ${spec[f]}`),

@@ -194,13 +194,15 @@ test('Sunburst starts from the panel guide for one guided panel, and from the pl
   const base = { template, project, register: library.register, plan, planMarkdown: '## Image-generation brief\nWhole-plan brief.', context, references: refs };
   const one = assemblePackage({ ...base, target: { kind: 'panels', ids: ['surface.light.neutral'] } });
   assert.deepEqual(one.guided, { panel: 'NEUTRAL LIGHT' });
-  assert.deepEqual(one.sections.map((x) => x.id), ['guide', 'references']);
+  assert.deepEqual(one.sections.map((x) => x.id), ['guide', 'references', 'preserve']);
   assert.match(one.prompt, /^PANEL GUIDE — NEUTRAL LIGHT\nWhere Stars Hatch · COL-008/);
   assert.match(one.prompt, /Make: /);
   assert.match(one.prompt, /Match: keep exactly .* as the FLAT REPEAT and RAKING LIGHT pictures; where they are among the reference images, follow them closely/);
   assert.doesNotMatch(one.prompt, /earlier in this conversation|Reference images to attach|Picture: 1536|Whole-plan brief/);
   assert.match(one.prompt, /Picture: the shape of a .* panel\. Fill the picture/);
-  assert.match(one.prompt, /REFERENCE IMAGES\nImage 1: Flat repeat draft\. Imported on this sheet\.$/);
+  assert.match(one.prompt, /REFERENCE IMAGES\nImage 1: Flat repeat draft\. Imported on this sheet\.\n\nPRESERVATION REQUIREMENTS\nMatch the approved identity reference exactly/);
+  assert.equal((one.prompt.match(/No text, labels, numbers or captions/g) ?? []).length, 1, 'the no-text rule is stated once');
+  assert.doesNotMatch(one.prompt, /requested labels|mulberry serif|No dramatic lighting/);
   // the whole sheet, a drawn panel and an edit keep the plan-built prompt
   for (const opts of [{ target: { kind: 'sheet' } }, { target: { kind: 'panels', ids: ['surface.scale.ruler'] } }, { target: { kind: 'panels', ids: ['surface.light.neutral'] }, mode: 'edit', instruction: 'warm it' }]) {
     const pkg = assemblePackage({ ...base, ...opts });
