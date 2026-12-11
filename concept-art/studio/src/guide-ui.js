@@ -10,7 +10,7 @@ import { helpTip } from './help.js';
 const PROVIDER_KEY = 'wsh-studio-guide-provider';
 
 export function createGuideUI(ctx) {
-  const { $, esc, toast, copyText, batchUI, REPO_ROOT } = ctx;
+  const { $, esc, toast, copyText, textViewer, batchUI, REPO_ROOT } = ctx;
   let context = null, contextLoad = null;
   const provider = () => { try { return localStorage.getItem(PROVIDER_KEY) || 'chatgpt'; } catch { return 'chatgpt'; } };
   const S = () => ctx.state();
@@ -35,9 +35,10 @@ export function createGuideUI(ctx) {
     const link = s.project.production?.plan;
     if (!g) {
       if (!link) return '';
+      warmRequest(link.id);
       return `<section class="guide-box"><div class="row"><b>No panel guide yet</b></div>
         <p class="muted">A panel guide says what each panel shows and how it is made, so the Studio can write every prompt. Ask any chat for one, then paste its reply here.</p>
-        <div class="row"><button data-guide-request="${esc(link.id)}">Copy guide request</button></div>${pasteBox('Attach to this sheet')}</section>`;
+        <div class="row"><button data-guide-request="${esc(link.id)}">Copy guide request</button><button data-guide-view="${esc(link.id)}">View guide request</button></div>${pasteBox('Attach to this sheet')}</section>`;
     }
     ensureContext();
     const st = status();
@@ -61,7 +62,7 @@ export function createGuideUI(ctx) {
       ${openItems(g).map((o) => `<p class="${o.blocking ? 'warn' : 'muted'}">Open: ${esc(o.text)}</p>`).join('')}
       <details><summary>The guide</summary>
         <p class="muted">For ${esc(g.plan)}${g.author ? ` · ${esc(g.author)}` : ''}${g.applied?.source ? ` · ${esc(g.applied.source)}` : ''}.</p>
-        <div class="row"><button data-guide-copy-guide>Copy the guide</button><button data-guide-request="${esc(g.plan)}">Copy guide request</button></div>
+        <div class="row"><button data-guide-copy-guide>Copy the guide</button><button data-guide-request="${esc(g.plan)}">Copy guide request</button><button data-guide-view="${esc(g.plan)}">View guide request</button></div>
         ${pasteBox('Replace with a pasted guide')}</details></section>`;
   }
 
@@ -151,14 +152,37 @@ export function createGuideUI(ctx) {
 
   // ---------- guides in and out ----------
 
-  async function request(planId) {
-    const lib = await ctx.loadLibrary();
-    const p = lib.plans.find((x) => x.id === planId);
-    if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
-    const { template, layout, family } = await ctx.familyFor(p);
-    let planText = '';
-    try { const r = await fetch(new URL(p.markdown, REPO_ROOT), { cache: 'no-store' }); if (r.ok) planText = await r.text(); } catch { /* the request names the path instead */ }
-    await copyText(guideRequest(template, layout, p, { family, planText }), 'Guide request');
+  // The guide request for a plan, built once per plan and kept: the plan text and sheet layout are fetched, so the
+  // Plans view starts building it as soon as a plan opens. Copy must never await before handing it to copyText:
+  // Safari allows the clipboard only inside the tap (diagnosed December 11, 2026 on the founder's iPhone).
+  const requests = new Map();
+  function buildRequest(planId) {
+    let r = requests.get(planId);
+    if (r) return r;
+    r = { text: null, promise: null };
+    r.promise = (async () => {
+      const lib = await ctx.loadLibrary();
+      const p = lib.plans.find((x) => x.id === planId);
+      if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
+      const { template, layout, family } = await ctx.familyFor(p);
+      let planText = '';
+      try { const res = await fetch(new URL(p.markdown, REPO_ROOT), { cache: 'no-store' }); if (res.ok) planText = await res.text(); } catch { /* the request names the plan's path instead */ }
+      return (r.text = guideRequest(template, layout, p, { family, planText }));
+    })();
+    r.promise.catch(() => requests.delete(planId));
+    requests.set(planId, r);
+    return r;
+  }
+  const requestFile = (planId) => `${planId}-guide-request.txt`;
+  function warmRequest(planId) { buildRequest(planId).promise.catch(() => {}); }
+  function request(planId) {
+    const r = buildRequest(planId);
+    return copyText(r.text ?? r.promise, 'Guide request', { filename: requestFile(planId) });
+  }
+  async function viewRequest(planId) {
+    const r = buildRequest(planId);
+    textViewer.show('Guide request', r.text ?? await r.promise, { filename: requestFile(planId),
+      note: 'Copy all and paste it into any chat, or save it as a file and attach it. Then paste the chat’s reply into Paste a panel guide.' });
   }
 
   function attachPasted() {
@@ -184,6 +208,7 @@ export function createGuideUI(ctx) {
     } else if ('guideCopyAll' in t.dataset) await copyText(promptManifest(s.template, s.project, opts()), 'All prompts');
     else if ('guideCopyGuide' in t.dataset) { const { applied, ...g } = guideOf(s.project); await copyText(JSON.stringify(g, null, 1), 'Panel guide'); }
     else if (t.dataset.guideRequest) await request(t.dataset.guideRequest);
+    else if (t.dataset.guideView) await viewRequest(t.dataset.guideView);
     else if ('guideAttach' in t.dataset) attachPasted();
     else return false;
     return true;
@@ -201,5 +226,5 @@ export function createGuideUI(ctx) {
     return false;
   }
 
-  return { overviewHtml, cardHtml, onClick, onChange, request };
+  return { overviewHtml, cardHtml, onClick, onChange, request, viewRequest, warmRequest, buildRequest };
 }

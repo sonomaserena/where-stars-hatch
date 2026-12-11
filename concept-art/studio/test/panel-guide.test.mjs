@@ -156,6 +156,23 @@ test('the guide request gives a chat the panels, the rules and the plan', async 
   assert.match(text, /# COL-008 plan text$/);
 });
 
+test('the guide request is complete: the whole approved plan, every panel and field, the schema and the rules', async () => {
+  const { template, layout } = await resolveTemplate(ref, load);
+  const planText = readFileSync(here('../../engine/plans/COL-008-overview-r01.md'), 'utf8');
+  const text = guideRequest(template, layout, plan, { family: 'surface-study@1', planText });
+  assert.ok(text.endsWith(planText.trim()), 'the plan text arrives whole, at the end');
+  for (const s of template.slots.filter((x) => x.kind === 'image' && !x.contentFrom)) assert.ok(text.includes(`- ${s.id} · `), s.id);
+  for (const s of template.slots.filter((x) => x.kind === 'text' && !x.contentFrom && !/\.(sub)?label$/.test(x.id))) assert.ok(text.includes(s.id), s.id);
+  for (const k of ['"plan": "COL-008-overview-r01"', '"family": "surface-study@1"', '"consistency"', '"references"', '"groups"', '"panels"', '"open"', '"match"', '"order"'])
+    assert.ok(text.includes(k), k);
+  for (const rule of ['Reply with one JSON block', 'Do not invent subjects', 'mode is generate', 'Never match in a circle', 'Count controls: states'])
+    assert.ok(text.includes(rule), rule);
+  // and a guide written to it parses back, as a chat would send it
+  const { guide, errors } = parsePanelGuide('Here you go:\n```json\n' + guideText + '\n```');
+  assert.deepEqual(errors, []);
+  assert.equal(guide.plan, 'COL-008-overview-r01');
+});
+
 test('the T01 guide checks clean and needs eighteen ChatGPT pictures for thirty-three panels', async () => {
   const t01 = library.plans.find((p) => p.id === 'T01-species-turnaround-r01');
   const g = t01.guide.guide;

@@ -20,6 +20,8 @@ import { planChoices, planState, linkMismatch, linkPlan } from './plan-link.js';
 import { createHelp, helpTip } from './help.js';
 import { createWorkspace } from './workspace.js';
 import { createGuideUI } from './guide-ui.js';
+import { copyToClipboard } from './clipboard.js';
+import { createTextViewer } from './text-viewer.js';
 import { applyPanelGuide, validatePanelGuide, parsePanelGuide, guideLayout } from './panel-guide.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
@@ -626,9 +628,10 @@ function renderPlans() {
     <h4>References</h4><ul>${p.references.map((r) => `<li class="muted">${esc(r.path)} @ ${esc(r.commit.slice(0, 10))}</li>`).join('')}</ul>
     ${art.length ? `<h4>Registered artwork</h4><div class="grid-mini">${art.map((a) => `<button class="card" data-art="${esc(a.path)}"><img src="${esc(new URL(a.thumb, STUDIO).href)}" alt="" width="160"><span>${esc(a.title)}</span></button>`).join('')}</div>` : ''}
     <h4>Panel guide</h4><p class="muted">${p.guide?.guide ? `This plan has a panel guide, so a new sheet arrives prepared: captions, notes and every panel's prompt. <a href="${esc(new URL(p.guide.path, REPO_ROOT).href)}" target="_blank" rel="noopener">Guide</a>` : p.guide ? `Its panel guide has problems: ${esc(p.guide.errors.slice(0, 2).join(' '))}` : 'No panel guide yet. Copy the guide request into any chat, then paste its reply below.'}</p>
-    <div class="row"><button data-new-for-plan="${esc(p.id)}" class="primary">New sheet for this plan</button><button data-guide-request="${esc(p.id)}">Copy guide request</button></div>
+    <div class="row"><button data-new-for-plan="${esc(p.id)}" class="primary">New sheet for this plan</button><button data-guide-request="${esc(p.id)}">Copy guide request</button><button data-guide-view="${esc(p.id)}">View guide request</button></div>
     <details class="guide-paste"><summary>Paste a panel guide</summary><textarea id="plan-guide-text" placeholder="Paste the chat's whole reply" style="min-height:90px"></textarea>
       <div class="row"><button data-guide-new="${esc(p.id)}">New sheet from this guide</button></div></details>`;
+  guide.warmRequest(p.id); // ready before a tap, so Copy guide request copies at once
 }
 
 // The drafts on this device. The shared workspace redraws it when it adds or updates a draft in the background,
@@ -1104,13 +1107,16 @@ function readiness() {
   if (mismatch) { r.blockers.unshift({ id: mismatch.id, text: mismatch.text }); if (r.state === 'ready-for-handoff') r.state = 'incomplete'; }
   return r;
 }
-async function copyText(text, what = 'Brief') {
-  try { await navigator.clipboard.writeText(text); toast(`${what} copied`); }
-  catch {
-    const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove();
-    toast(ok ? `${what} copied` : 'Copy failed: select the text and copy it by hand');
-  }
+// Every Copy button comes here. source is the text, or a promise of it when it still has to be fetched: call this
+// before any await, so the copy happens inside the tap as Safari requires (src/clipboard.js). If the browser
+// refuses, the whole text opens in the text viewer, selectable, with Copy all and Save or share.
+const textViewer = createTextViewer({ esc, toast: (m) => toast(m) });
+async function copyText(source, what = 'Brief', { filename = null } = {}) {
+  const r = await copyToClipboard(source);
+  if (r.ok) return toast(`${what} copied`);
+  if (r.text == null) return toast(`${what} could not be prepared: ${r.error?.message ?? 'unknown error'}`);
+  textViewer.show(what, r.text, { filename: filename ?? `${what.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'studio-text'}.txt`,
+    note: 'This browser did not allow copying. Everything is here: tap Copy all, select what you need, or save it as a file.' });
 }
 
 function reviewControls(id) {
@@ -1504,7 +1510,7 @@ function bind() {
       toast('Review recorded'); return;
     }
     if (e.target.id === 'rv-brief') {
-      loadLibrary().then(() => copyText(panelBrief(state.template, state.project, [state.selected], { plan: currentPlan(), register: state.library?.register })));
+      copyText(loadLibrary().then(() => panelBrief(state.template, state.project, [state.selected], { plan: currentPlan(), register: state.library?.register })), 'Brief');
       return;
     }
     if (e.target.id !== 'ed-revert') return;
@@ -1629,9 +1635,10 @@ function bind() {
       if (id === 'view-library' && t.dataset.repoProject) await openProject(await loadJson(t.dataset.repoProject), { note: 'Opened repository project' });
       if (t.dataset.openPlan) { state.plan = t.dataset.openPlan; showView('plans'); }
       if (t.dataset.plan) { state.plan = t.dataset.plan; renderPlans(); }
-      if (t.id === 'copy-brief') { await navigator.clipboard.writeText($('plan-brief').textContent); toast('Brief copied'); }
+      if (t.id === 'copy-brief') await copyText($('plan-brief').textContent, 'Brief');
       if (t.dataset.newForPlan) await newSheetForPlan(t.dataset.newForPlan);
       if (t.dataset.guideRequest) await guide.request(t.dataset.guideRequest);
+      if (t.dataset.guideView) await guide.viewRequest(t.dataset.guideView);
       if (t.dataset.guideNew) {
         const { guide: g, errors } = parsePanelGuide($('plan-guide-text').value);
         if (!g || errors.length) throw Error(errors.slice(0, 3).join(' '));
@@ -1720,7 +1727,7 @@ const assets = createAssetsView({ $, esc, toast, store, STUDIO, REPO_ROOT, loadL
 });
 
 const batchUI = createBatchUI({ $, esc });
-const guide = createGuideUI({ $, esc, toast, copyText, batchUI, REPO_ROOT, loadLibrary, prepareImport, currentPlan, familyFor,
+const guide = createGuideUI({ $, esc, toast, copyText, textViewer, batchUI, REPO_ROOT, loadLibrary, prepareImport, currentPlan, familyFor,
   state: () => state,
   rerender: () => { if (state.project) { renderEditPicker(); renderEditor(); } },
   setProject: (p) => setProject(p),

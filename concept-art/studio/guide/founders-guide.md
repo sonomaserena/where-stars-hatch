@@ -136,12 +136,12 @@ A plan describes what the art needs to show. The Studio prepares the assignment;
 For actual production, begin with the approved plan. A plan with a panel guide arrives as a prepared sheet that knows what every panel needs and writes every prompt. A blank practice sheet is useful for exploring, but has no plan approval.
 
 1. **Open the approved plan.** Plans → code and revision. Confirm the dated status and read the Panel guide line.
-2. **Get a panel guide if it has none.** Tap **Copy guide request**, paste it into any chat, and copy the chat's whole reply. Back in the plan, open **Paste a panel guide**, paste, and tap **New sheet from this guide**. If the Studio lists problems, paste them back into the chat and try again.
+2. **Get a panel guide if it has none.** Tap **Copy guide request**, paste it into any chat, and copy the chat's whole reply. **View guide request** shows the whole request instead, with **Copy all** and **Save or share as a file** for attaching it to a chat. Back in the plan, open **Paste a panel guide**, paste, and tap **New sheet from this guide**. If the Studio lists problems, paste them back into the chat and try again.
 3. **Make your project.** Tap **New sheet for this plan**. With a guide, the Studio sets the layout, captions, notes and colours, and opens Artwork with the pictures in order. Without one, it carries over the plan's information and requirements as before.
 4. **Make the pictures in order.** Choose your **Generator**, then tap **Copy all prompts in order** to keep the whole list, or tap a panel and **Copy prompt** for one picture. Use one chat for the whole sheet, and attach the reference images each prompt names. Some prompts make two or more panels in one picture; the Studio splits them.
 5. **Bring them back.** Tap **Add artwork here** on the panel, or **Import in order** with several pictures chosen in the order you made them. Check where each one goes on the confirmation screen, then place them.
 
-**Keep in mind:** Copying prompts does not generate images. Do not use a prompt marked NOT FOR GENERATION YET. Placed pictures are drafts until you review them; locked and approved panels keep their art. Undo takes back a whole import.
+**Keep in mind:** If a device ever refuses to copy, the Studio opens the full text for you to copy, select or save. Copying prompts does not generate images. Do not use a prompt marked NOT FOR GENERATION YET. Placed pictures are drafts until you review them; locked and approved panels keep their art. Undo takes back a whole import.
 
 **Done when:** Every picture in the order shows placed, and the status reads Review ready.
 

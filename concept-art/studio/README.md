@@ -673,6 +673,26 @@ Focused, per the proportionate-testing direction:
 - One local Chromium pass: COL-008 prepared from its guide shows Generation ready and 15 pictures, the ruler and the "none" panel drawn, Copy all prompts in order, the card for RAKING LIGHT, and a synthetic 1536 × 1024 plate confirmed and split into RAKING LIGHT and NEUTRAL LIGHT in one undo, with no page errors.
 - Deployed December 11, 2026 (`d38fe7d`); the deploy workflow's checks passed. Not yet tested by hand: the hosted Studio on real iPhone and iPad, a real ChatGPT conversation, real artwork. Nothing generated.
 
+### Studio Bridge founder acceptance and the clipboard fix
+
+**Founder-confirmed passes,** December 11, 2026, on the founder's iPhone in Safari against the deployed Studio (`d38fe7d`): COL-008 prepared automatically; asset-specific captions, layout, specifications and placeholders; Generation ready; panel guidance; customized, copyable prompts; cross-panel consistency and sequencing; automatic splitting of a combined picture; Import in order; Undo after an import. Accepted for that scope; no repeat testing is needed.
+
+**Defect found in the same test:** **Copy guide request** always showed "Copy failed" on the iPhone and copied nothing, on every plan, while **Copy prompt** worked. Cause, from the code: the request awaited the library, the sheet layout and the plan text (both fetched fresh) before writing to the clipboard. WebKit allows a clipboard write only while the tap is being handled, so by then both `navigator.clipboard.writeText` and the `execCommand('copy')` fallback were refused. Copy prompt builds its text synchronously inside the tap, which is why it worked. **Copy generation brief** had the same latent pattern when the library was not yet loaded.
+
+**Correction:**
+- `src/clipboard.js` copies ready text before any await, and hands text still being fetched to the clipboard inside the tap as a `ClipboardItem` holding a promise, which WebKit accepts and fills when the text arrives.
+- The guide request is built once per plan and starts building when a plan opens, so it is normally ready before the tap.
+- `src/text-viewer.js` adds **View guide request** (Plans, and the Artwork guide box): the whole request in a phone-sized sheet, selectable, with **Copy all**, **Select all** and **Save or share as a file**.
+- Every Copy button now goes through one `copyText`. If a device refuses, the full text opens in that viewer by itself instead of a "copy it by hand" message. Copy generation brief uses the same route.
+- Shell cache `wsh-studio-v14`.
+
+**Focused evidence:**
+- `test/clipboard.test.mjs`, five tests against a stand-in for WebKit's tap rule. It reproduces the old failure, then checks ready text, fetched text through a ClipboardItem, refusal with the full text returned, and a failed fetch.
+- `test/panel-guide.test.mjs` checks the request is complete: the whole plan text, every panel and text field, the schema and the rules.
+- `test/clipboard.test.mjs` and `test/panel-guide.test.mjs`: 18 tests, all passing.
+- One local Chromium pass, as an iPhone 13 for the refused case. With the clipboard allowed, the copied request was 14,363 characters with BRD-001's whole plan, and Copy prompt still worked. With every clipboard route refused, the viewer opened by itself with the identical text, Copy all selected the whole text, View guide request showed the same, and Save produced `BRD-001-wordmark-r01-guide-request.txt`. No page errors.
+- Emulation is not Safari: the founder verifies the fix on the iPhone.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).
@@ -686,6 +706,6 @@ Focused, per the proportionate-testing direction:
 - **G4:** accepted by the founder on December 10, 2026, after all seven acceptance checks passed on their iPad and iPhone.
 - **G5:** implemented, integrated and deployed on December 11, 2026; awaiting the founder's check on iPad and iPhone (open BOT-023, import and name a picture, choose and reorder references, preview, rename, and confirm Handoff offers only BOT-023's plan).
 - **M6 Stage 2:** the shared workspace is live on the hosted Studio (a read-only status check on December 11, 2026 answered available, with agent delivery enabled).
-- **M6 Studio Bridge:** panel guides, deployed on December 11, 2026 with the founder's authorization (merge `d38fe7d`; the deploy workflow passed). Awaiting the founder's device test, in the [v1.2 plan](../../research/studio-bridge-v1.2-plan.docx), and the third-asset test of the paste route with a fresh ChatGPT chat.
+- **M6 Studio Bridge:** panel guides, deployed on December 11, 2026 with the founder's authorization (merge `d38fe7d`; the deploy workflow passed). Founder-confirmed on iPhone for preparation, prompts, splitting and import (see the acceptance record above). The clipboard fix for Copy guide request awaits deployment and the founder's iPhone check; then the third-asset test of the paste route with a fresh ChatGPT chat resumes.
 - **Next:** the founder's G5 device check. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.
