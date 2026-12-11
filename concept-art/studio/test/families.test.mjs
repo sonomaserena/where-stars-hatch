@@ -102,10 +102,10 @@ test('briefs follow the destination: a screen is not briefed like a mesh, and 3D
   const brief = async (id) => { const { template, project } = await sheetFor(id); return panelBrief(template, project, template.slots.filter((x) => x.kind === 'image').slice(0, 2).map((x) => x.id), { register: library.register }); };
   const ui = await brief('UI-001-birth-entry');
   assert.match(ui, /flat and layered/);
-  assert.match(ui, /interface sets them live/);
+  assert.match(ui, /the Studio and the game set them/);
   assert.doesNotMatch(ui, /soft contact shadow|ground line/);
   assert.match(await brief('LGT-001-phase-comparison'), /One fixed camera/);
-  assert.match(await brief('COL-008-overview'), /evenly lit surface sample/);
+  assert.match(await brief('COL-008-overview'), /A flat repeat is evenly lit/);
   assert.match(await brief('CH-01-expressions'), /only the expression changes/);
   const arc = await brief('ARC-001-blueprint');
   assert.match(arc, /Retain approved proportions, textile grain, rounded silhouettes and quiet local light\. Parchment-neutral background, soft contact shadow/);
