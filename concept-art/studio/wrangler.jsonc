@@ -26,7 +26,7 @@
     "POLICY_AUD": "00b50ff80c7a8f816da92726e915a682bdc25d5324a5ff7cbc1a02fb7bbe7a72",
     "SUNBURST_BUDGET_USD": "2.00",
     "WORKSPACE_LIMIT_BYTES": "4000000000",
-    "STUDIO_AGENT_CLIENT_IDS": ""
+    "STUDIO_AGENT_CLIENT_IDS": "1cfbc0127996fc5aecc097df62103e82.access:Claude Code"
   },
   "durable_objects": { "bindings": [
     { "name": "SUNBURST_LEDGER", "class_name": "SunburstLedger" },
