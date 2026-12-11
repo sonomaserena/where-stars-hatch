@@ -1,0 +1,247 @@
+{
+  "format": "wsh-phase-2-coverage-reconciliation",
+  "version": 1,
+  "base": {
+    "revision": "1dfefcfb32e699923f21088a9181283cc9ad7e67",
+    "path": "research/master-prompt-coverage/phase-1/coverage.json"
+  },
+  "sourceRevision": "1297fcf517afd754631f56106c095561e75387e1",
+  "authority": "design/decisions.md D-046",
+  "application": "Apply shallow field replacements to base assets and assignments keyed by id, then replace summary. Replace priorityGuide only for four named rows. All other fields and rows retain Phase 1 evidence; no fresh readiness audit implied.",
+  "assetUpdates": {
+    "CH-32": {
+      "artisticScope": "stage identity-design accepted by founder",
+      "acceptedDesignEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "outstandingRequired": [
+        "CH-07-growth-lineup",
+        "CH-32-expressions"
+      ],
+      "nextAction": "Preserve accepted stage design and prepare outstanding supplemental studies.",
+      "priorityGuide": {
+        "rank": 1,
+        "tier": 1,
+        "category": "Companions and growth stages",
+        "action": "Preserve accepted design — CH-32-turnaround"
+      }
+    },
+    "CH-33": {
+      "artisticScope": "stage identity-design accepted by founder",
+      "acceptedDesignEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "outstandingRequired": [
+        "CH-07-growth-lineup",
+        "CH-33-expressions"
+      ],
+      "nextAction": "Preserve accepted stage design and prepare outstanding supplemental studies.",
+      "priorityGuide": {
+        "rank": 2,
+        "tier": 1,
+        "category": "Companions and growth stages",
+        "action": "Preserve accepted design — CH-33-turnaround"
+      }
+    },
+    "CH-34": {
+      "artisticScope": "stage identity-design accepted by founder",
+      "acceptedDesignEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "outstandingRequired": [
+        "CH-04-growth-lineup",
+        "CH-34-expressions"
+      ],
+      "nextAction": "Preserve accepted stage design and prepare outstanding supplemental studies.",
+      "priorityGuide": {
+        "rank": 3,
+        "tier": 1,
+        "category": "Companions and growth stages",
+        "action": "Preserve accepted design — CH-34-turnaround"
+      }
+    },
+    "CH-35": {
+      "artisticScope": "stage identity-design accepted by founder",
+      "acceptedDesignEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "outstandingRequired": [
+        "CH-04-growth-lineup",
+        "CH-35-expressions"
+      ],
+      "nextAction": "Preserve accepted stage design and prepare outstanding supplemental studies.",
+      "priorityGuide": {
+        "rank": 4,
+        "tier": 1,
+        "category": "Companions and growth stages",
+        "action": "Preserve accepted design — CH-35-turnaround"
+      }
+    }
+  },
+  "assignmentUpdates": {
+    "CH-32-turnaround": {
+      "coverage": "accepted-design-sufficient",
+      "artwork": "accepted-design",
+      "applicability": "preserve",
+      "promptStatus": "not-applicable",
+      "referenceStatus": "accepted-stage-sheet-available",
+      "generationModes": [],
+      "generationBasis": "not-applicable",
+      "acceptanceEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "resolutions": [
+        "Preserve the founder-accepted stage design under D-046; use the existing repository art as identity reference. Keep independently registered expressions and family lineups outstanding. Technical views may be derived as needed in authorized production; no further artistic review or turnaround regeneration."
+      ]
+    },
+    "CH-33-turnaround": {
+      "coverage": "accepted-design-sufficient",
+      "artwork": "accepted-design",
+      "applicability": "preserve",
+      "promptStatus": "not-applicable",
+      "referenceStatus": "accepted-stage-sheet-available",
+      "generationModes": [],
+      "generationBasis": "not-applicable",
+      "acceptanceEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "resolutions": [
+        "Preserve the founder-accepted stage design under D-046; use the existing repository art as identity reference. Keep independently registered expressions and family lineups outstanding. Technical views may be derived as needed in authorized production; no further artistic review or turnaround regeneration."
+      ]
+    },
+    "CH-34-turnaround": {
+      "coverage": "accepted-design-sufficient",
+      "artwork": "accepted-design",
+      "applicability": "preserve",
+      "promptStatus": "not-applicable",
+      "referenceStatus": "accepted-stage-sheet-available",
+      "generationModes": [],
+      "generationBasis": "not-applicable",
+      "acceptanceEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "resolutions": [
+        "Preserve the founder-accepted stage design under D-046; use the existing repository art as identity reference. Keep independently registered expressions and family lineups outstanding. Technical views may be derived as needed in authorized production; no further artistic review or turnaround regeneration."
+      ]
+    },
+    "CH-35-turnaround": {
+      "coverage": "accepted-design-sufficient",
+      "artwork": "accepted-design",
+      "applicability": "preserve",
+      "promptStatus": "not-applicable",
+      "referenceStatus": "accepted-stage-sheet-available",
+      "generationModes": [],
+      "generationBasis": "not-applicable",
+      "acceptanceEvidence": "design/decisions.md D-046; concept-art/README.md § Companion growth",
+      "resolutions": [
+        "Preserve the founder-accepted stage design under D-046; use the existing repository art as identity reference. Keep independently registered expressions and family lineups outstanding. Technical views may be derived as needed in authorized production; no further artistic review or turnaround regeneration."
+      ]
+    }
+  },
+  "summary": {
+    "requirement": {
+      "required": 214,
+      "conditional": 8,
+      "optional": 1
+    },
+    "approach": {
+      "group": 58,
+      "focus": 149,
+      "system": 16
+    },
+    "planStatus": {
+      "missing": 212,
+      "plan-approved": 1,
+      "approved": 9,
+      "awaiting-approval": 1
+    },
+    "guideStatus": {
+      "missing": 221,
+      "valid": 2
+    },
+    "coverage": {
+      "registered-master-sufficient-for-reference": 1,
+      "verify": 48,
+      "partially-complete": 1,
+      "outstanding": 165,
+      "accepted-design-sufficient": 8
+    },
+    "applicability": {
+      "reuse": 1,
+      "required": 205,
+      "conditional": 8,
+      "optional": 1,
+      "preserve": 8
+    },
+    "promptStatus": {
+      "not-applicable": 9,
+      "blocked": 204,
+      "ready": 1,
+      "deferred": 9
+    },
+    "artwork": {
+      "reference-only": 1,
+      "awaiting-generation": 10,
+      "needs-correction": 1,
+      "no-assignment-output-recorded": 166,
+      "registered-art-scope-unverified": 37,
+      "accepted-design": 8
+    },
+    "assets": 250,
+    "assignments": 223,
+    "collections": 47,
+    "assetCoverage": {
+      "required-unresolved": 242,
+      "conditional-only": 7,
+      "reference-only": 1
+    }
+  },
+  "queue": {
+    "closedBatch": 1,
+    "preserveAssignments": [
+      "CH-28-turnaround",
+      "CH-29-turnaround",
+      "CH-30-turnaround",
+      "CH-31-turnaround",
+      "CH-32-turnaround",
+      "CH-33-turnaround",
+      "CH-34-turnaround",
+      "CH-35-turnaround"
+    ],
+    "nextBatch": 2,
+    "activeRequired": 205,
+    "ready": 1,
+    "preparationOrVerification": 204,
+    "awaitingPlan": 194,
+    "approvedAwaitingGuide": 8,
+    "awaitingExactPlanApproval": 1,
+    "referenceVerification": 1
+  },
+  "expressionAssignments": {
+    "required": [
+      "CH-10-expressions",
+      "CH-01-expressions",
+      "CH-02-expressions",
+      "CH-03-expressions",
+      "CH-17-expressions",
+      "CH-18-expressions",
+      "CH-19-expressions",
+      "CH-20-expressions",
+      "CH-21-expressions",
+      "CH-22-expressions",
+      "CH-23-expressions",
+      "CH-24-expressions",
+      "CH-25-expressions",
+      "CH-26-expressions",
+      "CH-27-expressions",
+      "CH-04-hatchling-expressions",
+      "CH-34-expressions",
+      "CH-35-expressions",
+      "CH-05-hatchling-expressions",
+      "CH-30-expressions",
+      "CH-31-expressions",
+      "CH-06-hatchling-expressions",
+      "CH-28-expressions",
+      "CH-29-expressions",
+      "CH-07-hatchling-expressions",
+      "CH-32-expressions",
+      "CH-33-expressions"
+    ],
+    "optional": [
+      "COL-024-overview"
+    ],
+    "status": "registered outstanding scheduled work; preserve original priorities 8 and 20"
+  },
+  "deferred": [
+    "Eight omitted plan-path pointers: actual plans are discoverable and verified in Phase 1; separate register/index maintenance. No register edits in this checkpoint.",
+    "T01 approved JPEG vs repository PNG identity verification.",
+    "MAT-015 exact r01 approval and guide.",
+    "External artwork custody checks and other Phase 1 uncertainties remain unchanged."
+  ]
+}
