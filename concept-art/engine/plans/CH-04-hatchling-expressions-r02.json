@@ -1,0 +1,79 @@
+{
+  "code": "CH-04",
+  "revision": 2,
+  "category": "expression",
+  "title": "Fox Hatchling — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "asset-foundry/runtime/expression-sheets.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "assets/hatchlings/README.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-fox.glb",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+      "path": "asset-foundry/integration/README.md",
+      "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    }
+  ],
+  "identity": "The Fox Hatchling as the existing production model assets/hatchlings/hatchling-fox.glb (SHA-256 9dfa2054…) is drawn by the game, per its runtime study, with CH-04 and CH-08 behind it: compact plump seated felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; russet-orange coat with a russet cap over forehead and crown, cream lower face, muzzle and chest, large upright ears with pale inner ears, small russet forepaws with cream toes, cream tail tip; large round very dark glossy eyes with one white highlight, tiny dark-brown nose, stitched w mouth, pink blush. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.",
+  "materials": "Matte felted wool, no fur shine; glossy dark eyes only. Runtime reference colours: base #D99258, belly #F4DEBA, muzzle #F6DCB9, inner ear #E8B38C, tip #FFF3DF, nose #604038, blush #E98C91, eyes #3b2f4a. Coat, markings, tail type and inner-ear ornament are chart-driven; the game tints them toward each person's colours; this sheet shows the untinted reference and expressions never change them.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.",
+  "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+  "clearances": "Character reference, not a physical asset. The model exists: a seated rig of fifteen joints with head, chest, a three-joint tail and ear tips, and no legs; the game drives lid (eye height), head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks and a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest, fur puff and every leg pose exceed the current rig: drawn as the target, not claimed as current. The Negative Space and Articulation Protocol applies to any extension of the model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.",
+  "variation": "Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct, CH-08's face language and the production model's identity. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.",
+  "sourceStatus": "Runtime study, CH-04 and CH-08 inspected firsthand by Claude Code at 174ab7c; GLB structure and game code inspected; recorded Meshy provenance and founder shape approval read from assets/hatchlings/README.md, archive records not inspected. Creative direction approved by the founder 2026-12-11 (r01) with this correction; no artwork generated."
+}

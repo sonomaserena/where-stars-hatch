@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, renameSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { PLANNER, REPO, PLANS_DIR, SHARED_SOURCES, fingerprint, sha256, blobAt, readText, exists, abs, commitOf } from './evidence.mjs';
-import { inputsFor, deliverablesFor, targetPaths } from './context.mjs';
+import { inputsFor, deliverablesFor, targetPaths, productionFor } from './context.mjs';
 import { checkPlan, checkBrief, checkGuide, planEntry } from './check.mjs';
 
 export const BATCH_FORMAT = 'wsh-concept-planner-batch';
@@ -128,9 +128,16 @@ export async function validateBatch(b, { ev, rows, now, remote = null, libPlans 
 
     // Finished work whose bytes are unchanged is skipped; a plan whose only news is a recorded approval advances.
     if (DONE.has(a.state) && unchanged) { report.push({ id: a.id, state: a.state, skipped: 'verified earlier' }); continue; }
-    if (DONE.has(a.state) && a.deliverables.every((k) => k === 'plan' || a.artifacts[k] === shas[k]) && present.plan) {
+    // Recording an approval changes the plan's bytes, so its guide's planSha256 is re-pinned too; that edit, with an
+    // explanatory note, is the only other change allowed here.
+    const rePinned = (k) => k === 'guide' && guideRePinOnly(a.verifiedOn?.commit && blobAt(a.verifiedOn.commit, a.paths.guide), present.guide, present.plan);
+    if (DONE.has(a.state) && a.deliverables.every((k) => k === 'plan' || a.artifacts[k] === shas[k] || rePinned(k)) && present.plan) {
       const status = /^- Status: `([^`]+)`/m.exec(present.plan.toString('utf8'))?.[1];
-      if (/^(approved|plan-approved)$/.test(status ?? '')) { transition(a, 'approved', 'Approval recorded in the plan file by the existing mechanism.', now); a.artifacts.plan = shas.plan; report.push({ id: a.id, state: a.state }); continue; }
+      if (/^(approved|plan-approved)$/.test(status ?? '')) {
+        transition(a, 'approved', 'Approval recorded in the plan file by the existing mechanism.', now);
+        for (const k of a.deliverables) if (k === 'plan' || rePinned(k)) a.artifacts[k] = shas[k];
+        report.push({ id: a.id, state: a.state }); continue;
+      }
     }
 
     // Concurrent or stale evidence stops the write path before anything else.
@@ -166,13 +173,26 @@ export async function validateBatch(b, { ev, rows, now, remote = null, libPlans 
 
 // Check one assignment's deliverables from their bytes. For a guide-only assignment the approved plan is the
 // Studio's own library entry; for a new plan it is built from the files beside it.
+// True when a guide differs from its earlier bytes only by a planSha256 that now matches the plan, and notes.
+export function guideRePinOnly(before, after, plan) {
+  if (!before || !after || !plan) return false;
+  try {
+    const b = JSON.parse(before.toString('utf8')), g = JSON.parse(after.toString('utf8'));
+    if (g.planSha256 !== sha256(plan)) return false;
+    for (const x of [b, g]) { delete x.planSha256; delete x.notes; }
+    return JSON.stringify(b) === JSON.stringify(g);
+  } catch { return false; }
+}
+
 export async function checkAssignment(a, present, ev, libPlans = null) {
   const s = ev.register.assignments.find((x) => x.id === a.id);
   const errors = [], warnings = [];
   let plan = null, planText = '', open = [], proposals = null, library = null;
   if (a.deliverables.includes('plan')) {
     planText = present.plan.toString('utf8');
-    const p = checkPlan(planText, { assignment: s, target: a.target, category: s.category, newPlan: true });
+    const assets = new Map(ev.register.assets.map((x) => [x.id, x]));
+    const production = productionFor(s.subjects.map((id) => assets.get(id)));
+    const p = checkPlan(planText, { assignment: s, target: a.target, category: s.category, newPlan: true, production });
     errors.push(...p.errors.map((e) => `plan: ${e}`)); warnings.push(...p.warnings.map((e) => `plan: ${e}`));
     proposals = p.proposals;
     let json = null;

@@ -2,9 +2,10 @@
  "format": "wsh-studio-panel-guide",
  "version": 1,
  "plan": "CH-04-hatchling-expressions-r01",
- "planSha256": "4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71",
+ "planSha256": "327ea2d8237a9dd6f9be6083f79e4e2bb08387b5102ad62d866c4f12448e29f6",
  "family": "expression-sheet@1",
  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+ "notes": "planSha256 re-pinned 2026-12-11 after the plan was marked superseded by r02; the guide is otherwise unchanged from 6f565e4. Use the r02 guide.",
  "layout": {
   "counts": {
    "expressions": 6,

@@ -58,7 +58,12 @@ export function planEntry(id, md, jsonText) {
   };
 }
 
-export function checkPlan(md, { assignment, target, category, newPlan = true }) {
+// The models a plan must cite: those the game loads, or every match when none is loaded.
+export const requiredProduction = (production = []) => {
+  const used = production.filter((m) => m.mentionedIn.some((p) => p.startsWith('game/')));
+  return used.length ? used : production;
+};
+export function checkPlan(md, { assignment, target, category, newPlan = true, production = [] }) {
   const errors = [], warnings = [];
   if (!/^# .+/.test(md)) errors.push('The plan starts with a "# " title line.');
   if (!md.includes(assignment.code)) errors.push(`The plan never names its code ${assignment.code}.`);
@@ -77,6 +82,9 @@ export function checkPlan(md, { assignment, target, category, newPlan = true }) 
     for (const [name, what] of PLAN_CONTRACT.sections) if (!hasHeading(md, name)) errors.push(`Missing section "${name}" (${what}).`);
     for (const [re, why] of PLAN_CONTRACT.forbidden) if (re.test(md)) errors.push(why[0].toUpperCase() + why.slice(1) + '.');
     if (PHYSICAL.has(category) && !/negative[- ]space/i.test(md)) errors.push('A physical asset plan states its negative-space and articulation requirements, or why they do not apply.');
+    const must = requiredProduction(production);
+    for (const m of must) if (!md.includes(m.path)) errors.push(`An existing production model, ${m.path}, is not reconciled: cite it and plan against its records, separating recorded evidence from unverified capability.`);
+    for (const m of production) if (!must.includes(m) && !md.includes(m.path)) warnings.push(`Related production file ${m.path} is not mentioned.`);
     if (!/\bproposed\b|\bproposal\b/i.test(md)) warnings.push('Nothing is marked as proposed; mark design choices the plan proposes rather than inherits.');
   } else if (!hasHeading(md, 'Image-generation brief') && !/generation brief/i.test(md)) warnings.push('No image-generation brief section found.');
   return { errors, warnings, status, proposals: section(md, 'Proposed creative choices'), open: section(md, 'Open items') };

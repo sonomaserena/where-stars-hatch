@@ -625,7 +625,10 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "94F9C0E0-64C3-4CA2-82D9-F8A3F23888DD.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-04-hatchling-expressions-r01",
+    "CH-04-hatchling-expressions-r02"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -1797,6 +1800,474 @@
  ],
  "plans": [
   {
+   "id": "ARC-001-blueprint-r01",
+   "code": "ARC-001",
+   "revision": 1,
+   "category": "architecture",
+   "title": "The Hearth Between Two Stars — blueprint",
+   "status": "approved",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+   "json": "concept-art/engine/plans/ARC-001-blueprint-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/cottage-spec.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/places/LM-04-building-kit.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+   ],
+   "brief": "ARC-001-r01 · The Hearth Between Two Stars — blueprint\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/cottage-spec.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/visual-spec.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/asset-register.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/README.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/coverage.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/brief.mjs@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/studio/templates/architecture-documentation.layout.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/places/LM-04-building-kit.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Round Celestial Folkcraft cottage broadened into a habitable home: one open ground floor and a partial open sleeping loft of about one-third of the footprint. Preserve the round plan, rose bell-curved shingle roof, paired-star door emblem position, curved doorway, stone plinth and steps, little porch, chimney and CF-03's landmark silhouette. Empty blueprint: no furniture in the primary drawings; a separate labelled bounding-volume overlay shows zones, furniture envelopes, two avatars, the largest companion and routes.\nmaterials: Cream plaster-look felt walls (#F9D9B3, LM-04 sample), rose shingles (#C96872), mottled fieldstone plinth and chimney (#A07D77, LM-04 sample), honey wood floors, beams and frames (#ECA140, LM-04 sample), lavender painted door (#A99BC9), muted brass (#C98D36, LM-04 sample). Matte throughout; soft sheen on brass only. Sampled values carry LM-04's warm cast and are concept values.\nscale: Metre scale with the current game's 1.7 m doll. Provisional blockout starting values: wall outer diameter 5.6 m, wall 0.25 m, plinth 0.4 m with two 0.2 m steps, ground clear height under loft 2.3 m, eave 3.4 m, loft deck +2.5 m over the back-right with a 1.0 m rail, apex about +7.0 m, door 1.0 × 2.2 m, stair of 13 risers along the right wall. Every figure is marked provisional until the 3D blockout measures it.\nstates: One neutral daylight state. Openings closed in elevations, open in the door-swing and moving-parts drawings. Seasons, weather, cozy and festive layers and day phases are left to ARC-001-exterior and ARC-001-atmosphere.\nclearances: Physical asset under the Negative Space and Articulation Protocol: real door and window openings, stair well, open loft edge, rail gaps, flue passing the loft, eave gap. Door leaf and shutters hinged; curtains separate cloth; smoke an emitter; roof and front wall arc separate groups for the camera cutaway. Attachment points separate parts: lantern brackets, window boxes, trellis, porch hood, Starpost post, chimney cap. Verify door swing, stair headroom, two avatars passing, largest companion with wings open and camera occlusion in the blockout.\nvariation: Roof curve, finial, shingle size, stone pattern, opening proportions and beam spacing may be refined within approval; provisional numbers change when the blockout measures them. Moving a zone, adding or removing an opening, or changing the loft's share or position needs a new revision.\nsourceStatus: CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d; current game screenshots not available. Cottage specification is approved direction (D-027), not measured geometry. Plan awaiting founder approval; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "blueprint",
+   "assignment": "ARC-001-blueprint",
+   "sha256": {
+    "json": "f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967",
+    "markdown": "e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521"
+   },
+   "spec": {
+    "identity": "Round Celestial Folkcraft cottage broadened into a habitable home: one open ground floor and a partial open sleeping loft of about one-third of the footprint. Preserve the round plan, rose bell-curved shingle roof, paired-star door emblem position, curved doorway, stone plinth and steps, little porch, chimney and CF-03's landmark silhouette. Empty blueprint: no furniture in the primary drawings; a separate labelled bounding-volume overlay shows zones, furniture envelopes, two avatars, the largest companion and routes.",
+    "materials": "Cream plaster-look felt walls (#F9D9B3, LM-04 sample), rose shingles (#C96872), mottled fieldstone plinth and chimney (#A07D77, LM-04 sample), honey wood floors, beams and frames (#ECA140, LM-04 sample), lavender painted door (#A99BC9), muted brass (#C98D36, LM-04 sample). Matte throughout; soft sheen on brass only. Sampled values carry LM-04's warm cast and are concept values.",
+    "scale": "Metre scale with the current game's 1.7 m doll. Provisional blockout starting values: wall outer diameter 5.6 m, wall 0.25 m, plinth 0.4 m with two 0.2 m steps, ground clear height under loft 2.3 m, eave 3.4 m, loft deck +2.5 m over the back-right with a 1.0 m rail, apex about +7.0 m, door 1.0 × 2.2 m, stair of 13 risers along the right wall. Every figure is marked provisional until the 3D blockout measures it.",
+    "states": "One neutral daylight state. Openings closed in elevations, open in the door-swing and moving-parts drawings. Seasons, weather, cozy and festive layers and day phases are left to ARC-001-exterior and ARC-001-atmosphere.",
+    "clearances": "Physical asset under the Negative Space and Articulation Protocol: real door and window openings, stair well, open loft edge, rail gaps, flue passing the loft, eave gap. Door leaf and shutters hinged; curtains separate cloth; smoke an emitter; roof and front wall arc separate groups for the camera cutaway. Attachment points separate parts: lantern brackets, window boxes, trellis, porch hood, Starpost post, chimney cap. Verify door swing, stair headroom, two avatars passing, largest companion with wings open and camera occlusion in the blockout.",
+    "variation": "Roof curve, finial, shingle size, stone pattern, opening proportions and beam spacing may be refined within approval; provisional numbers change when the blockout measures them. Moving a zone, adding or removing an opening, or changing the loft's share or position needs a new revision.",
+    "sourceStatus": "CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d; current game screenshots not available. Cottage specification is approved direction (D-027), not measured geometry. Plan awaiting founder approval; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "Cream wall",
+     "hex": "#F9D9B3",
+     "basis": "LM-04 felt/plaster swatch, sampled median"
+    },
+    {
+     "name": "Rose shingle",
+     "hex": "#C96872",
+     "basis": "starter palette rose; CF-03's roof under warm light"
+    },
+    {
+     "name": "Fieldstone",
+     "hex": "#A07D77",
+     "basis": "LM-04 stone swatch, sampled median"
+    },
+    {
+     "name": "Honey wood",
+     "hex": "#ECA140",
+     "basis": "LM-04 painted honey wood swatch, sampled median"
+    },
+    {
+     "name": "Door lavender",
+     "hex": "#A99BC9",
+     "basis": "starter palette lavender; CF-03's door hue"
+    },
+    {
+     "name": "Muted brass",
+     "hex": "#C98D36",
+     "basis": "LM-04 brass swatch, sampled median"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/ARC-001-blueprint-r01.guide.json",
+    "sha256": "a982a24b24b003413c1ef6d0b2b1e6cf42c2503984a6acf41142bef36e019e70",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "ARC-001-blueprint-r01",
+     "planSha256": "e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521",
+     "family": "architecture-documentation@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+     "notes": "planSha256 re-pinned 2026-12-11 after the plan file recorded the founder's approval; the guide is otherwise byte-for-byte the approved one at 6f565e4.",
+     "layout": {
+      "counts": {
+       "materials": 6,
+       "joins": 3,
+       "modules": 4
+      },
+      "hiddenSections": [
+       "settings"
+      ],
+      "hiddenPages": [
+       "states"
+      ]
+     },
+     "consistency": "One empty round cottage in every picture: broad round cream walls on a low fieldstone plinth with two steps and a small porch, a tall rose shingle roof with a bell-curved flare and small finial, a fieldstone chimney right of the apex, an arched lavender plank door in a stone arch with a star emblem, a round four-pane window right of the door and a small arched shuttered window left. Inside: honey wood floor, curved cream walls, exposed beams, a partial loft over the back-right with a wooden rail, a compact stair along the right wall, a hearth recess at the back. Same proportions, openings and materials everywhere; matte handcrafted surfaces; plain parchment ground; no furniture.",
+     "references": [
+      {
+       "id": "cf03",
+       "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+       "role": "the cottage's silhouette, roof, door, windows and chimney (warm twilight light, not base colour)",
+       "required": false
+      },
+      {
+       "id": "lm04",
+       "path": "concept-art/places/LM-04-building-kit.png",
+       "role": "building-kit construction, materials and neutral swatches",
+       "required": false
+      }
+     ],
+     "text": {
+      "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
+      "elevations.header.kicker": "BLUEPRINT · R01 · EMPTY SHELL",
+      "elevations.footer.status": "ARC-001 · r01 · Awaiting approval · All dimensions provisional until blockout.",
+      "elevations.sidebar.identity-text": "A round, welcoming home for the connection and its companion: one open ground floor and a partial open sleeping loft.",
+      "elevations.sidebar.basis-text": "Cottage specification (D-027), CF-03 silhouette, LM-04 construction. Empty: no furniture in the primary drawings.",
+      "elevations.sidebar.scale-text": "Metres, against the game's 1.7 m doll. Provisional starting values: wall Ø 5.6 m, eave 3.4 m, loft deck +2.5 m, apex ≈ +7.0 m, door 1.0 × 2.2 m.",
+      "elevations.sidebar.sources-text": "ARC-001-blueprint r01 · source 5e9fe3d · CF-03 and LM-04 inspected · plan awaiting approval.",
+      "elevations.elevations.note": "Provisional · common datum at finished floor",
+      "construction.modules.note": "Wall bay · door · roof segment · chimney",
+      "construction.furniture.title": "BLOCKOUT OVERLAY — ENVELOPES ONLY"
+     },
+     "swatches": {
+      "elevations.materials.swatch-1": {
+       "name": "Cream wall",
+       "hex": "#F9D9B3",
+       "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+      },
+      "elevations.materials.swatch-2": {
+       "name": "Rose shingle",
+       "hex": "#C96872",
+       "valueSource": "plan ARC-001-blueprint r01 · starter palette rose, proposed"
+      },
+      "elevations.materials.swatch-3": {
+       "name": "Fieldstone",
+       "hex": "#A07D77",
+       "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+      },
+      "elevations.materials.swatch-4": {
+       "name": "Honey wood",
+       "hex": "#ECA140",
+       "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+      },
+      "elevations.materials.swatch-5": {
+       "name": "Door lavender",
+       "hex": "#A99BC9",
+       "valueSource": "plan ARC-001-blueprint r01 · starter palette lavender, proposed"
+      },
+      "elevations.materials.swatch-6": {
+       "name": "Muted brass",
+       "hex": "#C98D36",
+       "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+      }
+     },
+     "groups": {},
+     "panels": {
+      "elevations.elevations.front": {
+       "label": "FRONT",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Front elevation on the door axis.",
+       "from": "Plan §3, page 1: FRONT ELEVATION; §4",
+       "subject": "Orthographic vector line drawing: plinth, two steps, porch footprint, door arch, round window right, arched window left, eave, roof bell-curve, finial, chimney beyond, datum at finished floor.",
+       "sublabel": "Provisional"
+      },
+      "elevations.elevations.side": {
+       "label": "SIDE",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Right side elevation.",
+       "from": "Plan §3, page 1: SIDE ELEVATION",
+       "subject": "Orthographic vector line drawing from the right: washroom window, roof profile, chimney.",
+       "sublabel": "Right · stair side"
+      },
+      "elevations.elevations.rear": {
+       "label": "REAR",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Rear elevation.",
+       "from": "Plan §3, page 1: REAR ELEVATION",
+       "subject": "Orthographic vector line drawing from the back: kitchen window, chimney base, loft dormer in the roof.",
+       "sublabel": "Provisional"
+      },
+      "elevations.elevations.three-quarter": {
+       "label": "THREE-QUARTER",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Set the cottage's look for every other picture.",
+       "from": "Plan §3, page 1: THREE-QUARTER; Image-generation brief (1)",
+       "subject": "The empty cottage exterior from front-right at standing eye height: broad round cream walls, low fieldstone plinth, two steps, small porch, tall rose shingle roof with bell flare and finial, fieldstone chimney right of the apex, arched lavender door with star emblem, round window right, arched shuttered window left. No props, plants, lanterns or people.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "sublabel": "Empty exterior",
+       "order": 1
+      },
+      "elevations.plan.floor-plan": {
+       "label": "PLANS",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Ground, loft and roof plans on common axes.",
+       "from": "Plan §3, page 1: FLOOR PLAN",
+       "subject": "Three vector plans side by side, door axis vertical: wall ring and openings, stair, dashed loft edge, hearth and flue position; loft deck with rail; roof with chimney and dormer.",
+       "sublabel": "Ground · loft · roof"
+      },
+      "elevations.section.section": {
+       "label": "SECTIONS",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Heights, decks and headroom.",
+       "from": "Plan §3, page 1: SECTION; §4",
+       "subject": "Longitudinal section on the door–hearth axis beside a transverse section through stair and loft: floor datum, loft deck, rail, eave and roof heights, headroom lines, all provisional."
+      },
+      "elevations.section.cutaway": {
+       "label": "CUTAWAY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the empty interior volume the plans describe.",
+       "from": "Plan §3, page 1: CUTAWAY; Image-generation brief (2)",
+       "subject": "The same cottage from front-left with the front quarter of wall and roof cut away: honey wood floor, curved cream walls, exposed beams, partial loft over the back-right with a wooden rail, compact stair rising along the right wall, hearth recess at the back. No furniture, rugs or objects.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.with-resident": {
+       "label": "WITH RESIDENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Read human scale against the building.",
+       "from": "Plan §3, page 1: WITH RESIDENT; Image-generation brief (3)",
+       "subject": "The three-quarter view with one small felt player doll standing on the porch beside the open door.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "elevations.scale.comparison": {
+       "label": "COMPARISON",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Check headroom and the largest occupants.",
+       "from": "Plan §3, page 1: COMPARISON",
+       "subject": "Section outline with two 1.7 m doll silhouettes side by side, the largest companion envelope with wings open (labelled placeholder), and door, ground-floor and loft headroom lines."
+      },
+      "construction.exploded.exploded": {
+       "label": "EXPLODED",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the construction separations Asset Foundry inherits.",
+       "from": "Plan §3, page 2: EXPLODED; Image-generation brief (4)",
+       "subject": "The cottage's parts floated apart vertically in three-quarter view: plinth and steps, floor disc, wall ring with openings, loft deck and stair, roof frame, shingle shell, chimney, door leaf and shutters.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "sublabel": "Separable parts",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.joins.join-1": {
+       "label": "WALL / PLINTH",
+       "required": true,
+       "mode": "generate",
+       "purpose": "How the wall ring sits on the stone plinth.",
+       "from": "Plan §3, page 2: JOINS (1); Image-generation brief (5)",
+       "subject": "Close-up of the cream wall seated on the fieldstone plinth, with the floor edge visible.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.joins.join-2": {
+       "label": "EAVE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "How the roof meets the wall.",
+       "from": "Plan §3, page 2: JOINS (2); Image-generation brief (6)",
+       "subject": "Close-up of the eave: wall top, roof plate and the first overlapping rose shingle courses, the gap between wall and shingle shell visible.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.joins.join-3": {
+       "label": "LOFT BEARING",
+       "required": true,
+       "mode": "generate",
+       "purpose": "How the loft deck bears on wall and beam.",
+       "from": "Plan §3, page 2: JOINS (3); Image-generation brief (7)",
+       "subject": "Close-up of the loft deck resting on the wall and a beam, with a rail post.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.section.cutaway"
+       ]
+      },
+      "construction.modules.module-1": {
+       "label": "WALL BAY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "The repeatable wall bay.",
+       "from": "Plan §3, page 2: MODULES (1); Image-generation brief (8)",
+       "subject": "A wall bay with the round four-pane window, glazing set back in the wall thickness.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.modules.module-2": {
+       "label": "DOOR",
+       "required": true,
+       "mode": "generate",
+       "purpose": "The door module.",
+       "from": "Plan §3, page 2: MODULES (2); Image-generation brief (9)",
+       "subject": "The arched lavender plank door in its stone arch surround with the star emblem position and the two steps.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.modules.module-3": {
+       "label": "ROOF SEGMENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Shingle coursing over the curve.",
+       "from": "Plan §3, page 2: MODULES (3); Image-generation brief (10)",
+       "subject": "A segment of the rose roof showing overlapping shingle courses following the bell curve.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.modules.module-4": {
+       "label": "CHIMNEY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "The chimney stack.",
+       "from": "Plan §3, page 2: MODULES (4); Image-generation brief (11)",
+       "subject": "The fieldstone chimney stack with its cap and flashing where it leaves the roof.",
+       "references": [
+        "cf03",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+       "match": [
+        "elevations.elevations.three-quarter"
+       ]
+      },
+      "construction.openings.door-swing": {
+       "label": "DOOR SWING",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "The door's inward swing and clear zone.",
+       "from": "Plan §3, page 2: DOOR SWING",
+       "subject": "Plan detail: door opening inward with its 90° arc, clear opening width and the clear zone kept free inside."
+      },
+      "construction.openings.openings": {
+       "label": "OPENINGS",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "The opening schedule.",
+       "from": "Plan §3, page 2: OPENINGS",
+       "subject": "Elevation schedule of door, round window, arched shuttered windows, kitchen window, circular stained-glass window, washroom window and loft dormer, with sill and head heights."
+      },
+      "construction.attachment.attachment": {
+       "label": "ATTACHMENT",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Attachment points and separations.",
+       "from": "Plan §3, page 2: ATTACHMENT; §7",
+       "subject": "Diagram of the roof and front-wall cutaway groups, chimney, porch hood, lantern brackets, Starpost mailbox post, window boxes, vine trellis and shutter hinges as separate attached parts."
+      },
+      "construction.attachment.moving": {
+       "label": "MOVING PARTS",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Every moving part and its motion.",
+       "from": "Plan §3, page 2: MOVING; §7",
+       "subject": "Diagram of the door leaf (hinge, 90°), shutters (hinge, 160°), curtains, chimney smoke emitter and the camera cutaway groups that hide roof and front wall."
+      },
+      "construction.furniture.placement": {
+       "label": "ZONES AND ROUTES",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "The bounding-volume overlay the specification requires.",
+       "from": "Plan §3, page 2: FURNITURE PLACEMENT; cottage spec §9 step 1",
+       "subject": "Ground and loft plans with the six zones as tinted areas, simple furniture envelope boxes, two avatar circles, the largest companion envelope, the stair and the main routes from the door to every zone.",
+       "sublabel": "Envelopes only · not furniture design"
+      }
+     },
+     "open": [
+      "All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.",
+      "Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.",
+      "CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.",
+      "No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.",
+      "Flue clearance to the loft beds is unresolved.",
+      "Current game screenshots were not available to inspect."
+     ]
+    }
+   }
+  },
+  {
    "id": "BOT-023-species-study-r01",
    "code": "BOT-023",
    "revision": 1,
@@ -2931,6 +3402,1216 @@
    "guide": null
   },
   {
+   "id": "CH-04-hatchling-expressions-r01",
+   "code": "CH-04",
+   "revision": 1,
+   "category": "expression",
+   "title": "Fox Hatchling — expression sheet",
+   "status": "superseded",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.md",
+   "json": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+   ],
+   "brief": "CH-04-r01 · Fox Hatchling — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/visual-spec.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/game-design.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/asset-register.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/README.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/coverage.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/brief.mjs@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/studio/templates/expression-sheet.layout.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/companions/CH-04-fox-family.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/companions/CH-08-hatchling-expressions.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The Fox Hatchling of CH-04 and CH-08: compact plump felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; warm apricot coat, cream muzzle, chest and inner ears, white tail tip, dark brown paws; large glossy black round eyes with one highlight, tiny dark-brown nose, small stitched mouth, pink blush, centre forehead seam. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.\nmaterials: Felted wool with visible stitched seams, matte, no fur shine; glossy black eyes only. Coat, markings, tail type and inner-ear ornament are chart-driven; this sheet shows CH-04's reference example and expressions never change them.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.\nstates: Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.\nclearances: Character reference, not a physical asset; the Negative Space and Articulation Protocol applies to the eventual model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.\nvariation: Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct and CH-08's face language. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.\nsourceStatus: CH-04 and CH-08 inspected firsthand by Claude Code at 5e9fe3d; CH-04 identity status legacy and its wingless turnaround unlabelled (treated as the Hatchling by inference). No fox hatchling model exists. Plan awaiting founder approval; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-expressions",
+   "assignment": "CH-04-hatchling-expressions",
+   "sha256": {
+    "json": "f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11",
+    "markdown": "327ea2d8237a9dd6f9be6083f79e4e2bb08387b5102ad62d866c4f12448e29f6"
+   },
+   "spec": {
+    "identity": "The Fox Hatchling of CH-04 and CH-08: compact plump felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; warm apricot coat, cream muzzle, chest and inner ears, white tail tip, dark brown paws; large glossy black round eyes with one highlight, tiny dark-brown nose, small stitched mouth, pink blush, centre forehead seam. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.",
+    "materials": "Felted wool with visible stitched seams, matte, no fur shine; glossy black eyes only. Coat, markings, tail type and inner-ear ornament are chart-driven; this sheet shows CH-04's reference example and expressions never change them.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.",
+    "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+    "clearances": "Character reference, not a physical asset; the Negative Space and Articulation Protocol applies to the eventual model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.",
+    "variation": "Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct and CH-08's face language. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.",
+    "sourceStatus": "CH-04 and CH-08 inspected firsthand by Claude Code at 5e9fe3d; CH-04 identity status legacy and its wingless turnaround unlabelled (treated as the Hatchling by inference). No fox hatchling model exists. Plan awaiting founder approval; no artwork generated."
+   },
+   "palette": [],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json",
+    "sha256": "2fdc94f456063cb301e5591d9f7234bc105865ea64597447da57e69268fa0603",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-04-hatchling-expressions-r01",
+     "planSha256": "327ea2d8237a9dd6f9be6083f79e4e2bb08387b5102ad62d866c4f12448e29f6",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+     "notes": "planSha256 re-pinned 2026-12-11 after the plan was marked superseded by r02; the guide is otherwise unchanged from 6f565e4. Use the r02 guide.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 4,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same Fox Hatchling in every picture: compact plump felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; warm apricot coat, cream muzzle, chest and inner ears, white tail tip, dark brown paws; large glossy black round eyes with one white highlight, tiny dark-brown nose, small stitched mouth, soft pink blush, centre forehead seam. No wings, chest ruff or tail glow. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "ch04",
+       "path": "concept-art/companions/CH-04-fox-family.png",
+       "role": "the fox's identity; the wingless turnaround treated as the Hatchling",
+       "required": false
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight hatchling states and sleepy stretch, fox row",
+       "required": false
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-04 — Fox Hatchling",
+      "expressions.header.kicker": "EXPRESSION SHEET · R01",
+      "expressions.footer.status": "CH-04 hatchling-expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "The Fox Hatchling: compact, plump, innocent. Apricot coat, cream muzzle and chest, white tail tip. No wings yet.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08; happy, bashful, confused, proud and pouty are new.",
+      "expressions.sidebar.controls-text": "Eyelids, mouth, blush, ears and tail move independently. Neutral is the return pose. Chart-set traits never change.",
+      "expressions.sidebar.sources-text": "CH-04 hatchling-expressions r01 · source 5e9fe3d · CH-04 and CH-08 inspected · plan awaiting approval.",
+      "expressions.expressions.note": "Original states from CH-08 · happy new",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, mouth, blush, ears and tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wings, ruff or tail glow. Chart-set coat, markings, tail type and ear ornament never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §3: Neutral; §4 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, front paws just visible: eyes open and round, mouth small and closed, ears upright. Matches CH-04's wingless front view.",
+       "references": [
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Wings, chest ruff, glowing tail, text."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "The happy state.",
+       "from": "Plan §3: Happy (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Bright round open eyes, small open smile, ears relaxed upright, tail lifted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The delighted state.",
+       "from": "Plan §3: Delighted (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in upward arcs, mouth open in a wide smile, ears up.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "The curious state.",
+       "from": "Plan §3: Curious (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small smile, ears pricked forward, head slightly tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "The sleepy state.",
+       "from": "Plan §3: Sleepy (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in downward arcs, head lowered, ears drooping, mouth small.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "The surprised state.",
+       "from": "Plan §3: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small round open mouth, ears up and back; the milder intensity.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "The content state.",
+       "from": "Plan §3: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in soft upward arcs, small closed smile, ears relaxed.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "The affectionate state.",
+       "from": "Plan §3: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Soft round eyes, gentle smile, stronger blush, head leaning in slightly.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "The mischievous state.",
+       "from": "Plan §3: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. One eye winking, sly half-smile, ears perked.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "The determined state.",
+       "from": "Plan §3: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Upper lids angled down toward the nose, eyes round, small firm mouth, ears forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "The bashful state.",
+       "from": "Plan §3: Bashful (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes glancing down and aside, ears slightly back, stronger blush, one paw near the cheek.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "The confused state.",
+       "from": "Plan §3: Confused (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Head tilted, one ear up and one angled out, eyes round, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "The proud state.",
+       "from": "Plan §3: Proud (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Chin up, eyes half-lidded and pleased, chest out, small smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "The upset / pouty state.",
+       "from": "Plan §3: Upset / pouty (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Lids lowered, eyes downcast, cheeks puffed, small downturned mouth, ears drooped back; a gentle sulk, never distress.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch, kept from CH-08.",
+       "from": "Plan §4 page 1: BODY (1); game design: family-specific sleepy stretch",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Front paws raised high, eyes closed, mouth open in a yawn-smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-2": {
+       "label": "HEAD TILT",
+       "required": true,
+       "purpose": "The fox's curious head tilt.",
+       "from": "Plan §4 page 1: BODY (2); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Seated, head tilted to one side, ears forward, curious eyes.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-3": {
+       "label": "POUNCE",
+       "required": true,
+       "purpose": "The fox's playful pounce.",
+       "from": "Plan §4 page 1: BODY (3); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Playful pounce: front low, rear up, tail raised, delighted face.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-4": {
+       "label": "SWEEPING TAIL",
+       "required": true,
+       "purpose": "The fox's sweeping tail, plain white tip at this stage.",
+       "from": "Plan §4 page 1: BODY (4); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Standing, the white-tipped tail swept wide to one side, happy face. No tail glow.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Happy reads with sound off: ears, eyes, tail and posture carry it.",
+       "from": "Plan §4 page 1: MUTED",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. One still happy pose: bright eyes, ears up, tail lifted, chest open. No sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated sleepy stretch.",
+       "from": "Plan §4 page 1: REDUCED MOTION",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. The sleepy stretch held as a single key pose, paws raised, eyes closed. No motion lines.",
+       "match": [
+        "expressions.body.body-1"
+       ],
+       "references": [
+        "ch04",
+        "ch08"
+       ]
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted at its peak: eyes squeezed shut, mouth wide open, ears fully up.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted easing: mouth less open, eyes still closed in arcs.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes opening, broad closed smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: eyes open, faint smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startled at its strongest: eyes widest, ears back, fur and tail slightly puffed, mouth a small round O.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startle easing: ears coming up, fur settling.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes less wide, mouth closing.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: ears upright, face soft.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch08",
+        "ch04"
+       ]
+      }
+     },
+     "open": [
+      "The Venus inner-ear ornament is canonical from hatching but not clearly shown in CH-04 or CH-08; the sheet keeps CH-04's plain inner ears and expressions must leave the ornament visible.",
+      "CH-04's identity status is legacy and its wingless turnaround is unlabelled; a fresh Hatchling identity, if wanted, would be a separate sheet this one follows.",
+      "No fox hatchling model exists yet to check motion and deformation limits against."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-04-hatchling-expressions-r02",
+   "code": "CH-04",
+   "revision": 2,
+   "category": "expression",
+   "title": "Fox Hatchling — expression sheet",
+   "status": "approved",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+   "json": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "asset-foundry/runtime/expression-sheets.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "assets/hatchlings/README.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-fox.glb",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "game/src/core/creatures.js",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "game/src/core/expressions.mjs",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    },
+    {
+     "path": "asset-foundry/integration/README.md",
+     "commit": "174ab7cd9262e721602dbd6ab1425a06463c3002"
+    }
+   ],
+   "brief": "CH-04-r02 · Fox Hatchling — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@174ab7cd9262e721602dbd6ab1425a06463c3002\ndesign/visual-spec.md@174ab7cd9262e721602dbd6ab1425a06463c3002\ndesign/game-design.md@174ab7cd9262e721602dbd6ab1425a06463c3002\ndesign/asset-register.json@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/engine/README.md@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/engine/coverage.json@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/engine/brief.mjs@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/studio/templates/expression-sheet.layout.json@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/companions/CH-04-fox-family.png@174ab7cd9262e721602dbd6ab1425a06463c3002\nconcept-art/companions/CH-08-hatchling-expressions.png@174ab7cd9262e721602dbd6ab1425a06463c3002\nasset-foundry/runtime/expression-sheets.md@174ab7cd9262e721602dbd6ab1425a06463c3002\nassets/hatchlings/README.md@174ab7cd9262e721602dbd6ab1425a06463c3002\nassets/hatchlings/hatchling-fox.glb@174ab7cd9262e721602dbd6ab1425a06463c3002\ngame/src/core/creatures.js@174ab7cd9262e721602dbd6ab1425a06463c3002\ngame/src/core/expressions.mjs@174ab7cd9262e721602dbd6ab1425a06463c3002\nasset-foundry/integration/README.md@174ab7cd9262e721602dbd6ab1425a06463c3002\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The Fox Hatchling as the existing production model assets/hatchlings/hatchling-fox.glb (SHA-256 9dfa2054…) is drawn by the game, per its runtime study, with CH-04 and CH-08 behind it: compact plump seated felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; russet-orange coat with a russet cap over forehead and crown, cream lower face, muzzle and chest, large upright ears with pale inner ears, small russet forepaws with cream toes, cream tail tip; large round very dark glossy eyes with one white highlight, tiny dark-brown nose, stitched w mouth, pink blush. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.\nmaterials: Matte felted wool, no fur shine; glossy dark eyes only. Runtime reference colours: base #D99258, belly #F4DEBA, muzzle #F6DCB9, inner ear #E8B38C, tip #FFF3DF, nose #604038, blush #E98C91, eyes #3b2f4a. Coat, markings, tail type and inner-ear ornament are chart-driven; the game tints them toward each person's colours; this sheet shows the untinted reference and expressions never change them.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.\nstates: Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.\nclearances: Character reference, not a physical asset. The model exists: a seated rig of fifteen joints with head, chest, a three-joint tail and ear tips, and no legs; the game drives lid (eye height), head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks and a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest, fur puff and every leg pose exceed the current rig: drawn as the target, not claimed as current. The Negative Space and Articulation Protocol applies to any extension of the model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.\nvariation: Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct, CH-08's face language and the production model's identity. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.\nsourceStatus: Runtime study, CH-04 and CH-08 inspected firsthand by Claude Code at 174ab7c; GLB structure and game code inspected; recorded Meshy provenance and founder shape approval read from assets/hatchlings/README.md, archive records not inspected. Creative direction approved by the founder 2026-12-11 (r01) with this correction; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-expressions",
+   "assignment": "CH-04-hatchling-expressions",
+   "sha256": {
+    "json": "0bba956b2d09a8013952d2dbeef6a6658c98c39645f8ed3ec3b0d053268cfb99",
+    "markdown": "301c2c76f184b3a4864ac065052651d7a03ffa6900c3ee74cf07be2fcd01b6cf"
+   },
+   "spec": {
+    "identity": "The Fox Hatchling as the existing production model assets/hatchlings/hatchling-fox.glb (SHA-256 9dfa2054…) is drawn by the game, per its runtime study, with CH-04 and CH-08 behind it: compact plump seated felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; russet-orange coat with a russet cap over forehead and crown, cream lower face, muzzle and chest, large upright ears with pale inner ears, small russet forepaws with cream toes, cream tail tip; large round very dark glossy eyes with one white highlight, tiny dark-brown nose, stitched w mouth, pink blush. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.",
+    "materials": "Matte felted wool, no fur shine; glossy dark eyes only. Runtime reference colours: base #D99258, belly #F4DEBA, muzzle #F6DCB9, inner ear #E8B38C, tip #FFF3DF, nose #604038, blush #E98C91, eyes #3b2f4a. Coat, markings, tail type and inner-ear ornament are chart-driven; the game tints them toward each person's colours; this sheet shows the untinted reference and expressions never change them.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.",
+    "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+    "clearances": "Character reference, not a physical asset. The model exists: a seated rig of fifteen joints with head, chest, a three-joint tail and ear tips, and no legs; the game drives lid (eye height), head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks and a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest, fur puff and every leg pose exceed the current rig: drawn as the target, not claimed as current. The Negative Space and Articulation Protocol applies to any extension of the model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.",
+    "variation": "Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct, CH-08's face language and the production model's identity. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.",
+    "sourceStatus": "Runtime study, CH-04 and CH-08 inspected firsthand by Claude Code at 174ab7c; GLB structure and game code inspected; recorded Meshy provenance and founder shape approval read from assets/hatchlings/README.md, archive records not inspected. Creative direction approved by the founder 2026-12-11 (r01) with this correction; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "base",
+     "hex": "#D99258",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "belly",
+     "hex": "#F4DEBA",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "muzzle",
+     "hex": "#F6DCB9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "inner ear",
+     "hex": "#E8B38C",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "tip",
+     "hex": "#FFF3DF",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "nose",
+     "hex": "#604038",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "blush",
+     "hex": "#E98C91",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "eyes",
+     "hex": "#3B2F4A",
+     "basis": "plan text, proposed"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.guide.json",
+    "sha256": "31c1f70125e1cab3d7a81faa4d12d4f56f281f86ce5a6dcaf60e825bab8baf89",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-04-hatchling-expressions-r02",
+     "planSha256": "301c2c76f184b3a4864ac065052651d7a03ffa6900c3ee74cf07be2fcd01b6cf",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 11, 2026, with the r02 plan. Organizes the plan per panel; adds no new content.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 4,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same Fox Hatchling in every picture, matching the game's own model in the runtime study: compact plump seated felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; russet-orange coat with a russet cap over forehead and crown, cream lower face, muzzle and chest, large upright ears with pale inner ears, small russet forepaws with cream toes, cream tail tip; large round very dark glossy eyes with one white highlight, tiny dark-brown nose, stitched w mouth, soft pink blush. No wings, chest ruff or tail glow. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "runtime",
+       "path": "asset-foundry/integration/fox-hatchling-runtime-study.png",
+       "role": "identity: the production model hatchling-fox.glb as the game draws it, fourteen held states",
+       "required": true
+      },
+      {
+       "id": "ch04",
+       "path": "concept-art/companions/CH-04-fox-family.png",
+       "role": "the fox's identity; the concept sheet the model was made from",
+       "required": false
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight hatchling states and sleepy stretch, fox row",
+       "required": false
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-04 — Fox Hatchling",
+      "expressions.header.kicker": "EXPRESSION SHEET · R02",
+      "expressions.footer.status": "CH-04 hatchling-expressions · r02 · Plan approved · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "The Fox Hatchling as the game's model shows it: compact, plump, innocent. Russet coat, cream muzzle and chest. No wings yet.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08; happy, bashful, confused, proud and pouty are new.",
+      "expressions.sidebar.controls-text": "Game today: lids, head roll, ear lift, mouth width, tail. Mouth shapes, wink, gaze and leg poses are targets beyond the rig.",
+      "expressions.sidebar.sources-text": "CH-04 hatchling-expressions r02 · source 174ab7c · model, runtime study, CH-04 and CH-08 inspected.",
+      "expressions.expressions.note": "Original states from CH-08 · happy new",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, mouth, blush, ears and tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wings, ruff or tail glow. Chart-set coat, markings, tail type and ear ornament never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §3: Neutral; §4 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, front paws just visible: eyes open and round, mouth small and closed, ears upright. Matches the runtime study's neutral, the game's own model.",
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Wings, chest ruff, glowing tail, text."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "The happy state.",
+       "from": "Plan §3: Happy (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Bright round open eyes, small open smile, ears relaxed upright, tail lifted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The delighted state.",
+       "from": "Plan §3: Delighted (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in upward arcs, mouth open in a wide smile, ears up.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "The curious state.",
+       "from": "Plan §3: Curious (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small smile, ears pricked forward, head slightly tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "The sleepy state.",
+       "from": "Plan §3: Sleepy (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in downward arcs, head lowered, ears drooping, mouth small.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "The surprised state.",
+       "from": "Plan §3: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small round open mouth, ears up and back; the milder intensity.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "The content state.",
+       "from": "Plan §3: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in soft upward arcs, small closed smile, ears relaxed.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "The affectionate state.",
+       "from": "Plan §3: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Soft round eyes, gentle smile, stronger blush, head leaning in slightly.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "The mischievous state.",
+       "from": "Plan §3: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. One eye winking, sly half-smile, ears perked.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "The determined state.",
+       "from": "Plan §3: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Upper lids angled down toward the nose, eyes round, small firm mouth, ears forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "The bashful state.",
+       "from": "Plan §3: Bashful (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes glancing down and aside, ears slightly back, stronger blush, one paw near the cheek.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "The confused state.",
+       "from": "Plan §3: Confused (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Head tilted, one ear up and one angled out, eyes round, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "The proud state.",
+       "from": "Plan §3: Proud (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Chin up, eyes half-lidded and pleased, chest out, small smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "The upset / pouty state.",
+       "from": "Plan §3: Upset / pouty (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Lids lowered, eyes downcast, cheeks puffed, small downturned mouth, ears drooped back; a gentle sulk, never distress.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch, kept from CH-08.",
+       "from": "Plan §4 page 1: BODY (1); game design: family-specific sleepy stretch",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Front paws raised high, eyes closed, mouth open in a yawn-smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-2": {
+       "label": "HEAD TILT",
+       "required": true,
+       "purpose": "The fox's curious head tilt.",
+       "from": "Plan §4 page 1: BODY (2); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Seated, head tilted to one side, ears forward, curious eyes.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-3": {
+       "label": "POUNCE",
+       "required": true,
+       "purpose": "The fox's playful pounce.",
+       "from": "Plan §4 page 1: BODY (3); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Playful pounce: front low, rear up, tail raised, delighted face.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-4": {
+       "label": "SWEEPING TAIL",
+       "required": true,
+       "purpose": "The fox's sweeping tail, plain cream tip at this stage.",
+       "from": "Plan §4 page 1: BODY (4); game design fox movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Standing, the white-tipped tail swept wide to one side, happy face. No tail glow.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Happy reads with sound off: ears, eyes, tail and posture carry it.",
+       "from": "Plan §4 page 1: MUTED",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. One still happy pose: bright eyes, ears up, tail lifted, chest open. No sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated sleepy stretch.",
+       "from": "Plan §4 page 1: REDUCED MOTION",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. The sleepy stretch held as a single key pose, paws raised, eyes closed. No motion lines.",
+       "match": [
+        "expressions.body.body-1"
+       ],
+       "references": [
+        "runtime",
+        "ch04",
+        "ch08"
+       ]
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted at its peak: eyes squeezed shut, mouth wide open, ears fully up.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted easing: mouth less open, eyes still closed in arcs.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes opening, broad closed smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: eyes open, faint smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startled at its strongest: eyes widest, ears back, fur and tail slightly puffed, mouth a small round O.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startle easing: ears coming up, fur settling.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes less wide, mouth closing.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: ears upright, face soft.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §4 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch08",
+        "ch04"
+       ]
+      }
+     },
+     "open": [
+      "The Venus inner-ear ornament is canonical from hatching and placed on the inner ear by the game, but the runtime study shows plain pale inner ears; the sheet keeps them plain and expressions must leave its place visible.",
+      "Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest, fur puff and leg poses exceed the current rig; extending the model is separate authorized work.",
+      "The Astral Bloom archive records behind the model's provenance, and its tail and side views, were not inspected."
+     ]
+    }
+   }
+  },
+  {
    "id": "COL-008-overview-r01",
    "code": "COL-008",
    "revision": 1,
@@ -3418,6 +5099,454 @@
      },
      "open": [
       "CF-06A and CH-10 were not visually inspected when the plan was approved; compare during artwork review (non-blocking, per the approved plan)."
+     ]
+    }
+   }
+  },
+  {
+   "id": "COL-011-overview-r01",
+   "code": "COL-011",
+   "revision": 1,
+   "category": "terrain",
+   "title": "Path kit — collection overview",
+   "status": "approved",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/COL-011-overview-r01.md",
+   "json": "concept-art/engine/plans/COL-011-overview-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/studio/templates/surface-study.layout.json",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/scenes/CF-01-orchard-approach.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+     "path": "concept-art/places/LM-04-building-kit.png",
+     "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+   ],
+   "brief": "COL-011-r01 · Path kit — collection overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/visual-spec.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\ndesign/asset-register.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/README.md@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/coverage.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/engine/brief.mjs@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/studio/templates/surface-study.layout.json@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/scenes/CF-01-orchard-approach.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nconcept-art/places/LM-04-building-kit.png@5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc\nTiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.\nidentity: Walkable ground of a handmade miniature garden, four members always in this order and scale: TER-001 Dirt path (packed warm earth, tamped, faint worn centre, fine pebbles; established by LM-03), TER-002 Stone path (fitted irregular fieldstone flagstones with moss joints; proposed), TER-003 Stepping stones (separate round-to-oval slightly domed stones set in grass; established by LM-03, CF-01, CF-03), TER-004 Sand (fine warm pale sand, gentle ripples, a few pebbles; proposed). Pond bank and snow edge are COL-012.\nmaterials: Matte, nonmetallic, nonemissive. Packed earth #DA9D7D (LM-03 sample), rosy stone #D29E88 (CF-01 sample), fieldstone shade #A07D77 (LM-04 sample), moss #8E8848 (LM-03 palette), pale sand #F6DABE (proposed, no sand reference). Stone shared with the cottage plinth. Sampled values carry warm sheet light; confirm against neutral light.\nscale: Relative tile width W (0 to 1). Player doll H = 1.00, hatchling 0.60 H (LM-03). Proposed: dirt and stone paths about 1.2 H wide; stepping stones 0.35–0.5 H across at an easy doll stride; pebbles and joints stay texture at Wander distance. No millimetres claimed.\nstates: DRY in daylight; WET just after rain (darker, small puddles in dirt hollows, sand darker and firmer, soft highlights, lower roughness); FROSTED (thin frost and dusting in hollows and joints, lavender shadows, every member identifiable). Full snow cover belongs to COL-012.\nclearances: Physical walkable surfaces: stepping stones are separate meshes with real grass between them; flagstone joints shallow modelled or normal-mapped; edges flush with the ground, no lip to catch feet; stepping-stone rims rise only slightly. Articulation not applicable: static, no moving parts or attachment points. Wet and frost change values and overlays only; never block routes.\nvariation: Stone shapes and sizes, pebble density, ripple pattern, joint width and hues within the swatches may be refined, keeping four distinct members, constant order and scale, and separate stepping stones. A new member, changed state list or different transition needs a new revision.\nsourceStatus: LM-03, CF-01, CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d as style and construction evidence; no member has a registered identity image. Plan awaiting founder approval; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "COL-011-overview",
+   "sha256": {
+    "json": "75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721",
+    "markdown": "f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47"
+   },
+   "spec": {
+    "identity": "Walkable ground of a handmade miniature garden, four members always in this order and scale: TER-001 Dirt path (packed warm earth, tamped, faint worn centre, fine pebbles; established by LM-03), TER-002 Stone path (fitted irregular fieldstone flagstones with moss joints; proposed), TER-003 Stepping stones (separate round-to-oval slightly domed stones set in grass; established by LM-03, CF-01, CF-03), TER-004 Sand (fine warm pale sand, gentle ripples, a few pebbles; proposed). Pond bank and snow edge are COL-012.",
+    "materials": "Matte, nonmetallic, nonemissive. Packed earth #DA9D7D (LM-03 sample), rosy stone #D29E88 (CF-01 sample), fieldstone shade #A07D77 (LM-04 sample), moss #8E8848 (LM-03 palette), pale sand #F6DABE (proposed, no sand reference). Stone shared with the cottage plinth. Sampled values carry warm sheet light; confirm against neutral light.",
+    "scale": "Relative tile width W (0 to 1). Player doll H = 1.00, hatchling 0.60 H (LM-03). Proposed: dirt and stone paths about 1.2 H wide; stepping stones 0.35–0.5 H across at an easy doll stride; pebbles and joints stay texture at Wander distance. No millimetres claimed.",
+    "states": "DRY in daylight; WET just after rain (darker, small puddles in dirt hollows, sand darker and firmer, soft highlights, lower roughness); FROSTED (thin frost and dusting in hollows and joints, lavender shadows, every member identifiable). Full snow cover belongs to COL-012.",
+    "clearances": "Physical walkable surfaces: stepping stones are separate meshes with real grass between them; flagstone joints shallow modelled or normal-mapped; edges flush with the ground, no lip to catch feet; stepping-stone rims rise only slightly. Articulation not applicable: static, no moving parts or attachment points. Wet and frost change values and overlays only; never block routes.",
+    "variation": "Stone shapes and sizes, pebble density, ripple pattern, joint width and hues within the swatches may be refined, keeping four distinct members, constant order and scale, and separate stepping stones. A new member, changed state list or different transition needs a new revision.",
+    "sourceStatus": "LM-03, CF-01, CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d as style and construction evidence; no member has a registered identity image. Plan awaiting founder approval; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "Packed earth",
+     "hex": "#DA9D7D",
+     "basis": "LM-03 earth path, sampled median"
+    },
+    {
+     "name": "Rosy stone",
+     "hex": "#D29E88",
+     "basis": "CF-01 daylight stepping stone, sampled median"
+    },
+    {
+     "name": "Fieldstone shade",
+     "hex": "#A07D77",
+     "basis": "LM-04 stone swatch, sampled median"
+    },
+    {
+     "name": "Moss",
+     "hex": "#8E8848",
+     "basis": "LM-03 environment palette, sampled"
+    },
+    {
+     "name": "Pale sand",
+     "hex": "#F6DABE",
+     "basis": "LM-03 palette cream; proposed for sand, no sand reference exists"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/COL-011-overview-r01.guide.json",
+    "sha256": "8ef26591d603a1b81ac3527ebfb0c026116ed800af6702509ee2559f7d843748",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "COL-011-overview-r01",
+     "planSha256": "f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47",
+     "family": "surface-study@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+     "notes": "planSha256 re-pinned 2026-12-11 after the plan file recorded the founder's approval; the guide is otherwise byte-for-byte the approved one at 6f565e4.",
+     "layout": {
+      "counts": {
+       "states": 3,
+       "materials": 5,
+       "transitions": 4
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "Four ground surfaces, always a 2 × 2 grid in this order and at the same scale and orientation: top-left TER-001 dirt path (packed warm earth #DA9D7D, tamped, faint worn centre, fine pebbles); top-right TER-002 stone path (fitted irregular flagstones of mottled rose-grey fieldstone #D29E88 shaded #A07D77, narrow moss joints #8E8848); bottom-left TER-003 stepping stones (separate round-to-oval slightly domed stones in the same fieldstone, set in short grass with tufts, grass visible between them); bottom-right TER-004 sand (fine warm pale sand #F6DABE, gentle ripples, a few tiny pebbles). Matte, soft, handmade miniature-diorama surfaces; no gloss, sparkle or gritty macro; plain parchment ground.",
+     "references": [
+      {
+       "id": "lm03",
+       "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+       "role": "stepping stones, earth path edge, moss stone and seasonal path treatment",
+       "required": false
+      },
+      {
+       "id": "cf01",
+       "path": "concept-art/scenes/CF-01-orchard-approach.png",
+       "role": "stepping stones in grass over the planet's curve, in daylight",
+       "required": false
+      },
+      {
+       "id": "lm04",
+       "path": "concept-art/places/LM-04-building-kit.png",
+       "role": "neutral-lit fieldstone shared with the cottage plinth",
+       "required": false
+      }
+     ],
+     "text": {
+      "surface.header.title": "COL-011 — Path kit",
+      "surface.header.kicker": "CELESTIAL FOLKCRAFT · SURFACES",
+      "surface.footer.status": "COL-011 · r01 · Awaiting approval · Concept target, not gameplay.",
+      "surface.sidebar.surface-text": "Four walkable ground surfaces of a handmade miniature garden.",
+      "surface.sidebar.use-text": "Garden routes and ground patches on the 7 m globe. Pond banks and snow edges are COL-012.",
+      "surface.sidebar.scale-text": "Common tile width W. Proposed: paths ≈ 1.2 player heights wide, stepping stones 0.35–0.5 H across.",
+      "surface.sidebar.sources-text": "COL-011 r01 · source 5e9fe3d · LM-03, CF-01, CF-03, LM-04 inspected · plan awaiting approval.\n\nGrid order · read across\nTER-001  Dirt path\nTER-002  Stone path\nTER-003  Stepping stones\nTER-004  Sand",
+      "surface.states.note": "Dry · wet · frosted",
+      "surface.maps.note": "Illustrative · four members per map",
+      "transitions.production-notes.text": "Real geometry for stepping stones, flagstone edges and path borders; maps for pebbles, grain and fine relief. Shared mottled stone with the cottage plinth. Wet lowers roughness; frost is an overlay. No emissive ground. Relative scale only; verify tiling, mips and phone rendering later."
+     },
+     "swatches": {
+      "surface.materials.swatch-1": {
+       "name": "Packed earth",
+       "hex": "#DA9D7D",
+       "valueSource": "plan COL-011 r01 · LM-03 sample, proposed"
+      },
+      "surface.materials.swatch-2": {
+       "name": "Rosy stone",
+       "hex": "#D29E88",
+       "valueSource": "plan COL-011 r01 · CF-01 sample, proposed"
+      },
+      "surface.materials.swatch-3": {
+       "name": "Fieldstone shade",
+       "hex": "#A07D77",
+       "valueSource": "plan COL-011 r01 · LM-04 sample, proposed"
+      },
+      "surface.materials.swatch-4": {
+       "name": "Moss",
+       "hex": "#8E8848",
+       "valueSource": "plan COL-011 r01 · LM-03 palette sample, proposed"
+      },
+      "surface.materials.swatch-5": {
+       "name": "Pale sand",
+       "hex": "#F6DABE",
+       "valueSource": "plan COL-011 r01 · proposed, no sand reference"
+      }
+     },
+     "groups": {
+      "light": {
+       "purpose": "Compare relief and true hue: identical grid, camera and sizes; only the light changes.",
+       "panels": [
+        "surface.light.raking",
+        "surface.light.neutral"
+       ]
+      },
+      "states": {
+       "subject": "The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand. Identical framing in all three cells; only the condition changes.",
+       "purpose": "Show dry, wet and frosted with every member still identifiable.",
+       "panels": [
+        "surface.states.state-1",
+        "surface.states.state-2",
+        "surface.states.state-3"
+       ]
+      },
+      "maps-a": {
+       "subject": "Illustrative map diagrams, not exported textures: the four members as a 2 × 2 grid in each cell.",
+       "panels": [
+        "surface.maps.base",
+        "surface.maps.normal"
+       ]
+      },
+      "maps-b": {
+       "subject": "Illustrative map diagrams, not exported textures: the same 2 × 2 grid as the BASE COLOUR and NORMAL picture.",
+       "panels": [
+        "surface.maps.orm",
+        "surface.maps.tint"
+       ]
+      }
+     },
+     "panels": {
+      "surface.repeat.flat": {
+       "label": "FLAT REPEAT",
+       "required": true,
+       "purpose": "Show each surface straight down as a seamless repeat; this picture sets the look every other panel matches.",
+       "from": "Plan §3, page 1: FLAT REPEAT",
+       "subject": "Four square tiles seen straight down (orthographic), each a seamless repeat: packed earth with pebbles; fitted flagstones with moss joints; several stepping stones in a grass tile with grass between them; rippled pale sand. The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand.",
+       "sublabel": "Four members · 2 × 2",
+       "order": 1,
+       "references": [
+        "lm03",
+        "cf01",
+        "lm04"
+       ],
+       "exclude": "Text, labels, numbers, characters, plants other than short grass and tufts."
+      },
+      "surface.repeat.curved": {
+       "label": "CURVED OR OBLIQUE",
+       "required": true,
+       "purpose": "Show how each surface lies over the planet's curve.",
+       "from": "Plan §3, page 1: CURVED OR OBLIQUE",
+       "subject": "The same four surfaces as patches laid over a gently curved ground, seen in three-quarter view. The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand.",
+       "sublabel": "Over the planet's curve",
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "references": [
+        "cf01"
+       ]
+      },
+      "surface.repeat.edge": {
+       "label": "EDGE OR CROSS-SECTION",
+       "required": true,
+       "purpose": "Expose how each surface is built into the ground.",
+       "from": "Plan §3, page 1: EDGE OR CROSS-SECTION",
+       "subject": "Four matched cutaway illustrations in grid order: packed earth with pebbles over soil; a flagstone on a bedding layer with moss in a joint; a stepping stone bedded into soil with grass at its rim; sand over soil. Illustrative, no measurements.",
+       "sublabel": "Illustrative · no thickness claims",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "surface.scale.ruler": {
+       "label": "RULER",
+       "required": true,
+       "purpose": "Common relative tile width W.",
+       "from": "Plan §3, page 1: RULER; §4",
+       "subject": "Ruler of the common tile width.",
+       "sublabel": "0 · 0.25 · 0.5 · 0.75 · 1 W",
+       "mode": "drawn",
+       "drawn": {
+        "kind": "ruler",
+        "marks": [
+         "0",
+         "0.25",
+         "0.5",
+         "0.75",
+         "1"
+        ],
+        "unit": "W"
+       }
+      },
+      "surface.light.raking": {
+       "label": "RAKING LIGHT",
+       "required": true,
+       "purpose": "Show pebble, joint, rim and ripple relief.",
+       "from": "Plan §3, page 1: RAKING LIGHT",
+       "subject": "The flat 2 × 2 grid lit from the upper left at a low angle so relief casts soft, short shadows.",
+       "mode": "plate",
+       "group": "light",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "surface.light.neutral": {
+       "label": "NEUTRAL LIGHT",
+       "required": true,
+       "purpose": "Check true hue with no light baked in.",
+       "from": "Plan §3, page 1: NEUTRAL LIGHT",
+       "subject": "The same flat grid, same camera and sizes, under soft even frontal light with no cast shadows.",
+       "mode": "plate",
+       "group": "light"
+      },
+      "surface.states.state-1": {
+       "label": "DRY",
+       "required": true,
+       "purpose": "The ordinary daylight condition.",
+       "from": "Plan §3, page 1: STATES",
+       "subject": "Dry, in warm daylight.",
+       "mode": "plate",
+       "group": "states",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "surface.states.state-2": {
+       "label": "WET",
+       "required": true,
+       "purpose": "Just after rain, still matte and identifiable.",
+       "from": "Plan §3, page 1: STATES",
+       "subject": "Just after rain: darker earth and stone, small puddles in the dirt path's hollows, sand darker and firmer, soft highlights rather than gloss.",
+       "mode": "plate",
+       "group": "states"
+      },
+      "surface.states.state-3": {
+       "label": "FROSTED",
+       "required": true,
+       "purpose": "Winter frost without full snow cover.",
+       "from": "Plan §3, page 1: STATES",
+       "subject": "A thin frost and light dusting settled in hollows and joints, lavender shadows, every surface still clearly identifiable.",
+       "mode": "plate",
+       "group": "states"
+      },
+      "surface.maps.base": {
+       "label": "BASE COLOUR",
+       "required": true,
+       "purpose": "Unlit colour of each surface.",
+       "from": "Plan §3, page 1: MAP BREAKDOWN",
+       "subject": "Flat, unlit base colours of the four members, no shading.",
+       "mode": "plate",
+       "group": "maps-a",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "surface.maps.normal": {
+       "label": "NORMAL",
+       "required": true,
+       "purpose": "Directional relief.",
+       "from": "Plan §3, page 1: MAP BREAKDOWN",
+       "subject": "The four members as tangent-space normal-map style diagrams in soft blue-violet tones.",
+       "mode": "plate",
+       "group": "maps-a"
+      },
+      "surface.maps.orm": {
+       "label": "ORM",
+       "required": true,
+       "purpose": "High roughness, no metal; wetness lowers roughness.",
+       "from": "Plan §3, page 1: MAP BREAKDOWN",
+       "subject": "The four members as greyscale occlusion-roughness diagrams: high roughness throughout, no metallic areas.",
+       "mode": "plate",
+       "group": "maps-b",
+       "match": [
+        "surface.maps.base"
+       ]
+      },
+      "surface.maps.emissive": {
+       "label": "EMISSIVE",
+       "required": true,
+       "purpose": "Ground does not glow.",
+       "from": "Plan §3, page 1: MAP BREAKDOWN (EMISSIVE none)",
+       "subject": "None.",
+       "mode": "drawn",
+       "drawn": {
+        "kind": "none",
+        "text": "None · no ground glows"
+       }
+      },
+      "surface.maps.tint": {
+       "label": "TINT MASK",
+       "required": true,
+       "purpose": "Separate moss, pebble and wet/frost overlay channels.",
+       "from": "Plan §3, page 1: MAP BREAKDOWN",
+       "subject": "The four members as flat tint-mask diagrams in a few clear greys: moss in joints, embedded pebbles and a shared wet/frost overlay in separate tones.",
+       "mode": "plate",
+       "group": "maps-b"
+      },
+      "transitions.transitions.transition-1": {
+       "label": "DIRT / GRASS",
+       "required": true,
+       "purpose": "The dirt path's edge into grass.",
+       "from": "Plan §3, page 2: TRANSITIONS (1)",
+       "subject": "A tall detail study of the packed-earth path's edge giving way to grass tufts and small white flowers, as in LM-03.",
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "references": [
+        "lm03"
+       ]
+      },
+      "transitions.transitions.transition-2": {
+       "label": "STONE / DIRT",
+       "required": true,
+       "purpose": "Where paving ends in earth.",
+       "from": "Plan §3, page 2: TRANSITIONS (2)",
+       "subject": "A tall detail study of the fieldstone flagstone path ending in a ragged edge into packed earth.",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "transitions.transitions.transition-3": {
+       "label": "STONES IN GRASS",
+       "required": true,
+       "purpose": "Stepping stones as separate pieces with real grass between.",
+       "from": "Plan §3, page 2: TRANSITIONS (3)",
+       "subject": "A tall detail study of three or four stepping stones set into short grass, tufts at their rims and grass clearly growing between them.",
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "references": [
+        "lm03",
+        "cf01"
+       ]
+      },
+      "transitions.transitions.transition-4": {
+       "label": "SAND / DIRT",
+       "required": true,
+       "purpose": "A soft, slightly mixed boundary.",
+       "from": "Plan §3, page 2: TRANSITIONS (4)",
+       "subject": "A tall detail study of pale rippled sand meeting the packed-earth path, the boundary soft and slightly mixed.",
+       "match": [
+        "surface.repeat.flat"
+       ]
+      },
+      "transitions.phone.phone": {
+       "label": "PHONE READ",
+       "required": true,
+       "purpose": "Prove the routes read at Wander phone distance and as ribbons at Little Universe distance.",
+       "from": "Plan §3, page 2: PHONE READ",
+       "subject": "A short stretch of garden on a small planet's curve seen from a phone's play distance: a dirt path, a branch of stepping stones, a short section of stone path and a sand patch, with one small felt player doll and one small felt fox hatchling for scale. A small value-only inset shows the routes as lighter ribbons once texture disappears.",
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "references": [
+        "cf01"
+       ]
+      }
+     },
+     "open": [
+      "TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.",
+      "Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.",
+      "Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only."
      ]
     }
    }

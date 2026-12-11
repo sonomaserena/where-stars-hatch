@@ -9,6 +9,8 @@ import { loadEvidence, abs, headCommit, sha256 } from '../lib/evidence.mjs';
 import { reconcile, recommend } from '../lib/reconcile.mjs';
 import { checkSelection, createBatch, validateBatch, refreshBatch, staleness, Refusal, checkAssignment } from '../lib/batch.mjs';
 import { checkPlan } from '../lib/check.mjs';
+import { productionFor, assignmentContext } from '../lib/context.mjs';
+import { blobAt } from '../lib/evidence.mjs';
 import { importResults, checkResultsShape, serialize } from '../lib/results.mjs';
 import { renderPacket } from '../lib/render.mjs';
 import { inputsFor } from '../lib/context.mjs';
@@ -17,7 +19,7 @@ const TMP = 'concept-planner/test/.tmp';
 const NOW = '2026-12-11T12:00:00.000Z';
 let ev, rec, rows, commit, pre;
 // The P2 pilot's plans (batch PB-20261211-01). Setting them aside reproduces the evidence the Phase 2 audit counted.
-const PILOT = new Set(['ARC-001-blueprint-r01', 'COL-011-overview-r01', 'CH-04-hatchling-expressions-r01']);
+const PILOT = new Set(['ARC-001-blueprint-r01', 'COL-011-overview-r01', 'CH-04-hatchling-expressions-r01', 'CH-04-hatchling-expressions-r02']);
 
 before(async () => {
   ev = await loadEvidence();
@@ -92,9 +94,10 @@ test('reconciliation reproduces the independent Phase 2 figures and counts every
   // D-046 Phase 2: nine preserve/reuse rows; 194 active required assignments awaiting plans at the same evidence.
   assert.equal(pre.summary.dispositions['preserve-accepted'], 9);
   assert.equal(pre.summary.requiredWithoutPlan, 194);
-  // Live: the pilot's three saved plans are the only difference.
+  // Live: the pilot's plans (three assignments; CH-04 now at r02) are the only difference.
   const piloted = rows.filter((r) => PILOT.has(r.plan?.id));
-  assert.equal(piloted.length, ev.plans.filter((p) => PILOT.has(p.id)).length);
+  assert.equal(piloted.length, new Set(ev.plans.filter((p) => PILOT.has(p.id)).map((p) => p.assignment)).size);
+  assert.equal(rows.find((r) => r.id === 'CH-04-hatchling-expressions').plan.id, 'CH-04-hatchling-expressions-r02');
   assert.equal(s.requiredWithoutPlan, 194 - piloted.length);
   assert.equal(s.dispositions['preserve-accepted'], 9);
 });
@@ -279,4 +282,39 @@ test('a large JSON report reaches a pipe whole', async () => {
   assert.ok(out.length > 65536, 'the report is larger than one pipe buffer');
   const parsed = JSON.parse(out);
   assert.equal(parsed.rows.length, rows.length);
+});
+
+test('existing production models are found for character sheets and must be reconciled in the plan', async () => {
+  const assets = new Map(ev.register.assets.map((a) => [a.id, a]));
+  const fox = productionFor([assets.get('CH-04:Hatchling')]);
+  assert.deepEqual(fox.map((m) => m.path), ['assets/hatchlings/hatchling-fox.glb']);
+  assert.equal(fox[0].sha256, '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d');
+  assert.ok(fox[0].records.some((r) => r.path === 'assets/hatchlings/README.md'));
+  assert.ok(fox[0].mentionedIn.includes('game/src/core/creatures.js'));
+  // The budling has a runtime model, a Blender master and Meshy's raw draft; only the model the game loads is required.
+  assert.ok(productionFor([assets.get('CH-34')]).some((m) => m.path === 'assets/budlings/fox/budling-fox.blend'));
+  // People have no linked model: the doll is a test character, not an approved identity.
+  assert.deepEqual(productionFor([assets.get('CH-10')]), []);
+  // The pilot's CH-04 r01, as saved, is now refused for exactly the founder's correction.
+  const s = ev.register.assignments.find((x) => x.id === 'CH-04-hatchling-expressions');
+  const r01 = blobAt('6f565e45531c0164184e9f5429a01305063683eb', 'concept-art/engine/plans/CH-04-hatchling-expressions-r01.md').toString('utf8');
+  const bad = checkPlan(r01, { assignment: s, target: 'CH-04-hatchling-expressions-r01', category: s.category, production: fox });
+  assert.ok(bad.errors.some((e) => e.includes('assets/hatchlings/hatchling-fox.glb')));
+  const good = checkPlan(r01 + '\nReconciled with `assets/hatchlings/hatchling-fox.glb`.\n', { assignment: s, target: 'CH-04-hatchling-expressions-r01', category: s.category, production: fox });
+  assert.ok(!good.errors.some((e) => e.includes('hatchling-fox.glb')));
+  // The authoring context carries it, and so does staleness.
+  const ctx = await assignmentContext({ ...row('CH-04-hatchling-expressions'), disposition: 'new-plan', target: 'CH-04-hatchling-expressions-r09' }, ev);
+  assert.equal(ctx.productionAssets[0].path, 'assets/hatchlings/hatchling-fox.glb');
+  assert.ok(Object.keys(inputsFor(row('CH-04-hatchling-expressions'), ev)).includes('assets/hatchlings/hatchling-fox.glb'));
+});
+
+test('an approved plan may re-pin its guide, and nothing else may change with it', async () => {
+  const { guideRePinOnly } = await import('../lib/batch.mjs');
+  const plan = Buffer.from('# plan\n- Status: `approved`\n');
+  const before = Buffer.from(JSON.stringify({ format: 'wsh-studio-panel-guide', planSha256: 'old', text: { a: 'x' } }));
+  const pin = (extra = {}) => Buffer.from(JSON.stringify({ format: 'wsh-studio-panel-guide', planSha256: sha256(plan), notes: 'Re-pinned.', text: { a: 'x' }, ...extra }));
+  assert.equal(guideRePinOnly(before, pin(), plan), true);
+  assert.equal(guideRePinOnly(before, pin({ text: { a: 'y' } }), plan), false);
+  assert.equal(guideRePinOnly(before, Buffer.from(JSON.stringify({ format: 'wsh-studio-panel-guide', planSha256: 'wrong', text: { a: 'x' } })), plan), false);
+  assert.equal(guideRePinOnly(null, pin(), plan), false);
 });

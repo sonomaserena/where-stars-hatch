@@ -39,6 +39,7 @@ export function renderRequest(b, shared, contexts) {
     'Write a complete asset-specific production specification and a standalone image-generation brief: precise visual requirements, framing, consistent views, material anchors, applicable states, scale and review criteria. Leave unrelated history and engineering commands out of the visual brief.',
     'Propose creative details only where the assignment leaves room for them. Never invent canon, approvals, measured geometry, attachment ids, checksums or image inspection. Say plainly which references you inspected and which you only cite.',
     'Map panels from the actual Studio sheet listed for the assignment, using the guide modes and fields below. Cite the plan passage in each panel\'s "from". Put anything unresolved in "open", with "blocking": true when generation must wait for it. The Studio supplies geometry, canvases and prompt compilation.',
+    'Where the context lists productionAssets, the character already has a production model. Read its records and the files that use it, plan against it, cite its path, and keep recorded provenance, what you inspected yourself, and capabilities you have not verified clearly apart. The sheet may still aim beyond what the model can do today; say where.',
     'If a required source, reference or tool is unavailable, stop that assignment, report it as blocked with the exact missing input, and continue the others. Never present a blocked draft as ready.',
   ]), '');
 
@@ -65,6 +66,7 @@ export function renderRequest(b, shared, contexts) {
     out.push(fence('json', JSON.stringify({
       register: c.register, subjects: c.subjects, collection: c.collection, coverage: c.coverage, destination: c.destination,
       physical: c.physical, references: c.references, specifications: c.specifications, relatedPlans: c.relatedPlans,
+      ...(c.productionAssets?.length ? { productionAssets: c.productionAssets } : {}),
       approvedPlan: c.approvedPlan, auditResolutions: c.audit?.resolutions ?? [], generationModes: c.audit?.generationModes ?? [],
       sheet: { pages: c.sheet.pages, textFields: c.sheet.text.map((t) => t.slot), swatches: c.sheet.swatches.map((s) => s.slot) },
     }, null, 1)), '');

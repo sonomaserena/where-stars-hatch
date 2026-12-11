@@ -61,11 +61,11 @@
     "concept-art/scenes/CF-03-the-cottage-at-twilight.png": "91111f2e6848aac1fefd2ca7e2f80aee0fab547af8cccd9628495c2d22dc821e",
     "design/cottage-spec.md": "b8b8c939c003f9526b89c9ac5b6943b95c8c09f013409c0014bbd2930b393e6b"
    },
-   "state": "on-main",
+   "state": "approved",
    "artifacts": {
-    "plan": "c72bfa66d08a0446bdab2d8f04ce6f260971568b1f33d60a992a2be24689cd7b",
+    "plan": "e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521",
     "brief": "f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967",
-    "guide": "a0709183bb15085eee74991e6b249f0623514053f8d9d8eab875d1d21807e276"
+    "guide": "a982a24b24b003413c1ef6d0b2b1e6cf42c2503984a6acf41142bef36e019e70"
    },
    "validation": {
     "at": "2026-12-11T12:25:03.900Z",
@@ -131,6 +131,11 @@
      "at": "2026-12-11T12:25:03.900Z",
      "state": "on-main",
      "note": "Verified byte for byte on origin/main."
+    },
+    {
+     "at": "2026-12-11T12:42:44.415Z",
+     "state": "approved",
+     "note": "Approval recorded in the plan file by the existing mechanism."
     }
    ],
    "proposals": "- Two pages used; the states page and settings section hidden because the exterior and atmosphere sheets own those states.\n- Measured diagrams supplied as vector drawings, illustrations generated.\n- Provisional dimension table in §4, each value a proposed blockout starting point.\n- Loft placed over the back-right, above the washroom and stair head.\n- Stair along the right wall, rising to a small landing.\n- Door swings inward; hinge side settled in the blockout.\n- Openings as listed in §3: round window front-right and arched window front-left as in CF-03, kitchen window rear-left, circular stained-glass window on the left wall by the reading nook, small high washroom window rear-right, loft dormer over the loft.\n- Chimney flue from the back hearth, passing the loft edge and leaving the roof right of the apex as in CF-03.\n- Separation groups for the camera cutaway: roof and front wall arc.\n- Six swatches with the values in §5.",
@@ -170,11 +175,11 @@
     "plans:COL-011-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "concept-art/studio/templates/surface-study.layout.json": "d3b913400b03f97ceacb6cd89c39907e8a2f6a7429cba8850d3a5adf9219e7eb"
    },
-   "state": "on-main",
+   "state": "approved",
    "artifacts": {
-    "plan": "3d6d81fbff013351fa49f260e413d76246844253db0e0b401200a6b2eccc3cc9",
+    "plan": "f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47",
     "brief": "75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721",
-    "guide": "73e3837fc3c000c25f8ad3513cab317e51ff2450e927da0430ef0f6b786fb9f6"
+    "guide": "8ef26591d603a1b81ac3527ebfb0c026116ed800af6702509ee2559f7d843748"
    },
    "validation": {
     "at": "2026-12-11T12:25:03.900Z",
@@ -223,6 +228,11 @@
      "at": "2026-12-11T12:25:03.900Z",
      "state": "on-main",
      "note": "Verified byte for byte on origin/main."
+    },
+    {
+     "at": "2026-12-11T12:42:44.415Z",
+     "state": "approved",
+     "note": "Approval recorded in the plan file by the existing mechanism."
     }
    ],
    "proposals": "- Stone path as fitted irregular flagstones with moss joints, in the stepping stones' fieldstone.\n- Sand as fine warm pale sand with gentle ripples and a few pebble flecks.\n- Members shown as a 2 × 2 grid in register order.\n- States DRY, WET and FROSTED, with frost as a light dusting and full snow left to COL-012.\n- Four transitions: dirt to grass, stone to dirt, stepping stones in grass, sand to dirt.\n- Phone read on the planet's curve with a player doll and a fox hatchling.\n- Proposed widths and stone sizes in §4.\n- Five swatches with the values in §5, the sand value proposed without a reference.\n- Tint mask channels for moss, pebbles and a shared wet/frost overlay.",
@@ -262,7 +272,7 @@
     "concept-art/studio/templates/expression-sheet.layout.json": "fbe17d88d130cb5d48bbc94014303595018a0b3bfec53b69b8e912e0da07b7e0",
     "concept-art/companions/CH-04-fox-family.png": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
    },
-   "state": "on-main",
+   "state": "withdrawn",
    "artifacts": {
     "plan": "4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71",
     "brief": "f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11",
@@ -294,7 +304,7 @@
      "blocking": false
     }
    ],
-   "next": "Present CH-04-hatchling-expressions-r01 for the founder's approval of that exact revision.",
+   "next": "Withdrawn; select it again in a new batch when wanted.",
    "history": [
     {
      "at": "2026-12-11T12:14:39.874Z",
@@ -310,6 +320,11 @@
      "at": "2026-12-11T12:25:03.900Z",
      "state": "on-main",
      "note": "Verified byte for byte on origin/main."
+    },
+    {
+     "at": "2026-12-11T12:42:43.942Z",
+     "state": "withdrawn",
+     "note": "Superseded by CH-04-hatchling-expressions-r02 at the founder's direction of 2026-12-11: creative direction approved subject to reconciling the plan against assets/hatchlings/hatchling-fox.glb."
     }
    ],
    "proposals": "- Facial direction for the five new states: happy, bashful, confused, proud and upset/pouty, as described in §3.\n- Grid order: the first six states in the main grid, the remaining seven in MORE EXPRESSIONS.\n- Body poses: sleepy stretch, curious head tilt, pounce and sweeping tail, adapted from the family's movements to hatchling anatomy.\n- MUTED shown with the happy state; REDUCED MOTION shown with the sleepy stretch.\n- Strip A delighted to neutral; Strip B startled to neutral; five steps each.\n- CH-04's unlabelled wingless turnaround treated as the Hatchling.",

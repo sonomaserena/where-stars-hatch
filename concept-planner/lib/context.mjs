@@ -9,7 +9,69 @@ import { DESTINATION_TEXT, destinationOf } from '../../concept-art/studio/src/re
 import { resolveSubject } from '../../studio-agent/lib/studio.mjs';
 import { describe } from '../../studio-agent/lib/context.mjs';
 import { template as loadTemplate, refOf } from '../../studio-agent/lib/studio.mjs';
-import { SHARED_SOURCES, PLANS_DIR, fingerprint, fileSha, valueSha, readText, exists } from './evidence.mjs';
+import { readdirSync, statSync } from 'node:fs';
+import { basename } from 'node:path';
+import { SHARED_SOURCES, PLANS_DIR, fingerprint, fileSha, valueSha, readText, exists, abs, git } from './evidence.mjs';
+
+// ---------- existing production assets ----------
+// A sheet about a character that already has a production model must be planned against that model: its
+// recorded provenance, rig and runtime records. (Founder correction, December 11, 2026: the CH-04 Hatchling
+// expression plan r01 missed assets/hatchlings/hatchling-fox.glb.) This finds the candidates and their records;
+// it verifies nothing about what the model can do. Matching is deliberately narrow:
+//   - a companion stage (Fox Hatchling, Fox Budling) matches model files whose path holds every word of its name;
+//   - any character matches a model file whose own README row or paragraph names the file beside the subject's code.
+// The doll in assets/doll is a test character, not an approved identity, and its README names no code, so it
+// is not linked to the player.
+const MODEL = /\.(glb|gltf|blend|fbx)$/i;
+const CHARACTER = new Set(['companion', 'people']);
+let models = null;
+export function productionModels() {
+  if (models) return models;
+  const walk = (dir) => readdirSync(abs(dir)).flatMap((e) => {
+    const p = `${dir}/${e}`;
+    return statSync(abs(p)).isDirectory() ? walk(p) : [p];
+  });
+  models = exists('assets') ? walk('assets').filter((p) => MODEL.test(p)).sort() : [];
+  return models;
+}
+const readmeOf = (path) => {
+  const parts = path.split('/');
+  for (let i = parts.length - 1; i >= 2; i--) { const r = `${parts.slice(0, i).join('/')}/README.md`; if (exists(r)) return r; }
+  return null;
+};
+// Paragraphs and table rows of a README that name a file.
+const passagesNaming = (readme, file) => readText(readme).split(/\n\s*\n|\n(?=\|)/).filter((t) => t.includes(file));
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function productionFor(subjects) {
+  const found = new Map();
+  for (const a of subjects) {
+    if (!a || a.missing || !CHARACTER.has(a.category)) continue;
+    const words = (a.name ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    const code = a.id.split(':')[0];
+    for (const path of productionModels()) {
+      const lower = path.toLowerCase(), readme = readmeOf(path);
+      const byName = a.kind === 'stage' && words.length >= 2 && words.every((w) => lower.includes(w));
+      const byRecord = !!readme && passagesNaming(readme, basename(path)).some((t) => new RegExp(`(^|[^A-Z0-9-])${escRe(code)}(?![0-9])`).test(t)
+        && (a.kind !== 'stage' || words.every((w) => t.toLowerCase().includes(w) || lower.includes(w))));
+      if (!byName && !byRecord) continue;
+      const entry = found.get(path) ?? { path, sha256: fileSha(path), bytes: statSync(abs(path)).size, subjects: [], match: byName ? 'name' : 'record', records: [], mentionedIn: [] };
+      if (!entry.subjects.includes(a.id)) entry.subjects.push(a.id);
+      found.set(path, entry);
+    }
+  }
+  for (const e of found.values()) {
+    const readme = readmeOf(e.path);
+    const stem = e.path.replace(/\.[^.]+$/, '');
+    e.records = [readme, `${stem}.json`].filter((p) => p && exists(p)).map((p) => ({ path: p, sha256: fileSha(p) }));
+    // Where the repository uses or discusses the file (runtime, Foundry, research), by name only.
+    e.mentionedIn = (git('grep', '-l', '-F', basename(e.path), '--', 'game', 'asset-foundry', 'design', 'research', 'concept-art/engine') ?? '')
+      .split('\n').filter(Boolean).slice(0, 12);
+  }
+  return [...found.values()];
+}
+export const PRODUCTION_NOTE = 'Existing production model: recorded evidence, not verified capability. Read its records and the files that use it before planning; reconcile the plan with it, cite its path, and say which capabilities (rig channels, facial controls, motion range) you verified and which you did not.';
+
 
 export const deliverablesFor = (disposition) => (disposition === 'add-guide' ? ['guide'] : ['plan', 'brief', 'guide']);
 export const targetPaths = (target) => ({
@@ -29,6 +91,7 @@ export function inputsFor(row, ev) {
   const layoutPath = row.family ? `concept-art/studio/${CATALOG[row.family].path}` : null;
   const others = ev.plans.filter((p) => p.assignment === s.id && p.id !== row.target).map((p) => ({ id: p.id, status: p.status, sha: p.sha256 }));
   const coverage = ev.production.coverage?.[s.category] ?? null;
+  const production = productionFor(s.subjects.map((id) => assets.get(id)));
   return {
     [`register:assignment/${s.id}`]: valueSha(s),
     [`register:subjects/${s.id}`]: valueSha(subjects),
@@ -37,6 +100,7 @@ export function inputsFor(row, ev) {
     [`plans:${s.id}`]: valueSha(others),
     ...(layoutPath ? fingerprint([layoutPath]) : {}),
     ...fingerprint([...refs, ...specs]),
+    ...fingerprint(production.flatMap((m) => [m.path, ...m.records.map((r) => r.path)])),
   };
 }
 
@@ -83,6 +147,7 @@ export async function assignmentContext(row, ev) {
     references: refs,
     specifications: specifications(s, assets).map((p) => ({ path: p, sha256: fileSha(p) })),
     relatedPlans: related,
+    productionAssets: productionFor(s.subjects.map((id) => assets.get(id))),
     approvedPlan: row.disposition === 'add-guide' ? row.plan : null,
     blockers: row.blockers,
     audit: row.audit,

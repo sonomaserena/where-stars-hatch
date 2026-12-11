@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 11,
-   "sha256": "aeea1fd7e7684ee98d5573ae08b65d92a5798e7045122727e78da437af0a702e"
+   "count": 15,
+   "sha256": "3bb6bfd9798f7e0aecf784112761bff1e63c89e1effa0130c083dada5eb7e385"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -411,7 +411,16 @@
    "layout": "surface-study@1"
   },
   "COL-011-overview": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "COL-011-overview-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/COL-011-overview-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -919,7 +928,24 @@
    "layout": "character-turnaround@1"
   },
   "CH-04-hatchling-expressions": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-04-hatchling-expressions-r01",
+     "revision": 1,
+     "status": "superseded",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.md",
+     "review": null
+    },
+    {
+     "id": "CH-04-hatchling-expressions-r02",
+     "revision": 2,
+     "status": "approved",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -1279,7 +1305,16 @@
    "layout": "atmosphere-phases@1"
   },
   "ARC-001-blueprint": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "ARC-001-blueprint-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -2255,7 +2290,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 18
+   "info": 25
   },
   "issues": [
    {
@@ -2264,6 +2299,20 @@
     "subject": "asset-foundry/integration/cottage-study.json",
     "text": "Foundry record D022-cottage-dressing-study does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "ARC-001-blueprint",
+    "text": "Plan ARC-001-blueprint-r01 (approved) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "ARC-001-blueprint",
+    "text": "Plan ARC-001-blueprint-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",
@@ -2366,6 +2415,27 @@
    {
     "level": "info",
     "code": "register-pointer",
+    "subject": "CH-04-hatchling-expressions",
+    "text": "Plan CH-04-hatchling-expressions-r01 (superseded) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-04-hatchling-expressions",
+    "text": "Plan CH-04-hatchling-expressions-r02 (approved) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-04-hatchling-expressions",
+    "text": "Plan CH-04-hatchling-expressions-r02 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
     "subject": "COL-008-overview",
     "text": "Plan COL-008-overview-r01 (approved) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
@@ -2375,6 +2445,20 @@
     "code": "register-pointer",
     "subject": "COL-008-overview",
     "text": "Plan COL-008-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-011-overview",
+    "text": "Plan COL-011-overview-r01 (approved) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-011-overview",
+    "text": "Plan COL-011-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
    },
    {

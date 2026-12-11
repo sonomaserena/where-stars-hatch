@@ -2,9 +2,10 @@
  "format": "wsh-studio-panel-guide",
  "version": 1,
  "plan": "COL-011-overview-r01",
- "planSha256": "3d6d81fbff013351fa49f260e413d76246844253db0e0b401200a6b2eccc3cc9",
+ "planSha256": "f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47",
  "family": "surface-study@1",
  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+ "notes": "planSha256 re-pinned 2026-12-11 after the plan file recorded the founder's approval; the guide is otherwise byte-for-byte the approved one at 6f565e4.",
  "layout": {
   "counts": {
    "states": 3,
