@@ -2578,6 +2578,95 @@
    "palette": []
   },
   {
+   "id": "MAT-015-surface-study-r01",
+   "code": "MAT-015",
+   "revision": 1,
+   "category": "material",
+   "title": "Doll skin — surface study",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/MAT-015-surface-study-r01.md",
+   "json": "concept-art/engine/plans/MAT-015-surface-study-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "governance/branches.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/studio/templates/surface-study.layout.json",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "asset-foundry/materials/library.json",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "research/phase-3/03-assets/P3-03E-decision-brief.md",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+     "path": "concept-art/scenes/CF-06A-the-material-language.png",
+     "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    }
+   ],
+   "brief": "MAT-015-r01 · Doll skin — surface study\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\ngovernance/branches.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/engine/README.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/engine/coverage.json@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/engine/brief.mjs@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\ndesign/asset-register.json@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\ndesign/visual-spec.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\ndesign/playable-slice-decisions.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/studio/templates/surface-study.layout.json@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nasset-foundry/materials/library.json@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nresearch/phase-3/03-assets/P3-03E-decision-brief.md@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nconcept-art/scenes/CF-06A-the-material-language.png@f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9\nFlat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.\nidentity: The skin of the player and every human resident: faces, necks and mitten hands. One fine, dense, needle-finished wool felt, as CH-10 already shows. Matte, warm and soft; finer and flatter than the hatchlings' plush felt, so residents look sewn and hatchlings look stuffed. Face language unchanged: dark oval eyes with a white highlight, per-tone blush, small smile line. Rules in design/doll-skin.md (D-042).\nmaterials: Wool felt with a faint even fibre grain. Fibre density, grain size, nap height and roughness identical across all eight CH-10 tones; only the dyed colour changes. Built as one shared fibre normal and roughness map with a tinted base colour. Highlights take their colour from the tone, never grey or white. No gloss, vinyl, pores, knit stitches or fuzzy halo. Emissive: none.\nscale: Head-width ruler. Grain visible in Look Closer, melting into an even matte at Wander distance. Proposed until measured in Asset Foundry.\nstates: Eight-band swatch from Very light to Deep under raking and neutral light. Deep and Very light faces in day, dusk, night inside a lavender shadow pool, and Look Closer. Deep stays warm and rich, never ashy. Page 2: hairline, collar, cuff to mitten hand, blush with smile and satin-stitch eye, French-knot freckles and single-knot beauty mark, embroidered age lines beside brushed-nap stubble; phone read of three dolls.\nclearances: Negative space and articulation do not apply to a material swatch. At fitting, skin must not show through or clip at cuff, collar or hairline; checked on the asset. Seams only at the mitten thumb, cuff and collar joins and the back of the head under the hair, never across the face.\nvariation: May vary: band direction, which face shows each detail, cuff and collar colours (CH-10 lavender knit preferred). Must not change: the eight CH-10 tones and names, the face language, the blush rule or the shared fibre. CH-10's coarser fibre on its deepest tones is not copied.\nsourceStatus: MAT-015 r01, D-042. Plan awaiting founder approval of this exact revision. CH-10 and CF-06A inspected at full resolution from the repository at f9fe5e2. No artwork, runtime material or spending implied.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "surface-study",
+   "assignment": "MAT-015-surface-study",
+   "sha256": {
+    "json": "51706e88fc822facdc08fb9c053825f73fee402d95cf9caa573211c9adcf7a6a",
+    "markdown": "d714818c969651cd84766397769b49cf40d64b744cd7c4d15ea6a2cb89c8f15d"
+   },
+   "spec": {
+    "identity": "The skin of the player and every human resident: faces, necks and mitten hands. One fine, dense, needle-finished wool felt, as CH-10 already shows. Matte, warm and soft; finer and flatter than the hatchlings' plush felt, so residents look sewn and hatchlings look stuffed. Face language unchanged: dark oval eyes with a white highlight, per-tone blush, small smile line. Rules in design/doll-skin.md (D-042).",
+    "materials": "Wool felt with a faint even fibre grain. Fibre density, grain size, nap height and roughness identical across all eight CH-10 tones; only the dyed colour changes. Built as one shared fibre normal and roughness map with a tinted base colour. Highlights take their colour from the tone, never grey or white. No gloss, vinyl, pores, knit stitches or fuzzy halo. Emissive: none.",
+    "scale": "Head-width ruler. Grain visible in Look Closer, melting into an even matte at Wander distance. Proposed until measured in Asset Foundry.",
+    "states": "Eight-band swatch from Very light to Deep under raking and neutral light. Deep and Very light faces in day, dusk, night inside a lavender shadow pool, and Look Closer. Deep stays warm and rich, never ashy. Page 2: hairline, collar, cuff to mitten hand, blush with smile and satin-stitch eye, French-knot freckles and single-knot beauty mark, embroidered age lines beside brushed-nap stubble; phone read of three dolls.",
+    "clearances": "Negative space and articulation do not apply to a material swatch. At fitting, skin must not show through or clip at cuff, collar or hairline; checked on the asset. Seams only at the mitten thumb, cuff and collar joins and the back of the head under the hair, never across the face.",
+    "variation": "May vary: band direction, which face shows each detail, cuff and collar colours (CH-10 lavender knit preferred). Must not change: the eight CH-10 tones and names, the face language, the blush rule or the shared fibre. CH-10's coarser fibre on its deepest tones is not copied.",
+    "sourceStatus": "MAT-015 r01, D-042. Plan awaiting founder approval of this exact revision. CH-10 and CF-06A inspected at full resolution from the repository at f9fe5e2. No artwork, runtime material or spending implied."
+   },
+   "palette": [
+    {
+     "name": "parchment ground",
+     "hex": "#FFF3DF",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
    "id": "T01-species-turnaround-r01",
    "code": "T01",
    "revision": 1,
@@ -3014,7 +3103,7 @@
   "material": {
    "category": "Materials and fabrics",
    "panels": "Flat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.",
-   "required": "felt, knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water"
+   "required": "felt, doll skin (MAT-015, all eight CH-10 tones), knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water"
   },
   "decor": {
    "category": "Seasonal, cozy and holiday kits",
@@ -3114,7 +3203,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+  "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -3126,7 +3215,8 @@
    "livingRhythmDecision": "D-029 (2026-12-10)",
    "starpostDecision": "D-030 (2026-12-10)",
    "titleScreenDecision": "D-031 (2026-12-10)",
-   "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)"
+   "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)",
+   "dollSkinDecision": "D-042 (2026-12-11)"
   },
   "note": "Verbatim copy of the Master Asset Register for the hosted Studio, checked by checksum. Register status is a planning pointer, not approval; approvals live in their authoritative records.",
   "notes": [
@@ -3139,7 +3229,8 @@
    "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
    "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied.",
    "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required.",
-   "D-032–D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched."
+   "D-032–D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched.",
+   "D-042 Doll skin: MAT-015 joins Soft textiles (COL-MAT-01) with a required focused surface study. One fine wool felt for every human skin tone; colour changes, fibre does not. See design/doll-skin.md. No artwork, runtime material or spending implied."
   ],
   "assets": [
    {
@@ -3461,6 +3552,13 @@
    {
     "id": "MAT-014",
     "name": "Water/pond surface",
+    "category": "material",
+    "kind": "material-family",
+    "identityStatus": "reserved"
+   },
+   {
+    "id": "MAT-015",
+    "name": "Doll skin",
     "category": "material",
     "kind": "material-family",
     "identityStatus": "reserved"
@@ -5367,7 +5465,8 @@
      "MAT-003",
      "MAT-004",
      "MAT-005",
-     "MAT-006"
+     "MAT-006",
+     "MAT-015"
     ],
     "planCode": "COL-008"
    },
@@ -6243,7 +6342,8 @@
      "MAT-003",
      "MAT-004",
      "MAT-005",
-     "MAT-006"
+     "MAT-006",
+     "MAT-015"
     ],
     "approach": "group",
     "requirement": "required",
@@ -6284,6 +6384,24 @@
     "revision": 1,
     "status": "unverified",
     "collectionId": "COL-MAT-03"
+   },
+   {
+    "id": "MAT-015-surface-study",
+    "code": "MAT-015",
+    "purpose": "surface-study",
+    "category": "material",
+    "subjects": [
+     "MAT-015"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/MAT-015-surface-study-r01.md"
+    ],
+    "specification": "design/doll-skin.md",
+    "note": "D-042: the one skin material for the player and every human resident, all eight CH-10 tones. Also a subject of the COL-008 soft-textiles overview."
    },
    {
     "id": "COL-011-overview",

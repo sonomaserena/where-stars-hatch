@@ -16,7 +16,7 @@ Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (
 
 ## Current scope
 
-249 identity/type/family/system records, 47 collection records, 222 distinct sheet assignments (213 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 21 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
+250 identity/type/family/system records, 47 collection records, 223 distinct sheet assignments (214 required, 9 optional/conditional), including exactly 27 focused expression assignments. Covers all 21 coverage categories. These are planning counts, not counts of new images or finished assets. For registered but unaccepted references, verify coverage and acceptance before regenerating. T01 is a reference/pilot; T02 artwork needs correction and founder review. Existing approvals stay intact. New identities are reserved, with design/technical scope still to be refined during plans.
 
 ## Cottage production (D-027)
 
@@ -41,3 +41,7 @@ Legacy T01–06, G01–06, CH, LM and CF codes remain intact. New prefixes BOT (
 ## Studio integration boundary
 
 M3 (D-028) reads the register through a checksummed copy in the Studio library index to identify sheet assignments and subjects in handoff packages and Foundry seeds. M4 (D-035) adds the read-only Assets workspace (search, collections, coverage, derived production stages, recommendations, validation findings), a layout family for every assignment, and blank sheets opened from an assignment, withheld under holds and open prerequisites. JSON here remains the only source of truth; the Studio never edits it. The private Studio deploy follows register, coverage, plan, title-screen hold and Foundry changes. Do not invent remote edits or synchronization. No Studio source, game runtime, deployment configuration or new service changes are authorized by D-029–D-034.
+
+## Doll skin (D-042)
+
+[Doll skin](doll-skin.md) reserves MAT-015 in Soft textiles and one required focused surface study. It is the skin of the player and every human resident, one felt across all eight CH-10 tones.

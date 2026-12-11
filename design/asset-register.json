@@ -10,7 +10,8 @@
     "livingRhythmDecision": "D-029 (2026-12-10)",
     "starpostDecision": "D-030 (2026-12-10)",
     "titleScreenDecision": "D-031 (2026-12-10)",
-    "audioRailwayOnboardingDecisions": "D-032–D-034 (2026-12-10)"
+    "audioRailwayOnboardingDecisions": "D-032\u2013D-034 (2026-12-10)",
+    "dollSkinDecision": "D-042 (2026-12-11)"
   },
   "notes": [
     "Identity registration reserves names/codes and planning scope only. It does not approve artwork, plans, technical specifications, runtime assets, expenditure or new production assignments.",
@@ -22,7 +23,8 @@
     "D-029 The Living Rhythm: named flowers, fungi, foliage and wildlife expand existing families; habitat and availability are composition/system assignments, not duplicate mesh IDs. Required coverage is design scope, not approved art or runtime. See design/living-rhythm.md.",
     "D-030 Starpost: nine new correspondence identities; eleven required assignments including Button delivery supplement and unified system sheet. Preserve existing Mercury letter, gift, bird, desk and book IDs; no implementation or art acceptance implied.",
     "D-031: BRD prefix and branding category cover wordmark/emblem, symbolic 2D title illustration and live menu. Three identities, six required sheet assignments; reuse existing subject references, no additional playable bedroom, toy meshes or 3D construction required.",
-    "D-032–D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched."
+    "D-032\u2013D-034: audio has its own design/audio-register.json, outside visual counts. Seven new railway/interface identities and eleven required visual assignments. Existing BRD plans and hold untouched.",
+    "D-042 Doll skin: MAT-015 joins Soft textiles (COL-MAT-01) with a required focused surface study. One fine wool felt for every human skin tone; colour changes, fibre does not. See design/doll-skin.md. No artwork, runtime material or spending implied."
   ],
   "assets": [
     {
@@ -344,6 +346,13 @@
     {
       "id": "MAT-014",
       "name": "Water/pond surface",
+      "category": "material",
+      "kind": "material-family",
+      "identityStatus": "reserved"
+    },
+    {
+      "id": "MAT-015",
+      "name": "Doll skin",
       "category": "material",
       "kind": "material-family",
       "identityStatus": "reserved"
@@ -2250,7 +2259,8 @@
         "MAT-003",
         "MAT-004",
         "MAT-005",
-        "MAT-006"
+        "MAT-006",
+        "MAT-015"
       ],
       "planCode": "COL-008"
     },
@@ -3126,7 +3136,8 @@
         "MAT-003",
         "MAT-004",
         "MAT-005",
-        "MAT-006"
+        "MAT-006",
+        "MAT-015"
       ],
       "approach": "group",
       "requirement": "required",
@@ -3167,6 +3178,24 @@
       "revision": 1,
       "status": "unverified",
       "collectionId": "COL-MAT-03"
+    },
+    {
+      "id": "MAT-015-surface-study",
+      "code": "MAT-015",
+      "purpose": "surface-study",
+      "category": "material",
+      "subjects": [
+        "MAT-015"
+      ],
+      "approach": "focus",
+      "requirement": "required",
+      "revision": 1,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/MAT-015-surface-study-r01.md"
+      ],
+      "specification": "design/doll-skin.md",
+      "note": "D-042: the one skin material for the player and every human resident, all eight CH-10 tones. Also a subject of the COL-008 soft-textiles overview."
     },
     {
       "id": "COL-011-overview",

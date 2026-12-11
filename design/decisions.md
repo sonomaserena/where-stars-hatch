@@ -238,3 +238,14 @@ No new dependency, service, cost, storage format or change to hosting or Access.
 - **Still to come.** Automatic delivery into Projects, private cross-device persistence, direct ChatGPT and Claude chat interoperability, easier transfer of externally generated artwork and multi-sheet production remain on the [M6 roadmap](../research/studio-m6-agent-interoperability.md) as Stages 2–4, each needing its own approval.
 
 **Accepted December 11, 2026:** the founder confirmed the seven-step iPhone and iPad checklist passed with the synthetic complete and incomplete BOT-023 test files (import, editing, reopening, placeholders and readiness), and approved Stage 1. Physical-device behaviour with full-size real artwork (70–180 MB) is not yet measured.
+
+## D-042 · Doll skin is one fine felt for every tone
+
+**December 11, 2026. Founder approval.** Skin was the one surface without a material: the fourteen material families, the coverage plan and the Asset Foundry recipes all skipped it, and the Phase 3 engine trials left darker skin blocked. The founder approved giving it its own family and sheet.
+
+- **MAT-015 Doll skin** joins Soft textiles (COL-MAT-01) with a required focused surface study, [MAT-015-surface-study](../concept-art/engine/plans/MAT-015-surface-study-r01.md). The rules live in [doll-skin.md](doll-skin.md).
+- **The skin is the fine wool felt CH-10 already shows,** smoother and flatter than the hatchlings' plush felt, so residents look sewn and hatchlings look stuffed. Before checking CH-10, the founder agreed to a fine cotton knit. The approved sheet already shows felt, so it stays felt: an accepted design isn't replaced by an unseen one.
+- **One felt for all eight tones.** Only the colour changes; the fibre is shared by construction. CH-10's coarser fibre on its deepest tones is not copied. Deep skin must stay warm and rich in every light, never ashy.
+- **Face details are needlework:** dry-brushed blush, French-knot freckles, embroidered age lines, brushed-nap stubble; the face language is unchanged.
+
+Runtime textures follow D-039's game-wide pass. No artwork, model change or spending is implied.

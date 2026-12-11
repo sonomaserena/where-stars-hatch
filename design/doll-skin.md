@@ -1,0 +1,39 @@
+# Doll skin — MAT-015
+
+Founder approval: December 11, 2026 (D-042). The material that the faces, necks and mitten hands of the player and every human resident are made of. It sits in Soft textiles (COL-MAT-01) beside felt, knit, yarn, linen, woven fabric and embroidery. Its concept sheet is [MAT-015-surface-study](../concept-art/engine/plans/MAT-015-surface-study-r01.md).
+
+## What it is
+
+A fine, dense wool felt, needle-finished smooth: the skin the approved [CH-10 player base](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) already shows. It is matte, with a faint fibre grain you notice in Look Closer and lose at Wander distance, where it reads as soft, warm and unshiny. It is finer and flatter than the hatchlings' plush felt with its short even nap, so the residents look sewn and the hatchlings look stuffed.
+
+Skin carries none of plastic gloss, painted-vinyl smoothness, realistic pores, knit stitches or fuzzy halo.
+
+## One material for every tone
+
+All eight CH-10 tones, very light to deep, are the same felt. Fibre density, grain size, nap height and roughness never change between tones; only the dyed colour does. Build it as one shared fibre (normal and roughness) with a tinted base colour, so the rule holds by construction.
+
+CH-10 drifts here: its two deepest tones carry coarser, more mottled fibre than the lightest. Don't copy that drift. Keep the faces, colour and blush of CH-10 as they are.
+
+## Deep tones stay rich
+
+Fibre catches light and can scatter it as a pale haze, which turns deep felt dusty or ashy. So:
+
+- Fibre highlights take their colour from the tone itself, as a warm sheen. They are never grey or white flecks.
+- Deep skin keeps its warmth and depth in day, dusk and night light, including inside the lavender shadow pools.
+- Skin stays clearly separated from hair, clothing and the background at every tone.
+
+The deepest tone is the first proof of any skin material, not the last.
+
+## Faces and hands
+
+- **Blush:** dry-brushed into the felt, tuned to each tone, deeper rose on deeper skin (existing rule).
+- **Freckles:** tiny French knots in a thread a few steps deeper than the skin.
+- **Beauty mark:** a single small knot.
+- **Age lines** (for example Bramble's smile lines): fine single-strand embroidery, never sculpted creases.
+- **Stubble:** a short patch of darker, brushed-up nap. Beards stay yarn.
+- **Eyes and mouth:** the established face language unchanged: dark oval eyes with a white highlight and a small smile line. Up close they read as tight satin-stitch and a single embroidered line.
+- **Seams** show only where a doll maker would close the fabric: the mitten thumb, the cuff and collar joins, and the back of the head under the hair. Never across the face.
+
+## Scope
+
+All human dolls: the player (CH-10) and the human residents. It does not cover the hatchlings, budlings and blooms (their own plush felt), Button (felt and wool bird) or Wisp (gauze). Runtime textures arrive with the game-wide textured-materials pass (D-039); until then this is the target that pass and every new resident sheet must meet.

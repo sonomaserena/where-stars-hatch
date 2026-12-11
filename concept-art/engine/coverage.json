@@ -100,7 +100,7 @@
   "material": {
     "category": "Materials and fabrics",
     "referenceIndex": "CF-06A",
-    "required": "felt, knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water",
+    "required": "felt, doll skin (MAT-015, all eight CH-10 tones), knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water",
     "panels": "Flat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.",
     "status": "reference indexed; production coverage open"
   },

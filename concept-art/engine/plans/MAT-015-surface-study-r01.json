@@ -1,0 +1,67 @@
+{
+  "code": "MAT-015",
+  "revision": 1,
+  "category": "material",
+  "title": "Doll skin — surface study",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/studio/templates/surface-study.layout.json",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "asset-foundry/materials/library.json",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "research/phase-3/03-assets/P3-03E-decision-brief.md",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "f9fe5e2efab92f9407f6fd34d8e0f12a256a5bb9"
+    }
+  ],
+  "identity": "The skin of the player and every human resident: faces, necks and mitten hands. One fine, dense, needle-finished wool felt, as CH-10 already shows. Matte, warm and soft; finer and flatter than the hatchlings' plush felt, so residents look sewn and hatchlings look stuffed. Face language unchanged: dark oval eyes with a white highlight, per-tone blush, small smile line. Rules in design/doll-skin.md (D-042).",
+  "materials": "Wool felt with a faint even fibre grain. Fibre density, grain size, nap height and roughness identical across all eight CH-10 tones; only the dyed colour changes. Built as one shared fibre normal and roughness map with a tinted base colour. Highlights take their colour from the tone, never grey or white. No gloss, vinyl, pores, knit stitches or fuzzy halo. Emissive: none.",
+  "scale": "Head-width ruler. Grain visible in Look Closer, melting into an even matte at Wander distance. Proposed until measured in Asset Foundry.",
+  "states": "Eight-band swatch from Very light to Deep under raking and neutral light. Deep and Very light faces in day, dusk, night inside a lavender shadow pool, and Look Closer. Deep stays warm and rich, never ashy. Page 2: hairline, collar, cuff to mitten hand, blush with smile and satin-stitch eye, French-knot freckles and single-knot beauty mark, embroidered age lines beside brushed-nap stubble; phone read of three dolls.",
+  "clearances": "Negative space and articulation do not apply to a material swatch. At fitting, skin must not show through or clip at cuff, collar or hairline; checked on the asset. Seams only at the mitten thumb, cuff and collar joins and the back of the head under the hair, never across the face.",
+  "variation": "May vary: band direction, which face shows each detail, cuff and collar colours (CH-10 lavender knit preferred). Must not change: the eight CH-10 tones and names, the face language, the blush rule or the shared fibre. CH-10's coarser fibre on its deepest tones is not copied.",
+  "sourceStatus": "MAT-015 r01, D-042. Plan awaiting founder approval of this exact revision. CH-10 and CF-06A inspected at full resolution from the repository at f9fe5e2. No artwork, runtime material or spending implied."
+}
