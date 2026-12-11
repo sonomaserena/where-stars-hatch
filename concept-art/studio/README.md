@@ -701,6 +701,15 @@ Focused, per the proportionate-testing direction:
 
 Accepted for that scope: the clipboard defect is closed and the M6 Studio Bridge paste route is founder-confirmed. The BRD-002 guide lives on the founder's device; it is not a repository sidecar.
 
+### Sunburst uses the panel guide
+
+Founder request, December 11, 2026: the founder could not find the prompt Sunburst sends, and approved closing the gap where Sunburst ignored the panel guide.
+
+- **Guided prompt.** In Generate, when For is a single panel that has generated or plate guidance, the package starts from that panel's guide prompt (`soloPanelPrompt` in `src/panel-guide.js`), followed by the numbered references actually sent. Sunburst sends each request on its own. Its version therefore asks it to follow the matching pictures where they are among the references, rather than "earlier in this conversation". It leaves out the ChatGPT attachment list and gives the panel's shape instead of a fixed canvas. A plate panel made on its own keeps its plate's subject, purpose and matches, and matches its plate partners. The whole sheet, a section, a drawn panel and every edit keep the plan-built prompt. ChatGPT prompts are unchanged.
+- **Finding the prompt.** The Sunburst card now says which prompt it sends: the panel guide's for a named panel, one built from the plan, or the founder's edit. **See or change the prompt** opens the Prompt box, which is now labelled as used by Copy prompt and Sunburst. On a guided sheet without a guided panel chosen, it tells the founder how to choose one.
+- **Guide.** Sunburst task step 1 updated; PDFs rebuilt. Shell cache `wsh-studio-v15`.
+- **Tests (focused):** `test/panel-guide.test.mjs` (a new test: a guided plate panel, the whole sheet, a drawn panel, an edit and the unchanged ChatGPT prompt), `test/generation.test.mjs`, `test/generate.test.mjs` (Chromium, iPhone 13: the card's prompt line and the button that opens the Prompt box) and `test/guide.test.mjs`: 36 tests, all passing. No Sunburst request sent. The founder's own iPhone remains the acceptance device.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).

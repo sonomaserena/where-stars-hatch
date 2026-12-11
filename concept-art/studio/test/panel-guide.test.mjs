@@ -9,6 +9,7 @@ import { panels, readinessReview } from '../src/production.js';
 import { parsePanelGuide, checkGuideShape, validatePanelGuide, applyPanelGuide, attachPanelGuide, guideRequest, guideLayout, generationPlan, itemPrompt,
   panelPrompt, promptManifest, guideStatus, plateCanvas, soloCanvas } from '../src/panel-guide.js';
 import { buildLibrary } from '../tools/build-library.mjs';
+import { assemblePackage } from '../src/generation.js';
 
 const here = (p) => new URL(p, import.meta.url);
 const load = async (p) => JSON.parse(readFileSync(here('../' + p)));
@@ -185,4 +186,28 @@ test('the T01 guide checks clean and needs eighteen ChatGPT pictures for thirty-
   assert.deepEqual(warnings, []);
   assert.equal(items.length, 18);
   assert.ok(items.every((it) => !it.short));
+});
+
+test('Sunburst starts from the panel guide for one guided panel, and from the plan otherwise', async () => {
+  const { template, project } = await prepared();
+  const refs = [{ key: 'k1', path: 'concept-art/x.png', title: 'Flat repeat draft', role: 'Imported on this sheet', kind: 'sheet' }];
+  const base = { template, project, register: library.register, plan, planMarkdown: '## Image-generation brief\nWhole-plan brief.', context, references: refs };
+  const one = assemblePackage({ ...base, target: { kind: 'panels', ids: ['surface.light.neutral'] } });
+  assert.deepEqual(one.guided, { panel: 'NEUTRAL LIGHT' });
+  assert.deepEqual(one.sections.map((x) => x.id), ['guide', 'references']);
+  assert.match(one.prompt, /^PANEL GUIDE — NEUTRAL LIGHT\nWhere Stars Hatch · COL-008/);
+  assert.match(one.prompt, /Make: /);
+  assert.match(one.prompt, /Match: keep exactly .* as the FLAT REPEAT and RAKING LIGHT pictures; where they are among the reference images, follow them closely/);
+  assert.doesNotMatch(one.prompt, /earlier in this conversation|Reference images to attach|Picture: 1536|Whole-plan brief/);
+  assert.match(one.prompt, /Picture: the shape of a .* panel\. Fill the picture/);
+  assert.match(one.prompt, /REFERENCE IMAGES\nImage 1: Flat repeat draft\. Imported on this sheet\.$/);
+  // the whole sheet, a drawn panel and an edit keep the plan-built prompt
+  for (const opts of [{ target: { kind: 'sheet' } }, { target: { kind: 'panels', ids: ['surface.scale.ruler'] } }, { target: { kind: 'panels', ids: ['surface.light.neutral'] }, mode: 'edit', instruction: 'warm it' }]) {
+    const pkg = assemblePackage({ ...base, ...opts });
+    assert.equal(pkg.guided, null);
+    assert.doesNotMatch(pkg.prompt, /PANEL GUIDE/);
+  }
+  assert.match(assemblePackage({ ...base, target: { kind: 'sheet' } }).prompt, /Whole-plan brief/);
+  // the ChatGPT prompt for the same panel is unchanged
+  assert.match(panelPrompt(template, project, 'surface.light.neutral', { plan, register: library.register, context }).prompt, /earlier in this conversation/);
 });

@@ -502,7 +502,13 @@ export function createGenerateView(ctx) {
     const whyBlocked = () => ui.pkg.blockers.length ? '#generate-gate' : ui.busy || s.inFlight ? 'A Sunburst request is already running. It stays locked so nothing is sent twice; wait for it to finish.'
       : 'Not enough Studio budget left for these settings. A lower Quality, smaller Size or fewer references cost less.';
     const elapsed = ui.busy ? Math.round((Date.now() - ui.started) / 1000) : 0;
+    const pk = ui.pkg;
+    const promptLine = ui.mode === 'edit' ? ''
+      : `<div class="sb-prompt"><p>Sends ${pk.promptEdited ? 'your edited prompt' : pk.guided ? `the panel guide's prompt for <b>${esc(pk.guided.panel)}</b>` : 'a prompt built from the approved plan'} (${pk.prompt.length.toLocaleString()} characters).</p>
+        <div class="row"><button id="sb-see-prompt">See or change the prompt</button></div>
+        ${!pk.guided && state.project.production?.guide ? '<p class="muted">To send a panel\'s guided prompt, tap the panel on the sheet, then set For to Selected panel at the top of Generate.</p>' : ''}</div>`;
     return `
+      ${promptLine}
       <div class="row"><label for="sb-quality">Quality</label><select id="sb-quality">${QUALITY.map((q) => `<option value="${q.value}" ${q.value === ui.quality ? 'selected' : ''}>${q.label}</option>`).join('')}</select>${hint('quality', QUALITY.find((q) => q.value === ui.quality).hint + ' Higher quality costs more.')}</div>
       <div class="row"><label for="sb-complexity">Complexity</label><select id="sb-complexity">${COMPLEXITY.map((q) => `<option value="${q.value}" ${q.value === ui.complexity ? 'selected' : ''}>${q.label}</option>`).join('')}</select>${hint('complexity', COMPLEXITY.find((q) => q.value === ui.complexity).hint)}</div>
       <div class="row"><label for="sb-size">Size</label><select id="sb-size" style="flex:1">${sizeOptions(ui.pkg.target.aspect).map(([v, l]) => `<option value="${v}" ${v === ui.size ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>${hint('size', 'The shape and pixel size of the picture. Larger pictures cost more. The first choice matches the sheet or panel you are making.')}</div>
@@ -709,7 +715,7 @@ export function createGenerateView(ctx) {
       ${reconcile ? `<div class="ref-missing" role="alert"><p class="warn">Your edited prompt was written for different references. Its image numbers no longer match what will be sent.</p>
         <div class="row wrap"><button id="gen-prompt-fix" class="primary">Update the reference lines in my prompt</button><button id="gen-prompt-reset2">Use the assembled prompt</button></div></div>` : ''}
       ${assembledMoved ? '<p class="muted">The assembled prompt has changed since you edited yours. Your edit is kept; open Prompt to compare, or go back to the assembled prompt.</p>' : ''}
-      <details id="gen-prompt-box"><summary>Prompt <span class="muted">${pkg.prompt.length.toLocaleString()} characters${pkg.promptEdited ? ' · edited by you' : ''}</span></summary>
+      <details id="gen-prompt-box"><summary>Prompt <span class="muted">${pkg.prompt.length.toLocaleString()} characters${pkg.promptEdited ? ' · edited by you' : pkg.guided ? ` · from the panel guide for ${esc(pkg.guided.panel)}` : ''} · used by Copy prompt and Sunburst</span></summary>
         <textarea id="gen-prompt" aria-label="Prompt" spellcheck="true">${esc(pkg.prompt)}</textarea>
         <div class="row"><button id="gen-prompt-reset" ${ui.promptOverride == null ? 'disabled' : ''}>Back to the assembled prompt</button></div>
       </details>
@@ -784,6 +790,11 @@ export function createGenerateView(ctx) {
       if (t.dataset.mode) { ui.mode = t.dataset.mode; return render(); }
       if (t.id === 'gen-copy') { if (unsafe()) return toast(unsafe().text); return ctx.copyText(ui.pkg.prompt, 'Prompt'); }
       if (t.id === 'gen-package' || t.id === 'gen-refs') { if (unsafe()) return toast(unsafe().text); return ctx.runExport(t, () => packageZip(t.id === 'gen-package')); }
+      if (t.id === 'sb-see-prompt') {
+        const box = $('gen-prompt-box');
+        if (box) { box.open = true; box.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        return;
+      }
       if (t.id === 'gen-prompt-reset' || t.id === 'gen-prompt-reset2') { ui.promptOverride = null; ui.promptReferences = null; ui.promptBase = null; return render(); }
       if (t.id === 'gen-prompt-fix') {
         const next = replaceReferenceLines(ui.promptOverride, ui.pkg.referenceLines.split('\n'));

@@ -236,7 +236,7 @@ Every imported or generated picture has a name you can read, a real preview and 
 
 Sunburst is OpenAI's GPT-Image-2.6 Sunburst model, reached through the Studio's own server. It costs a little each time, out of your OpenAI credit. It is temporary and optional. Everything in the section above works without it.
 
-1. **Make the package.** Follow steps 1 to 3 above.
+1. **Make the package.** Follow steps 1 to 3 above. On a sheet with a panel guide, tap the panel on the sheet and set **For** to Selected panel: Sunburst then sends the guide's prompt for that panel, written to stand on its own. The Sunburst card says which prompt it sends; **See or change the prompt** opens it.
 2. **Choose settings.** Leave Quality and Complexity on High for real concept sheets. Tap ? beside any setting for a reminder.
    - Quality is how carefully the picture is finished. Low and Medium are for quick sketches. Extra High and Maximum spend more, their price is a guess until first used, and OpenAI may refuse them. A refusal costs nothing.
    - Complexity is how hard the model works to follow a crowded brief. Low suits a single simple object.

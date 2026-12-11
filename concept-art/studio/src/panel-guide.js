@@ -349,6 +349,10 @@ export function itemPrompt(template, project, item, { plan = null, register = nu
   const name = [id.code || project.asset?.code, project.asset?.title].filter(Boolean).join(' ');
   const page = template.pages?.find((x) => x.id === all.find((p) => p.id === item.ids[0])?.page)?.title;
   const { width: W, height: H } = item.canvas;
+  // Sunburst sends each request on its own, with the references chosen in Generate: no conversation to lean on.
+  const sb = provider === 'sunburst';
+  const e0 = gp[item.ids[0]];
+  const shared = sb && item.kind === 'panel' && modeOf(e0) === 'plate' && g?.groups?.[e0.group] ? g.groups[e0.group] : null;
   const lines = [];
   if (!approved) lines.push(`NOT FOR GENERATION YET: plan ${link?.id ?? '(none linked)'} is ${link?.status ?? 'not linked'}. Generate only after the founder approves it.`, '');
   lines.push(`Where Stars Hatch · ${name} · ${item.kind === 'plate' ? `${item.ids.length} panels in one picture` : `panel ${label(item.ids[0])}`}${page ? ` (${page})` : ''}.`, '');
@@ -364,14 +368,20 @@ export function itemPrompt(template, project, item, { plan = null, register = nu
   } else {
     const e = gp[item.ids[0]] ?? {};
     lines.push(`Make: ${sentence(e.subject)}`);
-    if (e.purpose) lines.push('', `Purpose: ${sentence(e.purpose)}`);
+    if (shared?.subject) lines.push(sentence(shared.subject));
+    const purposes = [shared?.purpose, e.purpose].filter(Boolean);
+    if (purposes.length) lines.push('', `Purpose: ${purposes.map(sentence).join(' ')}`);
   }
-  const matches = [...new Set(item.ids.flatMap((sid) => gp[sid]?.match ?? []))].filter((t) => !item.ids.includes(t));
-  if (matches.length) lines.push('', `Match: keep exactly the same subjects, order, scale, colours and materials as the ${matches.map(label).join(' and ')} picture${matches.length > 1 ? 's' : ''} made earlier in this conversation. If this is a new conversation, attach ${matches.length > 1 ? 'them' : 'it'} first.`);
+  // A plate panel made on its own keeps its plate's matches and matches its plate partners.
+  const partners = shared ? (shared.panels ?? []).filter((x) => x !== item.ids[0]) : [];
+  const matches = [...new Set([...item.ids, ...(shared?.panels ?? [])].flatMap((sid) => gp[sid]?.match ?? []).concat(partners))].filter((t) => !item.ids.includes(t));
+  if (matches.length) lines.push('', sb
+    ? `Match: keep exactly the same subjects, order, scale, colours and materials as the ${matches.map(label).join(' and ')} picture${matches.length > 1 ? 's' : ''}; where ${matches.length > 1 ? 'they are' : 'it is'} among the reference images, follow ${matches.length > 1 ? 'them' : 'it'} closely.`
+    : `Match: keep exactly the same subjects, order, scale, colours and materials as the ${matches.map(label).join(' and ')} picture${matches.length > 1 ? 's' : ''} made earlier in this conversation. If this is a new conversation, attach ${matches.length > 1 ? 'them' : 'it'} first.`);
   if (g?.consistency) lines.push('', `Across the whole sheet: ${sentence(g.consistency)}`);
   const refIds = [...new Set(item.ids.flatMap((sid) => gp[sid]?.references ?? []))];
   const refs = refIds.map((r) => (g.references ?? []).find((x) => x.id === r)).filter(Boolean);
-  if (refs.length) lines.push('', 'Reference images to attach, in this order (a filename alone does not load a picture):', ...refs.map((r, k) => `Image ${k + 1}: ${r.path.split('/').pop()}${r.role ? ` — ${r.role}` : ''}${r.required ? '' : ' (optional; use if you have it)'}.`));
+  if (refs.length && !sb) lines.push('', 'Reference images to attach, in this order (a filename alone does not load a picture):', ...refs.map((r, k) => `Image ${k + 1}: ${r.path.split('/').pop()}${r.role ? ` — ${r.role}` : ''}${r.required ? '' : ' (optional; use if you have it)'}.`));
   lines.push('', `Style: ${BRIEF_STYLE[dest] ?? BRIEF_STYLE['3d']}`);
   if (ctx.folkcraft?.text) lines.push(ctx.folkcraft.text);
   const pal = paletteOf(template, project).filter((c) => c.hex);
@@ -384,7 +394,8 @@ export function itemPrompt(template, project, item, { plan = null, register = nu
   const shape = (sid) => { const b = all.find((p) => p.id === sid).box; return shapeName(b.w, b.h); };
   const box0 = all.find((p) => p.id === item.ids[0]).box;
   const full = item.kind === 'panel' && Math.abs((W / H) / (box0.w / box0.h) - 1) < 0.03;
-  lines.push('', `Picture: ${W} × ${H} (${shapeName(W, H)}). ${item.kind === 'plate' ? `Each cell is cropped to a ${shape(item.ids[0])} panel, so keep each subject centred in its cell with an even margin.` : full ? 'Fill the picture; the Studio crops lightly.' : `The Studio crops it to a ${shape(item.ids[0])} panel, so keep the subject centred inside that shape with an even margin.`}`);
+  if (sb && item.kind === 'panel') lines.push('', `Picture: the shape of a ${shape(item.ids[0])} panel. Fill the picture; the Studio crops lightly.`);
+  else lines.push('', `Picture: ${W} × ${H} (${shapeName(W, H)}). ${item.kind === 'plate' ? `Each cell is cropped to a ${shape(item.ids[0])} panel, so keep each subject centred in its cell with an even margin.` : full ? 'Fill the picture; the Studio crops lightly.' : `The Studio crops it to a ${shape(item.ids[0])} panel, so keep the subject centred inside that shape with an even margin.`}`);
   return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
@@ -393,6 +404,17 @@ export function panelPrompt(template, project, slotId, opts = {}) {
   const plan = generationPlan(template, project, { provider: opts.provider });
   const item = plan.items.find((it) => it.ids.includes(slotId)) ?? null;
   return item ? { item, prompt: itemPrompt(template, project, item, opts), warnings: plan.warnings } : { item: null, prompt: '', warnings: plan.warnings, skipped: plan.skipped.find((s) => s.id === slotId) ?? null };
+}
+
+// The guided prompt for one panel made on its own (a Sunburst request): null when the panel has no generated guidance.
+export function soloPanelPrompt(template, project, slotId, opts = {}) {
+  const g = guideOf(project);
+  const e = g?.panels?.[slotId];
+  const p = panels(template, project).find((x) => x.id === slotId);
+  if (!e || !p || !['generate', 'plate'].includes(modeOf(e))) return null;
+  const c = soloCanvas(p.box, opts.provider ?? 'sunburst');
+  const item = { kind: 'panel', ids: [slotId], canvas: { width: c.width, height: c.height }, grid: null, scales: [c.scale] };
+  return { label: p.label, prompt: itemPrompt(template, project, item, { ...opts, provider: opts.provider ?? 'sunburst' }), open: openItems(g) };
 }
 
 // Every prompt in order, as one plain-text document the founder can keep beside one chat conversation.

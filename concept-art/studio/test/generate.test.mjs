@@ -120,6 +120,12 @@ test('M5 Generate tool and Sunburst (mocked) on phone and tablet sizes', { skip:
       assert.equal(await page.inputValue('#sb-quality'), 'high');
       assert.equal(await page.inputValue('#sb-complexity'), 'high');
       assert.equal(await page.inputValue('#sb-size'), '2048x1360', 'the 3:2 sheet gets its template size');
+      assert.match(await page.textContent('.sb-prompt'), /Sends a prompt built from the approved plan \([\d,]+ characters\)/);
+      assert.equal(await page.locator('#gen-prompt-box').evaluate((d) => d.open), false);
+      await page.click('#sb-see-prompt');
+      assert.equal(await page.locator('#gen-prompt-box').evaluate((d) => d.open), true, 'See or change the prompt opens the prompt box');
+      assert.ok(await page.locator('#gen-prompt').isVisible());
+      await page.locator('#gen-prompt-box summary').click();
       await page.click('.row:has(#sb-quality) .hint');
       assert.match(await page.textContent('#h-quality'), /Finished concept sheet quality/);
       // Cancel sends nothing.

@@ -7,6 +7,7 @@ import { paletteOf } from './batch.js';
 import { holdFor } from './holds.js';
 import { displayName, sourceName, placementsOf, distinguish } from './artwork-names.js';
 import { linkMismatch } from './plan-link.js';
+import { soloPanelPrompt } from './panel-guide.js';
 
 export { holdFor };
 
@@ -181,6 +182,12 @@ export function assemblePackage({ template, project, register = null, plan = nul
   const first = mode === 'edit' ? 2 : 1; // in an edit, Image 1 is the artwork being edited
   const refLines = references.map((r, i) => `Image ${i + first}: ${r.title}. ${r.role}.`);
 
+  // One panel with panel-guide guidance: start from the guide's prompt for that panel, which was written from the
+  // approved plan, instead of the whole-plan brief. The references actually sent still get their own numbered section.
+  const guided = mode === 'generate' && target.kind === 'panels' && target.ids.length === 1
+    ? soloPanelPrompt(template, project, target.ids[0], { plan, register, context, provider: 'sunburst' }) : null;
+  if (guided) for (const o of guided.open) warnings.push({ id: 'guide-open', text: `The panel guide leaves this open: ${o.text}` });
+
   const sections = [];
   const add = (sid, title, text, source) => { if (String(text ?? '').trim()) sections.push({ id: sid, title, text: String(text).trim(), source, on: !disabled.includes(sid) }); };
   if (mode === 'edit') {
@@ -188,6 +195,9 @@ export function assemblePackage({ template, project, register = null, plan = nul
     add('references', 'Reference images', ['Image 1: the artwork to edit. Change only what the instruction asks.', ...refLines].join('\n'), 'founder selection');
     add('folkcraft', ctx.folkcraft?.title, ctx.folkcraft?.text, ctx.folkcraft?.sources?.join(', '));
     add('preserve', ctx.preserve?.title, ctx.preserve?.text, ctx.preserve?.sources?.join(', '));
+  } else if (guided) {
+    add('guide', `Panel guide — ${guided.label}`, guided.prompt, project.production?.guide?.applied?.path ?? `panel guide (${project.production?.guide?.applied?.source ?? 'on this sheet'})`);
+    add('references', 'Reference images', refLines.join('\n'), 'founder selection');
   } else {
     add('task', 'Task', `Create ${target.kind === 'panels' ? 'panel artwork' : 'a professional Where Stars Hatch production concept sheet'} for ${name}${id.assignment ? ` (sheet ${id.assignment})` : ''}.`, 'sheet identity');
     add('references', 'Reference images', refLines.join('\n'), 'founder selection');
@@ -225,6 +235,7 @@ export function assemblePackage({ template, project, register = null, plan = nul
     references: references.map((r, i) => ({ number: mode === 'edit' ? i + 2 : i + 1, key: r.key ?? null, path: r.path, sha256: r.sha256, title: r.title, role: r.role, kind: r.kind })),
     referenceLines: currentLines, assembledPrompt: assembled, referencesChanged,
     instruction: mode === 'edit' ? String(instruction).trim() : null,
+    guided: guided ? { panel: guided.label } : null,
     sections, prompt, promptEdited: promptOverride != null && promptOverride !== assembled, blockers, warnings,
   };
 }

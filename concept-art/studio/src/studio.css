@@ -481,3 +481,5 @@ button.small { min-height: 36px; padding: 4px 10px; font-size: 14px; }
 #text-viewer textarea { flex: 1; width: 100%; font: 16px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; resize: none;
   -webkit-user-select: text; user-select: text; background: #fff; }
 #text-viewer .tv-meta { margin: 0; }
+.sb-prompt { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 8px 12px; margin: 8px 0; font-size: 14px; }
+.sb-prompt p { margin: 0 0 6px; }
