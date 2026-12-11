@@ -1917,7 +1917,353 @@
      "basis": "plan text, proposed"
     }
    ],
-   "guide": null
+   "guide": {
+    "path": "concept-art/engine/plans/BOT-023-species-study-r01.guide.json",
+    "sha256": "c4509f16da746e266f77e7dd80f30404c04d51600692427aa8f7138b06023aed",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "BOT-023-species-study-r01",
+     "planSha256": "6a4a67f01b401fc1eeaf049400c2b03b94651b57e1c770081ca266b7c7f46d74",
+     "family": "botanical-study@1",
+     "author": "ChatGPT, 2026-12-11; derived from the approved r01 plan, no new artistic decisions.",
+     "layout": {
+      "counts": {
+       "materials": 6,
+       "states": 3
+      }
+     },
+     "consistency": "One small squat cream button mushroom: broad soft dome with rolled rounded rim, short stout tapered ivory stem, warm dusty taupe radial gills recessed below the cap, matte fine felt-like grain. H=1, cap width 1.25H, thickness 0.55H, stem height 0.45H, width 0.32H, cap depth about 1.15H (proposed). Keep silhouette, proportions and material identical; vary only angle, growth stage, specimen size/rotation, season and light. Ground/substrate is separate. No spots, red cap, funnel, shelf, face, glow, flowers, leaves, fruit, fused specimens, photorealism or new fairy-ring design. Matched views use one ground line and scale; seasonal and lighting comparisons share camera and scale. No labels or sheet borders inside generated illustrations.",
+     "references": [],
+     "text": {
+      "species.header.title": "BOT-023 — Cream button mushroom",
+      "species.footer.status": "BOT-023 · r01 · Concept target, not gameplay.",
+      "species.sidebar.identity-text": "Small cream dome, ivory stem, recessed taupe gills. Handcrafted woodland fungus.",
+      "species.sidebar.habitat-text": "Small spaced colonies beside woodland paths; keep routes clear.",
+      "species.sidebar.adapt-text": "Gills, growth stages and cap rim replace leaf, bloom and seed studies.",
+      "species.sidebar.sources-text": "BOT-023 r01; Living Rhythm; plan approved; art and technical checks pending.",
+      "colony.production-notes.text": "Proposed proportions; static; separate substrate. Verify rim and stem gaps, mesh scale, game-camera read and mobile budget in Foundry."
+     },
+     "swatches": {
+      "species.materials.swatch-1": {
+       "name": "Cap cream",
+       "hex": "#F2E3C6",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      },
+      "species.materials.swatch-2": {
+       "name": "Cap shadow",
+       "hex": "#D6BFA0",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      },
+      "species.materials.swatch-3": {
+       "name": "Stem ivory",
+       "hex": "#F8EBD7",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      },
+      "species.materials.swatch-4": {
+       "name": "Gills taupe",
+       "hex": "#9C806C",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      },
+      "species.materials.swatch-5": {
+       "name": "Soil brown",
+       "hex": "#80604C",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      },
+      "species.materials.swatch-6": {
+       "name": "Moss sage",
+       "hex": "#90A078",
+       "valueSource": "BOT-023 r01 §2 · proposed"
+      }
+     },
+     "groups": {
+      "rotation": {
+       "subject": "Three independent matched illustrations of the FRONT specimen; no scenery or lettering.",
+       "purpose": "Matched rotations, split only at adequate source resolution.",
+       "from": "§3",
+       "panels": [
+        "species.turnaround.three-quarter",
+        "species.turnaround.side",
+        "species.turnaround.back"
+       ]
+      },
+      "seasons": {
+       "subject": "Same species and camera; seasonal context only.",
+       "purpose": "Matched seasonal row.",
+       "from": "§3–4",
+       "panels": [
+        "species.seasons.spring",
+        "species.seasons.summer",
+        "species.seasons.autumn",
+        "species.seasons.dormant"
+       ]
+      },
+      "light": {
+       "subject": "Identical static cluster, camera, spacing and scale, only environmental light changes.",
+       "purpose": "Matched day/dusk/night.",
+       "from": "§3–4",
+       "panels": [
+        "colony.states.state-1",
+        "colony.states.state-2",
+        "colony.states.state-3"
+       ]
+      }
+     },
+     "panels": {
+      "species.turnaround.front": {
+       "label": "FRONT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish the exact mature specimen for all matched views.",
+       "from": "§2–3, turnaround / front",
+       "subject": "Isolated mature mushroom, orthographic front at 0°, complete cap and stem, open air around the stem, neutral ground.",
+       "sublabel": "0°",
+       "order": 1
+      },
+      "species.turnaround.three-quarter": {
+       "label": "THREE-QUARTER",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show the same form from the named rotation.",
+       "from": "§2–3, turnaround",
+       "subject": "Same complete mature specimen, front three-quarter, cap depth and rim visible, at the same height and ground line as FRONT.",
+       "sublabel": "45°",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "rotation"
+      },
+      "species.turnaround.side": {
+       "label": "SIDE",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show the same form from the named rotation.",
+       "from": "§2–3, turnaround",
+       "subject": "Same complete mature specimen, orthographic side, cap depth and stem taper visible, at the same height and ground line as FRONT.",
+       "sublabel": "90°",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "rotation"
+      },
+      "species.turnaround.back": {
+       "label": "BACK",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show the same form from the named rotation.",
+       "from": "§2–3, turnaround",
+       "subject": "Same complete mature specimen, orthographic back of the same specimen, at the same height and ground line as FRONT.",
+       "sublabel": "180°",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "rotation"
+      },
+      "species.scale.with-resident": {
+       "label": "WITH A RESIDENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show illustrative scale, not measured units.",
+       "from": "§2–3, scale",
+       "subject": "Neutral generic standing resident silhouette and identical mushroom at proposed 0.12 resident height, common ground line; no new resident design.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.anatomy.underside": {
+       "label": "GILLS / UNDERSIDE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show underside structure.",
+       "from": "§2–3, anatomy / underside",
+       "subject": "Oblique underside close view: radial warm dusty taupe gills recessed within rolled cap rim, open overhang around stem.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.anatomy.attachment": {
+       "label": "STEM & ATTACHMENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show contact and separate reusable geometry.",
+       "from": "§3, anatomy / attachment; §5",
+       "subject": "Isolated side/base view with clean stem contact; separate soil cross-section only if useful, not fused to the mushroom.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.anatomy.bloom": {
+       "label": "BUTTON & MATURE CAP",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare developmental states.",
+       "from": "§3–4, anatomy / bloom",
+       "subject": "Closed button and slightly opened mature cap at common scale, identical material and family shape.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.anatomy.seed": {
+       "label": "CAP RIM & GILLS",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Make the cap-rim and gill structure legible.",
+       "from": "§3, anatomy / seed",
+       "subject": "Close detail of rolled cap rim transitioning into recessed radial gills.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.distance.phone-read": {
+       "label": "PHONE READ",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show Wander phone-distance silhouette.",
+       "from": "§2–3, phone read",
+       "subject": "Three small spaced mushrooms at a woodland path edge, readable cream cap and ivory stem contrast, no artificial enlargement.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "species.seasons.spring": {
+       "label": "SPRING",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare seasonal context without changing species identity.",
+       "from": "§3–4, seasons",
+       "subject": "Emerging small buttons amid fresh sage moss.",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "seasons"
+      },
+      "species.seasons.summer": {
+       "label": "SUMMER",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare seasonal context without changing species identity.",
+       "from": "§3–4, seasons",
+       "subject": "Mature cream dome, open rim and fuller cluster.",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "seasons"
+      },
+      "species.seasons.autumn": {
+       "label": "AUTUMN",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare seasonal context without changing species identity.",
+       "from": "§3–4, seasons",
+       "subject": "Same species with restrained ochre leaf litter and a few varied sizes.",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "seasons"
+      },
+      "species.seasons.dormant": {
+       "label": "WINTER",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare seasonal context without changing species identity.",
+       "from": "§3–4, seasons",
+       "subject": "Sparse or dormant patch, partial frost or snow as appropriate, lavender shadow.",
+       "match": [
+        "species.turnaround.front"
+       ],
+       "group": "seasons"
+      },
+      "colony.colony.colony": {
+       "label": "COLONY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show repeatable colony composition.",
+       "from": "§3–4, colony",
+       "subject": "Three to five separately spaced specimens in two or three sizes, rotated modestly, on a removable soil/moss patch; every cap and stem remains distinct.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "colony.colony.edge": {
+       "label": "COLONY EDGE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show clear path boundary.",
+       "from": "§3, colony edge",
+       "subject": "Modest spaced cluster beside clear woodland path edge, no obstructed route.",
+       "match": [
+        "colony.colony.colony"
+       ]
+      },
+      "colony.waterline.waterline": {
+       "label": "SUBSTRATE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show contact without welding soil to mushroom.",
+       "from": "§3, substrate; §5",
+       "subject": "Terrestrial soil and moss contact; stem base visible; separate patch, no water.",
+       "match": [
+        "species.turnaround.front"
+       ]
+      },
+      "colony.states.state-1": {
+       "label": "DAY",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare contextual light on the same non-emissive cluster.",
+       "from": "§3–4, states",
+       "subject": "Same ordinary cluster in neutral warm daylight.",
+       "match": [
+        "colony.colony.colony"
+       ],
+       "group": "light"
+      },
+      "colony.states.state-2": {
+       "label": "DUSK",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare contextual light on the same non-emissive cluster.",
+       "from": "§3–4, states",
+       "subject": "Same ordinary cluster under soft amber/lavender environmental light.",
+       "match": [
+        "colony.colony.colony"
+       ],
+       "group": "light"
+      },
+      "colony.states.state-3": {
+       "label": "NIGHT",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare contextual light on the same non-emissive cluster.",
+       "from": "§3–4, states",
+       "subject": "Same ordinary cluster under quiet moonlight; absolutely no emission.",
+       "match": [
+        "colony.colony.colony"
+       ],
+       "group": "light"
+      },
+      "colony.plan.plan": {
+       "label": "PLAN VIEW",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Guide repeatable spacing.",
+       "from": "§3, plan view",
+       "subject": "Top-down placement diagram of three to five separated specimens with gaps and clear path clearance; no new fairy-ring design.",
+       "match": [
+        "colony.colony.colony"
+       ]
+      }
+     },
+     "open": [
+      {
+       "text": "Proportions, 0.12 resident height and mobile budget remain proposed until Foundry verification. No new image or identity reference required by the approved original-design plan.",
+       "blocking": false
+      }
+     ],
+     "notes": "Original design explicitly approved in r01; no prior identity image required. Existing device art, if available, can be reused after comparison; no artwork acceptance or generation authorization is implied."
+    }
+   }
   },
   {
    "id": "BRD-001-emblem-icons-r01",
@@ -4050,7 +4396,562 @@
      "basis": "canonical sage, muted"
     }
    ],
-   "guide": null
+   "guide": {
+    "path": "concept-art/engine/plans/T02-species-turnaround-r01.guide.json",
+    "sha256": "993dd4c2fb1dc62ac4a1647f00a7a325a982c78db906ee6c1a2e4407d7c1576e",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "T02-species-turnaround-r01",
+     "planSha256": "d9b6184ac9efdc93f60daf780b52daf2c5cdec7b7cdd6b5317a0c2b8139bd75f",
+     "family": "environment-tree@1",
+     "author": "ChatGPT, 2026-12-11; derived from the approved r01 plan, no new artistic decisions.",
+     "layout": {
+      "counts": {
+       "look-closer": 4,
+       "modules": 8,
+       "materials": 10
+      }
+     },
+     "consistency": "Match only T02 in the Trees & Ground Cover master: broad bell-shaped double dome (taller centre-right, lower left), rosy lavender and orchid herringbone pendant-leaf strands, front parting P and offset rear parting P2, hollow interior, separated strands and hem above ground/water. Same twisting leaning warm-brown B0 trunk and five-toed roots, B1 near-horizontal sweeping limb to viewer right in FRONT, B2 left side branch, B3 near arch, B4 far arch. Fixed skeleton, hanger points and strand spines through all views and seasons; rotations are not mirrors. H=1, hem width ~1.35H front and ~1.10H side, fork ~0.40H; provisional. Matte painted wood, cut felt leaves, fine stitched midrib, low sage moss. No glow or lanterns in core tree; removable overlays only. Preserve existing output and correct only review-identified panels when instructed. No labels inside generated art; Studio sets captions.",
+     "references": [
+      {
+       "id": "master",
+       "path": "concept-art/environment/trees-and-ground-cover.png",
+       "role": "Required identity: T02 only, top centre; ignore surrounding plants, stones and water.",
+       "required": true
+      },
+      {
+       "id": "t01-layout",
+       "path": "concept-art/environment/T01-cloudblossom-tree.png",
+       "role": "Optional layout style only; do not borrow tree identity.",
+       "required": false
+      },
+      {
+       "id": "t02-output",
+       "path": "concept-art/environment/T02-species-turnaround-r01.png",
+       "role": "Existing draft under correction; preserve unaffected composition and match accepted plan, not defects.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "T02 — Lantern Willow",
+      "identity.header.kicker": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · ENVIRONMENT",
+      "identity.footer.status": "T02 · r01 · Concept target, not gameplay.",
+      "identity.sidebar.identity-text": "Cascading rosy lavender foliage, rounded pendant leaves and a twisting warm-brown trunk by water.",
+      "identity.sidebar.silhouette-text": "Double-domed bell; open parting, hollow interior, separate strands, five root toes.",
+      "identity.sidebar.feeling-text": "Drooping lavender by water; an open shaded room under the dome.",
+      "identity.sidebar.seasonal-text": "Airy spring buds; full summer curtain; thinning honey-rose autumn; bare ochre whips and frost in winter. Skeleton fixed.",
+      "identity.sidebar.sources-text": "T02 r01 approved 10 Dec 2026. Trees & Ground Cover master. Existing output needs targeted corrections; artistic verdict pending.",
+      "identity.look-closer.title": "OVERLAY & HABITAT DETAILS",
+      "construction.scale.note": "Provisional player scale and the three camera reads",
+      "construction.materials.note": "Plan §5 · 10 native chips; remaining exact values in handoff; full chip strip needs layout extension.",
+      "construction.production-notes.text": "Blender-led: build B0–B4, arches and bare spines before foliage. Keep partings, interior, fork, strand slivers and hem open. Hang strands from arch undersides; separate seasonal foliage, removable lights, frost and snow. Pendulum sway and whole-tree rock are illustrative. D-017 whole-tree fade, ground pivot. Preserve existing art; resolve rotation geometry in blockout.",
+      "construction.handoff.text": "Remaining plan chips: Spring leaf #A6BD90; Catkin bud #FFF3DF; Autumn honey #E8BD77; Autumn rose #C98A93; Faded mauve #9C7387; Winter whip #C9A06A; Frost #E8E4F5; Bark light #A87F6C; Bark groove #7A5E57. Winter shadow = #A99BC9. Foundry geometry, movement and scale pending."
+     },
+     "swatches": {
+      "construction.materials.swatch-1": {
+       "name": "Blush tip",
+       "hex": "#F6C6CE",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-2": {
+       "name": "Pale lilac",
+       "hex": "#D5A5C0",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-3": {
+       "name": "Orchid",
+       "hex": "#C480B4",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-4": {
+       "name": "Lilac-mauve",
+       "hex": "#AD79AC",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-5": {
+       "name": "Plum interior",
+       "hex": "#97598F",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-6": {
+       "name": "Leaf underside",
+       "hex": "#A99BC9",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-7": {
+       "name": "Stitched midrib",
+       "hex": "#F5DBCD",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-8": {
+       "name": "Bark deep",
+       "hex": "#67443B",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-9": {
+       "name": "Bark mid",
+       "hex": "#906351",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      },
+      "construction.materials.swatch-10": {
+       "name": "Moss",
+       "hex": "#91AA78",
+       "valueSource": "T02 r01 §5 and §8 · proposed"
+      }
+     },
+     "groups": {
+      "season": {
+       "subject": "Same skeleton and three-quarter view through all four seasons.",
+       "purpose": "Matched seasonal states.",
+       "from": "§4, §8 B",
+       "panels": [
+        "identity.seasons.spring",
+        "identity.seasons.summer",
+        "identity.seasons.autumn",
+        "identity.seasons.winter"
+       ]
+      },
+      "strand-seasons": {
+       "subject": "Same persistent spine and scale, varying seasonal clothing only.",
+       "purpose": "Compare strand construction.",
+       "from": "§4, §8 C",
+       "panels": [
+        "construction.modules.piece-3",
+        "construction.modules.piece-4",
+        "construction.modules.piece-5",
+        "construction.modules.piece-6"
+       ]
+      }
+     },
+     "panels": {
+      "identity.turnaround.front": {
+       "label": "FRONT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Set appearance identity and common baseline.",
+       "from": "§2–3, §8 A",
+       "subject": "Complete summer tree from supplied front facing, full roots and hem, P visible; neutral ground, no scenery or overlays.",
+       "order": 1,
+       "references": [
+        "master"
+       ],
+       "sublabel": "0°"
+      },
+      "identity.turnaround.left": {
+       "label": "LEFT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show approved intended rotation as appearance target.",
+       "from": "§3, §8 A; review item 2",
+       "subject": "True 90° rotation, B1 foreshortened in depth, shadowed trunk seen through strand gaps. Same complete summer tree, scale and ground line.",
+       "sublabel": "90°",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "note": "Existing rotation geometry is to be resolved at later blockout; do not regenerate merely to close the review."
+      },
+      "identity.turnaround.back": {
+       "label": "REAR",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show approved intended rotation as appearance target.",
+       "from": "§3, §8 A; review item 2",
+       "subject": "Rear curtain fuller, narrow P2 offset rear-right, B1 appears to viewer left. Same complete summer tree, scale and ground line.",
+       "sublabel": "180°",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "note": "Existing rotation geometry is to be resolved at later blockout; do not regenerate merely to close the review."
+      },
+      "identity.turnaround.right": {
+       "label": "RIGHT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show approved intended rotation as appearance target.",
+       "from": "§3, §8 A; review item 2",
+       "subject": "True 270° rotation, B1 foreshortened toward viewer; no mirrored profile. Same complete summer tree, scale and ground line.",
+       "sublabel": "270°",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "note": "Existing rotation geometry is to be resolved at later blockout; do not regenerate merely to close the review."
+      },
+      "identity.turnaround.three-quarter": {
+       "label": "3/4",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show approved intended rotation as appearance target.",
+       "from": "§3, §8 A; review item 2",
+       "subject": "Front three-quarter showing crown depth, root toes and trunk fork. Same complete summer tree, scale and ground line.",
+       "sublabel": "~40°",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "note": "Existing rotation geometry is to be resolved at later blockout; do not regenerate merely to close the review."
+      },
+      "identity.seasons.spring": {
+       "label": "SPRING",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare season clothing of fixed strand spines.",
+       "from": "§4, §8 B",
+       "subject": "Smaller pale lilac and sage leaves cover upper ~60% of spines; lower whips bare, tiny cream catkin buds along arches. Same three-quarter camera, scale and skeleton.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "group": "season"
+      },
+      "identity.seasons.summer": {
+       "label": "SUMMER",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare season clothing of fixed strand spines.",
+       "from": "§4, §8 B",
+       "subject": "Full rosy lavender curtain, all spines leafed to tips, front parting clear. Same three-quarter camera, scale and skeleton.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "group": "season"
+      },
+      "identity.seasons.autumn": {
+       "label": "AUTUMN",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare season clothing of fixed strand spines.",
+       "from": "§4, §8 B",
+       "subject": "Leaf loss from tips upward and hem inward, honey gold and dusky rose with faded mauve, exposed whip ends. Same three-quarter camera, scale and skeleton.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "group": "season"
+      },
+      "identity.seasons.winter": {
+       "label": "WINTER",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Compare season clothing of fixed strand spines.",
+       "from": "§4, §8 B",
+       "subject": "Leafless golden-ochre separate whips with frost beads, small snow caps only atop upward branches, lavender shadows, undecorated. Same three-quarter camera, scale and skeleton.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master"
+       ],
+       "group": "season"
+      },
+      "identity.overlays.cozy-off": {
+       "label": "OVERLAY OFF",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare removable overlays against plain season.",
+       "from": "§7, §8 D",
+       "subject": "Plain summer tree without lights.",
+       "match": [
+        "identity.seasons.summer"
+       ]
+      },
+      "identity.overlays.cozy-on": {
+       "label": "COZY ON",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare removable overlays against plain season.",
+       "from": "§7, §8 D",
+       "subject": "Same tree with five to seven small warm rounded teardrop paper lanterns on fine cords in strand gaps, chiefly parting edges/hem; optional thin thread follows B1; local amber glow.",
+       "match": [
+        "identity.overlays.cozy-off"
+       ]
+      },
+      "identity.overlays.festive-off": {
+       "label": "WINTER OFF",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare removable overlays against plain season.",
+       "from": "§7, §8 D",
+       "subject": "Plain winter tree without ornaments or lights.",
+       "match": [
+        "identity.seasons.winter"
+       ]
+      },
+      "identity.overlays.festive-on": {
+       "label": "FESTIVE ON",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare removable overlays against plain season.",
+       "from": "§7, §8 D",
+       "subject": "Same winter tree with warm string lights along B1–B4 and upper whips, a handful of muted rose/honey/pearl baubles on whip tips, bow at fork; removable, steady local light.",
+       "match": [
+        "identity.overlays.festive-off"
+       ]
+      },
+      "identity.look-closer.detail-1": {
+       "label": "LANTERN · UNLIT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Correct the existing bulb inset.",
+       "from": "§6–8 D; review item 4",
+       "subject": "One small rounded teardrop paper lantern on a fine hanging cord, unlit; no glass bulb.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.look-closer.detail-2": {
+       "label": "LANTERN · LIT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare the same lantern lit.",
+       "from": "§6–8 D; review item 4",
+       "subject": "Identical paper lantern with low warm amber local glow, static non-flashing.",
+       "match": [
+        "identity.look-closer.detail-1"
+       ]
+      },
+      "identity.look-closer.detail-3": {
+       "label": "LANTERN SOCKET",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Explain overlay mounting.",
+       "from": "§6–8 D; review item 4",
+       "subject": "Arch-top attachment and fine cord with removable teardrop paper lantern; show separate attachment, no fused bark.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.look-closer.detail-4": {
+       "label": "POND EDGE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show water clearance.",
+       "from": "§6–8 D; review item 4",
+       "subject": "Same willow on low bank, roots gripping, separate strand hem clearly above still teal water, soft reflection.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.structure.bare-front": {
+       "label": "BARE · FRONT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Correct the mismatched bare branching panel.",
+       "from": "§3, §6, §8 C; review item 1",
+       "subject": "Bare version of the SAME leaning twisting trunk in the approved front turnaround: B0 trunk/leader climbs taller dome, B1 sweeping limb to viewer right, B2 side branch left, B3 near arch, B4 far arch; arching hanger twigs and persistent hanging spines shown as fine lines, open fork and parting. No generic upright skeleton.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "references": [
+        "master",
+        "t02-output"
+       ],
+       "note": "Use winter panel as supplemental skeleton reference; labels B0–B4 belong in Studio annotations or caption."
+      },
+      "construction.structure.bare-side": {
+       "label": "BARE · SIDE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Correct side bare branching.",
+       "from": "§3, §8 C; review item 1",
+       "subject": "Same bare skeleton in true side view, showing near and far arch depth and fine hanging strand spines; preserve trunk lean, root and fork.",
+       "match": [
+        "construction.structure.bare-front"
+       ],
+       "references": [
+        "master",
+        "t02-output"
+       ]
+      },
+      "construction.structure.root-plan": {
+       "label": "ROOT & BRANCH PLAN",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Replace incorrect root-only map.",
+       "from": "§3, §8 C; review item 1",
+       "subject": "Small top-down diagram of the arch projections, front opening P and rear offset P2, root flare and ground pivot. Show arches/parting/pivot rather than isolated root star.",
+       "match": [
+        "construction.structure.bare-front"
+       ],
+       "references": [
+        "master",
+        "t02-output"
+       ]
+      },
+      "construction.scale.with-resident": {
+       "label": "SCALE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the approved scale/read study.",
+       "from": "§8 D; review item 4",
+       "subject": "Neutral standing player silhouette at proposed 0.40H next to the complete tree, common baseline.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.camera": {
+       "label": "WANDER",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the approved scale/read study.",
+       "from": "§8 D; review item 4",
+       "subject": "Small whole-tree silhouette, readable at Wander distance.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.silhouette": {
+       "label": "LOOK CLOSER",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the approved scale/read study.",
+       "from": "§8 D; review item 4",
+       "subject": "Whole-tree silhouette at the plan's closer read, not a leaf-only close-up.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.scale.grove": {
+       "label": "LITTLE UNIVERSE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show the approved scale/read study.",
+       "from": "§8 D; review item 4",
+       "subject": "One tiny whole willow silhouette at the smallest distance; no grove or other trees.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-1": {
+       "label": "TWIG → HANGER → SPINE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Exploded arch twig, underside hanger point and fine persistent strand spine; distinct parts and visible attachment.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-2": {
+       "label": "LEAF PAIR & LEAF VIEWS",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Exploded alternating leaf pair and one pendant leaf face, profile and underside; rounded tips and fine stitched midrib.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-3": {
+       "label": "SUMMER STRAND",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Single full orchid/lilac herringbone strand, tapered pendant leaf end.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "group": "strand-seasons"
+      },
+      "construction.modules.piece-4": {
+       "label": "SPRING STRAND",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Same spine with small leaves on upper ~60%, bare lower whip.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "group": "strand-seasons"
+      },
+      "construction.modules.piece-5": {
+       "label": "AUTUMN STRAND",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Same spine thinned from tips up, honey and dusky rose, exposed ends.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "group": "strand-seasons"
+      },
+      "construction.modules.piece-6": {
+       "label": "WINTER WHIP",
+       "required": true,
+       "mode": "plate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Same bare golden-ochre spine with frost beads.",
+       "match": [
+        "identity.turnaround.front"
+       ],
+       "group": "strand-seasons"
+      },
+      "construction.modules.piece-7": {
+       "label": "REST / BREEZE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Matched pair of same strand at rest and gently swinging from hanger; separate, no measured amplitude.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "construction.modules.piece-8": {
+       "label": "MATERIAL SAMPLES",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show reusable strand construction or material detail.",
+       "from": "§5–6, §8 C",
+       "subject": "Small matte painted bark, cut felt pendant leaf with stitched midrib, and soft sage felt moss samples; show colour, groove normal detail and roughness without generated labels.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      {
+       "text": "Native environment-tree@1 has at most 10 swatch chips; approved plan §8 requires 19 named chips. All exact values are retained (10 chips plus nine in handoff text); complete visual palette coverage needs a supplemental strip or separately authorized template extension. Targeted panel repairs can proceed independently.",
+       "blocking": false
+      },
+      {
+       "text": "Branch-ID annotations and material map-role labels need live Studio text/annotations outside the illustration. Native layout does not supply a separate annotation slot for every branch; verify placement in the actual composed sheet.",
+       "blocking": false
+      },
+      {
+       "text": "The existing output is registered and has a needs-correction review. Preserve unaffected panels, resolve rotations in later blockout, and obtain separate founder review of any correction. No verified geometry or runtime acceptance.",
+       "blocking": false
+      }
+     ],
+     "notes": "r01 approved; registered output needs correction; founder artistic verdict pending in repository. Target bare branching, root map, labels and optional minor deviations. Rotation geometry is resolved at later Blender blockout, not by regenerating the four appearance views. This guide does not place or approve artwork."
+    }
+   }
   }
  ],
  "coverage": {
