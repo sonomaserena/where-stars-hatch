@@ -1,0 +1,67 @@
+{
+  "code": "COL-013",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Building kit",
+  "references": [
+    {
+      "path": "design/asset-register.json",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "design/asset-register.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/manifest.tsv",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    }
+  ],
+  "identity": "Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; independent garden fence, gate and bridge proposed as related kit forms. No duplicate cottage sheet or railway design.",
+  "materials": "Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door and shutters, muted brass fittings. Proposed sage accent for garden fence/bridge or planter, shared warm timber. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept)",
+  "scale": "Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.",
+  "states": "Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.",
+  "clearances": "Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.",
+  "variation": "Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Garden module shapes proposed subject to review. Hardware stays separately replaceable.",
+  "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
+}

@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 15,
-   "sha256": "f8dfe30ef9146585e8ea57062f52d4710e5115cb75f6bd0b909420c7c4cfac6c"
+   "count": 17,
+   "sha256": "2e9a0244ca3065c4da358ec1fb4c54b89d47ae6818e8dee2325afb9a917a0638"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -428,7 +428,16 @@
    "layout": "surface-study@1"
   },
   "COL-012-overview": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "COL-012-overview-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/COL-012-overview-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -456,7 +465,16 @@
    "layout": "architecture-documentation@1"
   },
   "COL-013-overview": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "COL-013-overview-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/COL-013-overview-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -2290,7 +2308,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 26
+   "info": 28
   },
   "issues": [
    {
@@ -2460,6 +2478,20 @@
     "subject": "COL-011-overview",
     "text": "Plan COL-011-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-012-overview",
+    "text": "Plan COL-012-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-013-overview",
+    "text": "Plan COL-013-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",

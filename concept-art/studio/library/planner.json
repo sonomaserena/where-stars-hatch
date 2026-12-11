@@ -28,40 +28,40 @@
    }
   },
   "plans": {
-   "saved": 15,
+   "saved": 17,
    "approved": 14,
-   "guides": 9,
-   "validGuides": 9,
-   "assignmentsWithPlan": 14
+   "guides": 11,
+   "validGuides": 11,
+   "assignmentsWithPlan": 16
   },
   "dispositions": {
    "active-writer": 6,
    "deferred": 9,
    "preserve-accepted": 9,
    "artwork-correction": 1,
-   "resume-plan": 7,
+   "resume-plan": 9,
    "add-guide": 0,
    "verify-reference": 42,
    "await-dependency": 18,
-   "new-plan": 131
+   "new-plan": 129
   },
   "requiredDispositions": {
    "active-writer": 6,
    "deferred": 0,
    "preserve-accepted": 9,
    "artwork-correction": 1,
-   "resume-plan": 7,
+   "resume-plan": 9,
    "add-guide": 0,
    "verify-reference": 42,
    "await-dependency": 18,
-   "new-plan": 131
+   "new-plan": 129
   },
   "eligible": {
-   "total": 131,
-   "newPlan": 131,
+   "total": 129,
+   "newPlan": 129,
    "addGuide": 0
   },
-  "requiredWithoutPlan": 191,
+  "requiredWithoutPlan": 189,
   "blockers": {
    "reference": 44,
    "dependency": 22,
@@ -97,24 +97,24 @@
    "studioValidation": {
     "error": 0,
     "warning": 0,
-    "info": 26
+    "info": 28
    }
   }
  },
  "recommended": {
   "picks": [
-   "COL-012-overview",
-   "COL-013-overview",
    "CH-34-expressions",
    "CH-35-expressions",
-   "CH-07-hatchling-expressions"
+   "CH-07-hatchling-expressions",
+   "CH-32-expressions",
+   "CH-33-expressions"
   ],
   "diverse": [
-   "COL-012-overview",
-   "COL-013-overview",
    "CH-34-expressions",
    "LGT-001-phase-comparison",
-   "SKY-001-sky-comparison"
+   "SKY-001-sky-comparison",
+   "COL-014-overview",
+   "COL-002-overview"
   ]
  },
  "rows": [
@@ -798,17 +798,20 @@
     "TER-005",
     "TER-006"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Plan awaiting approval",
    "blockers": [],
-   "next": "Prepare COL-012-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Review and approve exact saved revision COL-012-overview-r01, or ask for a new revision.",
    "priority": {
     "batch": 5,
     "order": 24
    },
    "target": "COL-012-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-012-overview-r01",
+    "status": "awaiting-approval"
+   }
   },
   {
    "id": "ARC-001-exterior",
@@ -886,17 +889,20 @@
     "ARC-010",
     "ARC-011"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "resume-plan",
+   "eligible": false,
+   "stage": "Plan awaiting approval",
    "blockers": [],
-   "next": "Prepare COL-013-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Review and approve exact saved revision COL-013-overview-r01, or ask for a new revision.",
    "priority": {
     "batch": 7,
     "order": 27
    },
    "target": "COL-013-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-013-overview-r01",
+    "status": "awaiting-approval"
+   }
   },
   {
    "id": "LM-01-supplement",
@@ -6148,6 +6154,194 @@
     }
    ],
    "packet": "# Review packet PB-20261211-01\n\nBatch source commit `5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc`. 0 of 3 assignment(s) are saved, verified on main and free of blocking open items. Batch completion is not approval: each plan becomes approved only when the founder approves that exact revision and the approval is recorded in the plan file.\n\n## ARC-001-blueprint-r01\n\nState: **approved**. Assignment ARC-001-blueprint (architecture, architecture-documentation@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/ARC-001-blueprint-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.md) — SHA-256 `e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521`\n- [concept-art/engine/plans/ARC-001-blueprint-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.json) — SHA-256 `f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967`\n- [concept-art/engine/plans/ARC-001-blueprint-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/ARC-001-blueprint-r01.guide.json) — SHA-256 `a982a24b24b003413c1ef6d0b2b1e6cf42c2503984a6acf41142bef36e019e70`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Two pages used; the states page and settings section hidden because the exterior and atmosphere sheets own those states.\n- Measured diagrams supplied as vector drawings, illustrations generated.\n- Provisional dimension table in §4, each value a proposed blockout starting point.\n- Loft placed over the back-right, above the washroom and stair head.\n- Stair along the right wall, rising to a small landing.\n- Door swings inward; hinge side settled in the blockout.\n- Openings as listed in §3: round window front-right and arched window front-left as in CF-03, kitchen window rear-left, circular stained-glass window on the left wall by the reading nook, small high washroom window rear-right, loft dormer over the loft.\n- Chimney flue from the back hearth, passing the loft edge and leaving the roof right of the apex as in CF-03.\n- Separation groups for the camera cutaway: roof and front wall arc.\n- Six swatches with the values in §5.\n\n### Panel coverage\n\n22 picture panels: 11 supplied, 11 generate. References: `concept-art/scenes/CF-03-the-cottage-at-twilight.png` (the cottage's silhouette, roof, door, windows and chimney (warm twilight light, not base colour)); `concept-art/places/LM-04-building-kit.png` (building-kit construction, materials and neutral swatches).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against architecture-documentation@1 (2026-12-11).\n\n### Open items\n\n- All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.\n- Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.\n- CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.\n- No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.\n- Flue clearance to the loft beds is unresolved.\n- Current game screenshots were not available to inspect.\n\n## COL-011-overview-r01\n\nState: **approved**. Assignment COL-011-overview (terrain, surface-study@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/COL-011-overview-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.md) — SHA-256 `f28901abd4d583860081b9562e6a62e69774feedcc4fc7a60bc69fa4037a4c47`\n- [concept-art/engine/plans/COL-011-overview-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.json) — SHA-256 `75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721`\n- [concept-art/engine/plans/COL-011-overview-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/COL-011-overview-r01.guide.json) — SHA-256 `8ef26591d603a1b81ac3527ebfb0c026116ed800af6702509ee2559f7d843748`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Stone path as fitted irregular flagstones with moss joints, in the stepping stones' fieldstone.\n- Sand as fine warm pale sand with gentle ripples and a few pebble flecks.\n- Members shown as a 2 × 2 grid in register order.\n- States DRY, WET and FROSTED, with frost as a light dusting and full snow left to COL-012.\n- Four transitions: dirt to grass, stone to dirt, stepping stones in grass, sand to dirt.\n- Phone read on the planet's curve with a player doll and a fox hatchling.\n- Proposed widths and stone sizes in §4.\n- Five swatches with the values in §5, the sand value proposed without a reference.\n- Tint mask channels for moss, pebbles and a shared wet/frost overlay.\n\n### Panel coverage\n\n19 picture panels: 8 generate, 2 drawn, 9 plate; 4 shared picture group(s). References: `concept-art/places/LM-03-paths-rests-and-waymarks.png` (stepping stones, earth path edge, moss stone and seasonal path treatment); `concept-art/scenes/CF-01-orchard-approach.png` (stepping stones in grass over the planet's curve, in daylight); `concept-art/places/LM-04-building-kit.png` (neutral-lit fieldstone shared with the cottage plinth).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against surface-study@1 (2026-12-11).\n\n### Open items\n\n- TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.\n- Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.\n- Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only.\n\n## CH-04-hatchling-expressions-r01\n\nState: **withdrawn**. Assignment CH-04-hatchling-expressions (expression, expression-sheet@1); disposition new plan eligible.\n\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.md](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.md) — SHA-256 `4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71`\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.json) — SHA-256 `f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11`\n- [concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json](https://github.com/sonomaserena/where-stars-hatch/blob/6f565e45531c0164184e9f5429a01305063683eb/concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json) — SHA-256 `543aa49431fbf590f39d2bc5cb3dcf5326b7d209c59208b1f5df89ca93f87e22`\n\nVerified byte for byte on origin/main at `6f565e45531c0164184e9f5429a01305063683eb`.\n\n### Proposed creative choices\n\n- Facial direction for the five new states: happy, bashful, confused, proud and upset/pouty, as described in §3.\n- Grid order: the first six states in the main grid, the remaining seven in MORE EXPRESSIONS.\n- Body poses: sleepy stretch, curious head tilt, pounce and sweeping tail, adapted from the family's movements to hatchling anatomy.\n- MUTED shown with the happy state; REDUCED MOTION shown with the sleepy stretch.\n- Strip A delighted to neutral; Strip B startled to neutral; five steps each.\n- CH-04's unlabelled wingless turnaround treated as the Hatchling.\n\n### Panel coverage\n\n30 picture panels: 30 generate. References: `concept-art/companions/CH-04-fox-family.png` (the fox's identity; the wingless turnaround treated as the Hatchling); `concept-art/companions/CH-08-hatchling-expressions.png` (the original eight hatchling states and sleepy stretch, fox row).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against expression-sheet@1 (2026-12-11).\n\n### Open items\n\n- The Venus inner-ear ornament is canonical from hatching but not clearly shown in CH-04 or CH-08; the sheet keeps CH-04's plain inner ears and expressions must leave the ornament visible.\n- CH-04's identity status is legacy and its wingless turnaround is unlabelled; a fresh Hatchling identity, if wanted, would be a separate sheet this one follows.\n- No fox hatchling model exists yet to check motion and deformation limits against.\n\n## Not in this decision\n\n- ARC-001-blueprint-r01: approved. Present ARC-001-blueprint-r01 for the founder's approval of that exact revision.\n- COL-011-overview-r01: approved. Present COL-011-overview-r01 for the founder's approval of that exact revision.\n- CH-04-hatchling-expressions-r01: withdrawn. Withdrawn; select it again in a new batch when wanted.\n\n"
+  },
+  {
+   "id": "PB-20261211-02",
+   "created": "2026-12-11T18:18:24.498Z",
+   "actor": "ChatGPT, 2026-12-11",
+   "purpose": "Adopted from Studio request SR-20261211-a3922022.",
+   "predecessor": null,
+   "source": {
+    "commit": "a5f4d02c5be44ac757206ce8629dd11295e09814",
+    "authoredAt": "ffc0f30b89a64cf6209637960160de4097ebee5f",
+    "request": "SR-20261211-a3922022"
+   },
+   "assignments": [
+    {
+     "id": "COL-012-overview",
+     "target": "COL-012-overview-r01",
+     "category": "terrain",
+     "family": "surface-study@1",
+     "state": "validated",
+     "next": "Commit the deliverables together, push to main and validate with --remote.",
+     "paths": {
+      "plan": "concept-art/engine/plans/COL-012-overview-r01.md",
+      "brief": "concept-art/engine/plans/COL-012-overview-r01.json",
+      "guide": "concept-art/engine/plans/COL-012-overview-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {
+      "plan": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+      "brief": "e0e4c2e5099fe617aeb9f288f7347ca83a26b3e9631381b6b1ed690719099d4a",
+      "guide": "9369c6e08a5aa2d8df09995b3aa4aa146dc9baa680553af067eb6c46731a7678"
+     },
+     "verifiedOn": null,
+     "open": [
+      {
+       "text": "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+       "blocking": false
+      },
+      {
+       "text": "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
+       "blocking": false
+      },
+      {
+       "text": "Location-specific bank and snow placement not specified; depict kit components only.",
+       "blocking": false
+      }
+     ],
+     "proposals": "- Soft grass/earth bank lip with a few fieldstones; shallow water independent.\n- Tapered off-white felt-like snow edge with no raised barrier.\n- Five concept swatches, reusing COL-011 earth/moss/stone anchors; water and snow colors proposed.\n- Both pages, five supplied/drawn map/ruler treatments and individual illustrative panels.",
+     "blockers": [],
+     "validation": {
+      "errors": 0,
+      "warnings": 0
+     }
+    },
+    {
+     "id": "COL-013-overview",
+     "target": "COL-013-overview-r01",
+     "category": "architecture",
+     "family": "collection-lineup@1",
+     "state": "validated",
+     "next": "Commit the deliverables together, push to main and validate with --remote.",
+     "paths": {
+      "plan": "concept-art/engine/plans/COL-013-overview-r01.md",
+      "brief": "concept-art/engine/plans/COL-013-overview-r01.json",
+      "guide": "concept-art/engine/plans/COL-013-overview-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {
+      "plan": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+      "brief": "5b54f3b44408f48581b146b3ca6f8d9a607c5fdd504f7f1b7fa58cdfa2bd0a66",
+      "guide": "a1bbff99768d3efff39b3827ed2a1b93478a1f7c20ca0327fa9f16df0dc442ec"
+     },
+     "verifiedOn": null,
+     "open": [
+      {
+       "text": "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+       "blocking": false
+      },
+      {
+       "text": "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
+       "blocking": false
+      },
+      {
+       "text": "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
+       "blocking": false
+      },
+      {
+       "text": "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work.",
+       "blocking": false
+      }
+     ],
+     "proposals": "- Ten individual three-quarter panels, four join details, shared scale silhouette and eight grouped supplied construction diagrams.\n- Use approved ARC-001 shell direction for roof, shingle, door, window, chimney and shutter; no revised geometry or final size.\n- Low post-and-rail fence, compatible gate, short arched timber bridge and detachable exterior accent study as proposed forms.\n- Reuse six ARC-001 concept swatches; painted garden accents remain provisional.",
+     "blockers": [],
+     "validation": {
+      "errors": 0,
+      "warnings": 0
+     }
+    },
+    {
+     "id": "CH-34-expressions",
+     "target": "CH-34-expressions-r01",
+     "category": "expression",
+     "family": "expression-sheet@1",
+     "state": "blocked",
+     "next": "Author CH-34-expressions-r01: plan, structured brief and guide.",
+     "paths": {
+      "plan": "concept-art/engine/plans/CH-34-expressions-r01.md",
+      "brief": "concept-art/engine/plans/CH-34-expressions-r01.json",
+      "guide": "concept-art/engine/plans/CH-34-expressions-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {},
+     "verifiedOn": null,
+     "open": [],
+     "proposals": null,
+     "blockers": [
+      "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-34-fox-budling.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+      "Read production records for assets/budlings/budling-fox.glb, assets/budlings/fox/budling-fox.blend and assets/budlings/fox/meshy/01a25a05/model.glb; reconcile the current game model and stage anatomy before authoring."
+     ],
+     "validation": null
+    },
+    {
+     "id": "CH-35-expressions",
+     "target": "CH-35-expressions-r01",
+     "category": "expression",
+     "family": "expression-sheet@1",
+     "state": "blocked",
+     "next": "Author CH-35-expressions-r01: plan, structured brief and guide.",
+     "paths": {
+      "plan": "concept-art/engine/plans/CH-35-expressions-r01.md",
+      "brief": "concept-art/engine/plans/CH-35-expressions-r01.json",
+      "guide": "concept-art/engine/plans/CH-35-expressions-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {},
+     "verifiedOn": null,
+     "open": [],
+     "proposals": null,
+     "blockers": [
+      "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-35-fox-bloom.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+      "Verify Bloom identity custody and existing expression coverage; no productionAssets entry in request, so do not infer whether a model exists."
+     ],
+     "validation": null
+    },
+    {
+     "id": "CH-07-hatchling-expressions",
+     "target": "CH-07-hatchling-expressions-r01",
+     "category": "expression",
+     "family": "expression-sheet@1",
+     "state": "blocked",
+     "next": "Author CH-07-hatchling-expressions-r01: plan, structured brief and guide.",
+     "paths": {
+      "plan": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+      "brief": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
+      "guide": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json"
+     },
+     "deliverables": [
+      "plan",
+      "brief",
+      "guide"
+     ],
+     "artifacts": {},
+     "verifiedOn": null,
+     "open": [],
+     "proposals": null,
+     "blockers": [
+      "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-07-axolotl-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+      "Read assets/hatchlings/README.md, game/src/core/creatures.js and design/playable-slice-decisions.md; reconcile assets/hatchlings/hatchling-axolotl.glb with the exact hatchling identity before authoring."
+     ],
+     "validation": null
+    }
+   ],
+   "packet": "# Review packet PB-20261211-02\n\nBatch source commit `a5f4d02c5be44ac757206ce8629dd11295e09814`. 0 of 5 assignment(s) are saved, verified on main and free of blocking open items. Batch completion is not approval: each plan becomes approved only when the founder approves that exact revision and the approval is recorded in the plan file.\n\n## COL-012-overview-r01\n\nState: **validated**. Assignment COL-012-overview (terrain, surface-study@1); disposition new plan eligible.\n\nNot verified on main. Next: Commit the deliverables together, push to main and validate with --remote.\n\n### Proposed creative choices\n\n- Soft grass/earth bank lip with a few fieldstones; shallow water independent.\n- Tapered off-white felt-like snow edge with no raised barrier.\n- Five concept swatches, reusing COL-011 earth/moss/stone anchors; water and snow colors proposed.\n- Both pages, five supplied/drawn map/ruler treatments and individual illustrative panels.\n\n### Panel coverage\n\n19 picture panels: 13 generate, 2 drawn, 4 supplied. References: `concept-art/places/LM-03-paths-rests-and-waymarks.png` (Path edge and ground transition style described in approved COL-011); `concept-art/scenes/CF-01-orchard-approach.png` (Garden ground and world-scale context).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against surface-study@1 (2026-12-11).\n\n### Open items\n\n- LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.\n- Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.\n- Location-specific bank and snow placement not specified; depict kit components only.\n\n## COL-013-overview-r01\n\nState: **validated**. Assignment COL-013-overview (architecture, collection-lineup@1); disposition new plan eligible.\n\nNot verified on main. Next: Commit the deliverables together, push to main and validate with --remote.\n\n### Proposed creative choices\n\n- Ten individual three-quarter panels, four join details, shared scale silhouette and eight grouped supplied construction diagrams.\n- Use approved ARC-001 shell direction for roof, shingle, door, window, chimney and shutter; no revised geometry or final size.\n- Low post-and-rail fence, compatible gate, short arched timber bridge and detachable exterior accent study as proposed forms.\n- Reuse six ARC-001 concept swatches; painted garden accents remain provisional.\n\n### Panel coverage\n\n25 picture panels: 16 generate, 9 supplied. References: `concept-art/places/LM-04-building-kit.png` (Modular building forms and material language described in approved ARC-001 blueprint); `concept-art/scenes/CF-03-the-cottage-at-twilight.png` (Round cottage silhouette and external features, as described in ARC-001 blueprint); `concept-art/places/LM-03-paths-rests-and-waymarks.png` (Garden approach context).\n\n### Validation\n\nPassed the plan gate, the Concept Engine compiler and the Studio guide checker against collection-lineup@1 (2026-12-11).\n\n### Open items\n\n- LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.\n- Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.\n- ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.\n- The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work.\n\n## CH-34-expressions-r01\n\nState: **blocked**. Assignment CH-34-expressions (expression, expression-sheet@1); disposition new plan eligible.\n\nNot verified on main. Next: Author CH-34-expressions-r01: plan, structured brief and guide.\n\n### Blockers\n\n- Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-34-fox-budling.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.\n- Read production records for assets/budlings/budling-fox.glb, assets/budlings/fox/budling-fox.blend and assets/budlings/fox/meshy/01a25a05/model.glb; reconcile the current game model and stage anatomy before authoring.\n\n## CH-35-expressions-r01\n\nState: **blocked**. Assignment CH-35-expressions (expression, expression-sheet@1); disposition new plan eligible.\n\nNot verified on main. Next: Author CH-35-expressions-r01: plan, structured brief and guide.\n\n### Blockers\n\n- Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-35-fox-bloom.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.\n- Verify Bloom identity custody and existing expression coverage; no productionAssets entry in request, so do not infer whether a model exists.\n\n## CH-07-hatchling-expressions-r01\n\nState: **blocked**. Assignment CH-07-hatchling-expressions (expression, expression-sheet@1); disposition new plan eligible.\n\nNot verified on main. Next: Author CH-07-hatchling-expressions-r01: plan, structured brief and guide.\n\n### Blockers\n\n- Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-07-axolotl-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.\n- Read assets/hatchlings/README.md, game/src/core/creatures.js and design/playable-slice-decisions.md; reconcile assets/hatchlings/hatchling-axolotl.glb with the exact hatchling identity before authoring.\n\n## Not in this decision\n\n- COL-012-overview-r01: validated. Commit the deliverables together, push to main and validate with --remote.\n- COL-013-overview-r01: validated. Commit the deliverables together, push to main and validate with --remote.\n- CH-34-expressions-r01: blocked. Author CH-34-expressions-r01: plan, structured brief and guide.\n- CH-35-expressions-r01: blocked. Author CH-35-expressions-r01: plan, structured brief and guide.\n- CH-07-hatchling-expressions-r01: blocked. Author CH-07-hatchling-expressions-r01: plan, structured brief and guide.\n\n"
   }
  ]
 }

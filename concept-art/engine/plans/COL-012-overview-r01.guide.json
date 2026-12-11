@@ -1,0 +1,357 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-012-overview-r01",
+  "planSha256": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+  "family": "surface-study@1",
+  "author": "ChatGPT, 2026-12-11",
+  "layout": {
+    "counts": {
+      "states": 3,
+      "materials": 5,
+      "transitions": 4
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground.",
+  "references": [
+    {
+      "id": "lm03",
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "role": "Path edge and ground transition style described in approved COL-011",
+      "required": false
+    },
+    {
+      "id": "cf01",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Garden ground and world-scale context",
+      "required": false
+    }
+  ],
+  "text": {
+    "surface.header.title": "COL-012 — Bank and snow transitions",
+    "surface.header.kicker": "CELESTIAL FOLKCRAFT · TERRAIN",
+    "surface.sidebar.surface-text": "Two reserved terrain edges: pond bank and snow edge.",
+    "surface.sidebar.use-text": "Garden shoreline and seasonal ground transitions.",
+    "surface.sidebar.scale-text": "Shared tile width W; all sizes provisional.",
+    "surface.sidebar.sources-text": "COL-011 written material anchors; LM-03 and CF-01 indexed, not inspected.",
+    "surface.states.note": "Dry · wet · frosted",
+    "surface.maps.note": "Illustrative channels; supplied diagrams, not textures.",
+    "transitions.production-notes.text": "Separate water, terrain and snow layers; preserve seams and clear routes. Verify world fit and phone readability during production."
+  },
+  "swatches": {
+    "surface.materials.swatch-1": {
+      "name": "Packed earth",
+      "hex": "#DA9D7D",
+      "valueSource": "COL-011 proposed concept anchor"
+    },
+    "surface.materials.swatch-2": {
+      "name": "Moss",
+      "hex": "#8E8848",
+      "valueSource": "COL-011 proposed concept anchor"
+    },
+    "surface.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#D29E88",
+      "valueSource": "COL-011 proposed concept anchor"
+    },
+    "surface.materials.swatch-4": {
+      "name": "Water",
+      "hex": "#8EADB0",
+      "valueSource": "new proposed concept value"
+    },
+    "surface.materials.swatch-5": {
+      "name": "Snow",
+      "hex": "#F7F0E1",
+      "valueSource": "new proposed concept value"
+    }
+  },
+  "groups": {},
+  "panels": {
+    "surface.repeat.flat": {
+      "label": "TILED TOP SWATCH",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish both reserved transition designs and repeat direction.",
+      "subject": "Two equal terrain patches from directly overhead, left pond bank with a gently irregular grass-earth-shallow water boundary and right snow edge with a soft shallow white drift fading into exposed grass-earth; equal tile width W, no perspective.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "sublabel": "TER-005 left · TER-006 right",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "order": 1,
+      "from": "Plan §4, panel 1: TILED TOP SWATCH"
+    },
+    "surface.repeat.curved": {
+      "label": "OBLIQUE PATCH",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show silhouette and actual surface relief.",
+      "subject": "Same two patches seen in low three-quarter, gentle globe-compatible curvature, bank slopes toward shallow water; snow tapers into grass with no raised wall.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "sublabel": "Matched terrain patches",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 2: OBLIQUE PATCH"
+    },
+    "surface.repeat.edge": {
+      "label": "EDGE CROSS-SECTION",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show separable layers and intended contact boundaries.",
+      "subject": "Two illustrated cutaway strips, bank with soil bed, grass lip and separate water plane; snow edge with shallow separate snow overlay tapering to earth; no measured thickness.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "sublabel": "Illustrative · unmeasured",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 3: EDGE CROSS-SECTION"
+    },
+    "surface.scale.ruler": {
+      "label": "RELATIVE TILE WIDTH",
+      "required": true,
+      "mode": "drawn",
+      "purpose": "Make relative size explicit.",
+      "subject": "Common tile width W, schematic only.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "sublabel": "0 to 1 W",
+      "drawn": {
+        "kind": "ruler",
+        "marks": [
+          "0",
+          "0.25",
+          "0.5",
+          "0.75",
+          "1"
+        ],
+        "unit": "W"
+      },
+      "from": "Plan §4, panel 4: RELATIVE TILE WIDTH"
+    },
+    "surface.light.raking": {
+      "label": "RAKING LIGHT",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Reveal coarse relief without noisy microdetail.",
+      "subject": "Same patches, grazing side light revealing moss, soil, taper and snow relief.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 5: RAKING LIGHT"
+    },
+    "surface.light.neutral": {
+      "label": "NEUTRAL LIGHT",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Compare base material appearance.",
+      "subject": "Same patches, evenly diffuse neutral light, no cast color.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 6: NEUTRAL LIGHT"
+    },
+    "surface.states.state-1": {
+      "label": "DRY",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Isolate environmental surface condition.",
+      "subject": "Same two patches in fixed left-right order. Bank earth matte with calm water remaining; snow edge intact powder with exposed dry earth.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 7: DRY"
+    },
+    "surface.states.state-2": {
+      "label": "WET",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Isolate environmental surface condition.",
+      "subject": "Same two patches in fixed left-right order. Bank dampened earth and subtle darker wet shoreline; snow edge compact damp snow with melt darkening, no glossy plastic.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 8: WET"
+    },
+    "surface.states.state-3": {
+      "label": "FROSTED",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Isolate environmental surface condition.",
+      "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 9: FROSTED"
+    },
+    "surface.maps.base": {
+      "label": "BASE COLOUR",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Describe the intended material-channel separation.",
+      "subject": "Unlit base colour schematic of both patches, separate vegetation, soil, water and snow regions, no cast shadow.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 10: BASE COLOUR"
+    },
+    "surface.maps.normal": {
+      "label": "NORMAL",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Describe the intended material-channel separation.",
+      "subject": "Blue-violet normal-map-style illustrative schematic, bank lip and snow relief only; not a usable exported texture.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 11: NORMAL"
+    },
+    "surface.maps.orm": {
+      "label": "ORM",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Describe the intended material-channel separation.",
+      "subject": "Illustrative channel diagram separating high-roughness grass/soil/snow and smoother damp edge; no metal. Actual packing deferred.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 12: ORM"
+    },
+    "surface.maps.tint": {
+      "label": "TINT MASK",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Describe the intended material-channel separation.",
+      "subject": "Illustrative flat masks for grass/soil, water boundary and snow/wet overlays, distinct greys, no baked chart colors.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 13: TINT MASK"
+    },
+    "surface.maps.emissive": {
+      "label": "EMISSIVE",
+      "required": true,
+      "mode": "drawn",
+      "purpose": "No emissive terrain.",
+      "subject": "None.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "drawn": {
+        "kind": "none",
+        "text": "None · terrain does not glow"
+      },
+      "from": "Plan §4, panel 14: EMISSIVE"
+    },
+    "transitions.transitions.transition-1": {
+      "label": "BANK TO GRASS",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show transition behavior and edge readability at phone scale.",
+      "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 15: BANK TO GRASS"
+    },
+    "transitions.transitions.transition-2": {
+      "label": "BANK TO WATER",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show transition behavior and edge readability at phone scale.",
+      "subject": "Tall crop showing soil lip, small rounded stones and shallow water meeting with no floating edge or impassable raised lip.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 16: BANK TO WATER"
+    },
+    "transitions.transitions.transition-3": {
+      "label": "SNOW TO GRASS",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show transition behavior and edge readability at phone scale.",
+      "subject": "Tall crop showing shallow snow thinning into visible grass without hard wall or repeated jagged seams.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 17: SNOW TO GRASS"
+    },
+    "transitions.transitions.transition-4": {
+      "label": "SNOW TO PATH",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show transition behavior and edge readability at phone scale.",
+      "subject": "Tall crop showing snow taper meeting warm packed earth from COL-011; keep path route readable.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 18: SNOW TO PATH"
+    },
+    "transitions.phone.phone": {
+      "label": "PHONE-SCALE READ",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Check distinct terrain transitions in a compact world view.",
+      "subject": "One small garden scene with pond bank on one side and a separate snow-to-path transition inset on the other, same camera scale, no device UI; both borders readable when downsampled.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm03",
+        "cf01"
+      ],
+      "match": [
+        "surface.repeat.flat"
+      ],
+      "from": "Plan §4, panel 19: PHONE-SCALE READ"
+    }
+  },
+  "open": [
+    "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+    "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
+    "Location-specific bank and snow placement not specified; depict kit components only."
+  ]
+}

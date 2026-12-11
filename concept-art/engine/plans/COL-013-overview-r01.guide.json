@@ -1,0 +1,424 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-013-overview-r01",
+  "planSha256": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+  "family": "collection-lineup@1",
+  "author": "ChatGPT, 2026-12-11",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 6,
+      "members": 8
+    },
+    "hiddenPages": []
+  },
+  "consistency": "Keep all ten members in ARC-002–011 order in lineup and silhouettes, each retaining its established/proposed silhouette. Orthographic panels share axes and common metre datum; visual lineup individual views use consistent camera, lighting and parchment background. Do not treat slot-fit size as actual scale. Maintain approved ARC-001 broad round shell and openings; no unrelated furnishing or railway subjects.",
+  "references": [
+    {
+      "id": "lm04",
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "role": "Modular building forms and material language described in approved ARC-001 blueprint",
+      "required": false
+    },
+    {
+      "id": "cf03",
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "role": "Round cottage silhouette and external features, as described in ARC-001 blueprint",
+      "required": false
+    },
+    {
+      "id": "lm03",
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "role": "Garden approach context",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-013 — Building kit",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · MODULAR BUILDINGS",
+    "lineup.sidebar.collection-text": "ARC-002–011 in register order; ten reusable modules.",
+    "lineup.sidebar.shared-text": "Rounded profiles, matte painted wood, rose shingle, stone and muted brass.",
+    "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; garden fence, gate and bridge are proposals.",
+    "lineup.sidebar.sources-text": "ARC-001 written blueprint; LM-04 and CF-03 registered, not inspected here.",
+    "lineup.lineup.note": "All module envelopes provisional; shared metre scale in silhouettes.",
+    "members.production-notes.text": "Supplied orthographic diagrams show joins and negative space. Verify dimensions, actual pivots, door swing and routes in the separate blockout."
+  },
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream wall",
+      "hex": "#F9D9B3",
+      "valueSource": "ARC-001 concept value under warm lighting"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Rose shingle",
+      "hex": "#C96872",
+      "valueSource": "ARC-001 proposed starter rose"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "ARC-001 concept value under warm lighting"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 concept value under warm lighting"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 starter lavender"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 concept value under warm lighting"
+    }
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "ROOF MODULE",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with eave flare, visible underside and separable shell edge.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "order": 1,
+      "from": "Plan §4, panel 1: ROOF MODULE"
+    },
+    "lineup.lineup.member-2": {
+      "label": "SHINGLE",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-003 shingle: rounded overlapping rose-painted shingle, readable edge thickness and repeated course.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 2: SHINGLE"
+    },
+    "lineup.lineup.member-3": {
+      "label": "DOOR",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf with stone surround, visible frame, paired-star emblem position only and muted brass hinge.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 3: DOOR"
+    },
+    "lineup.lineup.member-4": {
+      "label": "WINDOW",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-005 window: round four-pane frame and separate glazing, compatible with arched cottage opening variants.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 4: WINDOW"
+    },
+    "lineup.lineup.member-5": {
+      "label": "CHIMNEY",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-006 chimney: stout mottled fieldstone stack with cap and roof flashing, open flue mouth.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 5: CHIMNEY"
+    },
+    "lineup.lineup.member-6": {
+      "label": "FENCE",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-007 fence: low painted-wood post-and-rail segment with readable gaps and separate joining posts.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "lm03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 6: FENCE"
+    },
+    "lineup.lineup.member-7": {
+      "label": "GATE",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-008 gate: matching hinged low painted-wood gate leaf, visible latch and swing clearance.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "lm03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 7: GATE"
+    },
+    "lineup.lineup.member-8": {
+      "label": "BRIDGE",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched timber crossing, continuous deck, low rails and clear underside.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "lm03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 8: BRIDGE"
+    },
+    "lineup.lineup.member-9": {
+      "label": "EXTERIOR ACCENT",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular window box and climbing-vine trellis attachment study, no new independent identity claims.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 9: EXTERIOR ACCENT"
+    },
+    "lineup.lineup.member-10": {
+      "label": "SHUTTER",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Establish member silhouette and material.",
+      "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: arched painted plank shutter leaf, separate hinge and frame reveal.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 10: SHUTTER"
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "SHARED SCALE SILHOUETTES",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Compare actual relative module envelopes.",
+      "subject": "Supplied vector silhouettes of the ten members in register order on a shared metre datum, with a 1.7 m resident reference; all unmeasured extents marked provisional in Studio captions. Do not scale each to same height.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "sublabel": "Common metre datum · provisional",
+      "from": "Plan §4, panel 11: SHARED SCALE SILHOUETTES"
+    },
+    "lineup.distance.distance": {
+      "label": "DISTANCE READ",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Compare module legibility at Wander distance and thumbnail scale.",
+      "subject": "Garden context showing roof/shingle, door/window/shutter and chimney as a partial shell, fence/gate and bridge at nearby route, exterior accent mounted on wall. Broad cottage silhouette preserved; no full cottage redesign.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 12: DISTANCE READ"
+    },
+    "lineup.scale.with-resident": {
+      "label": "WITH RESIDENT",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Compare human scale and access.",
+      "subject": "A neutral 1.7 m doll reference beside modular door, fence/gate and bridge entrance; roof and remaining module envelopes in the same shared scale context. No claimed fit measurements.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04"
+      ],
+      "match": [
+        "lineup.lineup.member-3"
+      ],
+      "from": "Plan §4, panel 13: WITH RESIDENT"
+    },
+    "lineup.details.detail-1": {
+      "label": "ROOF & SHINGLE JOIN",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Expose attachment, overlap and repeat.",
+      "subject": "Cutaway close-up of roof sector, overlapping shingles and eave support.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 14: ROOF & SHINGLE JOIN"
+    },
+    "lineup.details.detail-2": {
+      "label": "OPENINGS & HINGES",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Expose opening thickness and pivot components.",
+      "subject": "Close view of arch jamb, door hinge and open window/shutter assembly, real gap and separate glazing.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 15: OPENINGS & HINGES"
+    },
+    "lineup.details.detail-3": {
+      "label": "FENCE & GATE JOIN",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Show repeatable post and gate interface.",
+      "subject": "Close view of fence posts, rail sockets and latch/hinge connection, clear gap under gate.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 16: FENCE & GATE JOIN"
+    },
+    "lineup.details.detail-4": {
+      "label": "BRIDGE & ACCENT JOIN",
+      "required": true,
+      "mode": "generate",
+      "purpose": "Expose support and separately replaceable exterior attachment.",
+      "subject": "Two close-up illustrations: bridge deck-to-rail and abutment, plus removable window box/trellis bracket.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "references": [
+        "lm04",
+        "cf03"
+      ],
+      "match": [
+        "lineup.lineup.member-1"
+      ],
+      "from": "Plan §4, panel 17: BRIDGE & ACCENT JOIN"
+    },
+    "members.members.close-1": {
+      "label": "ROOF + SHINGLE",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan outlines and exploded roof sector with shingle repeat, support/eave seam; provisional dimensions.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 18: ROOF + SHINGLE"
+    },
+    "members.members.close-2": {
+      "label": "DOOR + SHUTTER",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan with clear arched opening, separated leaf and frame, hinge pivot and provisional door/shutter swing arcs; no final hinge side claim.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 19: DOOR + SHUTTER"
+    },
+    "members.members.close-3": {
+      "label": "WINDOW",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan and section of frame, set-back glazing, reveal and connection to opening; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 20: WINDOW"
+    },
+    "members.members.close-4": {
+      "label": "CHIMNEY",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan and exploded cap, stack and flashing; hollow flue and roof attachment; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 21: CHIMNEY"
+    },
+    "members.members.close-5": {
+      "label": "FENCE",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan of repeating post/rail bay, join sockets and gaps; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 22: FENCE"
+    },
+    "members.members.close-6": {
+      "label": "GATE",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied front/side/plan of gate with frame, latch and swept clearance, separate hinge; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 23: GATE"
+    },
+    "members.members.close-7": {
+      "label": "BRIDGE",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied plan/elevation/section of deck, abutments and rail gaps; continuous approach and underside opening; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 24: BRIDGE"
+    },
+    "members.members.close-8": {
+      "label": "EXTERIOR ACCENT",
+      "required": true,
+      "mode": "supplied",
+      "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+      "subject": "Supplied mounting elevation, plan and section of window box and trellis brackets, separate vine support and drainage clearance; provisional.",
+      "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+      "from": "Plan §4, panel 25: EXTERIOR ACCENT"
+    }
+  },
+  "open": [
+    "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+    "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
+    "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
+    "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work."
+  ]
+}

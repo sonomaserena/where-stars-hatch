@@ -1,0 +1,4371 @@
+{
+ "shared": {
+  "commit": "a5f4d02c5be44ac757206ce8629dd11295e09814",
+  "sources": {
+   "AGENTS.md": "413732ee56d01fefd59f213645ff99d90603eb4c7f880d21e63c63e190c8ec8c",
+   "asset-foundry/README.md": "65471146953e53a7a765e9d1cae998913df3991e1c664f94b7b2091048233878",
+   "concept-art/README.md": "6c07d5ac43666d2ccdebd7ecda040695157afadb96c598a8d460f8d66b00eaf4",
+   "concept-art/engine/README.md": "8590c1f691d0f4f634cfbc55ee08876da48a9543d8e2115ca2d588c0efef894b",
+   "concept-art/engine/brief.mjs": "ee13d31185d8c06884be0aa466349ea12d1e93613f3e7e68de3c71509f18ae34",
+   "concept-art/engine/coverage.json": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2",
+   "concept-art/engine/generation-context.json": "c73cb8396ad400beadf8d661005561edea680aebdc9bc38dc27828869b26ab98",
+   "concept-art/manifest.tsv": "479905372a303ae750b2fb45e75c38476730438b075686971833c4a17a28ae0e",
+   "concept-art/studio/holds.json": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63",
+   "concept-art/studio/src/catalog.js": "c7d98238821f4e865e0de7a942505d105cf822db5aaeb1eee23f8ec6f1fa1c28",
+   "concept-art/studio/src/panel-guide.js": "dc4f7a2e4acd00e518fa8ecd4450cc7397900f7e6958b91522526606248985ad",
+   "concept-planner/active-work.json": "d7ffb07a430c4850cf3d8b8040df1b934f5355ecf650a76c98d2e050e8dde988",
+   "design/asset-register.json": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "design/asset-register.md": "39a95d6564a500ab1de224b92fa15d9ba2c1e354c1045c75ba1d50120e4bbd7b",
+   "design/visual-spec.md": "7c817f23a1737c72dada1f0ae6cd1d9a09ca3805c21cb1f069d4d13b98f56de0",
+   "research/hybrid-asset-production-plan.md": "d3d7eaa06b4bf0b09dcc52d78865be790cb45901bca36c3b22457d95ff68b1e4"
+  },
+  "engineGate": "## Mandatory plan persistence and approval gate\n\nFounder direction, December 10, 2026. Applies to every new or materially revised concept sheet in every category, including supplemental sheets, regardless of agent, chat or generation tool. The repository is the durable source of truth for concept plans as well as delivered art.\n\n**Save before presenting.** After completing the brief and detailed sheet plan, and before showing it to the founder as ready for approval, commit the complete plan to remote `main` under `concept-art/engine/plans/CODE-purpose-rNN.md`, using the intended output's code, purpose and revision. Where a structured brief is used, save its corresponding JSON alongside it as `CODE-purpose-rNN.json`. Preserve the full plan, not a summary or a link to a chat. Verify the committed files by reading them back from remote main. Include the plan path and commit (or immutable GitHub link) in the approval presentation. Saving a plan is authorized preparatory work and does not authorize image generation.\n\nEach plan must be self-contained and include:\n\n- Asset code, category, title, revision, intended output filename, previous revision if applicable, and status (`awaiting-approval` initially).\n- Exact canonical text source paths and pinned revisions, approved identity references (direct attachments or pinned repository sources as applicable), actual image inspection/custody status, and any missing references or unresolved constraints. Do not claim to have inspected an unavailable image.\n- The complete intended panel layout, views, framing, scale, silhouette/proportion anchors, palette and material specifications, required states, technical breakdowns, negative-space/articulation requirements or justified non-applicability, and explicitly permitted variations.\n- The full generation instructions or compiled prompt, required reference inputs, production and visual QA criteria, and any explicit generation or transfer restrictions. Record compiler execution or its limitation accurately; do not infer that compilation establishes artistic or runtime acceptance.\n- The approval boundary and exact next action: await founder approval of this revision before generating; record any remaining blockers. A plan awaiting a required reference must identify that blocker and must not be presented as ready for approval or generation.\n\n**Approval and revisions.** Record the founder's explicit approval of the exact saved plan revision in its plan file (status `approved`, date and concise evidence of the founder's decision) before initiating generation. Retain the original plan commit as the immutable approval target. An approval received in a different chat is valid when it unambiguously identifies the saved revision; do not ask for redundant approval. Material changes to a presented plan require a new revision and a new save-before-approval cycle. Preserve earlier revisions, and mark them `superseded` or `rejected` only as supported by actual decisions. Record generation and subsequent artistic review separately; plan approval is not output acceptance, production validation or authorization to spend credits or transfer restricted references.\n\n**Resume after interruption.** At startup or handoff, locate the matching saved plan under `concept-art/engine/plans/`, retrieve its exact revision and approval record, verify the current engine contract and pinned references, and continue from the recorded next action. Check for newer revisions and conflicting active assignments; never silently replace an approved plan with a reconstruction. If approval has already been recorded, proceed within its scope without repeating planning or approval. If the founder asks to approve a plan in a new chat, resolve the intended saved revision from the request and repository before acting. If the repository write or verification fails, disclose the blocker and retain the draft as unverified; do not present it as an approval-ready plan or generate from it until the checkpoint is complete. The gate is mandatory even when the user requests a quick plan or the conversation is nearing its length limit.\n\n## Panel guides\n\nFounder decision D-044, December 11, 2026. A panel guide organizes an approved plan panel by panel, so the Concept Art Studio can prepare the sheet and write every image prompt the same way on every device. It sits beside its plan as `CODE-purpose-rNN.guide.json` (format `wsh-studio-panel-guide`, version 1) and pins the plan by id. [COL-008-overview-r01.guide.json](plans/COL-008-overview-r01.guide.json) is the worked example; `concept-art/studio/src/panel-guide.js` is the checker and the exact shape.\n\n- **New plans include a guide.** Save it with the plan, in the same commit, before presenting the plan for approval. Approving the plan approves its guide.\n- **Plans already approved can gain a guide without a new approval,** as long as the guide only organizes what the approved plan says: captions, purposes, subjects, references and which panels share a picture. Cite the plan passage in each panel's `from`. Anything new, changed or uncertain goes in `open` (with `\"blocking\": true` if it should stop generation) or into a new plan revision. Never change the plan to fit a guide.\n- **Any chat can write one.** In the Studio, Plans → **Copy guide request** gives a chat the rules, the sheet's panels and the plan text; the chat answers with one JSON block, which the founder pastes back. A chat with repository access may commit the guide beside the plan instead. Either way the Studio checks it against the real sheet before using it, and a guide never approves, locks, reviews or places artwork.\n- **What a guide decides and what the Studio decides.** The guide says what each panel is for, what it shows, what it must match and whether it is generated, made as part of a shared picture (`plate`), drawn by the Studio (`drawn`: a ruler or a plain \"none\" panel), supplied or hidden. The Studio supplies the geometry, generator canvas, palette, canonical context and wording, and splits a shared picture only when no panel in it loses sharpness.",
+  "folkcraft": {
+   "title": "Celestial Folkcraft direction",
+   "sources": [
+    "design/visual-spec.md#1-artistic-and-production-identity",
+    "asset-foundry/rendering/visual-development.md"
+   ],
+   "text": "Celestial Folkcraft: handcrafted miniature forms made of felt, knitted and woven textiles, yarn, embroidery, painted wood, ceramic, muted brass, mottled stone and parchment, with layered botanical detail and quiet local celestial light. Soft tactile surfaces, rounded readable silhouettes and a warm parchment ground. The established palette anchors and character face language stay authoritative. Shapes must read at Wander and Little Universe distance and reward a closer look."
+  },
+  "destinations": {
+   "3d": {
+    "title": "Production considerations (Blender, Meshy, PlayCanvas)",
+    "text": "This sheet guides a 3D build in Blender, sometimes started from a Meshy draft, and shipped to PlayCanvas on phones. Make real geometry legible: separate silhouette shapes from surface pattern, show which detail is mesh and which is painted, embroidered or baked relief, and keep glow as a separate local effect. Views must agree so a modeller can rebuild the form without guessing; illustrative detail must not imply expensive geometry."
+   },
+   "2d": {
+    "title": "Production considerations (2D layers and PlayCanvas UI)",
+    "text": "This sheet guides 2D artwork assembled in PlayCanvas. Keep layers separable and flat-lit, live type and controls apart from the illustration, generous clearance for text and touch targets, and states shown side by side at the same scale."
+   },
+   "scene": {
+    "title": "Production considerations (lighting and scene setup in PlayCanvas)",
+    "text": "This sheet guides lighting, sky and effect setup in PlayCanvas on phones. Show matched views of the same scene across phases or states, separate the light and particle layers from the scenery, and keep glow soft and local."
+   },
+   "material": {
+    "title": "Production considerations (materials and textures)",
+    "text": "This sheet guides tileable materials baked to portable PBR maps. Show flat, evenly lit swatches with visible repeat, scale against a known object, and matched views at the same scale; no perspective distortion in swatches."
+   },
+   "reference": {
+    "title": "Production considerations (reference sheet)",
+    "text": "This sheet is a reference for other work. Keep views clean, comparable and labelled."
+   }
+  }
+ },
+ "assignments": [
+  {
+   "id": "COL-012-overview",
+   "disposition": "new-plan",
+   "target": "COL-012-overview-r01",
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/COL-012-overview-r01.md",
+    "brief": "concept-art/engine/plans/COL-012-overview-r01.json",
+    "guide": "concept-art/engine/plans/COL-012-overview-r01.guide.json"
+   },
+   "family": "surface-study@1",
+   "register": {
+    "id": "COL-012-overview",
+    "code": "COL-012",
+    "purpose": "overview",
+    "category": "terrain",
+    "subjects": [
+     "TER-005",
+     "TER-006"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "collectionId": "COL-TER-02"
+   },
+   "subjects": [
+    {
+     "id": "TER-005",
+     "name": "Pond bank",
+     "category": "terrain",
+     "kind": "kit-component",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "TER-006",
+     "name": "Snow edge",
+     "category": "terrain",
+     "kind": "kit-component",
+     "identityStatus": "reserved",
+     "parent": null
+    }
+   ],
+   "collection": {
+    "id": "COL-TER-02",
+    "name": "Bank and snow transitions",
+    "category": "terrain",
+    "members": [
+     "TER-005",
+     "TER-006"
+    ],
+    "planCode": "COL-012"
+   },
+   "coverage": {
+    "category": "Terrain and paths",
+    "referenceIndex": "LM-03, CF-01",
+    "required": "dirt, stone, stepping stones, sand, pond bank and snow",
+    "panels": "Tiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.",
+    "status": "reference indexed; production coverage open"
+   },
+   "destination": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)",
+   "physical": true,
+   "sheet": {
+    "pages": [
+     {
+      "id": "surface",
+      "title": "Repeat, light and maps"
+     },
+     {
+      "id": "transitions",
+      "title": "Transitions at phone scale"
+     }
+    ],
+    "panels": [
+     {
+      "slot": "surface.repeat.flat",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "repeat",
+      "sectionTitle": "REPEAT",
+      "label": "FLAT REPEAT",
+      "sublabel": "tiled top",
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.16:1",
+      "minPixels": {
+       "width": 846,
+       "height": 730
+      }
+     },
+     {
+      "slot": "surface.repeat.curved",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "repeat",
+      "sectionTitle": "REPEAT",
+      "label": "CURVED OR OBLIQUE",
+      "sublabel": "",
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.16:1",
+      "minPixels": {
+       "width": 846,
+       "height": 730
+      }
+     },
+     {
+      "slot": "surface.repeat.edge",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "repeat",
+      "sectionTitle": "REPEAT",
+      "label": "EDGE OR CROSS-SECTION",
+      "sublabel": "",
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.16:1",
+      "minPixels": {
+       "width": 846,
+       "height": 730
+      }
+     },
+     {
+      "slot": "surface.scale.ruler",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "scale",
+      "sectionTitle": "SCALE",
+      "label": "RULER",
+      "sublabel": "proposed",
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.20:1",
+      "minPixels": {
+       "width": 873,
+       "height": 730
+      }
+     },
+     {
+      "slot": "surface.light.raking",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "light",
+      "sectionTitle": "LIGHT",
+      "label": "RAKING LIGHT",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.10:1",
+      "minPixels": {
+       "width": 678,
+       "height": 618
+      }
+     },
+     {
+      "slot": "surface.light.neutral",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "light",
+      "sectionTitle": "LIGHT",
+      "label": "NEUTRAL LIGHT",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.10:1",
+      "minPixels": {
+       "width": 678,
+       "height": 618
+      }
+     },
+     {
+      "slot": "surface.states.state-1",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "states",
+      "sectionTitle": "STATES",
+      "label": "STATE 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.09:1",
+      "minPixels": {
+       "width": 671,
+       "height": 618
+      }
+     },
+     {
+      "slot": "surface.states.state-2",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "states",
+      "sectionTitle": "STATES",
+      "label": "STATE 2",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "landscape 1.09:1",
+      "minPixels": {
+       "width": 671,
+       "height": 618
+      }
+     },
+     {
+      "slot": "surface.states.state-3",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "states",
+      "sectionTitle": "STATES",
+      "label": "STATE 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "landscape 1.09:1",
+      "minPixels": {
+       "width": 671,
+       "height": 618
+      }
+     },
+     {
+      "slot": "surface.maps.base",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "maps",
+      "sectionTitle": "MAP BREAKDOWN",
+      "label": "BASE COLOUR",
+      "sublabel": null,
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.24",
+      "minPixels": {
+       "width": 466,
+       "height": 579
+      }
+     },
+     {
+      "slot": "surface.maps.normal",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "maps",
+      "sectionTitle": "MAP BREAKDOWN",
+      "label": "NORMAL",
+      "sublabel": null,
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.24",
+      "minPixels": {
+       "width": 466,
+       "height": 579
+      }
+     },
+     {
+      "slot": "surface.maps.orm",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "maps",
+      "sectionTitle": "MAP BREAKDOWN",
+      "label": "ORM",
+      "sublabel": null,
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.24",
+      "minPixels": {
+       "width": 466,
+       "height": 579
+      }
+     },
+     {
+      "slot": "surface.maps.emissive",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "maps",
+      "sectionTitle": "MAP BREAKDOWN",
+      "label": "EMISSIVE",
+      "sublabel": null,
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.24",
+      "minPixels": {
+       "width": 466,
+       "height": 579
+      }
+     },
+     {
+      "slot": "surface.maps.tint",
+      "page": "surface",
+      "pageTitle": "Repeat, light and maps",
+      "section": "maps",
+      "sectionTitle": "MAP BREAKDOWN",
+      "label": "TINT MASK",
+      "sublabel": null,
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.24",
+      "minPixels": {
+       "width": 466,
+       "height": 579
+      }
+     },
+     {
+      "slot": "transitions.transitions.transition-1",
+      "page": "transitions",
+      "pageTitle": "Transitions at phone scale",
+      "section": "transitions",
+      "sectionTitle": "TRANSITIONS",
+      "label": "TRANSITION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.91",
+      "minPixels": {
+       "width": 838,
+       "height": 1598
+      }
+     },
+     {
+      "slot": "transitions.transitions.transition-2",
+      "page": "transitions",
+      "pageTitle": "Transitions at phone scale",
+      "section": "transitions",
+      "sectionTitle": "TRANSITIONS",
+      "label": "TRANSITION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.91",
+      "minPixels": {
+       "width": 838,
+       "height": 1598
+      }
+     },
+     {
+      "slot": "transitions.transitions.transition-3",
+      "page": "transitions",
+      "pageTitle": "Transitions at phone scale",
+      "section": "transitions",
+      "sectionTitle": "TRANSITIONS",
+      "label": "TRANSITION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.91",
+      "minPixels": {
+       "width": 838,
+       "height": 1598
+      }
+     },
+     {
+      "slot": "transitions.transitions.transition-4",
+      "page": "transitions",
+      "pageTitle": "Transitions at phone scale",
+      "section": "transitions",
+      "sectionTitle": "TRANSITIONS",
+      "label": "TRANSITION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.91",
+      "minPixels": {
+       "width": 838,
+       "height": 1598
+      }
+     },
+     {
+      "slot": "transitions.phone.phone",
+      "page": "transitions",
+      "pageTitle": "Transitions at phone scale",
+      "section": "phone",
+      "sectionTitle": "AT PHONE SCALE",
+      "label": "PHONE READ",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.84",
+      "minPixels": {
+       "width": 869,
+       "height": 1598
+      }
+     }
+    ],
+    "text": [
+     {
+      "slot": "surface.header.brand",
+      "page": "surface",
+      "value": "WHERE STARS HATCH",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.header.title",
+      "page": "surface",
+      "value": "[Asset ID] — [Asset Name]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "surface.header.kicker",
+      "page": "surface",
+      "value": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · SURFACES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.header.page",
+      "page": "surface",
+      "value": "Repeat, light and maps",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.footer.status",
+      "page": "surface",
+      "value": "[ASSET CODE] · [REVISION] · [STATUS]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "surface.footer.template",
+      "page": "surface",
+      "value": "SURFACE-STUDY R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.footer.page",
+      "page": "surface",
+      "value": "PAGE 1 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.sidebar.surface",
+      "page": "surface",
+      "value": "SURFACE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.sidebar.surface-text",
+      "page": "surface",
+      "value": "[What it is and what it must feel like underfoot or to the touch.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "surface.sidebar.use",
+      "page": "surface",
+      "value": "WHERE IT IS USED",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.sidebar.use-text",
+      "page": "surface",
+      "value": "[Assets and places that share this surface.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "surface.sidebar.scale",
+      "page": "surface",
+      "value": "SCALE & DIRECTION",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.sidebar.scale-text",
+      "page": "surface",
+      "value": "[Ruler, grain direction and repeat size. Proposed until measured.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "surface.sidebar.sources",
+      "page": "surface",
+      "value": "SOURCES & STATUS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.sidebar.sources-text",
+      "page": "surface",
+      "value": "[Plan path and revision. Approved references. Output and technical status.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "surface.repeat.title",
+      "page": "surface",
+      "value": "REPEAT",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.scale.title",
+      "page": "surface",
+      "value": "SCALE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.light.title",
+      "page": "surface",
+      "value": "LIGHT",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.states.title",
+      "page": "surface",
+      "value": "STATES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.states.note",
+      "page": "surface",
+      "value": "Dry · wet · frosted",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.maps.title",
+      "page": "surface",
+      "value": "MAP BREAKDOWN",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.maps.note",
+      "page": "surface",
+      "value": "Proposed · baked in Foundry",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "surface.materials.title",
+      "page": "surface",
+      "value": "VALUES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.header.page",
+      "page": "transitions",
+      "value": "Transitions at phone scale",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.footer.template",
+      "page": "transitions",
+      "value": "SURFACE-STUDY R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.footer.page",
+      "page": "transitions",
+      "value": "PAGE 2 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.transitions.title",
+      "page": "transitions",
+      "value": "TRANSITIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.phone.title",
+      "page": "transitions",
+      "value": "AT PHONE SCALE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.production-notes.title",
+      "page": "transitions",
+      "value": "PRODUCTION NOTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "transitions.production-notes.text",
+      "page": "transitions",
+      "value": "[Tiling, texel density and shader notes. Mark proposed values as proposed.]",
+      "wrap": true,
+      "prompt": true
+     }
+    ],
+    "swatches": [
+     {
+      "slot": "surface.materials.swatch-1",
+      "required": true,
+      "value": null,
+      "defaultName": "SWATCH 1"
+     },
+     {
+      "slot": "surface.materials.swatch-2",
+      "required": true,
+      "value": null,
+      "defaultName": "SWATCH 2"
+     },
+     {
+      "slot": "surface.materials.swatch-3",
+      "required": false,
+      "value": null,
+      "defaultName": "SWATCH 3"
+     },
+     {
+      "slot": "surface.materials.swatch-4",
+      "required": false,
+      "value": null,
+      "defaultName": "SWATCH 4"
+     }
+    ],
+    "layoutControls": {
+     "sections": [
+      {
+       "id": "states",
+       "page": "surface",
+       "title": "STATES"
+      }
+     ],
+     "pages": [
+      {
+       "id": "transitions",
+       "title": "Transitions at phone scale"
+      }
+     ],
+     "counts": [
+      {
+       "id": "states",
+       "page": "surface",
+       "title": "STATES",
+       "min": 1,
+       "max": 4,
+       "default": 3
+      },
+      {
+       "id": "materials",
+       "page": "surface",
+       "title": "VALUES",
+       "min": 2,
+       "max": 6,
+       "default": 4
+      },
+      {
+       "id": "transitions",
+       "page": "transitions",
+       "title": "TRANSITIONS",
+       "min": 1,
+       "max": 6,
+       "default": 4
+      }
+     ],
+     "rows": [
+      {
+       "id": "surface",
+       "page": "surface",
+       "weight": 1.2
+      },
+      {
+       "id": "light",
+       "page": "surface",
+       "weight": 1
+      },
+      {
+       "id": "maps",
+       "page": "surface",
+       "weight": 0.95
+      },
+      {
+       "id": "transitions",
+       "page": "transitions",
+       "weight": 1.2
+      },
+      {
+       "id": "notes",
+       "page": "transitions",
+       "weight": 0.5
+      }
+     ]
+    }
+   },
+   "references": [],
+   "specifications": [],
+   "relatedPlans": [],
+   "productionAssets": [],
+   "approvedPlan": null,
+   "blockers": [],
+   "audit": {
+    "applicability": "required",
+    "referenceStatus": "scope-pending-plan",
+    "generationModes": [
+     "collection-plate",
+     "individual",
+     "hybrid",
+     "complete-sheet-if-legible"
+    ],
+    "resolutions": [
+     "Check custody for COL-012-overview; if coverage is outstanding, save an exact plan and brief against the named template, then obtain batch approval.",
+     "Derive and validate the guide against the approved plan and actual surface-study@1 layout."
+    ]
+   },
+   "priority": {
+    "batch": 5,
+    "order": 24
+   },
+   "guideRules": "Please write a Where Stars Hatch panel guide for plan COL-012-overview-r01 (COL-012 overview, status to be written in this batch).\n\nA panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in \"open\" instead of guessing.\n\nReply with one JSON block and nothing else, in exactly this shape:\n{\n  \"format\": \"wsh-studio-panel-guide\", \"version\": 1, \"plan\": \"COL-012-overview-r01\", \"family\": \"surface-study@1\",\n  \"author\": \"who wrote it and when\",\n  \"layout\": { \"counts\": { \"states\": 3, \"materials\": 4, \"transitions\": 4 }, \"hiddenSections\": [], \"hiddenPages\": [] },\n  \"consistency\": \"what must stay identical across every picture (subjects, order, scale, materials)\",\n  \"references\": [ { \"id\": \"short-id\", \"path\": \"concept-art/…png from the plan\", \"role\": \"what it shows\", \"required\": false } ],\n  \"text\": { \"<text field id>\": \"sheet text taken from the plan\" },\n  \"swatches\": \"plan\",\n  \"groups\": { \"<group id>\": { \"purpose\": \"why these panels share one picture\", \"panels\": [\"<panel id>\", \"<panel id>\"] } },\n  \"panels\": { \"<panel id>\": { \"label\": \"CAPTION\", \"sublabel\": \"second caption line\", \"required\": true, \"mode\": \"generate\",\n      \"purpose\": \"what this panel proves\", \"from\": \"the plan passage it comes from\", \"subject\": \"what the picture shows, in plain words\",\n      \"match\": [\"<panel id made earlier that this must match>\"], \"references\": [\"short-id\"], \"exclude\": \"anything to keep out\", \"order\": 1 } },\n  \"open\": [ \"questions the plan leaves open; use { \\\"text\\\": \\\"…\\\", \\\"blocking\\\": true } if it stops generation\" ]\n}\n\nRules:\n- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.\n- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: \"drawn\": { \"kind\": \"ruler\", \"marks\": [\"0\", \"0.5\", \"1\"], \"unit\": \"W\" } or { \"kind\": \"none\", \"text\": \"None\" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).\n- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.\n- The first picture that sets the look gets \"order\": 1; panels that must match it list it in \"match\". Never match in a circle.\n- No text, labels or numbers in any picture; captions go in label and sublabel.\n- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.\n- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.\n- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).\n\nPicture panels at the default layout (surface-study r1):\n- surface.repeat.flat · landscape 1.16:1 · needs 846 × 730 px · required by the sheet · has a second caption line\n- surface.repeat.curved · landscape 1.16:1 · needs 846 × 730 px · required by the sheet · has a second caption line\n- surface.repeat.edge · landscape 1.16:1 · needs 846 × 730 px · required by the sheet · has a second caption line · diagram\n- surface.scale.ruler · landscape 1.20:1 · needs 873 × 730 px · required by the sheet · has a second caption line · diagram\n- surface.light.raking · landscape 1.10:1 · needs 678 × 618 px · required by the sheet\n- surface.light.neutral · landscape 1.10:1 · needs 678 × 618 px · required by the sheet\n- surface.states.state-1 · landscape 1.09:1 · needs 671 × 618 px · required by the sheet · in optional section states\n- surface.states.state-2 · landscape 1.09:1 · needs 671 × 618 px · in optional section states\n- surface.states.state-3 · landscape 1.09:1 · needs 671 × 618 px · in optional section states\n- surface.maps.base · portrait 1:1.24 · needs 466 × 579 px · required by the sheet · diagram\n- surface.maps.normal · portrait 1:1.24 · needs 466 × 579 px · required by the sheet · diagram\n- surface.maps.orm · portrait 1:1.24 · needs 466 × 579 px · required by the sheet · diagram\n- surface.maps.emissive · portrait 1:1.24 · needs 466 × 579 px · required by the sheet · diagram\n- surface.maps.tint · portrait 1:1.24 · needs 466 × 579 px · required by the sheet · diagram\n- transitions.transitions.transition-1 · portrait 1:1.91 · needs 838 × 1598 px · required by the sheet · on optional page transitions\n- transitions.transitions.transition-2 · portrait 1:1.91 · needs 838 × 1598 px · on optional page transitions\n- transitions.transitions.transition-3 · portrait 1:1.91 · needs 838 × 1598 px · on optional page transitions\n- transitions.transitions.transition-4 · portrait 1:1.91 · needs 838 × 1598 px · on optional page transitions\n- transitions.phone.phone · portrait 1:1.84 · needs 869 × 1598 px · required by the sheet · on optional page transitions\n\nCount controls: states 1–4 (default 3); materials 2–6 (default 4); transitions 1–6 (default 4).\nOptional sections (hide with layout.hiddenSections): states (STATES, page surface).\nOptional pages (hide with layout.hiddenPages): transitions (Transitions at phone scale).\nText fields you may fill: surface.header.brand, surface.header.title, surface.header.kicker, surface.header.page, surface.footer.status, surface.footer.template, surface.footer.page, surface.sidebar.surface, surface.sidebar.surface-text, surface.sidebar.use, surface.sidebar.use-text, surface.sidebar.scale, surface.sidebar.scale-text, surface.sidebar.sources, surface.sidebar.sources-text, surface.repeat.title, surface.scale.title, surface.light.title, surface.states.title, surface.states.note, surface.maps.title, surface.maps.note, surface.materials.title, transitions.header.page, transitions.footer.template, transitions.footer.page, transitions.transitions.title, transitions.phone.title, transitions.production-notes.title, transitions.production-notes.text.\nSwatches: surface.materials.swatch-1, surface.materials.swatch-2, surface.materials.swatch-3, surface.materials.swatch-4 (\"plan\" uses the plan's palette).\n\nRead the plan at concept-art/engine/plans/COL-012-overview-r01.md in the sonomaserena/where-stars-hatch repository."
+  },
+  {
+   "id": "COL-013-overview",
+   "disposition": "new-plan",
+   "target": "COL-013-overview-r01",
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/COL-013-overview-r01.md",
+    "brief": "concept-art/engine/plans/COL-013-overview-r01.json",
+    "guide": "concept-art/engine/plans/COL-013-overview-r01.guide.json"
+   },
+   "family": "collection-lineup@1",
+   "register": {
+    "id": "COL-013-overview",
+    "code": "COL-013",
+    "purpose": "overview",
+    "category": "architecture",
+    "subjects": [
+     "ARC-002",
+     "ARC-003",
+     "ARC-004",
+     "ARC-005",
+     "ARC-006",
+     "ARC-007",
+     "ARC-008",
+     "ARC-009",
+     "ARC-010",
+     "ARC-011"
+    ],
+    "approach": "group",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified",
+    "collectionId": "COL-ARC-01"
+   },
+   "subjects": [
+    {
+     "id": "ARC-002",
+     "name": "Roof module",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-003",
+     "name": "Shingle",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-004",
+     "name": "Door",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-005",
+     "name": "Window",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-006",
+     "name": "Chimney",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-007",
+     "name": "Fence",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-008",
+     "name": "Gate",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-009",
+     "name": "Bridge",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-010",
+     "name": "Exterior accent",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    },
+    {
+     "id": "ARC-011",
+     "name": "Shutter",
+     "category": "architecture",
+     "kind": "type",
+     "identityStatus": "reserved",
+     "parent": null
+    }
+   ],
+   "collection": {
+    "id": "COL-ARC-01",
+    "name": "Building kit",
+    "category": "architecture",
+    "members": [
+     "ARC-002",
+     "ARC-003",
+     "ARC-004",
+     "ARC-005",
+     "ARC-006",
+     "ARC-007",
+     "ARC-008",
+     "ARC-009",
+     "ARC-010",
+     "ARC-011"
+    ],
+    "planCode": "COL-013"
+   },
+   "coverage": {
+    "category": "Cottage, landmarks and modular buildings",
+    "referenceIndex": "LM-01–04, LM-06–08, LM-10, CF-03",
+    "required": "exterior, interior, roof, shingles, doors, windows, chimney, fences, gates, bridge; D-033 railway track, concealed portals and route/encounter (design/midnight-railway.md).",
+    "panels": "Orthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.",
+    "status": "reference indexed; production coverage open"
+   },
+   "destination": "Asset Foundry: 3D construction and validation (mesh record, Negative Space and Articulation Protocol)",
+   "physical": true,
+   "sheet": {
+    "pages": [
+     {
+      "id": "lineup",
+      "title": "Members at one scale"
+     },
+     {
+      "id": "members",
+      "title": "Member close-ups"
+     }
+    ],
+    "panels": [
+     {
+      "slot": "lineup.lineup.member-1",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.lineup.member-2",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.lineup.member-3",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.lineup.member-4",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.lineup.member-5",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.lineup.member-6",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "lineup",
+      "sectionTitle": "LINEUP",
+      "label": "MEMBER 6",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "portrait 1:1.55",
+      "minPixels": {
+       "width": 561,
+       "height": 872
+      }
+     },
+     {
+      "slot": "lineup.silhouettes.silhouettes",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "silhouettes",
+      "sectionTitle": "SILHOUETTES",
+      "label": "SILHOUETTE LINEUP",
+      "sublabel": "value only",
+      "role": "diagram",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 3.03:1",
+      "minPixels": {
+       "width": 1704,
+       "height": 564
+      }
+     },
+     {
+      "slot": "lineup.distance.distance",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "distance",
+      "sectionTitle": "AT GAME DISTANCE",
+      "label": "PHONE READ",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.41:1",
+      "minPixels": {
+       "width": 852,
+       "height": 606
+      }
+     },
+     {
+      "slot": "lineup.scale.with-resident",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "scale",
+      "sectionTitle": "SCALE",
+      "label": "WITH A RESIDENT",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "landscape 1.41:1",
+      "minPixels": {
+       "width": 852,
+       "height": 606
+      }
+     },
+     {
+      "slot": "lineup.details.detail-1",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "details",
+      "sectionTitle": "SHARED DETAILS",
+      "label": "DETAIL 1",
+      "sublabel": null,
+      "role": "detail",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 453,
+       "height": 462
+      }
+     },
+     {
+      "slot": "lineup.details.detail-2",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "details",
+      "sectionTitle": "SHARED DETAILS",
+      "label": "DETAIL 2",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 453,
+       "height": 462
+      }
+     },
+     {
+      "slot": "lineup.details.detail-3",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "details",
+      "sectionTitle": "SHARED DETAILS",
+      "label": "DETAIL 3",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 453,
+       "height": 462
+      }
+     },
+     {
+      "slot": "lineup.details.detail-4",
+      "page": "lineup",
+      "pageTitle": "Members at one scale",
+      "section": "details",
+      "sectionTitle": "SHARED DETAILS",
+      "label": "DETAIL 4",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 453,
+       "height": 462
+      }
+     },
+     {
+      "slot": "members.members.close-1",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 1",
+      "sublabel": null,
+      "role": "detail",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     },
+     {
+      "slot": "members.members.close-2",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 2",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     },
+     {
+      "slot": "members.members.close-3",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 3",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     },
+     {
+      "slot": "members.members.close-4",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 4",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     },
+     {
+      "slot": "members.members.close-5",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 5",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     },
+     {
+      "slot": "members.members.close-6",
+      "page": "members",
+      "pageTitle": "Member close-ups",
+      "section": "members",
+      "sectionTitle": "CLOSE-UPS",
+      "label": "MEMBER 6",
+      "sublabel": null,
+      "role": "detail",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:2.26",
+      "minPixels": {
+       "width": 693,
+       "height": 1568
+      }
+     }
+    ],
+    "text": [
+     {
+      "slot": "lineup.header.brand",
+      "page": "lineup",
+      "value": "WHERE STARS HATCH",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.header.title",
+      "page": "lineup",
+      "value": "[Asset ID] — [Asset Name]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.header.kicker",
+      "page": "lineup",
+      "value": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · COLLECTIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.header.page",
+      "page": "lineup",
+      "value": "Members at one scale",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.footer.status",
+      "page": "lineup",
+      "value": "[ASSET CODE] · [REVISION] · [STATUS]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.footer.template",
+      "page": "lineup",
+      "value": "COLLECTION-LINEUP R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.footer.page",
+      "page": "lineup",
+      "value": "PAGE 1 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.sidebar.collection",
+      "page": "lineup",
+      "value": "COLLECTION",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.sidebar.collection-text",
+      "page": "lineup",
+      "value": "[What the collection is and why its members belong together.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.sidebar.shared",
+      "page": "lineup",
+      "value": "SHARED LANGUAGE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.sidebar.shared-text",
+      "page": "lineup",
+      "value": "[Silhouette, materials and motifs every member keeps.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.sidebar.differences",
+      "page": "lineup",
+      "value": "DIFFERENCES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.sidebar.differences-text",
+      "page": "lineup",
+      "value": "[What tells members apart at game distance.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.sidebar.sources",
+      "page": "lineup",
+      "value": "SOURCES & STATUS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.sidebar.sources-text",
+      "page": "lineup",
+      "value": "[Plan path and revision. Approved references. Output and technical status.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "lineup.lineup.title",
+      "page": "lineup",
+      "value": "LINEUP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.lineup.note",
+      "page": "lineup",
+      "value": "Common scale · one ground line",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.silhouettes.title",
+      "page": "lineup",
+      "value": "SILHOUETTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.distance.title",
+      "page": "lineup",
+      "value": "AT GAME DISTANCE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.scale.title",
+      "page": "lineup",
+      "value": "SCALE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.details.title",
+      "page": "lineup",
+      "value": "SHARED DETAILS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "lineup.materials.title",
+      "page": "lineup",
+      "value": "SHARED PALETTE",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.header.page",
+      "page": "members",
+      "value": "Member close-ups",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.footer.template",
+      "page": "members",
+      "value": "COLLECTION-LINEUP R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.footer.page",
+      "page": "members",
+      "value": "PAGE 2 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.members.title",
+      "page": "members",
+      "value": "CLOSE-UPS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.production-notes.title",
+      "page": "members",
+      "value": "PRODUCTION NOTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "members.production-notes.text",
+      "page": "members",
+      "value": "[Membership, pairing and per-member notes. Each member still needs its own focus sheet where the register requires one.]",
+      "wrap": true,
+      "prompt": true
+     }
+    ],
+    "swatches": [
+     {
+      "slot": "lineup.materials.swatch-1",
+      "required": true,
+      "value": null,
+      "defaultName": "SWATCH 1"
+     },
+     {
+      "slot": "lineup.materials.swatch-2",
+      "required": true,
+      "value": null,
+      "defaultName": "SWATCH 2"
+     },
+     {
+      "slot": "lineup.materials.swatch-3",
+      "required": true,
+      "value": null,
+      "defaultName": "SWATCH 3"
+     },
+     {
+      "slot": "lineup.materials.swatch-4",
+      "required": false,
+      "value": null,
+      "defaultName": "SWATCH 4"
+     },
+     {
+      "slot": "lineup.materials.swatch-5",
+      "required": false,
+      "value": null,
+      "defaultName": "SWATCH 5"
+     },
+     {
+      "slot": "lineup.materials.swatch-6",
+      "required": false,
+      "value": null,
+      "defaultName": "SWATCH 6"
+     }
+    ],
+    "layoutControls": {
+     "sections": [],
+     "pages": [
+      {
+       "id": "members",
+       "title": "Member close-ups"
+      }
+     ],
+     "counts": [
+      {
+       "id": "lineup",
+       "page": "lineup",
+       "title": "LINEUP",
+       "min": 2,
+       "max": 10,
+       "default": 6
+      },
+      {
+       "id": "details",
+       "page": "lineup",
+       "title": "SHARED DETAILS",
+       "min": 1,
+       "max": 4,
+       "default": 4
+      },
+      {
+       "id": "materials",
+       "page": "lineup",
+       "title": "SHARED PALETTE",
+       "min": 3,
+       "max": 8,
+       "default": 6
+      },
+      {
+       "id": "members",
+       "page": "members",
+       "title": "CLOSE-UPS",
+       "min": 1,
+       "max": 8,
+       "default": 6
+      }
+     ],
+     "rows": [
+      {
+       "id": "lineup",
+       "page": "lineup",
+       "weight": 1.35
+      },
+      {
+       "id": "read",
+       "page": "lineup",
+       "weight": 1
+      },
+      {
+       "id": "shared",
+       "page": "lineup",
+       "weight": 0.85
+      },
+      {
+       "id": "members",
+       "page": "members",
+       "weight": 1.2
+      },
+      {
+       "id": "notes",
+       "page": "members",
+       "weight": 0.5
+      }
+     ]
+    }
+   },
+   "references": [],
+   "specifications": [],
+   "relatedPlans": [],
+   "productionAssets": [],
+   "approvedPlan": null,
+   "blockers": [],
+   "audit": {
+    "applicability": "required",
+    "referenceStatus": "scope-pending-plan",
+    "generationModes": [
+     "collection-plate",
+     "individual",
+     "hybrid",
+     "complete-sheet-if-legible"
+    ],
+    "resolutions": [
+     "Check custody for COL-013-overview; if coverage is outstanding, save an exact plan and brief against the named template, then obtain batch approval.",
+     "Derive and validate the guide against the approved plan and actual collection-lineup@1 layout."
+    ]
+   },
+   "priority": {
+    "batch": 7,
+    "order": 27
+   },
+   "guideRules": "Please write a Where Stars Hatch panel guide for plan COL-013-overview-r01 (COL-013 overview, status to be written in this batch).\n\nA panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in \"open\" instead of guessing.\n\nReply with one JSON block and nothing else, in exactly this shape:\n{\n  \"format\": \"wsh-studio-panel-guide\", \"version\": 1, \"plan\": \"COL-013-overview-r01\", \"family\": \"collection-lineup@1\",\n  \"author\": \"who wrote it and when\",\n  \"layout\": { \"counts\": { \"lineup\": 6, \"details\": 4, \"materials\": 6, \"members\": 6 }, \"hiddenPages\": [] },\n  \"consistency\": \"what must stay identical across every picture (subjects, order, scale, materials)\",\n  \"references\": [ { \"id\": \"short-id\", \"path\": \"concept-art/…png from the plan\", \"role\": \"what it shows\", \"required\": false } ],\n  \"text\": { \"<text field id>\": \"sheet text taken from the plan\" },\n  \"swatches\": \"plan\",\n  \"groups\": { \"<group id>\": { \"purpose\": \"why these panels share one picture\", \"panels\": [\"<panel id>\", \"<panel id>\"] } },\n  \"panels\": { \"<panel id>\": { \"label\": \"CAPTION\", \"sublabel\": \"second caption line\", \"required\": true, \"mode\": \"generate\",\n      \"purpose\": \"what this panel proves\", \"from\": \"the plan passage it comes from\", \"subject\": \"what the picture shows, in plain words\",\n      \"match\": [\"<panel id made earlier that this must match>\"], \"references\": [\"short-id\"], \"exclude\": \"anything to keep out\", \"order\": 1 } },\n  \"open\": [ \"questions the plan leaves open; use { \\\"text\\\": \\\"…\\\", \\\"blocking\\\": true } if it stops generation\" ]\n}\n\nRules:\n- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.\n- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: \"drawn\": { \"kind\": \"ruler\", \"marks\": [\"0\", \"0.5\", \"1\"], \"unit\": \"W\" } or { \"kind\": \"none\", \"text\": \"None\" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).\n- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.\n- The first picture that sets the look gets \"order\": 1; panels that must match it list it in \"match\". Never match in a circle.\n- No text, labels or numbers in any picture; captions go in label and sublabel.\n- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.\n- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.\n- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).\n\nPicture panels at the default layout (collection-lineup r1):\n- lineup.lineup.member-1 · portrait 1:1.55 · needs 561 × 872 px · required by the sheet\n- lineup.lineup.member-2 · portrait 1:1.55 · needs 561 × 872 px · required by the sheet\n- lineup.lineup.member-3 · portrait 1:1.55 · needs 561 × 872 px\n- lineup.lineup.member-4 · portrait 1:1.55 · needs 561 × 872 px\n- lineup.lineup.member-5 · portrait 1:1.55 · needs 561 × 872 px\n- lineup.lineup.member-6 · portrait 1:1.55 · needs 561 × 872 px\n- lineup.silhouettes.silhouettes · landscape 3.03:1 · needs 1704 × 564 px · required by the sheet · has a second caption line · diagram\n- lineup.distance.distance · landscape 1.41:1 · needs 852 × 606 px · required by the sheet\n- lineup.scale.with-resident · landscape 1.41:1 · needs 852 × 606 px · required by the sheet\n- lineup.details.detail-1 · square · needs 453 × 462 px · required by the sheet\n- lineup.details.detail-2 · square · needs 453 × 462 px\n- lineup.details.detail-3 · square · needs 453 × 462 px\n- lineup.details.detail-4 · square · needs 453 × 462 px\n- members.members.close-1 · portrait 1:2.26 · needs 693 × 1568 px · required by the sheet · on optional page members\n- members.members.close-2 · portrait 1:2.26 · needs 693 × 1568 px · on optional page members\n- members.members.close-3 · portrait 1:2.26 · needs 693 × 1568 px · on optional page members\n- members.members.close-4 · portrait 1:2.26 · needs 693 × 1568 px · on optional page members\n- members.members.close-5 · portrait 1:2.26 · needs 693 × 1568 px · on optional page members\n- members.members.close-6 · portrait 1:2.26 · needs 693 × 1568 px · on optional page members\n\nCount controls: lineup 2–10 (default 6); details 1–4 (default 4); materials 3–8 (default 6); members 1–8 (default 6).\nOptional pages (hide with layout.hiddenPages): members (Member close-ups).\nText fields you may fill: lineup.header.brand, lineup.header.title, lineup.header.kicker, lineup.header.page, lineup.footer.status, lineup.footer.template, lineup.footer.page, lineup.sidebar.collection, lineup.sidebar.collection-text, lineup.sidebar.shared, lineup.sidebar.shared-text, lineup.sidebar.differences, lineup.sidebar.differences-text, lineup.sidebar.sources, lineup.sidebar.sources-text, lineup.lineup.title, lineup.lineup.note, lineup.silhouettes.title, lineup.distance.title, lineup.scale.title, lineup.details.title, lineup.materials.title, members.header.page, members.footer.template, members.footer.page, members.members.title, members.production-notes.title, members.production-notes.text.\nSwatches: lineup.materials.swatch-1, lineup.materials.swatch-2, lineup.materials.swatch-3, lineup.materials.swatch-4, lineup.materials.swatch-5, lineup.materials.swatch-6 (\"plan\" uses the plan's palette).\n\nRead the plan at concept-art/engine/plans/COL-013-overview-r01.md in the sonomaserena/where-stars-hatch repository."
+  },
+  {
+   "id": "CH-34-expressions",
+   "disposition": "new-plan",
+   "target": "CH-34-expressions-r01",
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-34-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-34-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-34-expressions-r01.guide.json"
+   },
+   "family": "expression-sheet@1",
+   "register": {
+    "id": "CH-34-expressions",
+    "code": "CH-34",
+    "purpose": "expressions",
+    "category": "expression",
+    "subjects": [
+     "CH-34"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified"
+   },
+   "subjects": [
+    {
+     "id": "CH-34",
+     "name": "Fox Budling",
+     "category": "companion",
+     "kind": "stage",
+     "identityStatus": "legacy",
+     "parentId": "CH-04",
+     "displayName": "Emberheart",
+     "referencePaths": [
+      "concept-art/companions/CH-34-fox-budling.png"
+     ],
+     "artisticScope": "acceptance unconfirmed",
+     "parent": {
+      "id": "CH-04",
+      "name": "Fox family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+       "concept-art/companions/CH-04-fox-family.png"
+      ]
+     }
+    }
+   ],
+   "collection": null,
+   "coverage": {
+    "category": "Expressions",
+    "referenceIndex": "CH-08, character identity sheet",
+    "required": "one sheet per family × stage; player and each resident",
+    "panels": "Fixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.",
+    "status": "reference indexed; production coverage open"
+   },
+   "destination": "Character reference for animation and expression work on an existing model",
+   "physical": false,
+   "sheet": {
+    "pages": [
+     {
+      "id": "expressions",
+      "title": "Fixed neutral and semantic grid"
+     },
+     {
+      "id": "strip",
+      "title": "Extreme to neutral"
+     }
+    ],
+    "panels": [
+     {
+      "slot": "expressions.neutral.neutral",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "neutral",
+      "sectionTitle": "NEUTRAL",
+      "label": "NEUTRAL",
+      "sublabel": "fixed reference",
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.14",
+      "minPixels": {
+       "width": 582,
+       "height": 664
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-6",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 6",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.body.body-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.muted",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "MUTE READ",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.reduced",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "REDUCED MOTION",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "strip.strip.step-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     }
+    ],
+    "text": [
+     {
+      "slot": "expressions.header.brand",
+      "page": "expressions",
+      "value": "WHERE STARS HATCH",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.title",
+      "page": "expressions",
+      "value": "[Asset ID] — [Asset Name]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.header.kicker",
+      "page": "expressions",
+      "value": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.page",
+      "page": "expressions",
+      "value": "Fixed neutral and semantic grid",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.status",
+      "page": "expressions",
+      "value": "[ASSET CODE] · [REVISION] · [STATUS]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.footer.template",
+      "page": "expressions",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.page",
+      "page": "expressions",
+      "value": "PAGE 1 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character",
+      "page": "expressions",
+      "value": "CHARACTER",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character-text",
+      "page": "expressions",
+      "value": "[Approved identity and revision this sheet holds fixed.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.reading",
+      "page": "expressions",
+      "value": "READING RULES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.reading-text",
+      "page": "expressions",
+      "value": "[What each expression must say without sound, colour or motion.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.controls",
+      "page": "expressions",
+      "value": "CONTROLS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.controls-text",
+      "page": "expressions",
+      "value": "[Stage 04 controls: fixed neutral, one camera, one light, one scale.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.sources",
+      "page": "expressions",
+      "value": "SOURCES & STATUS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.sources-text",
+      "page": "expressions",
+      "value": "[Plan path and revision. Approved references. Output and technical status.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.neutral.title",
+      "page": "expressions",
+      "value": "NEUTRAL",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.title",
+      "page": "expressions",
+      "value": "EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.note",
+      "page": "expressions",
+      "value": "Labelled by meaning",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.more.title",
+      "page": "expressions",
+      "value": "MORE EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.body.title",
+      "page": "expressions",
+      "value": "BODY THUMBNAILS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.mute.title",
+      "page": "expressions",
+      "value": "QUIET READ",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.header.page",
+      "page": "strip",
+      "value": "Extreme to neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.template",
+      "page": "strip",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.page",
+      "page": "strip",
+      "value": "PAGE 2 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.title",
+      "page": "strip",
+      "value": "STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.note",
+      "page": "strip",
+      "value": "Extreme → neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip-b.title",
+      "page": "strip",
+      "value": "SECOND STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.title",
+      "page": "strip",
+      "value": "PRODUCTION NOTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.text",
+      "page": "strip",
+      "value": "[Timing, blend and rig notes. Mark proposed values as proposed.]",
+      "wrap": true,
+      "prompt": true
+     }
+    ],
+    "swatches": [],
+    "layoutControls": {
+     "sections": [
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS"
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP"
+      }
+     ],
+     "pages": [
+      {
+       "id": "strip",
+       "title": "Extreme to neutral"
+      }
+     ],
+     "counts": [
+      {
+       "id": "expressions",
+       "page": "expressions",
+       "title": "EXPRESSIONS",
+       "min": 3,
+       "max": 6,
+       "default": 5
+      },
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS",
+       "min": 1,
+       "max": 7,
+       "default": 6
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "title": "BODY THUMBNAILS",
+       "min": 2,
+       "max": 6,
+       "default": 4
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "title": "STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      }
+     ],
+     "rows": [
+      {
+       "id": "grid-a",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "grid-b",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "weight": 0.95
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "notes",
+       "page": "strip",
+       "weight": 0.45
+      }
+     ]
+    }
+   },
+   "references": [
+    {
+     "path": "concept-art/companions/CH-34-fox-budling.png",
+     "sha256": "2e75d3eb2bc7718e0be60d8bfb8ae76b20038885f628bfb7281a1bd374310987",
+     "size": "1536×1024",
+     "registered": true,
+     "inspection": "not inspected by the planner; the authoring agent records whether it inspected the image"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8",
+     "size": "1536×1024",
+     "registered": true,
+     "inspection": "not inspected by the planner; the authoring agent records whether it inspected the image"
+    }
+   ],
+   "specifications": [],
+   "relatedPlans": [],
+   "productionAssets": [
+    {
+     "path": "assets/budlings/budling-fox.glb",
+     "sha256": "704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997",
+     "bytes": 482352,
+     "subjects": [
+      "CH-34"
+     ],
+     "match": "name",
+     "records": [
+      {
+       "path": "assets/budlings/README.md",
+       "sha256": "819b9289e93e99ea6de45c55b6c0ac632003eb9ce867e04b607629a1c03b487b"
+      }
+     ],
+     "mentionedIn": [
+      "game/HANDOFF.md",
+      "game/src/core/creatures.js",
+      "research/budlings/fox-budling-pilot.md",
+      "research/budlings/fox-budling-revision.md"
+     ]
+    },
+    {
+     "path": "assets/budlings/fox/budling-fox.blend",
+     "sha256": "655afc98d74a436517843d3b50d69919a4440b55e77f2f1635bd5292d1398c75",
+     "bytes": 4068698,
+     "subjects": [
+      "CH-34"
+     ],
+     "match": "name",
+     "records": [
+      {
+       "path": "assets/budlings/README.md",
+       "sha256": "819b9289e93e99ea6de45c55b6c0ac632003eb9ce867e04b607629a1c03b487b"
+      },
+      {
+       "path": "assets/budlings/fox/budling-fox.json",
+       "sha256": "a0ea8fd1644ac05a8f57d6d169d9633ef86f76ee1ff7d33ab36220dc5977546d"
+      }
+     ],
+     "mentionedIn": [
+      "research/budlings/fox-budling-pilot.md",
+      "research/budlings/fox-budling-revision.md"
+     ]
+    },
+    {
+     "path": "assets/budlings/fox/meshy/01a25a05/model.glb",
+     "sha256": "bebc1ea78233daf53da0c127aa1f964f135cfb3f67bb0645c363f9c991dd0f05",
+     "bytes": 805360,
+     "subjects": [
+      "CH-34"
+     ],
+     "match": "name",
+     "records": [
+      {
+       "path": "assets/budlings/README.md",
+       "sha256": "819b9289e93e99ea6de45c55b6c0ac632003eb9ce867e04b607629a1c03b487b"
+      }
+     ],
+     "mentionedIn": [
+      "research/budlings/bunny-budling.md",
+      "research/budlings/fox-budling-pilot.md",
+      "research/budlings/fox-budling-revision.md"
+     ]
+    }
+   ],
+   "approvedPlan": null,
+   "blockers": [],
+   "audit": {
+    "applicability": "required",
+    "referenceStatus": "scope-pending-plan",
+    "generationModes": [
+     "coordinated-set",
+     "individual",
+     "hybrid"
+    ],
+    "resolutions": [
+     "Use listed subject images as reference inputs. Check whether any already cover the required expressions views.",
+     "Use the existing character identity; lock its face and stage proportions across matched expressions.",
+     "Check custody for CH-34-expressions; if coverage is outstanding, save an exact plan and brief against the named template, then obtain batch approval.",
+     "Derive and validate the guide against the approved plan and actual expression-sheet@1 layout."
+    ]
+   },
+   "priority": {
+    "batch": 8,
+    "order": 88
+   },
+   "guideRules": "Please write a Where Stars Hatch panel guide for plan CH-34-expressions-r01 (CH-34 expressions, status to be written in this batch).\n\nA panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in \"open\" instead of guessing.\n\nReply with one JSON block and nothing else, in exactly this shape:\n{\n  \"format\": \"wsh-studio-panel-guide\", \"version\": 1, \"plan\": \"CH-34-expressions-r01\", \"family\": \"expression-sheet@1\",\n  \"author\": \"who wrote it and when\",\n  \"layout\": { \"counts\": { \"expressions\": 5, \"more\": 6, \"body\": 4, \"strip\": 5, \"strip-b\": 5 }, \"hiddenSections\": [], \"hiddenPages\": [] },\n  \"consistency\": \"what must stay identical across every picture (subjects, order, scale, materials)\",\n  \"references\": [ { \"id\": \"short-id\", \"path\": \"concept-art/…png from the plan\", \"role\": \"what it shows\", \"required\": false } ],\n  \"text\": { \"<text field id>\": \"sheet text taken from the plan\" },\n  \"swatches\": \"plan\",\n  \"groups\": { \"<group id>\": { \"purpose\": \"why these panels share one picture\", \"panels\": [\"<panel id>\", \"<panel id>\"] } },\n  \"panels\": { \"<panel id>\": { \"label\": \"CAPTION\", \"sublabel\": \"second caption line\", \"required\": true, \"mode\": \"generate\",\n      \"purpose\": \"what this panel proves\", \"from\": \"the plan passage it comes from\", \"subject\": \"what the picture shows, in plain words\",\n      \"match\": [\"<panel id made earlier that this must match>\"], \"references\": [\"short-id\"], \"exclude\": \"anything to keep out\", \"order\": 1 } },\n  \"open\": [ \"questions the plan leaves open; use { \\\"text\\\": \\\"…\\\", \\\"blocking\\\": true } if it stops generation\" ]\n}\n\nRules:\n- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.\n- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: \"drawn\": { \"kind\": \"ruler\", \"marks\": [\"0\", \"0.5\", \"1\"], \"unit\": \"W\" } or { \"kind\": \"none\", \"text\": \"None\" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).\n- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.\n- The first picture that sets the look gets \"order\": 1; panels that must match it list it in \"match\". Never match in a circle.\n- No text, labels or numbers in any picture; captions go in label and sublabel.\n- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.\n- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.\n- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).\n\nPicture panels at the default layout (expression-sheet r1):\n- expressions.neutral.neutral · portrait 1:1.14 · needs 582 × 664 px · required by the sheet · has a second caption line\n- expressions.expressions.expression-1 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-2 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-3 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-4 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.expressions.expression-5 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.more.more-1 · portrait 1:1.26 · needs 561 × 706 px · required by the sheet · in optional section more\n- expressions.more.more-2 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-3 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-4 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-5 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-6 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.body.body-1 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-2 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-3 · square · needs 551 × 557 px\n- expressions.body.body-4 · square · needs 551 × 557 px\n- expressions.mute.muted · square · needs 561 × 557 px · required by the sheet\n- expressions.mute.reduced · square · needs 561 × 557 px · required by the sheet\n- strip.strip.step-1 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-2 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-3 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-4 · square · needs 852 × 870 px · on optional page strip\n- strip.strip.step-5 · square · needs 852 × 870 px · on optional page strip\n- strip.strip-b.step-b-1 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-2 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-3 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-4 · square · needs 852 × 870 px · in optional section strip-b\n- strip.strip-b.step-b-5 · square · needs 852 × 870 px · in optional section strip-b\n\nCount controls: expressions 3–6 (default 5); more 1–7 (default 6); body 2–6 (default 4); strip 3–7 (default 5); strip-b 3–7 (default 5).\nOptional sections (hide with layout.hiddenSections): more (MORE EXPRESSIONS, page expressions); strip-b (SECOND STRIP, page strip).\nOptional pages (hide with layout.hiddenPages): strip (Extreme to neutral).\nText fields you may fill: expressions.header.brand, expressions.header.title, expressions.header.kicker, expressions.header.page, expressions.footer.status, expressions.footer.template, expressions.footer.page, expressions.sidebar.character, expressions.sidebar.character-text, expressions.sidebar.reading, expressions.sidebar.reading-text, expressions.sidebar.controls, expressions.sidebar.controls-text, expressions.sidebar.sources, expressions.sidebar.sources-text, expressions.neutral.title, expressions.expressions.title, expressions.expressions.note, expressions.more.title, expressions.body.title, expressions.mute.title, strip.header.page, strip.footer.template, strip.footer.page, strip.strip.title, strip.strip.note, strip.strip-b.title, strip.production-notes.title, strip.production-notes.text.\nSwatches: none (\"plan\" uses the plan's palette).\n\nRead the plan at concept-art/engine/plans/CH-34-expressions-r01.md in the sonomaserena/where-stars-hatch repository."
+  },
+  {
+   "id": "CH-35-expressions",
+   "disposition": "new-plan",
+   "target": "CH-35-expressions-r01",
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-35-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-35-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-35-expressions-r01.guide.json"
+   },
+   "family": "expression-sheet@1",
+   "register": {
+    "id": "CH-35-expressions",
+    "code": "CH-35",
+    "purpose": "expressions",
+    "category": "expression",
+    "subjects": [
+     "CH-35"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified"
+   },
+   "subjects": [
+    {
+     "id": "CH-35",
+     "name": "Fox Bloom",
+     "category": "companion",
+     "kind": "stage",
+     "identityStatus": "legacy",
+     "parentId": "CH-04",
+     "displayName": "The Cinderveil",
+     "referencePaths": [
+      "concept-art/companions/CH-35-fox-bloom.png"
+     ],
+     "artisticScope": "acceptance unconfirmed",
+     "parent": {
+      "id": "CH-04",
+      "name": "Fox family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+       "concept-art/companions/CH-04-fox-family.png"
+      ]
+     }
+    }
+   ],
+   "collection": null,
+   "coverage": {
+    "category": "Expressions",
+    "referenceIndex": "CH-08, character identity sheet",
+    "required": "one sheet per family × stage; player and each resident",
+    "panels": "Fixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.",
+    "status": "reference indexed; production coverage open"
+   },
+   "destination": "Character reference for animation and expression work on an existing model",
+   "physical": false,
+   "sheet": {
+    "pages": [
+     {
+      "id": "expressions",
+      "title": "Fixed neutral and semantic grid"
+     },
+     {
+      "id": "strip",
+      "title": "Extreme to neutral"
+     }
+    ],
+    "panels": [
+     {
+      "slot": "expressions.neutral.neutral",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "neutral",
+      "sectionTitle": "NEUTRAL",
+      "label": "NEUTRAL",
+      "sublabel": "fixed reference",
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.14",
+      "minPixels": {
+       "width": 582,
+       "height": 664
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-6",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 6",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.body.body-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.muted",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "MUTE READ",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.reduced",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "REDUCED MOTION",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "strip.strip.step-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     }
+    ],
+    "text": [
+     {
+      "slot": "expressions.header.brand",
+      "page": "expressions",
+      "value": "WHERE STARS HATCH",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.title",
+      "page": "expressions",
+      "value": "[Asset ID] — [Asset Name]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.header.kicker",
+      "page": "expressions",
+      "value": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.page",
+      "page": "expressions",
+      "value": "Fixed neutral and semantic grid",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.status",
+      "page": "expressions",
+      "value": "[ASSET CODE] · [REVISION] · [STATUS]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.footer.template",
+      "page": "expressions",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.page",
+      "page": "expressions",
+      "value": "PAGE 1 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character",
+      "page": "expressions",
+      "value": "CHARACTER",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character-text",
+      "page": "expressions",
+      "value": "[Approved identity and revision this sheet holds fixed.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.reading",
+      "page": "expressions",
+      "value": "READING RULES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.reading-text",
+      "page": "expressions",
+      "value": "[What each expression must say without sound, colour or motion.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.controls",
+      "page": "expressions",
+      "value": "CONTROLS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.controls-text",
+      "page": "expressions",
+      "value": "[Stage 04 controls: fixed neutral, one camera, one light, one scale.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.sources",
+      "page": "expressions",
+      "value": "SOURCES & STATUS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.sources-text",
+      "page": "expressions",
+      "value": "[Plan path and revision. Approved references. Output and technical status.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.neutral.title",
+      "page": "expressions",
+      "value": "NEUTRAL",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.title",
+      "page": "expressions",
+      "value": "EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.note",
+      "page": "expressions",
+      "value": "Labelled by meaning",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.more.title",
+      "page": "expressions",
+      "value": "MORE EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.body.title",
+      "page": "expressions",
+      "value": "BODY THUMBNAILS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.mute.title",
+      "page": "expressions",
+      "value": "QUIET READ",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.header.page",
+      "page": "strip",
+      "value": "Extreme to neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.template",
+      "page": "strip",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.page",
+      "page": "strip",
+      "value": "PAGE 2 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.title",
+      "page": "strip",
+      "value": "STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.note",
+      "page": "strip",
+      "value": "Extreme → neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip-b.title",
+      "page": "strip",
+      "value": "SECOND STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.title",
+      "page": "strip",
+      "value": "PRODUCTION NOTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.text",
+      "page": "strip",
+      "value": "[Timing, blend and rig notes. Mark proposed values as proposed.]",
+      "wrap": true,
+      "prompt": true
+     }
+    ],
+    "swatches": [],
+    "layoutControls": {
+     "sections": [
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS"
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP"
+      }
+     ],
+     "pages": [
+      {
+       "id": "strip",
+       "title": "Extreme to neutral"
+      }
+     ],
+     "counts": [
+      {
+       "id": "expressions",
+       "page": "expressions",
+       "title": "EXPRESSIONS",
+       "min": 3,
+       "max": 6,
+       "default": 5
+      },
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS",
+       "min": 1,
+       "max": 7,
+       "default": 6
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "title": "BODY THUMBNAILS",
+       "min": 2,
+       "max": 6,
+       "default": 4
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "title": "STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      }
+     ],
+     "rows": [
+      {
+       "id": "grid-a",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "grid-b",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "weight": 0.95
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "notes",
+       "page": "strip",
+       "weight": 0.45
+      }
+     ]
+    }
+   },
+   "references": [
+    {
+     "path": "concept-art/companions/CH-35-fox-bloom.png",
+     "sha256": "39e871f721e12834e0920b17c229031ab3984a1f7584faf47f49b31e0fd54d63",
+     "size": "1536×1024",
+     "registered": true,
+     "inspection": "not inspected by the planner; the authoring agent records whether it inspected the image"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "sha256": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8",
+     "size": "1536×1024",
+     "registered": true,
+     "inspection": "not inspected by the planner; the authoring agent records whether it inspected the image"
+    }
+   ],
+   "specifications": [],
+   "relatedPlans": [],
+   "productionAssets": [],
+   "approvedPlan": null,
+   "blockers": [],
+   "audit": {
+    "applicability": "required",
+    "referenceStatus": "scope-pending-plan",
+    "generationModes": [
+     "coordinated-set",
+     "individual",
+     "hybrid"
+    ],
+    "resolutions": [
+     "Use listed subject images as reference inputs. Check whether any already cover the required expressions views.",
+     "Use the existing character identity; lock its face and stage proportions across matched expressions.",
+     "Check custody for CH-35-expressions; if coverage is outstanding, save an exact plan and brief against the named template, then obtain batch approval.",
+     "Derive and validate the guide against the approved plan and actual expression-sheet@1 layout."
+    ]
+   },
+   "priority": {
+    "batch": 8,
+    "order": 90
+   },
+   "guideRules": "Please write a Where Stars Hatch panel guide for plan CH-35-expressions-r01 (CH-35 expressions, status to be written in this batch).\n\nA panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in \"open\" instead of guessing.\n\nReply with one JSON block and nothing else, in exactly this shape:\n{\n  \"format\": \"wsh-studio-panel-guide\", \"version\": 1, \"plan\": \"CH-35-expressions-r01\", \"family\": \"expression-sheet@1\",\n  \"author\": \"who wrote it and when\",\n  \"layout\": { \"counts\": { \"expressions\": 5, \"more\": 6, \"body\": 4, \"strip\": 5, \"strip-b\": 5 }, \"hiddenSections\": [], \"hiddenPages\": [] },\n  \"consistency\": \"what must stay identical across every picture (subjects, order, scale, materials)\",\n  \"references\": [ { \"id\": \"short-id\", \"path\": \"concept-art/…png from the plan\", \"role\": \"what it shows\", \"required\": false } ],\n  \"text\": { \"<text field id>\": \"sheet text taken from the plan\" },\n  \"swatches\": \"plan\",\n  \"groups\": { \"<group id>\": { \"purpose\": \"why these panels share one picture\", \"panels\": [\"<panel id>\", \"<panel id>\"] } },\n  \"panels\": { \"<panel id>\": { \"label\": \"CAPTION\", \"sublabel\": \"second caption line\", \"required\": true, \"mode\": \"generate\",\n      \"purpose\": \"what this panel proves\", \"from\": \"the plan passage it comes from\", \"subject\": \"what the picture shows, in plain words\",\n      \"match\": [\"<panel id made earlier that this must match>\"], \"references\": [\"short-id\"], \"exclude\": \"anything to keep out\", \"order\": 1 } },\n  \"open\": [ \"questions the plan leaves open; use { \\\"text\\\": \\\"…\\\", \\\"blocking\\\": true } if it stops generation\" ]\n}\n\nRules:\n- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.\n- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: \"drawn\": { \"kind\": \"ruler\", \"marks\": [\"0\", \"0.5\", \"1\"], \"unit\": \"W\" } or { \"kind\": \"none\", \"text\": \"None\" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).\n- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.\n- The first picture that sets the look gets \"order\": 1; panels that must match it list it in \"match\". Never match in a circle.\n- No text, labels or numbers in any picture; captions go in label and sublabel.\n- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.\n- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.\n- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).\n\nPicture panels at the default layout (expression-sheet r1):\n- expressions.neutral.neutral · portrait 1:1.14 · needs 582 × 664 px · required by the sheet · has a second caption line\n- expressions.expressions.expression-1 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-2 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-3 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-4 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.expressions.expression-5 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.more.more-1 · portrait 1:1.26 · needs 561 × 706 px · required by the sheet · in optional section more\n- expressions.more.more-2 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-3 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-4 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-5 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-6 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.body.body-1 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-2 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-3 · square · needs 551 × 557 px\n- expressions.body.body-4 · square · needs 551 × 557 px\n- expressions.mute.muted · square · needs 561 × 557 px · required by the sheet\n- expressions.mute.reduced · square · needs 561 × 557 px · required by the sheet\n- strip.strip.step-1 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-2 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-3 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-4 · square · needs 852 × 870 px · on optional page strip\n- strip.strip.step-5 · square · needs 852 × 870 px · on optional page strip\n- strip.strip-b.step-b-1 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-2 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-3 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-4 · square · needs 852 × 870 px · in optional section strip-b\n- strip.strip-b.step-b-5 · square · needs 852 × 870 px · in optional section strip-b\n\nCount controls: expressions 3–6 (default 5); more 1–7 (default 6); body 2–6 (default 4); strip 3–7 (default 5); strip-b 3–7 (default 5).\nOptional sections (hide with layout.hiddenSections): more (MORE EXPRESSIONS, page expressions); strip-b (SECOND STRIP, page strip).\nOptional pages (hide with layout.hiddenPages): strip (Extreme to neutral).\nText fields you may fill: expressions.header.brand, expressions.header.title, expressions.header.kicker, expressions.header.page, expressions.footer.status, expressions.footer.template, expressions.footer.page, expressions.sidebar.character, expressions.sidebar.character-text, expressions.sidebar.reading, expressions.sidebar.reading-text, expressions.sidebar.controls, expressions.sidebar.controls-text, expressions.sidebar.sources, expressions.sidebar.sources-text, expressions.neutral.title, expressions.expressions.title, expressions.expressions.note, expressions.more.title, expressions.body.title, expressions.mute.title, strip.header.page, strip.footer.template, strip.footer.page, strip.strip.title, strip.strip.note, strip.strip-b.title, strip.production-notes.title, strip.production-notes.text.\nSwatches: none (\"plan\" uses the plan's palette).\n\nRead the plan at concept-art/engine/plans/CH-35-expressions-r01.md in the sonomaserena/where-stars-hatch repository."
+  },
+  {
+   "id": "CH-07-hatchling-expressions",
+   "disposition": "new-plan",
+   "target": "CH-07-hatchling-expressions-r01",
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json"
+   },
+   "family": "expression-sheet@1",
+   "register": {
+    "id": "CH-07-hatchling-expressions",
+    "code": "CH-07",
+    "purpose": "hatchling-expressions",
+    "category": "expression",
+    "subjects": [
+     "CH-07:Hatchling"
+    ],
+    "approach": "focus",
+    "requirement": "required",
+    "revision": 1,
+    "status": "unverified"
+   },
+   "subjects": [
+    {
+     "id": "CH-07:Hatchling",
+     "name": "Axolotl Hatchling",
+     "category": "companion",
+     "kind": "stage",
+     "identityStatus": "reserved",
+     "parentId": "CH-07",
+     "planCode": "CH-07",
+     "purposePrefix": "hatchling-",
+     "referencePaths": [
+      "concept-art/companions/CH-07-axolotl-family.png"
+     ],
+     "parent": {
+      "id": "CH-07",
+      "name": "Axolotl family",
+      "category": "companion",
+      "kind": "lineage",
+      "identityStatus": "legacy",
+      "referencePaths": [
+       "concept-art/companions/CH-07-axolotl-family.png"
+      ]
+     }
+    }
+   ],
+   "collection": null,
+   "coverage": {
+    "category": "Expressions",
+    "referenceIndex": "CH-08, character identity sheet",
+    "required": "one sheet per family × stage; player and each resident",
+    "panels": "Fixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.",
+    "status": "reference indexed; production coverage open"
+   },
+   "destination": "Character reference for animation and expression work on an existing model",
+   "physical": false,
+   "sheet": {
+    "pages": [
+     {
+      "id": "expressions",
+      "title": "Fixed neutral and semantic grid"
+     },
+     {
+      "id": "strip",
+      "title": "Extreme to neutral"
+     }
+    ],
+    "panels": [
+     {
+      "slot": "expressions.neutral.neutral",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "neutral",
+      "sectionTitle": "NEUTRAL",
+      "label": "NEUTRAL",
+      "sublabel": "fixed reference",
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.14",
+      "minPixels": {
+       "width": 582,
+       "height": 664
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.expressions.expression-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "expressions",
+      "sectionTitle": "EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.29",
+      "minPixels": {
+       "width": 549,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 2",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-5",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.more.more-6",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "more",
+      "sectionTitle": "MORE EXPRESSIONS",
+      "label": "EXPRESSION 6",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "portrait 1:1.26",
+      "minPixels": {
+       "width": 561,
+       "height": 706
+      }
+     },
+     {
+      "slot": "expressions.body.body-1",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-2",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-3",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 3",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.body.body-4",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "body",
+      "sectionTitle": "BODY THUMBNAILS",
+      "label": "BODY 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 551,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.muted",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "MUTE READ",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "expressions.mute.reduced",
+      "page": "expressions",
+      "pageTitle": "Fixed neutral and semantic grid",
+      "section": "mute",
+      "sectionTitle": "QUIET READ",
+      "label": "REDUCED MOTION",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": false,
+      "shape": "square",
+      "minPixels": {
+       "width": 561,
+       "height": 557
+      }
+     },
+     {
+      "slot": "strip.strip.step-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip.step-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip",
+      "sectionTitle": "STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-1",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 1",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-2",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 2",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-3",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 3",
+      "sublabel": null,
+      "role": "art",
+      "required": true,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-4",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 4",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     },
+     {
+      "slot": "strip.strip-b.step-b-5",
+      "page": "strip",
+      "pageTitle": "Extreme to neutral",
+      "section": "strip-b",
+      "sectionTitle": "SECOND STRIP",
+      "label": "STEP 5",
+      "sublabel": null,
+      "role": "art",
+      "required": false,
+      "sharedGround": true,
+      "shape": "square",
+      "minPixels": {
+       "width": 852,
+       "height": 870
+      }
+     }
+    ],
+    "text": [
+     {
+      "slot": "expressions.header.brand",
+      "page": "expressions",
+      "value": "WHERE STARS HATCH",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.title",
+      "page": "expressions",
+      "value": "[Asset ID] — [Asset Name]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.header.kicker",
+      "page": "expressions",
+      "value": "PRODUCTION CONCEPT SHEET · CELESTIAL FOLKCRAFT · EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.header.page",
+      "page": "expressions",
+      "value": "Fixed neutral and semantic grid",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.status",
+      "page": "expressions",
+      "value": "[ASSET CODE] · [REVISION] · [STATUS]",
+      "wrap": false,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.footer.template",
+      "page": "expressions",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.footer.page",
+      "page": "expressions",
+      "value": "PAGE 1 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character",
+      "page": "expressions",
+      "value": "CHARACTER",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.character-text",
+      "page": "expressions",
+      "value": "[Approved identity and revision this sheet holds fixed.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.reading",
+      "page": "expressions",
+      "value": "READING RULES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.reading-text",
+      "page": "expressions",
+      "value": "[What each expression must say without sound, colour or motion.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.controls",
+      "page": "expressions",
+      "value": "CONTROLS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.controls-text",
+      "page": "expressions",
+      "value": "[Stage 04 controls: fixed neutral, one camera, one light, one scale.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.sidebar.sources",
+      "page": "expressions",
+      "value": "SOURCES & STATUS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.sidebar.sources-text",
+      "page": "expressions",
+      "value": "[Plan path and revision. Approved references. Output and technical status.]",
+      "wrap": true,
+      "prompt": true
+     },
+     {
+      "slot": "expressions.neutral.title",
+      "page": "expressions",
+      "value": "NEUTRAL",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.title",
+      "page": "expressions",
+      "value": "EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.expressions.note",
+      "page": "expressions",
+      "value": "Labelled by meaning",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.more.title",
+      "page": "expressions",
+      "value": "MORE EXPRESSIONS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.body.title",
+      "page": "expressions",
+      "value": "BODY THUMBNAILS",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "expressions.mute.title",
+      "page": "expressions",
+      "value": "QUIET READ",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.header.page",
+      "page": "strip",
+      "value": "Extreme to neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.template",
+      "page": "strip",
+      "value": "EXPRESSION-SHEET R1",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.footer.page",
+      "page": "strip",
+      "value": "PAGE 2 OF 2",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.title",
+      "page": "strip",
+      "value": "STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip.note",
+      "page": "strip",
+      "value": "Extreme → neutral",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.strip-b.title",
+      "page": "strip",
+      "value": "SECOND STRIP",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.title",
+      "page": "strip",
+      "value": "PRODUCTION NOTES",
+      "wrap": false,
+      "prompt": false
+     },
+     {
+      "slot": "strip.production-notes.text",
+      "page": "strip",
+      "value": "[Timing, blend and rig notes. Mark proposed values as proposed.]",
+      "wrap": true,
+      "prompt": true
+     }
+    ],
+    "swatches": [],
+    "layoutControls": {
+     "sections": [
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS"
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP"
+      }
+     ],
+     "pages": [
+      {
+       "id": "strip",
+       "title": "Extreme to neutral"
+      }
+     ],
+     "counts": [
+      {
+       "id": "expressions",
+       "page": "expressions",
+       "title": "EXPRESSIONS",
+       "min": 3,
+       "max": 6,
+       "default": 5
+      },
+      {
+       "id": "more",
+       "page": "expressions",
+       "title": "MORE EXPRESSIONS",
+       "min": 1,
+       "max": 7,
+       "default": 6
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "title": "BODY THUMBNAILS",
+       "min": 2,
+       "max": 6,
+       "default": 4
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "title": "STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "title": "SECOND STRIP",
+       "min": 3,
+       "max": 7,
+       "default": 5
+      }
+     ],
+     "rows": [
+      {
+       "id": "grid-a",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "grid-b",
+       "page": "expressions",
+       "weight": 1.15
+      },
+      {
+       "id": "body",
+       "page": "expressions",
+       "weight": 0.95
+      },
+      {
+       "id": "strip",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "strip-b",
+       "page": "strip",
+       "weight": 1.2
+      },
+      {
+       "id": "notes",
+       "page": "strip",
+       "weight": 0.45
+      }
+     ]
+    }
+   },
+   "references": [
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "sha256": "6a591540d216c019f410f73bac31cb72a812b73df0a140d9c183648101d31dbd",
+     "size": "1536×1024",
+     "registered": true,
+     "inspection": "not inspected by the planner; the authoring agent records whether it inspected the image"
+    }
+   ],
+   "specifications": [],
+   "relatedPlans": [],
+   "productionAssets": [
+    {
+     "path": "assets/hatchlings/hatchling-axolotl.glb",
+     "sha256": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662",
+     "bytes": 907536,
+     "subjects": [
+      "CH-07:Hatchling"
+     ],
+     "match": "name",
+     "records": [
+      {
+       "path": "assets/hatchlings/README.md",
+       "sha256": "b3074b1b2013c5d65913925ba74bb11ea7bfd6fb62f42dba66c18013eb54180f"
+      }
+     ],
+     "mentionedIn": [
+      "design/playable-slice-decisions.md",
+      "game/src/core/creatures.js"
+     ]
+    }
+   ],
+   "approvedPlan": null,
+   "blockers": [],
+   "audit": {
+    "applicability": "required",
+    "referenceStatus": "scope-pending-plan",
+    "generationModes": [
+     "coordinated-set",
+     "individual",
+     "hybrid"
+    ],
+    "resolutions": [
+     "Use listed subject images as reference inputs. Check whether any already cover the required hatchling-expressions views.",
+     "Use the existing character identity; lock its face and stage proportions across matched expressions.",
+     "Check custody for CH-07-hatchling-expressions; if coverage is outstanding, save an exact plan and brief against the named template, then obtain batch approval.",
+     "Derive and validate the guide against the approved plan and actual expression-sheet@1 layout."
+    ]
+   },
+   "priority": {
+    "batch": 8,
+    "order": 107
+   },
+   "guideRules": "Please write a Where Stars Hatch panel guide for plan CH-07-hatchling-expressions-r01 (CH-07 hatchling-expressions, status to be written in this batch).\n\nA panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in \"open\" instead of guessing.\n\nReply with one JSON block and nothing else, in exactly this shape:\n{\n  \"format\": \"wsh-studio-panel-guide\", \"version\": 1, \"plan\": \"CH-07-hatchling-expressions-r01\", \"family\": \"expression-sheet@1\",\n  \"author\": \"who wrote it and when\",\n  \"layout\": { \"counts\": { \"expressions\": 5, \"more\": 6, \"body\": 4, \"strip\": 5, \"strip-b\": 5 }, \"hiddenSections\": [], \"hiddenPages\": [] },\n  \"consistency\": \"what must stay identical across every picture (subjects, order, scale, materials)\",\n  \"references\": [ { \"id\": \"short-id\", \"path\": \"concept-art/…png from the plan\", \"role\": \"what it shows\", \"required\": false } ],\n  \"text\": { \"<text field id>\": \"sheet text taken from the plan\" },\n  \"swatches\": \"plan\",\n  \"groups\": { \"<group id>\": { \"purpose\": \"why these panels share one picture\", \"panels\": [\"<panel id>\", \"<panel id>\"] } },\n  \"panels\": { \"<panel id>\": { \"label\": \"CAPTION\", \"sublabel\": \"second caption line\", \"required\": true, \"mode\": \"generate\",\n      \"purpose\": \"what this panel proves\", \"from\": \"the plan passage it comes from\", \"subject\": \"what the picture shows, in plain words\",\n      \"match\": [\"<panel id made earlier that this must match>\"], \"references\": [\"short-id\"], \"exclude\": \"anything to keep out\", \"order\": 1 } },\n  \"open\": [ \"questions the plan leaves open; use { \\\"text\\\": \\\"…\\\", \\\"blocking\\\": true } if it stops generation\" ]\n}\n\nRules:\n- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.\n- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: \"drawn\": { \"kind\": \"ruler\", \"marks\": [\"0\", \"0.5\", \"1\"], \"unit\": \"W\" } or { \"kind\": \"none\", \"text\": \"None\" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).\n- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.\n- The first picture that sets the look gets \"order\": 1; panels that must match it list it in \"match\". Never match in a circle.\n- No text, labels or numbers in any picture; captions go in label and sublabel.\n- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.\n- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.\n- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).\n\nPicture panels at the default layout (expression-sheet r1):\n- expressions.neutral.neutral · portrait 1:1.14 · needs 582 × 664 px · required by the sheet · has a second caption line\n- expressions.expressions.expression-1 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-2 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-3 · portrait 1:1.29 · needs 549 × 706 px · required by the sheet\n- expressions.expressions.expression-4 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.expressions.expression-5 · portrait 1:1.29 · needs 549 × 706 px\n- expressions.more.more-1 · portrait 1:1.26 · needs 561 × 706 px · required by the sheet · in optional section more\n- expressions.more.more-2 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-3 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-4 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-5 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.more.more-6 · portrait 1:1.26 · needs 561 × 706 px · in optional section more\n- expressions.body.body-1 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-2 · square · needs 551 × 557 px · required by the sheet\n- expressions.body.body-3 · square · needs 551 × 557 px\n- expressions.body.body-4 · square · needs 551 × 557 px\n- expressions.mute.muted · square · needs 561 × 557 px · required by the sheet\n- expressions.mute.reduced · square · needs 561 × 557 px · required by the sheet\n- strip.strip.step-1 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-2 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-3 · square · needs 852 × 870 px · required by the sheet · on optional page strip\n- strip.strip.step-4 · square · needs 852 × 870 px · on optional page strip\n- strip.strip.step-5 · square · needs 852 × 870 px · on optional page strip\n- strip.strip-b.step-b-1 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-2 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-3 · square · needs 852 × 870 px · required by the sheet · in optional section strip-b\n- strip.strip-b.step-b-4 · square · needs 852 × 870 px · in optional section strip-b\n- strip.strip-b.step-b-5 · square · needs 852 × 870 px · in optional section strip-b\n\nCount controls: expressions 3–6 (default 5); more 1–7 (default 6); body 2–6 (default 4); strip 3–7 (default 5); strip-b 3–7 (default 5).\nOptional sections (hide with layout.hiddenSections): more (MORE EXPRESSIONS, page expressions); strip-b (SECOND STRIP, page strip).\nOptional pages (hide with layout.hiddenPages): strip (Extreme to neutral).\nText fields you may fill: expressions.header.brand, expressions.header.title, expressions.header.kicker, expressions.header.page, expressions.footer.status, expressions.footer.template, expressions.footer.page, expressions.sidebar.character, expressions.sidebar.character-text, expressions.sidebar.reading, expressions.sidebar.reading-text, expressions.sidebar.controls, expressions.sidebar.controls-text, expressions.sidebar.sources, expressions.sidebar.sources-text, expressions.neutral.title, expressions.expressions.title, expressions.expressions.note, expressions.more.title, expressions.body.title, expressions.mute.title, strip.header.page, strip.footer.template, strip.footer.page, strip.strip.title, strip.strip.note, strip.strip-b.title, strip.production-notes.title, strip.production-notes.text.\nSwatches: none (\"plan\" uses the plan's palette).\n\nRead the plan at concept-art/engine/plans/CH-07-hatchling-expressions-r01.md in the sonomaserena/where-stars-hatch repository."
+  }
+ ]
+}

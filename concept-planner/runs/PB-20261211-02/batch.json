@@ -1,0 +1,395 @@
+{
+ "format": "wsh-concept-planner-batch",
+ "version": 1,
+ "id": "PB-20261211-02",
+ "created": "2026-12-11T18:18:24.498Z",
+ "actor": "ChatGPT, 2026-12-11",
+ "purpose": "Adopted from Studio request SR-20261211-a3922022.",
+ "predecessor": null,
+ "source": {
+  "commit": "a5f4d02c5be44ac757206ce8629dd11295e09814",
+  "register": {
+   "path": "design/asset-register.json",
+   "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "version": 6
+  },
+  "shared": {
+   "AGENTS.md": "413732ee56d01fefd59f213645ff99d90603eb4c7f880d21e63c63e190c8ec8c",
+   "concept-art/engine/README.md": "8590c1f691d0f4f634cfbc55ee08876da48a9543d8e2115ca2d588c0efef894b",
+   "concept-art/engine/brief.mjs": "ee13d31185d8c06884be0aa466349ea12d1e93613f3e7e68de3c71509f18ae34",
+   "concept-art/engine/coverage.json": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2",
+   "concept-art/engine/generation-context.json": "c73cb8396ad400beadf8d661005561edea680aebdc9bc38dc27828869b26ab98",
+   "concept-art/studio/holds.json": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63",
+   "concept-art/studio/src/catalog.js": "c7d98238821f4e865e0de7a942505d105cf822db5aaeb1eee23f8ec6f1fa1c28",
+   "concept-art/studio/src/panel-guide.js": "dc4f7a2e4acd00e518fa8ecd4450cc7397900f7e6958b91522526606248985ad",
+   "concept-planner/active-work.json": "d7ffb07a430c4850cf3d8b8040df1b934f5355ecf650a76c98d2e050e8dde988",
+   "design/asset-register.json": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "design/visual-spec.md": "7c817f23a1737c72dada1f0ae6cd1d9a09ca3805c21cb1f069d4d13b98f56de0"
+  },
+  "authoredAt": "ffc0f30b89a64cf6209637960160de4097ebee5f",
+  "request": "SR-20261211-a3922022"
+ },
+ "assignments": [
+  {
+   "id": "COL-012-overview",
+   "code": "COL-012",
+   "category": "terrain",
+   "family": "surface-study@1",
+   "disposition": "new-plan",
+   "target": "COL-012-overview-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/COL-012-overview-r01.md",
+    "brief": "concept-art/engine/plans/COL-012-overview-r01.json",
+    "guide": "concept-art/engine/plans/COL-012-overview-r01.guide.json"
+   },
+   "priority": {
+    "batch": 5,
+    "order": 24
+   },
+   "inputs": {
+    "register:assignment/COL-012-overview": "76f672d5642fedd89b6e573094e2663f169db76c5115a1029bf374cb0740ce61",
+    "register:subjects/COL-012-overview": "52f7716c3350d1f5ec63261f348f561b47f52628d3737c31ae8f490b6f4786df",
+    "register:collection/COL-TER-02": "8628b05631cbb419e2b92a2aaf75471f338868cb73c8beb21e562ae449ef4550",
+    "coverage:terrain": "78bbeca6f5d70d0f529b5287223639d427c6d1b27f69468413ed8f82a380a0db",
+    "plans:COL-012-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/surface-study.layout.json": "d3b913400b03f97ceacb6cd89c39907e8a2f6a7429cba8850d3a5adf9219e7eb"
+   },
+   "state": "validated",
+   "artifacts": {
+    "plan": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+    "brief": "e0e4c2e5099fe617aeb9f288f7347ca83a26b3e9631381b6b1ed690719099d4a",
+    "guide": "9369c6e08a5aa2d8df09995b3aa4aa146dc9baa680553af067eb6c46731a7678"
+   },
+   "validation": {
+    "at": "2026-12-11T18:18:27.164Z",
+    "errors": [],
+    "warnings": [],
+    "studioLibrary": {
+     "status": "awaiting-approval",
+     "assignment": "COL-012-overview",
+     "guideErrors": [],
+     "briefError": null
+    }
+   },
+   "blockers": [],
+   "open": [
+    {
+     "text": "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+     "blocking": false
+    },
+    {
+     "text": "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
+     "blocking": false
+    },
+    {
+     "text": "Location-specific bank and snow placement not specified; depict kit components only.",
+     "blocking": false
+    }
+   ],
+   "next": "Commit the deliverables together, push to main and validate with --remote.",
+   "history": [
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "drafted",
+     "note": "Imported from results by ChatGPT, 2026-12-11; run validate."
+    },
+    {
+     "at": "2026-12-11T18:18:27.164Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    }
+   ],
+   "authorNotes": "Two reserved identities; design proposals only. Reference artwork indexed but not inspected. Technical diagrams supplied later. No actual Studio validation run.",
+   "proposals": "- Soft grass/earth bank lip with a few fieldstones; shallow water independent.\n- Tapered off-white felt-like snow edge with no raised barrier.\n- Five concept swatches, reusing COL-011 earth/moss/stone anchors; water and snow colors proposed.\n- Both pages, five supplied/drawn map/ruler treatments and individual illustrative panels."
+  },
+  {
+   "id": "COL-013-overview",
+   "code": "COL-013",
+   "category": "architecture",
+   "family": "collection-lineup@1",
+   "disposition": "new-plan",
+   "target": "COL-013-overview-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/COL-013-overview-r01.md",
+    "brief": "concept-art/engine/plans/COL-013-overview-r01.json",
+    "guide": "concept-art/engine/plans/COL-013-overview-r01.guide.json"
+   },
+   "priority": {
+    "batch": 7,
+    "order": 27
+   },
+   "inputs": {
+    "register:assignment/COL-013-overview": "ecd99918e70279bc0f98ce0af3d2984d41827250a413563e219f87feb528bd7b",
+    "register:subjects/COL-013-overview": "966ba3fc573c356a203ff6914951a2f162774c17da81c4dadfa8708965fd06ef",
+    "register:collection/COL-ARC-01": "1ec63ee4d500a49ca9407386c4c48cbc9321dd3fd73f06f1759f4fbb948db640",
+    "coverage:architecture": "2ddd2174729f8d7c21e834d63a529ed29d79549be7a00227c06f6aa5589f9452",
+    "plans:COL-013-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/collection-lineup.layout.json": "6826b6a5d160e394c9cd711722b5301e10786ab16243256daa65acf4c8c34750"
+   },
+   "state": "validated",
+   "artifacts": {
+    "plan": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+    "brief": "5b54f3b44408f48581b146b3ca6f8d9a607c5fdd504f7f1b7fa58cdfa2bd0a66",
+    "guide": "a1bbff99768d3efff39b3827ed2a1b93478a1f7c20ca0327fa9f16df0dc442ec"
+   },
+   "validation": {
+    "at": "2026-12-11T18:18:27.164Z",
+    "errors": [],
+    "warnings": [],
+    "studioLibrary": {
+     "status": "awaiting-approval",
+     "assignment": "COL-013-overview",
+     "guideErrors": [],
+     "briefError": null
+    }
+   },
+   "blockers": [],
+   "open": [
+    {
+     "text": "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+     "blocking": false
+    },
+    {
+     "text": "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
+     "blocking": false
+    },
+    {
+     "text": "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
+     "blocking": false
+    },
+    {
+     "text": "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work.",
+     "blocking": false
+    }
+   ],
+   "next": "Commit the deliverables together, push to main and validate with --remote.",
+   "history": [
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "drafted",
+     "note": "Imported from results by ChatGPT, 2026-12-11; run validate."
+    },
+    {
+     "at": "2026-12-11T18:18:27.164Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    }
+   ],
+   "authorNotes": "Reserved identities with proposed garden modules. Existing approved ARC-001 constraints respected in text. Actual visual comparison and technical diagram work remain outstanding; no live checker run.",
+   "proposals": "- Ten individual three-quarter panels, four join details, shared scale silhouette and eight grouped supplied construction diagrams.\n- Use approved ARC-001 shell direction for roof, shingle, door, window, chimney and shutter; no revised geometry or final size.\n- Low post-and-rail fence, compatible gate, short arched timber bridge and detachable exterior accent study as proposed forms.\n- Reuse six ARC-001 concept swatches; painted garden accents remain provisional."
+  },
+  {
+   "id": "CH-34-expressions",
+   "code": "CH-34",
+   "category": "expression",
+   "family": "expression-sheet@1",
+   "disposition": "new-plan",
+   "target": "CH-34-expressions-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-34-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-34-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-34-expressions-r01.guide.json"
+   },
+   "priority": {
+    "batch": 8,
+    "order": 88
+   },
+   "inputs": {
+    "register:assignment/CH-34-expressions": "82fa71f6f996814da88694fd6b7bfc9fb029eaa14b206875454a6aca2758912e",
+    "register:subjects/CH-34-expressions": "f718468799a48927434b8328af1bfb70a24ca20a48dac710f7b72985af3109a8",
+    "coverage:expression": "0df885fc9a3378880f8c7ccffbddb170a858da0b85048332157901a60b55c62f",
+    "plans:CH-34-expressions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/expression-sheet.layout.json": "fbe17d88d130cb5d48bbc94014303595018a0b3bfec53b69b8e912e0da07b7e0",
+    "concept-art/companions/CH-04-fox-family.png": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8",
+    "concept-art/companions/CH-34-fox-budling.png": "2e75d3eb2bc7718e0be60d8bfb8ae76b20038885f628bfb7281a1bd374310987",
+    "assets/budlings/README.md": "819b9289e93e99ea6de45c55b6c0ac632003eb9ce867e04b607629a1c03b487b",
+    "assets/budlings/budling-fox.glb": "704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997",
+    "assets/budlings/fox/budling-fox.blend": "655afc98d74a436517843d3b50d69919a4440b55e77f2f1635bd5292d1398c75",
+    "assets/budlings/fox/budling-fox.json": "a0ea8fd1644ac05a8f57d6d169d9633ef86f76ee1ff7d33ab36220dc5977546d",
+    "assets/budlings/fox/meshy/01a25a05/model.glb": "bebc1ea78233daf53da0c127aa1f964f135cfb3f67bb0645c363f9c991dd0f05"
+   },
+   "state": "blocked",
+   "artifacts": {},
+   "validation": null,
+   "blockers": [
+    {
+     "code": "author",
+     "text": "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-34-fox-budling.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+     "source": "results from ChatGPT, 2026-12-11"
+    },
+    {
+     "code": "author",
+     "text": "Read production records for assets/budlings/budling-fox.glb, assets/budlings/fox/budling-fox.blend and assets/budlings/fox/meshy/01a25a05/model.glb; reconcile the current game model and stage anatomy before authoring.",
+     "source": "results from ChatGPT, 2026-12-11"
+    }
+   ],
+   "open": [],
+   "next": "Author CH-34-expressions-r01: plan, structured brief and guide.",
+   "history": [
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "blocked",
+     "note": "Author reported: Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-34-fox-budling.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone. Read production records for assets/budlings/budling-fox.glb, assets/budlings/fox/budling-fox.blend and assets/budlings/fox/meshy/01a25a05/model.glb; reconcile the current game model and stage anatomy before authoring."
+    }
+   ]
+  },
+  {
+   "id": "CH-35-expressions",
+   "code": "CH-35",
+   "category": "expression",
+   "family": "expression-sheet@1",
+   "disposition": "new-plan",
+   "target": "CH-35-expressions-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-35-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-35-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-35-expressions-r01.guide.json"
+   },
+   "priority": {
+    "batch": 8,
+    "order": 90
+   },
+   "inputs": {
+    "register:assignment/CH-35-expressions": "dd8990cb2380e1daff7de0ea0879c1fa5c6d484f40c346a9e8232ccb6823ae3e",
+    "register:subjects/CH-35-expressions": "4a41c036ae2dcebaae6f4d17f2d15cc34ec0761779bf7401e7dd56e280e1e6e8",
+    "coverage:expression": "0df885fc9a3378880f8c7ccffbddb170a858da0b85048332157901a60b55c62f",
+    "plans:CH-35-expressions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/expression-sheet.layout.json": "fbe17d88d130cb5d48bbc94014303595018a0b3bfec53b69b8e912e0da07b7e0",
+    "concept-art/companions/CH-04-fox-family.png": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8",
+    "concept-art/companions/CH-35-fox-bloom.png": "39e871f721e12834e0920b17c229031ab3984a1f7584faf47f49b31e0fd54d63"
+   },
+   "state": "blocked",
+   "artifacts": {},
+   "validation": null,
+   "blockers": [
+    {
+     "code": "author",
+     "text": "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-35-fox-bloom.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+     "source": "results from ChatGPT, 2026-12-11"
+    },
+    {
+     "code": "author",
+     "text": "Verify Bloom identity custody and existing expression coverage; no productionAssets entry in request, so do not infer whether a model exists.",
+     "source": "results from ChatGPT, 2026-12-11"
+    }
+   ],
+   "open": [],
+   "next": "Author CH-35-expressions-r01: plan, structured brief and guide.",
+   "history": [
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "blocked",
+     "note": "Author reported: Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-35-fox-bloom.png, concept-art/companions/CH-04-fox-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone. Verify Bloom identity custody and existing expression coverage; no productionAssets entry in request, so do not infer whether a model exists."
+    }
+   ]
+  },
+  {
+   "id": "CH-07-hatchling-expressions",
+   "code": "CH-07",
+   "category": "expression",
+   "family": "expression-sheet@1",
+   "disposition": "new-plan",
+   "target": "CH-07-hatchling-expressions-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json"
+   },
+   "priority": {
+    "batch": 8,
+    "order": 107
+   },
+   "inputs": {
+    "register:assignment/CH-07-hatchling-expressions": "eefed9d983d3133a9c190af5799e5bea82e0c705f0ba7952f0f059c2609233a5",
+    "register:subjects/CH-07-hatchling-expressions": "de3cdbe9c0b47367594b7e11b5e94165efc2007b385bd2156cc26ff2c21c5a3d",
+    "coverage:expression": "0df885fc9a3378880f8c7ccffbddb170a858da0b85048332157901a60b55c62f",
+    "plans:CH-07-hatchling-expressions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/expression-sheet.layout.json": "fbe17d88d130cb5d48bbc94014303595018a0b3bfec53b69b8e912e0da07b7e0",
+    "concept-art/companions/CH-07-axolotl-family.png": "6a591540d216c019f410f73bac31cb72a812b73df0a140d9c183648101d31dbd",
+    "assets/hatchlings/README.md": "b3074b1b2013c5d65913925ba74bb11ea7bfd6fb62f42dba66c18013eb54180f",
+    "assets/hatchlings/hatchling-axolotl.glb": "806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662"
+   },
+   "state": "blocked",
+   "artifacts": {},
+   "validation": null,
+   "blockers": [
+    {
+     "code": "author",
+     "text": "Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-07-axolotl-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone.",
+     "source": "results from ChatGPT, 2026-12-11"
+    },
+    {
+     "code": "author",
+     "text": "Read assets/hatchlings/README.md, game/src/core/creatures.js and design/playable-slice-decisions.md; reconcile assets/hatchlings/hatchling-axolotl.glb with the exact hatchling identity before authoring.",
+     "source": "results from ChatGPT, 2026-12-11"
+    }
+   ],
+   "open": [],
+   "next": "Author CH-07-hatchling-expressions-r01: plan, structured brief and guide.",
+   "history": [
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T18:18:24.498Z",
+     "state": "blocked",
+     "note": "Author reported: Required visual identity/semantic reference could not be inspected: concept-art/companions/CH-07-axolotl-family.png, concept-art/companions/CH-08-hatchling-expressions.png. Targeted GitHub image retrieval failed; attach these reference images or have an authorized repository agent inspect them. Existing coverage cannot be established from filenames alone. Read assets/hatchlings/README.md, game/src/core/creatures.js and design/playable-slice-decisions.md; reconcile assets/hatchlings/hatchling-axolotl.glb with the exact hatchling identity before authoring."
+    }
+   ]
+  }
+ ],
+ "reviewNotes": [],
+ "metrics": {}
+}

@@ -5552,6 +5552,1012 @@
    }
   },
   {
+   "id": "COL-012-overview-r01",
+   "code": "COL-012",
+   "revision": 1,
+   "category": "terrain",
+   "title": "Bank and snow transitions",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/COL-012-overview-r01.md",
+   "json": "concept-art/engine/plans/COL-012-overview-r01.json",
+   "references": [
+    {
+     "path": "design/asset-register.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "design/asset-register.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/manifest.tsv",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "AGENTS.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/plans/COL-011-overview-r01.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/studio/templates/surface-study.layout.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/scenes/CF-01-orchard-approach.png",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    }
+   ],
+   "brief": "COL-012-r01 · Bank and snow transitions\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/COL-011-overview-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/surface-study.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-01-orchard-approach.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nTiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.\nidentity: TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones, gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer that tapers into visible grass/earth with a gently scalloped edge. Both connect seamlessly to existing garden terrain, not new landmarks.\nmaterials: Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #D29E88 (proposed concept), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)\nscale: Relative tile width W for both examples; identical framing in comparisons. Align edge lengths and height datums for repeat. No final width, depth, slope or collision measurement until world blockout.\nstates: Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay, wetness alters roughness; avoid opaque sparkle.\nclearances: Negative space: preserve open water and grass-to-water slope; separate stone/soil/grass edges, water mesh, removable snow and wet/frost layers. No moving rigid parts; water animation may be independent, no emissive terrain. Verify walkable approach, nonwalkable water boundary, tiling seams, no floating layers, snow/route collision and globe curvature later.\nvariation: Vary irregular edge pattern, small stones and snow coverage within same relative width and material identity; do not add new assets, change pond boundaries or create hazardous walkable routes.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "COL-012-overview",
+   "sha256": {
+    "json": "e0e4c2e5099fe617aeb9f288f7347ca83a26b3e9631381b6b1ed690719099d4a",
+    "markdown": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694"
+   },
+   "spec": {
+    "identity": "TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones, gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer that tapers into visible grass/earth with a gently scalloped edge. Both connect seamlessly to existing garden terrain, not new landmarks.",
+    "materials": "Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #D29E88 (proposed concept), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)",
+    "scale": "Relative tile width W for both examples; identical framing in comparisons. Align edge lengths and height datums for repeat. No final width, depth, slope or collision measurement until world blockout.",
+    "states": "Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay, wetness alters roughness; avoid opaque sparkle.",
+    "clearances": "Negative space: preserve open water and grass-to-water slope; separate stone/soil/grass edges, water mesh, removable snow and wet/frost layers. No moving rigid parts; water animation may be independent, no emissive terrain. Verify walkable approach, nonwalkable water boundary, tiling seams, no floating layers, snow/route collision and globe curvature later.",
+    "variation": "Vary irregular edge pattern, small stones and snow coverage within same relative width and material identity; do not add new assets, change pond boundaries or create hazardous walkable routes.",
+    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
+   },
+   "palette": [
+    {
+     "name": "Packed earth",
+     "hex": "#DA9D7D",
+     "basis": "COL-011 proposed concept anchor"
+    },
+    {
+     "name": "Moss",
+     "hex": "#8E8848",
+     "basis": "COL-011 proposed concept anchor"
+    },
+    {
+     "name": "Fieldstone",
+     "hex": "#D29E88",
+     "basis": "COL-011 proposed concept anchor"
+    },
+    {
+     "name": "Water",
+     "hex": "#8EADB0",
+     "basis": "new proposed concept value"
+    },
+    {
+     "name": "Snow",
+     "hex": "#F7F0E1",
+     "basis": "new proposed concept value"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/COL-012-overview-r01.guide.json",
+    "sha256": "9369c6e08a5aa2d8df09995b3aa4aa146dc9baa680553af067eb6c46731a7678",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "COL-012-overview-r01",
+     "planSha256": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+     "family": "surface-study@1",
+     "author": "ChatGPT, 2026-12-11",
+     "layout": {
+      "counts": {
+       "states": 3,
+       "materials": 5,
+       "transitions": 4
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground.",
+     "references": [
+      {
+       "id": "lm03",
+       "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+       "role": "Path edge and ground transition style described in approved COL-011",
+       "required": false
+      },
+      {
+       "id": "cf01",
+       "path": "concept-art/scenes/CF-01-orchard-approach.png",
+       "role": "Garden ground and world-scale context",
+       "required": false
+      }
+     ],
+     "text": {
+      "surface.header.title": "COL-012 — Bank and snow transitions",
+      "surface.header.kicker": "CELESTIAL FOLKCRAFT · TERRAIN",
+      "surface.sidebar.surface-text": "Two reserved terrain edges: pond bank and snow edge.",
+      "surface.sidebar.use-text": "Garden shoreline and seasonal ground transitions.",
+      "surface.sidebar.scale-text": "Shared tile width W; all sizes provisional.",
+      "surface.sidebar.sources-text": "COL-011 written material anchors; LM-03 and CF-01 indexed, not inspected.",
+      "surface.states.note": "Dry · wet · frosted",
+      "surface.maps.note": "Illustrative channels; supplied diagrams, not textures.",
+      "transitions.production-notes.text": "Separate water, terrain and snow layers; preserve seams and clear routes. Verify world fit and phone readability during production."
+     },
+     "swatches": {
+      "surface.materials.swatch-1": {
+       "name": "Packed earth",
+       "hex": "#DA9D7D",
+       "valueSource": "COL-011 proposed concept anchor"
+      },
+      "surface.materials.swatch-2": {
+       "name": "Moss",
+       "hex": "#8E8848",
+       "valueSource": "COL-011 proposed concept anchor"
+      },
+      "surface.materials.swatch-3": {
+       "name": "Fieldstone",
+       "hex": "#D29E88",
+       "valueSource": "COL-011 proposed concept anchor"
+      },
+      "surface.materials.swatch-4": {
+       "name": "Water",
+       "hex": "#8EADB0",
+       "valueSource": "new proposed concept value"
+      },
+      "surface.materials.swatch-5": {
+       "name": "Snow",
+       "hex": "#F7F0E1",
+       "valueSource": "new proposed concept value"
+      }
+     },
+     "groups": {},
+     "panels": {
+      "surface.repeat.flat": {
+       "label": "TILED TOP SWATCH",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish both reserved transition designs and repeat direction.",
+       "subject": "Two equal terrain patches from directly overhead, left pond bank with a gently irregular grass-earth-shallow water boundary and right snow edge with a soft shallow white drift fading into exposed grass-earth; equal tile width W, no perspective.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "sublabel": "TER-005 left · TER-006 right",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "order": 1,
+       "from": "Plan §4, panel 1: TILED TOP SWATCH"
+      },
+      "surface.repeat.curved": {
+       "label": "OBLIQUE PATCH",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show silhouette and actual surface relief.",
+       "subject": "Same two patches seen in low three-quarter, gentle globe-compatible curvature, bank slopes toward shallow water; snow tapers into grass with no raised wall.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "sublabel": "Matched terrain patches",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 2: OBLIQUE PATCH"
+      },
+      "surface.repeat.edge": {
+       "label": "EDGE CROSS-SECTION",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show separable layers and intended contact boundaries.",
+       "subject": "Two illustrated cutaway strips, bank with soil bed, grass lip and separate water plane; snow edge with shallow separate snow overlay tapering to earth; no measured thickness.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "sublabel": "Illustrative · unmeasured",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 3: EDGE CROSS-SECTION"
+      },
+      "surface.scale.ruler": {
+       "label": "RELATIVE TILE WIDTH",
+       "required": true,
+       "mode": "drawn",
+       "purpose": "Make relative size explicit.",
+       "subject": "Common tile width W, schematic only.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "sublabel": "0 to 1 W",
+       "drawn": {
+        "kind": "ruler",
+        "marks": [
+         "0",
+         "0.25",
+         "0.5",
+         "0.75",
+         "1"
+        ],
+        "unit": "W"
+       },
+       "from": "Plan §4, panel 4: RELATIVE TILE WIDTH"
+      },
+      "surface.light.raking": {
+       "label": "RAKING LIGHT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Reveal coarse relief without noisy microdetail.",
+       "subject": "Same patches, grazing side light revealing moss, soil, taper and snow relief.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 5: RAKING LIGHT"
+      },
+      "surface.light.neutral": {
+       "label": "NEUTRAL LIGHT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare base material appearance.",
+       "subject": "Same patches, evenly diffuse neutral light, no cast color.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 6: NEUTRAL LIGHT"
+      },
+      "surface.states.state-1": {
+       "label": "DRY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Isolate environmental surface condition.",
+       "subject": "Same two patches in fixed left-right order. Bank earth matte with calm water remaining; snow edge intact powder with exposed dry earth.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 7: DRY"
+      },
+      "surface.states.state-2": {
+       "label": "WET",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Isolate environmental surface condition.",
+       "subject": "Same two patches in fixed left-right order. Bank dampened earth and subtle darker wet shoreline; snow edge compact damp snow with melt darkening, no glossy plastic.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 8: WET"
+      },
+      "surface.states.state-3": {
+       "label": "FROSTED",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Isolate environmental surface condition.",
+       "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 9: FROSTED"
+      },
+      "surface.maps.base": {
+       "label": "BASE COLOUR",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Describe the intended material-channel separation.",
+       "subject": "Unlit base colour schematic of both patches, separate vegetation, soil, water and snow regions, no cast shadow.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 10: BASE COLOUR"
+      },
+      "surface.maps.normal": {
+       "label": "NORMAL",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Describe the intended material-channel separation.",
+       "subject": "Blue-violet normal-map-style illustrative schematic, bank lip and snow relief only; not a usable exported texture.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 11: NORMAL"
+      },
+      "surface.maps.orm": {
+       "label": "ORM",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Describe the intended material-channel separation.",
+       "subject": "Illustrative channel diagram separating high-roughness grass/soil/snow and smoother damp edge; no metal. Actual packing deferred.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 12: ORM"
+      },
+      "surface.maps.tint": {
+       "label": "TINT MASK",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Describe the intended material-channel separation.",
+       "subject": "Illustrative flat masks for grass/soil, water boundary and snow/wet overlays, distinct greys, no baked chart colors.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 13: TINT MASK"
+      },
+      "surface.maps.emissive": {
+       "label": "EMISSIVE",
+       "required": true,
+       "mode": "drawn",
+       "purpose": "No emissive terrain.",
+       "subject": "None.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "drawn": {
+        "kind": "none",
+        "text": "None · terrain does not glow"
+       },
+       "from": "Plan §4, panel 14: EMISSIVE"
+      },
+      "transitions.transitions.transition-1": {
+       "label": "BANK TO GRASS",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show transition behavior and edge readability at phone scale.",
+       "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 15: BANK TO GRASS"
+      },
+      "transitions.transitions.transition-2": {
+       "label": "BANK TO WATER",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show transition behavior and edge readability at phone scale.",
+       "subject": "Tall crop showing soil lip, small rounded stones and shallow water meeting with no floating edge or impassable raised lip.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 16: BANK TO WATER"
+      },
+      "transitions.transitions.transition-3": {
+       "label": "SNOW TO GRASS",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show transition behavior and edge readability at phone scale.",
+       "subject": "Tall crop showing shallow snow thinning into visible grass without hard wall or repeated jagged seams.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 17: SNOW TO GRASS"
+      },
+      "transitions.transitions.transition-4": {
+       "label": "SNOW TO PATH",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show transition behavior and edge readability at phone scale.",
+       "subject": "Tall crop showing snow taper meeting warm packed earth from COL-011; keep path route readable.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 18: SNOW TO PATH"
+      },
+      "transitions.phone.phone": {
+       "label": "PHONE-SCALE READ",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Check distinct terrain transitions in a compact world view.",
+       "subject": "One small garden scene with pond bank on one side and a separate snow-to-path transition inset on the other, same camera scale, no device UI; both borders readable when downsampled.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm03",
+        "cf01"
+       ],
+       "match": [
+        "surface.repeat.flat"
+       ],
+       "from": "Plan §4, panel 19: PHONE-SCALE READ"
+      }
+     },
+     "open": [
+      "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+      "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
+      "Location-specific bank and snow placement not specified; depict kit components only."
+     ]
+    }
+   }
+  },
+  {
+   "id": "COL-013-overview-r01",
+   "code": "COL-013",
+   "revision": 1,
+   "category": "architecture",
+   "title": "Building kit",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/COL-013-overview-r01.md",
+   "json": "concept-art/engine/plans/COL-013-overview-r01.json",
+   "references": [
+    {
+     "path": "design/asset-register.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "design/asset-register.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/manifest.tsv",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "AGENTS.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "design/cottage-spec.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/studio/templates/collection-lineup.layout.json",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/places/LM-04-building-kit.png",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    },
+    {
+     "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+     "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
+    }
+   ],
+   "brief": "COL-013-r01 · Building kit\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/cottage-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/ARC-001-blueprint-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/collection-lineup.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-04-building-kit.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; independent garden fence, gate and bridge proposed as related kit forms. No duplicate cottage sheet or railway design.\nmaterials: Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door and shutters, muted brass fittings. Proposed sage accent for garden fence/bridge or planter, shared warm timber. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept)\nscale: Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.\nstates: Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.\nclearances: Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.\nvariation: Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Garden module shapes proposed subject to review. Hardware stays separately replaceable.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "COL-013-overview",
+   "sha256": {
+    "json": "5b54f3b44408f48581b146b3ca6f8d9a607c5fdd504f7f1b7fa58cdfa2bd0a66",
+    "markdown": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257"
+   },
+   "spec": {
+    "identity": "Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; independent garden fence, gate and bridge proposed as related kit forms. No duplicate cottage sheet or railway design.",
+    "materials": "Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door and shutters, muted brass fittings. Proposed sage accent for garden fence/bridge or planter, shared warm timber. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept)",
+    "scale": "Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.",
+    "states": "Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.",
+    "clearances": "Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.",
+    "variation": "Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Garden module shapes proposed subject to review. Hardware stays separately replaceable.",
+    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
+   },
+   "palette": [
+    {
+     "name": "Cream wall",
+     "hex": "#F9D9B3",
+     "basis": "ARC-001 concept value under warm lighting"
+    },
+    {
+     "name": "Rose shingle",
+     "hex": "#C96872",
+     "basis": "ARC-001 proposed starter rose"
+    },
+    {
+     "name": "Fieldstone",
+     "hex": "#A07D77",
+     "basis": "ARC-001 concept value under warm lighting"
+    },
+    {
+     "name": "Honey wood",
+     "hex": "#ECA140",
+     "basis": "ARC-001 concept value under warm lighting"
+    },
+    {
+     "name": "Lavender",
+     "hex": "#A99BC9",
+     "basis": "ARC-001 starter lavender"
+    },
+    {
+     "name": "Muted brass",
+     "hex": "#C98D36",
+     "basis": "ARC-001 concept value under warm lighting"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/COL-013-overview-r01.guide.json",
+    "sha256": "a1bbff99768d3efff39b3827ed2a1b93478a1f7c20ca0327fa9f16df0dc442ec",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "COL-013-overview-r01",
+     "planSha256": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+     "family": "collection-lineup@1",
+     "author": "ChatGPT, 2026-12-11",
+     "layout": {
+      "counts": {
+       "lineup": 10,
+       "details": 4,
+       "materials": 6,
+       "members": 8
+      },
+      "hiddenPages": []
+     },
+     "consistency": "Keep all ten members in ARC-002–011 order in lineup and silhouettes, each retaining its established/proposed silhouette. Orthographic panels share axes and common metre datum; visual lineup individual views use consistent camera, lighting and parchment background. Do not treat slot-fit size as actual scale. Maintain approved ARC-001 broad round shell and openings; no unrelated furnishing or railway subjects.",
+     "references": [
+      {
+       "id": "lm04",
+       "path": "concept-art/places/LM-04-building-kit.png",
+       "role": "Modular building forms and material language described in approved ARC-001 blueprint",
+       "required": false
+      },
+      {
+       "id": "cf03",
+       "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+       "role": "Round cottage silhouette and external features, as described in ARC-001 blueprint",
+       "required": false
+      },
+      {
+       "id": "lm03",
+       "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+       "role": "Garden approach context",
+       "required": false
+      }
+     ],
+     "text": {
+      "lineup.header.title": "COL-013 — Building kit",
+      "lineup.header.kicker": "CELESTIAL FOLKCRAFT · MODULAR BUILDINGS",
+      "lineup.sidebar.collection-text": "ARC-002–011 in register order; ten reusable modules.",
+      "lineup.sidebar.shared-text": "Rounded profiles, matte painted wood, rose shingle, stone and muted brass.",
+      "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; garden fence, gate and bridge are proposals.",
+      "lineup.sidebar.sources-text": "ARC-001 written blueprint; LM-04 and CF-03 registered, not inspected here.",
+      "lineup.lineup.note": "All module envelopes provisional; shared metre scale in silhouettes.",
+      "members.production-notes.text": "Supplied orthographic diagrams show joins and negative space. Verify dimensions, actual pivots, door swing and routes in the separate blockout."
+     },
+     "swatches": {
+      "lineup.materials.swatch-1": {
+       "name": "Cream wall",
+       "hex": "#F9D9B3",
+       "valueSource": "ARC-001 concept value under warm lighting"
+      },
+      "lineup.materials.swatch-2": {
+       "name": "Rose shingle",
+       "hex": "#C96872",
+       "valueSource": "ARC-001 proposed starter rose"
+      },
+      "lineup.materials.swatch-3": {
+       "name": "Fieldstone",
+       "hex": "#A07D77",
+       "valueSource": "ARC-001 concept value under warm lighting"
+      },
+      "lineup.materials.swatch-4": {
+       "name": "Honey wood",
+       "hex": "#ECA140",
+       "valueSource": "ARC-001 concept value under warm lighting"
+      },
+      "lineup.materials.swatch-5": {
+       "name": "Lavender",
+       "hex": "#A99BC9",
+       "valueSource": "ARC-001 starter lavender"
+      },
+      "lineup.materials.swatch-6": {
+       "name": "Muted brass",
+       "hex": "#C98D36",
+       "valueSource": "ARC-001 concept value under warm lighting"
+      }
+     },
+     "groups": {},
+     "panels": {
+      "lineup.lineup.member-1": {
+       "label": "ROOF MODULE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with eave flare, visible underside and separable shell edge.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "order": 1,
+       "from": "Plan §4, panel 1: ROOF MODULE"
+      },
+      "lineup.lineup.member-2": {
+       "label": "SHINGLE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-003 shingle: rounded overlapping rose-painted shingle, readable edge thickness and repeated course.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 2: SHINGLE"
+      },
+      "lineup.lineup.member-3": {
+       "label": "DOOR",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf with stone surround, visible frame, paired-star emblem position only and muted brass hinge.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 3: DOOR"
+      },
+      "lineup.lineup.member-4": {
+       "label": "WINDOW",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-005 window: round four-pane frame and separate glazing, compatible with arched cottage opening variants.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 4: WINDOW"
+      },
+      "lineup.lineup.member-5": {
+       "label": "CHIMNEY",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-006 chimney: stout mottled fieldstone stack with cap and roof flashing, open flue mouth.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 5: CHIMNEY"
+      },
+      "lineup.lineup.member-6": {
+       "label": "FENCE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-007 fence: low painted-wood post-and-rail segment with readable gaps and separate joining posts.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "lm03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 6: FENCE"
+      },
+      "lineup.lineup.member-7": {
+       "label": "GATE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-008 gate: matching hinged low painted-wood gate leaf, visible latch and swing clearance.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "lm03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 7: GATE"
+      },
+      "lineup.lineup.member-8": {
+       "label": "BRIDGE",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched timber crossing, continuous deck, low rails and clear underside.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "lm03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 8: BRIDGE"
+      },
+      "lineup.lineup.member-9": {
+       "label": "EXTERIOR ACCENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular window box and climbing-vine trellis attachment study, no new independent identity claims.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 9: EXTERIOR ACCENT"
+      },
+      "lineup.lineup.member-10": {
+       "label": "SHUTTER",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Establish member silhouette and material.",
+       "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: arched painted plank shutter leaf, separate hinge and frame reveal.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 10: SHUTTER"
+      },
+      "lineup.silhouettes.silhouettes": {
+       "label": "SHARED SCALE SILHOUETTES",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Compare actual relative module envelopes.",
+       "subject": "Supplied vector silhouettes of the ten members in register order on a shared metre datum, with a 1.7 m resident reference; all unmeasured extents marked provisional in Studio captions. Do not scale each to same height.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "sublabel": "Common metre datum · provisional",
+       "from": "Plan §4, panel 11: SHARED SCALE SILHOUETTES"
+      },
+      "lineup.distance.distance": {
+       "label": "DISTANCE READ",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare module legibility at Wander distance and thumbnail scale.",
+       "subject": "Garden context showing roof/shingle, door/window/shutter and chimney as a partial shell, fence/gate and bridge at nearby route, exterior accent mounted on wall. Broad cottage silhouette preserved; no full cottage redesign.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 12: DISTANCE READ"
+      },
+      "lineup.scale.with-resident": {
+       "label": "WITH RESIDENT",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Compare human scale and access.",
+       "subject": "A neutral 1.7 m doll reference beside modular door, fence/gate and bridge entrance; roof and remaining module envelopes in the same shared scale context. No claimed fit measurements.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04"
+       ],
+       "match": [
+        "lineup.lineup.member-3"
+       ],
+       "from": "Plan §4, panel 13: WITH RESIDENT"
+      },
+      "lineup.details.detail-1": {
+       "label": "ROOF & SHINGLE JOIN",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Expose attachment, overlap and repeat.",
+       "subject": "Cutaway close-up of roof sector, overlapping shingles and eave support.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 14: ROOF & SHINGLE JOIN"
+      },
+      "lineup.details.detail-2": {
+       "label": "OPENINGS & HINGES",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Expose opening thickness and pivot components.",
+       "subject": "Close view of arch jamb, door hinge and open window/shutter assembly, real gap and separate glazing.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 15: OPENINGS & HINGES"
+      },
+      "lineup.details.detail-3": {
+       "label": "FENCE & GATE JOIN",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Show repeatable post and gate interface.",
+       "subject": "Close view of fence posts, rail sockets and latch/hinge connection, clear gap under gate.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 16: FENCE & GATE JOIN"
+      },
+      "lineup.details.detail-4": {
+       "label": "BRIDGE & ACCENT JOIN",
+       "required": true,
+       "mode": "generate",
+       "purpose": "Expose support and separately replaceable exterior attachment.",
+       "subject": "Two close-up illustrations: bridge deck-to-rail and abutment, plus removable window box/trellis bracket.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "references": [
+        "lm04",
+        "cf03"
+       ],
+       "match": [
+        "lineup.lineup.member-1"
+       ],
+       "from": "Plan §4, panel 17: BRIDGE & ACCENT JOIN"
+      },
+      "members.members.close-1": {
+       "label": "ROOF + SHINGLE",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan outlines and exploded roof sector with shingle repeat, support/eave seam; provisional dimensions.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 18: ROOF + SHINGLE"
+      },
+      "members.members.close-2": {
+       "label": "DOOR + SHUTTER",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan with clear arched opening, separated leaf and frame, hinge pivot and provisional door/shutter swing arcs; no final hinge side claim.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 19: DOOR + SHUTTER"
+      },
+      "members.members.close-3": {
+       "label": "WINDOW",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan and section of frame, set-back glazing, reveal and connection to opening; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 20: WINDOW"
+      },
+      "members.members.close-4": {
+       "label": "CHIMNEY",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan and exploded cap, stack and flashing; hollow flue and roof attachment; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 21: CHIMNEY"
+      },
+      "members.members.close-5": {
+       "label": "FENCE",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan of repeating post/rail bay, join sockets and gaps; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 22: FENCE"
+      },
+      "members.members.close-6": {
+       "label": "GATE",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied front/side/plan of gate with frame, latch and swept clearance, separate hinge; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 23: GATE"
+      },
+      "members.members.close-7": {
+       "label": "BRIDGE",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied plan/elevation/section of deck, abutments and rail gaps; continuous approach and underside opening; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 24: BRIDGE"
+      },
+      "members.members.close-8": {
+       "label": "EXTERIOR ACCENT",
+       "required": true,
+       "mode": "supplied",
+       "purpose": "Document construction, orthographic agreement and negative space; drafted outside image generation.",
+       "subject": "Supplied mounting elevation, plan and section of window box and trellis brackets, separate vine support and drainage clearance; provisional.",
+       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
+       "from": "Plan §4, panel 25: EXTERIOR ACCENT"
+      }
+     },
+     "open": [
+      "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+      "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
+      "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
+      "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work."
+     ]
+    }
+   }
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
