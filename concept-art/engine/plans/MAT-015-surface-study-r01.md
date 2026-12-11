@@ -1,6 +1,6 @@
 # MAT-015 — Doll skin | Surface study r01
 
-- Status: `awaiting-approval` (2026-12-11). Saved before presenting, per the plan persistence gate. The founder approved the doll skin direction and this sheet's creation in chat on 2026-12-11 (D-042); approval of this exact saved revision is still to be recorded. Plan approval is not artwork acceptance, production validation or authorization to spend.
+- Status: `approved` (2026-12-11). Founder explicitly approved this exact saved r01 in chat on December 11, 2026 ("Approved. Create a panel guide"). Immutable approval target: `efd78d6d8066cf9c4b679ec0ac387f18fb1c5e50`. Plan approval is not artwork acceptance, production validation or authorization to spend.
 - Assignment: MAT-015-surface-study (focus, required); category material; member of COL-MAT-01 Soft textiles and a subject of the COL-008 overview. Specification: [design/doll-skin.md](../../../design/doll-skin.md).
 - Intended output: `MAT-015-surface-study-r01.png` (composite for review; the Studio master is a two-page editable project with page PNG/SVG and all-pages PDF). Proposed inventory path `concept-art/wardrobe/MAT-015-surface-study-r01.png`, beside CH-10; actual files, hashes and review recorded only on delivery.
 - Previous revision: none. No MAT-015 plan existed at the source revision.
@@ -47,7 +47,7 @@ Palette: the eight CH-10 tones as drawn; parchment ground #FFF3DF; lavender shad
 - **Transitions (6):** hairline where yarn hair meets felt skin; collar to neck; cuff to mitten hand; dry-brushed blush with the small smile line and satin-stitch eye; French-knot freckles and a single-knot beauty mark; age lines in fine embroidery beside stubble as brushed-up darker nap.
 - **Phone read:** three dolls at Wander distance, Very light, Warm tan and Deep, side by side on grass: faces readable, skin matte and clearly separate from hair and sweaters.
 
-Sidebar text: Surface — "Fine needle-finished wool felt. Matte, warm, soft." Where it is used — "Player and every human resident: faces, necks, mitten hands." Scale and direction — "Grain shows in Look Closer, melts away at Wander. Proposed until measured." Sources and status — "MAT-015 r01 · D-042 · plan awaiting approval."
+Sidebar text: Surface — "Fine needle-finished wool felt. Matte, warm, soft." Where it is used — "Player and every human resident: faces, necks, mitten hands." Scale and direction — "Grain shows in Look Closer, melts away at Wander. Proposed until measured." Sources and status — "MAT-015 r01 · D-042 · plan approved."
 
 ### 4. Lighting and variation
 
@@ -80,5 +80,5 @@ Attach: CH-10 (identity and tones) and CF-06A (material language).
 ## Handoff
 
 - Plan: `concept-art/engine/plans/MAT-015-surface-study-r01.md`, r01; the immutable plan commit is given in the handoff message.
-- Approval: awaiting the founder's approval of this exact revision. Next action after approval: generate in ChatGPT with the brief above and the two attachments, then review against section 6.
+- Approval: founder approved this exact saved revision on 2026-12-11. Panel guide saved alongside the plan. Next action when artwork generation is separately requested: prepare the guided sheet, attach CH-10 and CF-06A, generate the required panels and review against section 6.
 - Blockers: none.

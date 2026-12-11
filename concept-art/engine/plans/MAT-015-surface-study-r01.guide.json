@@ -1,0 +1,352 @@
+{
+ "format": "wsh-studio-panel-guide",
+ "version": 1,
+ "plan": "MAT-015-surface-study-r01",
+ "family": "surface-study@1",
+ "author": "ChatGPT · 2026-12-11 · organization of founder-approved r01",
+ "layout": {
+  "counts": {
+   "states": 4,
+   "transitions": 6,
+   "materials": 6
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "consistency": "One fine dense needle-finished wool felt for all human skin, finer and flatter than companion plush felt. Preserve CH-10's eight named tones in order: Very light, Light, Light medium, Medium, Warm tan, Brown, Dark brown, Deep. Only dyed colour changes; fibre density, grain size, nap height and roughness stay identical. Highlights are tinted from the skin itself; Deep stays rich and warm in every light. Matte, soft, warm; no gloss, vinyl, pores, knit stitches or fuzzy halo. Preserve CH-10's dark oval eyes with white highlight, per-tone blush and small smile. No seam across the face. Parchment #FFF3DF ground; lavender shadow. Same scale and framing in matched comparisons; grain visible in Look Closer, disappears into even matte at Wander distance.",
+ "references": [
+  {
+   "id": "ch10",
+   "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+   "role": "Approved identity, eight tones, faces and blush; do not copy the coarser fibre of the deepest tones",
+   "required": true
+  },
+  {
+   "id": "cf06a",
+   "path": "concept-art/scenes/CF-06A-the-material-language.png",
+   "role": "Approved material family and lighting language",
+   "required": true
+  }
+ ],
+ "text": {
+  "surface.sidebar.surface-text": "Fine needle-finished wool felt. Matte, warm, soft.",
+  "surface.sidebar.use-text": "Player and every human resident: faces, necks, mitten hands.",
+  "surface.sidebar.scale-text": "Grain shows in Look Closer, melts away at Wander. Proposed until measured.",
+  "surface.sidebar.sources-text": "MAT-015 r01 · D-042 · plan approved.\nCH-10 · identity, tone and blush\nCF-06A · material language\n\nTone order: Very light · Light · Light medium · Medium · Warm tan · Brown · Dark brown · Deep\n\nValues: 1 Fibre sheen on Deep · 2 Lavender shadow on Deep · 3 Blush on Very light · 4 Blush on Deep · 5 Freckle thread · 6 Seam thread. Exact values not specified; compare with approved references.",
+  "surface.states.note": "Deep + Very light · day / dusk / night / Look Closer",
+  "surface.maps.note": "Illustrative · one shared fibre normal and roughness",
+  "surface.footer.status": "MAT-015 · Doll skin — concept target, not gameplay",
+  "transitions.production-notes.text": "One shared tileable fibre normal and roughness; tinted base colour; no metal or emissive. Face details are texture or decal work. At fitting, check no skin shows through or clips at cuff, collar or hairline. Seams only at mitten thumb, cuff and collar joins and back of head under hair; never across face. Verify on phone in PlayCanvas before runtime use."
+ },
+ "groups": {
+  "light": {
+   "subject": "Same eight-band swatch, identical camera, order and scale; only light changes.",
+   "purpose": "Compare relief and colour.",
+   "panels": [
+    "surface.light.raking",
+    "surface.light.neutral"
+   ]
+  },
+  "states-a": {
+   "subject": "Deep and Very light doll faces side by side, identical composition.",
+   "purpose": "Compare day and dusk.",
+   "panels": [
+    "surface.states.state-1",
+    "surface.states.state-2"
+   ]
+  }
+ },
+ "panels": {
+  "surface.repeat.flat": {
+   "label": "FLAT REPEAT",
+   "required": true,
+   "subject": "One long felt swatch in eight equal bands, from Very light to Deep, in CH-10 order; grain runs continuously across all bands, same fibre relief and scale, only dyed colour changes.",
+   "purpose": "Establish the shared skin material and eight tone identities.",
+   "from": "Plan §3, page 1: Flat repeat",
+   "order": 1,
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "sublabel": "Eight CH-10 tones · continuous fibre"
+  },
+  "surface.repeat.curved": {
+   "label": "CURVED OR OBLIQUE",
+   "required": true,
+   "subject": "A doll cheek and forehead in Medium tone, showing the fine grain wrapping the rounded form without seams or stretch.",
+   "purpose": "Show grain on a curved face.",
+   "from": "Plan §3, page 1: Curved or oblique",
+   "references": [
+    "ch10"
+   ],
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.repeat.edge": {
+   "label": "EDGE OR CROSS-SECTION",
+   "required": true,
+   "subject": "Mitten hand emerging from a knit cuff; thumb seam and cuff join visible, using the approved doll skin and CH-10 lavender knit.",
+   "purpose": "Show the permitted seam and material join.",
+   "from": "Plan §3, page 1: Edge or cross-section",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "surface.scale.ruler": {
+   "label": "RULER",
+   "sublabel": "Head width · proposed",
+   "required": true,
+   "mode": "drawn",
+   "purpose": "Head-width scale bar; grain visible in Look Closer and gone at Wander distance.",
+   "from": "Plan §3, page 1: Ruler",
+   "drawn": {
+    "kind": "ruler",
+    "marks": [
+     "0",
+     "1"
+    ],
+    "unit": "head width"
+   }
+  },
+  "surface.light.raking": {
+   "label": "RAKING LIGHT",
+   "required": true,
+   "subject": "The eight-band swatch under low side light; fibre relief identical in each band.",
+   "purpose": "Compare fibre relief across all eight tones.",
+   "from": "Plan §3, page 1: Raking light",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "mode": "plate",
+   "group": "light"
+  },
+  "surface.light.neutral": {
+   "label": "NEUTRAL LIGHT",
+   "required": true,
+   "subject": "The same eight-band swatch under even neutral light, colours true to CH-10.",
+   "purpose": "Compare true dyed colours.",
+   "from": "Plan §3, page 1: Neutral light",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "mode": "plate",
+   "group": "light"
+  },
+  "surface.states.state-1": {
+   "label": "DAY",
+   "required": true,
+   "subject": "Deep and Very light faces side by side in day light.",
+   "purpose": "Preserve both tone identities and the same face language; Deep remains warm and rich.",
+   "from": "Plan §3, page 1: States (4)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "mode": "plate",
+   "group": "states-a"
+  },
+  "surface.states.state-2": {
+   "label": "DUSK",
+   "required": true,
+   "subject": "The same faces at dusk.",
+   "purpose": "Preserve both tone identities and the same face language; Deep remains warm and rich.",
+   "from": "Plan §3, page 1: States (4)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "match": [
+    "surface.states.state-1"
+   ],
+   "mode": "plate",
+   "group": "states-a"
+  },
+  "surface.states.state-3": {
+   "label": "NIGHT",
+   "required": true,
+   "subject": "The same faces at night inside a lavender shadow pool; Deep remains rich and warm.",
+   "purpose": "Preserve both tone identities and the same face language; Deep remains warm and rich.",
+   "from": "Plan §3, page 1: States (4)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "match": [
+    "surface.states.state-1"
+   ]
+  },
+  "surface.states.state-4": {
+   "label": "LOOK CLOSER",
+   "required": true,
+   "subject": "The same two faces at Look Closer distance; fine even fibre visible.",
+   "purpose": "Preserve both tone identities and the same face language; Deep remains warm and rich.",
+   "from": "Plan §3, page 1: States (4)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "match": [
+    "surface.states.state-1"
+   ]
+  },
+  "surface.maps.base": {
+   "label": "BASE COLOUR",
+   "required": true,
+   "subject": "Eight CH-10 tones shown as flat tint values.",
+   "purpose": "Illustrate the planned reusable material map; not a delivered runtime texture.",
+   "from": "Plan §3, page 1: Map breakdown",
+   "references": [
+    "ch10"
+   ],
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.maps.normal": {
+   "label": "NORMAL",
+   "required": true,
+   "subject": "One shared fine-fibre normal-map diagram for every tone.",
+   "purpose": "Illustrate the planned reusable material map; not a delivered runtime texture.",
+   "from": "Plan §3, page 1: Map breakdown",
+   "references": [
+    "ch10"
+   ],
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.maps.orm": {
+   "label": "ORM",
+   "required": true,
+   "subject": "One shared ORM diagram: high even roughness and no metal.",
+   "purpose": "Illustrate the planned reusable material map; not a delivered runtime texture.",
+   "from": "Plan §3, page 1: Map breakdown",
+   "references": [
+    "ch10"
+   ],
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.maps.tint": {
+   "label": "TINT MASK",
+   "required": true,
+   "subject": "A mask showing the whole skin area takes the tone.",
+   "purpose": "Illustrate the planned reusable material map; not a delivered runtime texture.",
+   "from": "Plan §3, page 1: Map breakdown",
+   "references": [
+    "ch10"
+   ],
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.maps.emissive": {
+   "label": "EMISSIVE",
+   "required": true,
+   "mode": "drawn",
+   "purpose": "Skin never glows.",
+   "from": "Plan §3, page 1: Map breakdown",
+   "drawn": {
+    "kind": "none",
+    "text": "None: skin never glows"
+   }
+  },
+  "transitions.transitions.transition-1": {
+   "label": "HAIRLINE",
+   "required": true,
+   "subject": "Yarn hair meeting fine felt skin at the hairline, no seam across the face.",
+   "purpose": "Show the yarn-to-felt join.",
+   "from": "Plan §3, page 2: Transitions (1)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "transitions.transitions.transition-2": {
+   "label": "COLLAR / NECK",
+   "required": true,
+   "subject": "Collar meeting a felt doll neck; use CH-10 lavender knit if needed.",
+   "purpose": "Show collar-to-neck join.",
+   "from": "Plan §3, page 2: Transitions (2)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "transitions.transitions.transition-3": {
+   "label": "CUFF / MITTEN",
+   "required": true,
+   "subject": "Knit cuff meeting the felt mitten hand; thumb seam and cuff join visible.",
+   "purpose": "Show cuff-to-hand join.",
+   "from": "Plan §3, page 2: Transitions (3)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ],
+   "match": [
+    "surface.repeat.edge"
+   ]
+  },
+  "transitions.transitions.transition-4": {
+   "label": "BLUSH / FACE",
+   "required": true,
+   "subject": "Dry-brushed per-tone blush, small embroidered smile line, and dark oval satin-stitch eye with white highlight, matching CH-10.",
+   "purpose": "Show approved blush and face details.",
+   "from": "Plan §3, page 2: Transitions (4)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "transitions.transitions.transition-5": {
+   "label": "FRECKLES / BEAUTY MARK",
+   "required": true,
+   "subject": "French-knot freckles and a single-knot beauty mark on fine felt.",
+   "purpose": "Show the needlework details.",
+   "from": "Plan §3, page 2: Transitions (5)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "transitions.transitions.transition-6": {
+   "label": "AGE LINES / STUBBLE",
+   "required": true,
+   "subject": "Fine embroidered age lines beside stubble represented as short brushed-up darker nap.",
+   "purpose": "Show age lines and stubble without changing the shared skin fibre.",
+   "from": "Plan §3, page 2: Transitions (6)",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  },
+  "transitions.phone.phone": {
+   "label": "PHONE READ",
+   "required": true,
+   "subject": "Three small dolls side by side on grass at Wander distance: Very light, Warm tan and Deep; readable faces, matte skin distinct from hair and sweaters.",
+   "purpose": "Check proposed phone-distance legibility; fibre melts into even matte.",
+   "from": "Plan §3, page 2: Phone read",
+   "references": [
+    "ch10",
+    "cf06a"
+   ]
+  }
+ },
+ "open": [
+  {
+   "text": "The six named value swatches have no exact HEX values in r01. Leave colour values unverified until matched to CH-10 and the approved visual spec; the sidebar preserves their names. Do not treat template default colours as approved.",
+   "blocking": false
+  },
+  {
+   "text": "Head-width scale and fibre size are proposed until measured in Asset Foundry.",
+   "blocking": false
+  },
+  {
+   "text": "The template calls page 2 Transitions at phone scale; plan names it Joins and face details. Preserve the plan's six subjects. The surface-study family does not permit generated lettering; retain the ordered tone names in Studio text and the ruler annotations as captions.",
+   "blocking": false
+  }
+ ]
+}
