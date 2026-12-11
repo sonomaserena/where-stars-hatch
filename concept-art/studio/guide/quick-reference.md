@@ -42,6 +42,6 @@ Studio faded? Open a sheet. Picture won’t move? Select it and check the lock. 
 
 Help at the top of any screen → I’m stuck or I’ve forgotten what to do. A small ? beside a control explains only that control.
 
-Remember: local drafts and library items do not sync automatically. A plan approval does not approve its artwork. An exported ZIP does not establish production readiness.
+Remember: drafts sync only through Projects → Shared workspace, where it appears; library items never do. A plan approval does not approve its artwork. An exported ZIP does not establish production readiness.
 
 [Full Founder's Guide](founders-guide.md)

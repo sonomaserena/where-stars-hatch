@@ -11,6 +11,7 @@ import { scaffoldJob, validateJob, validateAgainstTemplate } from './lib/job.mjs
 import { composeJob, openIntake, Refusal, staticChecks, stampOf } from './lib/compose.mjs';
 import { playwright, analyzeIntake, inspectProject, deviceOpenCheck } from './lib/inspect.mjs';
 import { verdict, reportMarkdown } from './lib/report.mjs';
+import { workspaceConfig, workspaceStatus, publishProject, pullProject } from './lib/workspace.mjs';
 
 const USAGE = `studio-agent ${TOOL_VERSION}: compose Concept Art Studio sheets from supplied artwork
 
@@ -20,9 +21,15 @@ const USAGE = `studio-agent ${TOOL_VERSION}: compose Concept Art Studio sheets f
   node studio-agent/cli.mjs validate <JOB.json> [--intake PATH]
   node studio-agent/cli.mjs compose  <JOB.json> [--intake PATH] [--out DIR] [--actor NAME]
   node studio-agent/cli.mjs inspect  <PROJECT.json> [--out DIR] [--exports] [--package] [--devices]
-  node studio-agent/cli.mjs run      <JOB.json> [--intake PATH] [--out DIR] [--actor NAME] [--exports] [--package] [--devices] [--no-browser]
+  node studio-agent/cli.mjs run      <JOB.json> [--intake PATH] [--out DIR] [--actor NAME] [--exports] [--package] [--devices] [--no-browser] [--publish]
 
-run = intake analysis + compose + inspect: the normal path. Exit 0 done, 1 refused (nothing written), 2 failure.`;
+Shared workspace (needs --workspace URL or STUDIO_WORKSPACE_URL, and an Access service token):
+  node studio-agent/cli.mjs publish  <PROJECT.json> [--note TEXT] [--base ID@REV]
+  node studio-agent/cli.mjs pull     <PROJECT ID> [--rev N] [--out FILE]
+  node studio-agent/cli.mjs status
+
+run = intake analysis + compose + inspect: the normal path; --publish also delivers the draft into Projects.
+Exit 0 done, 1 refused (nothing written or sent), 2 failure.`;
 
 function parseArgs(argv) {
   const out = { _: [] };
@@ -30,7 +37,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const k = a.slice(2);
-      if (['no-browser', 'exports', 'package', 'devices', 'json', 'help'].includes(k)) out[k] = true;
+      if (['no-browser', 'exports', 'package', 'devices', 'json', 'help', 'publish'].includes(k)) out[k] = true;
       else out[k] = argv[++i];
     } else out._.push(a);
   }
@@ -79,6 +86,13 @@ async function inspectStep(bytes, project, outDir, opts) {
   return inspection;
 }
 
+// Send one composed draft to the shared workspace. Nothing in it is approved or locked by sending it.
+async function deliver(project, cfg, args) {
+  const r = await publishProject(project, cfg, { note: args.note ?? '', base: args.base ?? null, say });
+  say(`Delivered ${project.id} to the shared workspace as revision ${r.revision.n}${r.revision.base ? ` (continuing ${r.revision.base.id} revision ${r.revision.base.rev})` : ''}. It is in the Studio under Projects → Shared workspace, marked From ${r.project.createdBy}.`);
+  return 0;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const [cmd, target] = args._;
@@ -124,8 +138,33 @@ async function main() {
     return 0;
   }
 
+  if (cmd === 'status') {
+    const st = await workspaceStatus(workspaceConfig(args));
+    if (!st.available) throw new Refusal(['The shared workspace is not switched on for this Studio yet.']);
+    say(`Signed in as ${st.role === 'agent' ? `agent "${st.actor}"` : st.role}. ${st.projects} shared project${st.projects === 1 ? '' : 's'}, ${(st.usedBytes / 1e6).toFixed(0)} of ${(st.limitBytes / 1e6).toFixed(0)} MB used.`);
+    return 0;
+  }
+
+  if (cmd === 'publish') {
+    if (!target) throw new Refusal(['Name a project file.']);
+    const cfg = workspaceConfig(args);
+    const project = parseProject(readFileSync(resolve(target), 'utf8'));
+    return deliver(project, cfg, args);
+  }
+
+  if (cmd === 'pull') {
+    if (!target) throw new Refusal(['Name a shared project id.']);
+    const cfg = workspaceConfig(args);
+    const { project, revision } = await pullProject(target, cfg, { rev: args.rev ? Number(args.rev) : null });
+    const file = resolve(args.out ?? join(REPO, 'studio-agent/out', `${project.id}@r${revision.n}.wsh-studio.json`));
+    write(file, serializeProject(project));
+    say(`Wrote ${rel(file)}: ${project.id} revision ${revision.n} (${revision.by}, ${revision.at}). To continue it, use it as a job's base and publish with --base ${project.id}@${revision.n}.`);
+    return 0;
+  }
+
   if (cmd === 'validate' || cmd === 'compose' || cmd === 'run') {
     if (!target) throw new Refusal(['Name a job file.']);
+    const cfg = args.publish ? workspaceConfig(args) : null; // checked before any work, so a bad address refuses at once
     const jobPath = resolve(target);
     let job;
     try { job = readJson(jobPath); } catch (e) { throw new Refusal([`${rel(jobPath)} is not readable JSON: ${e.message}`]); }
@@ -185,6 +224,7 @@ async function main() {
     write(join(outDir, 'report.md'), reportMarkdown({ project, template, subject, findings, inspection, verdict: v, files, intakeAnalysis }) + '\n');
     say(`${v.composition === 'complete' ? 'Complete' : v.composition === 'incomplete' ? `Incomplete (${v.missingRequired} required panel${v.missingRequired > 1 ? 's' : ''} without art)` : 'Needs attention'}; browser check ${v.visual}${v.issues.length ? ': ' + v.issues.join('; ') : ''}.`);
     say(`Deliverable: ${files.project} (${(bytes.length / 1048576).toFixed(1)} MB). Report: ${rel(join(outDir, 'report.md'))}`);
+    if (cfg) return deliver(project, cfg, { ...args, note: args.note ?? `${v.composition}; browser check ${v.visual}` });
     return 0;
   }
 

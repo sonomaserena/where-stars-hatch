@@ -118,7 +118,7 @@ These short notes appear in the Studio when you tap a small **?** beside a contr
 
 <!-- id: local-storage · topic: save-your-work-and-switch-devices -->
 
-**What it means.** Every change saves automatically, but only in this browser on this device. Nothing syncs to your other devices or to GitHub on its own.
+**What it means.** Every change saves automatically in this browser on this device first. Where Projects shows a Shared workspace, it is also shared with your other signed-in devices a few seconds later. Nothing goes to GitHub on its own.
 
 **What to do next.** For one sheet, Save project file with embed images ticked. For everything, Projects → Back up all drafts. Keep either file in Files or iCloud Drive.
 
@@ -129,6 +129,14 @@ These short notes appear in the Studio when you tap a small **?** beside a contr
 **What it means.** A backup is one file holding every draft, named revision, library item and generated picture on this device. Restoring it merges, and never overwrites a newer draft.
 
 **What to do next.** Back up all drafts before you close, and save the file in Files. On another device, Restore a backup. Open a project file opens a single sheet instead.
+
+## Shared workspace
+
+<!-- id: shared-workspace · topic: save-your-work-and-switch-devices -->
+
+**What it means.** Your drafts, shared privately between your signed-in devices, with every revision kept. Drafts your agents deliver arrive here marked From Claude Code or From Codex. If two devices change one sheet, both versions are kept as separate drafts; nothing is overwritten.
+
+**What to do next.** Tap Open to edit a shared sheet on this device. History opens or restores an older revision. Keep backups too: the shared workspace is not a replacement for a file in Files.
 
 ## Paused or held
 

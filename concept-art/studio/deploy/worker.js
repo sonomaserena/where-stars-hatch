@@ -5,9 +5,16 @@
 // missing, malformed or unverifiable gets 403 "locked", so if Access were ever detached the Studio would
 // stay closed rather than go public. No dependencies: Web Crypto only. Read-only (GET/HEAD) everywhere
 // except the optional Sunburst routes under /concept-art/studio/api/sunburst/ (M5, deploy/sunburst.js),
-// which run only after the same Access check and never expose the OpenAI key.
+// which run only after the same Access check and never expose the OpenAI key, and the shared workspace under
+// /concept-art/studio/api/workspace/ (M6 Stage 2, deploy/workspace.js).
+//
+// Who is asking decides what they may reach. A founder sign-in (an Access identity) reaches everything, as before. An Access service token reaches only the shared workspace, and only when its client id is
+// listed in STUDIO_AGENT_CLIENT_IDS ("<client id>:<label>,..."); that is how Codex or Claude Code deliver drafts.
+// Any other service token gets "locked", so adding a service-token rule to Access never opens the Studio itself.
 import { handleSunburst } from './sunburst.js';
+import { handleWorkspace, API as WORKSPACE_API } from './workspace.js';
 export { SunburstLedger } from './sunburst.js';
+export { WorkspaceIndex, WorkspaceShard } from './workspace.js';
 const LOCKED = `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Concept Art Studio · locked</title><body style="font:17px Georgia,serif;background:#EFE4D4;color:#4F202B;padding:40px">
 <h1 style="font-weight:700">Concept Art Studio</h1><p>This private workspace is locked. Sign-in protection is not active for this address.</p>`;
@@ -63,14 +70,35 @@ export async function verifyAccessJwt(token, { teamDomain, aud }, { now = Math.f
 }
 export function resetKeyCache() { jwks = { url: '', at: 0, keys: new Map() }; }
 
+// A sign-in (any verified token that is not a service token) is the founder, exactly as before Stage 2. A service
+// token (Access puts its client id in common_name and leaves sub empty) is an agent only if it is listed.
+export function roleOf(claims, env) {
+  const cn = typeof claims.common_name === 'string' ? claims.common_name : '';
+  if (!('common_name' in claims)) return { role: 'founder', label: 'founder' };
+  if (!cn || (typeof claims.email === 'string' && claims.email)) return null;
+  for (const entry of String(env.STUDIO_AGENT_CLIENT_IDS ?? '').split(',')) {
+    const at = entry.indexOf(':');
+    const id = (at < 0 ? entry : entry.slice(0, at)).trim(), label = at < 0 ? '' : entry.slice(at + 1).trim();
+    if (id && id === cn) return { role: 'agent', label: label || 'agent' };
+  }
+  return null;
+}
+
 const locked = () => new Response(LOCKED, { status: 403, headers: { 'Content-Type': 'text/html; charset=utf-8', ...HARDEN } });
 
 export default {
   async fetch(request, env, ctx) {
+    let who;
     try {
-      await verifyAccessJwt(request.headers.get('Cf-Access-Jwt-Assertion'), { teamDomain: env.TEAM_DOMAIN, aud: env.POLICY_AUD });
+      who = roleOf(await verifyAccessJwt(request.headers.get('Cf-Access-Jwt-Assertion'), { teamDomain: env.TEAM_DOMAIN, aud: env.POLICY_AUD }), env);
     } catch { return locked(); }
+    if (!who) return locked();
     const url = new URL(request.url);
+    if (url.pathname.startsWith(WORKSPACE_API)) {
+      try { return await handleWorkspace(request, env, ctx, url, who); }
+      catch { return new Response(JSON.stringify({ error: 'server', plain: 'The shared workspace hit an error. Your drafts on this device are unaffected.' }), { status: 500, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }); }
+    }
+    if (who.role !== 'founder') return new Response(JSON.stringify({ error: 'agent-scope', plain: 'An agent token reaches the shared workspace only.' }), { status: 403, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...HARDEN } });
     if (url.pathname.startsWith('/concept-art/studio/api/')) {
       if (url.pathname.startsWith('/concept-art/studio/api/sunburst/')) {
         try { return await handleSunburst(request, env, ctx, url); }

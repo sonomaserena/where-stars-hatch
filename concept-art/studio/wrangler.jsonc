@@ -9,6 +9,11 @@
 // SUNBURST_LEDGER, a SQLite-backed Durable Object (available on the Workers Free plan) that keeps the
 // optional Sunburst provider's budget ledger (M5, D-036). The OpenAI key is the Worker secret OPENAI_API_KEY,
 // set in the dashboard, never in this file; without it the Studio works and Sunburst reports itself unavailable.
+// The shared workspace (M6 Stage 2, D-042) adds two more SQLite-backed Durable Object classes: WORKSPACE_INDEX
+// (projects, revision history, blob records, quota) and WORKSPACE_SHARDS (picture bytes, in sixteen objects so none
+// passes the free plan's 1 GB per object). WORKSPACE_LIMIT_BYTES caps the whole workspace inside the free plan's
+// 5 GB. STUDIO_AGENT_CLIENT_IDS lists the Access service tokens allowed to deliver drafts ("<client id>:<label>");
+// client ids are not secrets. Empty means no agent can reach the Studio, whatever the Access policies say.
 {
   "name": "where-stars-hatch-studio",
   "main": "deploy/worker.js",
@@ -19,9 +24,18 @@
   "vars": {
     "TEAM_DOMAIN": "https://yellow-morning-f0a9.cloudflareaccess.com",
     "POLICY_AUD": "00b50ff80c7a8f816da92726e915a682bdc25d5324a5ff7cbc1a02fb7bbe7a72",
-    "SUNBURST_BUDGET_USD": "2.00"
+    "SUNBURST_BUDGET_USD": "2.00",
+    "WORKSPACE_LIMIT_BYTES": "4000000000",
+    "STUDIO_AGENT_CLIENT_IDS": ""
   },
-  "durable_objects": { "bindings": [{ "name": "SUNBURST_LEDGER", "class_name": "SunburstLedger" }] },
-  "migrations": [{ "tag": "v1-sunburst-ledger", "new_sqlite_classes": ["SunburstLedger"] }],
+  "durable_objects": { "bindings": [
+    { "name": "SUNBURST_LEDGER", "class_name": "SunburstLedger" },
+    { "name": "WORKSPACE_INDEX", "class_name": "WorkspaceIndex" },
+    { "name": "WORKSPACE_SHARDS", "class_name": "WorkspaceShard" }
+  ] },
+  "migrations": [
+    { "tag": "v1-sunburst-ledger", "new_sqlite_classes": ["SunburstLedger"] },
+    { "tag": "v2-shared-workspace", "new_sqlite_classes": ["WorkspaceIndex", "WorkspaceShard"] }
+  ],
   "assets": { "directory": "./dist-host", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "none", "html_handling": "auto-trailing-slash" }
 }

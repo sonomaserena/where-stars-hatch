@@ -2,7 +2,7 @@
 // (immutable project snapshots). Browser storage is a draft cache, not durable custody: the
 // Studio keeps offering project-file backups, and committed files remain the record.
 const DB = 'wsh-concept-studio';
-const VERSION = 2; // 2 adds the device library layer (M4c)
+const VERSION = 3; // 2 adds the device library layer (M4c); 3 adds each draft's shared-workspace state (M6 Stage 2)
 let dbp;
 
 function db() {
@@ -15,8 +15,9 @@ function db() {
         d.createObjectStore('snapshots', { keyPath: 'key', autoIncrement: true }).createIndex('project', 'projectId');
       }
       if (e.oldVersion < 2) d.createObjectStore('library', { keyPath: 'id' }).createIndex('kind', 'kind');
+      if (e.oldVersion < 3) d.createObjectStore('sync', { keyPath: 'id' });
     };
-    r.onsuccess = () => ok(r.result);
+    r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbp = null; }; ok(r.result); }; // let a newer Studio tab upgrade
     r.onerror = () => fail(r.error);
   });
   return dbp;
@@ -39,7 +40,15 @@ const summary = (project) => ({ title: [project.asset?.code, project.asset?.titl
 
 export const saveDraft = (project) => run('drafts', 'readwrite', (s) => s.put({ id: project.id, ...summary(project), updatedAt: new Date().toISOString(), project }));
 export const getDraft = (id) => run('drafts', 'readonly', (s) => s.get(id));
-export const deleteDraft = (id) => run('drafts', 'readwrite', (s) => s.delete(id));
+export const deleteDraft = async (id) => { await run('drafts', 'readwrite', (s) => s.delete(id)); await deleteSync(id); };
+export const allDrafts = () => run('drafts', 'readonly', (s) => s.getAll());
+
+// Each draft's place in the shared workspace (M6 Stage 2): the revision it was last in step with and whether it has
+// edits waiting to be sent. This device's own bookkeeping: it never travels in backups or project files.
+export const getSync = (id) => run('sync', 'readonly', (s) => s.get(id));
+export const putSync = (rec) => run('sync', 'readwrite', (s) => s.put(rec));
+export const deleteSync = (id) => run('sync', 'readwrite', (s) => s.delete(id));
+export const listSync = () => run('sync', 'readonly', (s) => s.getAll());
 export async function listDrafts() {
   const all = await run('drafts', 'readonly', (s) => s.getAll());
   return all.map(({ project, ...meta }) => ({ ...meta, assignment: meta.assignment ?? assignmentOf(project), plan: meta.plan ?? project?.production?.plan?.id ?? null }))
@@ -85,13 +94,13 @@ export async function exportAll() {
 }
 export async function importAll(bundle) {
   if (bundle?.format !== BACKUP_FORMAT || !Array.isArray(bundle.drafts)) throw Error('This file is not a Studio backup');
-  const result = { added: 0, updated: 0, keptNewer: 0, revisions: 0, libraryItems: 0 };
+  const result = { added: 0, updated: 0, keptNewer: 0, revisions: 0, libraryItems: 0, ids: [] };
   for (const d of bundle.drafts) {
     if (!d?.id || !d.project?.template) continue;
     const local = await getDraft(d.id);
     if (local && local.updatedAt >= d.updatedAt) { result.keptNewer++; continue; }
     await run('drafts', 'readwrite', (s) => s.put(d));
-    result[local ? 'updated' : 'added']++;
+    result[local ? 'updated' : 'added']++; result.ids.push(d.id);
   }
   const existing = new Set((await run('snapshots', 'readonly', (s) => s.getAll())).map((s) => `${s.projectId}|${s.at}|${s.label}`));
   for (const s of bundle.snapshots ?? []) {

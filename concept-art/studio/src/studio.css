@@ -135,6 +135,12 @@ main { flex: 1; min-height: 0; position: relative; }
 .drafts { display: grid; gap: 8px; }
 .draft { display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; flex-wrap: wrap; }
 .draft .t { flex: 1; min-width: 160px; }
+.chips i.sync-chip { color: var(--muted, #6b5a4e); }
+.chips i.sync-chip.agent { background: #F4E7C9; }
+.chips i.sync-chip.new { border-style: dashed; }
+.shared-history { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
+.shared-history .hist { justify-content: space-between; flex-wrap: wrap; }
+button.danger { color: #8A2B1F; }
 .panelbox { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 #view-library .page, #view-plans .page { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
 #library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; align-content: start; }

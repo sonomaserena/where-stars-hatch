@@ -17,6 +17,8 @@ export function startServer(p = port) {
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(); return; }
     let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (path === '/') { res.writeHead(302, { Location: '/concept-art/studio/' }).end(); return; }
+    // The shared workspace (M6 Stage 2) lives only on the hosted Studio; here the Studio is told so, quietly.
+    if (path === '/concept-art/studio/api/workspace/status') { res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end('{"available":false}'); return; }
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(root, path));
     if (!file.startsWith(root + sep) || file.split(sep).some((part) => part.startsWith('.') && part.length > 1)) { res.writeHead(403).end(); return; }

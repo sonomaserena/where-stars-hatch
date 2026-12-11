@@ -63,6 +63,15 @@
       <div id="home-batch-list" class="checklist"></div>
       <div class="row"><button id="home-batch-run" class="primary">Package selected</button></div>
     </details>
+    <section id="home-shared" hidden>
+      <h2>Shared workspace <button type="button" class="ctx-help" data-help-tip="shared-workspace" aria-label="What does this mean?">?</button></h2>
+      <div class="panelbox">
+        <p class="muted" id="shared-status" role="status"></p>
+        <label class="row"><input type="checkbox" id="share-toggle"> Share drafts from this device automatically</label>
+        <div id="shared-list" class="drafts"></div>
+        <details id="shared-trash" hidden><summary>Shared trash</summary><div id="shared-trash-list" class="drafts"></div></details>
+      </div>
+    </section>
     <h2>Backup and recovery <button type="button" class="ctx-help" data-help-tip="backup" aria-label="What does this mean?">?</button></h2>
     <div class="panelbox">
       <p class="muted" id="storage-note"></p>

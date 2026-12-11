@@ -18,6 +18,7 @@ import { createGenerateView } from './generate-view.js';
 import { displayName, sourceName, placementsOf, extensionOf } from './artwork-names.js';
 import { planChoices, planState, linkMismatch, linkPlan } from './plan-link.js';
 import { createHelp, helpTip } from './help.js';
+import { createWorkspace } from './workspace.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -90,7 +91,7 @@ async function resolveSources(project) {
 const pageSlots = () => state.template.slots.filter((s) => !s.page || s.page === state.page);
 const slotById = (id) => state.template.slots.find((s) => s.id === id);
 
-async function openProject(project, { note } = {}) {
+async function openProject(project, { note, stay = false } = {}) {
   // Save the sheet being left first: its pending autosave must not be cancelled by the switch.
   if (state.project && state.saveState === 'Unsaved changes') await saveNow();
   const { template, layout } = await resolveTemplate(project.template, loadJson);
@@ -103,9 +104,9 @@ async function openProject(project, { note } = {}) {
   state.saveState = 'No changes yet'; clearTimeout(saveTimer);
   await resolveSources(state.project);
   await generate.reload().catch(() => {});
-  showView('sheet');
+  if (!stay) showView('sheet'); // stay: the shared workspace swapped the open sheet while you were elsewhere
   refresh(); renderSaveState();
-  fitStage();
+  if (!stay) fitStage(); else state.fitView = true;
   await loadLibrary().catch(() => null);
   const mismatch = linkMismatch(state.project, state.library?.register);
   if (mismatch) toast(`${mismatch.text.split('. ')[0]}. See Handoff → Plan.`);
@@ -208,8 +209,101 @@ async function saveNow() {
   try {
     await store.saveDraft(state.project);
     state.saveState = 'Draft saved on this device ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    workspace.edited(state.project.id).catch(() => {});
   } catch (e) { state.saveState = 'not saved locally: ' + e.message; }
   renderSaveState();
+}
+
+// ---------- shared workspace (M6 Stage 2) ----------
+// Hidden unless the hosted Studio has it switched on; drafts on this device work exactly as before without it.
+
+const workspace = createWorkspace({ base: STUDIO, hooks: {
+  currentId: () => state.project?.id ?? null,
+  unsaved: (id) => state.project?.id === id && state.saveState === 'Unsaved changes',
+  reopen: async (project, note) => {
+    let carried = false;
+    if (state.saveState === 'Unsaved changes') {
+      if (state.project?.id === project.id) return; // never replace unsaved work; its next save keeps both versions
+      project = { ...state.project, id: project.id }; carried = true; // carry the latest edits into the kept copy
+    }
+    state.saveState = 'No changes yet'; clearTimeout(saveTimer);
+    await openProject(project, { note, stay: state.view !== 'sheet' });
+    if (carried) await saveNow();
+  },
+  changed: () => {
+    if (state.view !== 'projects') return;
+    renderShared();
+    clearTimeout(renderDrafts.t); renderDrafts.t = setTimeout(() => renderDrafts({ onlyIfChanged: true }), 120);
+  },
+  toast,
+} });
+
+const when = (iso) => (iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '');
+const mb = (n) => `${(n / 1e6).toLocaleString(undefined, { maximumFractionDigits: n < 1e7 ? 1 : 0 })} MB`;
+function syncChip(id) {
+  const w = workspace.state;
+  if (w.available !== true) return '';
+  const r = w.records.get(id);
+  const text = !r ? (workspace.sharing() ? 'Waiting to share' : 'On this device only')
+    : r.keptFrom ? 'Your edits, kept beside a change made elsewhere'
+    : r.state === 'removed' ? 'On this device only'
+    : r.state === 'trashed' ? 'In the shared trash · kept here'
+    : r.error && r.dirty ? 'Not shared yet: will try again'
+    : r.dirty ? 'Waiting to share'
+    : r.rev ? `Shared · revision ${r.rev}` : 'Waiting to share';
+  return ` <span class="chips"><i class="sync-chip">${esc(text)}</i></span>`;
+}
+function renderShared() {
+  const w = workspace.state, box = $('home-shared');
+  if (!box) return;
+  box.hidden = w.available === false || w.available === null;
+  if (box.hidden) return;
+  $('share-toggle').checked = workspace.sharing();
+  $('shared-status').textContent = w.available === 'signed-out' ? 'Sign in again to reach the shared workspace. Your drafts on this device are safe.'
+    : !navigator.onLine ? 'Offline. Changes wait on this device and are shared when you reconnect.'
+    : w.busy || w.message || (w.status ? `Shared between your signed-in devices · ${mb(w.status.usedBytes)} of ${mb(w.status.limitBytes)} used` : '');
+  const onDevice = (id) => w.records.has(id) && w.records.get(id).rev != null;
+  $('shared-list').innerHTML = w.projects.length ? w.projects.map((p) => {
+    const from = p.origin === 'agent' ? `<i class="sync-chip agent">From ${esc(p.createdBy)}</i>` : '';
+    const here = onDevice(p.id) ? '<i class="sync-chip">On this device</i>' : '<i class="sync-chip new">Not on this device yet</i>';
+    return `<div class="draft shared-row" data-shared-row="${esc(p.id)}"><div class="t"><strong>${esc(p.title)}</strong> <span class="chips">${from}${here}</span>
+      <div class="muted">${esc(p.template)} · revision ${p.head} · ${esc(when(p.headAt))} · by ${esc(p.headRole === 'agent' ? p.headBy : 'you')}</div></div>
+      <button data-shared-open="${esc(p.id)}">Open</button><button class="ghost" data-shared-history="${esc(p.id)}">History</button><button class="ghost" data-shared-trash="${esc(p.id)}">Move to shared trash</button>
+      <div class="shared-history" data-history-for="${esc(p.id)}" ${state.sharedHistory?.id === p.id ? '' : 'hidden'}>${state.sharedHistory?.id === p.id ? state.sharedHistory.html : ''}</div></div>`;
+  }).join('') : '<p class="muted">Nothing shared yet. Drafts you edit here, and drafts your agents deliver, appear in this list on every device.</p>';
+  $('shared-trash').hidden = !w.trash.length;
+  $('shared-trash-list').innerHTML = w.trash.map((p) => `<div class="draft"><div class="t"><strong>${esc(p.title)}</strong><div class="muted">revision ${p.head} · moved to the trash ${esc(when(p.trashedAt))}</div></div>
+    <button data-shared-untrash="${esc(p.id)}">Take out of trash</button><button class="ghost danger" data-shared-purge="${esc(p.id)}">Delete forever</button></div>`).join('');
+  for (const el of document.querySelectorAll('[data-sync-chip]')) el.innerHTML = syncChip(el.dataset.syncChip);
+}
+async function showHistory(id, { refresh = false } = {}) {
+  const box = document.querySelector(`[data-history-for="${CSS.escape(id)}"]`);
+  if (!box) return;
+  if (!box.hidden && !refresh) { box.hidden = true; state.sharedHistory = null; return; }
+  box.hidden = false; box.innerHTML = '<p class="muted">Reading the history…</p>';
+  const { project: p, revisions } = await workspace.history(id);
+  state.sharedHistory = { id, html: '' };
+  state.sharedHistory.html = `<p class="muted">Every revision is kept. Opening one makes a separate copy; making one the newest adds it as a new revision, so nothing is lost.</p>`
+    + revisions.slice(0, 40).map((r) => `<div class="row hist"><span><b>Revision ${r.n}</b> <span class="muted">${esc(when(r.at))} · ${esc(r.role === 'agent' ? r.by : 'you')}${r.note ? ` · ${esc(r.note)}` : ''}${r.n === p.head ? ' · newest' : ''}</span></span>
+      <button class="ghost" data-shared-copy="${esc(id)}" data-rev="${r.n}">Open a copy</button>${r.n === p.head ? '' : `<button class="ghost" data-shared-restore="${esc(id)}" data-rev="${r.n}">Make this the newest</button>`}</div>`).join('')
+    + (revisions.length > 40 ? `<p class="muted">${revisions.length - 40} older revisions are kept too.</p>` : '');
+  const now = document.querySelector(`[data-history-for="${CSS.escape(id)}"]`); // the list may have been redrawn meanwhile
+  if (now) { now.hidden = false; now.innerHTML = state.sharedHistory.html; }
+}
+async function onShared(t) {
+  const id = t.dataset.sharedOpen ?? t.dataset.sharedHistory ?? t.dataset.sharedTrash ?? t.dataset.sharedUntrash ?? t.dataset.sharedPurge ?? t.dataset.sharedCopy ?? t.dataset.sharedRestore;
+  if (!id) return false;
+  if (t.dataset.sharedOpen) await openProject(await workspace.open(id), { note: 'Opened from the shared workspace' });
+  if (t.dataset.sharedHistory) await showHistory(id);
+  if (t.dataset.sharedCopy) { const c = await workspace.copyOf(id, Number(t.dataset.rev)); await openProject(c, { note: `Opened a copy of revision ${t.dataset.rev}` }); }
+  if (t.dataset.sharedRestore && confirm(`Make revision ${t.dataset.rev} the newest? The current newest stays in the history.`)) { await workspace.restore(id, Number(t.dataset.rev)); toast(`Revision ${t.dataset.rev} is the newest again`); await showHistory(id, { refresh: true }); }
+  if (t.dataset.sharedTrash) { await workspace.trash(id, true); toast('Moved to the shared trash. Drafts on your devices are kept.'); }
+  if (t.dataset.sharedUntrash) { await workspace.trash(id, false); toast('Taken out of the shared trash'); }
+  if (t.dataset.sharedPurge && confirm('Delete this project and its whole history from the shared workspace for good? Drafts already on your devices stay there, and a picture another project uses is kept.')) {
+    const r = await workspace.purge(id); toast(`Deleted for good: ${r.revisions} revisions, ${mb(r.freedBytes)} freed`);
+  }
+  renderHome();
+  return true;
 }
 state.saved = () => saveNow();
 function renderSaveState() { $('save-state').textContent = state.saveState; if (state.template) renderPageState(); }
@@ -531,6 +625,23 @@ function renderPlans() {
     <div class="row"><button data-new-for-plan="${esc(p.id)}">New sheet for this plan</button></div>`;
 }
 
+// The drafts on this device. The shared workspace redraws it when it adds or updates a draft in the background,
+// and only then, so ticked boxes in the batch list are not lost to an unrelated refresh.
+async function renderDrafts({ onlyIfChanged = false } = {}) {
+  try {
+    const drafts = await store.listDrafts();
+    const sig = drafts.map((d) => `${d.id}@${d.updatedAt}`).join('|');
+    if (onlyIfChanged && sig === renderDrafts.sig) return;
+    renderDrafts.sig = sig;
+    const last = drafts[0];
+    $('home-continue').innerHTML = last ? `<div class="t"><div class="muted">Continue where you left off</div><b>${esc(last.title)}</b><div class="muted">${esc(last.template)} · saved ${new Date(last.updatedAt).toLocaleString()}</div></div><button class="primary" data-draft="${esc(last.id)}">Continue</button>` : '';
+    $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong><span data-sync-chip="${esc(d.id)}">${syncChip(d.id)}</span><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
+      : '<p class="muted">No drafts on this device yet. Every change you make is saved here automatically.</p>';
+    $('home-batch').hidden = drafts.length < 2;
+    $('home-batch-list').innerHTML = drafts.map((d) => `<label class="row"><input type="checkbox" data-batch-draft="${esc(d.id)}"> <span><b>${esc(d.title)}</b> <span class="muted">${esc(d.assignment ?? d.template)}</span></span></label>`).join('');
+  } catch (e) { $('home-drafts').innerHTML = `<p class="warn">Local storage unavailable: ${esc(e.message)}</p>`; }
+}
+
 async function renderHome() {
   // Template shelves render at once; each thumbnail fills in when its layout's first page is known.
   const layouts = layoutEntries();
@@ -548,18 +659,11 @@ async function renderHome() {
     const img = document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`);
     if (img) { img.onerror = () => img.remove(); img.src = new URL(`previews/${l.id}-${l.pages[0].id}.jpg`, STUDIO).href; }
   }).catch(() => document.querySelector(`img[data-preview="${CSS.escape(e.key)}"]`)?.remove());
-  try {
-    const drafts = await store.listDrafts();
-    const last = drafts[0];
-    $('home-continue').innerHTML = last ? `<div class="t"><div class="muted">Continue where you left off</div><b>${esc(last.title)}</b><div class="muted">${esc(last.template)} · saved ${new Date(last.updatedAt).toLocaleString()}</div></div><button class="primary" data-draft="${esc(last.id)}">Continue</button>` : '';
-    $('home-drafts').innerHTML = drafts.length ? drafts.map((d) => `<div class="draft"><div class="t"><strong>${esc(d.title)}</strong><div class="muted">${esc(d.template)} · ${new Date(d.updatedAt).toLocaleString()}</div></div><button data-draft="${esc(d.id)}">Open</button><button class="ghost" data-delete-draft="${esc(d.id)}">Delete</button></div>`).join('')
-      : '<p class="muted">No drafts on this device yet. Every change you make is saved here automatically.</p>';
-    $('home-batch').hidden = drafts.length < 2;
-    $('home-batch-list').innerHTML = drafts.map((d) => `<label class="row"><input type="checkbox" data-batch-draft="${esc(d.id)}"> <span><b>${esc(d.title)}</b> <span class="muted">${esc(d.assignment ?? d.template)}</span></span></label>`).join('');
-  } catch (e) { $('home-drafts').innerHTML = `<p class="warn">Local storage unavailable: ${esc(e.message)}</p>`; }
+  await renderDrafts();
   const lib = await loadLibrary().catch(() => null);
   $('home-repo').innerHTML = lib ? lib.projects.map((p) => `<div class="row"><button data-repo-project="${esc(p.path)}">Open</button><span><strong>${esc([p.asset?.code, p.asset?.title].filter(Boolean).join(' ') || p.id)}</strong> <span class="muted">${esc(p.template.id)} r${p.template.revision} · ${esc(p.status)}</span></span></div>`).join('') : '';
   $('storage-note').textContent = state.storage;
+  renderShared();
   renderReady();
 }
 
@@ -574,7 +678,7 @@ function showView(v) {
   document.querySelector('[data-view="sheet"]').disabled = !state.project;
   if (v === 'sheet') requestAnimationFrame(() => { if (state.fitView) fitStage(); });
   if (v !== 'sheet') closeTool();
-  if (v === 'projects') saved.then(renderHome);
+  if (v === 'projects') saved.then(() => { renderHome(); workspace.flush().then(() => workspace.pull()); });
   if (v === 'library') loadLibrary().then(() => library.show()).catch((e) => toast(e.message));
   if (v === 'plans') loadLibrary().then(renderPlans).catch((e) => toast(e.message));
   if (v === 'assets') assets.show().catch((e) => toast(e.message));
@@ -880,6 +984,7 @@ async function backupAll() {
 async function restoreBackup(file) {
   const r = await store.importAll(JSON.parse(await file.text()));
   await generate.reload().catch(() => {});
+  for (const id of r.ids) await workspace.edited(id).catch(() => {});
   await renderHome();
   toast(`Restored: ${r.added} new, ${r.updated} updated, ${r.keptNewer} kept (newer here), ${r.revisions} revisions, ${r.libraryItems} library items`);
   return r;
@@ -1323,9 +1428,13 @@ function bind() {
     try { await restoreBackup(f); } catch (err) { toast('Could not restore: ' + err.message); }
     e.target.value = '';
   });
-  addEventListener('online', renderNet); addEventListener('offline', renderNet); renderNet();
+  addEventListener('online', () => { renderNet(); workspace.pull(); }); addEventListener('offline', () => { renderNet(); renderShared(); }); renderNet();
   // iOS can suspend a backgrounded page before a pending autosave fires: save as the page is hidden.
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && state.saveState === 'Unsaved changes') saveNow(); });
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState === 'hidden') { if (state.saveState === 'Unsaved changes') await saveNow(); workspace.flush(); }
+    else if (Date.now() - workspace.state.lastPull > 30000) workspace.pull(); // back from another device: catch up
+  });
+  $('share-toggle').addEventListener('change', (e) => workspace.setSharing(e.target.checked));
   for (const id of ['library-detail', 'plan-detail']) $(id).addEventListener('click', (e) => { if (e.target.closest('[data-close-detail]')) $(id).classList.remove('open'); });
   document.querySelector('header nav').addEventListener('click', (e) => { const b = e.target.closest('[data-view]'); if (b && !b.disabled) showView(b.dataset.view); });
   $('pages').addEventListener('click', (e) => { const b = e.target.closest('[data-page]'); if (b) setPage(b.dataset.page); });
@@ -1492,7 +1601,8 @@ function bind() {
       if (t.id === 'home-batch-run') return await packageDrafts([...document.querySelectorAll('[data-batch-draft]:checked')].map((x) => x.dataset.batchDraft));
       if (t.dataset.new) await newSheet(t.dataset.new);
       if (t.dataset.draft) { const d = await store.getDraft(t.dataset.draft); await openProject(d.project, { note: 'Opened local draft' }); }
-      if (t.dataset.deleteDraft && confirm('Delete this local draft? Download a project file first if you need it.')) { await store.deleteDraft(t.dataset.deleteDraft); renderHome(); }
+      if (t.dataset.deleteDraft && confirm(workspace.state.records.get(t.dataset.deleteDraft)?.rev ? 'Delete this draft from this device? Its shared copy stays in the shared workspace.' : 'Delete this local draft? Download a project file first if you need it.')) { await store.deleteDraft(t.dataset.deleteDraft); await workspace.forget(t.dataset.deleteDraft); renderHome(); }
+      if (await onShared(t)) return;
       if (t.dataset.repoProject) await openProject(await loadJson(t.dataset.repoProject), { note: 'Opened repository project' });
     } catch (err) { toast(err.message); }
   });
@@ -1653,8 +1763,9 @@ state.ready = (async () => {
       await openProject(await loadJson(q));
     } else showView(params.get('view') ?? 'projects');
   } catch (e) { $('project-name').textContent = 'Error: ' + e.message; throw e; }
+  workspace.probe().then((on) => on === true && workspace.pull()).catch(() => {});
 })();
 state.api = { assets, library, batchUI, generate, help, placeGenerated, fillFromFiles, fillFromCrops, packageDrafts, newSheetForPlan, newSheetForAssignment, assignIdentity, loadLibrary, exportSvgString, exportPngBlob, exportPdfBlob, buildPackage, readiness, renderHandoff, exportPanelsZip, exportSpecJson, openProject, newSheet, setOptions, setPage, select, useArtwork, showView, render,
   showTool, closeTool, undo, redo, fitStage, zoomBy, openCrop, backupAll, restoreBackup, commit: (patch, note, id) => commit(patch, note, id),
   fillPlaceholders: async () => setProject(await fillPlaceholders(state.project, state.template), { resolve: true }),
-  clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store };
+  clearPlaceholders: () => setProject(clearPlaceholders(state.project)), store, workspace };

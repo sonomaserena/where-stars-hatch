@@ -188,7 +188,7 @@ Built December 10, 2026 by Claude Code. Still plain HTML, CSS and JavaScript mod
 - Tested only in Chromium, including its phone and tablet emulation. Real iOS Safari and the founder's iPad are untested. They are the first M2b task.
 - Cropping uses number fields. Direct touch cropping and panning on the sheet are not built yet.
 - Browser storage can be cleared by the system. The home page says whether the browser agreed to keep it. Project files remain the backup, and committed files remain the record.
-- Revisions are kept per device. Nothing syncs between devices; move work with project files.
+- Revisions are kept per device. Nothing syncs between devices; move work with project files. (M6 Stage 2 adds the shared workspace.)
 - Library entries carry no per-sheet approval status, because the inventory does not record one consistently. Plans do carry theirs.
 - The service worker serves the shell offline only after the Studio has been opened once online. Artwork works offline only after it has been opened.
 - Not deployed. Private Cloudflare hosting needs separate founder authorization and access verification.
@@ -227,7 +227,7 @@ Built December 10, 2026 by Claude Code under [D-025](../../design/decisions.md#d
 **Limits.**
 
 - Founder testing on both devices passed. Individual stress measurements (e.g. peak memory for large 2× exports) and itemized results for share sheet, installed-app offline use and sign-in were not separately recorded; do not treat this as a failed or outstanding functional acceptance gate. Revisit only for material defects, new scope or specific measurement needs.
-- Each device keeps its own drafts. Nothing syncs, so move work with backup or project files.
+- Each device keeps its own drafts. Nothing syncs, so move work with backup or project files. (M6 Stage 2 adds the shared workspace.)
 - Pinch on artwork scales it around the panel's own anchor, not exactly under the fingers.
 - The phone sheet canvas is small in portrait because sheets are landscape; turn the phone or zoom in.
 
@@ -629,6 +629,27 @@ Unchanged: storage formats (all additions are optional fields), the Worker's Acc
 - `node validate.mjs`, `node tools/build-library.mjs --check`, `node tools/build-site.mjs`.
 - No Sunburst request was sent; no artwork was generated. Simulated viewports in local Chromium only. The founder's own iPad and iPhone are the acceptance devices; G5 is not accepted until the founder confirms it.
 
+## M6 Stage 2: the shared workspace
+
+Founder assignment, December 11, 2026 ([D-042](../../design/decisions.md#d-042--concept-art-studio-m6-stage-2-the-shared-workspace)). Drafts travel privately between the founder's signed-in devices, and drafts an agent composes appear in **Projects** by themselves. The Studio stays local-first: every change is saved on the device exactly as before, and the workspace is a second place drafts go to.
+
+- **Server** (`deploy/workspace.js`, routes under `api/workspace/`). Two SQLite-backed Durable Object classes, available on the Workers Free plan: `WorkspaceIndex` (projects, immutable revisions, blob records, quota, request receipts) and `WorkspaceShard` (picture bytes in 1 MiB parts, sixteen objects by the first hex digit of the hash, so none nears the free plan's 1 GB per object). `WORKSPACE_LIMIT_BYTES` caps the whole workspace at 4 GB, inside the free 5 GB. Unfinished uploads are released after 24 hours.
+- **Projects travel as manifests** (`src/workspace-core.js`). A manifest is the ordinary project with each supplied picture's bytes taken out and stored once by SHA-256. Repository artwork keeps its path and placeholder drawings stay inline. Opening rebuilds the same self-contained project, key for key, so local drafts, project files and backups are unchanged. Only PNG, JPEG, WebP, GIF, AVIF and HEIC are stored, never SVG. Every part and every whole picture is checked against its hash on the way in, and again by the reader on the way out.
+- **Nothing is overwritten.** A writer names the revision it started from. If the shared copy moved meanwhile, the server answers with a conflict and stores nothing. The Studio then keeps both: the shared revision becomes the draft, and this device's edits become a separate draft marked **Your edits, kept beside a change made elsewhere**. There is no timestamp-wins merge. A repeated request (same request id) returns its first answer. History keeps every revision; **Make this the newest** adds an old one again as a new revision.
+- **Sync in the Studio** (`src/workspace.js`, `src/workspace-client.js`). A draft is shared about eight seconds after edits settle, on leaving the sheet, and when the page is hidden. Projects, start-up, reconnecting and returning to the page catch up: drafts already on the device move forward unless they hold unsent edits. Each device records its place per draft in a new IndexedDB store, `sync` (database version 3). That record never travels in backups or project files. **Share drafts from this device automatically** turns sending off per device. The shared trash keeps drafts on devices; **Delete forever** removes the shared copy and only the bytes no other project uses.
+- **Who may do what** (`deploy/worker.js`). A founder sign-in reaches everything, as before. An Access service token reaches only `api/workspace/`, and only when its client id is listed in `STUDIO_AGENT_CLIENT_IDS`. Any other service token is locked out. An agent can add new projects only. It cannot add revisions to an existing project, restore, trash or delete, and it cannot set reviews, locks or review-log entries. It may carry the founder's over unchanged from a shared revision it names as its base, and the server compares them field for field. Changes need `X-Studio-Request: 1` and same-origin browser headers. Downloads are `application/octet-stream` attachments.
+- **Not switched on, not shown.** Without the two bindings, or on `serve.mjs`, the start-up question gets a quiet `{"available": false}` and the Studio looks and behaves exactly as before.
+- **Agents.** `studio-agent` gains `publish`, `pull`, `status` and `run --publish` ([studio-agent/README.md](../../studio-agent/README.md#shared-workspace-delivery)).
+- **Guide.** The switch-devices task, two contextual notes, the quick reference and troubleshooting describe the shared workspace. PDFs rebuilt. Shell cache `wsh-studio-v12`.
+
+**Switching it on** (needs founder authorization: it deploys and creates storage). Deploying this Worker creates the two Durable Object classes through the `v2-shared-workspace` migration; there is nothing to create by hand. To let an agent deliver: create an Access service token, add a Service Auth policy for it to the Studio's Access application, and put its client id in `STUDIO_AGENT_CLIENT_IDS` as `<client id>:Claude Code`. The client secret is never stored here. Removing the id locks that agent out at once.
+
+### M6 Stage 2 test record
+
+- `node --test test/*.test.mjs`: 259 tests, all passing. New: `test/workspace.test.mjs` (21: roles, agent scope, locked service tokens, quiet answer when off, same-origin rule, multi-part round trip, single storage, inert downloads, damaged parts, wrong hashes, SVG and HTML refused, missing parts, size and quota limits, expiry, publish and reopen, request ids, conflicts, history and restore, trash and delete forever with shared bytes kept, manifest checks, agent delivery, agent limits, reviews and locks with and without a base) and `test/workspace-e2e.test.mjs` (14 checks in the real Workers runtime: workerd through Miniflare, SQLite-backed objects persisted to disk, the Studio in Chromium as an iPad Pro 11 and an iPhone 13). The e2e test covers: agent delivery into Projects marked as the agent's, byte-for-byte opening, sharing between the devices, a conflict kept as two drafts, offline then reconnect, catching up, history and restore, trash and delete forever, a 60 MB picture byte for byte (0.9 s up and 0.4 s down locally), survival across a runtime restart, and no page errors. It runs when `WSH_MINIFLARE` points at an installed Miniflare. Miniflare is not a dependency; without it the test skips and says so.
+- `node --test studio-agent/test/*.test.mjs`: 30 tests, all passing, including `studio-agent/test/workspace.test.mjs` (CLI delivery behind a stand-in for Access).
+- Not tested: the hosted Studio, real Cloudflare Access with a service token, real iOS Safari, and real artwork. The workspace is not deployed.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).
@@ -641,5 +662,6 @@ Unchanged: storage formats (all additions are optional fields), the Worker's Acc
 - **Guide:** change the Markdown in `guide/`, then follow [Keeping the guide current](guide/MAINTAINING.md). `test/guide.test.mjs` fails until the PDFs are rebuilt.
 - **G4:** accepted by the founder on December 10, 2026, after all seven acceptance checks passed on their iPad and iPhone.
 - **G5:** implemented, integrated and deployed on December 11, 2026; awaiting the founder's check on iPad and iPhone (open BOT-023, import and name a picture, choose and reorder references, preview, rename, and confirm Handoff offers only BOT-023's plan).
+- **M6 Stage 2:** the shared workspace is implemented and tested on branch `claude/m6-stage-1-agent-production-cn9ph8` and is not on main, because pushing `concept-art/` to main deploys. It waits for the founder's deployment authorization. Its acceptance checklist runs on the hosted Studio after deployment.
 - **Next:** the founder's G5 device check. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

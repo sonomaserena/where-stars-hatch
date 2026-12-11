@@ -4,7 +4,7 @@ The Studio agent turns a batch of founder-supplied artwork into a finished, edit
 
 It works for all 18 template families. Nothing in it knows about a particular asset: what a sheet needs comes from the approved plan, the register and the family, and what goes where is written in a job file. BOT-023 is the first real sheet ([job](jobs/BOT-023-species-study-r01.job.json)).
 
-It makes no network requests, spends nothing and deploys nothing. It lives outside `concept-art/` on purpose: nothing here triggers the Studio or game deploy workflows. Decision: [D-041](../design/decisions.md).
+Composing makes no network requests, spends nothing and deploys nothing. Only the shared-workspace commands below talk to the network, and then only to the founder's own Studio. It lives outside `concept-art/` on purpose: nothing here triggers the Studio or game deploy workflows. Decisions: [D-041](../design/decisions.md), and [D-042](../design/decisions.md) for delivery into Projects.
 
 ## What it will not do
 
@@ -90,7 +90,24 @@ The batch can be a folder or a ZIP in the workspace: uploaded to the session, un
 
 The project file embeds every picture, so it is large: 21 panels of real painted artwork come to roughly 70–180 MB. Measured on 2026-12-11 with incompressible synthetic pictures: a 96 MB project opened, verified and reopened unchanged in 3.2 s in desktop Chromium, and a 179 MB project in 5.4 s; both also opened on iPhone 13 and iPad Pro 11 emulation. Emulation runs with desktop memory, so a real iPhone or iPad may behave differently with the largest files; that has not been tested.
 
-Deliver the file however the session can: as a download from the session, an upload to the founder's chosen storage, or on a working branch. Files over 100 MB cannot go into Git. Automatic delivery into the Studio's Projects list is Stage 2 work and does not exist yet.
+Deliver the file however the session can: as a download from the session, an upload to the founder's chosen storage, or on a working branch. Files over 100 MB cannot go into Git. Where the Studio's shared workspace is switched on, publish the draft instead: it then appears by itself in Projects on every device.
+
+## Shared workspace delivery
+
+```sh
+export STUDIO_WORKSPACE_URL=https://<studio address>/concept-art/studio/
+export CF_ACCESS_CLIENT_ID=… CF_ACCESS_CLIENT_SECRET=…   # the Access service token, from a secret store
+node studio-agent/cli.mjs status                      # who you are to the Studio, and the space used
+node studio-agent/cli.mjs run JOB.json --publish      # compose, check, and deliver into Projects
+node studio-agent/cli.mjs publish PROJECT.json        # deliver a project file already made
+node studio-agent/cli.mjs pull <project id> [--rev N] # a shared project as a project file, to continue from
+```
+
+A published draft lands in **Projects → Shared workspace** on the founder's iPhone and iPad, marked **From Claude Code** (or whatever label the founder gave the token). Pictures travel once each, are checked by SHA-256 on the way in and on the way out, and reopen byte for byte.
+
+What an agent may do is narrow, and the server enforces it, not this tool. An agent can deliver new drafts only. It cannot change, restore, trash or delete an existing project; publish under a new id instead (composing does). It cannot add reviews, approvals, locks or review-log entries. A draft continued from the founder's sheet may carry the founder's reviews and locks only unchanged: `pull` the shared revision, compose from it as the job's `base`, and publish with `--base <id>@<revision>`. The server compares them with that revision field for field.
+
+Credentials: the token is the founder's to create (Cloudflare Access → service token), and its client id must be listed in the Studio's `STUDIO_AGENT_CLIENT_IDS`. Keep the secret in an environment variable or a secret store, never in a file here. Where the session's network proxy injects the token, leave both variables unset. In a proxied environment run Node with `NODE_USE_ENV_PROXY=1`. Refusals exit 1 and send nothing further.
 
 ## Tests
 
@@ -98,6 +115,7 @@ Deliver the file however the session can: as a download from the session, an upl
 node --test studio-agent/test/agent.test.mjs     # composition, refusals, protections, all 18 families (Node only)
 node --test studio-agent/test/browser.test.mjs   # the Studio in Chromium: six families, intake analysis, overflow,
                                                  # incomplete sheet, devices, exports and package, a >50 MB project
+node --test studio-agent/test/workspace.test.mjs # publish, pull, status and refusals against the Studio's Worker
 ```
 
 The tests use synthetic pictures that say SYN on them; no concept art is involved.
@@ -106,7 +124,7 @@ The tests use synthetic pictures that say SYN on them; no concept art is involve
 
 - Mapping pictures to panels needs an agent that can look at the contact sheets; filenames rarely settle it.
 - Whether the composed sheet is good is visual judgment. The tool measures overflow, clipping, under-filled panels and source resolution, and draws the previews; the agent must look at them.
-- The founder imports the file by hand (Projects → Open a project file) and reviews every panel in the Studio. The agent cannot approve.
+- Without the shared workspace, the founder imports the file by hand (Projects → Open a project file). Either way the founder reviews every panel in the Studio. The agent cannot approve.
 - Text widths are measured in Chromium. Safari's font rendering may differ slightly; the Studio's own check runs again on the founder's device when the sheet opens.
 - Physical iPhone and iPad import of very large files is untested.
 - Plans that give their panel arrangement as a table (BOT-023 does) still need an agent to read it and write the expectations; the tool does not parse plan prose.

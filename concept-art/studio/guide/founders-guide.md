@@ -459,14 +459,15 @@ Choose the file according to what you need. The down-arrow icon beside Undo and 
 
 *Continue or recover*
 
-Autosave is local to the device/browser. Backups are how you protect work and move it between iPhone and iPad.
+Autosave is local to the device/browser first. Where Projects shows a **Shared workspace**, your drafts also travel privately between your signed-in iPhone and iPad. Backups are how you protect work and keep a copy you hold yourself.
 
 1. **Before closing.** Finish your edit. Check Draft saved on this device and the time beneath the sheet title.
-2. **Save a checkpoint.** Sheet → Name this revision → Save revision. Use Restore beside that named revision when needed.
-3. **Save a portable project.** Export and save → embed images (opens on any device) → Save project file. On another device: Projects → Open a project file, then choose that JSON.
-4. **Back up everything.** Projects → Backup and recovery → Back up all drafts. Save the dated JSON in Files or iCloud Drive. On the other device, Projects → Restore a backup.
+2. **Pick up on the other device.** Projects → Shared workspace → Open. Drafts edited on another device move forward on their own; drafts your agents deliver arrive marked From Claude Code or From Codex. **History** opens a copy of an older revision or makes it the newest again.
+3. **Save a checkpoint.** Sheet → Name this revision → Save revision. Use Restore beside that named revision when needed.
+4. **Save a portable project.** Export and save → embed images (opens on any device) → Save project file. On another device: Projects → Open a project file, then choose that JSON.
+5. **Back up everything.** Projects → Backup and recovery → Back up all drafts. Save the dated JSON in Files or iCloud Drive. On the other device, Projects → Restore a backup.
 
-**Keep in mind:** Restore merges your backup and keeps newer local drafts. It includes local library organization, named revisions and generated or imported artwork. A PDF or PNG cannot restore an editable project.
+**Keep in mind:** If two devices change the same sheet before they catch up, both versions are kept as separate drafts and nothing is overwritten. Moving a shared project to the shared trash keeps the drafts on your devices; Delete forever removes only the shared copy and its history. Restore merges your backup and keeps newer local drafts. It includes local library organization, named revisions and generated or imported artwork. A PDF or PNG cannot restore an editable project.
 
 **Done when:** You have a verified backup outside browser storage.
 
