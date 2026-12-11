@@ -1,6 +1,8 @@
 # Where Stars Hatch · M6 agent-assisted Studio production
 
-**Unapproved architectural proposal · December 11, 2026 · founder review requested.** Baseline: main at `f39c5335a1481c2a35260a5fbfeb2853e8f5a2b8`. No implementation, deployment, generation, account setup or acceptance test is part of this record.
+**Stage 1 approved and implemented · December 11, 2026.** The founder approved Stage 1 (the local pilot) on December 11, 2026, and it is built as the [Studio agent](../studio-agent/README.md) ([D-041](../design/decisions.md)), awaiting founder acceptance on iPhone and iPad. Stages 2–4 below remain proposals, each needing its own approval; nothing here authorizes infrastructure, spending, generation or deployment.
+
+*Original proposal, December 11, 2026.* Baseline: main at `f39c5335a1481c2a35260a5fbfeb2853e8f5a2b8`. No implementation, deployment, generation, account setup or acceptance test is part of this record.
 
 **Decision requested:** authorize a file-in/file-out pilot with Codex or Claude Code, using a structured composition command and the Studio's own preview and export paths. The founder can open one editable project on either device today using the existing import workflow. Automatic appearance in Projects requires a second milestone. Defer remote MCP, cloud binary storage and all spending decisions until the pilot establishes where they would save work.
 

@@ -1,0 +1,192 @@
+{
+  "format": "wsh-studio-agent-job",
+  "version": 1,
+  "title": "BOT-023 Cream button mushroom · species study r01 · founder artwork pilot",
+  "plan": "BOT-023-species-study-r01",
+  "assignment": "BOT-023-species-study",
+  "family": "botanical-study@1",
+  "intake": "../intake/BOT-023",
+  "layout": {},
+  "artwork": [],
+  "panels": {
+    "species.turnaround.front": {
+      "art": null,
+      "crop": "content",
+      "pad": 0.06,
+      "groundY": "content-bottom",
+      "scaleGroup": "turnaround",
+      "label": "FRONT",
+      "sublabel": "0°",
+      "expect": "Mature specimen, front at 0°, isolated on the common ground line"
+    },
+    "species.turnaround.three-quarter": {
+      "art": null,
+      "crop": "content",
+      "pad": 0.06,
+      "groundY": "content-bottom",
+      "scaleGroup": "turnaround",
+      "label": "THREE-QUARTER",
+      "sublabel": "45°",
+      "expect": "The identical specimen at 45°, same scale and ground"
+    },
+    "species.turnaround.side": {
+      "art": null,
+      "crop": "content",
+      "pad": 0.06,
+      "groundY": "content-bottom",
+      "scaleGroup": "turnaround",
+      "label": "SIDE",
+      "sublabel": "90°",
+      "expect": "The identical specimen at 90°, same scale and ground"
+    },
+    "species.turnaround.back": {
+      "art": null,
+      "crop": "content",
+      "pad": 0.06,
+      "groundY": "content-bottom",
+      "scaleGroup": "turnaround",
+      "label": "BACK",
+      "sublabel": "180°",
+      "expect": "The identical specimen at 180°, same scale and ground"
+    },
+    "species.scale.with-resident": {
+      "art": null,
+      "label": "WITH A RESIDENT",
+      "sublabel": "common scale",
+      "expect": "Neutral generic standing resident silhouette with the mushroom at the proposed 0.12 resident height; no new resident design"
+    },
+    "species.anatomy.underside": {
+      "art": null,
+      "label": "GILLS / UNDERSIDE",
+      "expect": "Oblique underside of the same mature cap, radial gill structure visible"
+    },
+    "species.anatomy.attachment": {
+      "art": null,
+      "label": "STEM & ATTACHMENT",
+      "expect": "Isolated side/base view with clean stem contact; a separate soil cross-section if useful"
+    },
+    "species.anatomy.bloom": {
+      "art": null,
+      "label": "BUTTON & MATURE CAP",
+      "expect": "Two developmental states, closed button and mature cap, at common scale"
+    },
+    "species.anatomy.seed": {
+      "art": null,
+      "label": "CAP RIM & GILLS",
+      "expect": "Close rim-to-gill transition with the recessed underside"
+    },
+    "species.distance.phone-read": {
+      "art": null,
+      "label": "PHONE READ",
+      "sublabel": "silhouette",
+      "expect": "Three small spaced mushrooms at a path edge, reading as silhouette with cap/stem contrast"
+    },
+    "species.seasons.spring": {
+      "art": null,
+      "scaleGroup": "seasons",
+      "label": "SPRING",
+      "expect": "Fresh moss and emerging buttons; same view, scale and camera as the other seasons"
+    },
+    "species.seasons.summer": {
+      "art": null,
+      "scaleGroup": "seasons",
+      "label": "SUMMER",
+      "expect": "Mature cream specimen, fuller cluster"
+    },
+    "species.seasons.autumn": {
+      "art": null,
+      "scaleGroup": "seasons",
+      "label": "AUTUMN",
+      "expect": "Restrained ochre leaf litter, a few varied sizes"
+    },
+    "species.seasons.dormant": {
+      "art": null,
+      "scaleGroup": "seasons",
+      "label": "WINTER",
+      "sublabel": "or dormant",
+      "expect": "Sparse or dormant context, partial frost or snow, lavender shadow"
+    },
+    "colony.colony.colony": {
+      "art": null,
+      "label": "COLONY",
+      "sublabel": "repeatable",
+      "expect": "Three to five individually spaced specimens, two or three sizes and rotations, on a removable ground patch"
+    },
+    "colony.colony.edge": {
+      "art": null,
+      "label": "COLONY EDGE",
+      "expect": "A modest cluster beside a clear path edge; the route stays unobstructed"
+    },
+    "colony.waterline.waterline": {
+      "art": null,
+      "label": "SUBSTRATE",
+      "expect": "Terrestrial soil and moss contact; no water"
+    },
+    "colony.states.state-1": {
+      "art": null,
+      "scaleGroup": "states",
+      "label": "DAY",
+      "expect": "The same ordinary cluster in neutral warm daylight"
+    },
+    "colony.states.state-2": {
+      "art": null,
+      "scaleGroup": "states",
+      "label": "DUSK",
+      "expect": "The same cluster under soft amber and lavender environmental light"
+    },
+    "colony.states.state-3": {
+      "art": null,
+      "scaleGroup": "states",
+      "label": "NIGHT",
+      "expect": "The same cluster under quiet moonlight; no emission or glow"
+    },
+    "colony.plan.plan": {
+      "art": null,
+      "label": "PLAN VIEW",
+      "sublabel": "placement and spacing",
+      "expect": "Top-down placement study of three to five separate specimens with gaps and path clearance; no fairy-ring design"
+    }
+  },
+  "text": {
+    "species.footer.status": "BOT-023 · R01 · DRAFT FOR FOUNDER REVIEW",
+    "species.sidebar.identity-text": "Small cream dome, ivory stem, recessed taupe gills. Handcrafted woodland fungus.",
+    "species.sidebar.habitat-text": "Small spaced colonies beside woodland paths; keep routes clear.",
+    "species.sidebar.adapt-text": "Gills, growth stages and cap rim replace leaf, bloom and seed studies.",
+    "species.sidebar.sources-text": "BOT-023 r01; Living Rhythm; plan approved; art and technical checks pending.",
+    "colony.states.note": "Same cluster · day, dusk and night",
+    "colony.production-notes.text": "Proposed proportions; static; separate substrate. Verify rim and stem gaps, mesh scale, game-camera read and mobile budget in Foundry."
+  },
+  "swatches": {
+    "species.materials.swatch-1": {
+      "name": "CAP\nCREAM",
+      "hex": "#F2E3C6",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    },
+    "species.materials.swatch-2": {
+      "name": "CAP\nSHADOW",
+      "hex": "#D6BFA0",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    },
+    "species.materials.swatch-3": {
+      "name": "STEM\nIVORY",
+      "hex": "#F8EBD7",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    },
+    "species.materials.swatch-4": {
+      "name": "GILLS\nTAUPE",
+      "hex": "#9C806C",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    },
+    "species.materials.swatch-5": {
+      "name": "SOIL\nBROWN",
+      "hex": "#80604C",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    },
+    "species.materials.swatch-6": {
+      "name": "MOSS\nSAGE",
+      "hex": "#90A078",
+      "valueSource": "plan BOT-023 r01 · plan text, proposed"
+    }
+  },
+  "notes": "Prepared from the approved plan r01 §3 before any artwork exists. Captions follow the plan's adapted coverage (gills, growth stages and cap rim replace leaf, bloom and seed; substrate replaces waterline; states are day, dusk and night). Two small wording changes follow the plan's intent rather than its table: the plan-view sub-caption reads 'placement and spacing' instead of the template's 'rings and spacing', because the plan rules out a fairy-ring design, and the states note names day, dusk and night instead of 'ordinary and special', because the plan rules out any special glowing state. When the founder's batch arrives: put it in studio-agent/intake/BOT-023 (or pass --intake), run intake, look at the contact sheets, add one artwork entry per file and set each panel's art. Correction after the first browser check: at six swatches the plan's name CAP SHADOW is 1.1 units wider than its chip, so every swatch name is set on two lines (same words, same values, same sources)."
+}
