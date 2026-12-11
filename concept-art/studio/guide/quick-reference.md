@@ -8,11 +8,11 @@ Assets → Overview → Where to resume → Open.
 
 Start concept plan → Copy → planning agent → approve saved plan.
 
-Plans → approved revision → New sheet for this plan.
+Plans → approved revision → New sheet for this plan. No guide: Copy guide request → any chat → Paste a panel guide.
 
 ## Create art
 
-Artwork → Review → Copy generation brief.
+Artwork → Copy all prompts in order, or a panel → Copy prompt. Bring pictures back: Add artwork here, or Import in order → check → Place.
 
 Generate → References: search, tap a preview, tick and order (↑ ↓) → Generation package (ZIP) for ChatGPT, or Generate with Sunburst → read estimate → Spend.
 

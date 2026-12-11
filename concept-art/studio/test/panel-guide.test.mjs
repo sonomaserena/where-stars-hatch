@@ -155,3 +155,17 @@ test('the guide request gives a chat the panels, the rules and the plan', async 
   assert.match(text, /"format": "wsh-studio-panel-guide"/);
   assert.match(text, /# COL-008 plan text$/);
 });
+
+test('the T01 guide checks clean and needs eighteen ChatGPT pictures for thirty-three panels', async () => {
+  const t01 = library.plans.find((p) => p.id === 'T01-species-turnaround-r01');
+  const g = t01.guide.guide;
+  const tref = { id: 'environment-tree', revision: 1 };
+  const { template, layout } = await resolveTemplate(tref, load, guideLayout(g));
+  assert.deepEqual(validatePanelGuide(g, { template, layout, plan: t01, family: 'environment-tree@1', artwork: library.artwork }).errors, []);
+  const p = applyPanelGuide(newProject({ ...tref, options: guideLayout(g) }, { id: 't01' }), template, g, { plan: t01, register: library.register });
+  assert.deepEqual(validateProject(p, template), []);
+  const { items, warnings } = generationPlan(template, p);
+  assert.deepEqual(warnings, []);
+  assert.equal(items.length, 18);
+  assert.ok(items.every((it) => !it.short));
+});

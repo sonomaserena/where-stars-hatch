@@ -5,6 +5,7 @@ import { guideOf, generationPlan, itemPrompt, promptManifest, guideStatus, parse
   guideRequest, modeOf, openItems, PROVIDERS, EXPORT_SCALE } from './panel-guide.js';
 import { gridRects } from './batch.js';
 import { panels } from './production.js';
+import { helpTip } from './help.js';
 
 const PROVIDER_KEY = 'wsh-studio-guide-provider';
 
@@ -48,7 +49,7 @@ export function createGuideUI(ctx) {
         <span class="kind">${done ? 'placed' : some ? 'partly placed' : 'waiting'}</span></button></li>`;
     }).join('');
     return `<section class="guide-box">
-      <div class="row"><b>Production guide</b><span class="pill">${esc(st.label)}</span></div>
+      <div class="row"><b>Production guide ${helpTip('panel-guide')}</b><span class="pill">${esc(st.label)}</span></div>
       <p class="muted">${esc(st.why[0] ?? '')}</p>
       <div class="row"><label for="guide-provider">Generator</label><select id="guide-provider">${Object.entries(PROVIDERS).map(([k, v]) => `<option value="${k}" ${k === provider() ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
       ${p.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('')}

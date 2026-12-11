@@ -153,3 +153,11 @@ These short notes appear in the Studio when you tap a small **?** beside a contr
 **What it means.** This sheet depends on another sheet that has to come first, such as a blueprint before the furnishing around it.
 
 **What to do next.** Tap the named sheet to see its state and work on that one first. Overview → Why this order explains the sequence.
+
+## Panel guide
+
+<!-- id: panel-guide · topic: create-the-sheet-and-copy-briefs -->
+
+**What it means.** The panel guide says what each panel shows and how it is made. From it the Studio writes every prompt in the order to make them, and some prompts make two or more panels in one picture.
+
+**What to do next.** Copy all prompts in order, or tap a panel and Copy prompt. Bring each picture back with Add artwork here, or several at once with Import in order, and check where each goes before placing.

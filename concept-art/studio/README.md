@@ -63,7 +63,7 @@ Use a small dependency-light HTML/CSS/JavaScript or TypeScript app, SVG as the s
 
 ## Immediate handoff
 
-Next writer: M4 is accepted. M5 is built and deployed and waits for the founder's first paid Sunburst generation; see the [continuation record](#continuation-record). Never send a paid request yourself. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run the tests before and after any change. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
+Next writer: M4 is accepted. M5 is built and deployed and waits for the founder's first paid Sunburst generation; see the [continuation record](#continuation-record). Never send a paid request yourself. Do not repeat accepted device tests. Read AGENTS.md, governance/branches.md and this README first. Run focused tests for what you change, as AGENTS.md's proportionate-testing direction asks; save the full suites for a deployment-ready checkpoint. Deployment, spending and game integration stay out of scope until the founder authorizes them separately.
 
 ## M1 implementation
 
@@ -650,6 +650,29 @@ Founder assignment, December 11, 2026 ([D-043](../../design/decisions.md#d-043--
 - `node --test studio-agent/test/*.test.mjs`: 30 tests, all passing, including `studio-agent/test/workspace.test.mjs` (CLI delivery behind a stand-in for Access).
 - Not tested: the hosted Studio, real Cloudflare Access with a service token, real iOS Safari, and real artwork. The workspace is not deployed.
 
+## M6 Studio Bridge: panel guides
+
+Founder decision [D-044](../../design/decisions.md), December 11, 2026, with the [v1.2 plan](../../research/studio-bridge-v1.2-plan.docx) and the [technical review](../../research/studio-bridge-v1.1-review.md). The Studio becomes a production guide before generation: an approved plan arrives as a prepared sheet that knows what every panel needs, writes every prompt and takes the pictures back.
+
+- **Panel guides** (`src/panel-guide.js`; contract in the [Concept Engine README](../engine/README.md#panel-guides)). A guide sits beside its plan or is pasted from any chat. The checker names every problem in plain words against the real sheet. The library indexes each guide with its plan.
+- **Prepare.** **New sheet for this plan** prepares from the plan's guide: layout, captions, notes, swatches, and the plan's required panels (`production.guide`). Without a guide the old inheritance still applies. The hardcoded COL-008 branch is gone; `projects/COL-008-overview-r01.json` stays as it was.
+- **The generation order** (Artwork tool, nothing selected): the production state (Needs guidance, Generation ready, Artwork in progress, Review ready, over the existing readiness record), the generator, **Copy all prompts in order**, **Import in order**, and every picture with its canvas, what it waits for and whether it is placed. Shared pictures (plates) are used only where every panel keeps full export sharpness on the chosen generator; otherwise the panels are made one by one and the Studio says why. Where even a single picture cannot reach full sharpness (COL-008's tall transitions on ChatGPT, about 96%), the order says so.
+- **The panel card** (a picture panel selected): purpose, picture number and canvas, references to attach, the plan passage, the prompt, **Copy prompt** and **Add artwork here**. A plate picture added to any of its panels is split into all of them.
+- **Placing pictures.** Import in order fills the next pictures still waiting, in the order the files were chosen. A confirmation screen shows each file with its destination first. Everything placed is one undo; locked and approved panels keep their art; placed art is a draft.
+- **Drawn panels.** A ruler or a plain "none" panel is drawn by the compositor from the guide and needs no artwork.
+- **Asking a chat.** Plans → **Copy guide request** copies the rules, the sheet's panels and the plan text for any chat; **Paste a panel guide** starts a sheet from its reply. On an open sheet linked to a plan, the same paste attaches a guide without touching artwork or locked text.
+- **Agents.** `studio-agent context` reports the guide and generation order; `scaffold` and `compose` prepare from the guide (`studio-agent/lib/context.mjs`).
+- **Pilots.** COL-008 (22 panels: 15 ChatGPT pictures, two drawn panels) and T01 (33 panels: 18 ChatGPT pictures, every panel at full sharpness). A third plan is the founder's test of the paste route with a fresh chat.
+- **Guide.** Fourth edition: the create-the-sheet task follows the guide-first routine, Quick Reference and a new contextual note match, PDFs rebuilt. Shell cache `wsh-studio-v13` lists the two new modules.
+
+### Studio Bridge test record
+
+Focused, per the proportionate-testing direction:
+
+- `node --test test/panel-guide.test.mjs test/production.test.mjs`, `test/compose.test.mjs` and `test/guide.test.mjs` (the modules changed), all passing; `node validate.mjs`; `studio-agent/test/agent.test.mjs`, all passing after the scaffold records its layout.
+- One local Chromium pass: COL-008 prepared from its guide shows Generation ready and 15 pictures, the ruler and the "none" panel drawn, Copy all prompts in order, the card for RAKING LIGHT, and a synthetic 1536 × 1024 plate confirmed and split into RAKING LIGHT and NEUTRAL LIGHT in one undo, with no page errors.
+- Not tested: the hosted Studio, real iPhone and iPad, a real ChatGPT conversation, real artwork. Nothing generated; not deployed.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).
@@ -662,6 +685,7 @@ Founder assignment, December 11, 2026 ([D-043](../../design/decisions.md#d-043--
 - **Guide:** change the Markdown in `guide/`, then follow [Keeping the guide current](guide/MAINTAINING.md). `test/guide.test.mjs` fails until the PDFs are rebuilt.
 - **G4:** accepted by the founder on December 10, 2026, after all seven acceptance checks passed on their iPad and iPhone.
 - **G5:** implemented, integrated and deployed on December 11, 2026; awaiting the founder's check on iPad and iPhone (open BOT-023, import and name a picture, choose and reorder references, preview, rename, and confirm Handoff offers only BOT-023's plan).
-- **M6 Stage 2:** the shared workspace is implemented and tested on branch `claude/m6-stage-1-agent-production-cn9ph8` and is not on main, because pushing `concept-art/` to main deploys. It waits for the founder's deployment authorization. Its acceptance checklist runs on the hosted Studio after deployment.
+- **M6 Stage 2:** the shared workspace is live on the hosted Studio (a read-only status check on December 11, 2026 answered available, with agent delivery enabled).
+- **M6 Studio Bridge:** panel guides, built on branch `claude/clever-lovelace-hctsq0` and held there, because pushing `concept-art/` to main deploys. It waits for the founder's deployment authorization; the device test is in the [v1.2 plan](../../research/studio-bridge-v1.2-plan.docx).
 - **Next:** the founder's G5 device check. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

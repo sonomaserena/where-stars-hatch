@@ -12,6 +12,8 @@ import { linkPlan, linkMismatch } from '../../concept-art/studio/src/plan-link.j
 import { gridRects, registeredMatch } from '../../concept-art/studio/src/batch.js';
 import { suggestName, cleanName } from '../../concept-art/studio/src/artwork-names.js';
 import { validateJob, validateAgainstTemplate } from './job.mjs';
+import { guideFor } from './context.mjs';
+import { applyPanelGuide } from '../../concept-art/studio/src/panel-guide.js';
 import { readBatch, inventory, dataUrl, sha256 } from './images.mjs';
 import { resolveSubject, template as loadTemplate, refOf, TOOL_VERSION, repoRevision } from './studio.mjs';
 
@@ -129,7 +131,10 @@ export async function composeJob(job, ctx) {
       } else if (current.id !== subject.plan.id) warn('plan', `The base project links ${current.id}; this job names ${subject.plan.id}. The link is kept; relink under Handoff if the newer plan applies.`);
     }
   } else if (subject.plan) {
-    project = inheritFromPlan(project, template, subject.plan, lib.register);
+    // A plan with a panel guide for this layout prepares the sheet from it, as the Studio does (D-044).
+    const g = guideFor(subject, template.options ?? {});
+    project = g ? applyPanelGuide(project, template, g, { plan: subject.plan, register: lib.register, path: subject.plan.guide.path, at: now })
+      : inheritFromPlan(project, template, subject.plan, lib.register);
   } else {
     const rec = subject.record;
     const primary = registerAsset(lib.register, rec.subjects?.[0]);

@@ -165,7 +165,7 @@ export function proposeMapping(files, panelList) {
 // A starting job for one sheet: every picture panel listed with its caption, shape and the source size that keeps it
 // sharp, every text slot the plan does not fill, and the batch's files with ids. Nothing is invented: expectations and
 // captions come from the plan only when an agent writes them in.
-export function scaffoldJob({ subject, template, project, intake = null }) {
+export function scaffoldJob({ subject, template, project, intake = null, guide = null }) {
   const panelList = template.slots.filter((s) => s.kind === 'image' && !s.contentFrom).map((s) => ({
     id: s.id, label: String(project.slots[`${s.id}.label`]?.text ?? template.slots.find((x) => x.id === `${s.id}.label`)?.default ?? s.placeholder ?? '').replace(/\s+/g, ' ').trim(),
   }));
@@ -179,7 +179,7 @@ export function scaffoldJob({ subject, template, project, intake = null }) {
   }
   const { mapping, ambiguous } = proposeMapping(artwork.map((a) => ({ file: a.file, artId: a.id })), panelList);
   const panels = {};
-  for (const p of panelList) panels[p.id] = { art: mapping[p.id] ?? null, expect: '' };
+  for (const p of panelList) panels[p.id] = { art: mapping[p.id] ?? null, expect: guide?.panels?.[p.id]?.mode === 'drawn' ? 'drawn by the Studio from the panel guide' : guide?.panels?.[p.id]?.subject ?? '' };
   const prompts = template.slots.filter((s) => s.kind === 'text' && !s.contentFrom && /^\[[\s\S]*\]$/.test(String(project.slots[s.id]?.text ?? s.default ?? '').trim()));
   const text = Object.fromEntries(prompts.map((s) => [s.id, String(project.slots[s.id]?.text ?? s.default)]));
   return {
@@ -188,7 +188,7 @@ export function scaffoldJob({ subject, template, project, intake = null }) {
       title: `${subject.assignment ?? subject.plan?.code} · ${template.title}`,
       ...(subject.plan ? { plan: subject.plan.id } : {}), assignment: subject.assignment ?? undefined, family: `${template.id}@${template.revision}`,
       ...(intake ? { intake: intake.location } : {}),
-      layout: {}, artwork, panels, text, swatches: subject.plan?.palette?.length ? 'plan' : {}, notes: '',
+      layout: Object.keys(template.options ?? {}).length ? structuredClone(template.options) : {}, artwork, panels, text, swatches: subject.plan?.palette?.length ? 'plan' : {}, notes: '',
     },
     ambiguous,
   };
