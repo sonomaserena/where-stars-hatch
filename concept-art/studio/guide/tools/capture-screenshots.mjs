@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { startServer } from '../../serve.mjs';
 import { INTENTS, parseGuide } from '../../src/guide-parse.js';
+import { seedBot023 } from '../../test/fixtures/bot023-fixture.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
@@ -384,6 +385,60 @@ async function runDevice(browser, base, device) {
   await context.close();
 }
 
+// G5: the reference selector, naming and plan links on a disposable BOT-023 sheet from the approved plan, filled
+// with 28 synthetic illustrations (each says SYNTHETIC on it). Fresh storage; nothing here is real artwork.
+const G5_SHOTS = ['reference-selector', 'artwork-import', 'artwork-collection', 'plan-link'];
+async function runBot023(browser, base, device) {
+  if (only && !G5_SHOTS.some((n) => only.has(n))) return;
+  const context = await browser.newContext({ ...DEVICES[device], acceptDownloads: true });
+  const page = await context.newPage();
+  const problems = [];
+  page.on('pageerror', (e) => problems.push(e.message));
+  await mockSunburst(page);
+  console.log(`${device} (synthetic BOT-023)`);
+  await page.goto(base + '?nosw&view=projects');
+  await api(page, () => window.studio.ready);
+  await page.evaluate(seedBot023, {});
+  // Choose three, then move the third up: the order they are sent in.
+  await api(page, async () => {
+    const g = window.studio.api.generate;
+    await g.render();
+    const c = g.ui.candidates.filter((x) => x.generatedId);
+    g.ui.order = [c[0].key, c[12].key, c[3].key]; g.ui.customized = true;
+    return g.render();
+  });
+  await page.waitForFunction(() => !document.querySelector('#generate [data-thumb-pending]'), null, { timeout: 20000 });
+  await hideToast(page);
+  await settle(page, 600);
+  const phone = device === 'iphone';
+  // The phone's tool sheet is short: frame the numbered list with the search box at its foot.
+  if (phone) await scrollTo(page, '#ref-search', 'end');
+  await snap(page, device, 'reference-selector', { title: 'Choose references', alt: 'References on a synthetic BOT-023 sheet: the chosen pictures numbered in the order they are sent, search, This sheet, Page 1, Page 2, This asset and All, and cards with real previews, names, page, section and panel.',
+    marks: [{ sel: '.ref-order .ref-row >> nth=0 >> .ref-num', label: 'Image order' }, { sel: '.ref-order .ref-row >> nth=0 >> [data-move="down"]', label: 'Move later' }, { sel: '#ref-search' },
+      ...(phone ? [{ sel: '.ref-order .ref-row >> nth=0 >> .ref-thumb', label: 'Preview' }] : [{ sel: '.chip-row [data-scope="sheet"]' }, { sel: '#refg-sheet .ref-card >> nth=0 >> .ref-thumb', label: 'Preview' }])] });
+  await api(page, () => { const st = window.studio; const s = st.template.slots.find((x) => x.kind === 'image' && !x.contentFrom && x.page === st.template.pages[0].id && !st.project.slots[x.id]?.source); st.api.select(s.id); });
+  await settle(page, 400);
+  await hideToast(page);
+  await snap(page, device, 'artwork-import', { title: 'Import and name artwork', alt: 'Import artwork made elsewhere: Made with, For panel set to the selected panel, and the suggested name BOT-023 — panel.',
+    marks: [{ sel: '#gen-import-panel' }, { sel: '#gen-import-name', label: 'Name' }, { sel: 'label.filebtn:has(#gen-import)', label: 'Import artwork' }] });
+  await api(page, async () => { const g = window.studio.api.generate; g.ui.genScope = 'placed'; await g.render(); });
+  const key = await page.locator('#generate .gen-item').first().getAttribute('data-card');
+  await api(page, (k) => window.studio.api.generate.rename(k, 'BOT-023 — Recessed Gills'), key);
+  await settle(page, 400);
+  await hideToast(page);
+  await scrollTo(page, '#gen-search', phone ? 'center' : 'start');
+  await snap(page, device, 'artwork-collection', { title: 'Find, preview and rename artwork', alt: 'Generated and imported artwork filtered to Placed: each card leads with its name, then the tool, the panels it sits in, the date and size, with Rename beside Place, Save, Record and Remove.',
+    marks: [...(phone ? [] : [{ sel: '#gen-search' }]), { sel: '.chip-row [data-genscope="placed"]' }, { sel: `.gen-item[data-card="${key}"] .gen-name`, label: 'Name' }, { sel: `.gen-item[data-card="${key}"] [data-rename]`, label: 'Rename' }] });
+  await api(page, () => window.studio.api.showTool('handoff'));
+  await page.waitForSelector('#ho-plan');
+  await settle(page, 400);
+  await hideToast(page);
+  await snap(page, device, 'plan-link', { title: 'Link the sheet’s plan', alt: 'Handoff → Plan on the BOT-023 sheet: only BOT-023-species-study-r01 can be linked, with its revision, status and assignment shown.',
+    marks: [{ sel: '#ho-plan' }, { sel: '#ho-link' }, { sel: 'label:has(#ho-all-plans)', label: 'Show other sheets’ plans too' }] });
+  if (problems.length) console.warn(`  page errors on ${device}:`, problems);
+  await context.close();
+}
+
 async function runPortrait(browser, base) {
   if (only && !only.has('portrait-inspector')) return;
   console.log('ipad portrait');
@@ -412,6 +467,7 @@ try {
   for (const d of ['ipad', 'iphone']) {
     doneHere = new Set();
     try { await runDevice(browser, base, d); } catch (e) { if (e !== ENOUGH) throw e; }
+    try { await runBot023(browser, base, d); } catch (e) { if (e !== ENOUGH) throw e; }
   }
   await runPortrait(browser, base);
 } finally { await browser.close(); server.close(); }

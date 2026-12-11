@@ -94,7 +94,8 @@ test('reference candidates: one per picture, every source type, groups, scopes a
   assert.ok(one[0].thumb.startsWith('data:'), 'a stored thumbnail, not a blank');
   const imported = cands.find((c) => c.sha256 === SHA(5));
   assert.equal(imported.thumbKind, 'source', 'a sheet-only import gets its preview made from its bytes');
-  assert.match(imported.name, /IMG_1234/);
+  assert.match(imported.name, /^BOT-023 — /, 'named from its panel, ahead of the camera filename');
+  assert.equal(imported.file, 'IMG_1234.png', 'the original filename stays as secondary detail');
   const registered = cands.find((c) => c.path === reg.path);
   assert.equal(registered.thumbKind, 'studio'); assert.ok(registered.thumb.startsWith('library/thumbs/'));
   assert.equal(cands.find((c) => c.sha256 === SHA(2)).group, 'asset');

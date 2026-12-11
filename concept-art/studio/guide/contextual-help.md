@@ -34,6 +34,22 @@ These short notes appear in the Studio when you tap a small **?** beside a contr
 
 **What to do next.** Link the approved plan under Handoff → Plan, or open the sheet from Plans → New sheet for this plan. A held assignment waits for your explicit release.
 
+## Choosing references
+
+<!-- id: generate-references · topic: name-find-and-choose-artwork -->
+
+**What it means.** References lists every picture this sheet can send, each with its name, preview, panels and review. The numbered list at the top is the order the pictures are sent in, and those numbers match the prompt, both ZIPs and Sunburst.
+
+**What to do next.** Search or tap a filter to find a picture, tap its preview to see it large, and tick its box to choose it. Use ↑ and ↓ to reorder. If a chosen picture is marked Unavailable, remove it before you copy, download or send.
+
+## Naming imported artwork
+
+<!-- id: generate-import · topic: name-find-and-choose-artwork -->
+
+**What it means.** An imported picture keeps its original file untouched and gets a name you can read, such as BOT-023 — Front, taken from the panel you choose.
+
+**What to do next.** Choose the provider, the model if you know it, and the panel. Keep or change the suggested name, then tap Import artwork. Rename it later from Generated and imported artwork; renaming never changes the picture, its record or its reviews.
+
 ## Sunburst spends money
 
 <!-- id: sunburst-spend · topic: generate-with-sunburst -->

@@ -31,6 +31,93 @@
    ],
    "bytes": 163542
   },
+  "ipad-artwork-collection.png": {
+   "title": "Find, preview and rename artwork",
+   "alt": "Generated and imported artwork filtered to Placed: each card leads with its name, then the tool, the panels it sits in, the date and size, with Rename beside Place, Save, Record and Remove.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Search names, panels or filenames",
+     "note": null,
+     "x": 839,
+     "y": 296,
+     "w": 341,
+     "h": 44
+    },
+    {
+     "n": 2,
+     "label": "Placed",
+     "note": null,
+     "x": 933,
+     "y": 346,
+     "w": 67,
+     "h": 38
+    },
+    {
+     "n": 3,
+     "label": "Name",
+     "note": null,
+     "x": 954,
+     "y": 443,
+     "w": 217,
+     "h": 21
+    },
+    {
+     "n": 4,
+     "label": "Rename",
+     "note": null,
+     "x": 954,
+     "y": 614,
+     "w": 79,
+     "h": 40
+    }
+   ],
+   "bytes": 284280
+  },
+  "ipad-artwork-import.png": {
+   "title": "Import and name artwork",
+   "alt": "Import artwork made elsewhere: Made with, For panel set to the selected panel, and the suggested name BOT-023 — panel.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "For panel",
+     "note": null,
+     "x": 839,
+     "y": 370,
+     "w": 341,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Name",
+     "note": null,
+     "x": 921,
+     "y": 416,
+     "w": 259,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Import artwork",
+     "note": null,
+     "x": 839,
+     "y": 540,
+     "w": 123,
+     "h": 40
+    }
+   ],
+   "bytes": 282551
+  },
   "ipad-artwork-library.png": {
    "title": "Inspect a registered image",
    "alt": "The T01 library detail with its original, recorded status and Use whole image in the chosen panel.",
@@ -706,6 +793,45 @@
    ],
    "bytes": 270063
   },
+  "ipad-plan-link.png": {
+   "title": "Link the sheet’s plan",
+   "alt": "Handoff → Plan on the BOT-023 sheet: only BOT-023-species-study-r01 can be linked, with its revision, status and assignment shown.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Concept plan",
+     "note": null,
+     "x": 839,
+     "y": 412,
+     "w": 341,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Relink",
+     "note": null,
+     "x": 839,
+     "y": 460,
+     "w": 70,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Show other sheets’ plans too",
+     "note": null,
+     "x": 839,
+     "y": 512,
+     "w": 185,
+     "h": 26
+    }
+   ],
+   "bytes": 282302
+  },
   "ipad-planning-assignment.png": {
    "title": "Prepare the planning prompt",
    "alt": "The T03-species-turnaround assignment after Start concept plan: the planning text with Copy and Save as Markdown.",
@@ -891,6 +1017,63 @@
     }
    ],
    "bytes": 304750
+  },
+  "ipad-reference-selector.png": {
+   "title": "Choose references",
+   "alt": "References on a synthetic BOT-023 sheet: the chosen pictures numbered in the order they are sent, search, This sheet, Page 1, Page 2, This asset and All, and cards with real previews, names, page, section and panel.",
+   "viewport": "1194 × 834",
+   "width": 1194,
+   "height": 834,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Image order",
+     "note": null,
+     "x": 846,
+     "y": 240,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "n": 2,
+     "label": "Move later",
+     "note": null,
+     "x": 1093,
+     "y": 234,
+     "w": 40,
+     "h": 36
+    },
+    {
+     "n": 3,
+     "label": "Search artwork, panel or filename",
+     "note": null,
+     "x": 839,
+     "y": 405,
+     "w": 341,
+     "h": 44
+    },
+    {
+     "n": 4,
+     "label": "This sheet",
+     "note": null,
+     "x": 839,
+     "y": 455,
+     "w": 88,
+     "h": 38
+    },
+    {
+     "n": 5,
+     "label": "Preview",
+     "note": null,
+     "x": 890,
+     "y": 623,
+     "w": 92,
+     "h": 92
+    }
+   ],
+   "bytes": 285854
   },
   "ipad-repository-pilot.png": {
    "title": "Inspect a composed sheet",
@@ -1206,6 +1389,84 @@
     }
    ],
    "bytes": 69134
+  },
+  "iphone-artwork-collection.png": {
+   "title": "Find, preview and rename artwork",
+   "alt": "Generated and imported artwork filtered to Placed: each card leads with its name, then the tool, the panels it sits in, the date and size, with Rename beside Place, Save, Record and Remove.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Placed",
+     "note": null,
+     "x": 108,
+     "y": 277,
+     "w": 67,
+     "h": 38
+    },
+    {
+     "n": 2,
+     "label": "Name",
+     "note": null,
+     "x": 109,
+     "y": 374,
+     "w": 258,
+     "h": 19
+    },
+    {
+     "n": 3,
+     "label": "Rename",
+     "note": null,
+     "x": 277,
+     "y": 478,
+     "w": 79,
+     "h": 40
+    }
+   ],
+   "bytes": 69032
+  },
+  "iphone-artwork-import.png": {
+   "title": "Import and name artwork",
+   "alt": "Import artwork made elsewhere: Made with, For panel set to the selected panel, and the suggested name BOT-023 — panel.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "For panel",
+     "note": null,
+     "x": 96,
+     "y": 293,
+     "w": 280,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Name",
+     "note": null,
+     "x": 96,
+     "y": 339,
+     "w": 280,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Import artwork",
+     "note": null,
+     "x": 14,
+     "y": 462,
+     "w": 123,
+     "h": 40
+    }
+   ],
+   "bytes": 65540
   },
   "iphone-artwork-library.png": {
    "title": "Inspect a registered image",
@@ -1855,6 +2116,45 @@
    ],
    "bytes": 63133
   },
+  "iphone-plan-link.png": {
+   "title": "Link the sheet’s plan",
+   "alt": "Handoff → Plan on the BOT-023 sheet: only BOT-023-species-study-r01 can be linked, with its revision, status and assignment shown.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Concept plan",
+     "note": null,
+     "x": 14,
+     "y": 334,
+     "w": 362,
+     "h": 40
+    },
+    {
+     "n": 2,
+     "label": "Relink",
+     "note": null,
+     "x": 14,
+     "y": 382,
+     "w": 70,
+     "h": 40
+    },
+    {
+     "n": 3,
+     "label": "Show other sheets’ plans too",
+     "note": null,
+     "x": 14,
+     "y": 434,
+     "w": 185,
+     "h": 26
+    }
+   ],
+   "bytes": 62738
+  },
   "iphone-planning-assignment.png": {
    "title": "Prepare the planning prompt",
    "alt": "The T03-species-turnaround assignment after Start concept plan: the planning text with Copy and Save as Markdown.",
@@ -1992,6 +2292,54 @@
     }
    ],
    "bytes": 72626
+  },
+  "iphone-reference-selector.png": {
+   "title": "Choose references",
+   "alt": "References on a synthetic BOT-023 sheet: the chosen pictures numbered in the order they are sent, search, This sheet, Page 1, Page 2, This asset and All, and cards with real previews, names, page, section and panel.",
+   "viewport": "390 × 664",
+   "width": 390,
+   "height": 664,
+   "scale": 2,
+   "simulated": null,
+   "marks": [
+    {
+     "n": 1,
+     "label": "Image order",
+     "note": null,
+     "x": 21,
+     "y": 298,
+     "w": 24,
+     "h": 24
+    },
+    {
+     "n": 2,
+     "label": "Move later",
+     "note": null,
+     "x": 289,
+     "y": 292,
+     "w": 40,
+     "h": 36
+    },
+    {
+     "n": 3,
+     "label": "Search artwork, panel or filename",
+     "note": null,
+     "x": 14,
+     "y": 463,
+     "w": 362,
+     "h": 44
+    },
+    {
+     "n": 4,
+     "label": "Preview",
+     "note": null,
+     "x": 53,
+     "y": 288,
+     "w": 44,
+     "h": 44
+    }
+   ],
+   "bytes": 69419
   },
   "iphone-repository-pilot.png": {
    "title": "Inspect a composed sheet",
@@ -2262,7 +2610,7 @@
   }
  },
  "note": "Written by guide/tools/capture-screenshots.mjs. Marker boxes are CSS pixels in the viewport; images are captured at `scale` output pixels per CSS pixel.",
- "capturedAt": "2026-12-10T20:45:04.345Z",
+ "capturedAt": "2026-12-11T00:41:52.579Z",
  "chromium": "158.0.8127.88",
  "scale": 2
 }

@@ -57,7 +57,7 @@ jobs:
           # The library index carries derived digests of the Master Asset Register and the Foundry record template;
           # if either changed without a Studio rebuild, rebuild the index for this deploy rather than fail.
           if ! node tools/build-library.mjs --check; then echo "::notice::library/index.json was stale; rebuilt for this deploy"; node tools/build-library.mjs; fi
-          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs test/production.test.mjs test/register.test.mjs test/families.test.mjs test/batch.test.mjs test/generation.test.mjs test/sunburst.test.mjs test/guide.test.mjs
+          node --test test/layout.test.mjs test/compose.test.mjs test/worker.test.mjs test/production.test.mjs test/register.test.mjs test/families.test.mjs test/batch.test.mjs test/generation.test.mjs test/sunburst.test.mjs test/g5.test.mjs test/guide.test.mjs
           node tools/build-site.mjs
 
       - name: Deploy

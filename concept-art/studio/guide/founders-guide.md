@@ -1,6 +1,6 @@
 # The Founder’s Guide
 
-Where Stars Hatch · Concept Art Studio · Second edition (G4), December 10, 2026
+Where Stars Hatch · Concept Art Studio · Third edition (G5), December 11, 2026
 
 [Open the private Studio](https://where-stars-hatch-studio.neptune-archives.workers.dev/)
 
@@ -17,7 +17,9 @@ The screenshots below are actual local renders of the Studio source this edition
 - [Choose your next assignment](#choose-your-next-assignment)
 - [Prepare and approve a plan](#prepare-and-approve-a-plan)
 - [Create the sheet and copy briefs](#create-the-sheet-and-copy-briefs)
+- [Link the sheet’s plan](#link-the-sheets-plan)
 - [Make a generation package](#make-a-generation-package)
+- [Name, find and choose artwork](#name-find-and-choose-artwork)
 - [Generate with Sunburst](#generate-with-sunburst)
 - [Edit artwork with Sunburst](#edit-artwork-with-sunburst)
 - [Check Sunburst spending or turn it off](#check-sunburst-spending-or-turn-it-off)
@@ -149,6 +151,27 @@ For actual production, begin with the approved plan. A blank practice sheet is u
 
 ![Simulated iPad view: create from plan](screenshots/ipad-create-from-plan.png)
 
+## Link the sheet’s plan
+
+*Create art*
+
+A sheet makes art from one plan: its own. Handoff offers only the plans that belong to this sheet, so a mushroom study can never pick up the brief for a tree or a character.
+
+1. **Open Handoff.** Open the sheet, then tap Handoff in the tool bar and find Plan.
+2. **Choose the plan.** The list shows this sheet's plans, approved first, then proposed and superseded ones. Each shows its revision and status.
+3. **Link it.** Tap Link, or Relink after the plan file changes. The line below names the linked plan, its revision, status and assignment.
+4. **Fix a wrong link.** If a red card says the linked plan does not fit this sheet, tap Unlink, or choose this sheet's plan and tap Link. Generate stays blocked until you do.
+
+**Keep in mind:** Show other sheets' plans too lists every plan for reference, but they cannot be linked here. A collection sheet links its collection plan. A sheet with no assignment yet takes the assignment of the plan you link. The check runs again when you open or restore a sheet, when Generate assembles a package and on the server before any paid request.
+
+**Done when:** Plan names this sheet's approved plan and no red card shows.
+
+### See it in the Studio
+
+- plan link: [iPad](screenshots/ipad-plan-link.png) · [iPhone](screenshots/iphone-plan-link.png)
+
+![Simulated iPad view: plan link](screenshots/ipad-plan-link.png)
+
 ## Make a generation package
 
 *Create art*
@@ -166,12 +189,12 @@ The Generate tool gathers everything an image generator needs for this sheet int
 ChatGPT stays the main way to make art. The same package also feeds Sunburst, so both routes get the same words and pictures.
 
 1. **Open Generate.** Open a sheet whose plan is approved, then tap Generate in the tool bar. Choose The whole sheet, the selected panel, or its section. New artwork starts from the plan. While Generate is open, tapping a picture panel on the sheet chooses it instead of opening Artwork.
-2. **Check the references.** The pictures the plan names start ticked, in its order. Image 1 matters most. Tick another reference only when it shows something the plan's pictures don't. Four is a sensible ceiling. Add a reference from the library brings in any saved picture.
-3. **Read the prompt.** What goes into the prompt lists every part. Open one to read it, or untick it to leave it out; rarely drop the restriction lists. You can change any word in the Prompt box. Back to the assembled prompt undoes your changes.
+2. **Check the references.** The pictures the plan names start ticked. The numbered list at the top of References is the order they are sent in, and Image 1 matters most. Tick another picture only when it shows something the plan's pictures don't; four is a sensible ceiling. [Name, find and choose artwork](#name-find-and-choose-artwork) covers search, filters, previews and reordering.
+3. **Read the prompt.** What goes into the prompt lists every part. Open one to read it, or untick it to leave it out; rarely drop the restriction lists. You can change any word in the Prompt box, and your words are kept. If you change the references afterwards, tap Update the reference lines in my prompt. Back to the assembled prompt undoes your changes.
 4. **Take it to ChatGPT.** Copy prompt, then References (ZIP). Or tap Generation package (ZIP) to save the prompt, numbered references, plan and a short README together. In ChatGPT, attach the references in their numbered order and paste the prompt.
-5. **Bring the art back.** Under Import artwork made elsewhere, choose ChatGPT, then tap Import artwork and pick the picture.
+5. **Bring the art back.** Under Import artwork made elsewhere, choose ChatGPT and the panel the picture is for. The Name fills in, such as BOT-023 — Front. Tap Import artwork and pick the picture. It appears at once in References and in the artwork list.
 
-**Keep in mind:** Generate waits while the plan is unapproved, and shows only a reminder for anything under a founder hold. New pictures go to the generated-artwork list, each with a record of its plan, prompt, references, date and Studio build. Place in selected panel adds one to the panel as a draft for you to crop and review. Nothing is approved automatically, and a panel with approved art is never replaced.
+**Keep in mind:** Generate waits while the plan is unapproved or belongs to another sheet, and shows only a reminder for anything under a founder hold. Nothing is copied, packaged or sent while a chosen picture is missing. New pictures go to the generated-artwork list, each with a record of its plan, prompt, references, date and Studio build. Place in selected panel adds one to the panel as a draft for you to crop and review. Nothing is approved automatically, and a panel with approved art is never replaced.
 
 **Done when:** The picture is in the generated-artwork list and placed in its panel as a draft.
 
@@ -181,6 +204,30 @@ ChatGPT stays the main way to make art. The same package also feeds Sunburst, so
 - generated artwork: [iPad](screenshots/ipad-generated-artwork.png) · [iPhone](screenshots/iphone-generated-artwork.png)
 
 ![Simulated iPad view: generation package](screenshots/ipad-generate-package.png)
+
+## Name, find and choose artwork
+
+*Keep working*
+
+Every imported or generated picture has a name you can read, a real preview and the panels it sits in. That is how you tell twenty-eight similar mushrooms apart.
+
+1. **Name it on the way in.** Under Import artwork made elsewhere, choose For panel. The Name fills in as the asset code and panel, such as BOT-023 — With a Resident. Change it if you like, then tap Import artwork. Choose No particular panel to keep the file's own name.
+2. **Find it.** In References, type in Search artwork, panel or filename. Tap This sheet, Page 1, Page 2, This asset or All to widen or narrow the list. Approved plan references always stay in view.
+3. **Look closely.** Tap a picture's preview to see it large. Looking never ticks or unticks anything. Close it, or press Escape.
+4. **Choose and order.** Tick the box on a card to choose it. The numbered list at the top shows the order the pictures are sent in. Use ↑ and ↓ to move one, and ✕ to stop using it. The same numbers appear in the prompt, both ZIPs and Sunburst.
+5. **Rename.** In Generated and imported artwork, tap Rename, type the name and tap Save name. Renaming changes only the name: the picture, its record, its panels and its reviews stay exactly as they were.
+
+**Keep in mind:** Each card shows the picture's own review, which stays unreviewed, beside each panel's review, such as Front approved. Approving a panel does not approve the picture everywhere. When two pictures share a name, a short code such as #1a2b3c4d tells them apart. Older pictures without a name take the name of the panel they sit in, or their original filename. If a chosen picture disappears, an Unavailable warning names it and nothing can be made until you remove it.
+
+**Done when:** You can point to each picture you want by name and preview, and the numbered list shows them in the order you intend.
+
+### See it in the Studio
+
+- reference selector: [iPad](screenshots/ipad-reference-selector.png) · [iPhone](screenshots/iphone-reference-selector.png)
+- naming on import: [iPad](screenshots/ipad-artwork-import.png) · [iPhone](screenshots/iphone-artwork-import.png)
+- artwork collection: [iPad](screenshots/ipad-artwork-collection.png) · [iPhone](screenshots/iphone-artwork-collection.png)
+
+![Simulated iPad view: reference selector](screenshots/ipad-reference-selector.png)
 
 ## Generate with Sunburst
 
@@ -464,6 +511,8 @@ Read only the entry that matches what you see. Most problems can be resolved wit
 4. **A file will not export or appear.** Check the source, available storage and the prepared Save or share row. Try a single page or lower PNG scale.
 5. **Draft is missing or not saved.** Use the original browser/device. Keep an unsaved sheet open and save an embedded project file if possible. Restore a saved backup.
 6. **Generate waits, or Sunburst is unavailable.** Generate needs an approved plan and no founder hold. Sunburst also needs the private hosted Studio with its key, and it must be turned on. The package and Import artwork still work without it.
+7. **A picture shows Preview unavailable, or a chosen picture is Unavailable.** Tap Try again on the preview. If the picture was removed, tap Remove from chosen in the warning, or put it back on the sheet. Nothing is sent while a chosen picture is missing.
+8. **Generate says the plan does not fit this sheet.** Open Handoff → Plan and tap Unlink, or choose this sheet's own plan and tap Link.
 
 **Keep in mind:** If sign-in or the locked page persists after signing in online, report the address, time and message to the maintainer. Never paste an API token into the app or clear site data as a first fix.
 

@@ -215,3 +215,14 @@ Adopt the [shared founder directive](../AGENTS.md#founder-repository-governance)
 **Accepted December 10, 2026:** the founder confirmed all seven acceptance checks passed on their iPad and iPhone.
 
 See [Keeping the guide current](../concept-art/studio/guide/MAINTAINING.md) and the [Studio README](../concept-art/studio/README.md#g4-built-in-help-and-the-founders-guide).
+
+## D-038 · Concept Art Studio G5: artwork names, reference selection and plan-link integrity
+
+**December 11, 2026. Founder assignment G5, with delegated implementation.** Real BOT-023 production showed 28 near-identical pictures with blank previews and the same provider-and-date name.
+
+- **A picture is known by its identity, shown by its name.** The `sha:` hash stays the identity for selection, dedupe and placement. A display name is a separate, optional field: suggested from the panel on import, renamed at will, and for older items recovered at read time rather than migrated, so no stored draft or backup is rewritten.
+- **One numbered order.** The order the founder sets is the only order: the prompt, references ZIP, package ZIP and Sunburst all number from it. Nothing is chosen automatically after the plan's own references, and nothing is ever substituted for a missing picture; a missing one blocks output until removed.
+- **The founder's words win.** An edited prompt is never discarded by a reference change. Generate blocks and offers to rewrite only the reference lines.
+- **A sheet links only its own plan.** Compatibility comes from the register assignment, the asset code or the collection; others are listed for reading only. Mismatches already saved are reported with a one-tap correction and checked again at restore, package assembly and on the Worker. Existing approval gates are unchanged.
+
+No new dependency, service, cost, storage format or change to hosting or Access. See the [Studio README](../concept-art/studio/README.md#g5-artwork-names-and-reference-selection).

@@ -32,6 +32,10 @@ Start with the message you can see. **Assets → Checks** looks at repository re
 | “Sunburst is turned off.” | Tap **Turn Sunburst on** if you want it. Off applies to every device and sends nothing. |
 | **Generate with Sunburst** is faded, or “Not enough Studio budget left”. | Another request may be running, the package may be blocked, or the estimate is above what is left of the $2.00 Studio budget. Lower **Quality**, a smaller **Size** or fewer references cost less. |
 | The page closed while Sunburst was working, or a request shows **unconfirmed**. | Reopen Generate and tap **Check for a result**. An unconfirmed request stays counted at its estimate: find the real cost on your OpenAI usage page, then **Sunburst history → Reconcile**. The Studio never retries on its own. |
+| A preview reads **Preview unavailable**. | The picture's bytes could not be drawn on this device. Tap **Try again**. If it persists, open the sheet online so the original can load; the picture itself is not changed. |
+| A chosen picture is marked **Unavailable**, and copy, ZIP and Sunburst are blocked. | The picture was removed or its bytes are no longer on this device. Tap **Remove from chosen**, or restore the picture from a backup or the library. The Studio never substitutes another image. |
+| “Your edited prompt was written for different references.” | You edited the prompt, then changed the references. Tap **Update the reference lines in my prompt** to keep your words and fix the numbering, or **Use the assembled prompt**. |
+| **Linked plan does not fit this sheet**. | The sheet is linked to another asset's plan. Open **Handoff → Plan**, tap **Unlink**, or choose this sheet's plan and **Link**. Generate, the package and Sunburst stay blocked until then. |
 | **Place in selected panel** says the panel has approved art. | Approved art is never replaced. Select another panel, or change that panel's review first if you really mean to replace it. |
 
 ## Editing and batch operations

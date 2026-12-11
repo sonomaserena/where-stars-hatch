@@ -1,37 +1,37 @@
 {
  "format": "wsh-founders-guide-edition",
- "edition": "second edition (G4)",
- "updated": "2026-12-10",
+ "edition": "third edition (G5)",
+ "updated": "2026-12-11",
  "studioRevision": "6d8912b9d03fd4eb0720da239ec5636552d64a14",
  "pdfs": [
   {
    "path": "downloads/founders-guide.pdf",
    "title": "The Founder’s Guide",
-   "description": "Every task with numbered steps and 31 illustrated iPad and iPhone figures",
-   "pages": 67,
-   "bytes": 12945534,
-   "sha256": "90acedb1941afd9abfb7e3359b162b17aeda73e57ab43fd121c07423c54feaa0"
+   "description": "Every task with numbered steps and 35 illustrated iPad and iPhone figures",
+   "pages": 76,
+   "bytes": 14590177,
+   "sha256": "18c1cafbc0e0a328afb21d2f1ac415866b39d113a61a914b7ab007cf158823a9"
   },
   {
    "path": "downloads/quick-reference.pdf",
    "title": "Quick Reference",
    "description": "One page: what to tap for each task",
    "pages": 1,
-   "bytes": 65307,
-   "sha256": "c8d9c67df15c9f7060a488c040ba8541a6052d55acf5f4dd5f51b6b7feb4ff41"
+   "bytes": 65973,
+   "sha256": "3120fbf67c299837540fe316aa5e5c44424fce0955e583239acd07ed9ef0a01c"
   }
  ],
  "chromium": "158.0.8127.88",
  "pdfSources": {
-  "founders-guide.md": "3ec6cc8386a9cc4ce13f8adc8a3926c51776a2825434e12b6f7756c829c568f0",
-  "quick-reference.md": "fb88196843f7c866dd9d5a1e05500902a39a963db76d415a6127be74e443b770",
-  "contextual-help.md": "0ebcbf89400ae1fe47351dc1e11896111919b2093b327a54798a586bb90f1b7a",
-  "troubleshooting-reference.md": "83d61ea8ad34622ffd4aad673486d8a980acb3367bf016131345ff90fea7be64",
-  "screenshots/annotations.json": "ecf4cbb0a6c668a99db4f5dd4ee7b9a09dcb2f67256d91c20ed0e23267b6cc28",
+  "founders-guide.md": "0d3106e2fa816f0522d973bf4909d2155d1bd527da1b9dd3807f7bb4945a281e",
+  "quick-reference.md": "bc0b516bd9b8514b4ea1f672bba00082d1d86e4ce98dbf2f38c49f4ce013b1b2",
+  "contextual-help.md": "1f75e0c2a14a88d14ce542206264ba98c0a3ed467536eca3222f24fd1458d45d",
+  "troubleshooting-reference.md": "04941eb08ecc47e977b7329b74d20e288cdc5f5d70ca9c7899678b1c3bc515b6",
+  "screenshots/annotations.json": "dd080f56d6c04026e01fe1a86544deb0fdf79eda0482aa6795ed3546ea9238b3",
   "print/print.css": "9638138fccfeff53f433f830998e03269ff29944037fc25f028692d26e47e1ef",
   "print/quick.css": "b6b794399ce5e96a48721577415742c8904102b2f120dab1fa6d156166c31a80",
   "tools/build-pdfs.mjs": "ced3ffb3510cce0aa3d466c357e858384f5a9fd7bd1cbc0dd346fa38a9b0d272",
   "../src/guide-parse.js": "e787b44caf8ecfb594fe93ceed315c8115ccf52bfd7b0ea0b443d783a27ef70c"
  },
- "pdfBuiltAt": "2026-12-10T20:49:46.110Z"
+ "pdfBuiltAt": "2026-12-11T00:42:13.440Z"
 }

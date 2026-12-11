@@ -14,9 +14,9 @@ Plans → approved revision → New sheet for this plan.
 
 Artwork → Review → Copy generation brief.
 
-Generate → check references and prompt → Generation package (ZIP) for ChatGPT, or Generate with Sunburst → read estimate → Spend.
+Generate → References: search, tap a preview, tick and order (↑ ↓) → Generation package (ZIP) for ChatGPT, or Generate with Sunburst → read estimate → Spend.
 
-Generate → Import artwork made elsewhere, or Place in selected panel.
+Generate → Import artwork made elsewhere → choose panel, keep or edit the name. Rename or Place in selected panel from the artwork list.
 
 Select panel → Artwork → Import image. Drag or pinch inside panel; Crop… → Apply.
 
