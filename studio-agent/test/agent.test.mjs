@@ -136,23 +136,44 @@ test('BOT-023: a complete synthetic batch becomes a valid two-page native projec
   assert.deepEqual(parseProject(serializeProject(project)).slots, project.slots);
 });
 
-test('an incomplete batch stays incomplete, and says exactly what each empty panel needs', async () => {
+test('an incomplete BOT-023 batch reports every required panel from the approved guide', async () => {
   const dir = tmp();
   const job = await filledJob(BOT_JOB, dir, { only: ['species.turnaround.front', 'species.turnaround.side', 'species.seasons.spring', 'colony.colony.colony', 'colony.plan.plan'] });
   const { project, template, findings } = await compose(job, dir);
   assert.deepEqual(validateProject(project, template), []);
   assert.equal(Object.keys(project.sources).length, 5);
   const required = findings.missing.filter((m) => m.required);
-  assert.equal(required.length, 14); // 19 required panels, 5 supplied
+  assert.equal(findings.missing.length, 16); // 21 required panels, 5 supplied
+  assert.equal(required.length, findings.missing.length);
   const back = findings.missing.find((m) => m.slot === 'species.turnaround.back');
   assert.equal(back.label, 'BACK');
   assert.equal(back.section, 'TURNAROUND');
   assert.match(back.shape, /^portrait/);
   assert.ok(back.minPixels.width > 600 && back.minPixels.height > 700);
   assert.equal(back.expect, BOT_JOB.panels['species.turnaround.back'].expect);
-  assert.ok(findings.missing.some((m) => m.slot === 'colony.states.state-2' && !m.required), 'an optional panel the plan expects is listed too');
+  assert.equal(required.find((m) => m.slot === 'colony.states.state-2')?.label, 'DUSK');
+  assert.equal(required.find((m) => m.slot === 'colony.states.state-3')?.label, 'NIGHT');
   assert.equal(project.slots['species.turnaround.back']?.source, undefined, 'no placeholder or substitute art is invented');
   assert.equal(findings.readiness.state, 'incomplete');
+});
+
+test('botanical template defaults list optional empty panels when the job expects them', async () => {
+  // Use the botanical assignment without library plans so guide backfills cannot change the defaults under test.
+  const job = {
+    format: JOB_FORMAT,
+    version: 1,
+    assignment: BOT_JOB.assignment,
+    panels: {
+      'colony.states.state-2': { art: null, expect: 'Second lighting study' },
+      'colony.states.state-3': { art: null, expect: 'Third lighting study' },
+    },
+  };
+  const { findings } = await compose(job, tmp(), { lib: { ...lib, plans: [] } });
+  assert.equal(findings.missing.filter((m) => m.required).length, 19);
+  assert.deepEqual(findings.missing.filter((m) => !m.required).map((m) => [m.slot, m.expect]), [
+    ['colony.states.state-2', 'Second lighting study'],
+    ['colony.states.state-3', 'Third lighting study'],
+  ]);
 });
 
 test('the same bytes become one source; registered artwork is used by its repository path', async () => {
@@ -281,7 +302,7 @@ test('the command line refuses with exit 1 and writes nothing; a run writes the 
   execFileSync(process.execPath, [CLI, 'validate', join(dir, 'job.json')], { encoding: 'utf8', stdio: 'pipe' });
   const ok = spawnSync(process.execPath, [CLI, 'compose', join(dir, 'job.json'), '--out', join(dir, 'out'), '--actor', 'Codex'], { encoding: 'utf8' });
   assert.equal(ok.status, 0, ok.stderr);
-  assert.match(ok.stderr, /Incomplete \(17 required panels without art\)/);
+  assert.match(ok.stderr, /Incomplete \(19 required panels without art\)/);
   const files = readdirSync(join(dir, 'out'));
   const projectFile = files.find((f) => f.endsWith('.wsh-studio.json'));
   assert.ok(projectFile && files.includes('findings.json') && files.includes('report.md'));
@@ -289,6 +310,7 @@ test('the command line refuses with exit 1 and writes nothing; a run writes the 
   assert.equal(p.agent.actor, 'Codex');
   const f = JSON.parse(readFileSync(join(dir, 'out', 'findings.json'), 'utf8'));
   assert.equal(f.verdict.composition, 'incomplete');
+  assert.equal(f.verdict.missingRequired, 19); // 21 required panels, 2 supplied
   assert.equal(f.verdict.visual, 'pending', 'compose alone never claims a browser check');
   assert.match(readFileSync(join(dir, 'out', 'report.md'), 'utf8'), /Artwork still needed/);
   const scaffold = spawnSync(process.execPath, [CLI, 'scaffold', 'UI-001-birth-entry'], { encoding: 'utf8' });

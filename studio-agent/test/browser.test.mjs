@@ -123,9 +123,12 @@ test('an incomplete BOT-023 batch opens as an honest draft: placeholders where a
   assert.deepEqual(ins.errors, []);
   assert.equal(ins.readiness.state, 'incomplete');
   assert.ok(ins.readiness.blockers.some((b) => b.code === 'art-missing' && /BACK/.test(b.text)));
+  for (const label of ['DUSK', 'NIGHT']) {
+    assert.ok(ins.readiness.blockers.some((b) => b.code === 'art-missing' && b.text === `Required panel ${label} has no artwork.`));
+  }
   const v = verdict(r.findings, ins);
   assert.equal(v.composition, 'incomplete');
-  assert.equal(v.missingRequired, 16);
+  assert.equal(v.missingRequired, 18); // 21 required panels, 3 supplied
   assert.equal(v.visual, 'passed', 'what is there is checked and sound');
 });
 
