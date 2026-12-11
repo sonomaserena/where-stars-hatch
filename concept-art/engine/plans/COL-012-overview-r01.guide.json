@@ -2,9 +2,10 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-012-overview-r01",
-  "planSha256": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+  "planSha256": "95070826b51881add0f6f99a1a6706414fccf24e35a654f34050f29492eac793",
   "family": "surface-study@1",
   "author": "ChatGPT, 2026-12-11",
+  "notes": "Revised in place by Claude Code on 2026-12-11 after firsthand inspection of LM-03 and CF-01: fieldstone swatch and source corrected, path-edge stone, flowered edge and lavender snow-shadow continuity added.",
   "layout": {
     "counts": {
       "states": 3,
@@ -14,7 +15,7 @@
     "hiddenSections": [],
     "hiddenPages": []
   },
-  "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground.",
+  "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground. Bank stones follow LM-03's mossy path-edge stones; snow and frost always take cool lavender shadows, as in LM-03's winter clearing and the visual specification's winter.",
   "references": [
     {
       "id": "lm03",
@@ -35,7 +36,7 @@
     "surface.sidebar.surface-text": "Two reserved terrain edges: pond bank and snow edge.",
     "surface.sidebar.use-text": "Garden shoreline and seasonal ground transitions.",
     "surface.sidebar.scale-text": "Shared tile width W; all sizes provisional.",
-    "surface.sidebar.sources-text": "COL-011 written material anchors; LM-03 and CF-01 indexed, not inspected.",
+    "surface.sidebar.sources-text": "COL-011 material anchors; LM-03 and CF-01 inspected 2026-12-11.",
     "surface.states.note": "Dry · wet · frosted",
     "surface.maps.note": "Illustrative channels; supplied diagrams, not textures.",
     "transitions.production-notes.text": "Separate water, terrain and snow layers; preserve seams and clear routes. Verify world fit and phone readability during production."
@@ -53,8 +54,8 @@
     },
     "surface.materials.swatch-3": {
       "name": "Fieldstone",
-      "hex": "#D29E88",
-      "valueSource": "COL-011 proposed concept anchor"
+      "hex": "#A07D77",
+      "valueSource": "COL-011 fieldstone shade (LM-04 stone swatch, sampled)"
     },
     "surface.materials.swatch-4": {
       "name": "Water",
@@ -208,7 +209,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Isolate environmental surface condition.",
-      "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass.",
+      "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass, lavender in shadow.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm03",
@@ -273,7 +274,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Show transition behavior and edge readability at phone scale.",
-      "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam.",
+      "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam; grass tufts with a few small white and yellow flowers and clover leaves, as on LM-03's earth path edge.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm03",
@@ -350,7 +351,7 @@
     }
   },
   "open": [
-    "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+    "LM-03 and CF-01 were inspected firsthand on 2026-12-11; earth, moss, stone, flower-edge and winter-snow language now follow them. No pond, water or bank reference exists in the library, so the bank's water treatment and its swatch are a first proposal for the founder's review.",
     "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
     "Location-specific bank and snow placement not specified; depict kit components only."
   ]

@@ -1,0 +1,589 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-34-expressions-r01",
+  "planSha256": "669f9842c8c872219e5d4c8c95f2d9c37ba89e472541303277e6915915d58ecc",
+  "family": "expression-sheet@1",
+  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 5,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "The same Fox Budling in every picture, matching the game's own model in the runtime study, drawn in CH-34's fibrous felt: seated young fox, head a little under half its body height; apricot coat and crown with cheek tufts and a small forehead tuft; large upright cupped ears with ember rims and cream cup fronts; cream lower face from eye level and a full layered cream ruff down between the forelegs; cocoa paws; a fuller brush tail with a cream tip; two small folded wing buds of cream almond feathers edged and veined in gold, high on the back. Large round very dark glossy eyes with one white highlight, level with the top of the nose; small brown nose; stitched w mouth; soft pink blush set out on the cheeks. No full wings or tail glow. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+  "references": [
+    {
+      "id": "runtime",
+      "path": "asset-foundry/integration/fox-budling-runtime-study.png",
+      "role": "identity: the production model budling-fox.glb as the game draws it, fourteen held states",
+      "required": true
+    },
+    {
+      "id": "ch34",
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "role": "the Budling's own accepted sheet: felt, ears, tufts, ruff, buds, brush and its expression panels",
+      "required": true
+    },
+    {
+      "id": "ch04",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "the fox lineage and the family's head tilt, pounce and sweeping tail",
+      "required": false
+    },
+    {
+      "id": "ch08",
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "role": "the original eight states and sleepy stretch, fox row (hatchling faces; face language only)",
+      "required": false
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-34 — Fox Budling",
+    "expressions.header.kicker": "EMBERHEART · EXPRESSION SHEET · R01",
+    "expressions.footer.status": "CH-34 expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Emberheart, the Fox Budling, as the game's model shows it, in CH-34's felt: ember-rimmed ears, cheek tufts, a cream ruff and two folded wing buds.",
+    "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08 and CH-34; the rest follow the approved CH-04 sheet. The buds move with feeling.",
+    "expressions.sidebar.controls-text": "Game today: lids, head roll, ear lift, mouth width, tail, foreleg swing, bud flutter. Mouth shapes, wink, gaze, ruff and lying poses are targets beyond the rig.",
+    "expressions.sidebar.sources-text": "CH-34 expressions r01 · source f9051e7 · model, runtime study, CH-34, CH-04 and CH-08 inspected.",
+    "expressions.expressions.note": "Original states from CH-08 and CH-34 · happy as approved for CH-04",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, mouth, blush, ears, buds and brush move independently. Neutral is the return pose for every state. Budling anatomy: buds, not wings; no tail glow. Buds never pass into the felt. Chart-set coat, markings, tail type, ear ornaments and bud colours never change with expression. Muted and reduced-motion reads require no sound or motion."
+  },
+  "swatches": "plan",
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "label": "NEUTRAL",
+      "sublabel": "Fixed reference · return pose",
+      "required": true,
+      "order": 1,
+      "purpose": "The fixed reference every other panel matches and every state returns to.",
+      "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes open and round, mouth a small closed \"w\", ears upright, buds folded, as the runtime study's neutral.",
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-1": {
+      "label": "HAPPY",
+      "required": true,
+      "purpose": "A light, open happiness.",
+      "from": "Plan §4: Happy (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, the bud tips lifted a little outward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-2": {
+      "label": "DELIGHTED",
+      "required": true,
+      "purpose": "The biggest joy; Strip A starts here.",
+      "from": "Plan §4: Delighted (CH-08, CH-34)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, ears up, cheek tufts lifted, buds fluttered open behind the shoulders.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-3": {
+      "label": "CURIOUS",
+      "required": true,
+      "purpose": "Interest, drawn upward.",
+      "from": "Plan §4: Curious (CH-08, CH-34)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes looking up, small smile, ears pricked forward, head tilted.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-4": {
+      "label": "SLEEPY",
+      "required": true,
+      "purpose": "Drowsiness before sleep.",
+      "from": "Plan §4: Sleepy (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, buds folded low.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-5": {
+      "label": "SURPRISED",
+      "required": true,
+      "purpose": "Startle; Strip B starts from its strongest form.",
+      "from": "Plan §4: Startled / surprised (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes, small round open mouth, ears up and back, ruff slightly puffed.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.expressions.expression-6": {
+      "label": "CONTENT",
+      "required": true,
+      "purpose": "Quiet ease.",
+      "from": "Plan §4: Content (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-1": {
+      "label": "AFFECTIONATE",
+      "required": true,
+      "purpose": "Warmth toward a person.",
+      "from": "Plan §4: Affectionate (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-2": {
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "purpose": "Playful slyness.",
+      "from": "Plan §4: Mischievous (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. One eye winking, sly half-smile, ears perked.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-3": {
+      "label": "DETERMINED",
+      "required": true,
+      "purpose": "Resolve, never anger.",
+      "from": "Plan §4: Determined (CH-08)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Upper lids angled toward the nose, firm little mouth, ears forward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-4": {
+      "label": "BASHFUL",
+      "required": true,
+      "purpose": "Shy pleasure.",
+      "from": "Plan §4: Bashful (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, a forepaw near the cheek.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-5": {
+      "label": "CONFUSED",
+      "required": true,
+      "purpose": "Puzzlement.",
+      "from": "Plan §4: Confused (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Head tilted, one ear up and one out, small wavering mouth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-6": {
+      "label": "PROUD",
+      "required": true,
+      "purpose": "Pride in something done.",
+      "from": "Plan §4: Proud (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, ruff puffed out, buds half-raised, small smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.more.more-7": {
+      "label": "UPSET / POUTY",
+      "required": true,
+      "purpose": "A gentle sulk, never distress.",
+      "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Lowered lids, downcast eyes, puffed cheeks, small downturned mouth, ears back, buds drooped; a gentle sulk.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.body.body-1": {
+      "label": "SLEEPY STRETCH",
+      "required": true,
+      "purpose": "The family's sleepy stretch, carried to the Budling.",
+      "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, brush raised, eyes closed, a yawning smile, buds lifted a little.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.body.body-2": {
+      "label": "HEAD TILT",
+      "required": true,
+      "purpose": "The family's curious head tilt, as CH-34 draws it.",
+      "from": "Plan §5 page 1: BODY (2); CH-34 look-up panel; CH-04 curious head tilt",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, head tilted, looking up with wide curious eyes, ears forward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.body.body-3": {
+      "label": "POUNCE",
+      "required": true,
+      "purpose": "The family's pounce, as CH-34's playful crouch.",
+      "from": "Plan §5 page 1: BODY (3); CH-34 playful crouch; CH-04 pounce",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A playful pounce crouch, front low, rump and brush high, eyes bright.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.body.body-4": {
+      "label": "SWEEPING BRUSH",
+      "required": true,
+      "purpose": "The family's sweeping tail, with the Budling's happy flutter.",
+      "from": "Plan §5 page 1: BODY (4); CH-04 sweeping tail; game bud flutter",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, the full cream-tipped brush swept to one side, buds fluttered open, a happy smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.body.body-5": {
+      "label": "CURLED ASLEEP",
+      "required": true,
+      "purpose": "The Budling's own way of sleeping.",
+      "from": "Plan §5 page 1: BODY (5); CH-34 sleeping panel",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Asleep, curled up with the brush wrapped round the body, eyes closed, buds folded flat.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.mute.muted": {
+      "label": "MUTED",
+      "required": true,
+      "purpose": "Proves the emotion reads with sound off.",
+      "from": "Plan §5 page 1: MUTED",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, buds lifted, brush raised. No sparkle marks, sound marks or motion lines.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "expressions.mute.reduced": {
+      "label": "REDUCED MOTION",
+      "required": true,
+      "purpose": "The held key pose that replaces the animated bud flutter.",
+      "from": "Plan §5 page 1: REDUCED MOTION",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The happy bud flutter held as a single key pose: seated, buds held half-open, body still. No motion lines.",
+      "match": [
+        "expressions.body.body-4"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip.step-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, ears fully up, cheek tufts lifted, buds fully fluttered open.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip.step-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip.step-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip.step-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip.step-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip-b.step-b-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Startled at its strongest: eyes widest, ears back, ruff and cheek tufts slightly puffed, buds flicked up.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip-b.step-b-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip-b.step-b-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip-b.step-b-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    },
+    "strip.strip-b.step-b-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+    }
+  },
+  "open": [
+    "Lying poses, hind-leg poses, open mouth, wink, arc eyes, blush strength, gaze, cheek puff, ruff puff and bud poses beyond the flutter exceed the current rig; extending the model is separate authorized work.",
+    "In play each bud takes one person's colour; the sheet shows both in CH-34's cream and gold as the untinted reference.",
+    "The register marks CH-34 legacy with acceptance unconfirmed; D-046 records its acceptance and this plan follows D-046."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "code": "CH-35",
+  "revision": 1,
+  "category": "expression",
+  "title": "Fox Bloom (The Cinderveil) — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/runtime/expression-sheets.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/integration/visual-review.pdf",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/growth.js",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/silhouettes.js",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+  ],
+  "identity": "The Fox Bloom \"The Cinderveil\" (CH-35, Fire family, Stage III, accepted 2026-12-11 under D-046), with CH-34, CH-04 and CH-08 behind it: a small winged plush fox, 1.5 times the hatchling, head about 42% of body height, slightly longer and more graceful but round-bellied with short limbs; burnished apricot coat with ember shading; tall ears with ember-brown backs and long cream tufts; cream cheek tufts and a full layered cream chest mane; cocoa paws with rose pads; a large cream candlewick plume whose tip glows softly; two ember-moth wings, rounded upper and scalloped lower lobes, gold-edged and embroidered with gold veins, crescents and stars, joined by a cream boss, folded upright at rest. Large round very dark glossy eyes with one white highlight, two cocoa brow dots, small dark-brown nose, stitched w mouth, dusty-rose blush. The forehead flame is left off as not a game Moon mark. Fourteen canonical states; the original eight follow CH-08 and CH-35, the other five follow the approved CH-04 r02 direction.",
+  "materials": "Matte felted wool with visible fibre as on CH-35, no fur shine; embroidered felt wings with antique-gold edging and thread; glossy dark eyes; the tail tip a soft warm glow without particles. Reference colours: burnished apricot #D99156, autumn ember #B86B39, candlelight cream #FFF0CE, antique gold #D6A258, dusty rose #E9AD9C, twilight cocoa #79513C. Coat, markings, tail type, ear ornaments, wing colours and wing pattern are chart-driven; in play one wing carries each person's colour; this sheet shows the untinted reference and expressions never change them.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, chest mane top in frame and upper wing lobes behind the shoulders; full-body panels including the wings at one figure scale on one ground line, flight panels hovering just above it. Bloom 1.5 times the hatchling, head about 42% of body height, open wingspan 150% of body height; no doll shown.",
+  "states": "Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch with wings, pounce with wings half-raised, sweeping plume with glowing tip, first flight, asleep under a folded wing); a muted happy still and a reduced-motion held flight; two five-step strips, delighted to neutral and startled to neutral. Wings flutter open in joy, spread in pride, flick half open in a startle, curve forward in affection, droop in a sulk; brow dots rise, angle and tilt; the tip's glow brightens a little in delight and dims in sleep.",
+  "clearances": "Character reference, not a physical asset. No Fox Bloom model, rig or runtime study exists: growth.js stops at budling and silhouettes.js has only a 2D outline. The line's game controls are lid, head roll, ear lift and mouth width; everything else here, including wings, brows, glow, flight and lying poses, is direction for a model still to be made. Wings fold from one root behind the shoulders and never pass into mane, plume, ears or each other; the sheltering wing lies over the body. The Negative Space and Articulation Protocol applies when the model is made.",
+  "variation": "Lid, brow and mouth curves, smile size, ear and wing turn, blush strength, glow strength and mane puff may be refined, keeping states distinct, CH-08's face language and CH-35's identity. Changing the state list, framing, or the Bloom's anatomy or colours needs a new revision.",
+  "sourceStatus": "CH-35, CH-34, CH-04, CH-08 and the Fox Budling runtime study inspected firsthand by Claude Code at f9051e7; growth.js, creatures.js, silhouettes.js and the register checked and show no Fox Bloom model. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+}

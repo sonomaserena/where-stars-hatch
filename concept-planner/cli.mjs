@@ -33,6 +33,8 @@ const USAGE = `Usage: node concept-planner/cli.mjs <command> [options]
   refresh BATCH        Re-freeze the inputs of stale assignments after the changed sources were re-read.
   resume [BATCH]       What is done, what remains and the next command (all open batches without BATCH).
   packet BATCH         Write runs/<batch>/review-packet.md for the founder's consolidated decision.
+  note BATCH ID --text TEXT [--by NAME]
+      Record a review note on an assignment (for example a reference inspection); the review packet prints it.
   withdraw BATCH ID --reason TEXT
       Release an assignment from a batch (founder exclusion or an abandoned draft). Files stay where they are.
   snapshot [--check]
@@ -59,7 +61,7 @@ const say = (s = '') => process.stdout.write(s + '\n');
 async function main() {
   const { cmd, pos, opt } = parse(process.argv.slice(2));
   if (!cmd || cmd === 'help' || opt.help) { say(USAGE); return 0; }
-  if (!['reconcile', 'recommend', 'prepare', 'import', 'validate', 'refresh', 'resume', 'packet', 'withdraw', 'snapshot'].includes(cmd)) { process.stderr.write(`Unknown command ${cmd}.\n${USAGE}\n`); return 1; }
+  if (!['reconcile', 'recommend', 'prepare', 'import', 'validate', 'refresh', 'resume', 'packet', 'withdraw', 'note', 'snapshot'].includes(cmd)) { process.stderr.write(`Unknown command ${cmd}.\n${USAGE}\n`); return 1; }
 
   if (cmd === 'resume' && !pos[0]) {
     const open = listBatches().filter((b) => b.assignments.some((a) => !['approved', 'blocked', 'withdrawn'].includes(a.state)));
@@ -73,6 +75,13 @@ async function main() {
     if (!opt.reason) throw new Refusal(['Say why with --reason.']);
     transition(a, 'withdrawn', opt.reason, now()); a.next = 'Withdrawn; select it again in a new batch when wanted.';
     saveBatch(b); say(`${a.id} withdrawn from ${b.id}.`); return 0;
+  }
+  if (cmd === 'note') {
+    const b = loadBatch(pos[0]); const a = b.assignments.find((x) => x.id === pos[1]);
+    if (!a) throw new Refusal([`${pos[1]} is not in ${b.id}.`]);
+    if (!opt.text || opt.text === true) throw new Refusal(['Give the note with --text.']);
+    (a.reviewNotes ??= []).push({ at: now(), by: opt.by ?? process.env.PLANNER_ACTOR ?? 'unnamed agent', text: String(opt.text) });
+    saveBatch(b); say(`Noted on ${a.id} in ${b.id}.`); return 0;
   }
   if (cmd === 'packet') {
     const b = loadBatch(pos[0]);

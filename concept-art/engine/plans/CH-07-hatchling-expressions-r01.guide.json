@@ -1,0 +1,543 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-07-hatchling-expressions-r01",
+  "planSha256": "828d4fcb01eb78cc0fd48603ab621498d8e0fa30a86c7c450fd2b79b6d9616bf",
+  "family": "expression-sheet@1",
+  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 4,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "The same Axolotl Hatchling in every picture, matching the game's own model in the runtime study, drawn in CH-07's soft felt: small, compact and plump, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body, four short limbs, small rounded hands and feet, a small tapered tail. Wide-set round very dark glossy eyes with one white highlight; tiny raised nose bump; stitched w mouth; soft pink blush low on the cheeks. No wing buds, veils, fins or markings. Face panels: front-facing head and shoulders at one scale with eyes on one line, all six frills in frame. Body panels: one figure scale on one ground line. Matte velvety felt, parchment ground, soft even light.",
+  "references": [
+    {
+      "id": "runtime",
+      "path": "asset-foundry/integration/axolotl-hatchling-runtime-study.png",
+      "role": "identity: the production model hatchling-axolotl.glb as the game draws it, fourteen held states",
+      "required": true
+    },
+    {
+      "id": "ch07",
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "role": "the axolotl family sheet the model was made from: felt, frills, body and the happy wiggle, splash and frills-fanned motions",
+      "required": true
+    },
+    {
+      "id": "ch08",
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "role": "the original eight states and the sleepy stretch, axolotl row, on this Hatchling",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-07 — Axolotl Hatchling",
+    "expressions.header.kicker": "LITTLE DROPLET · EXPRESSION SHEET · R01",
+    "expressions.footer.status": "CH-07 hatchling expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "The Axolotl Hatchling as the game's model shows it, in CH-07's felt: soft rose, a pale belly and three feathery frills a side.",
+    "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08's axolotl row; the rest follow the approved CH-04 sheet. The frills are its ears.",
+    "expressions.sidebar.controls-text": "Game today: lids, head roll, frill lift and sway, mouth width, tail, four-leg paddle. Mouth shapes, wink, gaze and raised arms are targets beyond the rig.",
+    "expressions.sidebar.sources-text": "CH-07 hatchling expressions r01 · source f9051e7 · model, runtime study, CH-07 and CH-08 inspected.",
+    "expressions.expressions.note": "Original states from CH-08 · happy as approved for CH-04",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Chart-set coat, markings, tail type and frill ornaments never change with expression. Muted and reduced-motion reads require no sound or motion."
+  },
+  "swatches": "plan",
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "label": "NEUTRAL",
+      "sublabel": "Fixed reference · return pose",
+      "required": true,
+      "order": 1,
+      "purpose": "The fixed reference every other panel matches and every state returns to.",
+      "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes open and round, mouth a small closed \"w\", the three frills a side standing out evenly, as the runtime study's neutral.",
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-1": {
+      "label": "HAPPY",
+      "required": true,
+      "purpose": "A light, open happiness.",
+      "from": "Plan §4: Happy (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Bright open eyes, small open smile, frills lifted and relaxed.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-2": {
+      "label": "DELIGHTED",
+      "required": true,
+      "purpose": "The biggest joy; Strip A starts here.",
+      "from": "Plan §4: Delighted (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide smile, frills fanned wide and up.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-3": {
+      "label": "CURIOUS",
+      "required": true,
+      "purpose": "Interest.",
+      "from": "Plan §4: Curious (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Wide bright eyes, small smile, frills lifted forward, head tilted.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-4": {
+      "label": "SLEEPY",
+      "required": true,
+      "purpose": "Drowsiness before sleep.",
+      "from": "Plan §4: Sleepy (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, frills drooping and folded back.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-5": {
+      "label": "SURPRISED",
+      "required": true,
+      "purpose": "Startle; Strip B starts from its strongest form.",
+      "from": "Plan §4: Startled / surprised (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Wide eyes, small round open mouth, frills flared straight out.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.expressions.expression-6": {
+      "label": "CONTENT",
+      "required": true,
+      "purpose": "Quiet ease.",
+      "from": "Plan §4: Content (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, frills resting softly.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-1": {
+      "label": "AFFECTIONATE",
+      "required": true,
+      "purpose": "Warmth toward a person.",
+      "from": "Plan §4: Affectionate (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in, frills curved gently forward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-2": {
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "purpose": "Playful slyness.",
+      "from": "Plan §4: Mischievous (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. One eye winking, sly half-smile, frills perked on one side.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-3": {
+      "label": "DETERMINED",
+      "required": true,
+      "purpose": "Resolve, never anger.",
+      "from": "Plan §4: Determined (CH-08)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Small brows angled toward the nose, firm little mouth, frills set firmly back.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-4": {
+      "label": "BASHFUL",
+      "required": true,
+      "purpose": "Shy pleasure.",
+      "from": "Plan §4: Bashful (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes glancing down and aside, frills folded slightly back, deeper blush, a hand near the cheek.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-5": {
+      "label": "CONFUSED",
+      "required": true,
+      "purpose": "Puzzlement.",
+      "from": "Plan §4: Confused (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Head tilted, frills up on one side and down on the other, small wavering mouth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-6": {
+      "label": "PROUD",
+      "required": true,
+      "purpose": "Pride in something done.",
+      "from": "Plan §4: Proud (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, frills fanned up and out, chest out, small smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.more.more-7": {
+      "label": "UPSET / POUTY",
+      "required": true,
+      "purpose": "A gentle sulk, never distress.",
+      "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Lowered lids, downcast eyes, puffed cheeks, small downturned mouth, frills drooped low; a gentle sulk.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.body.body-1": {
+      "label": "SLEEPY STRETCH",
+      "required": true,
+      "purpose": "The family's sleepy stretch.",
+      "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A sleepy stretch: sitting up, both arms raised high, eyes closed, mouth open in a wide yawn-smile, frills stretched up.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.body.body-2": {
+      "label": "HAPPY WIGGLE",
+      "required": true,
+      "purpose": "The family's happy wiggle, as CH-07 draws it on this Hatchling.",
+      "from": "Plan §5 page 1: BODY (2); CH-07 (happy wiggle)",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A happy wiggle: seated, body swaying to one side, eyes closed in happy arcs, frills lifted, tail curving.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.body.body-3": {
+      "label": "SPLASH HOP",
+      "required": true,
+      "purpose": "The family's splash, on the Hatchling.",
+      "from": "Plan §5 page 1: BODY (3); CH-07 (splash), carried to the Hatchling",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A small hop with arms out, a delighted open mouth, frills swept back, a small stylised felt-and-thread splash at its feet.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.body.body-4": {
+      "label": "FRILLS FANNED",
+      "required": true,
+      "purpose": "The family's frill display, with the Hatchling's own frills.",
+      "from": "Plan §5 page 1: BODY (4); CH-07 (frills fanned out), carried to the Hatchling",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, all six frills spread as wide as they go, a proud open smile, chest out.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.mute.muted": {
+      "label": "MUTED",
+      "required": true,
+      "purpose": "Proves the emotion reads with sound off.",
+      "from": "Plan §5 page 1: MUTED",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, frills lifted, tail curving. No sparkle marks, sound marks or motion lines.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "expressions.mute.reduced": {
+      "label": "REDUCED MOTION",
+      "required": true,
+      "purpose": "The held key pose that replaces the animated stretch.",
+      "from": "Plan §5 page 1: REDUCED MOTION",
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The sleepy stretch held as a single key pose: arms raised, eyes closed, body still. No motion lines.",
+      "match": [
+        "expressions.body.body-1"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip.step-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, frills fanned fully wide and up.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip.step-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip.step-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip.step-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip.step-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip-b.step-b-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Startled at its strongest: eyes widest, small round open mouth, frills flared straight out.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip-b.step-b-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip-b.step-b-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip-b.step-b-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    },
+    "strip.strip-b.step-b-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+    }
+  },
+  "open": [
+    "Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill fanning and folding, raised arms, the wiggle and the splash hop exceed the current rig; extending the model is separate authorized work.",
+    "CH-07 draws the splash on a Budling and the frills fanned on a Bloom; both are carried to the Hatchling here without buds, veils or markings.",
+    "The game's hex values are used; CH-07's rose is softer and peachier, and the runtime study's light makes it look more magenta."
+  ]
+}

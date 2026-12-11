@@ -2,14 +2,15 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-013-overview-r01",
-  "planSha256": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+  "planSha256": "4290f60342deaba5d675ff9ef6deaaf4b41c8497c6d616863a0a53c841bbdcb7",
   "family": "collection-lineup@1",
   "author": "ChatGPT, 2026-12-11",
+  "notes": "Revised in place by Claude Code on 2026-12-11 after firsthand inspection of LM-04, CF-03 and LM-03: fence, gate, shutter, window box, door and roof finial aligned with the references; walnut and moss-sage swatches added.",
   "layout": {
     "counts": {
       "lineup": 10,
       "details": 4,
-      "materials": 6,
+      "materials": 8,
       "members": 8
     },
     "hiddenPages": []
@@ -40,8 +41,8 @@
     "lineup.header.kicker": "CELESTIAL FOLKCRAFT · MODULAR BUILDINGS",
     "lineup.sidebar.collection-text": "ARC-002–011 in register order; ten reusable modules.",
     "lineup.sidebar.shared-text": "Rounded profiles, matte painted wood, rose shingle, stone and muted brass.",
-    "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; garden fence, gate and bridge are proposals.",
-    "lineup.sidebar.sources-text": "ARC-001 written blueprint; LM-04 and CF-03 registered, not inspected here.",
+    "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; fence, gate and shutter follow CF-03 and LM-04; the bridge is proposed.",
+    "lineup.sidebar.sources-text": "ARC-001 blueprint; LM-04, CF-03, LM-03 and CF-01 inspected 2026-12-11.",
     "lineup.lineup.note": "All module envelopes provisional; shared metre scale in silhouettes.",
     "members.production-notes.text": "Supplied orthographic diagrams show joins and negative space. Verify dimensions, actual pivots, door swing and routes in the separate blockout."
   },
@@ -75,6 +76,16 @@
       "name": "Muted brass",
       "hex": "#C98D36",
       "valueSource": "ARC-001 concept value under warm lighting"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Walnut timber",
+      "hex": "#A66F41",
+      "valueSource": "LM-04 planked walnut swatch, 21-pixel median"
+    },
+    "lineup.materials.swatch-8": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 painted moss-sage swatch, 21-pixel median"
     }
   },
   "groups": {},
@@ -84,7 +95,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with eave flare, visible underside and separable shell edge.",
+      "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with CF-03's bell flare at the eave, visible underside and separable shell edge; the small apex finial is a separate cap.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -114,7 +125,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf with stone surround, visible frame, paired-star emblem position only and muted brass hinge.",
+      "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf in a stone-block arch surround as in CF-03, visible frame, brass ring knocker, paired-star emblem position only and muted brass hinge.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -162,7 +173,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-007 fence: low painted-wood post-and-rail segment with readable gaps and separate joining posts.",
+      "subject": "Three-quarter view, neutral daylight, ARC-007 fence: the garden's established low post-and-rail fence from CF-01 and CF-03, natural walnut-brown timber, two rails, rounded post tops each carrying a small gold star, readable gaps and separate joining posts.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -178,7 +189,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-008 gate: matching hinged low painted-wood gate leaf, visible latch and swing clearance.",
+      "subject": "Three-quarter view, neutral daylight, ARC-008 gate: LM-04's garden gate scaled to the fence, a honey-timber plank leaf with an arched top rail and carved leaf motif between round-topped posts, carved latch visible, swing clearance.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -194,7 +205,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched timber crossing, continuous deck, low rails and clear underside.",
+      "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched crossing in the fence's walnut timber with a honey-plank deck, continuous deck, low rails whose rounded post tops echo the fence, clear underside.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -210,7 +221,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular window box and climbing-vine trellis attachment study, no new independent identity claims.",
+      "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular planted window box with lavender and violet flowers, as in CF-03 and LM-04, and a climbing-vine trellis attachment carrying CF-03's white-flowered vine; no new independent identity claims.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -226,7 +237,7 @@
       "required": true,
       "mode": "generate",
       "purpose": "Establish member silhouette and material.",
-      "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: arched painted plank shutter leaf, separate hinge and frame reveal.",
+      "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: LM-04's arched-window shutter, a moss-sage painted plank leaf with a small heart cut-out and brass studs, separate hinge and frame reveal.",
       "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
       "references": [
         "lm04",
@@ -416,7 +427,7 @@
     }
   },
   "open": [
-    "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+    "LM-04, CF-03 and LM-03 were inspected firsthand on 2026-12-11; door, window, roof, chimney, fence, gate, shutter and window-box language now follow them. No bridge reference exists, so ARC-009 is a first proposal. LM-04's relative scale strip stays superseded by ARC-001's habitable dimensions, as ARC-001 records.",
     "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
     "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
     "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work."

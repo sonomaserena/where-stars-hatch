@@ -742,7 +742,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "IMG_9855.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-07-hatchling-expressions-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -1613,7 +1615,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "2BF251F7-78C1-4F17-AFE5-9FF3A6DABC17.png"
    },
-   "plans": [],
+   "plans": [
+    "CH-34-expressions-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -1643,7 +1647,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "D52DC876-1980-4808-B8E5-C63FCEFA8077.png"
    },
-   "plans": [],
+   "plans": [
+    "CH-35-expressions-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -4612,6 +4618,2218 @@
    }
   },
   {
+   "id": "CH-07-hatchling-expressions-r01",
+   "code": "CH-07",
+   "revision": 1,
+   "category": "expression",
+   "title": "Axolotl Hatchling (Little Droplet) — expression sheet",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+   "json": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/runtime/expression-sheets.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/integration/visual-review.pdf",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/hatchlings/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-axolotl.glb",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/creatures.js",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/expressions.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+   ],
+   "brief": "CH-07-r01 · Axolotl Hatchling (Little Droplet) — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/visual-spec.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/game-design.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/playable-slice-decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/asset-register.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/coverage.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/brief.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/studio/templates/expression-sheet.layout.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-07-axolotl-family.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-08-hatchling-expressions.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/plans/CH-04-hatchling-expressions-r02.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/runtime/expression-sheets.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/integration/visual-review.pdf@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/hatchlings/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/hatchlings/hatchling-axolotl.glb@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/creatures.js@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/expressions.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The Axolotl Hatchling (CH-07, working title Little Droplet, retained under D-029) as the existing production model assets/hatchlings/hatchling-axolotl.glb (SHA-256 806e15ff…) is drawn by the game, per its runtime study, in CH-07's soft felt, with CH-08's axolotl row behind it: a small, compact, plump plush axolotl, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body with four short limbs and a small tapered tail. Wide-set round very dark glossy eyes with one white highlight, a tiny raised nose bump, stitched w mouth, pink blush. No wing buds, veils, fins or markings. Fourteen canonical states; the original eight follow CH-08, the other five follow the approved CH-04 r02 direction.\nmaterials: Matte velvety short-pile felt with soft stitching as on CH-07; nothing wet, rubbery or scaly; glossy dark eyes only. Reference colours from the game: rose #e98ea6, frills #d65b7e, belly #f4bfcb, blush #ff6f94, eyes #3b2f4a. Coat, Moon markings, tail type and Venus frill ornaments are chart-driven; this sheet shows the untinted reference and expressions never change them.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, all six frills in frame; full-body panels at one figure scale on one ground line. Hatchling 0.62 m in the game, head about half its body height; no doll shown.\nstates: Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, happy wiggle, splash hop, frills fanned); a muted happy still and a reduced-motion held stretch; two five-step strips, delighted to neutral and startled to neutral. The frills are its ears: they fan in joy and pride, flare in a startle, curve forward in affection, fold back when bashful and droop in sleep and in a sulk.\nclearances: Character reference, not a physical asset. The model exists: 49 joints including full leg chains, a five-joint tail and twelve frill joints; the game drives lid, head roll, frill lift and mouth width, plus breathing, tail swing and curl, frill sway and flicks, a four-leg paddle and a sleep droop, with a reduced-motion hold. Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill poses, raised arms, the wiggle and the splash hop exceed the current rig: drawn as the target, not claimed as current. Frills never pass into each other or the head. The Negative Space and Articulation Protocol applies to any extension of the model.\nvariation: Lid and mouth curves, smile size, frill fan and fold, blush strength and splash size may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Hatchling's anatomy or colours needs a new revision.\nsourceStatus: Runtime study (page 4 of the founder visual review), CH-07 and CH-08 inspected firsthand by Claude Code at f9051e7; GLB structure and game code inspected; recorded Meshy provenance and the founder's acceptance on 2026-11-28 read from assets/hatchlings/README.md, the Astral Bloom archive records not opened. Drafted in batch PB-20261211-02; not approved; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-expressions",
+   "assignment": "CH-07-hatchling-expressions",
+   "sha256": {
+    "json": "e79d97f8bb2b0bb0e88c1d26213c14287177ac05a515fea7c131b3b6ad5b275a",
+    "markdown": "828d4fcb01eb78cc0fd48603ab621498d8e0fa30a86c7c450fd2b79b6d9616bf"
+   },
+   "spec": {
+    "identity": "The Axolotl Hatchling (CH-07, working title Little Droplet, retained under D-029) as the existing production model assets/hatchlings/hatchling-axolotl.glb (SHA-256 806e15ff…) is drawn by the game, per its runtime study, in CH-07's soft felt, with CH-08's axolotl row behind it: a small, compact, plump plush axolotl, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body with four short limbs and a small tapered tail. Wide-set round very dark glossy eyes with one white highlight, a tiny raised nose bump, stitched w mouth, pink blush. No wing buds, veils, fins or markings. Fourteen canonical states; the original eight follow CH-08, the other five follow the approved CH-04 r02 direction.",
+    "materials": "Matte velvety short-pile felt with soft stitching as on CH-07; nothing wet, rubbery or scaly; glossy dark eyes only. Reference colours from the game: rose #e98ea6, frills #d65b7e, belly #f4bfcb, blush #ff6f94, eyes #3b2f4a. Coat, Moon markings, tail type and Venus frill ornaments are chart-driven; this sheet shows the untinted reference and expressions never change them.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, all six frills in frame; full-body panels at one figure scale on one ground line. Hatchling 0.62 m in the game, head about half its body height; no doll shown.",
+    "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, happy wiggle, splash hop, frills fanned); a muted happy still and a reduced-motion held stretch; two five-step strips, delighted to neutral and startled to neutral. The frills are its ears: they fan in joy and pride, flare in a startle, curve forward in affection, fold back when bashful and droop in sleep and in a sulk.",
+    "clearances": "Character reference, not a physical asset. The model exists: 49 joints including full leg chains, a five-joint tail and twelve frill joints; the game drives lid, head roll, frill lift and mouth width, plus breathing, tail swing and curl, frill sway and flicks, a four-leg paddle and a sleep droop, with a reduced-motion hold. Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill poses, raised arms, the wiggle and the splash hop exceed the current rig: drawn as the target, not claimed as current. Frills never pass into each other or the head. The Negative Space and Articulation Protocol applies to any extension of the model.",
+    "variation": "Lid and mouth curves, smile size, frill fan and fold, blush strength and splash size may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Hatchling's anatomy or colours needs a new revision.",
+    "sourceStatus": "Runtime study (page 4 of the founder visual review), CH-07 and CH-08 inspected firsthand by Claude Code at f9051e7; GLB structure and game code inspected; recorded Meshy provenance and the founder's acceptance on 2026-11-28 read from assets/hatchlings/README.md, the Astral Bloom archive records not opened. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "rose",
+     "hex": "#E98EA6",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "frills",
+     "hex": "#D65B7E",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "belly",
+     "hex": "#F4BFCB",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "blush",
+     "hex": "#FF6F94",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "eyes",
+     "hex": "#3B2F4A",
+     "basis": "plan text, proposed"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json",
+    "sha256": "2358515b750d1b3f55b3599d8fcbcae28b3e74bb3afffbd9b0500a0acc8d8cf3",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-07-hatchling-expressions-r01",
+     "planSha256": "828d4fcb01eb78cc0fd48603ab621498d8e0fa30a86c7c450fd2b79b6d9616bf",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 4,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same Axolotl Hatchling in every picture, matching the game's own model in the runtime study, drawn in CH-07's soft felt: small, compact and plump, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body, four short limbs, small rounded hands and feet, a small tapered tail. Wide-set round very dark glossy eyes with one white highlight; tiny raised nose bump; stitched w mouth; soft pink blush low on the cheeks. No wing buds, veils, fins or markings. Face panels: front-facing head and shoulders at one scale with eyes on one line, all six frills in frame. Body panels: one figure scale on one ground line. Matte velvety felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "runtime",
+       "path": "asset-foundry/integration/axolotl-hatchling-runtime-study.png",
+       "role": "identity: the production model hatchling-axolotl.glb as the game draws it, fourteen held states",
+       "required": true
+      },
+      {
+       "id": "ch07",
+       "path": "concept-art/companions/CH-07-axolotl-family.png",
+       "role": "the axolotl family sheet the model was made from: felt, frills, body and the happy wiggle, splash and frills-fanned motions",
+       "required": true
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight states and the sleepy stretch, axolotl row, on this Hatchling",
+       "required": true
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-07 — Axolotl Hatchling",
+      "expressions.header.kicker": "LITTLE DROPLET · EXPRESSION SHEET · R01",
+      "expressions.footer.status": "CH-07 hatchling expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "The Axolotl Hatchling as the game's model shows it, in CH-07's felt: soft rose, a pale belly and three feathery frills a side.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08's axolotl row; the rest follow the approved CH-04 sheet. The frills are its ears.",
+      "expressions.sidebar.controls-text": "Game today: lids, head roll, frill lift and sway, mouth width, tail, four-leg paddle. Mouth shapes, wink, gaze and raised arms are targets beyond the rig.",
+      "expressions.sidebar.sources-text": "CH-07 hatchling expressions r01 · source f9051e7 · model, runtime study, CH-07 and CH-08 inspected.",
+      "expressions.expressions.note": "Original states from CH-08 · happy as approved for CH-04",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Chart-set coat, markings, tail type and frill ornaments never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes open and round, mouth a small closed \"w\", the three frills a side standing out evenly, as the runtime study's neutral.",
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "A light, open happiness.",
+       "from": "Plan §4: Happy (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Bright open eyes, small open smile, frills lifted and relaxed.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The biggest joy; Strip A starts here.",
+       "from": "Plan §4: Delighted (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide smile, frills fanned wide and up.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "Interest.",
+       "from": "Plan §4: Curious (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Wide bright eyes, small smile, frills lifted forward, head tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "Drowsiness before sleep.",
+       "from": "Plan §4: Sleepy (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, frills drooping and folded back.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "Startle; Strip B starts from its strongest form.",
+       "from": "Plan §4: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Wide eyes, small round open mouth, frills flared straight out.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "Quiet ease.",
+       "from": "Plan §4: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, frills resting softly.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "Warmth toward a person.",
+       "from": "Plan §4: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in, frills curved gently forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "Playful slyness.",
+       "from": "Plan §4: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. One eye winking, sly half-smile, frills perked on one side.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "Resolve, never anger.",
+       "from": "Plan §4: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Small brows angled toward the nose, firm little mouth, frills set firmly back.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "Shy pleasure.",
+       "from": "Plan §4: Bashful (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Eyes glancing down and aside, frills folded slightly back, deeper blush, a hand near the cheek.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "Puzzlement.",
+       "from": "Plan §4: Confused (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Head tilted, frills up on one side and down on the other, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "Pride in something done.",
+       "from": "Plan §4: Proud (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, frills fanned up and out, chest out, small smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "A gentle sulk, never distress.",
+       "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Lowered lids, downcast eyes, puffed cheeks, small downturned mouth, frills drooped low; a gentle sulk.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch.",
+       "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. A sleepy stretch: sitting up, both arms raised high, eyes closed, mouth open in a wide yawn-smile, frills stretched up.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.body.body-2": {
+       "label": "HAPPY WIGGLE",
+       "required": true,
+       "purpose": "The family's happy wiggle, as CH-07 draws it on this Hatchling.",
+       "from": "Plan §5 page 1: BODY (2); CH-07 (happy wiggle)",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. A happy wiggle: seated, body swaying to one side, eyes closed in happy arcs, frills lifted, tail curving.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.body.body-3": {
+       "label": "SPLASH HOP",
+       "required": true,
+       "purpose": "The family's splash, on the Hatchling.",
+       "from": "Plan §5 page 1: BODY (3); CH-07 (splash), carried to the Hatchling",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. A small hop with arms out, a delighted open mouth, frills swept back, a small stylised felt-and-thread splash at its feet.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.body.body-4": {
+       "label": "FRILLS FANNED",
+       "required": true,
+       "purpose": "The family's frill display, with the Hatchling's own frills.",
+       "from": "Plan §5 page 1: BODY (4); CH-07 (frills fanned out), carried to the Hatchling",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, all six frills spread as wide as they go, a proud open smile, chest out.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Proves the emotion reads with sound off.",
+       "from": "Plan §5 page 1: MUTED",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, frills lifted, tail curving. No sparkle marks, sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated stretch.",
+       "from": "Plan §5 page 1: REDUCED MOTION",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. The sleepy stretch held as a single key pose: arms raised, eyes closed, body still. No motion lines.",
+       "match": [
+        "expressions.body.body-1"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, frills fanned fully wide and up.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Startled at its strongest: eyes widest, small round open mouth, frills flared straight out.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch07",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, motion lines, sparkle marks, wing buds, gill veils and fin-wings, the chart-set frill ornaments, and Moon markings such as the hip crescent CH-07 shows."
+      }
+     },
+     "open": [
+      "Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill fanning and folding, raised arms, the wiggle and the splash hop exceed the current rig; extending the model is separate authorized work.",
+      "CH-07 draws the splash on a Budling and the frills fanned on a Bloom; both are carried to the Hatchling here without buds, veils or markings.",
+      "The game's hex values are used; CH-07's rose is softer and peachier, and the runtime study's light makes it look more magenta."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-34-expressions-r01",
+   "code": "CH-34",
+   "revision": 1,
+   "category": "expression",
+   "title": "Fox Budling (Emberheart) — expression sheet",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/CH-34-expressions-r01.md",
+   "json": "concept-art/engine/plans/CH-34-expressions-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-34-fox-budling.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/runtime/expression-sheets.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/integration/visual-review.pdf",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/budlings/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/budlings/budling-fox.glb",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/budlings/fox/budling-fox.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "research/budlings/fox-budling-revision.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/creatures.js",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/expressions.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/budlings/fox/budling-fox.blend",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "assets/budlings/fox/meshy/01a25a05/model.glb",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+   ],
+   "brief": "CH-34-r01 · Fox Budling (Emberheart) — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/visual-spec.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/game-design.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/playable-slice-decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/asset-register.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/coverage.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/brief.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/studio/templates/expression-sheet.layout.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-34-fox-budling.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-04-fox-family.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-08-hatchling-expressions.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/plans/CH-04-hatchling-expressions-r02.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/runtime/expression-sheets.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/integration/visual-review.pdf@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/budlings/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/budlings/budling-fox.glb@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/budlings/fox/budling-fox.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nresearch/budlings/fox-budling-revision.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/creatures.js@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/expressions.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/budlings/fox/budling-fox.blend@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nassets/budlings/fox/meshy/01a25a05/model.glb@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The Fox Budling \"Emberheart\" (CH-34, Fire family, Stage II) as the existing production model assets/budlings/budling-fox.glb (SHA-256 704fe1af…) is drawn by the game, per its runtime study, in CH-34's fibrous felt, with CH-04 and CH-08 behind it: a larger, fuller seated plush fox, 1.25 times the hatchling, head about 45% of body height; apricot coat and crown with cheek tufts and a forehead tuft; large upright cupped ears with ember rims and cream cup fronts; cream lower face from eye level and a full layered cream ruff down between the forelegs; cocoa paws; a fuller brush with a cream tip; two small folded wing buds of almond feathers edged and veined in gold, high on the back. Large round very dark glossy eyes with one white highlight, small brown nose, stitched w mouth, pink blush. No full wings or tail glow. Fourteen canonical states; the original eight follow CH-08 and CH-34, the other five follow the approved CH-04 r02 direction.\nmaterials: Matte felted wool with visible fibre as on CH-34, no fur shine; glossy dark eyes only. Reference colours: apricot #D99156 (game base #D99258), ember rims #B86B39, cream #F4DFC0, cocoa #79513C, brush tip #FFF3DF, nose #604038, blush #E98C91 (sheet blush #E9AD9C), eyes #3b2f4a; buds in cream with gold veins. Coat, markings, tail type, ear ornaments and bud colours are chart-driven; in play each bud takes one person's colour; this sheet shows the untinted reference and expressions never change them.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, the top of the ruff in frame; full-body panels at one figure scale on one ground line. Budling 1.25 times the hatchling (0.775 m floor to ear tips in the game), head about 45% of body height; no doll shown.\nstates: Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch, look-up head tilt, pounce, sweeping brush with buds open, curled asleep); a muted happy still and a reduced-motion held bud flutter; two five-step strips, delighted to neutral and startled to neutral. Buds flutter open in joy, half-raise in pride, flick up in a startle, fold low in sleep and droop in a sulk.\nclearances: Character reference, not a physical asset. The model exists: ten joints (root, chest, head, two ears, two forelegs, three tail joints), no hind legs; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks, a foreleg swing, a sleep head drop and a happy bud flutter, with a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek and ruff puff, bud poses beyond the flutter, raised paws, the pounce and lying curled exceed the current rig: drawn as the target, not claimed as current. Buds never pass into felt or brush. The Negative Space and Articulation Protocol applies to any extension of the model.\nvariation: Lid and mouth curves, smile size, ear and bud turn, blush strength and ruff puff may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Budling's anatomy or colours needs a new revision.\nsourceStatus: Runtime study (page 3 of the founder visual review), CH-34, CH-04, CH-08 and the model record's renders inspected firsthand by Claude Code at f9051e7; GLB structure, the Blender master (opened read-only, matching mesh and rig), the Meshy task record and game code inspected; recorded Meshy and Blender provenance and the founder's in-game acceptance on 2026-12-10 read from assets/budlings/README.md and research/budlings/fox-budling-revision.md, the build not re-run. Drafted in batch PB-20261211-02; not approved; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "expressions",
+   "assignment": "CH-34-expressions",
+   "sha256": {
+    "json": "52f00970c2e2a350b07023cd114dd175d1879c9a8f65e3763e9ce2f1f341f328",
+    "markdown": "669f9842c8c872219e5d4c8c95f2d9c37ba89e472541303277e6915915d58ecc"
+   },
+   "spec": {
+    "identity": "The Fox Budling \"Emberheart\" (CH-34, Fire family, Stage II) as the existing production model assets/budlings/budling-fox.glb (SHA-256 704fe1af…) is drawn by the game, per its runtime study, in CH-34's fibrous felt, with CH-04 and CH-08 behind it: a larger, fuller seated plush fox, 1.25 times the hatchling, head about 45% of body height; apricot coat and crown with cheek tufts and a forehead tuft; large upright cupped ears with ember rims and cream cup fronts; cream lower face from eye level and a full layered cream ruff down between the forelegs; cocoa paws; a fuller brush with a cream tip; two small folded wing buds of almond feathers edged and veined in gold, high on the back. Large round very dark glossy eyes with one white highlight, small brown nose, stitched w mouth, pink blush. No full wings or tail glow. Fourteen canonical states; the original eight follow CH-08 and CH-34, the other five follow the approved CH-04 r02 direction.",
+    "materials": "Matte felted wool with visible fibre as on CH-34, no fur shine; glossy dark eyes only. Reference colours: apricot #D99156 (game base #D99258), ember rims #B86B39, cream #F4DFC0, cocoa #79513C, brush tip #FFF3DF, nose #604038, blush #E98C91 (sheet blush #E9AD9C), eyes #3b2f4a; buds in cream with gold veins. Coat, markings, tail type, ear ornaments and bud colours are chart-driven; in play each bud takes one person's colour; this sheet shows the untinted reference and expressions never change them.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, the top of the ruff in frame; full-body panels at one figure scale on one ground line. Budling 1.25 times the hatchling (0.775 m floor to ear tips in the game), head about 45% of body height; no doll shown.",
+    "states": "Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch, look-up head tilt, pounce, sweeping brush with buds open, curled asleep); a muted happy still and a reduced-motion held bud flutter; two five-step strips, delighted to neutral and startled to neutral. Buds flutter open in joy, half-raise in pride, flick up in a startle, fold low in sleep and droop in a sulk.",
+    "clearances": "Character reference, not a physical asset. The model exists: ten joints (root, chest, head, two ears, two forelegs, three tail joints), no hind legs; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks, a foreleg swing, a sleep head drop and a happy bud flutter, with a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek and ruff puff, bud poses beyond the flutter, raised paws, the pounce and lying curled exceed the current rig: drawn as the target, not claimed as current. Buds never pass into felt or brush. The Negative Space and Articulation Protocol applies to any extension of the model.",
+    "variation": "Lid and mouth curves, smile size, ear and bud turn, blush strength and ruff puff may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Budling's anatomy or colours needs a new revision.",
+    "sourceStatus": "Runtime study (page 3 of the founder visual review), CH-34, CH-04, CH-08 and the model record's renders inspected firsthand by Claude Code at f9051e7; GLB structure, the Blender master (opened read-only, matching mesh and rig), the Meshy task record and game code inspected; recorded Meshy and Blender provenance and the founder's in-game acceptance on 2026-12-10 read from assets/budlings/README.md and research/budlings/fox-budling-revision.md, the build not re-run. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "apricot",
+     "hex": "#D99156",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "game base",
+     "hex": "#D99258",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "ember rims",
+     "hex": "#B86B39",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "cream",
+     "hex": "#F4DFC0",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "cocoa",
+     "hex": "#79513C",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "brush tip",
+     "hex": "#FFF3DF",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "nose",
+     "hex": "#604038",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "blush",
+     "hex": "#E98C91",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "sheet blush",
+     "hex": "#E9AD9C",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "eyes",
+     "hex": "#3B2F4A",
+     "basis": "plan text, proposed"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-34-expressions-r01.guide.json",
+    "sha256": "e01f585ee9b505e8587fa7a26376c9e07bfd6e0af3707328ed4afe6420ed915d",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-34-expressions-r01",
+     "planSha256": "669f9842c8c872219e5d4c8c95f2d9c37ba89e472541303277e6915915d58ecc",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 5,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same Fox Budling in every picture, matching the game's own model in the runtime study, drawn in CH-34's fibrous felt: seated young fox, head a little under half its body height; apricot coat and crown with cheek tufts and a small forehead tuft; large upright cupped ears with ember rims and cream cup fronts; cream lower face from eye level and a full layered cream ruff down between the forelegs; cocoa paws; a fuller brush tail with a cream tip; two small folded wing buds of cream almond feathers edged and veined in gold, high on the back. Large round very dark glossy eyes with one white highlight, level with the top of the nose; small brown nose; stitched w mouth; soft pink blush set out on the cheeks. No full wings or tail glow. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "runtime",
+       "path": "asset-foundry/integration/fox-budling-runtime-study.png",
+       "role": "identity: the production model budling-fox.glb as the game draws it, fourteen held states",
+       "required": true
+      },
+      {
+       "id": "ch34",
+       "path": "concept-art/companions/CH-34-fox-budling.png",
+       "role": "the Budling's own accepted sheet: felt, ears, tufts, ruff, buds, brush and its expression panels",
+       "required": true
+      },
+      {
+       "id": "ch04",
+       "path": "concept-art/companions/CH-04-fox-family.png",
+       "role": "the fox lineage and the family's head tilt, pounce and sweeping tail",
+       "required": false
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight states and sleepy stretch, fox row (hatchling faces; face language only)",
+       "required": false
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-34 — Fox Budling",
+      "expressions.header.kicker": "EMBERHEART · EXPRESSION SHEET · R01",
+      "expressions.footer.status": "CH-34 expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "Emberheart, the Fox Budling, as the game's model shows it, in CH-34's felt: ember-rimmed ears, cheek tufts, a cream ruff and two folded wing buds.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08 and CH-34; the rest follow the approved CH-04 sheet. The buds move with feeling.",
+      "expressions.sidebar.controls-text": "Game today: lids, head roll, ear lift, mouth width, tail, foreleg swing, bud flutter. Mouth shapes, wink, gaze, ruff and lying poses are targets beyond the rig.",
+      "expressions.sidebar.sources-text": "CH-34 expressions r01 · source f9051e7 · model, runtime study, CH-34, CH-04 and CH-08 inspected.",
+      "expressions.expressions.note": "Original states from CH-08 and CH-34 · happy as approved for CH-04",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, mouth, blush, ears, buds and brush move independently. Neutral is the return pose for every state. Budling anatomy: buds, not wings; no tail glow. Buds never pass into the felt. Chart-set coat, markings, tail type, ear ornaments and bud colours never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes open and round, mouth a small closed \"w\", ears upright, buds folded, as the runtime study's neutral.",
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "A light, open happiness.",
+       "from": "Plan §4: Happy (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, the bud tips lifted a little outward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The biggest joy; Strip A starts here.",
+       "from": "Plan §4: Delighted (CH-08, CH-34)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, ears up, cheek tufts lifted, buds fluttered open behind the shoulders.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "Interest, drawn upward.",
+       "from": "Plan §4: Curious (CH-08, CH-34)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes looking up, small smile, ears pricked forward, head tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "Drowsiness before sleep.",
+       "from": "Plan §4: Sleepy (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, buds folded low.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "Startle; Strip B starts from its strongest form.",
+       "from": "Plan §4: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes, small round open mouth, ears up and back, ruff slightly puffed.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "Quiet ease.",
+       "from": "Plan §4: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "Warmth toward a person.",
+       "from": "Plan §4: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "Playful slyness.",
+       "from": "Plan §4: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. One eye winking, sly half-smile, ears perked.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "Resolve, never anger.",
+       "from": "Plan §4: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Upper lids angled toward the nose, firm little mouth, ears forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "Shy pleasure.",
+       "from": "Plan §4: Bashful (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, a forepaw near the cheek.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "Puzzlement.",
+       "from": "Plan §4: Confused (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Head tilted, one ear up and one out, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "Pride in something done.",
+       "from": "Plan §4: Proud (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, ruff puffed out, buds half-raised, small smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "A gentle sulk, never distress.",
+       "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Lowered lids, downcast eyes, puffed cheeks, small downturned mouth, ears back, buds drooped; a gentle sulk.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch, carried to the Budling.",
+       "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, brush raised, eyes closed, a yawning smile, buds lifted a little.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.body.body-2": {
+       "label": "HEAD TILT",
+       "required": true,
+       "purpose": "The family's curious head tilt, as CH-34 draws it.",
+       "from": "Plan §5 page 1: BODY (2); CH-34 look-up panel; CH-04 curious head tilt",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, head tilted, looking up with wide curious eyes, ears forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.body.body-3": {
+       "label": "POUNCE",
+       "required": true,
+       "purpose": "The family's pounce, as CH-34's playful crouch.",
+       "from": "Plan §5 page 1: BODY (3); CH-34 playful crouch; CH-04 pounce",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. A playful pounce crouch, front low, rump and brush high, eyes bright.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.body.body-4": {
+       "label": "SWEEPING BRUSH",
+       "required": true,
+       "purpose": "The family's sweeping tail, with the Budling's happy flutter.",
+       "from": "Plan §5 page 1: BODY (4); CH-04 sweeping tail; game bud flutter",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, the full cream-tipped brush swept to one side, buds fluttered open, a happy smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.body.body-5": {
+       "label": "CURLED ASLEEP",
+       "required": true,
+       "purpose": "The Budling's own way of sleeping.",
+       "from": "Plan §5 page 1: BODY (5); CH-34 sleeping panel",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. Asleep, curled up with the brush wrapped round the body, eyes closed, buds folded flat.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Proves the emotion reads with sound off.",
+       "from": "Plan §5 page 1: MUTED",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, buds lifted, brush raised. No sparkle marks, sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated bud flutter.",
+       "from": "Plan §5 page 1: REDUCED MOTION",
+       "subject": "Full body, feet on one ground line, same figure scale in every body panel. The happy bud flutter held as a single key pose: seated, buds held half-open, body still. No motion lines.",
+       "match": [
+        "expressions.body.body-4"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, ears fully up, cheek tufts lifted, buds fully fluttered open.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Startled at its strongest: eyes widest, ears back, ruff and cheek tufts slightly puffed, buds flicked up.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "runtime",
+        "ch34",
+        "ch04",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, motion lines, the chart-set ear ornaments and Moon markings."
+      }
+     },
+     "open": [
+      "Lying poses, hind-leg poses, open mouth, wink, arc eyes, blush strength, gaze, cheek puff, ruff puff and bud poses beyond the flutter exceed the current rig; extending the model is separate authorized work.",
+      "In play each bud takes one person's colour; the sheet shows both in CH-34's cream and gold as the untinted reference.",
+      "The register marks CH-34 legacy with acceptance unconfirmed; D-046 records its acceptance and this plan follows D-046."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-35-expressions-r01",
+   "code": "CH-35",
+   "revision": 1,
+   "category": "expression",
+   "title": "Fox Bloom (The Cinderveil) — expression sheet",
+   "status": "awaiting-approval",
+   "statusDate": "2026-12-11",
+   "markdown": "concept-art/engine/plans/CH-35-expressions-r01.md",
+   "json": "concept-art/engine/plans/CH-35-expressions-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-35-fox-bloom.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-34-fox-budling.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/runtime/expression-sheets.md",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "asset-foundry/integration/visual-review.pdf",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/growth.js",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/creatures.js",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/silhouettes.js",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+     "path": "game/src/core/expressions.mjs",
+     "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+   ],
+   "brief": "CH-35-r01 · Fox Bloom (The Cinderveil) — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/visual-spec.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/game-design.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/playable-slice-decisions.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ndesign/asset-register.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/README.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/coverage.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/brief.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/studio/templates/expression-sheet.layout.json@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-35-fox-bloom.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-34-fox-budling.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-04-fox-family.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/companions/CH-08-hatchling-expressions.png@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nconcept-art/engine/plans/CH-04-hatchling-expressions-r02.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/runtime/expression-sheets.md@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nasset-foundry/integration/visual-review.pdf@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/growth.js@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/creatures.js@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/silhouettes.js@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\ngame/src/core/expressions.mjs@f9051e7e8ab13d3cb6eebd3962d98df6a637df45\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The Fox Bloom \"The Cinderveil\" (CH-35, Fire family, Stage III, accepted 2026-12-11 under D-046), with CH-34, CH-04 and CH-08 behind it: a small winged plush fox, 1.5 times the hatchling, head about 42% of body height, slightly longer and more graceful but round-bellied with short limbs; burnished apricot coat with ember shading; tall ears with ember-brown backs and long cream tufts; cream cheek tufts and a full layered cream chest mane; cocoa paws with rose pads; a large cream candlewick plume whose tip glows softly; two ember-moth wings, rounded upper and scalloped lower lobes, gold-edged and embroidered with gold veins, crescents and stars, joined by a cream boss, folded upright at rest. Large round very dark glossy eyes with one white highlight, two cocoa brow dots, small dark-brown nose, stitched w mouth, dusty-rose blush. The forehead flame is left off as not a game Moon mark. Fourteen canonical states; the original eight follow CH-08 and CH-35, the other five follow the approved CH-04 r02 direction.\nmaterials: Matte felted wool with visible fibre as on CH-35, no fur shine; embroidered felt wings with antique-gold edging and thread; glossy dark eyes; the tail tip a soft warm glow without particles. Reference colours: burnished apricot #D99156, autumn ember #B86B39, candlelight cream #FFF0CE, antique gold #D6A258, dusty rose #E9AD9C, twilight cocoa #79513C. Coat, markings, tail type, ear ornaments, wing colours and wing pattern are chart-driven; in play one wing carries each person's colour; this sheet shows the untinted reference and expressions never change them.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, chest mane top in frame and upper wing lobes behind the shoulders; full-body panels including the wings at one figure scale on one ground line, flight panels hovering just above it. Bloom 1.5 times the hatchling, head about 42% of body height, open wingspan 150% of body height; no doll shown.\nstates: Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch with wings, pounce with wings half-raised, sweeping plume with glowing tip, first flight, asleep under a folded wing); a muted happy still and a reduced-motion held flight; two five-step strips, delighted to neutral and startled to neutral. Wings flutter open in joy, spread in pride, flick half open in a startle, curve forward in affection, droop in a sulk; brow dots rise, angle and tilt; the tip's glow brightens a little in delight and dims in sleep.\nclearances: Character reference, not a physical asset. No Fox Bloom model, rig or runtime study exists: growth.js stops at budling and silhouettes.js has only a 2D outline. The line's game controls are lid, head roll, ear lift and mouth width; everything else here, including wings, brows, glow, flight and lying poses, is direction for a model still to be made. Wings fold from one root behind the shoulders and never pass into mane, plume, ears or each other; the sheltering wing lies over the body. The Negative Space and Articulation Protocol applies when the model is made.\nvariation: Lid, brow and mouth curves, smile size, ear and wing turn, blush strength, glow strength and mane puff may be refined, keeping states distinct, CH-08's face language and CH-35's identity. Changing the state list, framing, or the Bloom's anatomy or colours needs a new revision.\nsourceStatus: CH-35, CH-34, CH-04, CH-08 and the Fox Budling runtime study inspected firsthand by Claude Code at f9051e7; growth.js, creatures.js, silhouettes.js and the register checked and show no Fox Bloom model. Drafted in batch PB-20261211-02; not approved; no artwork generated.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "expressions",
+   "assignment": "CH-35-expressions",
+   "sha256": {
+    "json": "8046a40a1acc1ee92c444c2d75590c6e6b541137f5bb3ee07a8e356fc5066c37",
+    "markdown": "72608a91ac468a82d93b860f29ff6d92f5e99598aabad2d9a8cba2f71c8cf84d"
+   },
+   "spec": {
+    "identity": "The Fox Bloom \"The Cinderveil\" (CH-35, Fire family, Stage III, accepted 2026-12-11 under D-046), with CH-34, CH-04 and CH-08 behind it: a small winged plush fox, 1.5 times the hatchling, head about 42% of body height, slightly longer and more graceful but round-bellied with short limbs; burnished apricot coat with ember shading; tall ears with ember-brown backs and long cream tufts; cream cheek tufts and a full layered cream chest mane; cocoa paws with rose pads; a large cream candlewick plume whose tip glows softly; two ember-moth wings, rounded upper and scalloped lower lobes, gold-edged and embroidered with gold veins, crescents and stars, joined by a cream boss, folded upright at rest. Large round very dark glossy eyes with one white highlight, two cocoa brow dots, small dark-brown nose, stitched w mouth, dusty-rose blush. The forehead flame is left off as not a game Moon mark. Fourteen canonical states; the original eight follow CH-08 and CH-35, the other five follow the approved CH-04 r02 direction.",
+    "materials": "Matte felted wool with visible fibre as on CH-35, no fur shine; embroidered felt wings with antique-gold edging and thread; glossy dark eyes; the tail tip a soft warm glow without particles. Reference colours: burnished apricot #D99156, autumn ember #B86B39, candlelight cream #FFF0CE, antique gold #D6A258, dusty rose #E9AD9C, twilight cocoa #79513C. Coat, markings, tail type, ear ornaments, wing colours and wing pattern are chart-driven; in play one wing carries each person's colour; this sheet shows the untinted reference and expressions never change them.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, chest mane top in frame and upper wing lobes behind the shoulders; full-body panels including the wings at one figure scale on one ground line, flight panels hovering just above it. Bloom 1.5 times the hatchling, head about 42% of body height, open wingspan 150% of body height; no doll shown.",
+    "states": "Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch with wings, pounce with wings half-raised, sweeping plume with glowing tip, first flight, asleep under a folded wing); a muted happy still and a reduced-motion held flight; two five-step strips, delighted to neutral and startled to neutral. Wings flutter open in joy, spread in pride, flick half open in a startle, curve forward in affection, droop in a sulk; brow dots rise, angle and tilt; the tip's glow brightens a little in delight and dims in sleep.",
+    "clearances": "Character reference, not a physical asset. No Fox Bloom model, rig or runtime study exists: growth.js stops at budling and silhouettes.js has only a 2D outline. The line's game controls are lid, head roll, ear lift and mouth width; everything else here, including wings, brows, glow, flight and lying poses, is direction for a model still to be made. Wings fold from one root behind the shoulders and never pass into mane, plume, ears or each other; the sheltering wing lies over the body. The Negative Space and Articulation Protocol applies when the model is made.",
+    "variation": "Lid, brow and mouth curves, smile size, ear and wing turn, blush strength, glow strength and mane puff may be refined, keeping states distinct, CH-08's face language and CH-35's identity. Changing the state list, framing, or the Bloom's anatomy or colours needs a new revision.",
+    "sourceStatus": "CH-35, CH-34, CH-04, CH-08 and the Fox Budling runtime study inspected firsthand by Claude Code at f9051e7; growth.js, creatures.js, silhouettes.js and the register checked and show no Fox Bloom model. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+   },
+   "palette": [
+    {
+     "name": "burnished apricot",
+     "hex": "#D99156",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "autumn ember",
+     "hex": "#B86B39",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "candlelight cream",
+     "hex": "#FFF0CE",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "antique gold",
+     "hex": "#D6A258",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "dusty rose",
+     "hex": "#E9AD9C",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "twilight cocoa",
+     "hex": "#79513C",
+     "basis": "plan text, proposed"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-35-expressions-r01.guide.json",
+    "sha256": "4707d3f0193bd18f30f2607fd7f67e75fd298fce7f8d424df1317b1f4baf4e86",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-35-expressions-r01",
+     "planSha256": "72608a91ac468a82d93b860f29ff6d92f5e99598aabad2d9a8cba2f71c8cf84d",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 5,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same Fox Bloom in every picture, matching CH-35: a small winged fox, a little longer than a budling but round-bellied with short limbs, head a little under half its body height; burnished apricot coat with ember shading; tall ears with ember-brown backs and long cream tufts; soft cream cheek tufts and a full layered cream chest mane; cocoa paws with rose pads; a large cream candlewick plume whose tip glows softly; two ember-moth wings with rounded upper and scalloped lower lobes, gold-edged and embroidered with gold veins, crescents and stars, joined by a cream boss, folded upright at rest. Large round very dark glossy eyes with one white highlight, two small cocoa brow dots, small dark-brown nose, stitched w mouth, dusty-rose blush. No forehead mark. Face panels: front-facing head and shoulders at one scale with eyes on one line, upper wing lobes behind. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "ch35",
+       "path": "concept-art/companions/CH-35-fox-bloom.png",
+       "role": "identity: the Bloom's own accepted sheet, its face, mane, wings, plume and expression panels",
+       "required": true
+      },
+      {
+       "id": "ch34",
+       "path": "concept-art/companions/CH-34-fox-budling.png",
+       "role": "the Budling it grows from: face, ears, ruff, paws and felt",
+       "required": true
+      },
+      {
+       "id": "runtime",
+       "path": "asset-foundry/integration/fox-budling-runtime-study.png",
+       "role": "the line's face as the game draws it, on the production Fox Budling",
+       "required": false
+      },
+      {
+       "id": "ch04",
+       "path": "concept-art/companions/CH-04-fox-family.png",
+       "role": "the fox lineage and the family's pounce and sweeping tail",
+       "required": false
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight states and sleepy stretch, fox row (hatchling faces; face language only)",
+       "required": false
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-35 — Fox Bloom",
+      "expressions.header.kicker": "THE CINDERVEIL · EXPRESSION SHEET · R01",
+      "expressions.footer.status": "CH-35 expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "The Cinderveil, the Fox Bloom, as CH-35 draws it: ember-moth wings, a cream mane and a candlewick plume whose tip glows like a lit wick.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08 and CH-35; the rest follow the approved CH-04 sheet. Wings and brow dots move with feeling.",
+      "expressions.sidebar.controls-text": "No Bloom model exists yet. The line's game controls are lids, head roll, ear lift and mouth width; wings, brows and glow here are targets.",
+      "expressions.sidebar.sources-text": "CH-35 expressions r01 · source f9051e7 · CH-35, CH-34, CH-04, CH-08 and the Budling runtime study inspected.",
+      "expressions.expressions.note": "Original states from CH-08 and CH-35 · happy as approved for CH-04",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, brow dots, mouth, blush, ears, both wings and the plume move independently. Neutral is the return pose for every state. Bloom anatomy: two wings that fold upright at rest; the plume's tip glows softly, never as particles. Wings never pass into the mane, plume or each other. Chart-set coat, markings, tail type, ear ornaments and wing colours and pattern never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes open and round, brow dots level, mouth a small closed \"w\", ears upright, wings folded upright behind the shoulders, as CH-35's front view.",
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "A light, open happiness.",
+       "from": "Plan §4: Happy (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, wings lifted a little apart behind the shoulders.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The biggest joy; Strip A starts here.",
+       "from": "Plan §4: Delighted (CH-08, CH-35)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, brow dots raised, ears up, wings fluttered open behind the shoulders.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "Interest, drawn upward.",
+       "from": "Plan §4: Curious (CH-08, CH-35)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes looking up, brow dots raised, small smile, ears pricked forward, head tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "Drowsiness before sleep.",
+       "from": "Plan §4: Sleepy (CH-08, CH-35)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, wings folded low and loose.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "Startle; Strip B starts from its strongest form.",
+       "from": "Plan §4: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes, brow dots high, small round open mouth, ears up and back, wings flicked half open.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "Quiet ease.",
+       "from": "Plan §4: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed, wings folded softly.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "Warmth toward a person.",
+       "from": "Plan §4: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in, wings curved a little forward.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "Playful slyness.",
+       "from": "Plan §4: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. One eye winking, one brow dot raised, sly half-smile, ears perked.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "Resolve, never anger.",
+       "from": "Plan §4: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Brow dots angled toward the nose, firm little mouth, ears forward, wings half-raised.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "Shy pleasure.",
+       "from": "Plan §4: Bashful (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, one wing drawn a little forward across the shoulder.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "Puzzlement.",
+       "from": "Plan §4: Confused (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Head tilted, brow dots uneven, one ear up and one out, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "Pride in something done.",
+       "from": "Plan §4: Proud (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, chest mane puffed out, wings spread wide, small smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "A gentle sulk, never distress.",
+       "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Lowered lids, downcast eyes, brow dots tilted up in the middle, puffed cheeks, small downturned mouth, ears back, wings drooped; a gentle sulk.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch, carried to the Bloom.",
+       "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, plume raised, eyes closed, a yawning smile, both wings stretched up and open.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.body.body-2": {
+       "label": "POUNCE",
+       "required": true,
+       "purpose": "The family's pounce, with wings.",
+       "from": "Plan §5 page 1: BODY (2); CH-04 pounce",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A playful pounce crouch, front low, rump and plume high, wings half-raised, eyes bright.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.body.body-3": {
+       "label": "SWEEPING PLUME",
+       "required": true,
+       "purpose": "The family's sweeping tail, with the Bloom's glowing tip.",
+       "from": "Plan §5 page 1: BODY (3); CH-04 sweeping tail; design §5 (the lit wick)",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Seated, the full cream candlewick plume swept to one side, its tip softly glowing, wings folded, a happy smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.body.body-4": {
+       "label": "FIRST FLIGHT",
+       "required": true,
+       "purpose": "The Bloom's brief joyful flight.",
+       "from": "Plan §5 page 1: BODY (4); CH-35 flying panel; design §5 (Bloom Day, brief joyful flights)",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Hovering just above the ground line, both wings fully open, paws tucked, plume trailing behind, a delighted face. No trail or sparkles.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.body.body-5": {
+       "label": "SHELTERED SLEEP",
+       "required": true,
+       "purpose": "The Bloom's own way of sleeping.",
+       "from": "Plan §5 page 1: BODY (5); CH-35 sleeping panel; design §5 (folded wings can shelter a sleeping Bloom)",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Asleep, curled up with the plume round the body and one wing folded over it like a blanket, eyes closed, the plume's tip glowing dimly.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Proves the emotion reads with sound off.",
+       "from": "Plan §5 page 1: MUTED",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, wings lifted apart, plume raised. No sparkle marks, sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated flight.",
+       "from": "Plan §5 page 1: REDUCED MOTION",
+       "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The first flight held as a single key pose: hovering, wings held open, body still. No motion lines, trail or sparkles.",
+       "match": [
+        "expressions.body.body-4"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, brow dots high, ears fully up, wings fully fluttered open.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Startled at its strongest: eyes widest, brow dots highest, ears back, chest mane slightly puffed, wings flicked half open.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+       ],
+       "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+      }
+     },
+     "open": [
+      "No Fox Bloom model exists; every pose and control here is direction for one still to be made, as separate authorized work.",
+      "The forehead flame is left off (not a game Moon mark) and the wings keep CH-35's apricot rather than \"dusky\"; both are the founder's call.",
+      "In play one wing carries each person's colour and the strongest contact sets its pattern; the sheet shows CH-35's wings as the untinted reference.",
+      "The register marks CH-35 legacy with acceptance unconfirmed; D-046 records its acceptance and this plan follows D-046."
+     ]
+    }
+   }
+  },
+  {
    "id": "COL-008-overview-r01",
    "code": "COL-008",
    "revision": 1,
@@ -5607,22 +7825,22 @@
      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
     }
    ],
-   "brief": "COL-012-r01 · Bank and snow transitions\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/COL-011-overview-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/surface-study.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-01-orchard-approach.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nTiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.\nidentity: TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones, gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer that tapers into visible grass/earth with a gently scalloped edge. Both connect seamlessly to existing garden terrain, not new landmarks.\nmaterials: Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #D29E88 (proposed concept), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)\nscale: Relative tile width W for both examples; identical framing in comparisons. Align edge lengths and height datums for repeat. No final width, depth, slope or collision measurement until world blockout.\nstates: Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay, wetness alters roughness; avoid opaque sparkle.\nclearances: Negative space: preserve open water and grass-to-water slope; separate stone/soil/grass edges, water mesh, removable snow and wet/frost layers. No moving rigid parts; water animation may be independent, no emissive terrain. Verify walkable approach, nonwalkable water boundary, tiling seams, no floating layers, snow/route collision and globe curvature later.\nvariation: Vary irregular edge pattern, small stones and snow coverage within same relative width and material identity; do not add new assets, change pond boundaries or create hazardous walkable routes.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "COL-012-r01 · Bank and snow transitions\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/COL-011-overview-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/surface-study.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-01-orchard-approach.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nTiled top swatch, oblique patch, edge cross-section and transitions at phone scale; dry/wet/frosted states.\nidentity: TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones in the language of LM-03's mossy path-edge stones (mottled rose-grey, chartreuse moss caps), gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer, as on the ground of LM-03's winter clearing, that tapers into visible grass/earth with a gently scalloped edge and cool lavender shadows. Both connect seamlessly to existing garden terrain, not new landmarks.\nmaterials: Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #A07D77 (COL-011 fieldstone shade), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)\nscale: Relative tile width W for both examples; identical framing in comparisons. Align edge lengths and height datums for repeat. No final width, depth, slope or collision measurement until world blockout.\nstates: Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay with lavender shadows, wetness alters roughness; avoid opaque sparkle.\nclearances: Negative space: preserve open water and grass-to-water slope; separate stone/soil/grass edges, water mesh, removable snow and wet/frost layers. No moving rigid parts; water animation may be independent, no emissive terrain. Verify walkable approach, nonwalkable water boundary, tiling seams, no floating layers, snow/route collision and globe curvature later.\nvariation: Vary irregular edge pattern, small stones and snow coverage within same relative width and material identity; do not add new assets, change pond boundaries or create hazardous walkable routes.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read. Reference inspection: Claude Code inspected LM-03 (SHA-256 f2029f4c…4b408e) and CF-01 (SHA-256 d09b2795…b321) firsthand on 2026-12-11 and corrected this draft in place for continuity before any founder decision. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "overview",
    "assignment": "COL-012-overview",
    "sha256": {
-    "json": "e0e4c2e5099fe617aeb9f288f7347ca83a26b3e9631381b6b1ed690719099d4a",
-    "markdown": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694"
+    "json": "885ec6bb7353a6378734d2ef648db8091dae75f159ca7cbd3a09bcaf71f699ce",
+    "markdown": "95070826b51881add0f6f99a1a6706414fccf24e35a654f34050f29492eac793"
    },
    "spec": {
-    "identity": "TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones, gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer that tapers into visible grass/earth with a gently scalloped edge. Both connect seamlessly to existing garden terrain, not new landmarks.",
-    "materials": "Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #D29E88 (proposed concept), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)",
+    "identity": "TER-005 Pond bank and TER-006 Snow edge, two reserved terrain kit components. Proposed bank: softly irregular, low mossy/grass lip over warm earth with scattered small rounded fieldstones in the language of LM-03's mossy path-edge stones (mottled rose-grey, chartreuse moss caps), gentle slope into shallow water. Proposed snow edge: soft felt-like snow layer, as on the ground of LM-03's winter clearing, that tapers into visible grass/earth with a gently scalloped edge and cool lavender shadows. Both connect seamlessly to existing garden terrain, not new landmarks.",
+    "materials": "Matte packed earth, short tactile moss/grass, mottled fieldstone, quiet blue-green water boundary and soft off-white snow. Inherit the earth, moss and stone language from approved COL-011, use restrained low-frequency details. Water is a separate surface, snow a removable weather layer. Packed earth #DA9D7D (proposed concept), Moss #8E8848 (proposed concept), Fieldstone #A07D77 (COL-011 fieldstone shade), Water #8EADB0 (proposed concept), Snow #F7F0E1 (proposed concept)",
     "scale": "Relative tile width W for both examples; identical framing in comparisons. Align edge lengths and height datums for repeat. No final width, depth, slope or collision measurement until world blockout.",
-    "states": "Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay, wetness alters roughness; avoid opaque sparkle.",
+    "states": "Dry, wet and frosted states of both members; pond water remains visible in dry and wet study. Do not imply permanent snow or a frozen pond. Frost is a surface overlay with lavender shadows, wetness alters roughness; avoid opaque sparkle.",
     "clearances": "Negative space: preserve open water and grass-to-water slope; separate stone/soil/grass edges, water mesh, removable snow and wet/frost layers. No moving rigid parts; water animation may be independent, no emissive terrain. Verify walkable approach, nonwalkable water boundary, tiling seams, no floating layers, snow/route collision and globe curvature later.",
     "variation": "Vary irregular edge pattern, small stones and snow coverage within same relative width and material identity; do not add new assets, change pond boundaries or create hazardous walkable routes.",
-    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
+    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read. Reference inspection: Claude Code inspected LM-03 (SHA-256 f2029f4c…4b408e) and CF-01 (SHA-256 d09b2795…b321) firsthand on 2026-12-11 and corrected this draft in place for continuity before any founder decision. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
    },
    "palette": [
     {
@@ -5637,8 +7855,8 @@
     },
     {
      "name": "Fieldstone",
-     "hex": "#D29E88",
-     "basis": "COL-011 proposed concept anchor"
+     "hex": "#A07D77",
+     "basis": "COL-011 fieldstone shade (LM-04 stone swatch, sampled); the draft's `#D29E88` was COL-011's rosy stepping-stone value"
     },
     {
      "name": "Water",
@@ -5653,15 +7871,16 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/COL-012-overview-r01.guide.json",
-    "sha256": "9369c6e08a5aa2d8df09995b3aa4aa146dc9baa680553af067eb6c46731a7678",
+    "sha256": "2f8df85ff139831d003b0375b232ffb916b7534698e392aad55b092862b8259b",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "COL-012-overview-r01",
-     "planSha256": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
+     "planSha256": "95070826b51881add0f6f99a1a6706414fccf24e35a654f34050f29492eac793",
      "family": "surface-study@1",
      "author": "ChatGPT, 2026-12-11",
+     "notes": "Revised in place by Claude Code on 2026-12-11 after firsthand inspection of LM-03 and CF-01: fieldstone swatch and source corrected, path-edge stone, flowered edge and lavender snow-shadow continuity added.",
      "layout": {
       "counts": {
        "states": 3,
@@ -5671,7 +7890,7 @@
       "hiddenSections": [],
       "hiddenPages": []
      },
-     "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground.",
+     "consistency": "Always TER-005 left, TER-006 right for paired studies; same width W, camera within comparison groups, fixed material identity and layer order. No unrelated kit members except path/grass transition context. Matte handcrafted miniature materials; soft parchment ground. Bank stones follow LM-03's mossy path-edge stones; snow and frost always take cool lavender shadows, as in LM-03's winter clearing and the visual specification's winter.",
      "references": [
       {
        "id": "lm03",
@@ -5692,7 +7911,7 @@
       "surface.sidebar.surface-text": "Two reserved terrain edges: pond bank and snow edge.",
       "surface.sidebar.use-text": "Garden shoreline and seasonal ground transitions.",
       "surface.sidebar.scale-text": "Shared tile width W; all sizes provisional.",
-      "surface.sidebar.sources-text": "COL-011 written material anchors; LM-03 and CF-01 indexed, not inspected.",
+      "surface.sidebar.sources-text": "COL-011 material anchors; LM-03 and CF-01 inspected 2026-12-11.",
       "surface.states.note": "Dry · wet · frosted",
       "surface.maps.note": "Illustrative channels; supplied diagrams, not textures.",
       "transitions.production-notes.text": "Separate water, terrain and snow layers; preserve seams and clear routes. Verify world fit and phone readability during production."
@@ -5710,8 +7929,8 @@
       },
       "surface.materials.swatch-3": {
        "name": "Fieldstone",
-       "hex": "#D29E88",
-       "valueSource": "COL-011 proposed concept anchor"
+       "hex": "#A07D77",
+       "valueSource": "COL-011 fieldstone shade (LM-04 stone swatch, sampled)"
       },
       "surface.materials.swatch-4": {
        "name": "Water",
@@ -5865,7 +8084,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Isolate environmental surface condition.",
-       "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass.",
+       "subject": "Same two patches in fixed left-right order. Fine restrained frost on bank lip, no assertion that pond freezes; snow edge soft powder and pale frost on exposed grass, lavender in shadow.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm03",
@@ -5930,7 +8149,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Show transition behavior and edge readability at phone scale.",
-       "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam.",
+       "subject": "Tall crop showing grass and exposed earth meeting the pond bank, irregular taper, no hard seam; grass tufts with a few small white and yellow flowers and clover leaves, as on LM-03's earth path edge.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm03",
@@ -6007,7 +8226,7 @@
       }
      },
      "open": [
-      "LM-03 and CF-01 images are registered context but were not inspected firsthand in this session. Compare them before artistic acceptance; no reserved member identity image is listed.",
+      "LM-03 and CF-01 were inspected firsthand on 2026-12-11; earth, moss, stone, flower-edge and winter-snow language now follow them. No pond, water or bank reference exists in the library, so the bank's water treatment and its swatch are a first proposal for the founder's review.",
       "Actual seam geometry, wetness parameters, snow depth and globe fit remain unmeasured; validate during Asset Foundry work.",
       "Location-specific bank and snow placement not specified; depict kit components only."
      ]
@@ -6078,22 +8297,22 @@
      "commit": "ffc0f30b89a64cf6209637960160de4097ebee5f"
     }
    ],
-   "brief": "COL-013-r01 · Building kit\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/cottage-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/ARC-001-blueprint-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/collection-lineup.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-04-building-kit.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; independent garden fence, gate and bridge proposed as related kit forms. No duplicate cottage sheet or railway design.\nmaterials: Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door and shutters, muted brass fittings. Proposed sage accent for garden fence/bridge or planter, shared warm timber. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept)\nscale: Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.\nstates: Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.\nclearances: Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.\nvariation: Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Garden module shapes proposed subject to review. Hardware stays separately replaceable.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "brief": "COL-013-r01 · Building kit\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\ndesign/asset-register.json@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/asset-register.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/visual-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/README.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/coverage.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/manifest.tsv@ffc0f30b89a64cf6209637960160de4097ebee5f\nAGENTS.md@ffc0f30b89a64cf6209637960160de4097ebee5f\ndesign/cottage-spec.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/engine/plans/ARC-001-blueprint-r01.md@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/studio/templates/collection-lineup.layout.json@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-04-building-kit.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/scenes/CF-03-the-cottage-at-twilight.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nconcept-art/places/LM-03-paths-rests-and-waymarks.png@ffc0f30b89a64cf6209637960160de4097ebee5f\nOrthographic elevations, plan and three-quarter; exploded joins, openings, door swing, module repeat and scale against resident. Railway studies require common scale, curve/grade/coupling sweep, safe routes, concealed whole-planet views, day/absence/night and arrival/departure states.\nidentity: Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; garden fence and gate follow CF-01, CF-03 and LM-04; the bridge, which no reference shows, is proposed in the same timber. No duplicate cottage sheet or railway design.\nmaterials: Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door, moss-sage painted shutters (LM-04), muted brass fittings. Garden fence, gate and bridge in natural walnut-brown and honey timber, following CF-01, CF-03 and LM-04; no painted sage fence. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept), Walnut timber #A66F41 (LM-04 sampled), Moss sage #918A59 (LM-04 sampled)\nscale: Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.\nstates: Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.\nclearances: Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.\nvariation: Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Bridge shape proposed subject to review; fence, gate and shutter follow references. Hardware stays separately replaceable.\nsourceStatus: Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read. Reference inspection: Claude Code inspected LM-04 (SHA-256 9e8ddae8…e23aece4), CF-03 (SHA-256 91111f2e…2dc821e) and LM-03 (SHA-256 f2029f4c…4b408e) firsthand on 2026-12-11 and corrected this draft in place for continuity before any founder decision. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
    "briefError": null,
    "purpose": "overview",
    "assignment": "COL-013-overview",
    "sha256": {
-    "json": "5b54f3b44408f48581b146b3ca6f8d9a607c5fdd504f7f1b7fa58cdfa2bd0a66",
-    "markdown": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257"
+    "json": "84485c04fc283884d3c6b05d95c9df6866644ce7a1fa387df9db53cb768e6403",
+    "markdown": "4290f60342deaba5d675ff9ef6deaaf4b41c8497c6d616863a0a53c841bbdcb7"
    },
    "spec": {
-    "identity": "Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; independent garden fence, gate and bridge proposed as related kit forms. No duplicate cottage sheet or railway design.",
-    "materials": "Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door and shutters, muted brass fittings. Proposed sage accent for garden fence/bridge or planter, shared warm timber. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept)",
+    "identity": "Ten registered reserved modular building types ARC-002 through ARC-011, in register order: roof module, shingle, door, window, chimney, fence, gate, bridge, exterior accent, shutter. Inherit approved cottage direction for its shell modules; garden fence and gate follow CF-01, CF-03 and LM-04; the bridge, which no reference shows, is proposed in the same timber. No duplicate cottage sheet or railway design.",
+    "materials": "Matte painted timber, plaster-look felt, mottled fieldstone, rose shingles, lavender painted door, moss-sage painted shutters (LM-04), muted brass fittings. Garden fence, gate and bridge in natural walnut-brown and honey timber, following CF-01, CF-03 and LM-04; no painted sage fence. Glazing is separate and understated. Preserve paired-star emblem location only; BRD design is separate. Cream wall #F9D9B3 (proposed concept), Rose shingle #C96872 (proposed concept), Fieldstone #A07D77 (proposed concept), Honey wood #ECA140 (proposed concept), Lavender #A99BC9 (proposed concept), Muted brass #C98D36 (proposed concept), Walnut timber #A66F41 (LM-04 sampled), Moss sage #918A59 (LM-04 sampled)",
     "scale": "Use common metre datum and 1.7 m resident reference from ARC-001. All module sizes, fits, spacing, pivots and clearances remain provisional. Respect approved round shell and eave form; ARC-001 r01 proposes 5.6 m outer diameter, 1.0 m clear door and 2.2 m crown; these are not fixed build dimensions. For standalone garden modules use relative human scale, no invented measured dimensions.",
     "states": "Neutral daylight common lineup; opening panels show door, gate and shutter closed/open as supplied diagrams; seasonal roof/landmark dressing deferred to assigned exterior/atmosphere studies. Keep glow, smoke and decoration independent.",
     "clearances": "Negative space: real door/window opening with recessed glazing, hinge clearances for door/gate/shutter, gaps between rails, bridge underside and walkable deck, flue opening, eaves and drainage/attachment space. Separate shingle/roof, chimney/flashing, leaf/frame/hinges/latch and removable accents. Show joins, pivots and swept clearance in supplied diagrams; test against actual meshes, resident routes, globe curvature, camera and collision later.",
-    "variation": "Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Garden module shapes proposed subject to review. Hardware stays separately replaceable.",
-    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read; no reference image pixels inspected in this session. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
+    "variation": "Refine shingle overlap, paint pattern and wood/stone grain within preserved shell silhouette and reserved module roles. No new window locations, roof footprint, final dimensions, new cottage zoning or BRD artwork. Bridge shape proposed subject to review; fence, gate and shutter follow references. Hardware stays separately replaceable.",
+    "sourceStatus": "Portable draft authored from the Studio request pinned to ffc0f30b89a64cf6209637960160de4097ebee5f. Canonical text and prior approved planning descriptions read. Reference inspection: Claude Code inspected LM-04 (SHA-256 9e8ddae8…e23aece4), CF-03 (SHA-256 91111f2e…2dc821e) and LM-03 (SHA-256 f2029f4c…4b408e) firsthand on 2026-12-11 and corrected this draft in place for continuity before any founder decision. Image sources listed below are registered contextual references, not accepted member identities. Compiler and actual Studio validator not executed here; import must validate. No generation or approval."
    },
    "palette": [
     {
@@ -6125,24 +8344,35 @@
      "name": "Muted brass",
      "hex": "#C98D36",
      "basis": "ARC-001 concept value under warm lighting"
+    },
+    {
+     "name": "Walnut timber",
+     "hex": "#A66F41",
+     "basis": "LM-04 planked walnut swatch, 21-pixel median; fence, gate posts and bridge"
+    },
+    {
+     "name": "Moss sage",
+     "hex": "#918A59",
+     "basis": "LM-04 painted moss-sage swatch, 21-pixel median; shutters"
     }
    ],
    "guide": {
     "path": "concept-art/engine/plans/COL-013-overview-r01.guide.json",
-    "sha256": "a1bbff99768d3efff39b3827ed2a1b93478a1f7c20ca0327fa9f16df0dc442ec",
+    "sha256": "e656811387d89ac223734fdd3effb6fbd3d2faac5198d65ab38dd6864dce817c",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "COL-013-overview-r01",
-     "planSha256": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
+     "planSha256": "4290f60342deaba5d675ff9ef6deaaf4b41c8497c6d616863a0a53c841bbdcb7",
      "family": "collection-lineup@1",
      "author": "ChatGPT, 2026-12-11",
+     "notes": "Revised in place by Claude Code on 2026-12-11 after firsthand inspection of LM-04, CF-03 and LM-03: fence, gate, shutter, window box, door and roof finial aligned with the references; walnut and moss-sage swatches added.",
      "layout": {
       "counts": {
        "lineup": 10,
        "details": 4,
-       "materials": 6,
+       "materials": 8,
        "members": 8
       },
       "hiddenPages": []
@@ -6173,8 +8403,8 @@
       "lineup.header.kicker": "CELESTIAL FOLKCRAFT · MODULAR BUILDINGS",
       "lineup.sidebar.collection-text": "ARC-002–011 in register order; ten reusable modules.",
       "lineup.sidebar.shared-text": "Rounded profiles, matte painted wood, rose shingle, stone and muted brass.",
-      "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; garden fence, gate and bridge are proposals.",
-      "lineup.sidebar.sources-text": "ARC-001 written blueprint; LM-04 and CF-03 registered, not inspected here.",
+      "lineup.sidebar.differences-text": "Shell modules inherit ARC-001; fence, gate and shutter follow CF-03 and LM-04; the bridge is proposed.",
+      "lineup.sidebar.sources-text": "ARC-001 blueprint; LM-04, CF-03, LM-03 and CF-01 inspected 2026-12-11.",
       "lineup.lineup.note": "All module envelopes provisional; shared metre scale in silhouettes.",
       "members.production-notes.text": "Supplied orthographic diagrams show joins and negative space. Verify dimensions, actual pivots, door swing and routes in the separate blockout."
      },
@@ -6208,6 +8438,16 @@
        "name": "Muted brass",
        "hex": "#C98D36",
        "valueSource": "ARC-001 concept value under warm lighting"
+      },
+      "lineup.materials.swatch-7": {
+       "name": "Walnut timber",
+       "hex": "#A66F41",
+       "valueSource": "LM-04 planked walnut swatch, 21-pixel median"
+      },
+      "lineup.materials.swatch-8": {
+       "name": "Moss sage",
+       "hex": "#918A59",
+       "valueSource": "LM-04 painted moss-sage swatch, 21-pixel median"
       }
      },
      "groups": {},
@@ -6217,7 +8457,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with eave flare, visible underside and separable shell edge.",
+       "subject": "Three-quarter view, neutral daylight, ARC-002 roof module: curved roof sector with CF-03's bell flare at the eave, visible underside and separable shell edge; the small apex finial is a separate cap.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6247,7 +8487,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf with stone surround, visible frame, paired-star emblem position only and muted brass hinge.",
+       "subject": "Three-quarter view, neutral daylight, ARC-004 door: arched lavender plank leaf in a stone-block arch surround as in CF-03, visible frame, brass ring knocker, paired-star emblem position only and muted brass hinge.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6295,7 +8535,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-007 fence: low painted-wood post-and-rail segment with readable gaps and separate joining posts.",
+       "subject": "Three-quarter view, neutral daylight, ARC-007 fence: the garden's established low post-and-rail fence from CF-01 and CF-03, natural walnut-brown timber, two rails, rounded post tops each carrying a small gold star, readable gaps and separate joining posts.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6311,7 +8551,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-008 gate: matching hinged low painted-wood gate leaf, visible latch and swing clearance.",
+       "subject": "Three-quarter view, neutral daylight, ARC-008 gate: LM-04's garden gate scaled to the fence, a honey-timber plank leaf with an arched top rail and carved leaf motif between round-topped posts, carved latch visible, swing clearance.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6327,7 +8567,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched timber crossing, continuous deck, low rails and clear underside.",
+       "subject": "Three-quarter view, neutral daylight, ARC-009 bridge: short gently arched crossing in the fence's walnut timber with a honey-plank deck, continuous deck, low rails whose rounded post tops echo the fence, clear underside.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6343,7 +8583,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular window box and climbing-vine trellis attachment study, no new independent identity claims.",
+       "subject": "Three-quarter view, neutral daylight, ARC-010 exterior accent: modular planted window box with lavender and violet flowers, as in CF-03 and LM-04, and a climbing-vine trellis attachment carrying CF-03's white-flowered vine; no new independent identity claims.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6359,7 +8599,7 @@
        "required": true,
        "mode": "generate",
        "purpose": "Establish member silhouette and material.",
-       "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: arched painted plank shutter leaf, separate hinge and frame reveal.",
+       "subject": "Three-quarter view, neutral daylight, ARC-011 shutter: LM-04's arched-window shutter, a moss-sage painted plank leaf with a small heart cut-out and brass studs, separate hinge and frame reveal.",
        "exclude": "No text, numbers, labels, watermarks or unrelated assets in artwork.",
        "references": [
         "lm04",
@@ -6549,7 +8789,7 @@
       }
      },
      "open": [
-      "LM-04, CF-03 and LM-03 are registered context references; their pixels were not inspected by this author. Match them before accepting artwork.",
+      "LM-04, CF-03 and LM-03 were inspected firsthand on 2026-12-11; door, window, roof, chimney, fence, gate, shutter and window-box language now follow them. No bridge reference exists, so ARC-009 is a first proposal. LM-04's relative scale strip stays superseded by ARC-001's habitable dimensions, as ARC-001 records.",
       "Final cottage fit, hinge side, flue clearance, bridge approach, and all measured dimensions await relevant blockout; no technical acceptance claimed.",
       "ARC-010 scope is broad; window-box/trellis example is proposed, not a new registered identity.",
       "The ten members are reserved rather than accepted standalone art identities; check live coverage on import and preserve any existing accepted work."

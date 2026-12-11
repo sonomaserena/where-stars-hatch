@@ -1,0 +1,95 @@
+{
+  "code": "CH-07",
+  "revision": 1,
+  "category": "expression",
+  "title": "Axolotl Hatchling (Little Droplet) — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/runtime/expression-sheets.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/integration/visual-review.pdf",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/hatchlings/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-axolotl.glb",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+  ],
+  "identity": "The Axolotl Hatchling (CH-07, working title Little Droplet, retained under D-029) as the existing production model assets/hatchlings/hatchling-axolotl.glb (SHA-256 806e15ff…) is drawn by the game, per its runtime study, in CH-07's soft felt, with CH-08's axolotl row behind it: a small, compact, plump plush axolotl, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body with four short limbs and a small tapered tail. Wide-set round very dark glossy eyes with one white highlight, a tiny raised nose bump, stitched w mouth, pink blush. No wing buds, veils, fins or markings. Fourteen canonical states; the original eight follow CH-08, the other five follow the approved CH-04 r02 direction.",
+  "materials": "Matte velvety short-pile felt with soft stitching as on CH-07; nothing wet, rubbery or scaly; glossy dark eyes only. Reference colours from the game: rose #e98ea6, frills #d65b7e, belly #f4bfcb, blush #ff6f94, eyes #3b2f4a. Coat, Moon markings, tail type and Venus frill ornaments are chart-driven; this sheet shows the untinted reference and expressions never change them.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, all six frills in frame; full-body panels at one figure scale on one ground line. Hatchling 0.62 m in the game, head about half its body height; no doll shown.",
+  "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, happy wiggle, splash hop, frills fanned); a muted happy still and a reduced-motion held stretch; two five-step strips, delighted to neutral and startled to neutral. The frills are its ears: they fan in joy and pride, flare in a startle, curve forward in affection, fold back when bashful and droop in sleep and in a sulk.",
+  "clearances": "Character reference, not a physical asset. The model exists: 49 joints including full leg chains, a five-joint tail and twelve frill joints; the game drives lid, head roll, frill lift and mouth width, plus breathing, tail swing and curl, frill sway and flicks, a four-leg paddle and a sleep droop, with a reduced-motion hold. Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill poses, raised arms, the wiggle and the splash hop exceed the current rig: drawn as the target, not claimed as current. Frills never pass into each other or the head. The Negative Space and Articulation Protocol applies to any extension of the model.",
+  "variation": "Lid and mouth curves, smile size, frill fan and fold, blush strength and splash size may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Hatchling's anatomy or colours needs a new revision.",
+  "sourceStatus": "Runtime study (page 4 of the founder visual review), CH-07 and CH-08 inspected firsthand by Claude Code at f9051e7; GLB structure and game code inspected; recorded Meshy provenance and the founder's acceptance on 2026-11-28 read from assets/hatchlings/README.md, the Astral Bloom archive records not opened. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+}

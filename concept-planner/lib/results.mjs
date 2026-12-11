@@ -43,6 +43,8 @@ export async function importResults(b, r, { ev, now, dryRun = false }) {
     if (check.errors.length) { outcomes.push({ id: a.id, result: 'refused', reasons: check.errors }); continue; }
     if (!dryRun) {
       for (const k of a.deliverables) { mkdirSync(dirname(abs(a.paths[k])), { recursive: true }); writeFileSync(abs(a.paths[k]), bytes[k]); }
+      // A draft for an assignment its earlier author reported blocked keeps that report, marked resolved.
+      if (a.state === 'blocked' && a.blockers?.length) { a.resolvedBlockers = [...(a.resolvedBlockers ?? []), ...a.blockers.map((y) => ({ ...y, resolvedBy: r.author, resolvedAt: now, resolution: x.notes ?? null }))]; delete a.blockers; }
       transition(a, 'drafted', `Imported from results by ${r.author}; run validate.`, now);
       if (x.notes) a.authorNotes = x.notes;
     }

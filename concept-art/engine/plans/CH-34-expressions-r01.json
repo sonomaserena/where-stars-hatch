@@ -1,0 +1,115 @@
+{
+  "code": "CH-34",
+  "revision": 1,
+  "category": "expression",
+  "title": "Fox Budling (Emberheart) — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/runtime/expression-sheets.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "asset-foundry/integration/visual-review.pdf",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/budlings/README.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/budlings/budling-fox.glb",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/budlings/fox/budling-fox.json",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "research/budlings/fox-budling-revision.md",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/budlings/fox/budling-fox.blend",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    },
+    {
+      "path": "assets/budlings/fox/meshy/01a25a05/model.glb",
+      "commit": "f9051e7e8ab13d3cb6eebd3962d98df6a637df45"
+    }
+  ],
+  "identity": "The Fox Budling \"Emberheart\" (CH-34, Fire family, Stage II) as the existing production model assets/budlings/budling-fox.glb (SHA-256 704fe1af…) is drawn by the game, per its runtime study, in CH-34's fibrous felt, with CH-04 and CH-08 behind it: a larger, fuller seated plush fox, 1.25 times the hatchling, head about 45% of body height; apricot coat and crown with cheek tufts and a forehead tuft; large upright cupped ears with ember rims and cream cup fronts; cream lower face from eye level and a full layered cream ruff down between the forelegs; cocoa paws; a fuller brush with a cream tip; two small folded wing buds of almond feathers edged and veined in gold, high on the back. Large round very dark glossy eyes with one white highlight, small brown nose, stitched w mouth, pink blush. No full wings or tail glow. Fourteen canonical states; the original eight follow CH-08 and CH-34, the other five follow the approved CH-04 r02 direction.",
+  "materials": "Matte felted wool with visible fibre as on CH-34, no fur shine; glossy dark eyes only. Reference colours: apricot #D99156 (game base #D99258), ember rims #B86B39, cream #F4DFC0, cocoa #79513C, brush tip #FFF3DF, nose #604038, blush #E98C91 (sheet blush #E9AD9C), eyes #3b2f4a; buds in cream with gold veins. Coat, markings, tail type, ear ornaments and bud colours are chart-driven; in play each bud takes one person's colour; this sheet shows the untinted reference and expressions never change them.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, the top of the ruff in frame; full-body panels at one figure scale on one ground line. Budling 1.25 times the hatchling (0.775 m floor to ear tips in the game), head about 45% of body height; no doll shown.",
+  "states": "Neutral reference; 6 + 7 expression panels; five body poses (sleepy stretch, look-up head tilt, pounce, sweeping brush with buds open, curled asleep); a muted happy still and a reduced-motion held bud flutter; two five-step strips, delighted to neutral and startled to neutral. Buds flutter open in joy, half-raise in pride, flick up in a startle, fold low in sleep and droop in a sulk.",
+  "clearances": "Character reference, not a physical asset. The model exists: ten joints (root, chest, head, two ears, two forelegs, three tail joints), no hind legs; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail swing and curl, ear flicks, a foreleg swing, a sleep head drop and a happy bud flutter, with a reduced-motion hold. Open mouth, wink, arc eyes, blush strength, gaze, cheek and ruff puff, bud poses beyond the flutter, raised paws, the pounce and lying curled exceed the current rig: drawn as the target, not claimed as current. Buds never pass into felt or brush. The Negative Space and Articulation Protocol applies to any extension of the model.",
+  "variation": "Lid and mouth curves, smile size, ear and bud turn, blush strength and ruff puff may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, or the Budling's anatomy or colours needs a new revision.",
+  "sourceStatus": "Runtime study (page 3 of the founder visual review), CH-34, CH-04, CH-08 and the model record's renders inspected firsthand by Claude Code at f9051e7; GLB structure, the Blender master (opened read-only, matching mesh and rig), the Meshy task record and game code inspected; recorded Meshy and Blender provenance and the founder's in-game acceptance on 2026-12-10 read from assets/budlings/README.md and research/budlings/fox-budling-revision.md, the build not re-run. Drafted in batch PB-20261211-02; not approved; no artwork generated."
+}

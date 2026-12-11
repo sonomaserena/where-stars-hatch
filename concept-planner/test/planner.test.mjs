@@ -18,8 +18,10 @@ import { inputsFor } from '../lib/context.mjs';
 const TMP = 'concept-planner/test/.tmp';
 const NOW = '2026-12-11T12:00:00.000Z';
 let ev, rec, rows, commit, pre;
-// The P2 pilot's plans (batch PB-20261211-01). Setting them aside reproduces the evidence the Phase 2 audit counted.
-const PILOT = new Set(['ARC-001-blueprint-r01', 'COL-011-overview-r01', 'CH-04-hatchling-expressions-r01', 'CH-04-hatchling-expressions-r02']);
+// The plans the planner's own batches saved: the P2 pilot (PB-20261211-01) and PB-20261211-02. Setting them aside
+// reproduces the evidence the Phase 2 audit counted.
+const PILOT = new Set(['ARC-001-blueprint-r01', 'COL-011-overview-r01', 'CH-04-hatchling-expressions-r01', 'CH-04-hatchling-expressions-r02',
+  'COL-012-overview-r01', 'COL-013-overview-r01', 'CH-34-expressions-r01', 'CH-35-expressions-r01', 'CH-07-hatchling-expressions-r01']);
 
 before(async () => {
   ev = await loadEvidence();
@@ -94,7 +96,7 @@ test('reconciliation reproduces the independent Phase 2 figures and counts every
   // D-046 Phase 2: nine preserve/reuse rows; 194 active required assignments awaiting plans at the same evidence.
   assert.equal(pre.summary.dispositions['preserve-accepted'], 9);
   assert.equal(pre.summary.requiredWithoutPlan, 194);
-  // Live: the pilot's plans (three assignments; CH-04 now at r02) are the only difference.
+  // Live: the batches' plans (CH-04 now at r02) are the only difference.
   const piloted = rows.filter((r) => PILOT.has(r.plan?.id));
   assert.equal(piloted.length, new Set(ev.plans.filter((p) => PILOT.has(p.id)).map((p) => p.assignment)).size);
   assert.equal(rows.find((r) => r.id === 'CH-04-hatchling-expressions').plan.id, 'CH-04-hatchling-expressions-r02');
@@ -211,13 +213,15 @@ test('retry after interruption keeps verified work and processes only what is un
 });
 
 test('stale inputs and concurrent writers stop the write path', async () => {
-  const b = fixtureBatch(['COL-011-overview', 'COL-012-overview']);
+  // A second assignment that still has no plan of its own, so a foreign plan appearing for it is a conflict.
+  const fresh = rows.find((r) => r.disposition === 'new-plan' && r.category === 'terrain' && r.id !== 'COL-011-overview') ?? rows.find((r) => r.disposition === 'new-plan');
+  const b = fixtureBatch(['COL-011-overview', fresh.id]);
   const [one, two] = b.assignments;
   one.inputs['register:assignment/COL-011-overview'] = '0'.repeat(64); // the register row changed since freezing
   const st = staleness(b, ev, new Map(rows.map((r) => [r.id, r])));
   assert.deepEqual(st.per['COL-011-overview'], ['register:assignment/COL-011-overview']);
-  // Another writer saved a different revision for COL-012 meanwhile.
-  const foreign = rows.map((r) => (r.id === 'COL-012-overview' ? { ...r, plan: { id: 'COL-012-overview-r02', status: 'awaiting-approval' }, disposition: 'resume-plan', eligible: false } : r));
+  // Another writer saved a different revision for that assignment meanwhile.
+  const foreign = rows.map((r) => (r.id === fresh.id ? { ...r, plan: { id: `${fresh.id}-r02`, status: 'awaiting-approval' }, disposition: 'resume-plan', eligible: false } : r));
   await validateBatch(b, { ev, rows: foreign, now: NOW });
   assert.equal(one.state, 'stale');
   assert.equal(two.state, 'conflict');
@@ -370,4 +374,23 @@ test('Studio results are adopted only when nothing they depend on changed since 
   assert.match(unknown.refused[0], /not in this repository/);
   const batchResults = await adoptResults({ ...results(commit), batch: 'PB-20261211-01' }, { ev, rows, now: NOW, dryRun: true });
   assert.match(batchResults.refused[0], /is a planner batch/);
+});
+
+test('a blocked assignment resolved by a later draft keeps its reported blockers, marked resolved, and review notes reach the packet', async () => {
+  const b = fixtureBatch(['COL-011-overview']);
+  const base = { format: 'wsh-concept-planner-results', version: 1, batch: b.id, sourceCommit: b.source.commit };
+  await importResults(b, { ...base, author: 'first author', results: [{ assignment: 'COL-011-overview', outcome: 'blocked', blockers: ['The reference image could not be opened.'] }] }, { ev, now: NOW });
+  const a = b.assignments[0];
+  assert.equal(a.state, 'blocked');
+  assert.match(renderPacket(b), /### Blockers\n\n- The reference image could not be opened\./);
+  const out = await importResults(b, { ...base, author: 'second author', results: [{ assignment: 'COL-011-overview', outcome: 'drafted', ...fixtureDeliverables(), notes: 'Opened the image in the repository.' }] }, { ev, now: NOW });
+  assert.equal(out.outcomes[0].result, 'written');
+  assert.equal(a.state, 'drafted');
+  assert.equal(a.blockers, undefined);
+  assert.deepEqual(a.resolvedBlockers.map((x) => [x.text, x.resolvedBy, x.resolution]), [['The reference image could not be opened.', 'second author', 'Opened the image in the repository.']]);
+  a.reviewNotes = [{ at: NOW, by: 'reviewer', text: 'Compared against the reference; consistent.' }];
+  const packet = renderPacket(b);
+  assert.doesNotMatch(packet, /### Blockers\n/);
+  assert.match(packet, /### Reported blockers, resolved\n\n- The reference image could not be opened\. \(reported in results from first author\)\n\nResolution: Opened the image in the repository\./);
+  assert.match(packet, /### Review notes\n\n- Compared against the reference; consistent\. \(reviewer, 2026-12-11\)/);
 });

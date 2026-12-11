@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 17,
-   "sha256": "2e9a0244ca3065c4da358ec1fb4c54b89d47ae6818e8dee2325afb9a917a0638"
+   "count": 20,
+   "sha256": "c2c6cb5d7c76a1ae179500082873df4a6c6751a55e1f0ff6c37f516d333e47e2"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -979,7 +979,16 @@
    "layout": "character-turnaround@1"
   },
   "CH-34-expressions": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-34-expressions-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/CH-34-expressions-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -995,7 +1004,16 @@
    "layout": "character-turnaround@1"
   },
   "CH-35-expressions": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-35-expressions-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/CH-35-expressions-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -1131,7 +1149,16 @@
    "layout": "character-turnaround@1"
   },
   "CH-07-hatchling-expressions": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-07-hatchling-expressions-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -2308,7 +2335,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 28
+   "info": 31
   },
   "issues": [
    {
@@ -2450,6 +2477,27 @@
     "subject": "CH-04-hatchling-expressions",
     "text": "Plan CH-04-hatchling-expressions-r02 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-07-hatchling-expressions",
+    "text": "Plan CH-07-hatchling-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-34-expressions",
+    "text": "Plan CH-34-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-35-expressions",
+    "text": "Plan CH-35-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
    },
    {
     "level": "info",

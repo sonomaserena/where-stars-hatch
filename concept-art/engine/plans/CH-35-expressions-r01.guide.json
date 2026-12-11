@@ -1,0 +1,596 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-35-expressions-r01",
+  "planSha256": "72608a91ac468a82d93b860f29ff6d92f5e99598aabad2d9a8cba2f71c8cf84d",
+  "family": "expression-sheet@1",
+  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 5,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "The same Fox Bloom in every picture, matching CH-35: a small winged fox, a little longer than a budling but round-bellied with short limbs, head a little under half its body height; burnished apricot coat with ember shading; tall ears with ember-brown backs and long cream tufts; soft cream cheek tufts and a full layered cream chest mane; cocoa paws with rose pads; a large cream candlewick plume whose tip glows softly; two ember-moth wings with rounded upper and scalloped lower lobes, gold-edged and embroidered with gold veins, crescents and stars, joined by a cream boss, folded upright at rest. Large round very dark glossy eyes with one white highlight, two small cocoa brow dots, small dark-brown nose, stitched w mouth, dusty-rose blush. No forehead mark. Face panels: front-facing head and shoulders at one scale with eyes on one line, upper wing lobes behind. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+  "references": [
+    {
+      "id": "ch35",
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "role": "identity: the Bloom's own accepted sheet, its face, mane, wings, plume and expression panels",
+      "required": true
+    },
+    {
+      "id": "ch34",
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "role": "the Budling it grows from: face, ears, ruff, paws and felt",
+      "required": true
+    },
+    {
+      "id": "runtime",
+      "path": "asset-foundry/integration/fox-budling-runtime-study.png",
+      "role": "the line's face as the game draws it, on the production Fox Budling",
+      "required": false
+    },
+    {
+      "id": "ch04",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "the fox lineage and the family's pounce and sweeping tail",
+      "required": false
+    },
+    {
+      "id": "ch08",
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "role": "the original eight states and sleepy stretch, fox row (hatchling faces; face language only)",
+      "required": false
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-35 — Fox Bloom",
+    "expressions.header.kicker": "THE CINDERVEIL · EXPRESSION SHEET · R01",
+    "expressions.footer.status": "CH-35 expressions · r01 · Awaiting approval · Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "The Cinderveil, the Fox Bloom, as CH-35 draws it: ember-moth wings, a cream mane and a candlewick plume whose tip glows like a lit wick.",
+    "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08 and CH-35; the rest follow the approved CH-04 sheet. Wings and brow dots move with feeling.",
+    "expressions.sidebar.controls-text": "No Bloom model exists yet. The line's game controls are lids, head roll, ear lift and mouth width; wings, brows and glow here are targets.",
+    "expressions.sidebar.sources-text": "CH-35 expressions r01 · source f9051e7 · CH-35, CH-34, CH-04, CH-08 and the Budling runtime study inspected.",
+    "expressions.expressions.note": "Original states from CH-08 and CH-35 · happy as approved for CH-04",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls with fox-specific deformation: eyelids, brow dots, mouth, blush, ears, both wings and the plume move independently. Neutral is the return pose for every state. Bloom anatomy: two wings that fold upright at rest; the plume's tip glows softly, never as particles. Wings never pass into the mane, plume or each other. Chart-set coat, markings, tail type, ear ornaments and wing colours and pattern never change with expression. Muted and reduced-motion reads require no sound or motion."
+  },
+  "swatches": "plan",
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "label": "NEUTRAL",
+      "sublabel": "Fixed reference · return pose",
+      "required": true,
+      "order": 1,
+      "purpose": "The fixed reference every other panel matches and every state returns to.",
+      "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes open and round, brow dots level, mouth a small closed \"w\", ears upright, wings folded upright behind the shoulders, as CH-35's front view.",
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-1": {
+      "label": "HAPPY",
+      "required": true,
+      "purpose": "A light, open happiness.",
+      "from": "Plan §4: Happy (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, wings lifted a little apart behind the shoulders.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-2": {
+      "label": "DELIGHTED",
+      "required": true,
+      "purpose": "The biggest joy; Strip A starts here.",
+      "from": "Plan §4: Delighted (CH-08, CH-35)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, brow dots raised, ears up, wings fluttered open behind the shoulders.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-3": {
+      "label": "CURIOUS",
+      "required": true,
+      "purpose": "Interest, drawn upward.",
+      "from": "Plan §4: Curious (CH-08, CH-35)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes looking up, brow dots raised, small smile, ears pricked forward, head tilted.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-4": {
+      "label": "SLEEPY",
+      "required": true,
+      "purpose": "Drowsiness before sleep.",
+      "from": "Plan §4: Sleepy (CH-08, CH-35)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, wings folded low and loose.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-5": {
+      "label": "SURPRISED",
+      "required": true,
+      "purpose": "Startle; Strip B starts from its strongest form.",
+      "from": "Plan §4: Startled / surprised (CH-08)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes, brow dots high, small round open mouth, ears up and back, wings flicked half open.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.expressions.expression-6": {
+      "label": "CONTENT",
+      "required": true,
+      "purpose": "Quiet ease.",
+      "from": "Plan §4: Content (CH-08)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed, wings folded softly.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-1": {
+      "label": "AFFECTIONATE",
+      "required": true,
+      "purpose": "Warmth toward a person.",
+      "from": "Plan §4: Affectionate (CH-08)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in, wings curved a little forward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-2": {
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "purpose": "Playful slyness.",
+      "from": "Plan §4: Mischievous (CH-08)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. One eye winking, one brow dot raised, sly half-smile, ears perked.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-3": {
+      "label": "DETERMINED",
+      "required": true,
+      "purpose": "Resolve, never anger.",
+      "from": "Plan §4: Determined (CH-08)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Brow dots angled toward the nose, firm little mouth, ears forward, wings half-raised.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-4": {
+      "label": "BASHFUL",
+      "required": true,
+      "purpose": "Shy pleasure.",
+      "from": "Plan §4: Bashful (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, one wing drawn a little forward across the shoulder.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-5": {
+      "label": "CONFUSED",
+      "required": true,
+      "purpose": "Puzzlement.",
+      "from": "Plan §4: Confused (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Head tilted, brow dots uneven, one ear up and one out, small wavering mouth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-6": {
+      "label": "PROUD",
+      "required": true,
+      "purpose": "Pride in something done.",
+      "from": "Plan §4: Proud (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, chest mane puffed out, wings spread wide, small smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.more.more-7": {
+      "label": "UPSET / POUTY",
+      "required": true,
+      "purpose": "A gentle sulk, never distress.",
+      "from": "Plan §4: Upset / pouty (CH-04 r02, approved)",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Lowered lids, downcast eyes, brow dots tilted up in the middle, puffed cheeks, small downturned mouth, ears back, wings drooped; a gentle sulk.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.body.body-1": {
+      "label": "SLEEPY STRETCH",
+      "required": true,
+      "purpose": "The family's sleepy stretch, carried to the Bloom.",
+      "from": "Plan §5 page 1: BODY (1); visual spec §3 (family-specific sleepy stretch), CH-08",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, plume raised, eyes closed, a yawning smile, both wings stretched up and open.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.body.body-2": {
+      "label": "POUNCE",
+      "required": true,
+      "purpose": "The family's pounce, with wings.",
+      "from": "Plan §5 page 1: BODY (2); CH-04 pounce",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A playful pounce crouch, front low, rump and plume high, wings half-raised, eyes bright.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.body.body-3": {
+      "label": "SWEEPING PLUME",
+      "required": true,
+      "purpose": "The family's sweeping tail, with the Bloom's glowing tip.",
+      "from": "Plan §5 page 1: BODY (3); CH-04 sweeping tail; design §5 (the lit wick)",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Seated, the full cream candlewick plume swept to one side, its tip softly glowing, wings folded, a happy smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.body.body-4": {
+      "label": "FIRST FLIGHT",
+      "required": true,
+      "purpose": "The Bloom's brief joyful flight.",
+      "from": "Plan §5 page 1: BODY (4); CH-35 flying panel; design §5 (Bloom Day, brief joyful flights)",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Hovering just above the ground line, both wings fully open, paws tucked, plume trailing behind, a delighted face. No trail or sparkles.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.body.body-5": {
+      "label": "SHELTERED SLEEP",
+      "required": true,
+      "purpose": "The Bloom's own way of sleeping.",
+      "from": "Plan §5 page 1: BODY (5); CH-35 sleeping panel; design §5 (folded wings can shelter a sleeping Bloom)",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Asleep, curled up with the plume round the body and one wing folded over it like a blanket, eyes closed, the plume's tip glowing dimly.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.mute.muted": {
+      "label": "MUTED",
+      "required": true,
+      "purpose": "Proves the emotion reads with sound off.",
+      "from": "Plan §5 page 1: MUTED",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, wings lifted apart, plume raised. No sparkle marks, sound marks or motion lines.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "expressions.mute.reduced": {
+      "label": "REDUCED MOTION",
+      "required": true,
+      "purpose": "The held key pose that replaces the animated flight.",
+      "from": "Plan §5 page 1: REDUCED MOTION",
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The first flight held as a single key pose: hovering, wings held open, body still. No motion lines, trail or sparkles.",
+      "match": [
+        "expressions.body.body-4"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "ch04"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip.step-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, brow dots high, ears fully up, wings fully fluttered open.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip.step-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip.step-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip.step-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip.step-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip-b.step-b-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Startled at its strongest: eyes widest, brow dots highest, ears back, chest mane slightly puffed, wings flicked half open.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip-b.step-b-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip-b.step-b-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip-b.step-b-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    },
+    "strip.strip-b.step-b-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "ch35",
+        "ch34",
+        "runtime",
+        "ch08"
+      ],
+      "exclude": "Text, numbers, props such as the butterfly, sparkle marks, star trails, motion lines, the chart-set ear ornaments and wing aspect motifs beyond CH-35's own, and Moon markings, including the forehead flame."
+    }
+  },
+  "open": [
+    "No Fox Bloom model exists; every pose and control here is direction for one still to be made, as separate authorized work.",
+    "The forehead flame is left off (not a game Moon mark) and the wings keep CH-35's apricot rather than \"dusky\"; both are the founder's call.",
+    "In play one wing carries each person's colour and the strongest contact sets its pattern; the sheet shows CH-35's wings as the untinted reference.",
+    "The register marks CH-35 legacy with acceptance unconfirmed; D-046 records its acceptance and this plan follows D-046."
+  ]
+}

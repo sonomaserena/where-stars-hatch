@@ -48,6 +48,11 @@ export function renderPacket(b) {
       else if (planOpen) out.push(planOpen, '');
     }
     if (a.blockers?.length) out.push('### Blockers', '', list(a.blockers.map((x) => x.text)), '');
+    if (a.resolvedBlockers?.length) {
+      out.push('### Reported blockers, resolved', '', list(a.resolvedBlockers.map((x) => `${x.text} (reported in ${x.source})`)), '');
+      for (const r of [...new Set(a.resolvedBlockers.map((x) => x.resolution).filter(Boolean))]) out.push(`Resolution: ${r}`, '');
+    }
+    if (a.reviewNotes?.length) out.push('### Review notes', '', list(a.reviewNotes.map((n) => `${n.text} (${n.by}, ${n.at.slice(0, 10)})`)), '');
   }
   if (held.length) out.push('## Not in this decision', '', list(held.map((a) => `${a.target}: ${a.state}. ${a.next}`)), '');
   return out.join('\n') + '\n';
