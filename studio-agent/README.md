@@ -4,7 +4,7 @@ The Studio agent turns a batch of founder-supplied artwork into a finished, edit
 
 It works for all 18 template families. Nothing in it knows about a particular asset: what a sheet needs comes from the approved plan, the register and the family, and what goes where is written in a job file. BOT-023 is the first real sheet ([job](jobs/BOT-023-species-study-r01.job.json)).
 
-Composing makes no network requests, spends nothing and deploys nothing. Only the shared-workspace commands below talk to the network, and then only to the founder's own Studio. It lives outside `concept-art/` on purpose: nothing here triggers the Studio or game deploy workflows. Decisions: [D-041](../design/decisions.md), and [D-042](../design/decisions.md) for delivery into Projects.
+Composing makes no network requests, spends nothing and deploys nothing. Only the shared-workspace commands below talk to the network, and then only to the founder's own Studio. It lives outside `concept-art/` on purpose: nothing here triggers the Studio or game deploy workflows. Decisions: [D-041](../design/decisions.md), and [D-043](../design/decisions.md) for delivery into Projects.
 
 ## What it will not do
 

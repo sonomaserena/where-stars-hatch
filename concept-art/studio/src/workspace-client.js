@@ -1,4 +1,4 @@
-// The shared workspace protocol (M6 Stage 2, D-042), from the writer's side: upload what the server lacks, commit a
+// The shared workspace protocol (M6 Stage 2, D-043), from the writer's side: upload what the server lacks, commit a
 // revision, read a project back. One implementation for the Studio in the browser and for studio-agent in Node:
 // plain fetch, Web Crypto and Uint8Array only. Every upload is checked part by part and as a whole, every download
 // is checked against its SHA-256 before it is used, and a repeated commit is recognised by its request id.

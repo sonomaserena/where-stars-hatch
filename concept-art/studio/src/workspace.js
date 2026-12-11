@@ -1,4 +1,4 @@
-// The shared workspace in the Studio (M6 Stage 2, D-042). Drafts stay local-first: every change is saved on this
+// The shared workspace in the Studio (M6 Stage 2, D-043). Drafts stay local-first: every change is saved on this
 // device exactly as before, and the workspace is a second, shared place they travel to. A draft is shared a few
 // seconds after edits settle; a draft already on this device moves forward when another device (or an agent)
 // adds a newer revision and nothing here is waiting to be sent. When both sides changed, nothing is merged or

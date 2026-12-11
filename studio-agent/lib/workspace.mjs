@@ -1,4 +1,4 @@
-// Delivery into the Studio's shared workspace (M6 Stage 2, D-042): publish an agent's draft so it appears in the
+// Delivery into the Studio's shared workspace (M6 Stage 2, D-043): publish an agent's draft so it appears in the
 // founder's Projects on every device, read a shared project back, and report the workspace's state. Uses the
 // Studio's own protocol client, so what the agent sends is checked exactly as the Studio checks its own uploads.
 //

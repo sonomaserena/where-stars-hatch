@@ -1,4 +1,4 @@
-// The shared workspace (M6 Stage 2, D-042): the founder's drafts and the pictures in them, kept privately behind
+// The shared workspace (M6 Stage 2, D-043): the founder's drafts and the pictures in them, kept privately behind
 // the same Access check as everything else, so a sheet started on the iPad opens on the iPhone and a draft an
 // agent composed appears in Projects. Every route here runs after worker.js has verified the Access JWT and
 // decided who is asking: the founder (an Access sign-in) or an allowed agent (an Access service token).

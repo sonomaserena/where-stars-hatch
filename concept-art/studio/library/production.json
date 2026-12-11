@@ -4,17 +4,17 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "e9076d0166432797bf23f0eec23564d9cde250eb61a6492e6f66e6604fb48533",
+   "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
   "coverage": {
    "path": "concept-art/engine/coverage.json",
-   "sha256": "130f6629df1cafa61f6583e666018b953b40081332be604a808f76bd4a7d2f48"
+   "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 9,
-   "sha256": "5775bc94eb0885d04407498367d2dd51155f3c726068e651b6e5724eb82622b4"
+   "count": 10,
+   "sha256": "e05ff853afbd6c769cfeacbd7cd016ed3bc42aeee6a29ae4bff3740ac8d197f1"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -131,7 +131,7 @@
   "material": {
    "category": "Materials and fabrics",
    "referenceIndex": "CF-06A",
-   "required": "felt, knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water",
+   "required": "felt, doll skin (MAT-015, all eight CH-10 tones), knit, yarn, linen, weave, embroidery, wood, ceramic, brass, stone, parchment, roof, terrain, water",
    "panels": "Flat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.",
    "status": "reference indexed; production coverage open"
   },
@@ -376,6 +376,23 @@
   },
   "COL-010-overview": {
    "plans": [],
+   "output": [],
+   "projects": [],
+   "hold": null,
+   "dependsOn": [],
+   "layout": "surface-study@1"
+  },
+  "MAT-015-surface-study": {
+   "plans": [
+    {
+     "id": "MAT-015-surface-study-r01",
+     "revision": 1,
+     "status": "awaiting-approval",
+     "statusDate": "2026-12-11",
+     "path": "concept-art/engine/plans/MAT-015-surface-study-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,

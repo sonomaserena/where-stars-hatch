@@ -1,4 +1,4 @@
-// The shared workspace (M6 Stage 2, D-042), server and protocol: who may reach it, how pictures are stored and
+// The shared workspace (M6 Stage 2, D-043), server and protocol: who may reach it, how pictures are stored and
 // checked, how revisions move without overwriting anything, and what an agent may and may not deliver. The
 // Durable Objects run here on an in-memory store with the same key-value API; test/workspace-e2e.test.mjs runs
 // the same code in the real Workers runtime.

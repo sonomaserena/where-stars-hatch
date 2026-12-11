@@ -1,4 +1,4 @@
-// The shared workspace (M6 Stage 2, D-042): the rules every side agrees on. The Studio in the browser, the
+// The shared workspace (M6 Stage 2, D-043): the rules every side agrees on. The Studio in the browser, the
 // Worker and the studio-agent command line all import this file, so a project travels between them in one form.
 //
 // A project travels as a manifest: the ordinary project JSON with every supplied picture's bytes taken out and
