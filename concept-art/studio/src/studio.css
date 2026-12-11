@@ -469,3 +469,15 @@ button.small { min-height: 36px; padding: 4px 10px; font-size: 14px; }
 .guide-order li.done b { text-decoration: line-through; text-decoration-color: var(--line); }
 .guide-prompt { max-height: 260px; overflow: auto; }
 .guide-paste textarea { width: 100%; }
+
+/* Text viewer: the full text of a copy, selectable, when it should be read or copying is refused */
+#text-viewer { position: fixed; inset: 0; z-index: 60; background: rgba(40, 20, 28, 0.45); display: flex; align-items: center; justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px); }
+#text-viewer[hidden] { display: none; }
+#text-viewer .tv-card { background: var(--paper); border-radius: 14px; width: min(760px, 100%); height: min(860px, 100%); display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+#text-viewer header, #text-viewer footer { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#text-viewer header { justify-content: space-between; }
+#text-viewer .tv-note { margin: 0; }
+#text-viewer textarea { flex: 1; width: 100%; font: 16px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; resize: none;
+  -webkit-user-select: text; user-select: text; background: #fff; }
+#text-viewer .tv-meta { margin: 0; }
