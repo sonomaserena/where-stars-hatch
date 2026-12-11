@@ -20,7 +20,7 @@
   "surface.maps.note": "Illustrative · seven samples per map",
   "transitions.production-notes.text": "Use real silhouette and hems where visible, maps for tiny fibers and stitch relief, independent dye/tint channels, no emissive cloth. D-042 governs human skin. Relative swatch scale only. Verify actual bake, fit and device rendering later.\n\n1   MAT-001 / MAT-015   Compare short plush nap with finer, flatter doll felt at the same scale.\n2   MAT-002 / MAT-015   Follow the knit ribs to the cuff opening around the mitten hand.\n3   MAT-003 / MAT-015   Follow the yarn twist into the hairline. Keep the face free of seams.\n4   MAT-004   Follow the warp and weft through the thin linen hem and relaxed drape.\n5   MAT-005   Follow the denser weave around the cushion seam and compressed corner.\n6   MAT-006   Follow running stitch, satin stitch and French knots across the backing cloth.\n\nPhone read · At Wander distance, show two dolls (Very light and Deep), a companion, knit cuff, yarn hair, linen curtain, woven cushion and embroidered motif. Use a value-only Little Universe inset."
  },
- "swatches": "plan",
+ "swatches": {"surface.materials.swatch-1": {"name": "Parchment", "hex": "#FFF3DF", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-2": {"name": "LAVENDER", "hex": "#A99BC9", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-3": {"name": "SAGE", "hex": "#91AA78", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-4": {"name": "ROSE", "hex": "#C96872", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-5": {"name": "AMBER", "hex": "#E8BD77", "valueSource": "plan COL-008 r01 · plan text, proposed"}, "surface.materials.swatch-6": {"name": "MULBERRY", "hex": "#4A3F5C", "valueSource": "plan COL-008 r01 · plan text, proposed"}},
  "groups": {
   "light": { "purpose": "Compare relief and true hue: identical samples, camera and sizes; only the light changes.", "panels": ["surface.light.raking", "surface.light.neutral"] },
   "states-a": { "subject": "One compact strip of all seven samples beside a small Very light and Deep doll-skin pair, identical framing in both cells.", "panels": ["surface.states.state-1", "surface.states.state-2"] },
@@ -70,7 +70,7 @@
    "subject": "The same seven samples, same orientation, sizes and camera, under soft even frontal light with no cast shadows."
   },
   "surface.states.state-1": {
-   "label": "DAY", "required": true, "mode": "plate", "group": "states-a", "order": 2,
+   "label": "DAY", "required": true, "mode": "plate", "group": "states-a",
    "purpose": "The palette and material identity in daylight.",
    "from": "Plan §3, page 1: STATES",
    "subject": "Warm daylight.",
@@ -170,7 +170,7 @@
    "match": ["surface.repeat.flat"]
   },
   "transitions.phone.phone": {
-   "label": "PHONE READ", "required": true, "order": 3,
+   "label": "PHONE READ", "required": true,
    "purpose": "Prove legibility at Wander phone distance; texture simplifies while forms stay readable.",
    "from": "Plan §3, page 2: PHONE READ",
    "subject": "A small, cosy cottage textile vignette seen at phone distance: two small human dolls (one Very light, one Deep skin tone), a companion, a lavender knit cuff or blanket, yarn hair, a linen curtain, a woven cushion and a modest embroidered motif. Below it, a small value-only Little Universe thumbnail of the same scene where texture disappears and forms stay legible. Existing design language only; no character or room redesign.",

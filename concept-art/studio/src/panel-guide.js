@@ -216,6 +216,25 @@ export function applyPanelGuide(project, template, g, { plan, register = null, s
   return p;
 }
 
+// A guide for a sheet that already exists (pasted later, or revised). Captions, texts and swatches come from
+// the guide; artwork, crops, reviews and locked slots are untouched. The sheet's layout must already match.
+export function attachPanelGuide(project, template, g, { source = 'pasted', path = null, at = new Date().toISOString() } = {}) {
+  const inSection = (k) => template.slots.filter((s) => (s.kind === 'image' || s.kind === 'swatch') && !s.contentFrom && s.id.split('.').length === 3 && s.id.split('.')[1] === k).length;
+  const changed = Object.entries(guideLayout(g).counts ?? {}).filter(([k, n]) => inSection(k) !== n);
+  if (changed.length) throw Error(`The guide sets ${changed.map(([k, n]) => `${k} to ${n}`).join(', ')}; this sheet differs. Set the panel counts under Layout first, or prepare a new sheet from the plan.`);
+  const has = new Set(template.slots.map((s) => s.id));
+  let p = structuredClone(project);
+  const set = (id, patch) => { if (has.has(id) && !p.slots[id]?.locked) p.slots[id] = { ...(p.slots[id] ?? {}), ...patch, rev: (p.slots[id]?.rev ?? 0) + 1 }; };
+  for (const [id, gp] of Object.entries(g.panels ?? {})) {
+    if (gp.label !== undefined && p.slots[`${id}.label`]?.text !== gp.label) set(`${id}.label`, { text: gp.label });
+    if (gp.sublabel !== undefined && p.slots[`${id}.sublabel`]?.text !== gp.sublabel) set(`${id}.sublabel`, { text: gp.sublabel });
+  }
+  for (const [id, text] of Object.entries(g.text ?? {})) if (p.slots[id]?.text !== text) set(id, { text });
+  if (kindOf(g.swatches) === OBJ) for (const [id, s] of Object.entries(g.swatches)) set(id, { hex: s.hex, name: s.name, valueSource: s.valueSource ?? `guide for ${g.plan}` });
+  p.production = { ...p.production, guide: { ...structuredClone(g), applied: { source, path, at } } };
+  return p;
+}
+
 // ---------- canvases, plates and the generation order ----------
 
 export function canvasesFor(provider = 'chatgpt', aspect = 1) {
@@ -408,8 +427,64 @@ export function guideStatus(template, project, { sheetChecks = null, plan = null
   const art = ps.filter((p) => ['draft', 'approved', 'needs-changes'].includes(p.status));
   const missing = ps.filter((p) => p.status === 'missing');
   if (!art.length) return { state: 'generation-ready', label: STATES['generation-ready'], why: [`${missing.length} required panel${missing.length === 1 ? '' : 's'} waiting for artwork.`] };
-  if (missing.length) return { state: 'artwork-in-progress', label: STATES['artwork-in-progress'], why: [`Still to come: ${missing.map((p) => p.label).join(', ')}.`] };
+  if (missing.length) return { state: 'artwork-in-progress', label: STATES['artwork-in-progress'], why: [`${missing.length} required panel${missing.length === 1 ? '' : 's'} still to come: ${missing.slice(0, 3).map((p) => p.label).join(', ')}${missing.length > 3 ? ` and ${missing.length - 3} more` : ''}.`] };
   if (!sheetChecks) return { state: 'artwork-in-progress', label: STATES['artwork-in-progress'], why: ['Every required panel has artwork; the visual check has not run yet.'] };
   if (sheetChecks.overflow?.length) return { state: 'artwork-in-progress', label: STATES['artwork-in-progress'], why: [`Text overflows: ${sheetChecks.overflow.map((o) => o.id ?? o).join(', ')}.`] };
   return { state: 'review-ready', label: STATES['review-ready'], why: ['Every required panel has artwork and the sheet passes its checks. Your review and approval come next.'] };
+}
+
+// ---------- asking a chat for a guide ----------
+
+// Everything an ordinary chat needs to write a guide for a plan, as one message to paste: the rules, the
+// sheet's panels and text fields from the Studio, and the plan text itself. template is compiled at the
+// layout the chat should assume (normally the family default); layout gives the count controls.
+export function guideRequest(template, layout, plan, { family, planText = '' } = {}) {
+  const images = template.slots.filter((s) => s.kind === 'image' && !s.contentFrom);
+  const texts = new Set(template.slots.filter((s) => s.kind === 'text' && !s.contentFrom).map((s) => s.id));
+  const fields = template.slots.filter((s) => s.kind === 'text' && !s.contentFrom && !/\.(sub)?label$/.test(s.id)).map((s) => s.id);
+  const swatches = template.slots.filter((s) => s.kind === 'swatch' && !s.contentFrom).map((s) => s.id);
+  const counts = layout ? layoutControls(layout).counts : [];
+  const row = (s) => {
+    const r = s.box.w / s.box.h;
+    const shape = Math.abs(r - 1) < 0.03 ? 'square' : r > 1 ? `landscape ${r.toFixed(2)}:1` : `portrait 1:${(1 / r).toFixed(2)}`;
+    return `- ${s.id} · ${shape} · needs ${Math.ceil(s.box.w * EXPORT_SCALE)} × ${Math.ceil(s.box.h * EXPORT_SCALE)} px${s.required ? ' · required by the sheet' : ''}${texts.has(`${s.id}.label`) ? '' : ' · no caption'}${texts.has(`${s.id}.sublabel`) ? ' · has a second caption line' : ''}`;
+  };
+  return [
+    `Please write a Where Stars Hatch panel guide for plan ${plan.id} (${plan.title}, status ${plan.status}).`,
+    '',
+    'A panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in "open" instead of guessing.',
+    '',
+    'Reply with one JSON block and nothing else, in exactly this shape:',
+    '{',
+    `  "format": "${PANEL_GUIDE_FORMAT}", "version": ${PANEL_GUIDE_VERSION}, "plan": "${plan.id}", "family": "${family}",`,
+    '  "author": "who wrote it and when",',
+    `  "layout": { "counts": { ${counts.map((c) => `"${c.id}": ${c.default}`).join(', ')} } },`,
+    '  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",',
+    '  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],',
+    '  "text": { "<text field id>": "sheet text taken from the plan" },',
+    '  "swatches": "plan",',
+    '  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },',
+    '  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",',
+    '      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",',
+    '      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1 } },',
+    '  "open": [ "questions the plan leaves open; use { \\"text\\": \\"…\\", \\"blocking\\": true } if it stops generation" ]',
+    '}',
+    '',
+    'Rules:',
+    '- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.',
+    '- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).',
+    '- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.',
+    '- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.',
+    '- No text, labels or numbers in any picture; captions go in label and sublabel.',
+    '- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).',
+    '',
+    `Picture panels at the default layout (${template.id} r${template.revision}):`,
+    ...images.map(row),
+    '',
+    counts.length ? `Count controls: ${counts.map((c) => `${c.id} ${c.min}–${c.max} (default ${c.default})`).join('; ')}.` : 'This sheet has no count controls.',
+    `Text fields you may fill: ${fields.join(', ') || 'none'}.`,
+    `Swatches: ${swatches.join(', ') || 'none'} ("plan" uses the plan's palette).`,
+    '',
+    planText ? `The plan (${plan.markdown}):\n\n${planText.trim()}` : `Read the plan at ${plan.markdown} in the sonomaserena/where-stars-hatch repository.`,
+  ].join('\n');
 }

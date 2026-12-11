@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { resolveTemplate } from '../src/catalog.js';
 import { newProject, validateProject, updateSlot } from '../src/model.js';
 import { panels, readinessReview } from '../src/production.js';
-import { parsePanelGuide, checkGuideShape, validatePanelGuide, applyPanelGuide, guideLayout, generationPlan, itemPrompt,
+import { parsePanelGuide, checkGuideShape, validatePanelGuide, applyPanelGuide, attachPanelGuide, guideRequest, guideLayout, generationPlan, itemPrompt,
   panelPrompt, promptManifest, guideStatus, plateCanvas, soloCanvas } from '../src/panel-guide.js';
 import { buildLibrary } from '../tools/build-library.mjs';
 
@@ -133,4 +133,25 @@ test('status moves from generation ready through artwork in progress to review r
   for (const x of panels(template, p).filter((x) => x.status === 'missing')) p = updateSlot(p, x.id, { source: 'art-1', crop: { x: 0, y: 0, w: 1, h: 1 } });
   assert.equal(guideStatus(template, p, { plan }).state, 'artwork-in-progress');
   assert.equal(guideStatus(template, p, { plan, sheetChecks: { overflow: [] } }).state, 'review-ready');
+});
+
+test('attaching a guide to an existing sheet keeps its artwork and refuses a different layout', async () => {
+  const { g, template, project } = await prepared();
+  let p = updateSlot(project, 'surface.repeat.flat', { source: 'art-1', crop: { x: 0, y: 0, w: 1, h: 1 } });
+  p = updateSlot(p, 'surface.footer.status', { text: 'edited', locked: true });
+  const bare = { ...p, production: { ...p.production, guide: undefined } };
+  const back = attachPanelGuide(bare, template, g, { at: '2026-12-11T00:00:00Z' });
+  assert.equal(back.slots['surface.repeat.flat'].source, 'art-1');
+  assert.equal(back.slots['surface.footer.status'].text, 'edited'); // locked text is left alone
+  assert.equal(back.production.guide.applied.source, 'pasted');
+  assert.throws(() => attachPanelGuide(bare, template, { ...g, layout: { counts: { states: 3 } } }), /states to 3/);
+});
+
+test('the guide request gives a chat the panels, the rules and the plan', async () => {
+  const { template, layout } = await resolveTemplate(ref, load);
+  const text = guideRequest(template, layout, plan, { family: 'surface-study@1', planText: '# COL-008 plan text' });
+  assert.match(text, /^Please write a Where Stars Hatch panel guide for plan COL-008-overview-r01/);
+  assert.match(text, /- surface\.repeat\.flat · /);
+  assert.match(text, /"format": "wsh-studio-panel-guide"/);
+  assert.match(text, /# COL-008 plan text$/);
 });
