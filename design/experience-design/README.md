@@ -76,4 +76,6 @@ A guide can also be pasted on a device as a draft, which is immediate. The repos
 - **Chromium text-overflow check** across all 24 families at default and maximum counts: clean.
 - **One Chromium smoke pass** on the local Studio. Each BRD plan prepared its sheet on the new family. A pasted lettered guide went through the real plan route; its prompt quoted the exact title, and an unlettered panel kept the no-text rule. Invented wording was refused. No page errors.
 
-These are emulated results. The hosted deployment is recorded in the Studio README. Founder device acceptance has not yet been sought.
+These are emulated results. The hosted deployment is recorded in the Studio README.
+
+**Founder acceptance — December 11, 2026 (06:27–06:30 PST conversation).** The founder explicitly accepted the deployed Experience Design workspace in ChatGPT: “I accept!” The D-048 workspace implementation is accepted for its delivered scope: five reusable sheet families, BRD routing, lettering exception and guide contracts. Record this as founder acceptance; do not request duplicate approval or reclassify the workspace as pending. No additional device-specific test result is asserted by this statement. The six-guide authoring/integration checkpoint, actual artwork/reference dependencies and separate generation authorization remain distinct; this acceptance does not waive them.
