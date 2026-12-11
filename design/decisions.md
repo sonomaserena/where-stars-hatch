@@ -260,3 +260,14 @@ Runtime textures follow D-039's game-wide pass. No artwork, model change or spen
 - **Formats unchanged.** Project files, backups and repository projects are as before. A project leaves and returns key for key. The device keeps its sync bookkeeping in a new IndexedDB store, which never travels.
 - **Deploy-gated.** The code waits on branch `claude/m6-stage-1-agent-production-cn9ph8`, because a push of `concept-art/` to main deploys. Switching it on needs the founder's authorization for the deploy, which creates the new storage. Agent delivery needs a separate authorization: a service token, an Access policy and the client-id list.
 - **Not included.** Stage 3 (chat connectors and easier transfer of externally generated artwork) and Stage 4 (multi-sheet jobs) are not started. There are no thumbnails in the shared list, and shared projects download in full when opened.
+
+## D-044 · Concept Art Studio M6: the guide-first Studio Bridge
+
+**December 11, 2026. Founder approval of the [technical review](../research/studio-bridge-v1.1-review.md) and the [implementation plan v1.2](../research/studio-bridge-v1.2-plan.docx), with delegated implementation.** The Universal Studio Bridge v1.1 product vision stays authoritative; this replaces its build order.
+
+- **Panel guides.** Each approved plan can carry a sidecar `CODE-purpose-rNN.guide.json` that organizes the approved plan per panel: caption, plan-required status, purpose, source passage, mode (generated, plate, drawn, hidden), subject wording, matches, references and order. A derived guide that only organizes approved content needs no new approval; new plans include their guide so both are reviewed together.
+- **The Studio compiles.** Geometry, generator canvas, palette and canonical context come from the Studio, never the guide. A plate is used only when every panel in it keeps its full resolution; shortfalls are reported per panel. The review's 13-generation estimate for COL-008 assumed Sunburst's 16:9 canvas; with ChatGPT's square, 3:2 and 2:3 it is about 15.
+- **Two ways in, one format.** GitHub (canonical, reaches devices after the automatic Studio rebuild) and paste (any AI, immediate, a device draft), through one checker.
+- **Return.** Add artwork here per panel, and Import in order for a batch with a confirmation screen.
+- **Deferred, not dropped.** Direct MCP or API connections, artwork handed to an ordinary chat, AI-assisted placement and multi-sheet requests remain long-term goals; the guide format and compiler are built as the shared operations they will call. Reviewed after the founder's device pilot, including a third asset whose guide a fresh ChatGPT conversation writes.
+- **Boundaries.** Studio changes stay on branch `claude/clever-lovelace-hctsq0` until the founder authorizes deployment. No generation, spending, credential, MCP or game work.
