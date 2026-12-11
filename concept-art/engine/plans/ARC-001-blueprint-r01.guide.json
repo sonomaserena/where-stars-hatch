@@ -1,0 +1,360 @@
+{
+ "format": "wsh-studio-panel-guide",
+ "version": 1,
+ "plan": "ARC-001-blueprint-r01",
+ "planSha256": "c72bfa66d08a0446bdab2d8f04ce6f260971568b1f33d60a992a2be24689cd7b",
+ "family": "architecture-documentation@1",
+ "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+ "layout": {
+  "counts": {
+   "materials": 6,
+   "joins": 3,
+   "modules": 4
+  },
+  "hiddenSections": [
+   "settings"
+  ],
+  "hiddenPages": [
+   "states"
+  ]
+ },
+ "consistency": "One empty round cottage in every picture: broad round cream walls on a low fieldstone plinth with two steps and a small porch, a tall rose shingle roof with a bell-curved flare and small finial, a fieldstone chimney right of the apex, an arched lavender plank door in a stone arch with a star emblem, a round four-pane window right of the door and a small arched shuttered window left. Inside: honey wood floor, curved cream walls, exposed beams, a partial loft over the back-right with a wooden rail, a compact stair along the right wall, a hearth recess at the back. Same proportions, openings and materials everywhere; matte handcrafted surfaces; plain parchment ground; no furniture.",
+ "references": [
+  {
+   "id": "cf03",
+   "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+   "role": "the cottage's silhouette, roof, door, windows and chimney (warm twilight light, not base colour)",
+   "required": false
+  },
+  {
+   "id": "lm04",
+   "path": "concept-art/places/LM-04-building-kit.png",
+   "role": "building-kit construction, materials and neutral swatches",
+   "required": false
+  }
+ ],
+ "text": {
+  "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
+  "elevations.header.kicker": "BLUEPRINT · R01 · EMPTY SHELL",
+  "elevations.footer.status": "ARC-001 · r01 · Awaiting approval · All dimensions provisional until blockout.",
+  "elevations.sidebar.identity-text": "A round, welcoming home for the connection and its companion: one open ground floor and a partial open sleeping loft.",
+  "elevations.sidebar.basis-text": "Cottage specification (D-027), CF-03 silhouette, LM-04 construction. Empty: no furniture in the primary drawings.",
+  "elevations.sidebar.scale-text": "Metres, against the game's 1.7 m doll. Provisional starting values: wall Ø 5.6 m, eave 3.4 m, loft deck +2.5 m, apex ≈ +7.0 m, door 1.0 × 2.2 m.",
+  "elevations.sidebar.sources-text": "ARC-001-blueprint r01 · source 5e9fe3d · CF-03 and LM-04 inspected · plan awaiting approval.",
+  "elevations.elevations.note": "Provisional · common datum at finished floor",
+  "construction.modules.note": "Wall bay · door · roof segment · chimney",
+  "construction.furniture.title": "BLOCKOUT OVERLAY — ENVELOPES ONLY"
+ },
+ "swatches": {
+  "elevations.materials.swatch-1": {
+   "name": "Cream wall",
+   "hex": "#F9D9B3",
+   "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+  },
+  "elevations.materials.swatch-2": {
+   "name": "Rose shingle",
+   "hex": "#C96872",
+   "valueSource": "plan ARC-001-blueprint r01 · starter palette rose, proposed"
+  },
+  "elevations.materials.swatch-3": {
+   "name": "Fieldstone",
+   "hex": "#A07D77",
+   "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+  },
+  "elevations.materials.swatch-4": {
+   "name": "Honey wood",
+   "hex": "#ECA140",
+   "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+  },
+  "elevations.materials.swatch-5": {
+   "name": "Door lavender",
+   "hex": "#A99BC9",
+   "valueSource": "plan ARC-001-blueprint r01 · starter palette lavender, proposed"
+  },
+  "elevations.materials.swatch-6": {
+   "name": "Muted brass",
+   "hex": "#C98D36",
+   "valueSource": "plan ARC-001-blueprint r01 · LM-04 swatch sample, proposed"
+  }
+ },
+ "groups": {},
+ "panels": {
+  "elevations.elevations.front": {
+   "label": "FRONT",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Front elevation on the door axis.",
+   "from": "Plan §3, page 1: FRONT ELEVATION; §4",
+   "subject": "Orthographic vector line drawing: plinth, two steps, porch footprint, door arch, round window right, arched window left, eave, roof bell-curve, finial, chimney beyond, datum at finished floor.",
+   "sublabel": "Provisional"
+  },
+  "elevations.elevations.side": {
+   "label": "SIDE",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Right side elevation.",
+   "from": "Plan §3, page 1: SIDE ELEVATION",
+   "subject": "Orthographic vector line drawing from the right: washroom window, roof profile, chimney.",
+   "sublabel": "Right · stair side"
+  },
+  "elevations.elevations.rear": {
+   "label": "REAR",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Rear elevation.",
+   "from": "Plan §3, page 1: REAR ELEVATION",
+   "subject": "Orthographic vector line drawing from the back: kitchen window, chimney base, loft dormer in the roof.",
+   "sublabel": "Provisional"
+  },
+  "elevations.elevations.three-quarter": {
+   "label": "THREE-QUARTER",
+   "required": true,
+   "mode": "generate",
+   "purpose": "Set the cottage's look for every other picture.",
+   "from": "Plan §3, page 1: THREE-QUARTER; Image-generation brief (1)",
+   "subject": "The empty cottage exterior from front-right at standing eye height: broad round cream walls, low fieldstone plinth, two steps, small porch, tall rose shingle roof with bell flare and finial, fieldstone chimney right of the apex, arched lavender door with star emblem, round window right, arched shuttered window left. No props, plants, lanterns or people.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "sublabel": "Empty exterior",
+   "order": 1
+  },
+  "elevations.plan.floor-plan": {
+   "label": "PLANS",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Ground, loft and roof plans on common axes.",
+   "from": "Plan §3, page 1: FLOOR PLAN",
+   "subject": "Three vector plans side by side, door axis vertical: wall ring and openings, stair, dashed loft edge, hearth and flue position; loft deck with rail; roof with chimney and dormer.",
+   "sublabel": "Ground · loft · roof"
+  },
+  "elevations.section.section": {
+   "label": "SECTIONS",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Heights, decks and headroom.",
+   "from": "Plan §3, page 1: SECTION; §4",
+   "subject": "Longitudinal section on the door–hearth axis beside a transverse section through stair and loft: floor datum, loft deck, rail, eave and roof heights, headroom lines, all provisional."
+  },
+  "elevations.section.cutaway": {
+   "label": "CUTAWAY",
+   "required": true,
+   "mode": "generate",
+   "purpose": "Show the empty interior volume the plans describe.",
+   "from": "Plan §3, page 1: CUTAWAY; Image-generation brief (2)",
+   "subject": "The same cottage from front-left with the front quarter of wall and roof cut away: honey wood floor, curved cream walls, exposed beams, partial loft over the back-right with a wooden rail, compact stair rising along the right wall, hearth recess at the back. No furniture, rugs or objects.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "elevations.scale.with-resident": {
+   "label": "WITH RESIDENT",
+   "required": true,
+   "mode": "generate",
+   "purpose": "Read human scale against the building.",
+   "from": "Plan §3, page 1: WITH RESIDENT; Image-generation brief (3)",
+   "subject": "The three-quarter view with one small felt player doll standing on the porch beside the open door.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "elevations.scale.comparison": {
+   "label": "COMPARISON",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Check headroom and the largest occupants.",
+   "from": "Plan §3, page 1: COMPARISON",
+   "subject": "Section outline with two 1.7 m doll silhouettes side by side, the largest companion envelope with wings open (labelled placeholder), and door, ground-floor and loft headroom lines."
+  },
+  "construction.exploded.exploded": {
+   "label": "EXPLODED",
+   "required": true,
+   "mode": "generate",
+   "purpose": "Show the construction separations Asset Foundry inherits.",
+   "from": "Plan §3, page 2: EXPLODED; Image-generation brief (4)",
+   "subject": "The cottage's parts floated apart vertically in three-quarter view: plinth and steps, floor disc, wall ring with openings, loft deck and stair, roof frame, shingle shell, chimney, door leaf and shutters.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "sublabel": "Separable parts",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.joins.join-1": {
+   "label": "WALL / PLINTH",
+   "required": true,
+   "mode": "generate",
+   "purpose": "How the wall ring sits on the stone plinth.",
+   "from": "Plan §3, page 2: JOINS (1); Image-generation brief (5)",
+   "subject": "Close-up of the cream wall seated on the fieldstone plinth, with the floor edge visible.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.joins.join-2": {
+   "label": "EAVE",
+   "required": true,
+   "mode": "generate",
+   "purpose": "How the roof meets the wall.",
+   "from": "Plan §3, page 2: JOINS (2); Image-generation brief (6)",
+   "subject": "Close-up of the eave: wall top, roof plate and the first overlapping rose shingle courses, the gap between wall and shingle shell visible.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.joins.join-3": {
+   "label": "LOFT BEARING",
+   "required": true,
+   "mode": "generate",
+   "purpose": "How the loft deck bears on wall and beam.",
+   "from": "Plan §3, page 2: JOINS (3); Image-generation brief (7)",
+   "subject": "Close-up of the loft deck resting on the wall and a beam, with a rail post.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.section.cutaway"
+   ]
+  },
+  "construction.modules.module-1": {
+   "label": "WALL BAY",
+   "required": true,
+   "mode": "generate",
+   "purpose": "The repeatable wall bay.",
+   "from": "Plan §3, page 2: MODULES (1); Image-generation brief (8)",
+   "subject": "A wall bay with the round four-pane window, glazing set back in the wall thickness.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.modules.module-2": {
+   "label": "DOOR",
+   "required": true,
+   "mode": "generate",
+   "purpose": "The door module.",
+   "from": "Plan §3, page 2: MODULES (2); Image-generation brief (9)",
+   "subject": "The arched lavender plank door in its stone arch surround with the star emblem position and the two steps.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.modules.module-3": {
+   "label": "ROOF SEGMENT",
+   "required": true,
+   "mode": "generate",
+   "purpose": "Shingle coursing over the curve.",
+   "from": "Plan §3, page 2: MODULES (3); Image-generation brief (10)",
+   "subject": "A segment of the rose roof showing overlapping shingle courses following the bell curve.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.modules.module-4": {
+   "label": "CHIMNEY",
+   "required": true,
+   "mode": "generate",
+   "purpose": "The chimney stack.",
+   "from": "Plan §3, page 2: MODULES (4); Image-generation brief (11)",
+   "subject": "The fieldstone chimney stack with its cap and flashing where it leaves the roof.",
+   "references": [
+    "cf03",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, furniture, plants, props and people unless named.",
+   "match": [
+    "elevations.elevations.three-quarter"
+   ]
+  },
+  "construction.openings.door-swing": {
+   "label": "DOOR SWING",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "The door's inward swing and clear zone.",
+   "from": "Plan §3, page 2: DOOR SWING",
+   "subject": "Plan detail: door opening inward with its 90° arc, clear opening width and the clear zone kept free inside."
+  },
+  "construction.openings.openings": {
+   "label": "OPENINGS",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "The opening schedule.",
+   "from": "Plan §3, page 2: OPENINGS",
+   "subject": "Elevation schedule of door, round window, arched shuttered windows, kitchen window, circular stained-glass window, washroom window and loft dormer, with sill and head heights."
+  },
+  "construction.attachment.attachment": {
+   "label": "ATTACHMENT",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Attachment points and separations.",
+   "from": "Plan §3, page 2: ATTACHMENT; §7",
+   "subject": "Diagram of the roof and front-wall cutaway groups, chimney, porch hood, lantern brackets, Starpost mailbox post, window boxes, vine trellis and shutter hinges as separate attached parts."
+  },
+  "construction.attachment.moving": {
+   "label": "MOVING PARTS",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "Every moving part and its motion.",
+   "from": "Plan §3, page 2: MOVING; §7",
+   "subject": "Diagram of the door leaf (hinge, 90°), shutters (hinge, 160°), curtains, chimney smoke emitter and the camera cutaway groups that hide roof and front wall."
+  },
+  "construction.furniture.placement": {
+   "label": "ZONES AND ROUTES",
+   "required": true,
+   "mode": "supplied",
+   "purpose": "The bounding-volume overlay the specification requires.",
+   "from": "Plan §3, page 2: FURNITURE PLACEMENT; cottage spec §9 step 1",
+   "subject": "Ground and loft plans with the six zones as tinted areas, simple furniture envelope boxes, two avatar circles, the largest companion envelope, the stair and the main routes from the door to every zone.",
+   "sublabel": "Envelopes only · not furniture design"
+  }
+ },
+ "open": [
+  "All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.",
+  "Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.",
+  "CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.",
+  "No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.",
+  "Flue clearance to the loft beds is unresolved.",
+  "Current game screenshots were not available to inspect."
+ ]
+}

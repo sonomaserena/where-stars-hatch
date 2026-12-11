@@ -1,0 +1,59 @@
+{
+  "code": "COL-011",
+  "revision": 1,
+  "category": "terrain",
+  "title": "Path kit — collection overview",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/studio/templates/surface-study.layout.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+  ],
+  "identity": "Walkable ground of a handmade miniature garden, four members always in this order and scale: TER-001 Dirt path (packed warm earth, tamped, faint worn centre, fine pebbles; established by LM-03), TER-002 Stone path (fitted irregular fieldstone flagstones with moss joints; proposed), TER-003 Stepping stones (separate round-to-oval slightly domed stones set in grass; established by LM-03, CF-01, CF-03), TER-004 Sand (fine warm pale sand, gentle ripples, a few pebbles; proposed). Pond bank and snow edge are COL-012.",
+  "materials": "Matte, nonmetallic, nonemissive. Packed earth #DA9D7D (LM-03 sample), rosy stone #D29E88 (CF-01 sample), fieldstone shade #A07D77 (LM-04 sample), moss #8E8848 (LM-03 palette), pale sand #F6DABE (proposed, no sand reference). Stone shared with the cottage plinth. Sampled values carry warm sheet light; confirm against neutral light.",
+  "scale": "Relative tile width W (0 to 1). Player doll H = 1.00, hatchling 0.60 H (LM-03). Proposed: dirt and stone paths about 1.2 H wide; stepping stones 0.35–0.5 H across at an easy doll stride; pebbles and joints stay texture at Wander distance. No millimetres claimed.",
+  "states": "DRY in daylight; WET just after rain (darker, small puddles in dirt hollows, sand darker and firmer, soft highlights, lower roughness); FROSTED (thin frost and dusting in hollows and joints, lavender shadows, every member identifiable). Full snow cover belongs to COL-012.",
+  "clearances": "Physical walkable surfaces: stepping stones are separate meshes with real grass between them; flagstone joints shallow modelled or normal-mapped; edges flush with the ground, no lip to catch feet; stepping-stone rims rise only slightly. Articulation not applicable: static, no moving parts or attachment points. Wet and frost change values and overlays only; never block routes.",
+  "variation": "Stone shapes and sizes, pebble density, ripple pattern, joint width and hues within the swatches may be refined, keeping four distinct members, constant order and scale, and separate stepping stones. A new member, changed state list or different transition needs a new revision.",
+  "sourceStatus": "LM-03, CF-01, CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d as style and construction evidence; no member has a registered identity image. Plan awaiting founder approval; no artwork generated."
+}

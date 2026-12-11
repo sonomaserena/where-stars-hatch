@@ -1,0 +1,55 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — blueprint",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+  ],
+  "identity": "Round Celestial Folkcraft cottage broadened into a habitable home: one open ground floor and a partial open sleeping loft of about one-third of the footprint. Preserve the round plan, rose bell-curved shingle roof, paired-star door emblem position, curved doorway, stone plinth and steps, little porch, chimney and CF-03's landmark silhouette. Empty blueprint: no furniture in the primary drawings; a separate labelled bounding-volume overlay shows zones, furniture envelopes, two avatars, the largest companion and routes.",
+  "materials": "Cream plaster-look felt walls (#F9D9B3, LM-04 sample), rose shingles (#C96872), mottled fieldstone plinth and chimney (#A07D77, LM-04 sample), honey wood floors, beams and frames (#ECA140, LM-04 sample), lavender painted door (#A99BC9), muted brass (#C98D36, LM-04 sample). Matte throughout; soft sheen on brass only. Sampled values carry LM-04's warm cast and are concept values.",
+  "scale": "Metre scale with the current game's 1.7 m doll. Provisional blockout starting values: wall outer diameter 5.6 m, wall 0.25 m, plinth 0.4 m with two 0.2 m steps, ground clear height under loft 2.3 m, eave 3.4 m, loft deck +2.5 m over the back-right with a 1.0 m rail, apex about +7.0 m, door 1.0 × 2.2 m, stair of 13 risers along the right wall. Every figure is marked provisional until the 3D blockout measures it.",
+  "states": "One neutral daylight state. Openings closed in elevations, open in the door-swing and moving-parts drawings. Seasons, weather, cozy and festive layers and day phases are left to ARC-001-exterior and ARC-001-atmosphere.",
+  "clearances": "Physical asset under the Negative Space and Articulation Protocol: real door and window openings, stair well, open loft edge, rail gaps, flue passing the loft, eave gap. Door leaf and shutters hinged; curtains separate cloth; smoke an emitter; roof and front wall arc separate groups for the camera cutaway. Attachment points separate parts: lantern brackets, window boxes, trellis, porch hood, Starpost post, chimney cap. Verify door swing, stair headroom, two avatars passing, largest companion with wings open and camera occlusion in the blockout.",
+  "variation": "Roof curve, finial, shingle size, stone pattern, opening proportions and beam spacing may be refined within approval; provisional numbers change when the blockout measures them. Moving a zone, adding or removing an opening, or changing the loft's share or position needs a new revision.",
+  "sourceStatus": "CF-03 and LM-04 inspected firsthand by Claude Code at 5e9fe3d; current game screenshots not available. Cottage specification is approved direction (D-027), not measured geometry. Plan awaiting founder approval; no artwork generated."
+}

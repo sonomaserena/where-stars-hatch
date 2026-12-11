@@ -1,0 +1,55 @@
+{
+  "code": "CH-04",
+  "revision": 1,
+  "category": "expression",
+  "title": "Fox Hatchling — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc"
+    }
+  ],
+  "identity": "The Fox Hatchling of CH-04 and CH-08: compact plump felted-wool plush fox, head about half its body height, very full cheeks, tiny limbs; warm apricot coat, cream muzzle, chest and inner ears, white tail tip, dark brown paws; large glossy black round eyes with one highlight, tiny dark-brown nose, small stitched mouth, pink blush, centre forehead seam. No wings, ruff or tail glow. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty; the original eight follow CH-08's fox row; the five new ones are proposed.",
+  "materials": "Felted wool with visible stitched seams, matte, no fur shine; glossy black eyes only. Coat, markings, tail type and inner-ear ornament are chart-driven; this sheet shows CH-04's reference example and expressions never change them.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Hatchling head about 50% of body height (approved growth target); hatchling 0.60 player heights per LM-03, no doll shown.",
+  "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, curious head tilt, pounce, sweeping tail); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+  "clearances": "Character reference, not a physical asset; the Negative Space and Articulation Protocol applies to the eventual model. Shows ears moving independently, eyelids and mouth as main facial controls, tail as a separate expressive part, blush changing intensity only; the chart-set inner-ear ornament stays visible when ears move.",
+  "variation": "Lid and mouth curves, smile size, ear turn and blush strength may be refined, keeping states distinct and CH-08's face language. Changing the state list, framing, or the hatchling's anatomy or colours needs a new revision.",
+  "sourceStatus": "CH-04 and CH-08 inspected firsthand by Claude Code at 5e9fe3d; CH-04 identity status legacy and its wingless turnaround unlabelled (treated as the Hatchling by inference). No fox hatchling model exists. Plan awaiting founder approval; no artwork generated."
+}

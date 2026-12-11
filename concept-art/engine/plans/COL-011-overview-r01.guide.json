@@ -1,0 +1,341 @@
+{
+ "format": "wsh-studio-panel-guide",
+ "version": 1,
+ "plan": "COL-011-overview-r01",
+ "planSha256": "3d6d81fbff013351fa49f260e413d76246844253db0e0b401200a6b2eccc3cc9",
+ "family": "surface-study@1",
+ "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
+ "layout": {
+  "counts": {
+   "states": 3,
+   "materials": 5,
+   "transitions": 4
+  },
+  "hiddenSections": [],
+  "hiddenPages": []
+ },
+ "consistency": "Four ground surfaces, always a 2 × 2 grid in this order and at the same scale and orientation: top-left TER-001 dirt path (packed warm earth #DA9D7D, tamped, faint worn centre, fine pebbles); top-right TER-002 stone path (fitted irregular flagstones of mottled rose-grey fieldstone #D29E88 shaded #A07D77, narrow moss joints #8E8848); bottom-left TER-003 stepping stones (separate round-to-oval slightly domed stones in the same fieldstone, set in short grass with tufts, grass visible between them); bottom-right TER-004 sand (fine warm pale sand #F6DABE, gentle ripples, a few tiny pebbles). Matte, soft, handmade miniature-diorama surfaces; no gloss, sparkle or gritty macro; plain parchment ground.",
+ "references": [
+  {
+   "id": "lm03",
+   "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+   "role": "stepping stones, earth path edge, moss stone and seasonal path treatment",
+   "required": false
+  },
+  {
+   "id": "cf01",
+   "path": "concept-art/scenes/CF-01-orchard-approach.png",
+   "role": "stepping stones in grass over the planet's curve, in daylight",
+   "required": false
+  },
+  {
+   "id": "lm04",
+   "path": "concept-art/places/LM-04-building-kit.png",
+   "role": "neutral-lit fieldstone shared with the cottage plinth",
+   "required": false
+  }
+ ],
+ "text": {
+  "surface.header.title": "COL-011 — Path kit",
+  "surface.header.kicker": "CELESTIAL FOLKCRAFT · SURFACES",
+  "surface.footer.status": "COL-011 · r01 · Awaiting approval · Concept target, not gameplay.",
+  "surface.sidebar.surface-text": "Four walkable ground surfaces of a handmade miniature garden.",
+  "surface.sidebar.use-text": "Garden routes and ground patches on the 7 m globe. Pond banks and snow edges are COL-012.",
+  "surface.sidebar.scale-text": "Common tile width W. Proposed: paths ≈ 1.2 player heights wide, stepping stones 0.35–0.5 H across.",
+  "surface.sidebar.sources-text": "COL-011 r01 · source 5e9fe3d · LM-03, CF-01, CF-03, LM-04 inspected · plan awaiting approval.\n\nGrid order · read across\nTER-001  Dirt path\nTER-002  Stone path\nTER-003  Stepping stones\nTER-004  Sand",
+  "surface.states.note": "Dry · wet · frosted",
+  "surface.maps.note": "Illustrative · four members per map",
+  "transitions.production-notes.text": "Real geometry for stepping stones, flagstone edges and path borders; maps for pebbles, grain and fine relief. Shared mottled stone with the cottage plinth. Wet lowers roughness; frost is an overlay. No emissive ground. Relative scale only; verify tiling, mips and phone rendering later."
+ },
+ "swatches": {
+  "surface.materials.swatch-1": {
+   "name": "Packed earth",
+   "hex": "#DA9D7D",
+   "valueSource": "plan COL-011 r01 · LM-03 sample, proposed"
+  },
+  "surface.materials.swatch-2": {
+   "name": "Rosy stone",
+   "hex": "#D29E88",
+   "valueSource": "plan COL-011 r01 · CF-01 sample, proposed"
+  },
+  "surface.materials.swatch-3": {
+   "name": "Fieldstone shade",
+   "hex": "#A07D77",
+   "valueSource": "plan COL-011 r01 · LM-04 sample, proposed"
+  },
+  "surface.materials.swatch-4": {
+   "name": "Moss",
+   "hex": "#8E8848",
+   "valueSource": "plan COL-011 r01 · LM-03 palette sample, proposed"
+  },
+  "surface.materials.swatch-5": {
+   "name": "Pale sand",
+   "hex": "#F6DABE",
+   "valueSource": "plan COL-011 r01 · proposed, no sand reference"
+  }
+ },
+ "groups": {
+  "light": {
+   "purpose": "Compare relief and true hue: identical grid, camera and sizes; only the light changes.",
+   "panels": [
+    "surface.light.raking",
+    "surface.light.neutral"
+   ]
+  },
+  "states": {
+   "subject": "The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand. Identical framing in all three cells; only the condition changes.",
+   "purpose": "Show dry, wet and frosted with every member still identifiable.",
+   "panels": [
+    "surface.states.state-1",
+    "surface.states.state-2",
+    "surface.states.state-3"
+   ]
+  },
+  "maps-a": {
+   "subject": "Illustrative map diagrams, not exported textures: the four members as a 2 × 2 grid in each cell.",
+   "panels": [
+    "surface.maps.base",
+    "surface.maps.normal"
+   ]
+  },
+  "maps-b": {
+   "subject": "Illustrative map diagrams, not exported textures: the same 2 × 2 grid as the BASE COLOUR and NORMAL picture.",
+   "panels": [
+    "surface.maps.orm",
+    "surface.maps.tint"
+   ]
+  }
+ },
+ "panels": {
+  "surface.repeat.flat": {
+   "label": "FLAT REPEAT",
+   "required": true,
+   "purpose": "Show each surface straight down as a seamless repeat; this picture sets the look every other panel matches.",
+   "from": "Plan §3, page 1: FLAT REPEAT",
+   "subject": "Four square tiles seen straight down (orthographic), each a seamless repeat: packed earth with pebbles; fitted flagstones with moss joints; several stepping stones in a grass tile with grass between them; rippled pale sand. The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand.",
+   "sublabel": "Four members · 2 × 2",
+   "order": 1,
+   "references": [
+    "lm03",
+    "cf01",
+    "lm04"
+   ],
+   "exclude": "Text, labels, numbers, characters, plants other than short grass and tufts."
+  },
+  "surface.repeat.curved": {
+   "label": "CURVED OR OBLIQUE",
+   "required": true,
+   "purpose": "Show how each surface lies over the planet's curve.",
+   "from": "Plan §3, page 1: CURVED OR OBLIQUE",
+   "subject": "The same four surfaces as patches laid over a gently curved ground, seen in three-quarter view. The four members as a 2 × 2 grid in order: dirt path, stone path, stepping stones, sand.",
+   "sublabel": "Over the planet's curve",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "references": [
+    "cf01"
+   ]
+  },
+  "surface.repeat.edge": {
+   "label": "EDGE OR CROSS-SECTION",
+   "required": true,
+   "purpose": "Expose how each surface is built into the ground.",
+   "from": "Plan §3, page 1: EDGE OR CROSS-SECTION",
+   "subject": "Four matched cutaway illustrations in grid order: packed earth with pebbles over soil; a flagstone on a bedding layer with moss in a joint; a stepping stone bedded into soil with grass at its rim; sand over soil. Illustrative, no measurements.",
+   "sublabel": "Illustrative · no thickness claims",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.scale.ruler": {
+   "label": "RULER",
+   "required": true,
+   "purpose": "Common relative tile width W.",
+   "from": "Plan §3, page 1: RULER; §4",
+   "subject": "Ruler of the common tile width.",
+   "sublabel": "0 · 0.25 · 0.5 · 0.75 · 1 W",
+   "mode": "drawn",
+   "drawn": {
+    "kind": "ruler",
+    "marks": [
+     "0",
+     "0.25",
+     "0.5",
+     "0.75",
+     "1"
+    ],
+    "unit": "W"
+   }
+  },
+  "surface.light.raking": {
+   "label": "RAKING LIGHT",
+   "required": true,
+   "purpose": "Show pebble, joint, rim and ripple relief.",
+   "from": "Plan §3, page 1: RAKING LIGHT",
+   "subject": "The flat 2 × 2 grid lit from the upper left at a low angle so relief casts soft, short shadows.",
+   "mode": "plate",
+   "group": "light",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.light.neutral": {
+   "label": "NEUTRAL LIGHT",
+   "required": true,
+   "purpose": "Check true hue with no light baked in.",
+   "from": "Plan §3, page 1: NEUTRAL LIGHT",
+   "subject": "The same flat grid, same camera and sizes, under soft even frontal light with no cast shadows.",
+   "mode": "plate",
+   "group": "light"
+  },
+  "surface.states.state-1": {
+   "label": "DRY",
+   "required": true,
+   "purpose": "The ordinary daylight condition.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Dry, in warm daylight.",
+   "mode": "plate",
+   "group": "states",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.states.state-2": {
+   "label": "WET",
+   "required": true,
+   "purpose": "Just after rain, still matte and identifiable.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "Just after rain: darker earth and stone, small puddles in the dirt path's hollows, sand darker and firmer, soft highlights rather than gloss.",
+   "mode": "plate",
+   "group": "states"
+  },
+  "surface.states.state-3": {
+   "label": "FROSTED",
+   "required": true,
+   "purpose": "Winter frost without full snow cover.",
+   "from": "Plan §3, page 1: STATES",
+   "subject": "A thin frost and light dusting settled in hollows and joints, lavender shadows, every surface still clearly identifiable.",
+   "mode": "plate",
+   "group": "states"
+  },
+  "surface.maps.base": {
+   "label": "BASE COLOUR",
+   "required": true,
+   "purpose": "Unlit colour of each surface.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "Flat, unlit base colours of the four members, no shading.",
+   "mode": "plate",
+   "group": "maps-a",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "surface.maps.normal": {
+   "label": "NORMAL",
+   "required": true,
+   "purpose": "Directional relief.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The four members as tangent-space normal-map style diagrams in soft blue-violet tones.",
+   "mode": "plate",
+   "group": "maps-a"
+  },
+  "surface.maps.orm": {
+   "label": "ORM",
+   "required": true,
+   "purpose": "High roughness, no metal; wetness lowers roughness.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The four members as greyscale occlusion-roughness diagrams: high roughness throughout, no metallic areas.",
+   "mode": "plate",
+   "group": "maps-b",
+   "match": [
+    "surface.maps.base"
+   ]
+  },
+  "surface.maps.emissive": {
+   "label": "EMISSIVE",
+   "required": true,
+   "purpose": "Ground does not glow.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN (EMISSIVE none)",
+   "subject": "None.",
+   "mode": "drawn",
+   "drawn": {
+    "kind": "none",
+    "text": "None · no ground glows"
+   }
+  },
+  "surface.maps.tint": {
+   "label": "TINT MASK",
+   "required": true,
+   "purpose": "Separate moss, pebble and wet/frost overlay channels.",
+   "from": "Plan §3, page 1: MAP BREAKDOWN",
+   "subject": "The four members as flat tint-mask diagrams in a few clear greys: moss in joints, embedded pebbles and a shared wet/frost overlay in separate tones.",
+   "mode": "plate",
+   "group": "maps-b"
+  },
+  "transitions.transitions.transition-1": {
+   "label": "DIRT / GRASS",
+   "required": true,
+   "purpose": "The dirt path's edge into grass.",
+   "from": "Plan §3, page 2: TRANSITIONS (1)",
+   "subject": "A tall detail study of the packed-earth path's edge giving way to grass tufts and small white flowers, as in LM-03.",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "references": [
+    "lm03"
+   ]
+  },
+  "transitions.transitions.transition-2": {
+   "label": "STONE / DIRT",
+   "required": true,
+   "purpose": "Where paving ends in earth.",
+   "from": "Plan §3, page 2: TRANSITIONS (2)",
+   "subject": "A tall detail study of the fieldstone flagstone path ending in a ragged edge into packed earth.",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "transitions.transitions.transition-3": {
+   "label": "STONES IN GRASS",
+   "required": true,
+   "purpose": "Stepping stones as separate pieces with real grass between.",
+   "from": "Plan §3, page 2: TRANSITIONS (3)",
+   "subject": "A tall detail study of three or four stepping stones set into short grass, tufts at their rims and grass clearly growing between them.",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "references": [
+    "lm03",
+    "cf01"
+   ]
+  },
+  "transitions.transitions.transition-4": {
+   "label": "SAND / DIRT",
+   "required": true,
+   "purpose": "A soft, slightly mixed boundary.",
+   "from": "Plan §3, page 2: TRANSITIONS (4)",
+   "subject": "A tall detail study of pale rippled sand meeting the packed-earth path, the boundary soft and slightly mixed.",
+   "match": [
+    "surface.repeat.flat"
+   ]
+  },
+  "transitions.phone.phone": {
+   "label": "PHONE READ",
+   "required": true,
+   "purpose": "Prove the routes read at Wander phone distance and as ribbons at Little Universe distance.",
+   "from": "Plan §3, page 2: PHONE READ",
+   "subject": "A short stretch of garden on a small planet's curve seen from a phone's play distance: a dirt path, a branch of stepping stones, a short section of stone path and a sand patch, with one small felt player doll and one small felt fox hatchling for scale. A small value-only inset shows the routes as lighter ribbons once texture disappears.",
+   "match": [
+    "surface.repeat.flat"
+   ],
+   "references": [
+    "cf01"
+   ]
+  }
+ },
+ "open": [
+  "TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.",
+  "Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.",
+  "Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only."
+ ]
+}
