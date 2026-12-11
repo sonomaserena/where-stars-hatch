@@ -2,7 +2,7 @@
 // The hosted site mirrors repository paths so the app resolves artwork exactly as it does locally:
 //   /concept-art/studio/...   the Studio app and its built-in Help and guide PDFs (no tests, tools or server)
 //   /concept-art/<artwork>    only the registered artwork the library index lists, checksum-verified
-//   /concept-art/engine/plans the plan text and brief JSON the Plans view links to
+//   /concept-art/engine/plans the plan text, brief JSON and panel guide the Plans view links to
 // Nothing else from the repository is published. Usage: node tools/build-site.mjs
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, copyFileSync } from 'node:fs';
@@ -26,7 +26,7 @@ for (const item of APP_ITEMS) cpSync(join(STUDIO, item), join(OUT, 'concept-art/
 const lib = JSON.parse(readFileSync(join(STUDIO, 'library/index.json'), 'utf8'));
 const files = new Map();
 for (const a of lib.artwork) files.set(a.path, a.sha256);
-for (const p of lib.plans) { files.set(p.markdown, null); files.set(p.json, null); }
+for (const p of lib.plans) { files.set(p.markdown, null); files.set(p.json, null); if (p.guide) files.set(p.guide.path, null); }
 files.set('concept-art/engine/generation-context.json', null); // the canonical generation context (M5)
 for (const f of readdirSync(join(STUDIO, 'projects'))) {
   const proj = JSON.parse(readFileSync(join(STUDIO, 'projects', f), 'utf8'));

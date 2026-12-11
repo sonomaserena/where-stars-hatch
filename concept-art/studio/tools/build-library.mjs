@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { compile } from '../../engine/brief.mjs';
 import { buildProduction } from './build-production.mjs';
+import { checkGuideShape, PANEL_GUIDE_FORMAT } from '../src/panel-guide.js';
 
 const studio = new URL('../', import.meta.url);
 const art = new URL('../../', import.meta.url); // concept-art/
@@ -86,12 +87,25 @@ function enrichArtwork(artwork, projectFiles, register) {
   }
 }
 
+// A plan's panel guide (CODE-purpose-rNN.guide.json), if it has one: its path, checksum, contents and shape
+// problems. The Studio checks it fully against the compiled sheet when it prepares one (src/panel-guide.js).
+function planGuide(planDir, f) {
+  const name = f.replace(/\.json$/, '.guide.json');
+  const url = new URL(name, planDir);
+  if (!existsSync(url)) return null;
+  const buf = read(url);
+  let guide = null, errors;
+  try { guide = JSON.parse(buf.toString('utf8')); errors = checkGuideShape(guide); } catch (e) { errors = [`Not readable JSON: ${e.message}`]; }
+  if (guide && guide.format !== PANEL_GUIDE_FORMAT) errors = [`${name} is not a ${PANEL_GUIDE_FORMAT} file.`];
+  return { path: `concept-art/engine/plans/${name}`, sha256: sha(buf), errors, guide: errors.length ? null : guide };
+}
+
 export function buildLibrary() {
   const rows = read(new URL('manifest.tsv', art)).toString('utf8').trim().split('\n').slice(1).map((l) => l.split('\t'));
   const coverage = JSON.parse(read(new URL('engine/coverage.json', art)));
   const plans = [];
   const planDir = new URL('engine/plans/', art);
-  for (const f of readdirSync(planDir).filter((f) => f.endsWith('.json')).sort()) {
+  for (const f of readdirSync(planDir).filter((f) => f.endsWith('.json') && !f.endsWith('.guide.json')).sort()) {
     const json = JSON.parse(read(new URL(f, planDir)));
     const mdName = f.replace(/\.json$/, '.md');
     const jsonBuf = read(new URL(f, planDir));
@@ -109,7 +123,7 @@ export function buildLibrary() {
       purpose, assignment: purpose ? `${json.code}-${purpose}` : null,
       sha256: { json: sha(jsonBuf), markdown: mdBuf ? sha(mdBuf) : null },
       spec: Object.fromEntries(['identity', 'materials', 'scale', 'states', 'clearances', 'variation', 'sourceStatus'].filter((k) => json[k]).map((k) => [k, json[k]])),
-      palette: planPalette(md, json) });
+      palette: planPalette(md, json), guide: planGuide(planDir, f) });
   }
   const artwork = rows.map(([path, driveName, bytes, sha256]) => {
     const buf = read(new URL(path, art));
