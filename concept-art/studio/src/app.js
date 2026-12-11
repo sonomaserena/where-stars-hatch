@@ -1,7 +1,7 @@
 // Concept Art Studio page: projects, sheet composer, asset library and plans.
 // Views share one state object; every project change goes through commit()/setProject() so the
 // sheet re-renders, checks rerun and the local draft is autosaved.
-import { renderSheet, placeImage } from './compose.js';
+import { renderSheet, placeImage, panelPlaceholder } from './compose.js';
 import { FONT_FILES, fontFaceCss } from './fonts.js';
 import { CATALOG, CATEGORY_LAYOUTS, PURPOSE_LAYOUTS, layoutEntries, layoutForAssignment, resolveTemplate } from './catalog.js';
 import { createAssetsView, categoryName } from './assets-view.js';
@@ -410,7 +410,7 @@ function renderEditor() {
       ${field('Zoom', 'ed-zoom', a.zoom ?? 1, 'number', `step="0.05" min="0.1" ${lock}`)}
       ${field('Offset x', 'ed-ox', a.offset?.x ?? 0, 'number', lock)}${field('Offset y', 'ed-oy', a.offset?.y ?? 0, 'number', lock)}
       ${field('Feather', 'ed-feather', a.feather ?? 0, 'number', `min="0" max="30" ${lock}`)}`;
-    } else html += `<p class="muted">${esc(slot.placeholder ?? '')}</p>`;
+    } else html += `<p class="muted">${esc(panelPlaceholder(slot, state.project))}</p>`;
   } else if (slot.kind === 'text') {
     html += `<textarea id="ed-text" ${lock}>${esc(a.text ?? slot.default ?? '')}</textarea><div class="muted">Style ${esc(slot.style)}; ${slot.wrap ? 'wraps automatically, line breaks start a new paragraph' : 'one line per line break'}.</div>`;
   } else {
@@ -1657,6 +1657,13 @@ async function newSheetForPlan(planId) {
   if (!p) throw Error(`Plan ${planId} is not in this Studio build`);
   const hold = state.library.production.links[p.assignment]?.hold;
   if (hold) throw Error(`${p.assignment} is on hold (${state.library.production.holds.find((h) => h.id === hold)?.title}). Release the hold first.`);
+  if (planId === 'COL-008-overview-r01') {
+    const prepared = await loadJson('projects/COL-008-overview-r01.json');
+    prepared.id = await freshDraftId(planId);
+    await openProject(prepared, { note: 'Opened the prepared COL-008 sheet' });
+    scheduleSave();
+    return;
+  }
   const a = state.library.register?.assignments.find((x) => x.id === p.assignment);
   const key = (a ? layoutForAssignment(a)?.key : null) ?? CATEGORY_LAYOUTS[p.category];
   if (!key) throw Error(`No Studio layout family serves category ${p.category} yet`);

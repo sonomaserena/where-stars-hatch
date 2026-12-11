@@ -130,12 +130,19 @@ function swatchMarkup(slot, a, template, sources, theme, gid) {
     `<text ${hexAttrs} text-anchor="middle" data-box="${b.x - 4} ${b.y + chip} ${chip + 8} ${b.h - chip}"><tspan x="${num(cx)}" y="${num(y + 1)}">${esc(hex)}</tspan></text>`;
 }
 
-export function renderSlot(slot, assignment, template, sources, theme) {
+export function panelPlaceholder(slot, project) {
+  const caption = project?.slots?.[slot.id + '.label']?.text;
+  if (caption === undefined) return slot.placeholder ?? 'Artwork';
+  const role = (slot.placeholder ?? 'Artwork').split(' · ')[0];
+  return [role, caption.replace(/\s+/g, ' ').trim()].filter(Boolean).join(' · ');
+}
+
+export function renderSlot(slot, assignment, template, sources, theme, project) {
   const gid = safeId(slot.id);
   const a = assignment ?? {};
   let inner = '';
   if (a.visible === false) inner = '';
-  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : placeholderMarkup(slot, template, theme);
+  else if (slot.kind === 'image') inner = a.crop ? imageMarkup(slot, a, template, sources, gid) : placeholderMarkup(slot, template, theme, project);
   else if (slot.kind === 'text') inner = textMarkup(slot, { text: slot.default ?? '', ...a }, theme);
   else if (slot.kind === 'swatch') inner = a.hex ? swatchMarkup(slot, a, template, sources, theme, gid) : emptySwatchMarkup(slot, a, theme);
   else throw Error('Unknown slot kind ' + slot.kind);
@@ -144,12 +151,12 @@ export function renderSlot(slot, assignment, template, sources, theme) {
 }
 
 // Empty image slot: a quiet dashed panel naming what belongs there, with its ground line if any.
-function placeholderMarkup(slot, template, theme) {
+function placeholderMarkup(slot, template, theme, project) {
   const b = slot.box;
   const c = (k) => themeColor(theme, k);
   const r = theme.radii?.panel ?? 6;
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-  const [role, ...rest] = String(slot.placeholder ?? 'Artwork').split(' · ');
+  const [role, ...rest] = panelPlaceholder(slot, project).split(' · ');
   const st = theme.styles.placeholder ?? theme.styles.annotation;
   const fam = theme.fonts[st.font];
   const baseline = slot.baseline ? template.baselines[slot.baseline] : undefined;
@@ -263,7 +270,7 @@ export function renderSheet(template, project, sources, options = {}) {
     out.push(`<g data-layer="${layer}">`);
     if (layer === 'background') out.push(`<rect width="${width}" height="${height}" fill="url(#parchment)"/>`);
     for (const d of template.decor.filter((d) => d.layer === layer && onPage(d))) out.push(decorMarkup(d, theme));
-    for (const slot of pageSlots.filter((s) => s.layer === layer)) out.push(renderSlot(slot, assignment(slot), template, sources, theme));
+    for (const slot of pageSlots.filter((s) => s.layer === layer)) out.push(renderSlot(slot, assignment(slot), template, sources, theme, project));
     out.push('</g>');
   }
   if (options.guides) out.push(guidesMarkup(template, pageSlots));
