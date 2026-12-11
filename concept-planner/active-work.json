@@ -1,0 +1,20 @@
+{
+ "format": "wsh-concept-planner-active-work",
+ "version": 1,
+ "note": "Pointers to concept-art work another writer holds. Each entry cites its authoritative source and the exact wording the planner checks for; the source, not this file, decides whether the work is still active. If the wording changes, the planner keeps the entry in force and reports that it needs verification. Remove an entry in the same commit that records its close. The planner never prepares, revises or imports plans or guides for these codes while an entry stands.",
+ "entries": [
+  {
+   "id": "brd-title-screen",
+   "title": "Where Wonder Sleeps title screen: BRD-001–003 artwork (04B) and the six BRD panel guides",
+   "codes": ["BRD-001", "BRD-002", "BRD-003"],
+   "writer": "Founder with ChatGPT for 04B generation; BRD guide authoring from the D-048 guide contracts",
+   "source": {
+    "path": "design/title-screen.md",
+    "heading": "## 10. Founder resume checkpoint — December 10, 2026",
+    "marker": "Current state: ACTIVE — 04B ready to begin."
+   },
+   "also": "research/master-prompt-coverage/phase-3/bot-023-t02.md records that BRD work is with another agent; concept-art/studio/README.md (Continuation record) assigns the six BRD guides to ChatGPT from the contracts.",
+   "blocks": "New plans, revisions, guides and imports for these codes."
+  }
+ ]
+}
