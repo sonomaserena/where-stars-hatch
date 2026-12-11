@@ -60,14 +60,14 @@
     "plans:COL-012-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "concept-art/studio/templates/surface-study.layout.json": "d3b913400b03f97ceacb6cd89c39907e8a2f6a7429cba8850d3a5adf9219e7eb"
    },
-   "state": "validated",
+   "state": "on-main",
    "artifacts": {
     "plan": "99e988cdc256c0b0a03955e7ffffc8966032967ffa40aec0d5650fae9895d694",
     "brief": "e0e4c2e5099fe617aeb9f288f7347ca83a26b3e9631381b6b1ed690719099d4a",
     "guide": "9369c6e08a5aa2d8df09995b3aa4aa146dc9baa680553af067eb6c46731a7678"
    },
    "validation": {
-    "at": "2026-12-11T18:18:27.164Z",
+    "at": "2026-12-11T18:19:02.951Z",
     "errors": [],
     "warnings": [],
     "studioLibrary": {
@@ -92,7 +92,7 @@
      "blocking": false
     }
    ],
-   "next": "Commit the deliverables together, push to main and validate with --remote.",
+   "next": "Present COL-012-overview-r01 for the founder's approval of that exact revision.",
    "history": [
     {
      "at": "2026-12-11T18:18:24.498Z",
@@ -108,10 +108,20 @@
      "at": "2026-12-11T18:18:27.164Z",
      "state": "validated",
      "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T18:19:02.951Z",
+     "state": "on-main",
+     "note": "Verified byte for byte on origin/main."
     }
    ],
    "authorNotes": "Two reserved identities; design proposals only. Reference artwork indexed but not inspected. Technical diagrams supplied later. No actual Studio validation run.",
-   "proposals": "- Soft grass/earth bank lip with a few fieldstones; shallow water independent.\n- Tapered off-white felt-like snow edge with no raised barrier.\n- Five concept swatches, reusing COL-011 earth/moss/stone anchors; water and snow colors proposed.\n- Both pages, five supplied/drawn map/ruler treatments and individual illustrative panels."
+   "proposals": "- Soft grass/earth bank lip with a few fieldstones; shallow water independent.\n- Tapered off-white felt-like snow edge with no raised barrier.\n- Five concept swatches, reusing COL-011 earth/moss/stone anchors; water and snow colors proposed.\n- Both pages, five supplied/drawn map/ruler treatments and individual illustrative panels.",
+   "verifiedOn": {
+    "ref": "origin/main",
+    "commit": "80f8278ac3c31ad808dbcc15f52b3b5d115ada5c",
+    "at": "2026-12-11T18:19:02.951Z"
+   }
   },
   {
    "id": "COL-013-overview",
@@ -143,14 +153,14 @@
     "plans:COL-013-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "concept-art/studio/templates/collection-lineup.layout.json": "6826b6a5d160e394c9cd711722b5301e10786ab16243256daa65acf4c8c34750"
    },
-   "state": "validated",
+   "state": "on-main",
    "artifacts": {
     "plan": "2e39dec31c8294d4439b7843a64203b7125ba5bc24075bcd1b9ba59f1b0fa257",
     "brief": "5b54f3b44408f48581b146b3ca6f8d9a607c5fdd504f7f1b7fa58cdfa2bd0a66",
     "guide": "a1bbff99768d3efff39b3827ed2a1b93478a1f7c20ca0327fa9f16df0dc442ec"
    },
    "validation": {
-    "at": "2026-12-11T18:18:27.164Z",
+    "at": "2026-12-11T18:19:02.951Z",
     "errors": [],
     "warnings": [],
     "studioLibrary": {
@@ -179,7 +189,7 @@
      "blocking": false
     }
    ],
-   "next": "Commit the deliverables together, push to main and validate with --remote.",
+   "next": "Present COL-013-overview-r01 for the founder's approval of that exact revision.",
    "history": [
     {
      "at": "2026-12-11T18:18:24.498Z",
@@ -195,10 +205,20 @@
      "at": "2026-12-11T18:18:27.164Z",
      "state": "validated",
      "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T18:19:02.951Z",
+     "state": "on-main",
+     "note": "Verified byte for byte on origin/main."
     }
    ],
    "authorNotes": "Reserved identities with proposed garden modules. Existing approved ARC-001 constraints respected in text. Actual visual comparison and technical diagram work remain outstanding; no live checker run.",
-   "proposals": "- Ten individual three-quarter panels, four join details, shared scale silhouette and eight grouped supplied construction diagrams.\n- Use approved ARC-001 shell direction for roof, shingle, door, window, chimney and shutter; no revised geometry or final size.\n- Low post-and-rail fence, compatible gate, short arched timber bridge and detachable exterior accent study as proposed forms.\n- Reuse six ARC-001 concept swatches; painted garden accents remain provisional."
+   "proposals": "- Ten individual three-quarter panels, four join details, shared scale silhouette and eight grouped supplied construction diagrams.\n- Use approved ARC-001 shell direction for roof, shingle, door, window, chimney and shutter; no revised geometry or final size.\n- Low post-and-rail fence, compatible gate, short arched timber bridge and detachable exterior accent study as proposed forms.\n- Reuse six ARC-001 concept swatches; painted garden accents remain provisional.",
+   "verifiedOn": {
+    "ref": "origin/main",
+    "commit": "80f8278ac3c31ad808dbcc15f52b3b5d115ada5c",
+    "at": "2026-12-11T18:19:02.951Z"
+   }
   },
   {
    "id": "CH-34-expressions",
