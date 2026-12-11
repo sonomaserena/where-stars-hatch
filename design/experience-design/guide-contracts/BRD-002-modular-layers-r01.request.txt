@@ -1,0 +1,140 @@
+Please write a Where Stars Hatch panel guide for plan BRD-002-modular-layers-r01 (Where Wonder Sleeps — modular illustration library, status approved).
+
+A panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in "open" instead of guessing.
+
+Reply with one JSON block and nothing else, in exactly this shape:
+{
+  "format": "wsh-studio-panel-guide", "version": 1, "plan": "BRD-002-modular-layers-r01", "family": "component-library@1",
+  "author": "who wrote it and when",
+  "layout": { "counts": { "parts-1": 5, "more-1": 4, "details-1": 2, "materials": 8, "parts-2": 5, "more-2": 4, "details-2": 2, "parts-3": 5, "more-3": 4, "details-3": 2 }, "hiddenSections": [], "hiddenPages": [] },
+  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",
+  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],
+  "text": { "<text field id>": "sheet text taken from the plan" },
+  "swatches": "plan",
+  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },
+  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",
+      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",
+      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1 } },
+  "open": [ "questions the plan leaves open; use { \"text\": \"…\", \"blocking\": true } if it stops generation" ]
+}
+
+Rules:
+- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.
+- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).
+- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.
+- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.
+- No text, labels or numbers in any picture; captions go in label and sublabel.
+- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.
+- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.
+- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).
+
+Picture panels at the default layout (component-library r1):
+- set-1.parts-1.part-1 · landscape 1.15:1 · needs 707 × 615 px · required by the sheet · has a second caption line
+- set-1.parts-1.part-2 · landscape 1.15:1 · needs 707 × 615 px · has a second caption line
+- set-1.parts-1.part-3 · landscape 1.15:1 · needs 707 × 615 px · has a second caption line
+- set-1.parts-1.part-4 · landscape 1.15:1 · needs 707 × 615 px · has a second caption line
+- set-1.parts-1.part-5 · landscape 1.15:1 · needs 707 × 615 px · has a second caption line
+- set-1.more-1.part-1 · landscape 1.46:1 · needs 894 × 615 px · required by the sheet · has a second caption line · in optional section more-1
+- set-1.more-1.part-2 · landscape 1.46:1 · needs 894 × 615 px · has a second caption line · in optional section more-1
+- set-1.more-1.part-3 · landscape 1.46:1 · needs 894 × 615 px · has a second caption line · in optional section more-1
+- set-1.more-1.part-4 · landscape 1.46:1 · needs 894 × 615 px · has a second caption line · in optional section more-1
+- set-1.details-1.detail-1 · portrait 1:1.94 · needs 339 × 657 px · required by the sheet · in optional section details-1
+- set-1.details-1.detail-2 · portrait 1:1.94 · needs 339 × 657 px · in optional section details-1
+- set-1.assembly-1.stack · portrait 1:1.94 · needs 339 × 657 px · required by the sheet · diagram · in optional section assembly-1
+- set-1.assembly-1.assembled · portrait 1:1.94 · needs 339 × 657 px · required by the sheet · in optional section assembly-1
+- set-2.parts-2.part-1 · landscape 1.39:1 · needs 852 × 615 px · required by the sheet · has a second caption line · on optional page set-2
+- set-2.parts-2.part-2 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-2
+- set-2.parts-2.part-3 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-2
+- set-2.parts-2.part-4 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-2
+- set-2.parts-2.part-5 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-2
+- set-2.more-2.part-1 · landscape 1.75:1 · needs 1076 × 615 px · required by the sheet · has a second caption line · in optional section more-2
+- set-2.more-2.part-2 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-2
+- set-2.more-2.part-3 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-2
+- set-2.more-2.part-4 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-2
+- set-2.details-2.detail-1 · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · in optional section details-2
+- set-2.details-2.detail-2 · landscape 1.13:1 · needs 740 × 657 px · in optional section details-2
+- set-2.assembly-2.stack · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · diagram · in optional section assembly-2
+- set-2.assembly-2.assembled · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · in optional section assembly-2
+- set-3.parts-3.part-1 · landscape 1.39:1 · needs 852 × 615 px · required by the sheet · has a second caption line · on optional page set-3
+- set-3.parts-3.part-2 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-3
+- set-3.parts-3.part-3 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-3
+- set-3.parts-3.part-4 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-3
+- set-3.parts-3.part-5 · landscape 1.39:1 · needs 852 × 615 px · has a second caption line · on optional page set-3
+- set-3.more-3.part-1 · landscape 1.75:1 · needs 1076 × 615 px · required by the sheet · has a second caption line · in optional section more-3
+- set-3.more-3.part-2 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-3
+- set-3.more-3.part-3 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-3
+- set-3.more-3.part-4 · landscape 1.75:1 · needs 1076 × 615 px · has a second caption line · in optional section more-3
+- set-3.details-3.detail-1 · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · in optional section details-3
+- set-3.details-3.detail-2 · landscape 1.13:1 · needs 740 × 657 px · in optional section details-3
+- set-3.assembly-3.stack · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · diagram · in optional section assembly-3
+- set-3.assembly-3.assembled · landscape 1.13:1 · needs 740 × 657 px · required by the sheet · in optional section assembly-3
+
+Count controls: parts-1 1–6 (default 5); more-1 1–6 (default 4); details-1 1–4 (default 2); materials 2–8 (default 8); parts-2 1–6 (default 5); more-2 1–6 (default 4); details-2 1–4 (default 2); parts-3 1–6 (default 5); more-3 1–6 (default 4); details-3 1–4 (default 2).
+Optional sections (hide with layout.hiddenSections): more-1 (MORE PARTS, page set-1); details-1 (DETAILS, page set-1); assembly-1 (ASSEMBLY, page set-1); manifest-1 (MANIFEST, page set-1); materials (PALETTE, page set-1); more-2 (MORE PARTS, page set-2); details-2 (DETAILS, page set-2); assembly-2 (ASSEMBLY, page set-2); manifest-2 (MANIFEST, page set-2); more-3 (MORE PARTS, page set-3); details-3 (DETAILS, page set-3); assembly-3 (ASSEMBLY, page set-3); manifest-3 (MANIFEST, page set-3).
+Optional pages (hide with layout.hiddenPages): set-2 (Component set 2); set-3 (Component set 3).
+Text fields you may fill: set-1.header.brand, set-1.header.title, set-1.header.kicker, set-1.header.page, set-1.footer.status, set-1.footer.template, set-1.footer.page, set-1.sidebar.export, set-1.sidebar.export-text, set-1.sidebar.registration, set-1.sidebar.registration-text, set-1.sidebar.naming, set-1.sidebar.naming-text, set-1.sidebar.sources, set-1.sidebar.sources-text, set-1.parts-1.title, set-1.more-1.title, set-1.details-1.title, set-1.assembly-1.title, set-1.manifest-1.title, set-1.manifest-1.text, set-1.materials.title, set-2.header.page, set-2.footer.template, set-2.footer.page, set-2.parts-2.title, set-2.more-2.title, set-2.details-2.title, set-2.assembly-2.title, set-2.manifest-2.title, set-2.manifest-2.text, set-3.header.page, set-3.footer.template, set-3.footer.page, set-3.parts-3.title, set-3.more-3.title, set-3.details-3.title, set-3.assembly-3.title, set-3.manifest-3.title, set-3.manifest-3.text.
+Swatches: set-1.materials.swatch-1, set-1.materials.swatch-2, set-1.materials.swatch-3, set-1.materials.swatch-4, set-1.materials.swatch-5, set-1.materials.swatch-6, set-1.materials.swatch-7, set-1.materials.swatch-8 ("plan" uses the plan's palette).
+
+The plan (concept-art/engine/plans/BRD-002-modular-layers-r01.md):
+
+# BRD-002 — Where Wonder Sleeps — modular illustration library | r01
+
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
+- Category: branding; assignment: BRD-002-modular-layers; revision 01; no superseded revision.
+- Intended output: `BRD-002-modular-layers-r01.png` (multiple pages use `BRD-002-modular-layers-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
+- Structured brief: [BRD-002-modular-layers-r01.json](BRD-002-modular-layers-r01.json).
+- Source revision: `d43bc46ab86651e69211592da42c5920340e0045`. Original Step 3 planning checkpoint: the founder initially paused Step 4; that temporary pause was explicitly released December 10, 2026.
+
+## Production specification
+
+### Source and reference custody
+- AGENTS.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/title-screen.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/asset-register.json @ d43bc46ab86651e69211592da42c5920340e0045
+- design/decisions.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/visual-spec.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/coverage.json @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/plans/BRD-001-wordmark-r01.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-04-fox-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-05-bear-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-06-bunny-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-07-axolotl-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/characters/CH-02-mrs-birdsong.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/characters/CH-03-button.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/scenes/CF-03-the-cottage-at-twilight.png @ d43bc46ab86651e69211592da42c5920340e0045
+Four first-stage toys: orange fox with triangular ears, cream muzzle/chest/tail tip; golden-brown bear with round ears, cream muzzle/belly and broad little paws; cream bunny with upright pink-lined ears, pink nose and round tail; pink axolotl with three distinct external fronds per side, rounded head and low tapering tail. Small dark oval eyes, fixed gentle expressions, stitched felt. Mrs. Birdsong: twin yarn buns, pale swept hair, round brass glasses, mauve knit sweater, olive trousers, brown boots. Button: tiny round rust/cream bird with lavender stitched wing edges, ochre beak/feet and tuft. Closed egg has diagonal alternating felt bands, stitches and speckles, no cracks/glow. CF-03 miniature cottage reference: rose shingle roof, arched door and round window. The eight pinned image plates were actually inspected; the user-attached Trees & Ground Cover master was visually inspected in chat for T01 rounded blossom crown and T02 weeping strands; repository binary retrieval of the master failed, so no byte-equivalence claim. T01/T02 individual production art remains unaccepted; CF-03 is a concept target, not final ARC-001 architecture. No new artistic acceptance inferred. Attach actual references and recheck acceptance before generation.
+
+### Identity
+Independent layers that reassemble the master vignette at consistent scale, pose and lighting. Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.
+
+### Panel layout
+Three 3:2 pages, one assignment. P1 ROOM & DEPTH: wall/floor, sky/two stars, trees, window frame, left/right curtain, chest, draped blanket, quilt edge; exploded z-order/registration. P2 TOYS: four isolated Hatchlings, Birdsong and Button, complete silhouettes, scale baseline and seam details. P3 KEEPSAKES & LIGHT: closed egg, miniature cottage, letter/seal, flower, book, lantern, separate shadows, moonlight, lamp glow and dust; reassembly and manifest.
+
+### Scale and proportion
+Match accepted master camera and chest=1 scale. Record per-layer source canvas bounds, registration points, z-index, mask, padding and responsive position; scene-relative anchors only.
+
+### Materials and palette
+Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Common paper/felt grain and edge softness; local material shade baked, scene cast shadows separate.
+
+### States and technical breakdown
+Isolated components, exploded stack, assembled wide/portrait, light on/off and static alternative. Independent curtain/sky/light layers; toys still.
+
+### Negative space and applicability
+Complete shapes behind overlaps, clean alpha/padding, separate contact shadows, no neighboring pixels or clipped gills/tails/ears. Checkerboard illustration alone does not prove transparency. No 3D rig.
+
+### Permitted variation
+Only padding, responsive placement and masks can vary; match accepted master poses and lighting. No redesign, duplicate IDs, baked wordmark or menu. No spending, restricted transfers, game/Studio implementation or public release authorized.
+
+### Acceptance
+All named components recoverable, common visual scale/perspective, reassembly faithful, actual transparent masters verified and source manifest maintained; no fake editable layers.
+
+## Image-generation brief
+
+Create BRD-002 — Modular Layers · r01 as three coordinated landscape 3:2 pages. Match supplied accepted unlettered master and actual toy references. P1 ROOM & DEPTH: independent wall/floor, night sky with two stars, tree silhouettes, arched window, left/right curtains, chest, blanket, quilt and exploded layer order. P2 TOYS: fox, bear, bunny, axolotl Hatchling dolls, Birdsong, Button isolated, full fixed poses, shared baseline and seam detail. P3 KEEPSAKES & LIGHT: egg, cottage, letter/seal, flower, celestial book, lantern, independent contact shadows, moonlight, warm glow and sparse dust; assembled thumbnail/static variant. Label each part, show full edges and neutral isolation. Preserve exact master lighting and proportions, no growth spoilers, baked titles, UI or embedded checkerboard in production assets. Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes.
+
+## Handoff and approval boundary
+
+Accepted master bedroom composition must be supplied before dependent artwork generation; plan is written now, no claim of actual alpha assets. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. The founder explicitly released the temporary Step 4 hold December 10, 2026; resume generation on request when actual dependencies are met. Name and rights clearance remain separate. No images generated.

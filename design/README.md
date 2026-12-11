@@ -10,6 +10,7 @@ The current creative and product design for Where Stars Hatch.
 - [The Sound of Little Stars](audio-spec.md): approved music and soundscape direction (D-032); [audio production register](audio-register.json).
 - [The Midnight Railway](midnight-railway.md): approved rare environmental encounter (D-033).
 - [The Book of Two Stars](book-of-two-stars.md): approved birth-entry and chart review redesign (D-034).
+- [Experience Design](experience-design/README.md): the Studio's branding, illustration, component, responsive-interface and motion families, the lettering exception and the six Where Wonder Sleeps guide contracts (D-048).
 - [Doll skin — MAT-015](doll-skin.md): the one felt skin for the player and every human resident, across all eight tones (D-042).
 - [Canonical visual specification](visual-spec.md): required seasonal, decorative, expressive, celestial and concept-production systems; [rollout](visual-rollout.md).
 - [Resident Character Bible](narrative/README.md): the three canonical volumes about the residents and their community.

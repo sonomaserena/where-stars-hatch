@@ -1934,7 +1934,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "wordmark-identity@1"
+   "layout": "brand-identity@1"
   },
   "BRD-001-emblem-icons": {
    "plans": [
@@ -1951,7 +1951,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "wordmark-identity@1"
+   "layout": "brand-identity@1"
   },
   "BRD-002-bedroom-composition": {
    "plans": [
@@ -1968,7 +1968,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "layered-graphic@1"
+   "layout": "illustration-master@1"
   },
   "BRD-002-modular-layers": {
    "plans": [
@@ -1985,7 +1985,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "layered-graphic@1"
+   "layout": "component-library@1"
   },
   "BRD-003-responsive-menu": {
    "plans": [
@@ -2002,7 +2002,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "layered-graphic@1"
+   "layout": "responsive-screens@1"
   },
   "BRD-002-atmosphere-transition": {
    "plans": [
@@ -2019,7 +2019,7 @@
    "projects": [],
    "hold": null,
    "dependsOn": [],
-   "layout": "layered-graphic@1"
+   "layout": "motion-storyboard@1"
   },
   "PRP-031-locomotive-turnaround": {
    "plans": [],

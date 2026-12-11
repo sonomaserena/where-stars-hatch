@@ -1,7 +1,7 @@
 // Offline support for the Studio. Network first, so a reachable server always wins and nothing
 // goes stale; every successful same-origin GET is kept so the Studio, its templates, the library
 // index, the artwork you have opened and the built-in Help can reopen offline. Nothing under api/ is cached. The shell is cached on install.
-const CACHE = 'wsh-studio-v16';
+const CACHE = 'wsh-studio-v17';
 // Built-in Help (G4): the guide's words are part of the shell, so they are always offline. Its screenshots and
 // PDFs are kept once opened, or all at once from Help → Downloads and offline.
 const SHELL = [
@@ -17,6 +17,8 @@ const SHELL = [
   'templates/overlay-comparison.layout.json', 'templates/surface-study.layout.json', 'templates/atmosphere-phases.layout.json',
   'templates/effect-sequence.layout.json', 'templates/wordmark-identity.layout.json', 'templates/layered-graphic.layout.json',
   'templates/interface-states.layout.json', 'templates/collection-lineup.layout.json', 'templates/system-study.layout.json',
+  'templates/brand-identity.layout.json', 'templates/illustration-master.layout.json', 'templates/component-library.layout.json',
+  'templates/responsive-screens.layout.json', 'templates/motion-storyboard.layout.json',
   'templates/tree-species-v1.json',
   'guide/founders-guide.md', 'guide/quick-reference.md', 'guide/contextual-help.md', 'guide/technical-reference.md', 'guide/workflow-reference.md',
   'guide/troubleshooting-reference.md', 'guide/screenshot-index.md', 'guide/edition.json', 'guide/screenshots/annotations.json',

@@ -1,0 +1,113 @@
+Please write a Where Stars Hatch panel guide for plan BRD-001-wordmark-r01 (Where Stars Hatch — wordmark concept, status approved).
+
+A panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in "open" instead of guessing.
+
+Reply with one JSON block and nothing else, in exactly this shape:
+{
+  "format": "wsh-studio-panel-guide", "version": 1, "plan": "BRD-001-wordmark-r01", "family": "brand-identity@1",
+  "author": "who wrote it and when",
+  "layout": { "counts": { "primary": 1, "studies": 3, "lockups": 2, "variants": 4, "sizes": 3, "materials": 4, "app-icons": 5, "more": 4 }, "hiddenSections": [], "hiddenPages": [] },
+  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",
+  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],
+  "text": { "<text field id>": "sheet text taken from the plan" },
+  "swatches": "plan",
+  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },
+  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",
+      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",
+      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1, "lettering": ["exact text from the plan"] } },
+  "open": [ "questions the plan leaves open; use { \"text\": \"…\", \"blocking\": true } if it stops generation" ]
+}
+
+Rules:
+- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.
+- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).
+- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.
+- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.
+- No text, labels or numbers in any picture; captions go in label and sublabel. The one exception: a panel marked "lettering allowed" below may list in "lettering" the exact words its picture carries (a wordmark, a menu or button label), each copied from the plan word for word. Leave "lettering" out everywhere else; the Studio refuses it on other panels and refuses any words the plan does not contain.
+- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.
+- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.
+- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).
+
+Picture panels at the default layout (brand-identity r1):
+- identity.primary.primary-1 · landscape 1.48:1 · needs 974 × 659 px · required by the sheet · lettering allowed
+- identity.studies.study-1 · portrait 1:1.43 · needs 459 × 659 px · required by the sheet · lettering allowed · in optional section studies
+- identity.studies.study-2 · portrait 1:1.43 · needs 459 × 659 px · lettering allowed · in optional section studies
+- identity.studies.study-3 · portrait 1:1.43 · needs 459 × 659 px · lettering allowed · in optional section studies
+- identity.construction.construction · landscape 1.48:1 · needs 974 × 659 px · required by the sheet · diagram · in optional section construction
+- identity.lockups.lockup-1 · landscape 1.45:1 · needs 561 × 387 px · required by the sheet · lettering allowed · in optional section lockups
+- identity.lockups.lockup-2 · landscape 1.45:1 · needs 561 × 387 px · lettering allowed · in optional section lockups
+- identity.variants.variant-1 · landscape 1.42:1 · needs 551 × 387 px · required by the sheet · lettering allowed
+- identity.variants.variant-2 · landscape 1.42:1 · needs 551 × 387 px · required by the sheet · lettering allowed
+- identity.variants.variant-3 · landscape 1.42:1 · needs 551 × 387 px · lettering allowed
+- identity.variants.variant-4 · landscape 1.42:1 · needs 551 × 387 px · lettering allowed
+- identity.clear-space.clear-space · landscape 1.76:1 · needs 682 × 387 px · required by the sheet · lettering allowed · diagram · in optional section clear-space
+- identity.sizes.size-1 · landscape 1.10:1 · needs 427 × 387 px · required by the sheet · lettering allowed · in optional section sizes
+- identity.sizes.size-2 · landscape 1.10:1 · needs 427 × 387 px · lettering allowed · in optional section sizes
+- identity.sizes.size-3 · landscape 1.10:1 · needs 427 × 387 px · lettering allowed · in optional section sizes
+- identity.app-icons.icon-1 · landscape 1.54:1 · needs 513 × 333 px · required by the sheet · in optional section app-icons
+- identity.app-icons.icon-2 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-3 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-4 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-5 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.mask.mask · landscape 2.30:1 · needs 764 × 333 px · required by the sheet · diagram · in optional section mask
+- more.more.study-1 · portrait 1:1.70 · needs 1076 × 1832 px · required by the sheet · lettering allowed · on optional page more
+- more.more.study-2 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+- more.more.study-3 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+- more.more.study-4 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+
+Count controls: primary 1–2 (default 1); studies 1–4 (default 3); lockups 1–4 (default 2); variants 2–6 (default 4); sizes 1–4 (default 3); materials 2–6 (default 4); app-icons 1–6 (default 5); more 1–8 (default 4).
+Optional sections (hide with layout.hiddenSections): studies (LETTERFORM STUDIES, page identity); construction (CONSTRUCTION, page identity); lockups (LOCKUPS, page identity); clear-space (CLEAR SPACE, page identity); sizes (SMALL SIZES, page identity); app-icons (ICONS & FAVICONS, page identity); mask (MASK & SAFE ZONE, page identity); more-notes (NOTES, page more).
+Optional pages (hide with layout.hiddenPages): more (Further studies).
+Panels that may carry lettering: identity.primary.primary-1, identity.studies.study-1, identity.studies.study-2, identity.studies.study-3, identity.lockups.lockup-1, identity.lockups.lockup-2, identity.variants.variant-1, identity.variants.variant-2, identity.variants.variant-3, identity.variants.variant-4, identity.clear-space.clear-space, identity.sizes.size-1, identity.sizes.size-2, identity.sizes.size-3, more.more.study-1, more.more.study-2, more.more.study-3, more.more.study-4.
+Text fields you may fill: identity.header.brand, identity.header.title, identity.header.kicker, identity.header.page, identity.footer.status, identity.footer.template, identity.footer.page, identity.sidebar.identity, identity.sidebar.identity-text, identity.sidebar.lettering, identity.sidebar.lettering-text, identity.sidebar.minimums, identity.sidebar.minimums-text, identity.sidebar.sources, identity.sidebar.sources-text, identity.primary.title, identity.studies.title, identity.construction.title, identity.lockups.title, identity.variants.title, identity.clear-space.title, identity.sizes.title, identity.materials.title, identity.app-icons.title, identity.mask.title, more.header.page, more.footer.template, more.footer.page, more.more.title, more.more-notes.title, more.more-notes.text.
+Swatches: identity.materials.swatch-1, identity.materials.swatch-2, identity.materials.swatch-3, identity.materials.swatch-4 ("plan" uses the plan's palette).
+
+The plan (concept-art/engine/plans/BRD-001-wordmark-r01.md):
+
+# BRD-001 — Where Stars Hatch | Wordmark concept r01
+
+- Status: `approved` (2026-12-10; founder expressly approved BRD-001-wordmark-r01 and initially paused image generation). Temporary hold released by the founder December 10, 2026. Immutable approval target: `d43bc46ab86651e69211592da42c5920340e0045`.
+- Category: branding / wordmark. Asset and assignment: BRD-001 / BRD-001-wordmark. Revision: 01; first plan, no superseded revision.
+- Intended output: `BRD-001-wordmark-r01.png` (proposed destination `concept-art/branding/BRD-001-wordmark-r01.png`; actual file/checksum registered after delivery).
+- Structured brief: [BRD-001-wordmark-r01.json](BRD-001-wordmark-r01.json).
+- Source revision: `f11e69c1c625b23fa243d5c6c0f32956f06f2938`. D-031 is approved creative direction, not exact sheet approval.
+
+## Production specification
+
+### Reference custody and scope
+- AGENTS.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- design/title-screen.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- design/asset-register.json @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- design/decisions.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- design/visual-spec.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- concept-art/engine/README.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- concept-art/engine/coverage.json @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+- concept-art/README.md @ f11e69c1c625b23fa243d5c6c0f32956f06f2938
+The previous in-chat Georgia-based SVG composition is an illustrative hierarchy study only; use its described stacked hierarchy and two stars/thread, not its glyph outlines. It is not an accepted logo or a repository image. No prior wordmark is registered in the inspected inventory; this is original exploration. No external visual or font reference is necessary for this lettering-only sheet. Actual character/room references are outside this assignment. No image files retrieved or claimed inspected. Name clearance and font/art rights remain outstanding before final branding adoption. 
+
+### Identity and artistic direction
+A warm, literary, gently celestial title in title case, spelling exactly Where Stars Hatch. The distinctive proposed gesture is a softly rising W entry, a rounded S spine and a gently arched H crossbar. Soft bracketed/flared serifs, moderate contrast, generous counters; avoid elaborate fantasy, fashion/luxury severity, overtly juvenile marks, third-party imitation. The two four-point stars are paired, joined by one light curved thread above the wordmark. Keep them secondary to the text; their final independent geometry belongs to BRD-001-emblem-icons. The logo must work without the illustration or ornamental context.
+
+### Layout and proportions
+Landscape 3:2 concept sheet, one page initially; use multiple pages later if small labels become illegible. Outer parchment presentation with minimal ornament; hero band 43%, middle 30%, bottom 27% of usable area as provisional composition targets. Hero: one centered stacked title on indigo. Main Stars cap height is reference H=1; Hatch approximately 0.85H, Where approximately 0.45H; optical adjustments permitted. Keep widths visually balanced and line spacing open. Middle: W/S/H details and alternative horizontal and two-line lockups. Bottom: light/dark and monochrome variations, clear-space diagram, 180/120/80 CSS-pixel width target studies and four swatches. These are illustrative test sizes, not validated minimum widths. Clear-space starting target: one small star diameter on all sides of the optical bounds (including ornaments); refine after vector work. No actual physical scale, orthographic view, season, articulation, mesh or gameplay-distance requirement applies; replace with responsive sizes, glyph detail, contrast and spacing.
+
+### Palette and surface
+Midnight indigo #29334F, warm parchment #F5E6CC, honey amber #E3B675, mulberry #58303F. Primary parchment lettering and amber accents on indigo; mulberry on parchment alternate; black/white one-color variants. Palette targets from D-031, not new canonical material recipes. Flat clean letterforms without baked paper grain, lighting, shadow or gradients; soft paper grain allowed only in sheet background. Negative space between letterforms, counter openings and accents must remain distinct. No 3D geometry or rig required.
+
+### Permitted variation and handoff
+Explore optical letterform shape, spacing and restrained thread curve within approved identity; retain one coherent alphabet across all lockups. Do not bake the logo into the bedroom or controls. The standalone emblem/icon variants are a separate required plan. After art review, reconstruct editable vector curves, maintain transparent SVG/PNG masters and color variants, inspect original lettering and any font licensing, test true small-screen readability and contrast, document clear space and export sizes; no raster concept is a final vector master. No paid font purchases, external transfers, implementation or release authorized. 
+
+### Acceptance checklist
+- Exact spelling and consistent custom letterforms across every mark.
+- Hierarchy, distinctive W/S/H, balanced paired-star/thread motif, no intrusive ornament.
+- All labelled panels present and legible, four correct swatches, clear-space and small read examples.
+- Clean one-color silhouette and independent reusable logo; no baked backgrounds in eventual masters.
+- Founder artistic approval, then vector and real-size verification; name/rights clearance before final adoption.
+
+## Image-generation brief
+
+Create a landscape 3:2 professional brand-development concept sheet for the cozy handcrafted storybook game Where Stars Hatch. Header: “BRD-001 — Wordmark · r01”; small subtitle “CELESTIAL FOLKCRAFT · BRAND IDENTITY”. Refined parchment presentation, sparse fine rules and tiny botanical ornament only at outer corners. No bedroom, characters, game menu or scenery. The main mark reads exactly “Where Stars Hatch”, title case, stacked in three lines, Where smaller, Stars largest, Hatch slightly smaller but substantial. Draw original, warm, gently flared storybook serif letterforms with soft bracketed serifs, moderate stroke contrast, generous open counters and subtly handcrafted curvature. W: a soft rising entry stroke; S: rounded flowing spine; H: gently arched crossbar, retaining legibility. Two small four-point stars connected by a delicate curved thread above the mark; distinct but subordinate to lettering. Avoid crescent clutter, excessive flourishes, gradients, embossing, shiny metal, generic fantasy typography, existing brand imitation and gratuitous sparkles. 
+Panel arrangement: top hero band occupying about 43% of usable area: large primary stacked mark in warm parchment #F5E6CC with honey amber #E3B675 stars and thread on midnight indigo #29334F, centered and surrounded by generous quiet space. Middle band about 30%: left “LETTERFORM STUDIES” showing isolated W, S, H at consistent scale with small callouts “soft entry”, “flowing spine”, “arched crossbar”; right “ALTERNATE LOCKUPS” showing horizontal and simplified two-line marks with identical letterform family and restrained paired stars. Bottom band about 27%: “LIGHT / DARK / MONO” showing mulberry #58303F on parchment, parchment on indigo, solid black on white and white on black, all without texture within the letterforms; “CLEAR SPACE & SMALL READ” showing the primary mark with a dashed clear-space boundary and small-size examples labelled “180 px”, “120 px”, “80 px”; “PALETTE” with accurately labelled swatches #29334F, #F5E6CC, #E3B675, #58303F. Use no other title spellings. Keep all repeated lettering consistent, no invented characters or misspellings. The standalone emblem and app icon will be refined on the next dedicated sheet; this sheet only shows its relationship to the wordmark. Sheet is a visual concept for later editable vector reconstruction, not a final vector file.
+
+## Handoff and approval boundary
+Manual category-aware brief authored; compiler was inspected but not executed because its generic physical-asset boilerplate is unsuitable for direct visual generation. Structured JSON supports Studio indexing; the standalone image brief above is authoritative for generation. No external image attachments required for this lettering-only assignment. Next: retain this approved revision and resume 04B artwork generation on request; the founder explicitly released the temporary hold December 10, 2026. Name and rights clearance remain later adoption gates, not a blocker to original exploratory lettering. No artwork generated, no runtime or Studio code changed.

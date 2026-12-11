@@ -2,7 +2,7 @@
 // order, pasting and copying a guide, and the request that asks any chat to write one. The logic lives in
 // panel-guide.js; this module only draws it and wires the buttons. Nothing here approves, locks or reviews.
 import { guideOf, generationPlan, itemPrompt, promptManifest, guideStatus, parsePanelGuide, validatePanelGuide, attachPanelGuide,
-  guideRequest, modeOf, openItems, PROVIDERS, EXPORT_SCALE } from './panel-guide.js';
+  guideRequest, modeOf, openItems, letteringPlanText, PROVIDERS, EXPORT_SCALE } from './panel-guide.js';
 import { gridRects } from './batch.js';
 import { panels } from './production.js';
 import { helpTip } from './help.js';
@@ -11,6 +11,7 @@ const PROVIDER_KEY = 'wsh-studio-guide-provider';
 
 export function createGuideUI(ctx) {
   const { $, esc, toast, copyText, textViewer, batchUI, REPO_ROOT } = ctx;
+  const fetchPlanText = async (path) => { const res = await fetch(new URL(path, REPO_ROOT), { cache: 'no-store' }); if (!res.ok) throw Error(res.status); return res.text(); };
   let context = null, contextLoad = null;
   const provider = () => { try { return localStorage.getItem(PROVIDER_KEY) || 'chatgpt'; } catch { return 'chatgpt'; } };
   const S = () => ctx.state();
@@ -185,12 +186,14 @@ export function createGuideUI(ctx) {
       note: 'Copy all and paste it into any chat, or save it as a file and attach it. Then paste the chat’s reply into Paste a panel guide.' });
   }
 
-  function attachPasted() {
+  async function attachPasted() {
     const s = S();
     const { guide, errors } = parsePanelGuide($('guide-paste-text')?.value ?? '');
     if (!guide || errors.length) throw Error(errors.slice(0, 3).join(' '));
     const link = s.project.production?.plan;
-    const r = validatePanelGuide(guide, { template: s.template, layout: s.layout, plan: ctx.currentPlan() ?? (link ? { id: link.id, status: link.status } : null), artwork: s.library?.artwork });
+    const linked = ctx.currentPlan() ?? (link ? { id: link.id, status: link.status } : null);
+    const planText = await letteringPlanText(guide, linked, fetchPlanText);
+    const r = validatePanelGuide(guide, { template: s.template, layout: s.layout, plan: linked, artwork: s.library?.artwork, planText });
     if (r.errors.length) throw Error(`The guide does not fit this sheet: ${r.errors.slice(0, 3).join(' ')}${r.errors.length > 3 ? ` (and ${r.errors.length - 3} more)` : ''}`);
     ctx.setProject(attachPanelGuide(s.project, s.template, guide, { source: 'pasted' }));
     toast(`Panel guide attached${r.warnings.length ? `; ${r.warnings.length} note${r.warnings.length === 1 ? '' : 's'}: ${r.warnings[0]}` : ''}`);
@@ -209,7 +212,7 @@ export function createGuideUI(ctx) {
     else if ('guideCopyGuide' in t.dataset) { const { applied, ...g } = guideOf(s.project); await copyText(JSON.stringify(g, null, 1), 'Panel guide'); }
     else if (t.dataset.guideRequest) await request(t.dataset.guideRequest);
     else if (t.dataset.guideView) await viewRequest(t.dataset.guideView);
-    else if ('guideAttach' in t.dataset) attachPasted();
+    else if ('guideAttach' in t.dataset) await attachPasted();
     else return false;
     return true;
   }

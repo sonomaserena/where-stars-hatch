@@ -114,7 +114,7 @@ Credentials: the token is the founder's to create (Cloudflare Access → service
 ## Tests
 
 ```sh
-node --test studio-agent/test/agent.test.mjs     # composition, refusals, protections, all 18 families (Node only)
+node --test studio-agent/test/agent.test.mjs     # composition, refusals, protections, all 23 families (Node only)
 node --test studio-agent/test/browser.test.mjs   # the Studio in Chromium: six families, intake analysis, overflow,
                                                  # incomplete sheet, devices, exports and package, a >50 MB project
 node --test studio-agent/test/workspace.test.mjs # publish, pull, status and refusals against the Studio's Worker

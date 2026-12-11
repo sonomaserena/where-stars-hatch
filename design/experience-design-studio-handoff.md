@@ -46,3 +46,7 @@ Review exact approved Markdown for precise panel coverage before fixing slot IDs
 ## 5. Start here
 
 Read current AGENTS.md, governance/branches.md, [Studio README](../concept-art/studio/README.md), [Concept Engine Panel Guides](../concept-art/engine/README.md#panel-guides), [COL-008 worked example](../concept-art/engine/plans/COL-008-overview-r01.guide.json), [master plan](where-wonder-sleeps-concept-sheet-master-plan.md) and six linked r01 plans. Check current heads/open assignments; no conflicting open PR was visible during chat audit. This handoff records founder approval of workspace direction and corrected stop point; code, guides and deployment have not been performed by this documentation assignment.
+
+## 6. Status — December 11, 2026
+
+Claude Code completed steps 1 and 2 under the founder's deployment authorization, recorded in [D-048](decisions.md#d-048--experience-design-families-and-the-lettering-exception) and [Experience Design](experience-design/README.md). The work comprises the five reusable families and BRD routing, the validated lettering exception, guide-request updates, and the six exact guide contracts in [experience-design/guide-contracts](experience-design/guide-contracts/). Steps 3 to 5 (authoring, validating and integrating the six guides) are next. ChatGPT is the guide author unless the founder delegates otherwise. No artwork, guides or generation have been produced.

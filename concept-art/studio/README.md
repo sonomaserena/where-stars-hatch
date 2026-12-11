@@ -723,6 +723,21 @@ Founder request, December 11, 2026: review every prompt the Studio produces for 
 - **Unchanged:** approved plan text, panel guides, the ChatGPT order and matching, Sunburst behaviour.
 - **Tests (focused):** `test/generation.test.mjs` (now checks the reported case), `test/panel-guide.test.mjs`, `test/production.test.mjs`, `test/batch.test.mjs`, `test/g5.test.mjs`, `test/generate.test.mjs` (Chromium), `studio-agent/test/agent.test.mjs`: all passing. Shell cache `wsh-studio-v16`. No generation.
 
+## Experience Design (D-048)
+
+Founder assignment, December 11, 2026 ([D-047](../../design/decisions.md#d-047--experience-design-workspace-and-guide-first-stopping-point), [handoff](../../design/experience-design-studio-handoff.md)). The founder authorized deployment.
+
+- **Five families** on a new home shelf, "Experience design": `brand-identity@1`, `illustration-master@1`, `component-library@1`, `responsive-screens@1`, `motion-storyboard@1`. The six BRD purposes route to them in `PURPOSE_LAYOUTS`; earlier families and existing sheets are untouched. The layouts are generated data; the screen panels and the bedroom master keep their true ratios at the default arrangement.
+- **Compiler** (`src/layout.js`), additive: a repeat may set `span`, and a panel or repeat may set `lettering: true`, copied onto its image slot.
+- **Lettering exception** (`src/panel-guide.js`, `src/production.js`, `src/generation.js`): optional guide field `lettering` on lettering panels only, validated word for word against the plan entry. When the guide has lettering, the plan's full Markdown is fetched as well. Prompt routes (guided picture, Sunburst, Generate panels and sheet, Copy generation brief) quote the text exactly; every other picture keeps `NO_TEXT`. The avoid list now reads "invented characters and logos", so an approved wordmark is not forbidden as a logo.
+- **Guide request** marks lettering, diagrams and optional sections and pages, lists the hide controls and recommends supplied artwork for vector, diagram and dimensioned UI panels.
+- **Contracts**: `node tools/guide-contracts.mjs` writes the six exact guide requests and structured contracts to [design/experience-design/guide-contracts](../../design/experience-design/guide-contracts/); `--check` reports drift. Production methods and limitations: [Experience Design](../../design/experience-design/README.md).
+- **Tests (focused):**
+  - New: `test/experience-design.test.mjs`.
+  - Changed modules: `layout`, `families`, `panel-guide`, `generation`, `production`, `batch`, `g5`, `register`, `sunburst`.
+  - Chromium: `test/overflow.test.mjs` (all 24 families clean at default and maximum counts) and one smoke pass preparing all six BRD sheets and a pasted lettered guide.
+  - Shell cache `wsh-studio-v17`. No generation, no guide authoring.
+
 ## Continuation record
 
 - **Last completed checkpoint:** G5, artwork names, reference selection and plan-link integrity, with the third edition of the Founder's Guide, on top of G4 and M5. Revision: recorded as `studioRevision` in [guide/edition.json](guide/edition.json).
@@ -737,5 +752,6 @@ Founder request, December 11, 2026: review every prompt the Studio produces for 
 - **G5:** implemented, integrated and deployed on December 11, 2026; awaiting the founder's check on iPad and iPhone (open BOT-023, import and name a picture, choose and reorder references, preview, rename, and confirm Handoff offers only BOT-023's plan).
 - **M6 Stage 2:** the shared workspace is live on the hosted Studio (a read-only status check on December 11, 2026 answered available, with agent delivery enabled).
 - **M6 Studio Bridge:** panel guides, deployed on December 11, 2026 with the founder's authorization (merge `d38fe7d`; the deploy workflow passed). Founder-confirmed on iPhone for preparation, prompts, splitting and import (see the acceptance record above). The clipboard fix (merge `99bc550`) and the third-asset paste route, BRD-002 through a fresh chat, were founder-confirmed on iPhone on December 11, 2026. The Studio Bridge is accepted for its tested scope. The BRD-002 atmosphere sheet follows the bedroom-composition master in the blueprint's order and uses it as its reference.
+- **Experience Design (D-048):** families, lettering exception and guide contracts implemented and deployed on December 11, 2026. The six BRD guides are next; ChatGPT authors them from the contracts, then they are integrated as `concept-art/engine/plans/BRD-*-r01.guide.json` ([steps](../../design/experience-design/README.md#5-integrating-the-six-guides)). Stop before artwork generation.
 - **Next:** the founder's G5 device check. Still open from M5: the founder's first paid generation, which is the M5 acceptance test. The steps are in the [Founder’s Guide](guide/founders-guide.md#your-first-sunburst-generation). After it, check the ledger's measured usage against the estimate and record it here.
 - **Holds:** none in force. The Where Wonder Sleeps hold was released on December 10, 2026; its approved plans resume at 04B, first BRD-001-wordmark-r01, under the normal gates.

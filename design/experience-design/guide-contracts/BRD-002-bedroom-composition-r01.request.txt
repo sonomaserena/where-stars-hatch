@@ -1,0 +1,112 @@
+Please write a Where Stars Hatch panel guide for plan BRD-002-bedroom-composition-r01 (Where Wonder Sleeps — master bedroom vignette, status approved).
+
+A panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in "open" instead of guessing.
+
+Reply with one JSON block and nothing else, in exactly this shape:
+{
+  "format": "wsh-studio-panel-guide", "version": 1, "plan": "BRD-002-bedroom-composition-r01", "family": "illustration-master@1",
+  "author": "who wrote it and when",
+  "layout": { "counts": { "values": 1, "details": 3, "light": 1, "materials": 8, "more": 4 }, "hiddenSections": [], "hiddenPages": [] },
+  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",
+  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],
+  "text": { "<text field id>": "sheet text taken from the plan" },
+  "swatches": "plan",
+  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },
+  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",
+      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",
+      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1 } },
+  "open": [ "questions the plan leaves open; use { \"text\": \"…\", \"blocking\": true } if it stops generation" ]
+}
+
+Rules:
+- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.
+- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).
+- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.
+- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.
+- No text, labels or numbers in any picture; captions go in label and sublabel.
+- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.
+- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.
+- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).
+
+Picture panels at the default layout (illustration-master r1):
+- master.master.master · landscape 1.78:1 · needs 2749 × 1545 px · required by the sheet · has a second caption line
+- master.reflow.reflow · portrait 1:1.78 · needs 870 × 1545 px · required by the sheet · has a second caption line · in optional section reflow
+- master.values.value-1 · portrait 1:1.53 · needs 384 × 586 px · required by the sheet · diagram · in optional section values
+- master.details.detail-1 · portrait 1:1.65 · needs 356 × 586 px · required by the sheet
+- master.details.detail-2 · portrait 1:1.65 · needs 356 × 586 px
+- master.details.detail-3 · portrait 1:1.65 · needs 356 × 586 px
+- master.light.light-1 · portrait 1:1.53 · needs 384 × 586 px · required by the sheet · in optional section light
+- more.more.study-1 · portrait 1:1.70 · needs 1076 × 1832 px · required by the sheet · on optional page more
+- more.more.study-2 · portrait 1:1.70 · needs 1076 × 1832 px · on optional page more
+- more.more.study-3 · portrait 1:1.70 · needs 1076 × 1832 px · on optional page more
+- more.more.study-4 · portrait 1:1.70 · needs 1076 × 1832 px · on optional page more
+
+Count controls: values 1–3 (default 1); details 1–5 (default 3); light 1–3 (default 1); materials 3–8 (default 8); more 1–8 (default 4).
+Optional sections (hide with layout.hiddenSections): reflow (PORTRAIT, page master); values (VALUES, page master); light (LIGHT, page master); more-notes (NOTES, page more).
+Optional pages (hide with layout.hiddenPages): more (Further studies).
+Text fields you may fill: master.header.brand, master.header.title, master.header.kicker, master.header.page, master.footer.status, master.footer.template, master.footer.page, master.sidebar.scene, master.sidebar.scene-text, master.sidebar.hierarchy, master.sidebar.hierarchy-text, master.sidebar.layers, master.sidebar.layers-text, master.sidebar.sources, master.sidebar.sources-text, master.master.title, master.reflow.title, master.values.title, master.details.title, master.light.title, master.materials.title, more.header.page, more.footer.template, more.footer.page, more.more.title, more.more-notes.title, more.more-notes.text.
+Swatches: master.materials.swatch-1, master.materials.swatch-2, master.materials.swatch-3, master.materials.swatch-4, master.materials.swatch-5, master.materials.swatch-6, master.materials.swatch-7, master.materials.swatch-8 ("plan" uses the plan's palette).
+
+The plan (concept-art/engine/plans/BRD-002-bedroom-composition-r01.md):
+
+# BRD-002 — Where Wonder Sleeps — master bedroom vignette | r01
+
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
+- Category: branding; assignment: BRD-002-bedroom-composition; revision 01; no superseded revision.
+- Intended output: `BRD-002-bedroom-composition-r01.png` (multiple pages use `BRD-002-bedroom-composition-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
+- Structured brief: [BRD-002-bedroom-composition-r01.json](BRD-002-bedroom-composition-r01.json).
+- Source revision: `d43bc46ab86651e69211592da42c5920340e0045`. Original Step 3 planning checkpoint: the founder initially paused Step 4; that temporary pause was explicitly released December 10, 2026.
+
+## Production specification
+
+### Source and reference custody
+- AGENTS.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/title-screen.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/asset-register.json @ d43bc46ab86651e69211592da42c5920340e0045
+- design/decisions.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/visual-spec.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/coverage.json @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/plans/BRD-001-wordmark-r01.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-04-fox-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-05-bear-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-06-bunny-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-07-axolotl-family.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/characters/CH-02-mrs-birdsong.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/characters/CH-03-button.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/scenes/CF-03-the-cottage-at-twilight.png @ d43bc46ab86651e69211592da42c5920340e0045
+Four first-stage toys: orange fox with triangular ears, cream muzzle/chest/tail tip; golden-brown bear with round ears, cream muzzle/belly and broad little paws; cream bunny with upright pink-lined ears, pink nose and round tail; pink axolotl with three distinct external fronds per side, rounded head and low tapering tail. Small dark oval eyes, fixed gentle expressions, stitched felt. Mrs. Birdsong: twin yarn buns, pale swept hair, round brass glasses, mauve knit sweater, olive trousers, brown boots. Button: tiny round rust/cream bird with lavender stitched wing edges, ochre beak/feet and tuft. Closed egg has diagonal alternating felt bands, stitches and speckles, no cracks/glow. CF-03 miniature cottage reference: rose shingle roof, arched door and round window. The eight pinned image plates were actually inspected; the user-attached Trees & Ground Cover master was visually inspected in chat for T01 rounded blossom crown and T02 weeping strands; repository binary retrieval of the master failed, so no byte-equivalence claim. T01/T02 individual production art remains unaccepted; CF-03 is a concept target, not final ARC-001 architecture. No new artistic acceptance inferred. Attach actual references and recheck acceptance before generation.
+
+### Identity
+Wide view: curved painted toy chest center-right below a rounded wooden window; quiet indigo/lavender wall at left reserved for live title and menu. Warm lantern on far right, cool upper-right moonlight, soft leftward shadows. Fox and bear slightly behind, bunny and axolotl forward; Mrs. Birdsong near rear edge with Button beside her. Every face and silhouette visible. Egg on draped knit blanket, tiny cottage and folded letter at sides, book/pressed flower small accents. Parted embroidered curtains, glimpse of quilt, two distinctive stars above subdued Cloudblossom and Lantern Willow. No owner or live toys. Portrait: title top, window behind chest, toys middle, quiet menu zone below. Shared visual assets reflow rather than simply crop.
+
+### Panel layout
+Landscape 3:2; upper 65% MASTER VIGNETTE, unlettered wide 16:9 illustration. Lower 35% PORTRAIT REFLOW, VALUE & NEGATIVE SPACE, FELT / WOOD / WINDOW DETAILS, LIGHTING & PALETTE. Labels outside art. Add second page if necessary to keep full scene and detail legible.
+
+### Scale and proportion
+Chest width = 1.0; toy body heights 0.20–0.32 chest width (bunny ears taller), Birdsong ~0.34, Button ~0.10, egg ~0.12, cottage ~0.16. Gentle three-quarter view from slightly above chest, one contact plane and horizon. Wide 16:9, portrait 9:16; proposed scene-relative dimensions, not metres.
+
+### Materials and palette
+Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes. Gouache/watercolor, paper grain, painted wood, felt, embroidery, knit and muted brass, warm amber/cool lavender.
+
+### States and technical breakdown
+Quiet night master, portrait reflow, values, material detail and warm/cool light breakdown; no seasonal requirements for symbolic scene.
+
+### Negative space and applicability
+Readable ears, faces, gills, tails, separated silhouettes and support contacts. Deliberate UI negative space, no baked lettering/buttons. No 3D mesh/rig or real-room dimensions.
+
+### Permitted variation
+Optically adjust placement and lighting; keep six inanimate toys, closed egg, two stars, tree silhouettes, no growth spoilers, owner or playable room. No spending, restricted transfers, game/Studio implementation or public release authorized.
+
+### Acceptance
+Faithful toy identities, natural cherished arrangement, restrained keepsakes, clear focal hierarchy, warmth/nostalgia, mobile readable scene and no baked UI. Review against actual references.
+
+## Image-generation brief
+
+Create BRD-002 — Bedroom Composition · r01, landscape 3:2 Celestial Folkcraft professional concept plate. Hero unlettered nighttime storybook bedroom corner, curved painted toy chest under arched window, knitted blanket, four Hatchling felt toys, Mrs. Birdsong and Button as ordinary inanimate dolls. Use actual attached character plates: fox orange/cream triangular ears; bear round ears golden brown; bunny cream upright pink ears; axolotl pink external gills and low tail; Birdsong twin buns, glasses, mauve knit and Button rust/cream with stitched lavender wings. Closed stitched egg, miniature rose-roof cottage, folded letter, small book/pressed flower and lantern. Warm amber right light and cool upper-right moonlight; indigo sky, two stars, soft Cloudblossom and Lantern Willow forms. Quiet blank left wall for logo/menu, no lettering or buttons. Bottom PORTRAIT REFLOW, VALUE & NEGATIVE SPACE, FELT / WOOD / WINDOW DETAILS, LIGHTING & PALETTE. Gouache softness, tactile fabric, no glossy plastic, clutter, moving toys or later growth forms. Midnight indigo #29334F, dusty lavender #A99BC9, warm parchment #F5E6CC, honey amber #E3B675, dusty rose #C98E9E, woodland sage #91AA78, mulberry #58303F, wood #A47E5D. Provisional D-031 opening palette, not replacement material recipes.
+
+## Handoff and approval boundary
+
+Attach the actual eight inspected plates and original master tree image when generating; accepted brand artwork not needed for unlettered master. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. The founder explicitly released the temporary Step 4 hold December 10, 2026; resume generation on request when actual dependencies are met. Name and rights clearance remain separate. No images generated.

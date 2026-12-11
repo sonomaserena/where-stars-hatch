@@ -26,7 +26,7 @@
     "avoid": {
       "title": "Do not include",
       "sources": ["design/visual-spec.md#1-artistic-and-production-identity"],
-      "text": "No photorealism, plastic shine, thick black outlines, flat uniform surfaces, visual noise, glitter, neon colours, heavy bloom, lens effects, cluttered scenery, invented characters, logos or watermarks."
+      "text": "No photorealism, plastic shine, thick black outlines, flat uniform surfaces, visual noise, glitter, neon colours, heavy bloom, lens effects, cluttered scenery, watermarks, or invented characters and logos."
     },
     "decisions": {
       "title": "Relevant decisions",

@@ -236,7 +236,7 @@ test('a child draft never overwrites the parent, approved or locked panels, and 
 
 test('every layout family: a register assignment scaffolds, fills and composes into a valid project', async () => {
   const families = layoutEntries().map((e) => e.key);
-  assert.equal(families.length, 18);
+  assert.equal(families.length, 23);
   for (const key of families) {
     const a = lib.register.assignments.find((x) => layoutForAssignment(x)?.key === key && !lib.production.links[x.id]?.hold && !(lib.production.links[x.id]?.dependsOn ?? []).length);
     assert.ok(a, `an assignment for ${key}`);

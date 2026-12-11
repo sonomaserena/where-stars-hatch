@@ -1,0 +1,228 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "motion-storyboard",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Motion studies and storyboard",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · MOTION & STORYBOARD",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "studies",
+   "title": "Motion studies",
+   "sidebar": {
+    "width": 220,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "motion",
+      "default": "MOTION"
+     },
+     {
+      "kind": "body",
+      "id": "motion-text",
+      "default": "[What moves, how far and why. What must never move.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "timing",
+      "default": "TIMING"
+     },
+     {
+      "kind": "body",
+      "id": "timing-text",
+      "default": "[Durations, easing and loops. Proposed until checked on device.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "reduced",
+      "default": "REDUCED MOTION"
+     },
+     {
+      "kind": "body",
+      "id": "reduced-text",
+      "default": "[The still or instant equivalent for every movement.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "baseline",
+     "weight": 1.3,
+     "sections": [
+      {
+       "id": "baseline",
+       "title": "STATIC BASELINE",
+       "panels": [
+        {
+         "id": "baseline",
+         "label": "BASELINE",
+         "span": 2
+        }
+       ]
+      },
+      {
+       "id": "states",
+       "title": "STATES & EXTREMES",
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "layers",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "layers",
+       "title": "LAYERS & MASKS",
+       "repeat": {
+        "prefix": "layer",
+        "label": "LAYER",
+        "role": "detail",
+        "default": 4,
+        "min": 1,
+        "max": 8
+       }
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "optional": true,
+       "swatches": {
+        "default": 8,
+        "min": 2,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "storyboard",
+   "title": "Storyboard",
+   "optional": true,
+   "rows": [
+    {
+     "id": "beats-a",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "beats-a",
+       "title": "STORYBOARD",
+       "repeat": {
+        "prefix": "beat",
+        "label": "BEAT",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "beats-b",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "beats-b",
+       "title": "STORYBOARD, CONTINUED",
+       "optional": true,
+       "repeat": {
+        "prefix": "beat",
+        "label": "BEAT",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "alternates",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "alt-a",
+       "title": "REDUCED MOTION",
+       "optional": true,
+       "repeat": {
+        "prefix": "still",
+        "label": "STILL",
+        "role": "art",
+        "default": 2,
+        "min": 1,
+        "max": 4,
+        "lettering": true
+       }
+      },
+      {
+       "id": "alt-b",
+       "title": "SOUND",
+       "optional": true,
+       "repeat": {
+        "prefix": "cue",
+        "label": "CUE",
+        "role": "detail",
+        "default": 3,
+        "min": 1,
+        "max": 4
+       }
+      },
+      {
+       "id": "timing",
+       "title": "TIMING",
+       "optional": true,
+       "panels": [
+        {
+         "id": "timing",
+         "label": "TIMELINE",
+         "role": "diagram",
+         "span": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

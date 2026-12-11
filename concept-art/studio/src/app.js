@@ -22,7 +22,7 @@ import { createWorkspace } from './workspace.js';
 import { createGuideUI } from './guide-ui.js';
 import { copyToClipboard } from './clipboard.js';
 import { createTextViewer } from './text-viewer.js';
-import { applyPanelGuide, validatePanelGuide, parsePanelGuide, guideLayout } from './panel-guide.js';
+import { applyPanelGuide, validatePanelGuide, parsePanelGuide, guideLayout, letteringPlanText } from './panel-guide.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
 import { REVIEW_STATES, REQUIREMENT_KINDS, PACKAGE_FORMAT, panels, setReview, readinessReview, identityOf, registerAssignment, planLink, inheritFromPlan,
@@ -1696,7 +1696,8 @@ async function newSheetForPlan(planId, { guide: pasted = null, source = 'reposit
   const [id, rev] = family.split('@');
   const ref = { id, revision: Number(rev), options: guideLayout(g) };
   const { template, layout } = await resolveTemplate(ref, loadJson);
-  const r = validatePanelGuide(g, { template, layout, plan: p, family, artwork: state.library.artwork });
+  const planText = await letteringPlanText(g, p, async (path) => { const res = await fetch(new URL(path, REPO_ROOT), { cache: 'no-store' }); if (!res.ok) throw Error(res.status); return res.text(); });
+  const r = validatePanelGuide(g, { template, layout, plan: p, family, artwork: state.library.artwork, planText });
   if (r.errors.length) throw Error(`The panel guide does not fit: ${r.errors.slice(0, 3).join(' ')}${r.errors.length > 3 ? ` (and ${r.errors.length - 3} more)` : ''}`);
   const project = newProject(ref, { id: await freshDraftId(p.id), asset: { code: '', title: '', category: CATALOG[family]?.title ?? '' } });
   await openProject(project, {});

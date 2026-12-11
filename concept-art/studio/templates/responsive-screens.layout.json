@@ -1,0 +1,251 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "responsive-screens",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Responsive screens, controls and flow",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · RESPONSIVE INTERFACE",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "screens",
+   "title": "Screens",
+   "rows": [
+    {
+     "id": "state-a",
+     "weight": 1.33,
+     "sections": [
+      {
+       "id": "state-a",
+       "title": "FIRST VISIT",
+       "panels": [
+        {
+         "id": "phone-portrait",
+         "label": "PHONE",
+         "sublabel": "portrait 9:16",
+         "span": 0.5625,
+         "lettering": true
+        },
+        {
+         "id": "phone-landscape",
+         "label": "PHONE",
+         "sublabel": "landscape 16:9",
+         "span": 1.778,
+         "lettering": true
+        },
+        {
+         "id": "tablet-portrait",
+         "label": "TABLET",
+         "sublabel": "portrait 3:4",
+         "span": 0.75,
+         "lettering": true
+        },
+        {
+         "id": "tablet-landscape",
+         "label": "TABLET",
+         "sublabel": "landscape 4:3",
+         "span": 1.333,
+         "lettering": true
+        },
+        {
+         "id": "desktop",
+         "label": "DESKTOP",
+         "sublabel": "landscape 16:9",
+         "span": 1.778,
+         "lettering": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "state-b",
+     "weight": 1.33,
+     "sections": [
+      {
+       "id": "state-b",
+       "title": "RETURNING VISIT",
+       "optional": true,
+       "panels": [
+        {
+         "id": "phone-portrait",
+         "label": "PHONE",
+         "sublabel": "portrait 9:16",
+         "span": 0.5625,
+         "lettering": true
+        },
+        {
+         "id": "phone-landscape",
+         "label": "PHONE",
+         "sublabel": "landscape 16:9",
+         "span": 1.778,
+         "lettering": true
+        },
+        {
+         "id": "tablet-portrait",
+         "label": "TABLET",
+         "sublabel": "portrait 3:4",
+         "span": 0.75,
+         "lettering": true
+        },
+        {
+         "id": "tablet-landscape",
+         "label": "TABLET",
+         "sublabel": "landscape 4:3",
+         "span": 1.333,
+         "lettering": true
+        },
+        {
+         "id": "desktop",
+         "label": "DESKTOP",
+         "sublabel": "landscape 16:9",
+         "span": 1.778,
+         "lettering": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "system",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "safe-area",
+       "title": "SAFE AREA",
+       "optional": true,
+       "panels": [
+        {
+         "id": "safe-area",
+         "label": "SAFE AREA",
+         "role": "diagram",
+         "span": 1.6
+        }
+       ]
+      },
+      {
+       "id": "type",
+       "title": "TYPE & TOKENS",
+       "optional": true,
+       "panels": [
+        {
+         "id": "type",
+         "label": "TYPE SCALE",
+         "role": "diagram",
+         "span": 1.6
+        }
+       ]
+      },
+      {
+       "id": "screen-notes",
+       "title": "NOTES",
+       "optional": true,
+       "span": 1.4,
+       "notes": "[Touch targets, focus order, safe areas and reduced motion.]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "states",
+   "title": "States and flow",
+   "optional": true,
+   "rows": [
+    {
+     "id": "controls",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "controls",
+       "title": "CONTROL STATES",
+       "repeat": {
+        "prefix": "state",
+        "label": "STATE",
+        "role": "detail",
+        "default": 4,
+        "min": 1,
+        "max": 6,
+        "lettering": true
+       }
+      },
+      {
+       "id": "dialogs",
+       "title": "DIALOGS",
+       "optional": true,
+       "repeat": {
+        "prefix": "dialog",
+        "label": "DIALOG",
+        "role": "art",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "flow",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "flow",
+       "title": "FLOW",
+       "optional": true,
+       "repeat": {
+        "prefix": "step",
+        "label": "STEP",
+        "role": "art",
+        "default": 5,
+        "min": 2,
+        "max": 8,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "support",
+     "weight": 0.7,
+     "sections": [
+      {
+       "id": "access",
+       "title": "ACCESSIBILITY",
+       "optional": true,
+       "repeat": {
+        "prefix": "access",
+        "label": "CHECK",
+        "role": "diagram",
+        "default": 3,
+        "min": 1,
+        "max": 5
+       }
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "optional": true,
+       "swatches": {
+        "default": 5,
+        "min": 2,
+        "max": 8
+       }
+      },
+      {
+       "id": "state-notes",
+       "title": "NOTES",
+       "optional": true,
+       "span": 1.6,
+       "notes": "[Pressed, focused and disabled behaviour. Confirmation wording comes from the plan.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

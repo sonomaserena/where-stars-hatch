@@ -391,6 +391,23 @@ export const BRIEF_STYLE = {
   reference: 'Celestial Folkcraft. Retain the approved character exactly: proportions, face, palette and textile grain. Parchment-neutral background, nothing cropped.',
 };
 export const NO_TEXT = 'No text, labels, numbers or captions inside the picture: the Studio and the game set them.';
+
+// Lettering (D-048): a panel its family marks lettering: true may carry exact text its guide quotes from the approved
+// plan (a wordmark, a menu label), and only in a generated or plate picture. Every other picture keeps NO_TEXT.
+export function letteringOf(template, project, sid) {
+  const e = project?.production?.guide?.panels?.[sid];
+  const slot = template?.slots?.find((s) => s.id === sid);
+  const list = Array.isArray(e?.lettering) ? e.lettering.filter((t) => typeof t === 'string' && t.trim()) : [];
+  return slot?.lettering && list.length && ['generate', 'plate'].includes(e.mode ?? 'generate') ? list : null;
+}
+export const quoteLettering = (list) => list.map((t) => `"${t}"`).join(', ');
+// The text rule for one picture or a set: NO_TEXT unless a panel's guide gives exact lettering.
+export function textRule(template, project, ids, label = (sid) => sid) {
+  const lettered = ids.map((sid) => [sid, letteringOf(template, project, sid)]).filter(([, l]) => l);
+  if (!lettered.length) return NO_TEXT;
+  if (ids.length === 1) return `Lettering: the picture contains exactly this text and nothing else: ${quoteLettering(lettered[0][1])}. Spell it exactly as written here; no other words, labels, numbers or captions.`;
+  return `Lettering: ${lettered.map(([sid, l]) => `${label(sid)} contains exactly ${quoteLettering(l)}`).join('; ')}, spelled exactly as written here. No other text, labels, numbers or captions in any picture.`;
+}
 const BRIEF_SET = {
   '3d': 'Keep one scale, one ground line and one light across these panels so they read as a set.',
   '2d': 'Keep one palette, type scale and light across these panels so they read as one interface.',
@@ -421,8 +438,9 @@ export function panelBrief(template, project, slotIds, { plan = null, register =
     '',
     'Panels:',
     ...ps.map((p) => { const g = project.production?.guide?.panels?.[p.id];
-      return `- ${p.label}${p.sublabel ? ` (${p.sublabel})` : ''}, ${p.role}${p.required ? ', required' : ''}: ${ratio(p.box)} panel; deliver at least ${Math.ceil(p.box.w * 3)} × ${Math.ceil(p.box.h * 3)} px so it stays sharp at 3× export.${g?.subject ? ` Show: ${g.subject.trim()}` : ''}`; }),
-    NO_TEXT,
+      const l = letteringOf(template, project, p.id);
+      return `- ${p.label}${p.sublabel ? ` (${p.sublabel})` : ''}, ${p.role}${p.required ? ', required' : ''}: ${ratio(p.box)} panel; deliver at least ${Math.ceil(p.box.w * 3)} × ${Math.ceil(p.box.h * 3)} px so it stays sharp at 3× export.${g?.subject ? ` Show: ${g.subject.trim()}` : ''}${l ? ` Lettering, exactly: ${quoteLettering(l)}.` : ''}`; }),
+    textRule(template, project, ps.map((p) => p.id), (sid) => ps.find((p) => p.id === sid).label),
     ps.length > 1 ? BRIEF_SET[dest] ?? BRIEF_SET['3d'] : null,
     '',
     ...fields.map((f) => `${f}: ${spec[f]}`),

@@ -25,6 +25,11 @@ export const CATALOG = {
   'wordmark-identity@1': L('wordmark-identity', 'Wordmark, emblem and icons', 'single', '2D graphics and interface'),
   'layered-graphic@1': L('layered-graphic', 'Layered scene or responsive graphic', 'multi', '2D graphics and interface'),
   'interface-states@1': L('interface-states', 'Interface screens and states', 'multi', '2D graphics and interface'),
+  'brand-identity@1': L('brand-identity', 'Brand identity: wordmark, emblem and icons', 'single', 'Experience design'),
+  'illustration-master@1': L('illustration-master', 'Illustration master and studies', 'single', 'Experience design'),
+  'component-library@1': L('component-library', 'Modular components and layers', 'multi', 'Experience design'),
+  'responsive-screens@1': L('responsive-screens', 'Responsive screens, controls and flow', 'multi', 'Experience design'),
+  'motion-storyboard@1': L('motion-storyboard', 'Motion studies and storyboard', 'multi', 'Experience design'),
   'collection-lineup@1': L('collection-lineup', 'Collection lineup', 'multi', 'Collections and systems'),
   'system-study@1': L('system-study', 'System, composition or comparison', 'multi', 'Collections and systems'),
   'tree-species@1': { kind: 'template', path: 'templates/tree-species-v1.json', title: 'Tree species, M1 pilot (fixed T01 layout)' },
@@ -42,7 +47,9 @@ export const CATEGORY_LAYOUTS = {
 
 // Sheet purposes whose subject calls for a different family than the category default (category:purpose).
 export const PURPOSE_LAYOUTS = {
-  'branding:wordmark': 'wordmark-identity@1', 'branding:emblem-icons': 'wordmark-identity@1', 'interface:celestial-icons': 'wordmark-identity@1',
+  'branding:wordmark': 'brand-identity@1', 'branding:emblem-icons': 'brand-identity@1', 'branding:bedroom-composition': 'illustration-master@1',
+  'branding:modular-layers': 'component-library@1', 'branding:responsive-menu': 'responsive-screens@1', 'branding:atmosphere-transition': 'motion-storyboard@1',
+  'interface:celestial-icons': 'wordmark-identity@1',
   'interface:guide-illustration': 'layered-graphic@1', 'wardrobe:collection': 'wardrobe-fitting@1', 'decor:overview': 'collection-lineup@1',
   'architecture:atmosphere': 'atmosphere-phases@1',
 };

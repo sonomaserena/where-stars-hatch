@@ -1,0 +1,202 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "illustration-master",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Illustration master and studies",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · ILLUSTRATION",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "master",
+   "title": "Master composition",
+   "sidebar": {
+    "width": 220,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "scene",
+      "default": "SCENE"
+     },
+     {
+      "kind": "body",
+      "id": "scene-text",
+      "default": "[What the picture must make a player feel first.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "hierarchy",
+      "default": "FIRST READ"
+     },
+     {
+      "kind": "body",
+      "id": "hierarchy-text",
+      "default": "[What reads first, second and third. Where the title and menu sit.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "layers",
+      "default": "LAYER PLAN"
+     },
+     {
+      "kind": "body",
+      "id": "layers-text",
+      "default": "[How the master separates into layers for the modular sheet.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "master",
+     "weight": 2.35,
+     "sections": [
+      {
+       "id": "master",
+       "title": "MASTER COMPOSITION",
+       "span": 1.778,
+       "panels": [
+        {
+         "id": "master",
+         "label": "MASTER",
+         "sublabel": "16:9 · unlettered",
+         "span": 1.778
+        }
+       ]
+      },
+      {
+       "id": "reflow",
+       "title": "PORTRAIT",
+       "optional": true,
+       "span": 0.5625,
+       "panels": [
+        {
+         "id": "reflow",
+         "label": "REFLOW",
+         "sublabel": "9:16",
+         "span": 0.5625
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "studies",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "values",
+       "title": "VALUES",
+       "optional": true,
+       "repeat": {
+        "prefix": "value",
+        "label": "VALUE",
+        "role": "diagram",
+        "default": 1,
+        "min": 1,
+        "max": 3
+       }
+      },
+      {
+       "id": "details",
+       "title": "DETAILS",
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "role": "detail",
+        "default": 3,
+        "min": 1,
+        "max": 5
+       }
+      },
+      {
+       "id": "light",
+       "title": "LIGHT",
+       "optional": true,
+       "repeat": {
+        "prefix": "light",
+        "label": "LIGHT",
+        "role": "art",
+        "default": 1,
+        "min": 1,
+        "max": 3
+       }
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "swatches": {
+        "default": 8,
+        "min": 3,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "title": "Further studies",
+   "optional": true,
+   "rows": [
+    {
+     "id": "more",
+     "weight": 2,
+     "sections": [
+      {
+       "id": "more",
+       "title": "FURTHER STUDIES",
+       "repeat": {
+        "prefix": "study",
+        "label": "STUDY",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "more-notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "more-notes",
+       "title": "NOTES",
+       "optional": true,
+       "notes": "[Rationale, rejected directions and open questions.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

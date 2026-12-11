@@ -1,0 +1,119 @@
+Please write a Where Stars Hatch panel guide for plan BRD-001-emblem-icons-r01 (Paired-star emblem and icon family, status approved).
+
+A panel guide organizes an approved plan panel by panel so the Concept Art Studio can prepare the sheet and write every image prompt. Organize only what the plan says. Do not invent subjects, change the design, approve anything or add artwork. Where the plan is silent or unclear, say so in "open" instead of guessing.
+
+Reply with one JSON block and nothing else, in exactly this shape:
+{
+  "format": "wsh-studio-panel-guide", "version": 1, "plan": "BRD-001-emblem-icons-r01", "family": "brand-identity@1",
+  "author": "who wrote it and when",
+  "layout": { "counts": { "primary": 1, "studies": 3, "lockups": 2, "variants": 4, "sizes": 3, "materials": 4, "app-icons": 5, "more": 4 }, "hiddenSections": [], "hiddenPages": [] },
+  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",
+  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],
+  "text": { "<text field id>": "sheet text taken from the plan" },
+  "swatches": "plan",
+  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },
+  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",
+      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",
+      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1, "lettering": ["exact text from the plan"] } },
+  "open": [ "questions the plan leaves open; use { \"text\": \"…\", \"blocking\": true } if it stops generation" ]
+}
+
+Rules:
+- Every picture panel below gets an entry. Mark it required when the plan needs it, even if the sheet does not.
+- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).
+- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.
+- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.
+- No text, labels or numbers in any picture; captions go in label and sublabel. The one exception: a panel marked "lettering allowed" below may list in "lettering" the exact words its picture carries (a wordmark, a menu or button label), each copied from the plan word for word. Leave "lettering" out everywhere else; the Studio refuses it on other panels and refuses any words the plan does not contain.
+- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.
+- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.
+- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).
+
+Picture panels at the default layout (brand-identity r1):
+- identity.primary.primary-1 · landscape 1.48:1 · needs 974 × 659 px · required by the sheet · lettering allowed
+- identity.studies.study-1 · portrait 1:1.43 · needs 459 × 659 px · required by the sheet · lettering allowed · in optional section studies
+- identity.studies.study-2 · portrait 1:1.43 · needs 459 × 659 px · lettering allowed · in optional section studies
+- identity.studies.study-3 · portrait 1:1.43 · needs 459 × 659 px · lettering allowed · in optional section studies
+- identity.construction.construction · landscape 1.48:1 · needs 974 × 659 px · required by the sheet · diagram · in optional section construction
+- identity.lockups.lockup-1 · landscape 1.45:1 · needs 561 × 387 px · required by the sheet · lettering allowed · in optional section lockups
+- identity.lockups.lockup-2 · landscape 1.45:1 · needs 561 × 387 px · lettering allowed · in optional section lockups
+- identity.variants.variant-1 · landscape 1.42:1 · needs 551 × 387 px · required by the sheet · lettering allowed
+- identity.variants.variant-2 · landscape 1.42:1 · needs 551 × 387 px · required by the sheet · lettering allowed
+- identity.variants.variant-3 · landscape 1.42:1 · needs 551 × 387 px · lettering allowed
+- identity.variants.variant-4 · landscape 1.42:1 · needs 551 × 387 px · lettering allowed
+- identity.clear-space.clear-space · landscape 1.76:1 · needs 682 × 387 px · required by the sheet · lettering allowed · diagram · in optional section clear-space
+- identity.sizes.size-1 · landscape 1.10:1 · needs 427 × 387 px · required by the sheet · lettering allowed · in optional section sizes
+- identity.sizes.size-2 · landscape 1.10:1 · needs 427 × 387 px · lettering allowed · in optional section sizes
+- identity.sizes.size-3 · landscape 1.10:1 · needs 427 × 387 px · lettering allowed · in optional section sizes
+- identity.app-icons.icon-1 · landscape 1.54:1 · needs 513 × 333 px · required by the sheet · in optional section app-icons
+- identity.app-icons.icon-2 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-3 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-4 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.app-icons.icon-5 · landscape 1.54:1 · needs 513 × 333 px · in optional section app-icons
+- identity.mask.mask · landscape 2.30:1 · needs 764 × 333 px · required by the sheet · diagram · in optional section mask
+- more.more.study-1 · portrait 1:1.70 · needs 1076 × 1832 px · required by the sheet · lettering allowed · on optional page more
+- more.more.study-2 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+- more.more.study-3 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+- more.more.study-4 · portrait 1:1.70 · needs 1076 × 1832 px · lettering allowed · on optional page more
+
+Count controls: primary 1–2 (default 1); studies 1–4 (default 3); lockups 1–4 (default 2); variants 2–6 (default 4); sizes 1–4 (default 3); materials 2–6 (default 4); app-icons 1–6 (default 5); more 1–8 (default 4).
+Optional sections (hide with layout.hiddenSections): studies (LETTERFORM STUDIES, page identity); construction (CONSTRUCTION, page identity); lockups (LOCKUPS, page identity); clear-space (CLEAR SPACE, page identity); sizes (SMALL SIZES, page identity); app-icons (ICONS & FAVICONS, page identity); mask (MASK & SAFE ZONE, page identity); more-notes (NOTES, page more).
+Optional pages (hide with layout.hiddenPages): more (Further studies).
+Panels that may carry lettering: identity.primary.primary-1, identity.studies.study-1, identity.studies.study-2, identity.studies.study-3, identity.lockups.lockup-1, identity.lockups.lockup-2, identity.variants.variant-1, identity.variants.variant-2, identity.variants.variant-3, identity.variants.variant-4, identity.clear-space.clear-space, identity.sizes.size-1, identity.sizes.size-2, identity.sizes.size-3, more.more.study-1, more.more.study-2, more.more.study-3, more.more.study-4.
+Text fields you may fill: identity.header.brand, identity.header.title, identity.header.kicker, identity.header.page, identity.footer.status, identity.footer.template, identity.footer.page, identity.sidebar.identity, identity.sidebar.identity-text, identity.sidebar.lettering, identity.sidebar.lettering-text, identity.sidebar.minimums, identity.sidebar.minimums-text, identity.sidebar.sources, identity.sidebar.sources-text, identity.primary.title, identity.studies.title, identity.construction.title, identity.lockups.title, identity.variants.title, identity.clear-space.title, identity.sizes.title, identity.materials.title, identity.app-icons.title, identity.mask.title, more.header.page, more.footer.template, more.footer.page, more.more.title, more.more-notes.title, more.more-notes.text.
+Swatches: identity.materials.swatch-1, identity.materials.swatch-2, identity.materials.swatch-3, identity.materials.swatch-4 ("plan" uses the plan's palette).
+
+The plan (concept-art/engine/plans/BRD-001-emblem-icons-r01.md):
+
+# BRD-001 — Paired-star emblem and icon family | r01
+
+- Status: `approved` (2026-12-10; founder explicitly approved all six saved branding concept plans). Immutable approval target: `d9d02804c8c38442617a552ae208d9086a53d54d`. The initial generation/prototype pause was released by the founder December 10, 2026.
+- Category: branding; assignment: BRD-001-emblem-icons; revision 01; no superseded revision.
+- Intended output: `BRD-001-emblem-icons-r01.png` (multiple pages use `BRD-001-emblem-icons-r01-p01.png` etc.; one logical assignment); register actual output/checksum later.
+- Structured brief: [BRD-001-emblem-icons-r01.json](BRD-001-emblem-icons-r01.json).
+- Source revision: `d43bc46ab86651e69211592da42c5920340e0045`. Original Step 3 planning checkpoint: the founder initially paused Step 4; that temporary pause was explicitly released December 10, 2026.
+
+## Production specification
+
+### Source and reference custody
+- AGENTS.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/title-screen.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/asset-register.json @ d43bc46ab86651e69211592da42c5920340e0045
+- design/decisions.md @ d43bc46ab86651e69211592da42c5920340e0045
+- design/visual-spec.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/coverage.json @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/README.md @ d43bc46ab86651e69211592da42c5920340e0045
+- concept-art/engine/plans/BRD-001-wordmark-r01.md @ d43bc46ab86651e69211592da42c5920340e0045
+Original emblem exploration; no external image reference necessary. Actual wordmark not generated.
+
+### Identity
+Two four-point stars with softened tapered tips, comparable weight and slight vertical offset, connected by one delicate curved thread; compatible with approved wordmark plan.
+
+### Panel layout
+Landscape 3:2. Top 45% PRIMARY EMBLEM (amber/indigo, mulberry/parchment) and CONSTRUCTION grid, optical axes and clear space. Middle 30% LIGHT/DARK/MONO, SIMPLIFIED SMALL MARK, WORDMARK RELATIONSHIP. Bottom 25% APP ICON / MASK and FAVICON 16/32/48 px, app icon 192/512 px targets, swatches. Additional page permitted if labels crowded.
+
+### Scale and proportion
+Normalized 100-unit square, star centers near (30,56)/(70,38), diameters 22–26 units, curve stops short of tips; clear space one star diameter; inner 60% mask-safe starting target. These are proposed optical anchors, not tested minima.
+
+### Materials and palette
+Flat #29334F #F5E6CC #E3B675 #58303F and black/white; no textured glyphs or bevel.
+
+### States and technical breakdown
+Primary, reverse, mono, tiny simplified mark, square/masked icon and favicon; companion lockup.
+
+### Negative space and applicability
+Preserve open space between stars, thread, mask edges; no 3D, seasonal or articulation requirements. Editable vectors and actual-size/mask tests after review.
+
+### Permitted variation
+Optical star shape, spacing, thread weight may vary, retain exactly two stars and one curve. No crescent, third star, invented wordmark or third-party imitation. No spending, restricted transfers, game/Studio implementation or public release authorized.
+
+### Acceptance
+Readable pair at target sizes; clean silhouette, independent SVG/PNG master after artistic review, mask safety, consistent accepted wordmark relationship and name/rights clearance.
+
+## Image-generation brief
+
+Design a 3:2 professional parchment brand sheet, BRD-001 — Emblem & Icons · r01, CELESTIAL FOLKCRAFT. Two softly tapered four-point stars, slight vertical offset and single delicate curved connecting thread. Show PRIMARY EMBLEM, CONSTRUCTION with grid/clear space, LIGHT / DARK / MONO, SIMPLIFIED SMALL MARK, WORDMARK RELATIONSHIP, APP ICON / MASK and FAVICON 16 / 32 / 48 px; icon targets 192 / 512 px. Flat amber on indigo, mulberry on parchment, black/white; label #29334F #F5E6CC #E3B675 #58303F. No bevel, gradient, extra stars or crescents. Use actual approved wordmark if supplied; otherwise mark a reserved wordmark silhouette PLACEHOLDER, no invented logo. All small-size samples illustrative.
+
+## Handoff and approval boundary
+
+No existing image required for independent emblem planning. Accepted wordmark artwork is a future dependency for final combined lockup; no wordmark image exists yet. Future accepted inputs must be retrieved and checked before generation; material design changes require a new saved revision. These dependencies do not represent existing approved output art. Manual category-aware brief, generic physical-asset compiler not executed because 3D boilerplate inappropriate; Markdown brief authoritative and JSON supports indexing. Founder approved this exact r01 on December 10, 2026, as part of the six-plan batch; retain the immutable approval target above. No further plan approval required unless materially revised. The founder explicitly released the temporary Step 4 hold December 10, 2026; resume generation on request when actual dependencies are met. Name and rights clearance remain separate. No images generated.

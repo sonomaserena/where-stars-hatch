@@ -1,0 +1,346 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "component-library",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Modular components and layers",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · MODULAR COMPONENTS",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "set-1",
+   "title": "Component set 1",
+   "sidebar": {
+    "width": 220,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "export",
+      "default": "LAYER EXPORT"
+     },
+     {
+      "kind": "body",
+      "id": "export-text",
+      "default": "[Each part exported separately with transparency, at the master's scale.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "registration",
+      "default": "REGISTRATION"
+     },
+     {
+      "kind": "body",
+      "id": "registration-text",
+      "default": "[Shared canvas, origin and z-order. How parts reassemble exactly.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "naming",
+      "default": "NAMING"
+     },
+     {
+      "kind": "body",
+      "id": "naming-text",
+      "default": "[File names and manifest order.]",
+      "height": 48
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "parts-1",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "parts-1",
+       "title": "PARTS",
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 5,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "more-1",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "more-1",
+       "title": "MORE PARTS",
+       "optional": true,
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "assembly-1",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "details-1",
+       "title": "DETAILS",
+       "optional": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "role": "detail",
+        "default": 2,
+        "min": 1,
+        "max": 4
+       }
+      },
+      {
+       "id": "assembly-1",
+       "title": "ASSEMBLY",
+       "optional": true,
+       "panels": [
+        {
+         "id": "stack",
+         "label": "Z-ORDER",
+         "role": "diagram"
+        },
+        {
+         "id": "assembled",
+         "label": "ASSEMBLED"
+        }
+       ]
+      },
+      {
+       "id": "manifest-1",
+       "title": "MANIFEST",
+       "optional": true,
+       "span": 1.6,
+       "notes": "[Layer names, order and depth, back to front.]"
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "optional": true,
+       "swatches": {
+        "default": 8,
+        "min": 2,
+        "max": 8
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-2",
+   "title": "Component set 2",
+   "optional": true,
+   "rows": [
+    {
+     "id": "parts-2",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "parts-2",
+       "title": "PARTS",
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 5,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "more-2",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "more-2",
+       "title": "MORE PARTS",
+       "optional": true,
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "assembly-2",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "details-2",
+       "title": "DETAILS",
+       "optional": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "role": "detail",
+        "default": 2,
+        "min": 1,
+        "max": 4
+       }
+      },
+      {
+       "id": "assembly-2",
+       "title": "ASSEMBLY",
+       "optional": true,
+       "panels": [
+        {
+         "id": "stack",
+         "label": "Z-ORDER",
+         "role": "diagram"
+        },
+        {
+         "id": "assembled",
+         "label": "ASSEMBLED"
+        }
+       ]
+      },
+      {
+       "id": "manifest-2",
+       "title": "MANIFEST",
+       "optional": true,
+       "span": 1.6,
+       "notes": "[Layer names, order and depth, back to front.]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "set-3",
+   "title": "Component set 3",
+   "optional": true,
+   "rows": [
+    {
+     "id": "parts-3",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "parts-3",
+       "title": "PARTS",
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 5,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "more-3",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "more-3",
+       "title": "MORE PARTS",
+       "optional": true,
+       "repeat": {
+        "prefix": "part",
+        "label": "PART",
+        "sublabel": "transparent",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "assembly-3",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "details-3",
+       "title": "DETAILS",
+       "optional": true,
+       "repeat": {
+        "prefix": "detail",
+        "label": "DETAIL",
+        "role": "detail",
+        "default": 2,
+        "min": 1,
+        "max": 4
+       }
+      },
+      {
+       "id": "assembly-3",
+       "title": "ASSEMBLY",
+       "optional": true,
+       "panels": [
+        {
+         "id": "stack",
+         "label": "Z-ORDER",
+         "role": "diagram"
+        },
+        {
+         "id": "assembled",
+         "label": "ASSEMBLED"
+        }
+       ]
+      },
+      {
+       "id": "manifest-3",
+       "title": "MANIFEST",
+       "optional": true,
+       "span": 1.6,
+       "notes": "[Layer names, order and depth, back to front.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

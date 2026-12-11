@@ -3,7 +3,7 @@
 // it shows, how it is made and what it must match. The Studio adds what only it knows (geometry, generator canvas,
 // palette, canonical context) and compiles every prompt the same way on every device and in the agent.
 // Pure and DOM-free. A guide is data: it is parsed as JSON and never executed. It cannot approve, lock or review.
-import { panels, identityOf, sheetDestination, APPROVED_PLAN, inheritFromPlan, BRIEF_STYLE, NO_TEXT } from './production.js';
+import { panels, identityOf, sheetDestination, APPROVED_PLAN, inheritFromPlan, BRIEF_STYLE, textRule, quoteLettering } from './production.js';
 import { paletteOf } from './batch.js';
 import { layoutControls } from './layout.js';
 import { sizeOptions, parseSize } from './sunburst-cost.js';
@@ -31,11 +31,12 @@ const SHAPE = {
   reference: { id: STR, path: STR, role: STR, required: BOOL, note: STR },
   group: { subject: STR, purpose: STR, from: STR, panels: ARR },
   panel: { label: STR, sublabel: STR, required: BOOL, mode: STR, group: STR, drawn: OBJ, purpose: STR, from: STR, subject: STR,
-    match: ARR, references: ARR, exclude: STR, order: NUM, note: STR },
+    match: ARR, references: ARR, exclude: STR, order: NUM, note: STR, lettering: ARR },
   drawn: { kind: STR, marks: ARR, unit: STR, text: STR },
   open: { text: STR, blocking: BOOL },
   swatch: { name: STR, hex: STR, valueSource: STR },
 };
+export const LETTERING_MAX = { strings: 12, length: 80 };
 const LIMIT = { label: 60, sublabel: 90, subject: 3000, purpose: 600, consistency: 2000, other: 4000 };
 const kindOf = (v) => (Array.isArray(v) ? ARR : v === null ? 'null' : typeof v);
 
@@ -69,6 +70,10 @@ export function checkGuideShape(g) {
     if (!fields(p, SHAPE.panel, `guide.panels.${id}`, errors)) continue;
     if (p.mode && !MODES.includes(p.mode)) errors.push(`guide.panels.${id}.mode must be one of ${MODES.join(', ')}`);
     if (p.drawn) fields(p.drawn, SHAPE.drawn, `guide.panels.${id}.drawn`, errors);
+    if (Array.isArray(p.lettering)) {
+      if (p.lettering.length > LETTERING_MAX.strings) errors.push(`guide.panels.${id}.lettering has ${p.lettering.length} entries; the limit is ${LETTERING_MAX.strings}`);
+      p.lettering.forEach((t, i) => { if (typeof t !== STR || !t.trim() || t.length > LETTERING_MAX.length) errors.push(`guide.panels.${id}.lettering[${i}] must be text of 1 to ${LETTERING_MAX.length} characters`); });
+    }
   }
   (g.open ?? []).forEach((o, i) => { if (typeof o !== STR) fields(o, SHAPE.open, `guide.open[${i}]`, errors); });
   if (kindOf(g.swatches) === OBJ) for (const [id, s] of Object.entries(g.swatches)) fields(s, SHAPE.swatch, `guide.swatches.${id}`, errors);
@@ -90,6 +95,13 @@ export function parsePanelGuide(text) {
   return { guide, errors: checkGuideShape(guide) };
 }
 
+// The approved plan's full text, fetched only when a guide quotes lettering, so validation can check it word for word.
+// fetchText(path) returns the text or throws; offline, validation falls back to the plan's indexed brief and spec.
+export async function letteringPlanText(g, plan, fetchText) {
+  if (!plan?.markdown || !Object.values(g?.panels ?? {}).some((p) => Array.isArray(p?.lettering) && p.lettering.length)) return '';
+  try { return (await fetchText(plan.markdown)) ?? ''; } catch { return ''; }
+}
+
 export const openItems = (g) => (g?.open ?? []).map((o) => (typeof o === 'string' ? { text: o, blocking: false } : { blocking: !!o.blocking, text: o.text ?? '' }));
 export const modeOf = (gp) => gp?.mode ?? 'generate';
 export const guideOf = (project) => project?.production?.guide ?? null;
@@ -104,7 +116,10 @@ export function guideLayout(g) {
 
 // template: compiled with the guide's layout options; layout: the family's layout source (for its controls);
 // plan: the library's plan entry; family: the family key the plan's assignment resolves to; artwork: library art.
-export function validatePanelGuide(g, { template, layout = null, plan = null, family = null, artwork = null } = {}) {
+// Every string in a plan entry, for checking that lettering quotes the approved plan exactly.
+const planStrings = (v) => (typeof v === STR ? [v] : Array.isArray(v) ? v.flatMap(planStrings) : v && typeof v === OBJ ? Object.values(v).flatMap(planStrings) : []);
+
+export function validatePanelGuide(g, { template, layout = null, plan = null, family = null, artwork = null, planText = '' } = {}) {
   const errors = checkGuideShape(g), warnings = [];
   if (errors.length && kindOf(g) !== OBJ) return { errors, warnings };
   if (!plan) errors.push(`Plan ${g.plan} is not in this Studio build.`);
@@ -161,6 +176,14 @@ export function validatePanelGuide(g, { template, layout = null, plan = null, fa
     for (const r of p.references ?? []) if (!refIds.has(r)) errors.push(`panels.${id}: reference ${r} is not in guide.references.`);
     if (p.label !== undefined && !texts.has(`${id}.label`)) warnings.push(`panels.${id}: this panel has no caption on the sheet, so its label is kept only as guidance.`);
     if (p.sublabel !== undefined && !texts.has(`${id}.sublabel`)) warnings.push(`panels.${id}: this panel has no second caption line, so its sublabel is kept only as guidance.`);
+    if (p.lettering?.length) {
+      if (!slot.lettering) errors.push(`panels.${id}: this picture stays unlettered; lettering is allowed only on the panels this family marks for it (${[...images.values()].filter((s) => s.lettering).map((s) => s.id).slice(0, 4).join(', ') || 'none on this sheet'}).`);
+      else {
+        const source = [planText, ...planStrings(plan ?? {})].join('\n');
+        for (const t of p.lettering) if (typeof t === STR && t.trim() && !source.includes(t)) errors.push(`panels.${id}: lettering "${t}" is not in the approved plan word for word; quote the plan exactly.`);
+        if (!['generate', 'plate'].includes(m)) warnings.push(`panels.${id}: lettering is used only in generated and plate prompts; for ${m} panels it is kept as guidance.`);
+      }
+    }
   }
   for (const [gid, gr] of Object.entries(g.groups ?? {})) {
     const list = gr.panels ?? [];
@@ -394,7 +417,7 @@ export function itemPrompt(template, project, item, { plan = null, register = nu
   if (keep?.text) lines.push(keep.text);
   const exclude = item.ids.map((sid) => gp[sid]?.exclude).filter(Boolean);
   lines.push(`Avoid: ${[ctx.avoid?.text?.replace(/^(No|Avoid)\s/i, '').replace(/\.$/, ''), ...exclude].filter(Boolean).map((s) => s.replace(/\.$/, '')).join('; ')}.`);
-  lines.push(NO_TEXT);
+  lines.push(textRule(template, project, item.ids, (sid) => (item.kind === 'plate' ? `cell ${item.ids.indexOf(sid) + 1}` : `the ${label(sid)} picture`)));
   const shape = (sid) => { const b = all.find((p) => p.id === sid).box; return shapeName(b.w, b.h); };
   const box0 = all.find((p) => p.id === item.ids[0]).box;
   const full = item.kind === 'panel' && Math.abs((W / H) / (box0.w / box0.h) - 1) < 0.03;
@@ -469,11 +492,14 @@ export function guideRequest(template, layout, plan, { family, planText = '' } =
   const texts = new Set(template.slots.filter((s) => s.kind === 'text' && !s.contentFrom).map((s) => s.id));
   const fields = template.slots.filter((s) => s.kind === 'text' && !s.contentFrom && !/\.(sub)?label$/.test(s.id)).map((s) => s.id);
   const swatches = template.slots.filter((s) => s.kind === 'swatch' && !s.contentFrom).map((s) => s.id);
-  const counts = layout ? layoutControls(layout).counts : [];
+  const controls = layout ? layoutControls(layout) : { counts: [], sections: [], pages: [] };
+  const counts = controls.counts;
+  const lettered = images.filter((s) => s.lettering);
+  const optSections = new Set(controls.sections.map((x) => x.id)), optPages = new Set(controls.pages.map((x) => x.id));
   const row = (s) => {
     const r = s.box.w / s.box.h;
     const shape = Math.abs(r - 1) < 0.03 ? 'square' : r > 1 ? `landscape ${r.toFixed(2)}:1` : `portrait 1:${(1 / r).toFixed(2)}`;
-    return `- ${s.id} · ${shape} · needs ${Math.ceil(s.box.w * EXPORT_SCALE)} × ${Math.ceil(s.box.h * EXPORT_SCALE)} px${s.required ? ' · required by the sheet' : ''}${texts.has(`${s.id}.label`) ? '' : ' · no caption'}${texts.has(`${s.id}.sublabel`) ? ' · has a second caption line' : ''}`;
+    return `- ${s.id} · ${shape} · needs ${Math.ceil(s.box.w * EXPORT_SCALE)} × ${Math.ceil(s.box.h * EXPORT_SCALE)} px${s.required ? ' · required by the sheet' : ''}${texts.has(`${s.id}.label`) ? '' : ' · no caption'}${texts.has(`${s.id}.sublabel`) ? ' · has a second caption line' : ''}${s.lettering ? ' · lettering allowed' : ''}${s.role === 'diagram' ? ' · diagram' : ''}${optSections.has(s.section) ? ` · in optional section ${s.section}` : optPages.has(s.page) ? ` · on optional page ${s.page}` : ''}`;
   };
   return [
     `Please write a Where Stars Hatch panel guide for plan ${plan.id} (${plan.title}, status ${plan.status}).`,
@@ -484,7 +510,7 @@ export function guideRequest(template, layout, plan, { family, planText = '' } =
     '{',
     `  "format": "${PANEL_GUIDE_FORMAT}", "version": ${PANEL_GUIDE_VERSION}, "plan": "${plan.id}", "family": "${family}",`,
     '  "author": "who wrote it and when",',
-    `  "layout": { "counts": { ${counts.map((c) => `"${c.id}": ${c.default}`).join(', ')} } },`,
+    `  "layout": { "counts": { ${counts.map((c) => `"${c.id}": ${c.default}`).join(', ')} }${controls.sections.length ? ', "hiddenSections": []' : ''}${controls.pages.length ? ', "hiddenPages": []' : ''} },`,
     '  "consistency": "what must stay identical across every picture (subjects, order, scale, materials)",',
     '  "references": [ { "id": "short-id", "path": "concept-art/…png from the plan", "role": "what it shows", "required": false } ],',
     '  "text": { "<text field id>": "sheet text taken from the plan" },',
@@ -492,7 +518,7 @@ export function guideRequest(template, layout, plan, { family, planText = '' } =
     '  "groups": { "<group id>": { "purpose": "why these panels share one picture", "panels": ["<panel id>", "<panel id>"] } },',
     '  "panels": { "<panel id>": { "label": "CAPTION", "sublabel": "second caption line", "required": true, "mode": "generate",',
     '      "purpose": "what this panel proves", "from": "the plan passage it comes from", "subject": "what the picture shows, in plain words",',
-    '      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1 } },',
+    `      "match": ["<panel id made earlier that this must match>"], "references": ["short-id"], "exclude": "anything to keep out", "order": 1${lettered.length ? ', "lettering": ["exact text from the plan"]' : ''} } },`,
     '  "open": [ "questions the plan leaves open; use { \\"text\\": \\"…\\", \\"blocking\\": true } if it stops generation" ]',
     '}',
     '',
@@ -501,13 +527,20 @@ export function guideRequest(template, layout, plan, { family, planText = '' } =
     '- mode is generate (its own picture), plate (several panels made as one picture and split by the Studio: give them the same group, list them in groups, and give each a subject), drawn (the Studio draws it: "drawn": { "kind": "ruler", "marks": ["0", "0.5", "1"], "unit": "W" } or { "kind": "none", "text": "None" }), supplied (existing artwork) or hidden (an optional panel the plan does not use).',
     '- Plate only panels of the same shape that must match closely, two or three at a time. The Studio checks sharpness and makes them separately if a plate would lose any.',
     '- The first picture that sets the look gets "order": 1; panels that must match it list it in "match". Never match in a circle.',
-    '- No text, labels or numbers in any picture; captions go in label and sublabel.',
+    ...(lettered.length
+      ? ['- No text, labels or numbers in any picture; captions go in label and sublabel. The one exception: a panel marked "lettering allowed" below may list in "lettering" the exact words its picture carries (a wordmark, a menu or button label), each copied from the plan word for word. Leave "lettering" out everywhere else; the Studio refuses it on other panels and refuses any words the plan does not contain.']
+      : ['- No text, labels or numbers in any picture; captions go in label and sublabel.']),
+    '- Use supplied for panels made outside image generation: vector lettering and geometry, construction grids, measured diagrams, UI mockups drawn to exact dimensions, timing charts, and accepted artwork brought in from earlier sheets. Use generate only where an illustration is wanted. Diagrams below are usually supplied or drawn.',
+    ...(controls.sections.length || controls.pages.length ? ['- An optional section or page the plan does not use goes in layout.hiddenSections or layout.hiddenPages; its panels then disappear, so give them no entries. Hide nothing the plan asks for.'] : []),
     '- If you change a count in layout.counts, panel ids follow it (…-1 to …-N).',
     '',
     `Picture panels at the default layout (${template.id} r${template.revision}):`,
     ...images.map(row),
     '',
     counts.length ? `Count controls: ${counts.map((c) => `${c.id} ${c.min}–${c.max} (default ${c.default})`).join('; ')}.` : 'This sheet has no count controls.',
+    ...(controls.sections.length ? [`Optional sections (hide with layout.hiddenSections): ${controls.sections.map((c) => `${c.id} (${c.title}, page ${c.page})`).join('; ')}.`] : []),
+    ...(controls.pages.length ? [`Optional pages (hide with layout.hiddenPages): ${controls.pages.map((c) => `${c.id} (${c.title})`).join('; ')}.`] : []),
+    ...(lettered.length ? [`Panels that may carry lettering: ${lettered.map((s) => s.id).join(', ')}.`] : []),
     `Text fields you may fill: ${fields.join(', ') || 'none'}.`,
     `Swatches: ${swatches.join(', ') || 'none'} ("plan" uses the plan's palette).`,
     '',

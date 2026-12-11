@@ -42,7 +42,11 @@ test('group and system sheets move to the lineup and system families; purpose ov
   assert.equal(by('T02-species-turnaround'), 'environment-tree@1', 'accepted T02 route unchanged');
   const group = register.sheetAssignments.find((s) => s.category === 'tree' && s.approach === 'group');
   assert.equal(layoutForAssignment(group).key, 'collection-lineup@1');
-  assert.equal(by('BRD-001-wordmark'), 'wordmark-identity@1');
+  // Experience Design (D-048): the six Where Wonder Sleeps sheets each open on a reusable 2D family.
+  for (const [id, key] of [['BRD-001-wordmark', 'brand-identity@1'], ['BRD-001-emblem-icons', 'brand-identity@1'],
+    ['BRD-002-bedroom-composition', 'illustration-master@1'], ['BRD-002-modular-layers', 'component-library@1'],
+    ['BRD-003-responsive-menu', 'responsive-screens@1'], ['BRD-002-atmosphere-transition', 'motion-storyboard@1']]) assert.equal(by(id), key, id);
+  assert.equal(by('UI-002-celestial-icons'), 'wordmark-identity@1', 'existing icon route unchanged');
   assert.equal(by('UI-001-guide-illustration'), 'layered-graphic@1');
   assert.equal(by('LGT-001-phase-comparison'), 'atmosphere-phases@1', 'multi-subject family keeps its system sheets');
   const system = register.sheetAssignments.find((s) => s.category === 'wildlife' && s.approach === 'system');

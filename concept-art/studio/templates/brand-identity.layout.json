@@ -1,0 +1,274 @@
+{
+ "format": "wsh-studio-layout",
+ "id": "brand-identity",
+ "revision": 1,
+ "tokens": 1,
+ "title": "Brand identity: wordmark, emblem and icons",
+ "category": "graphics",
+ "coverageKey": "branding",
+ "header": {
+  "family": "CELESTIAL FOLKCRAFT · BRAND IDENTITY",
+  "title": "[Asset ID] — [Asset Name]"
+ },
+ "pages": [
+  {
+   "id": "identity",
+   "title": "Identity system",
+   "sidebar": {
+    "width": 262,
+    "blocks": [
+     {
+      "kind": "heading",
+      "id": "identity",
+      "default": "IDENTITY"
+     },
+     {
+      "kind": "body",
+      "id": "identity-text",
+      "default": "[What the mark names, where it appears and what it must feel like.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "lettering",
+      "default": "LETTERING"
+     },
+     {
+      "kind": "body",
+      "id": "lettering-text",
+      "default": "[Letterform source, licence and editable-vector status. Exact approved text.]",
+      "height": 78
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "minimums",
+      "default": "CLEAR SPACE & MINIMUMS"
+     },
+     {
+      "kind": "body",
+      "id": "minimums-text",
+      "default": "[Clear space and smallest sizes. Proposed until checked on device.]",
+      "height": 62
+     },
+     {
+      "kind": "divider"
+     },
+     {
+      "kind": "heading",
+      "id": "sources",
+      "default": "SOURCES & STATUS"
+     },
+     {
+      "kind": "body",
+      "id": "sources-text",
+      "default": "[Plan path and revision. Approved references. Output and technical status.]",
+      "height": 78
+     }
+    ]
+   },
+   "rows": [
+    {
+     "id": "hero",
+     "weight": 1.5,
+     "sections": [
+      {
+       "id": "primary",
+       "title": "PRIMARY MARK",
+       "repeat": {
+        "prefix": "primary",
+        "label": "PRIMARY",
+        "role": "art",
+        "default": 1,
+        "min": 1,
+        "max": 2,
+        "span": 2,
+        "lettering": true
+       }
+      },
+      {
+       "id": "studies",
+       "title": "LETTERFORM STUDIES",
+       "optional": true,
+       "repeat": {
+        "prefix": "study",
+        "label": "STUDY",
+        "role": "detail",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "lettering": true
+       }
+      },
+      {
+       "id": "construction",
+       "title": "CONSTRUCTION",
+       "optional": true,
+       "span": 2,
+       "panels": [
+        {
+         "id": "construction",
+         "label": "CONSTRUCTION",
+         "role": "diagram",
+         "span": 1.4
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "variants",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "lockups",
+       "title": "LOCKUPS",
+       "optional": true,
+       "repeat": {
+        "prefix": "lockup",
+        "label": "LOCKUP",
+        "role": "art",
+        "default": 2,
+        "min": 1,
+        "max": 4,
+        "lettering": true
+       }
+      },
+      {
+       "id": "variants",
+       "title": "LIGHT, DARK & MONO",
+       "repeat": {
+        "prefix": "variant",
+        "label": "VARIANT",
+        "role": "art",
+        "default": 4,
+        "min": 2,
+        "max": 6,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "use",
+     "weight": 1,
+     "sections": [
+      {
+       "id": "clear-space",
+       "title": "CLEAR SPACE",
+       "optional": true,
+       "panels": [
+        {
+         "id": "clear-space",
+         "label": "CLEAR SPACE",
+         "role": "diagram",
+         "span": 1.5,
+         "lettering": true
+        }
+       ]
+      },
+      {
+       "id": "sizes",
+       "title": "SMALL SIZES",
+       "optional": true,
+       "repeat": {
+        "prefix": "size",
+        "label": "SIZE",
+        "role": "detail",
+        "default": 3,
+        "min": 1,
+        "max": 4,
+        "lettering": true
+       }
+      },
+      {
+       "id": "materials",
+       "title": "PALETTE",
+       "swatches": {
+        "default": 4,
+        "min": 2,
+        "max": 6
+       },
+       "span": 3
+      }
+     ]
+    },
+    {
+     "id": "applications",
+     "weight": 0.9,
+     "sections": [
+      {
+       "id": "app-icons",
+       "title": "ICONS & FAVICONS",
+       "optional": true,
+       "repeat": {
+        "prefix": "icon",
+        "label": "ICON",
+        "role": "detail",
+        "default": 5,
+        "min": 1,
+        "max": 6
+       }
+      },
+      {
+       "id": "mask",
+       "title": "MASK & SAFE ZONE",
+       "optional": true,
+       "panels": [
+        {
+         "id": "mask",
+         "label": "MASK",
+         "role": "diagram",
+         "span": 1.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "title": "Further studies",
+   "optional": true,
+   "rows": [
+    {
+     "id": "more",
+     "weight": 2,
+     "sections": [
+      {
+       "id": "more",
+       "title": "FURTHER STUDIES",
+       "repeat": {
+        "prefix": "study",
+        "label": "STUDY",
+        "role": "art",
+        "default": 4,
+        "min": 1,
+        "max": 8,
+        "lettering": true
+       }
+      }
+     ]
+    },
+    {
+     "id": "more-notes",
+     "weight": 0.5,
+     "sections": [
+      {
+       "id": "more-notes",
+       "title": "NOTES",
+       "optional": true,
+       "notes": "[Rationale, rejected directions and open questions.]"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

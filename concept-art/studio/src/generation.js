@@ -2,7 +2,7 @@
 // selectively from the approved plan, the canonical generation context, the register, the sheet and the
 // founder's reference choices. Provider-independent: the same package is copied into ChatGPT by hand or
 // sent to Sunburst, so both routes get identical prompts and references. Pure and DOM-free.
-import { panels, identityOf, sheetDestination, APPROVED_PLAN, SPEC_FOR_SECTION, NO_TEXT } from './production.js';
+import { panels, identityOf, sheetDestination, APPROVED_PLAN, SPEC_FOR_SECTION, letteringOf, quoteLettering, textRule } from './production.js';
 import { paletteOf } from './batch.js';
 import { holdFor } from './holds.js';
 import { displayName, sourceName, placementsOf, distinguish } from './artwork-names.js';
@@ -147,7 +147,8 @@ function layoutText(template, project, target, plan = null) {
     const shared = new Map();
     const body = chosen.map((p) => {
       const g = gp[p.id];
-      const line = `${p.label}${p.sublabel ? ` — ${p.sublabel}` : ''} (${shape(p.box)}${p.section ? `, ${p.section.replace(/-/g, ' ')} section` : ''}).`;
+      const l = letteringOf(template, project, p.id);
+      const line = `${p.label}${p.sublabel ? ` — ${p.sublabel}` : ''} (${shape(p.box)}${p.section ? `, ${p.section.replace(/-/g, ' ')} section` : ''}).${l ? ` Lettering, exactly: ${quoteLettering(l)}.` : ''}`;
       if (g?.subject) return `${line} Show: ${g.subject.trim()}${g.purpose ? ` Purpose: ${g.purpose.trim()}` : ''}`;
       const fields = (SPEC_FOR_SECTION[p.section] ?? ['identity']).filter((f) => spec[f]);
       const passage = fields.map((f) => plainSentences(spec[f], 500)).join(' ');
@@ -164,7 +165,9 @@ function layoutText(template, project, target, plan = null) {
     groups.get(k).push(p);
   }
   const head = `One complete production concept sheet, ${template.canvas.width} × ${template.canvas.height} (landscape ${(template.canvas.width / template.canvas.height).toFixed(2)}:1), with a title, the panels below in reading order and a labelled swatch strip. Labels sit outside the artwork.`;
-  return [head, ...[...groups].map(([sec, list]) => `${sec.replace(/-/g, ' ').toUpperCase()}: ${list.map((p) => `${p.label} (${shape(p.box)}${p.required ? '' : ', optional'})`).join('; ')}`)].join('\n');
+  const lettered = chosen.map((p) => [p, letteringOf(template, project, p.id)]).filter(([, l]) => l);
+  return [head, ...[...groups].map(([sec, list]) => `${sec.replace(/-/g, ' ').toUpperCase()}: ${list.map((p) => `${p.label} (${shape(p.box)}${p.required ? '' : ', optional'})`).join('; ')}`),
+    ...(lettered.length ? [`Lettering inside the artwork, and only here: ${lettered.map(([p, l]) => `${p.label} ${quoteLettering(l)}`).join('; ')}. Spell it exactly; every other picture stays unlettered.`] : [])].join('\n');
 }
 
 // Assemble the package. options: target { kind: 'sheet' } | { kind: 'panels', ids }, mode 'generate' | 'edit',
@@ -246,10 +249,12 @@ export function assemblePackage({ template, project, register = null, plan = nul
     add('production', context?.destinations?.[dest]?.title, context?.destinations?.[dest]?.text, `destination ${dest}`);
     const keep = references.length ? ctx.preserve : ctx['preserve-unreferenced'] ?? ctx.preserve;
     add('preserve', keep?.title, [keep?.text, spec.variation ? `Permitted variation only: ${plainSentences(spec.variation, 500)}` : ''].filter(Boolean).join('\n'), keep?.sources?.join(', '));
-    add('avoid', ctx.avoid?.title, [ctx.avoid?.text, forPanels ? NO_TEXT : ''].filter(Boolean).join('\n'), ctx.avoid?.sources?.join(', '));
+    const lettered = forPanels && target.ids.some((sid) => letteringOf(template, project, sid));
+    const labelOf = (sid) => `the ${panels(template, project).find((p) => p.id === sid)?.label ?? sid} picture`;
+    add('avoid', ctx.avoid?.title, [ctx.avoid?.text, forPanels ? textRule(template, project, target.ids, labelOf) : ''].filter(Boolean).join('\n'), ctx.avoid?.sources?.join(', '));
     add('decisions', ctx.decisions?.title, ctx.decisions?.text, ctx.decisions?.sources?.join(', '));
     add('repeat', 'Critical (repeated)', forPanels
-      ? `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Make only ${n === 1 ? 'this panel' : 'these panels'}: no text inside the picture, nothing cropped, nothing added that the plan does not ask for.`
+      ? `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Make only ${n === 1 ? 'this panel' : 'these panels'}: ${lettered ? 'no text inside the picture except the exact lettering named above' : 'no text inside the picture'}, nothing cropped, nothing added that the plan does not ask for.`
       : `${references.length ? 'Match the identity in Image 1 exactly. ' : ''}Every panel labelled outside the artwork, nothing cropped, nothing added that the plan does not ask for, the same design in every view.`, 'prompting practice');
   }
   const assembled = sections.filter((s) => s.on).map((s) => `${s.title.toUpperCase()}\n${s.text}`).join('\n\n');

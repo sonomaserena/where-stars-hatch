@@ -19,13 +19,14 @@ export function themeFromTokens(tokens) {
   };
 }
 
-// Resolve repeat sections and counts into concrete panel lists.
+// Resolve repeat sections and counts into concrete panel lists. A panel or repeat marked lettering: true may
+// carry exact, plan-approved text inside its picture (a wordmark, a menu); every other picture stays unlettered.
 export function sectionPanels(section, options = {}) {
   if (section.panels) return section.panels.map((p) => ({ span: 1, role: 'art', required: true, ...p }));
   if (section.repeat) {
     const r = section.repeat;
     const n = clamp(options.counts?.[section.id] ?? r.default, r.min, r.max);
-    return Array.from({ length: n }, (_, i) => ({ id: `${r.prefix}-${i + 1}`, label: r.label ? `${r.label} ${i + 1}` : '', sublabel: r.sublabel ?? '', role: r.role ?? 'detail', required: i < r.min, span: 1 }));
+    return Array.from({ length: n }, (_, i) => ({ id: `${r.prefix}-${i + 1}`, label: r.label ? `${r.label} ${i + 1}` : '', sublabel: r.sublabel ?? '', role: r.role ?? 'detail', required: i < r.min, span: r.span ?? 1, ...(r.lettering ? { lettering: true } : {}) }));
   }
   return [];
 }
@@ -234,7 +235,7 @@ function compileSection(sec, pg, b, tokens, options, ctx) {
     const sid = `${id}.${p.id}`;
     ids.push({ sid, required: p.required });
     const placeholder = `${p.role === 'diagram' ? 'Diagram' : p.role === 'detail' ? 'Detail' : 'Artwork'}${p.label ? ' · ' + p.label.replace(/\n/g, ' ') : ''}`;
-    ctx.add({ id: sid, kind: 'image', layer: 'art', role: p.role, box: box(x, inner.y, w, artH), placeholder, section: sec.id, required: p.required, ...(sec.baseline ? { baseline: id } : {}) });
+    ctx.add({ id: sid, kind: 'image', layer: 'art', role: p.role, box: box(x, inner.y, w, artH), placeholder, section: sec.id, required: p.required, ...(p.lettering ? { lettering: true } : {}), ...(sec.baseline ? { baseline: id } : {}) });
     ctx.add({ id: `${sid}.label`, kind: 'text', layer: 'labels', style: 'label', anchor: 'middle', box: box(x - g / 2, inner.y + artH + cap.gap, w + g, cap.labelHeight), default: p.label ?? '', section: sec.id });
     if (hasSub) ctx.add({ id: `${sid}.sublabel`, kind: 'text', layer: 'labels', style: 'sublabel', anchor: 'middle', box: box(x - g / 2, inner.y + artH + cap.gap + cap.labelHeight, w + g, cap.sublabelHeight), default: p.sublabel ?? '', section: sec.id });
     x += w + g;
