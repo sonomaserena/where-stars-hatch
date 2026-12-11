@@ -53,10 +53,12 @@ The six BRD rows are held by another writer and already have plans.
 
 Built in `concept-planner/`. It has the commands `reconcile`, `recommend`, `prepare`, `import`, `validate`, `refresh`, `resume`, `packet` and `withdraw`; durable checkpoints; and a portable request and results format. It makes no paid calls and needs no credentials.
 
-**Exit gate.** `node --test concept-planner/test/planner.test.mjs` runs 13 tests, all passing (December 11, 2026). They run on fixtures, against the real Studio checker and compiler. A batch resumes and skips verified work. Changed inputs and concurrent revisions stop the write path. Duplicates, held assignments and invalid guides are refused. An imported approval claim or review record is refused, and injected instructions in results trigger nothing.
+**Exit gate.** `node --test concept-planner/test/planner.test.mjs` ran 13 tests, all passing (December 11, 2026; 14 after the pilot). They run on fixtures, against the real Studio checker and compiler. A batch resumes and skips verified work. Changed inputs and concurrent revisions stop the write path. Duplicates, held assignments and invalid guides are refused. An imported approval claim or review record is refused, and injected instructions in results trigger nothing.
 
 **Not tested here.** No full Studio or agent suite was run, because no Studio module changed. No browser or device check was needed, since P1 has no user interface.
 
 ## P2: pilot
 
-In progress on the same branch; the pilot record follows at its checkpoint.
+Batch PB-20261211-01 saved three plans to main for founder review: ARC-001-blueprint-r01, COL-011-overview-r01 and CH-04-hatchling-expressions-r01, all `awaiting-approval` and verified byte for byte at `6f565e4`. The pilot found three tooling defects, now fixed; the planner tests now number 14. See the [pilot record](pilot.md) and the [review packet](../../concept-planner/runs/PB-20261211-01/review-packet.md).
+
+**Gate.** P2 closes when the founder reviews the packet. P3 waits for that review, and P4 for founder acceptance of the pilot.

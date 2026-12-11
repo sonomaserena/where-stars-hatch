@@ -18,9 +18,10 @@ export const AUDIT_PATH = 'research/master-prompt-coverage/phase-1/coverage.json
 export const OVERLAY_PATH = 'research/master-prompt-coverage/phase-2/coverage-overlay.json';
 export const ACTIVE_PATH = 'concept-planner/active-work.json';
 
-// Sources every plan in a batch depends on. A change to one of these makes unfinished work stale.
+// Sources every plan in a batch depends on. A change to one of these makes unfinished work stale. The branch register is
+// deliberately absent: it changes with every branch record and says nothing about a plan's content.
 export const SHARED_SOURCES = [
-  'AGENTS.md', 'governance/branches.md', 'design/visual-spec.md', 'design/asset-register.json',
+  'AGENTS.md', 'design/visual-spec.md', 'design/asset-register.json',
   'concept-art/engine/README.md', 'concept-art/engine/coverage.json', 'concept-art/engine/generation-context.json',
   'concept-art/engine/brief.mjs', 'concept-art/studio/src/panel-guide.js', 'concept-art/studio/src/catalog.js',
   'concept-art/studio/holds.json', ACTIVE_PATH,

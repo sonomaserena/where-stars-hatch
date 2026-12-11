@@ -165,7 +165,8 @@ async function main() {
   return 0;
 }
 
-main().then((code) => process.exit(code), (e) => {
-  if (e instanceof Refusal) { process.stderr.write(e.reasons.map((r) => `refused: ${r}`).join('\n') + '\n'); process.exit(1); }
-  process.stderr.write(`${e.stack ?? e}\n`); process.exit(2);
+// Set exitCode rather than calling process.exit, which would cut off a large report still flushing to a pipe.
+main().then((code) => { process.exitCode = code; }, (e) => {
+  if (e instanceof Refusal) { process.stderr.write(e.reasons.map((r) => `refused: ${r}`).join('\n') + '\n'); process.exitCode = 1; return; }
+  process.stderr.write(`${e.stack ?? e}\n`); process.exitCode = 2;
 });

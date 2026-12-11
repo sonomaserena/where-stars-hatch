@@ -131,9 +131,9 @@ A physical asset also needs a negative-space and articulation statement. A new p
 
 ## Tests
 
-`node --test concept-planner/test/planner.test.mjs` runs 13 focused tests against the real repository evidence, the real Studio checker and the real compiler. They write only to `concept-planner/test/.tmp`. They cover:
+`node --test concept-planner/test/planner.test.mjs` runs 14 focused tests against the real repository evidence, the real Studio checker and the real compiler. They write only to `concept-planner/test/.tmp`. They cover:
 
-- the reconciliation figures;
+- the reconciliation figures, reproduced with the P2 pilot's plans set aside, and the live state after it;
 - protected and prior work;
 - missing guides and supplemental scope;
 - unverified references and dependencies;
@@ -144,7 +144,8 @@ A physical asset also needs a negative-space and articulation statement. A new p
 - retry after interruption;
 - stale and concurrent changes;
 - injected approvals and instructions in imported results;
-- the plan gate.
+- the plan gate;
+- a large JSON report piped whole to another program.
 
 ## Not built yet
 

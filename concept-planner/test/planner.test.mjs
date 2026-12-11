@@ -15,12 +15,15 @@ import { inputsFor } from '../lib/context.mjs';
 
 const TMP = 'concept-planner/test/.tmp';
 const NOW = '2026-12-11T12:00:00.000Z';
-let ev, rec, rows, commit;
+let ev, rec, rows, commit, pre;
+// The P2 pilot's plans (batch PB-20261211-01). Setting them aside reproduces the evidence the Phase 2 audit counted.
+const PILOT = new Set(['ARC-001-blueprint-r01', 'COL-011-overview-r01', 'CH-04-hatchling-expressions-r01']);
 
 before(async () => {
   ev = await loadEvidence();
   rec = reconcile(ev);
   rows = rec.rows;
+  pre = reconcile({ ...ev, plans: ev.plans.filter((p) => !PILOT.has(p.id)) });
   commit = headCommit();
   rmSync(abs(TMP), { recursive: true, force: true });
   mkdirSync(abs(TMP), { recursive: true });
@@ -87,8 +90,13 @@ test('reconciliation reproduces the independent Phase 2 figures and counts every
   assert.equal(new Set(rows.map((r) => r.id)).size, rows.length);
   assert.equal(Object.values(s.dispositions).reduce((a, b) => a + b, 0), rows.length);
   // D-046 Phase 2: nine preserve/reuse rows; 194 active required assignments awaiting plans at the same evidence.
+  assert.equal(pre.summary.dispositions['preserve-accepted'], 9);
+  assert.equal(pre.summary.requiredWithoutPlan, 194);
+  // Live: the pilot's three saved plans are the only difference.
+  const piloted = rows.filter((r) => PILOT.has(r.plan?.id));
+  assert.equal(piloted.length, ev.plans.filter((p) => PILOT.has(p.id)).length);
+  assert.equal(s.requiredWithoutPlan, 194 - piloted.length);
   assert.equal(s.dispositions['preserve-accepted'], 9);
-  assert.equal(s.requiredWithoutPlan, 194);
 });
 
 test('protected identity and prior plans: accepted scope is preserved and an existing approved plan is reused, never re-planned', () => {
@@ -121,7 +129,14 @@ test('unverified references and dependencies block planning without inferring ac
   assert.ok(t01.blockers.some((b) => b.code === 'reference'));
   assert.match(t01.next.text, /^Resolve first:/);
   assert.equal(row('ARC-001-exterior').disposition, 'await-dependency');
-  assert.ok(row('ARC-001-blueprint').eligible, 'the head of the cottage chain is plannable');
+  const head = pre.rows.find((r) => r.id === 'ARC-001-blueprint');
+  assert.equal(head.disposition, 'new-plan');
+  assert.ok(head.eligible, 'the head of the cottage chain is plannable');
+  // Once its plan is saved it resumes, awaiting approval; a saved plan is not an accepted one, so the chain still waits.
+  if (row('ARC-001-blueprint').plan) {
+    assert.equal(row('ARC-001-blueprint').disposition, 'resume-plan');
+    assert.equal(row('ARC-001-exterior').disposition, 'await-dependency');
+  }
 });
 
 test('group, conditional and active-writer scope: registered subjects kept, optional work deferred, BRD left alone', () => {
@@ -255,4 +270,13 @@ test('checkAssignment works from bytes alone, so import and validate agree', asy
   const d = fixtureDeliverables();
   const bytes = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, Buffer.from(serialize[k](v))]));
   assert.deepEqual((await checkAssignment(b.assignments[0], bytes, ev)).errors, []);
+});
+
+test('a large JSON report reaches a pipe whole', async () => {
+  const { execFile } = await import('node:child_process');
+  const out = await new Promise((resolve, reject) => execFile(process.execPath, [abs('concept-planner/cli.mjs'), 'reconcile', '--json'],
+    { maxBuffer: 64 << 20 }, (err, stdout) => (err ? reject(err) : resolve(stdout))));
+  assert.ok(out.length > 65536, 'the report is larger than one pipe buffer');
+  const parsed = JSON.parse(out);
+  assert.equal(parsed.rows.length, rows.length);
 });

@@ -1,0 +1,325 @@
+{
+ "format": "wsh-concept-planner-batch",
+ "version": 1,
+ "id": "PB-20261211-01",
+ "created": "2026-12-11T12:14:39.874Z",
+ "actor": "Claude Code",
+ "purpose": "P2 pilot: physical, collection and supplemental assignments",
+ "predecessor": null,
+ "source": {
+  "commit": "5e9fe3d0d3f16fff03a068bcaa312d27ed1847fc",
+  "register": {
+   "path": "design/asset-register.json",
+   "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "version": 6
+  },
+  "shared": {
+   "AGENTS.md": "413732ee56d01fefd59f213645ff99d90603eb4c7f880d21e63c63e190c8ec8c",
+   "concept-art/engine/README.md": "8590c1f691d0f4f634cfbc55ee08876da48a9543d8e2115ca2d588c0efef894b",
+   "concept-art/engine/brief.mjs": "ee13d31185d8c06884be0aa466349ea12d1e93613f3e7e68de3c71509f18ae34",
+   "concept-art/engine/coverage.json": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2",
+   "concept-art/engine/generation-context.json": "c73cb8396ad400beadf8d661005561edea680aebdc9bc38dc27828869b26ab98",
+   "concept-art/studio/holds.json": "8a73dce6c24061f5424d36f091149b3f591c629ff4406f87723ba6e682578c63",
+   "concept-art/studio/src/catalog.js": "c7d98238821f4e865e0de7a942505d105cf822db5aaeb1eee23f8ec6f1fa1c28",
+   "concept-art/studio/src/panel-guide.js": "dc4f7a2e4acd00e518fa8ecd4450cc7397900f7e6958b91522526606248985ad",
+   "concept-planner/active-work.json": "d7ffb07a430c4850cf3d8b8040df1b934f5355ecf650a76c98d2e050e8dde988",
+   "design/asset-register.json": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "design/visual-spec.md": "7c817f23a1737c72dada1f0ae6cd1d9a09ca3805c21cb1f069d4d13b98f56de0",
+   "governance/branches.md": "fa0b649a9b940952ead14915181cf3a7ae18451a1b11550dc2cdd12376789bdc"
+  }
+ },
+ "assignments": [
+  {
+   "id": "ARC-001-blueprint",
+   "code": "ARC-001",
+   "category": "architecture",
+   "family": "architecture-documentation@1",
+   "disposition": "new-plan",
+   "target": "ARC-001-blueprint-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+    "brief": "concept-art/engine/plans/ARC-001-blueprint-r01.json",
+    "guide": "concept-art/engine/plans/ARC-001-blueprint-r01.guide.json"
+   },
+   "priority": {
+    "batch": 4,
+    "order": 131
+   },
+   "inputs": {
+    "register:assignment/ARC-001-blueprint": "af3d2fe4041a1fe12af516c4251ed0cb9ea79f2e520e2032a342e3b3424a5615",
+    "register:subjects/ARC-001-blueprint": "eba7f38a25145991d906d100d6a0068988dc6d9430c0f03d0d7ad47ffdb5aae2",
+    "coverage:architecture": "2ddd2174729f8d7c21e834d63a529ed29d79549be7a00227c06f6aa5589f9452",
+    "plans:ARC-001-blueprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/architecture-documentation.layout.json": "508b4a4dec5d5885ea57068c5dd2f33ad94db490d24371a29cb3ad049f4e8ce7",
+    "concept-art/places/LM-04-building-kit.png": "9e8ddae871d8ee4631b848e3455939beae4c1d2b67fdf89abd8ba478e23aece4",
+    "concept-art/scenes/CF-03-the-cottage-at-twilight.png": "91111f2e6848aac1fefd2ca7e2f80aee0fab547af8cccd9628495c2d22dc821e",
+    "design/cottage-spec.md": "b8b8c939c003f9526b89c9ac5b6943b95c8c09f013409c0014bbd2930b393e6b"
+   },
+   "state": "on-main",
+   "artifacts": {
+    "plan": "c72bfa66d08a0446bdab2d8f04ce6f260971568b1f33d60a992a2be24689cd7b",
+    "brief": "f7501eeda9d9c53e990262c7d059dfc333bb8a5e516ca8506f17a6023c053967",
+    "guide": "a0709183bb15085eee74991e6b249f0623514053f8d9d8eab875d1d21807e276"
+   },
+   "validation": {
+    "at": "2026-12-11T12:25:03.900Z",
+    "errors": [],
+    "warnings": [],
+    "studioLibrary": {
+     "status": "awaiting-approval",
+     "assignment": "ARC-001-blueprint",
+     "guideErrors": [],
+     "briefError": null
+    }
+   },
+   "blockers": [],
+   "open": [
+    {
+     "text": "All dimensions are provisional until a 3D blockout with actual avatar and companion meshes measures them; the blockout needs separate authorization.",
+     "blocking": false
+    },
+    {
+     "text": "Landmark balance of a ≈7.4 m cottage on the 7 m globe is untested; a stylized interior enlargement is the specification's fallback.",
+     "blocking": false
+    },
+    {
+     "text": "CF-03 shows a single star on the door; the paired-star emblem is designed in ARC-001-exterior.",
+     "blocking": false
+    },
+    {
+     "text": "No measured envelope yet for the largest companion with wings open; the overlay uses a labelled placeholder.",
+     "blocking": false
+    },
+    {
+     "text": "Flue clearance to the loft beds is unresolved.",
+     "blocking": false
+    },
+    {
+     "text": "Current game screenshots were not available to inspect.",
+     "blocking": false
+    }
+   ],
+   "next": "Present ARC-001-blueprint-r01 for the founder's approval of that exact revision.",
+   "history": [
+    {
+     "at": "2026-12-11T12:14:39.874Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T12:20:24.841Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:22:25.916Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:24:26.607Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:25:03.900Z",
+     "state": "on-main",
+     "note": "Verified byte for byte on origin/main."
+    }
+   ],
+   "proposals": "- Two pages used; the states page and settings section hidden because the exterior and atmosphere sheets own those states.\n- Measured diagrams supplied as vector drawings, illustrations generated.\n- Provisional dimension table in §4, each value a proposed blockout starting point.\n- Loft placed over the back-right, above the washroom and stair head.\n- Stair along the right wall, rising to a small landing.\n- Door swings inward; hinge side settled in the blockout.\n- Openings as listed in §3: round window front-right and arched window front-left as in CF-03, kitchen window rear-left, circular stained-glass window on the left wall by the reading nook, small high washroom window rear-right, loft dormer over the loft.\n- Chimney flue from the back hearth, passing the loft edge and leaving the roof right of the apex as in CF-03.\n- Separation groups for the camera cutaway: roof and front wall arc.\n- Six swatches with the values in §5.",
+   "verifiedOn": {
+    "ref": "origin/main",
+    "commit": "6f565e45531c0164184e9f5429a01305063683eb",
+    "at": "2026-12-11T12:25:03.900Z"
+   }
+  },
+  {
+   "id": "COL-011-overview",
+   "code": "COL-011",
+   "category": "terrain",
+   "family": "surface-study@1",
+   "disposition": "new-plan",
+   "target": "COL-011-overview-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/COL-011-overview-r01.md",
+    "brief": "concept-art/engine/plans/COL-011-overview-r01.json",
+    "guide": "concept-art/engine/plans/COL-011-overview-r01.guide.json"
+   },
+   "priority": {
+    "batch": 5,
+    "order": 23
+   },
+   "inputs": {
+    "register:assignment/COL-011-overview": "fc89b06772a02f0182e733fe9e831c032e42b3081ef4fd9cc51485f196e2efb0",
+    "register:subjects/COL-011-overview": "111c61da8c7eac09088ff892e4c3911cdfd83e3f413c218f405449f7cc69aed9",
+    "register:collection/COL-TER-01": "3043d7e85003a07b8e1cdc2e103a0363dcceaf5694cb622c53d3c4129923d9d2",
+    "coverage:terrain": "78bbeca6f5d70d0f529b5287223639d427c6d1b27f69468413ed8f82a380a0db",
+    "plans:COL-011-overview": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/surface-study.layout.json": "d3b913400b03f97ceacb6cd89c39907e8a2f6a7429cba8850d3a5adf9219e7eb"
+   },
+   "state": "on-main",
+   "artifacts": {
+    "plan": "3d6d81fbff013351fa49f260e413d76246844253db0e0b401200a6b2eccc3cc9",
+    "brief": "75d328faa1b81c21b3e767c68dfd669cce29e336bb252e07d5f831a8f8d25721",
+    "guide": "73e3837fc3c000c25f8ad3513cab317e51ff2450e927da0430ef0f6b786fb9f6"
+   },
+   "validation": {
+    "at": "2026-12-11T12:25:03.900Z",
+    "errors": [],
+    "warnings": [],
+    "studioLibrary": {
+     "status": "awaiting-approval",
+     "assignment": "COL-011-overview",
+     "guideErrors": [],
+     "briefError": null
+    }
+   },
+   "blockers": [],
+   "open": [
+    {
+     "text": "TER-002 Stone path and TER-004 Sand have no identity reference; both are proposed designs approved, if at all, with this plan.",
+     "blocking": false
+    },
+    {
+     "text": "Path widths and stone sizes are proposed until the world blockout measures them on the 7 m globe.",
+     "blocking": false
+    },
+    {
+     "text": "Where sand appears in the garden is not specified; the sheet shows it as a material and a transition only.",
+     "blocking": false
+    }
+   ],
+   "next": "Present COL-011-overview-r01 for the founder's approval of that exact revision.",
+   "history": [
+    {
+     "at": "2026-12-11T12:14:39.874Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T12:22:25.916Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:24:26.607Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:25:03.900Z",
+     "state": "on-main",
+     "note": "Verified byte for byte on origin/main."
+    }
+   ],
+   "proposals": "- Stone path as fitted irregular flagstones with moss joints, in the stepping stones' fieldstone.\n- Sand as fine warm pale sand with gentle ripples and a few pebble flecks.\n- Members shown as a 2 × 2 grid in register order.\n- States DRY, WET and FROSTED, with frost as a light dusting and full snow left to COL-012.\n- Four transitions: dirt to grass, stone to dirt, stepping stones in grass, sand to dirt.\n- Phone read on the planet's curve with a player doll and a fox hatchling.\n- Proposed widths and stone sizes in §4.\n- Five swatches with the values in §5, the sand value proposed without a reference.\n- Tint mask channels for moss, pebbles and a shared wet/frost overlay.",
+   "verifiedOn": {
+    "ref": "origin/main",
+    "commit": "6f565e45531c0164184e9f5429a01305063683eb",
+    "at": "2026-12-11T12:25:03.900Z"
+   }
+  },
+  {
+   "id": "CH-04-hatchling-expressions",
+   "code": "CH-04",
+   "category": "expression",
+   "family": "expression-sheet@1",
+   "disposition": "new-plan",
+   "target": "CH-04-hatchling-expressions-r01",
+   "revision": 1,
+   "deliverables": [
+    "plan",
+    "brief",
+    "guide"
+   ],
+   "paths": {
+    "plan": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.md",
+    "brief": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.json",
+    "guide": "concept-art/engine/plans/CH-04-hatchling-expressions-r01.guide.json"
+   },
+   "priority": {
+    "batch": 8,
+    "order": 86
+   },
+   "inputs": {
+    "register:assignment/CH-04-hatchling-expressions": "5ccd8582c7a376af2b23195a520e2bc65b70ffd79d6bc392e4c34875401d3d45",
+    "register:subjects/CH-04-hatchling-expressions": "0310c4f7178fe3dbc076b1bb28ab88cc26d91def43c910481b50d27c7fdc40a9",
+    "coverage:expression": "0df885fc9a3378880f8c7ccffbddb170a858da0b85048332157901a60b55c62f",
+    "plans:CH-04-hatchling-expressions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "concept-art/studio/templates/expression-sheet.layout.json": "fbe17d88d130cb5d48bbc94014303595018a0b3bfec53b69b8e912e0da07b7e0",
+    "concept-art/companions/CH-04-fox-family.png": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8"
+   },
+   "state": "on-main",
+   "artifacts": {
+    "plan": "4bab255ef171b7ee4301cb45661bf68d79e39484d7a3a46ce7dab9d9844a2c71",
+    "brief": "f6d621b3d55067a80a23177d3a7fcb808cc7c08196f2dc4c98124cc53bd4ff11",
+    "guide": "543aa49431fbf590f39d2bc5cb3dcf5326b7d209c59208b1f5df89ca93f87e22"
+   },
+   "validation": {
+    "at": "2026-12-11T12:25:03.900Z",
+    "errors": [],
+    "warnings": [],
+    "studioLibrary": {
+     "status": "awaiting-approval",
+     "assignment": "CH-04-hatchling-expressions",
+     "guideErrors": [],
+     "briefError": null
+    }
+   },
+   "blockers": [],
+   "open": [
+    {
+     "text": "The Venus inner-ear ornament is canonical from hatching but not clearly shown in CH-04 or CH-08; the sheet keeps CH-04's plain inner ears and expressions must leave the ornament visible.",
+     "blocking": false
+    },
+    {
+     "text": "CH-04's identity status is legacy and its wingless turnaround is unlabelled; a fresh Hatchling identity, if wanted, would be a separate sheet this one follows.",
+     "blocking": false
+    },
+    {
+     "text": "No fox hatchling model exists yet to check motion and deformation limits against.",
+     "blocking": false
+    }
+   ],
+   "next": "Present CH-04-hatchling-expressions-r01 for the founder's approval of that exact revision.",
+   "history": [
+    {
+     "at": "2026-12-11T12:14:39.874Z",
+     "state": "prepared",
+     "note": "Selected as new-plan."
+    },
+    {
+     "at": "2026-12-11T12:24:26.607Z",
+     "state": "validated",
+     "note": "Valid; not yet committed."
+    },
+    {
+     "at": "2026-12-11T12:25:03.900Z",
+     "state": "on-main",
+     "note": "Verified byte for byte on origin/main."
+    }
+   ],
+   "proposals": "- Facial direction for the five new states: happy, bashful, confused, proud and upset/pouty, as described in §3.\n- Grid order: the first six states in the main grid, the remaining seven in MORE EXPRESSIONS.\n- Body poses: sleepy stretch, curious head tilt, pounce and sweeping tail, adapted from the family's movements to hatchling anatomy.\n- MUTED shown with the happy state; REDUCED MOTION shown with the sleepy stretch.\n- Strip A delighted to neutral; Strip B startled to neutral; five steps each.\n- CH-04's unlabelled wingless turnaround treated as the Hatchling.",
+   "verifiedOn": {
+    "ref": "origin/main",
+    "commit": "6f565e45531c0164184e9f5429a01305063683eb",
+    "at": "2026-12-11T12:25:03.900Z"
+   }
+  }
+ ],
+ "reviewNotes": [],
+ "metrics": {}
+}
