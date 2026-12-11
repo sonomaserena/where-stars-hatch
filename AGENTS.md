@@ -36,6 +36,10 @@ Run the [read-only completion check](governance/branches.md) after fetching all 
 - Preserve founder observations as founder-confirmed evidence. Distinguish them from instrumented quantitative measurements, independently reproduced tests and unmeasured conditions. Record genuine remaining measurement obligations separately; do not use them to override functional acceptance. Only seek new testing when a specific material issue, a new test scope or an explicit owner instruction warrants it.
 - Acceptance applies to the assigned scope and does not silently authorize unrelated implementation, spending, production adoption or closure of other gates. Respect the owner's explicit approval and progression decisions.
 
+## Proportionate automated testing
+
+Founder direction, December 11, 2026, in force until the founder changes it: automated test runs consume the founder's usage allowance, so keep them proportionate. Write and run focused tests for new or changed code, and rerun only the existing tests of the modules actually changed. Do not run full Studio, agent or regression suites as a routine step, after every edit, or again for work already verified. Reserve a full suite for a deployment-ready checkpoint, a change to shared foundations (the project format, compositor or storage), or a specific failure that warrants it, and then run it once. Prefer one browser pass at the end of a feature to repeated screenshots. Report the tests actually run; do not imply a wider scope.
+
 ## Founder bandwidth and decision-making
 
 Founder direction, December 4, 2026, in force until the founder changes it:
