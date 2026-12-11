@@ -297,3 +297,20 @@ Founder-confirmed functional evidence (not independently instrumented measuremen
 - **Founder workflow.** Agents handle audits, plans, guides, captions, layout configuration, prompt compilation and tracking. The founder retains artistic decisions, exact plan approvals, generation authorization and artwork review. Keep the primary ChatGPT workflow and existing provider-independent compiler; no new provider, paid generation, automatic artwork generation, external transfer, deployment, runtime changes or broad connector/M6 multi-sheet execution is implied.
 
 **Next checkpoint:** produce the register-wide coverage audit and a prioritized backlog of missing plans/guides and specific blockers, then use that evidence to define the smallest implementation increment. This decision approves the direction, not completion of the audit, individual plan/artwork approval, or deployment.
+
+## D-046 · Accepted companion growth-stage art and production backlog terminology
+
+**December 11, 2026. Founder confirmation and clarification.** The founder explicitly accepted CH-32–35 after several rounds of concept artwork. All four existing repository sheets are accepted at the artistic identity-design scope and must be preserved, alongside previously accepted CH-28–31 (playable-slice D-028):
+
+- [CH-32 Axolotl Budling](../concept-art/companions/CH-32-axolotl-budling.png)
+- [CH-33 Axolotl Bloom](../concept-art/companions/CH-33-axolotl-bloom.png)
+- [CH-34 Fox Budling](../concept-art/companions/CH-34-fox-budling.png)
+- [CH-35 Fox Bloom](../concept-art/companions/CH-35-fox-bloom.png)
+
+The founder confirmed these sheets already exist in the repository and are satisfactory. No further recovery, artistic verdict or turnaround redesign is required. This acceptance does not certify technical measurements, runtime assets, or override canonical gameplay/genetic rules or existing model-work holds. Preserve supplemental studies independently.
+
+**Terminology for D-045:** a registered, unfinished assignment is outstanding scheduled work; it is not an unregistered identity, lost artwork or a newly discovered coverage gap. Distinguish awaiting plan, awaiting guide, prompt-ready, awaiting generation, awaiting review, accepted/preserve, and genuinely unavailable references or unaccounted-for required coverage. Never commission duplicate sheets to resolve a documentation-only discrepancy.
+
+The register already contains 27 required expression assignments: 12 companion expression studies (four Hatchlings and CH-28–35) at Priority 8; 15 player/resident studies (CH-10, CH-01–03, CH-17–27) at Priority 20. COL-024-overview is optional. Keep these existing assignments in their scheduled queues; no additional expression assignments or redesigns are implied. Any genuine uncovered requirement must be evidenced against registered coverage and accepted references before proposing new work.
+
+**Phase 2 reconciliation:** use this founder acceptance as evidence to close the four outstanding artistic verdicts in the Phase 1 snapshot at `1dfefcf`. Applying the same Phase 1 denominator and reuse method reduces the active required queue from 209 to 205 (nine reuse/preserve dispositions, one prompt-ready, 204 requiring preparation or verification). This is an arithmetic update to the snapshot, not a fresh audit of all other statuses. Retain the historical audit; refresh current derived coverage and inventory acceptance metadata in the next authorized reconciliation without reopening accepted designs. Proceed to guide backfill after reconciliation. No new art, spending, model work or deployment is authorized by this record.
