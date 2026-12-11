@@ -1,6 +1,6 @@
 # Where Stars Hatch · M6 agent-assisted Studio production
 
-**Stage 1 approved and implemented · December 11, 2026.** The founder approved Stage 1 (the local pilot) on December 11, 2026, and it is built as the [Studio agent](../studio-agent/README.md) ([D-041](../design/decisions.md)), awaiting founder acceptance on iPhone and iPad. Stages 2–4 below remain proposals, each needing its own approval; nothing here authorizes infrastructure, spending, generation or deployment.
+**Stage 1 approved and implemented · December 11, 2026.** The founder approved Stage 1 (the local pilot) on December 11, 2026, and it is built as the [Studio agent](../studio-agent/README.md) ([D-041](../design/decisions.md)). The founder accepted it on iPhone and iPad the same day. Stages 2–4 below remain proposals, each needing its own approval; nothing here authorizes infrastructure, spending, generation or deployment.
 
 *Original proposal, December 11, 2026.* Baseline: main at `f39c5335a1481c2a35260a5fbfeb2853e8f5a2b8`. No implementation, deployment, generation, account setup or acceptance test is part of this record.
 
