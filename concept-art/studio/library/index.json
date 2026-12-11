@@ -2578,6 +2578,140 @@
    "palette": []
   },
   {
+   "id": "COL-008-overview-r01",
+   "code": "COL-008",
+   "revision": 1,
+   "category": "material",
+   "title": "Soft textiles — collection overview",
+   "status": "approved",
+   "statusDate": "2026-12-10, founder local date",
+   "markdown": "concept-art/engine/plans/COL-008-overview-r01.md",
+   "json": "concept-art/engine/plans/COL-008-overview-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "governance/branches.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/README.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/manifest.tsv",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/engine/README.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "design/asset-register.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "design/doll-skin.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/engine/plans/MAT-015-surface-study-r01.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/studio/src/catalog.js",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/studio/templates/surface-study.layout.json",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "asset-foundry/materials/library.json",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "asset-foundry/rendering/visual-development.md",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/scenes/CF-06A-the-material-language.png",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    },
+    {
+     "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+     "commit": "39b98f63da49f6d01969d1ebd0485b7b0fcbb636"
+    }
+   ],
+   "brief": "COL-008-r01 · Soft textiles — collection overview\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\ngovernance/branches.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/README.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/manifest.tsv@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/engine/README.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/engine/coverage.json@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/engine/brief.mjs@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\ndesign/visual-spec.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\ndesign/asset-register.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\ndesign/asset-register.json@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\ndesign/doll-skin.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/engine/plans/MAT-015-surface-study-r01.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/studio/src/catalog.js@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/studio/templates/surface-study.layout.json@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nasset-foundry/materials/library.json@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nasset-foundry/rendering/visual-development.md@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/scenes/CF-06A-the-material-language.png@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@39b98f63da49f6d01969d1ebd0485b7b0fcbb636\nFlat repeat and curved swatch; ruler, raking/neutral light, direction, base color/normal/ORM/emissive/tint breakdown.\nidentity: COL-008-overview, group COL-MAT-01: MAT-001 Felt, MAT-002 Knit, MAT-003 Yarn, MAT-004 Linen, MAT-005 Woven fabric, MAT-006 Embroidery, MAT-015 Doll skin. Distinct handcrafted textile families; D-042 human skin fine even felt, separate from plush companion felt, all eight CH-10 tones identical fiber; preserve MAT-015 focus assignment.\nmaterials: Matte nonmetallic nonemissive soft textiles: short nonwoven plush nap; interlocked V loops; twisted yarn; light slub linen cross-weave; heavier regular woven cloth; satin/running/knot embroidery on backing; fine needle-finished doll skin. Palette starter anchors parchment #FFF3DF, lavender #A99BC9, sage #91AA78, rose #C96872, amber #E8BD77, mulberry #4A3F5C. Skin colors from CH-10, never gray/ashy. Flat/curved/cross-section, neutral/raking, base color/normal/ORM/emissive none/tint mask diagrams for seven members.\nscale: Common sample width W=1, marks 0, .25, .5, .75, 1; same framing and camera, proposed relative not measured. Surface-study@1 two pages: Repeat/light/maps and Transitions at phone scale; Wander, Look Closer and Little Universe read.\nstates: Four matched day/dusk/night/Look Closer panels with Very light and Deep doll skin pair. Six transition studies: plush vs skin, knit cuff/mitten, yarn hairline, linen hem, woven cushion seam, embroidery. Phone vignette and Little Universe inset. Ordinary cloth has no required wet/frost states or emission.\nclearances: Static flat samples need no rig. For actual applications show meaningful open garment cuffs, gaps, cavities and seams; preserve actual silhouette/folds, separate fine relief maps from geometry, check fit and articulation in Asset Foundry later.\nvariation: Approved illustrative swatch assignments and crop framing may be refined within the established palette during initial drafting and review. All seven IDs, material structures, relative scale, CH-10 tones and face identity, D-042 rules, accepted companion/wardrobe designs, and mandatory panel coverage remain invariant.\nsourceStatus: Approved r01 by founder on 2026-12-10; immutable approval target ee3f7f1406ea42c7df5aca05e7a0cb5614242671. Founder directed approval so initial artwork can be generated and released the pre-approval reference-inspection hold for this revision. CF-06A and CH-10 paths and manifest checksums known; connector image retrieval failed; neither visually inspected. Reference attachments are optional for initial drafting; compare during artwork review where available. Follow written canonical rules. Compiler not run; fields manually checked. No artwork generated, paid expenditure, restricted transfer or runtime validation performed.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "overview",
+   "assignment": "COL-008-overview",
+   "sha256": {
+    "json": "43fc896ec19a110b7d285f48be7e05cc2dc7bb7d96f86ee9ffca72137f5b263d",
+    "markdown": "f309c2457f3d4aed1856a6bb469217197ae4f6d03b32f6da65dc6e51b9b34f68"
+   },
+   "spec": {
+    "identity": "COL-008-overview, group COL-MAT-01: MAT-001 Felt, MAT-002 Knit, MAT-003 Yarn, MAT-004 Linen, MAT-005 Woven fabric, MAT-006 Embroidery, MAT-015 Doll skin. Distinct handcrafted textile families; D-042 human skin fine even felt, separate from plush companion felt, all eight CH-10 tones identical fiber; preserve MAT-015 focus assignment.",
+    "materials": "Matte nonmetallic nonemissive soft textiles: short nonwoven plush nap; interlocked V loops; twisted yarn; light slub linen cross-weave; heavier regular woven cloth; satin/running/knot embroidery on backing; fine needle-finished doll skin. Palette starter anchors parchment #FFF3DF, lavender #A99BC9, sage #91AA78, rose #C96872, amber #E8BD77, mulberry #4A3F5C. Skin colors from CH-10, never gray/ashy. Flat/curved/cross-section, neutral/raking, base color/normal/ORM/emissive none/tint mask diagrams for seven members.",
+    "scale": "Common sample width W=1, marks 0, .25, .5, .75, 1; same framing and camera, proposed relative not measured. Surface-study@1 two pages: Repeat/light/maps and Transitions at phone scale; Wander, Look Closer and Little Universe read.",
+    "states": "Four matched day/dusk/night/Look Closer panels with Very light and Deep doll skin pair. Six transition studies: plush vs skin, knit cuff/mitten, yarn hairline, linen hem, woven cushion seam, embroidery. Phone vignette and Little Universe inset. Ordinary cloth has no required wet/frost states or emission.",
+    "clearances": "Static flat samples need no rig. For actual applications show meaningful open garment cuffs, gaps, cavities and seams; preserve actual silhouette/folds, separate fine relief maps from geometry, check fit and articulation in Asset Foundry later.",
+    "variation": "Approved illustrative swatch assignments and crop framing may be refined within the established palette during initial drafting and review. All seven IDs, material structures, relative scale, CH-10 tones and face identity, D-042 rules, accepted companion/wardrobe designs, and mandatory panel coverage remain invariant.",
+    "sourceStatus": "Approved r01 by founder on 2026-12-10; immutable approval target ee3f7f1406ea42c7df5aca05e7a0cb5614242671. Founder directed approval so initial artwork can be generated and released the pre-approval reference-inspection hold for this revision. CF-06A and CH-10 paths and manifest checksums known; connector image retrieval failed; neither visually inspected. Reference attachments are optional for initial drafting; compare during artwork review where available. Follow written canonical rules. Compiler not run; fields manually checked. No artwork generated, paid expenditure, restricted transfer or runtime validation performed."
+   },
+   "palette": [
+    {
+     "name": "starter anchors parchment",
+     "hex": "#FFF3DF",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "lavender",
+     "hex": "#A99BC9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "sage",
+     "hex": "#91AA78",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "rose",
+     "hex": "#C96872",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "amber",
+     "hex": "#E8BD77",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "mulberry",
+     "hex": "#4A3F5C",
+     "basis": "plan text, proposed"
+    }
+   ]
+  },
+  {
    "id": "MAT-015-surface-study-r01",
    "code": "MAT-015",
    "revision": 1,
@@ -3137,6 +3271,38 @@
   }
  },
  "projects": [
+  {
+   "path": "projects/COL-008-overview-r01.json",
+   "id": "COL-008-overview-r01",
+   "asset": {
+    "code": "COL-008",
+    "title": "Soft textiles",
+    "category": "material",
+    "plan": "concept-art/engine/plans/COL-008-overview-r01.md",
+    "assetIds": [
+     "MAT-001",
+     "MAT-002",
+     "MAT-003",
+     "MAT-004",
+     "MAT-005",
+     "MAT-006",
+     "MAT-015"
+    ],
+    "sheetAssignment": "COL-008-overview"
+   },
+   "template": {
+    "id": "surface-study",
+    "revision": 1,
+    "options": {
+     "counts": {
+      "states": 4,
+      "transitions": 6,
+      "materials": 6
+     }
+    }
+   },
+   "status": "Planned from COL-008-overview-r01 (approved, 2026-12-10, founder local date). No artwork yet; not accepted art."
+  },
   {
    "path": "projects/T01-cloudblossom-pilot.json",
    "id": "T01-cloudblossom-pilot",

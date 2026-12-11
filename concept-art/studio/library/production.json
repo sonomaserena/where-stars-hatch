@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 10,
-   "sha256": "e05ff853afbd6c769cfeacbd7cd016ed3bc42aeee6a29ae4bff3740ac8d197f1"
+   "count": 11,
+   "sha256": "aeea1fd7e7684ee98d5573ae08b65d92a5798e7045122727e78da437af0a702e"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -359,9 +359,20 @@
    "layout": "collection-lineup@1"
   },
   "COL-008-overview": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "COL-008-overview-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": "2026-12-10, founder local date",
+     "path": "concept-art/engine/plans/COL-008-overview-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
-   "projects": [],
+   "projects": [
+    "projects/COL-008-overview-r01.json"
+   ],
    "hold": null,
    "dependsOn": [],
    "layout": "surface-study@1"
@@ -2109,6 +2120,33 @@
  ],
  "projects": [
   {
+   "path": "projects/COL-008-overview-r01.json",
+   "id": "COL-008-overview-r01",
+   "title": "COL-008 Soft textiles",
+   "status": "Planned from COL-008-overview-r01 (approved, 2026-12-10, founder local date). No artwork yet; not accepted art.",
+   "template": "surface-study@1",
+   "assignment": "COL-008-overview",
+   "readiness": {
+    "state": "incomplete",
+    "counts": {
+     "missing": 14,
+     "placeholder": 0,
+     "draft": 0,
+     "approved": 0,
+     "needsChanges": 0,
+     "empty": 8,
+     "hidden": 0,
+     "requirements": 5,
+     "proposed": 5,
+     "verified": 0
+    },
+    "blockers": [
+     "art-missing"
+    ],
+    "note": "Computed at build without browser layout checks."
+   }
+  },
+  {
    "path": "projects/T01-cloudblossom-pilot.json",
    "id": "T01-cloudblossom-pilot",
    "title": "T01 Cloudblossom Tree",
@@ -2213,7 +2251,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 16
+   "info": 18
   },
   "issues": [
    {
@@ -2319,6 +2357,20 @@
     "code": "register-pointer",
     "subject": "BRD-003-responsive-menu",
     "text": "Plan BRD-003-responsive-menu-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-008-overview",
+    "text": "Plan COL-008-overview-r01 (approved) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "COL-008-overview",
+    "text": "Plan COL-008-overview-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
    },
    {

@@ -1,0 +1,240 @@
+{
+  "format": "wsh-studio-project",
+  "id": "COL-008-overview-r01",
+  "revision": 1,
+  "template": {
+    "id": "surface-study",
+    "revision": 1,
+    "options": {
+      "counts": {
+        "states": 4,
+        "transitions": 6,
+        "materials": 6
+      }
+    }
+  },
+  "asset": {
+    "code": "COL-008",
+    "title": "Soft textiles",
+    "category": "material",
+    "plan": "concept-art/engine/plans/COL-008-overview-r01.md",
+    "assetIds": [
+      "MAT-001",
+      "MAT-002",
+      "MAT-003",
+      "MAT-004",
+      "MAT-005",
+      "MAT-006",
+      "MAT-015"
+    ],
+    "sheetAssignment": "COL-008-overview"
+  },
+  "status": "Planned from COL-008-overview-r01 (approved, 2026-12-10, founder local date). No artwork yet; not accepted art.",
+  "sources": {},
+  "slots": {
+    "surface.header.title": {
+      "text": "COL-008 — SOFT TEXTILES",
+      "rev": 1
+    },
+    "surface.sidebar.sources-text": {
+      "text": "COL-008 r01; CF-06A and CH-10; plan approved, reference comparison outstanding.\n\nSampler order · read across 4 + 3\nMAT-001  Felt · even nap\nMAT-002  Knit · rows of V loops\nMAT-003  Yarn · strand twist\nMAT-004  Linen · fine warp/weft\nMAT-005  Woven fabric · dense weave\nMAT-006  Embroidery · stitch direction\nMAT-015  Doll skin · fine, even felt\n\nDoll skin · CH-10 tone strip\nVery light · Light · Light medium · Medium · Warm tan · Brown · Dark brown · Deep",
+      "rev": 1
+    },
+    "transitions.production-notes.text": {
+      "text": "Use real silhouette and hems where visible, maps for tiny fibers and stitch relief, independent dye/tint channels, no emissive cloth. D-042 governs human skin. Relative swatch scale only. Verify actual bake, fit and device rendering later.\n\n1   MAT-001 / MAT-015   Compare short plush nap with finer, flatter doll felt at the same scale.\n2   MAT-002 / MAT-015   Follow the knit ribs to the cuff opening around the mitten hand.\n3   MAT-003 / MAT-015   Follow the yarn twist into the hairline. Keep the face free of seams.\n4   MAT-004   Follow the warp and weft through the thin linen hem and relaxed drape.\n5   MAT-005   Follow the denser weave around the cushion seam and compressed corner.\n6   MAT-006   Follow running stitch, satin stitch and French knots across the backing cloth.\n\nPhone read · At Wander distance, show two dolls (Very light and Deep), a companion, knit cuff, yarn hair, linen curtain, woven cushion and embroidered motif. Use a value-only Little Universe inset.",
+      "rev": 1
+    },
+    "surface.materials.swatch-1": {
+      "hex": "#FFF3DF",
+      "name": "Parchment",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.materials.swatch-2": {
+      "hex": "#A99BC9",
+      "name": "LAVENDER",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.materials.swatch-3": {
+      "hex": "#91AA78",
+      "name": "SAGE",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.materials.swatch-4": {
+      "hex": "#C96872",
+      "name": "ROSE",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.materials.swatch-5": {
+      "hex": "#E8BD77",
+      "name": "AMBER",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.materials.swatch-6": {
+      "hex": "#4A3F5C",
+      "name": "MULBERRY",
+      "valueSource": "plan COL-008 r01 · plan text, proposed",
+      "rev": 1
+    },
+    "surface.footer.status": {
+      "text": "COL-008 · r01 · Concept target, not gameplay.",
+      "rev": 1
+    },
+    "surface.sidebar.surface-text": {
+      "text": "Seven soft textile families in one shared tactile language.",
+      "rev": 1
+    },
+    "surface.sidebar.use-text": {
+      "text": "Companions, human dolls, wardrobe, furniture and cottage soft furnishings.",
+      "rev": 1
+    },
+    "surface.sidebar.scale-text": {
+      "text": "Common sample width W; distinguish fiber grain, knit loops, twist, warp/weft and stitches; relative scale proposed.",
+      "rev": 1
+    },
+    "surface.repeat.flat.sublabel": {
+      "text": "Seven samples · medium skin + tone strip",
+      "rev": 1
+    },
+    "surface.repeat.curved.sublabel": {
+      "text": "Same order · three-quarter view",
+      "rev": 1
+    },
+    "surface.repeat.edge.sublabel": {
+      "text": "Cut edge, fold or stitch relief",
+      "rev": 1
+    },
+    "surface.scale.ruler.sublabel": {
+      "text": "0 · 0.25 · 0.5 · 0.75 · 1 W",
+      "rev": 1
+    },
+    "surface.states.note": {
+      "text": "Very light + Deep",
+      "rev": 1
+    },
+    "surface.maps.note": {
+      "text": "Illustrative · seven samples per map",
+      "rev": 1
+    },
+    "surface.states.state-1.label": {
+      "text": "DAY",
+      "rev": 1
+    },
+    "surface.states.state-2.label": {
+      "text": "DUSK",
+      "rev": 1
+    },
+    "surface.states.state-3.label": {
+      "text": "NIGHT",
+      "rev": 1
+    },
+    "surface.states.state-4.label": {
+      "text": "LOOK CLOSER",
+      "rev": 1
+    },
+    "transitions.transitions.transition-1.label": {
+      "text": "FELT / DOLL SKIN",
+      "rev": 1
+    },
+    "transitions.transitions.transition-2.label": {
+      "text": "CUFF / MITTEN",
+      "rev": 1
+    },
+    "transitions.transitions.transition-3.label": {
+      "text": "YARN HAIRLINE",
+      "rev": 1
+    },
+    "transitions.transitions.transition-4.label": {
+      "text": "LINEN HEM",
+      "rev": 1
+    },
+    "transitions.transitions.transition-5.label": {
+      "text": "CUSHION SEAM",
+      "rev": 1
+    },
+    "transitions.transitions.transition-6.label": {
+      "text": "STITCH / CLOTH",
+      "rev": 1
+    }
+  },
+  "parked": {},
+  "history": [],
+  "production": {
+    "identity": {
+      "assignment": "COL-008-overview",
+      "subjects": [
+        "MAT-001",
+        "MAT-002",
+        "MAT-003",
+        "MAT-004",
+        "MAT-005",
+        "MAT-006",
+        "MAT-015"
+      ]
+    },
+    "plan": {
+      "id": "COL-008-overview-r01",
+      "code": "COL-008",
+      "revision": 1,
+      "purpose": "overview",
+      "assignment": "COL-008-overview",
+      "status": "approved",
+      "statusDate": "2026-12-10, founder local date",
+      "markdown": "concept-art/engine/plans/COL-008-overview-r01.md",
+      "json": "concept-art/engine/plans/COL-008-overview-r01.json",
+      "sha256": {
+        "json": "43fc896ec19a110b7d285f48be7e05cc2dc7bb7d96f86ee9ffca72137f5b263d",
+        "markdown": "f309c2457f3d4aed1856a6bb469217197ae4f6d03b32f6da65dc6e51b9b34f68"
+      },
+      "linkedAt": "2026-12-11T04:30:34.805Z"
+    },
+    "requirements": [
+      {
+        "id": "scale-1",
+        "kind": "scale",
+        "text": "Common sample width W=1, marks 0, .25, .5, .75, 1; same framing and camera, proposed relative not measured. Surface-study@1 two pages: Repeat/light/maps and Transitions at phone scale; Wander, Look Closer and Little Universe read.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan COL-008-overview-r01 · scale"
+      },
+      {
+        "id": "articulation-2",
+        "kind": "articulation",
+        "text": "Static flat samples need no rig. For actual applications show meaningful open garment cuffs, gaps, cavities and seams; preserve actual silhouette/folds, separate fine relief maps from geometry, check fit and articulation in Asset Foundry later.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan COL-008-overview-r01 · clearances"
+      },
+      {
+        "id": "material-3",
+        "kind": "material",
+        "text": "Matte nonmetallic nonemissive soft textiles: short nonwoven plush nap; interlocked V loops; twisted yarn; light slub linen cross-weave; heavier regular woven cloth; satin/running/knot embroidery on backing; fine needle-finished doll skin. Palette starter anchors parchment #FFF3DF, lavender #A99BC9, sage #91AA78, rose #C96872, amber #E8BD77, mulberry #4A3F5C. Skin colors from CH-10, never gray/ashy. Flat/curved/cross-section, neutral/raking, base color/normal/ORM/emissive none/tint mask diagrams for seven members.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan COL-008-overview-r01 · materials"
+      },
+      {
+        "id": "state-4",
+        "kind": "state",
+        "text": "Four matched day/dusk/night/Look Closer panels with Very light and Deep doll skin pair. Six transition studies: plush vs skin, knit cuff/mitten, yarn hairline, linen hem, woven cushion seam, embroidery. Phone vignette and Little Universe inset. Ordinary cloth has no required wet/frost states or emission.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan COL-008-overview-r01 · states"
+      },
+      {
+        "id": "variation-5",
+        "kind": "variation",
+        "text": "Approved illustrative swatch assignments and crop framing may be refined within the established palette during initial drafting and review. All seven IDs, material structures, relative scale, CH-10 tones and face identity, D-042 rules, accepted companion/wardrobe designs, and mandatory panel coverage remain invariant.",
+        "basis": "proposed",
+        "evidence": "",
+        "source": "plan COL-008-overview-r01 · variation"
+      }
+    ],
+    "review": {},
+    "reviewLog": []
+  }
+}
