@@ -15,6 +15,8 @@ import { indexes, stateOf } from './register.js';
 import { createBatchUI } from './batch-ui.js';
 import { createLibraryView } from './library-view.js';
 import { createGenerateView } from './generate-view.js';
+import { displayName, sourceName, placementsOf, extensionOf } from './artwork-names.js';
+import { planChoices, planState, linkMismatch, linkPlan } from './plan-link.js';
 import { createHelp, helpTip } from './help.js';
 import { svgPagesToPdf } from './pdf.js';
 import { makeZip } from './zip.js';
@@ -100,10 +102,14 @@ async function openProject(project, { note } = {}) {
   state.selected = null; state.undo = []; state.redo = []; state.fitView = true;
   state.saveState = 'No changes yet'; clearTimeout(saveTimer);
   await resolveSources(state.project);
+  await generate.reload().catch(() => {});
   showView('sheet');
   refresh(); renderSaveState();
   fitStage();
-  if (note) toast(note);
+  await loadLibrary().catch(() => null);
+  const mismatch = linkMismatch(state.project, state.library?.register);
+  if (mismatch) toast(`${mismatch.text.split('. ')[0]}. See Handoff → Plan.`);
+  else if (note) toast(note);
 }
 
 // Replace the whole project (layout change, placeholders, restore) and keep everything in step.
@@ -121,6 +127,7 @@ function refresh() {
   state.checks.errors = validateProject(state.project, state.template);
   render(); renderPages(); renderLists(); renderEditor(); renderLayoutPanel(); renderProjectPanel();
   if (state.tool === 'handoff') renderHandoff();
+  if (state.tool === 'generate') generate.schedule();
   const a = state.project.asset ?? {};
   $('project-name').textContent = `${[a.code, a.title].filter(Boolean).join(' — ') || state.project.id}`;
   $('project-name').title = `${CATALOG[`${state.template.id}@${state.template.revision}`]?.title ?? state.template.id} r${state.template.revision}`;
@@ -270,7 +277,7 @@ function renderLists() {
   const hidden = new Set(state.project.hiddenLayers ?? []);
   $('layers').innerHTML = state.template.layers.map((l) => `<label class="row"><input type="checkbox" data-layer="${l}" ${hidden.has(l) ? '' : 'checked'}> ${l}</label>`).join('');
   $('sources').innerHTML = Object.entries(state.project.sources).map(([id, s]) =>
-    `<div class="row"><strong>${esc(id)}</strong> <span class="${state.sourceStatus[id] === 'verified' ? 'ok' : 'warn'}">${esc(state.sourceStatus[id] ?? '')}</span></div>
+    `<div class="row"><strong>${esc(sourceLabel(id))}</strong> <span class="muted">${esc(id)}</span> <span class="${state.sourceStatus[id] === 'verified' ? 'ok' : 'warn'}">${esc(state.sourceStatus[id] ?? '')}</span></div>
      <div class="muted">${esc(s.path ?? s.name ?? '')} · ${s.width}×${s.height} · ${s.sha256.slice(0, 12)}…<br>${esc(s.status)}</div>`).join('') || '<p class="muted">No sources yet. Import an image or choose one from the library.</p>';
 }
 
@@ -289,7 +296,7 @@ function renderEditor() {
   const lock = a.locked ? 'disabled' : '';
   let html = `<div class="row"><strong>${esc(id)}</strong><span class="muted">${slot.kind} · rev ${a.rev ?? 0}${slot.required ? ' · required' : ''}${a.placeholder ? ' · placeholder' : ''}</span></div>`;
   if (slot.kind === 'image') {
-    const opts = ['<option value="">(empty: show placeholder panel)</option>', ...Object.keys(state.project.sources).map((k) => `<option value="${esc(k)}" ${k === a.source ? 'selected' : ''}>${esc(k)}</option>`)].join('');
+    const opts = ['<option value="">(empty: show placeholder panel)</option>', ...Object.keys(state.project.sources).map((k) => `<option value="${esc(k)}" ${k === a.source ? 'selected' : ''}>${esc(sourceLabel(k))}</option>`)].join('');
     html += `<div class="row"><label>Source</label><select id="ed-source" ${lock}>${opts}</select></div>
       <div class="row"><label class="filebtn">Import image<input type="file" id="ed-import" accept="image/png,image/jpeg,image/webp" ${lock}></label><button id="ed-library" ${lock}>Choose from library</button>${helpTip('import-artwork')}</div>`;
     const sectionCount = sectionImageSlots(state.template, state.project, { page: slot.page, section: slot.section }).length;
@@ -872,6 +879,7 @@ async function backupAll() {
 }
 async function restoreBackup(file) {
   const r = await store.importAll(JSON.parse(await file.text()));
+  await generate.reload().catch(() => {});
   await renderHome();
   toast(`Restored: ${r.added} new, ${r.updated} updated, ${r.keptNewer} kept (newer here), ${r.revisions} revisions, ${r.libraryItems} library items`);
   return r;
@@ -979,8 +987,11 @@ const STATUS_TEXT = { missing: 'missing', empty: 'empty (optional)', placeholder
 const READY_TEXT = { incomplete: 'Incomplete', 'in-review': 'In review', 'ready-for-handoff': 'Ready for handoff' };
 const currentPlan = () => state.library?.plans.find((x) => x.id === state.project.production?.plan?.id) ?? null;
 function readiness() {
-  return readinessReview(state.template, state.project, { register: state.library?.register, currentPlan: currentPlan(),
+  const r = readinessReview(state.template, state.project, { register: state.library?.register, currentPlan: currentPlan(),
     sheetChecks: { overflow: state.checks.overflow, sourceStatus: state.sourceStatus } });
+  const mismatch = linkMismatch(state.project, state.library?.register);
+  if (mismatch) { r.blockers.unshift({ id: mismatch.id, text: mismatch.text }); if (r.state === 'ready-for-handoff') r.state = 'incomplete'; }
+  return r;
 }
 async function copyText(text, what = 'Brief') {
   try { await navigator.clipboard.writeText(text); toast(`${what} copied`); }
@@ -1016,7 +1027,16 @@ function renderHandoff() {
   const ps = panels(state.template, state.project, state.sourceStatus);
   const reqs = state.project.production?.requirements ?? [];
   const sections = [...new Set(ps.filter((p) => p.status !== 'hidden').map((p) => `${p.page ?? ''}|${p.section ?? ''}`))];
-  const planOpts = (lib?.plans ?? []).map((p) => `<option value="${esc(p.id)}" ${link?.id === p.id ? 'selected' : ''}>${esc(p.code)} r${String(p.revision).padStart(2, '0')} · ${esc(p.status)}</option>`).join('');
+  // Plans (G5): only the plans that belong to this sheet can be linked; the rest are shown on request, never linkable.
+  const choices = planChoices(lib?.plans ?? [], { project: state.project, register: lib?.register });
+  const mismatch = linkMismatch(state.project, lib?.register);
+  const planOpt = (r, ok) => `<option value="${esc(r.plan.id)}" ${link?.id === r.plan.id ? 'selected' : ''} ${ok ? '' : 'disabled'}>${esc(r.plan.id)} · r${String(r.plan.revision).padStart(2, '0')} · ${esc(r.state.label)}${ok ? '' : ' · not for this sheet'}</option>`;
+  const groupOf = (rows, label, ok) => rows.length ? `<optgroup label="${esc(label)}">${rows.map((r) => planOpt(r, ok)).join('')}</optgroup>` : '';
+  const byState = (st) => choices.compatible.filter((r) => (st === 'other' ? !['approved', 'proposed', 'superseded'].includes(r.state.state) : r.state.state === st));
+  const planOpts = [groupOf(byState('approved'), 'Approved', true), groupOf(byState('proposed'), 'Proposed', true), groupOf(byState('other'), 'Other status', true), groupOf(byState('superseded'), 'Superseded', true),
+    state.showAllPlans ? groupOf(choices.other, 'Other sheets\' plans (cannot be linked here)', false) : '',
+    link && !choices.compatible.some((r) => r.plan.id === link.id) && !(state.showAllPlans && choices.other.some((r) => r.plan.id === link.id)) ? `<option value="${esc(link.id)}" selected disabled>${esc(link.id)} · linked, does not fit</option>` : ''].join('');
+  const linkedState = cur ? planState(cur, lib?.plans ?? []) : null;
   const family = `${state.project.template.id}@${state.project.template.revision}`;
   const assignOpts = (lib?.register?.assignments ?? []).filter((a) => layoutForAssignment(a)?.key === family || a.id === id.assignment)
     .map((a) => `<option value="${esc(a.id)}"></option>`).join('');
@@ -1031,8 +1051,12 @@ function renderHandoff() {
     <p class="muted">${id.record ? `${esc(id.record.approach)} · ${esc(id.record.requirement)} · register status ${esc(id.record.status)} · ` : ''}assets ${id.assets.map((a) => `<b>${esc(a.id)}</b>${a.record ? ' ' + esc(a.record.displayName ?? a.record.name) : ' (not in register)'}`).join(', ') || 'none'}</p>
 
     <h3 class="ph">Plan</h3>
-    <div class="row"><select id="ho-plan" style="flex:1"><option value="">No plan linked</option>${planOpts}</select><button id="ho-link">${link ? 'Relink' : 'Link'}</button></div>
-    ${link ? `<p class="muted">${esc(link.id)}: ${esc(link.status)}${link.statusDate ? ' ' + esc(link.statusDate) : ''}, linked ${new Date(link.linkedAt).toLocaleDateString()}${cur && cur.sha256?.markdown !== link.sha256?.markdown ? ' · <span class="warn">plan changed since; relink</span>' : ''}</p>` : ''}
+    ${mismatch ? `<div class="ready-card rc-incomplete" role="alert"><b>Linked plan does not fit this sheet</b><span>${esc(mismatch.text)}</span>
+      <div class="row wrap"><button id="ho-unlink">Unlink ${esc(link.id)}</button>${choices.compatible.length ? `<span class="muted">or choose this sheet's plan below and press Link.</span>` : ''}</div></div>` : ''}
+    <div class="row"><select id="ho-plan" style="flex:1" aria-label="Concept plan"><option value="">No plan linked</option>${planOpts}</select><button id="ho-link">${link ? 'Relink' : 'Link'}</button></div>
+    <div class="row"><label class="row muted"><input type="checkbox" id="ho-all-plans" ${state.showAllPlans ? 'checked' : ''}> Show other sheets' plans too</label></div>
+    ${!choices.compatible.length ? `<p class="muted">No plan in the library belongs to ${esc(id.assignment ?? state.project.asset?.code ?? 'this sheet')} yet.</p>` : ''}
+    ${link ? `<p class="muted">Linked: <b>${esc(link.id)}</b>, revision ${esc(String(link.revision ?? '?'))}, ${esc(link.status)}${link.statusDate ? ' ' + esc(link.statusDate) : ''}${linkedState && linkedState.state === 'superseded' ? ` · <span class="warn">${esc(linkedState.label)}</span>` : ''}, for ${esc(link.assignment ?? link.code ?? '?')}, linked ${new Date(link.linkedAt).toLocaleDateString()}${cur && cur.sha256?.markdown !== link.sha256?.markdown ? ' · <span class="warn">plan changed since; relink</span>' : ''}</p>` : ''}
 
     <h3 class="ph">Panels</h3>
     <div class="pick-list">${ps.map((p) => `<button data-goto="${esc(p.id)}">${esc(p.label)}<span class="st st-${p.status}">${esc(STATUS_TEXT[p.status])}</span></button>`).join('')}</div>
@@ -1073,12 +1097,19 @@ function bindHandoff() {
       const ids = panels(state.template, state.project).filter((p) => (p.page ?? '') === pg && (p.section ?? '') === sec && p.status !== 'hidden').map((p) => p.id);
       return copyText(panelBrief(state.template, state.project, ids, { plan: currentPlan(), register: state.library?.register }));
     }
-    if (t.id === 'ho-link') {
-      const plan = state.library.plans.find((p) => p.id === $('ho-plan').value);
-      const prod = { ...(state.project.production ?? {}) };
-      if (plan) { prod.plan = planLink(plan); prod.identity = { ...(prod.identity ?? {}), assignment: prod.identity?.assignment ?? plan.assignment }; } else delete prod.plan;
-      await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, plan: plan?.markdown ?? '' } });
-      toast(plan ? `Linked ${plan.id} (${plan.status})` : 'Plan unlinked');
+    if (t.id === 'ho-link' || t.id === 'ho-unlink') {
+      const plan = t.id === 'ho-link' ? state.library.plans.find((p) => p.id === $('ho-plan').value) : null;
+      if (!plan) {
+        const prod = { ...(state.project.production ?? {}) };
+        delete prod.plan;
+        await setProject({ ...state.project, production: prod, asset: { ...state.project.asset, plan: '' } });
+        return toast('Plan unlinked');
+      }
+      // Refused plans leave the sheet exactly as it was.
+      const r = linkPlan(state.project, plan, planLink(plan), state.library.register);
+      if (r.error) { renderHandoff(); return toast(`Not linked: ${r.error}`); }
+      await setProject(r.project);
+      toast(`Linked ${plan.id} (${plan.status})`);
     }
     if (t.id === 'rq-add') await setProject(setRequirements(state.project, [...(state.project.production?.requirements ?? []), { id: 'r' + Date.now(), kind: 'negative-space', text: '', basis: 'proposed', evidence: '' }]));
     if (t.id === 'rq-plan') {
@@ -1099,6 +1130,7 @@ function bindHandoff() {
   });
   el.addEventListener('change', async (e) => {
     const t = e.target;
+    if (t.id === 'ho-all-plans') { state.showAllPlans = t.checked; return renderHandoff(); }
     if (t.id === 'ho-assign') {
       await assignIdentity(t.value.trim());
       return;
@@ -1552,7 +1584,9 @@ async function placeGenerated(g) {
   const id = 'gen-' + r.sha256.slice(0, 10);
   if (!state.project.sources[id]) {
     const blob = await (await fetch(g.data)).blob();
-    state.project = addSource(state.project, id, { name: `${r.providerLabel} ${r.generatedAt.slice(0, 10)}`, mime: 'image/png', sha256: r.sha256, width: r.width, height: r.height, data: g.data,
+    const mime = r.mime ?? /^data:([^;,]+)/.exec(g.data)?.[1] ?? 'image/png';
+    state.project = addSource(state.project, id, { name: r.importedFile ?? `${r.providerLabel} ${r.generatedAt.slice(0, 10)}`, ...(g.name ? { displayName: g.name } : {}),
+      mime, sha256: r.sha256, width: r.width, height: r.height, data: g.data,
       status: `generated with ${r.providerLabel}${r.model ? ' (' + r.model + ')' : ''}, unreviewed; not approved artwork`, importedAt: new Date().toISOString(), generation: r });
     const view = URL.createObjectURL(blob);
     sourceCache.set(r.sha256, { href: g.data, view, blob, status: 'verified' });
@@ -1561,11 +1595,34 @@ async function placeGenerated(g) {
   }
   state.selected = slotId;
   commit(slotPatch(id, { x: 0, y: 0, w: r.width, h: r.height }), `${r.provider} artwork ${r.sha256.slice(0, 8)}`);
-  toast(`Placed in ${p?.label ?? slotId} as a draft. Set its crop, then review it.`);
+  toast(`"${displayName(g, { panels: [p].filter(Boolean), code: state.project.asset?.code })}" placed in ${p?.label ?? slotId} as a draft. Set its crop, then review it.`);
+}
+
+// A source's display name (G5): registered art by its register title, generated and imported art by the name on
+// this device's collection, else by its own name, panel or filename.
+function sourceLabel(id) {
+  const s = state.project?.sources[id];
+  if (!s) return id;
+  if (s.path) { const a = state.library?.artwork.find((x) => x.path === s.path); if (a) return [a.code, a.title].filter(Boolean).join(' — '); }
+  const pageLabels = Object.fromEntries((state.template.pages ?? []).map((p, i) => [p.id, `Page ${i + 1}`]));
+  const ps = placementsOf(s.sha256, { sources: state.project.sources, slots: state.project.slots, panelList: panels(state.template, state.project), pageLabels });
+  const code = state.project.asset?.code ?? '';
+  const g = generate.ui.generated.find((x) => x.record?.sha256 && x.record.sha256 === s.sha256);
+  return g ? displayName(g, { panels: ps, code }) : sourceName(s, { panels: ps, code });
+}
+// Renaming is metadata: every source of this sheet with these bytes takes the name; nothing else changes and
+// it is not an undo step (the bytes, crops and reviews are untouched).
+async function nameSources(sha256, name) {
+  const ids = Object.entries(state.project.sources).filter(([, s]) => s.sha256 === sha256).map(([id]) => id);
+  if (!ids.length) { renderLists(); return; }
+  const sources = { ...state.project.sources };
+  for (const id of ids) sources[id] = { ...sources[id], displayName: name };
+  await setProject({ ...state.project, sources }, { history: false });
 }
 const help = createHelp({ STUDIO, toast, state, store, showView, showTool,
   openDraft: async (id) => { const d = await store.getDraft(id); if (!d) throw Error('That draft is no longer on this device'); await openProject(d.project, { note: 'Opened local draft' }); } });
-const generate = createGenerateView({ state, $, esc, toast, STUDIO, REPO_ROOT, loadLibrary, panelPng, toDataUrl, imageSize, sha256Hex, makeZip, copyText, runExport, placeGenerated,
+const generate = createGenerateView({ state, $, esc, toast, STUDIO, REPO_ROOT, loadLibrary, panelPng, toDataUrl, imageSize, sha256Hex, makeZip, copyText, runExport, placeGenerated, nameSources,
+  reloadSource: async (id) => { const s = state.project.sources[id]; if (s) { sourceCache.delete(s.sha256); await resolveSource(id, s); } },
   deliver: (name, blob) => deliver(name, blob, 'gen-ready') });
 
 function select(id, { fromCanvas = false } = {}) {

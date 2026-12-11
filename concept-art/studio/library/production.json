@@ -13,8 +13,8 @@
    "sha256": "130f6629df1cafa61f6583e666018b953b40081332be604a808f76bd4a7d2f48"
   },
   "plans": {
-   "count": 8,
-   "sha256": "3851cbdcf40289b4945fcf1648251ea1d25738d145e4b0362d3db61992e6cf6e"
+   "count": 9,
+   "sha256": "5775bc94eb0885d04407498367d2dd51155f3c726068e651b6e5724eb82622b4"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1595,7 +1595,16 @@
    "layout": "botanical-study@1"
   },
   "BOT-023-species-study": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "BOT-023-species-study-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": "2026-12-10",
+     "path": "concept-art/engine/plans/BOT-023-species-study-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -2187,7 +2196,7 @@
   "counts": {
    "error": 0,
    "warning": 0,
-   "info": 14
+   "info": 16
   },
   "issues": [
    {
@@ -2196,6 +2205,20 @@
     "subject": "asset-foundry/integration/cottage-study.json",
     "text": "Foundry record D022-cottage-dressing-study does not name a registered identity.",
     "action": "Map it to a register id (assetId) when that asset is produced; keep runtime ids."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "BOT-023-species-study",
+    "text": "Plan BOT-023-species-study-r01 (approved) exists but the register's planPaths does not list it.",
+    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "BOT-023-species-study",
+    "text": "Plan BOT-023-species-study-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

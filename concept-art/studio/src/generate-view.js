@@ -2,9 +2,10 @@
 // prompt) works with any image tool and never needs Sunburst; Sunburst is an optional paid provider shown
 // only when the hosted Studio reports it configured and turned on. Generated or imported artwork is kept on
 // this device with its full record and enters the ordinary panel review unreviewed.
-import { assemblePackage, referenceCandidates, artworkRecord, promptMarkdown, PROVIDERS } from './generation.js';
+import { assemblePackage, referenceCandidates, defaultSelection, replaceReferenceLines, artworkRecord, promptMarkdown, PROVIDERS } from './generation.js';
+import { displayName, suggestName, uniqueName, niceLabel, placementsOf, whereText, fileNameFor, extensionOf, cleanName, shortId } from './artwork-names.js';
 import { QUALITY, COMPLEXITY, DEFAULTS, MODEL, estimate, sizeOptions, defaultSize, experimental, remaining, money, moneyLeft } from './sunburst-cost.js';
-import { panels } from './production.js';
+import { panels, identityOf } from './production.js';
 import { helpTip } from './help.js';
 import * as store from './store.js';
 
@@ -14,9 +15,24 @@ const STATUS_WORDS = { pending: 'running', charged: 'charged', released: 'not ch
 
 export function createGenerateView(ctx) {
   const { state, $, esc, toast, STUDIO, REPO_ROOT } = ctx;
-  const ui = { projectId: null, mode: 'generate', target: 'sheet', refs: [], disabled: [], promptOverride: null, instruction: '', editBase: '',
+  const ui = { projectId: null, mode: 'generate', target: 'sheet', refs: [], disabled: [], promptOverride: null, promptReferences: null, instruction: '', editBase: '',
     quality: DEFAULTS.quality, complexity: DEFAULTS.complexity, size: null, status: null, statusError: null, busy: false, phase: '', started: 0,
-    last: null, error: null, showAll: false, generated: [], pkg: null, context: null, plans: new Map(), repository: undefined, confirm: null };
+    last: null, error: null, generated: [], generatedLoaded: false, pkg: null, context: null, plans: new Map(), repository: undefined, confirm: null,
+    // G5: references by stable identity (the image checksum), in the order they are sent.
+    order: null, customized: false, planId: null, added: [], known: new Map(), missing: [], candidates: [],
+    scope: 'sheet', search: '', closed: new Set(['refg-related']),
+    genScope: 'sheet', genSearch: '', renaming: null, importPanel: null, importName: '', importNameTouched: false };
+  // What each sheet keeps while the founder works on another one.
+  const PER_PROJECT = ['mode', 'target', 'disabled', 'promptOverride', 'promptReferences', 'instruction', 'editBase', 'size', 'sizeTouched', 'last', 'error',
+    'order', 'customized', 'planId', 'added', 'known', 'scope', 'search', 'closed', 'genScope', 'genSearch', 'importPanel', 'importName', 'importNameTouched'];
+  const saved = new Map();
+  const fresh = () => ({ mode: 'generate', target: 'sheet', disabled: [], promptOverride: null, promptReferences: null, instruction: '', editBase: '', size: null, sizeTouched: false,
+    last: null, error: null, order: null, customized: false, planId: null, added: [], known: new Map(), scope: 'sheet', search: '', closed: new Set(['refg-related']),
+    genScope: 'sheet', genSearch: '', importPanel: null, importName: '', importNameTouched: false });
+  function switchProject() {
+    if (ui.projectId) saved.set(ui.projectId, Object.fromEntries(PER_PROJECT.map((k) => [k, ui[k]])));
+    Object.assign(ui, fresh(), saved.get(state.project.id) ?? {}, { projectId: state.project.id, renaming: null });
+  }
   const el = () => $('generate');
   const api = (path, init = {}) => fetch(new URL(API + path, STUDIO), { cache: 'no-store', ...init,
     headers: { ...(init.method === 'POST' ? { 'X-Studio-Request': '1' } : {}), ...(init.headers ?? {}) } });
@@ -42,7 +58,7 @@ export function createGenerateView(ctx) {
     return ui.plans.get(path);
   }
   const currentPlan = () => state.library?.plans.find((x) => x.id === state.project.production?.plan?.id) ?? null;
-  const code = () => state.project.production?.identity?.assignment ?? state.project.asset?.code ?? '';
+  const code = () => state.project.asset?.code || identityOf(state.project, state.library?.register).code || '';
   const selectedPanel = () => {
     const s = state.selected && state.template.slots.find((x) => x.id === state.selected);
     return s?.kind === 'image' ? panels(state.template, state.project).find((p) => p.id === s.id) ?? null : null;
@@ -55,34 +71,66 @@ export function createGenerateView(ctx) {
   }
 
   async function loadGenerated() {
-    const all = (await store.listLibrary('generation').catch(() => [])).reverse();
-    ui.generated = all;
-    return all;
+    ui.generated = (await store.listLibrary('generation').catch(() => [])).reverse();
+    ui.generatedLoaded = true;
+    return ui.generated;
   }
-  const mine = () => ui.generated.filter((g) => ui.showAll || g.projectId === state.project.id || (g.record?.asset?.code && g.record.asset.code === state.project.asset?.code));
+  const pageLabels = () => Object.fromEntries((state.template.pages ?? []).map((p, i) => [p.id, `Page ${i + 1}`]));
+  const panelList = () => panels(state.template, state.project);
+  const placed = (sha) => placementsOf(sha, { sources: state.project.sources, slots: state.project.slots, panelList: panelList(), pageLabels: pageLabels() });
+  const nameOf = (g) => displayName(g, { panels: placed(g.record?.sha256), code: code() });
+
+  // Rebuild the candidate references from the sheet as it is now, keeping the founder's choices and their order.
+  // A chosen reference that has gone stays in the order as missing, so nothing is sent without it by accident.
+  function sync(lib) {
+    const cands = referenceCandidates({ project: state.project, template: state.template, register: lib.register, artwork: lib.artwork, plan: currentPlan(),
+      generated: ui.generated, added: ui.added, pageLabels: pageLabels() });
+    const linked = state.project.production?.plan?.id ?? null;
+    if (!ui.order) { ui.order = defaultSelection(cands); ui.planId = linked; }
+    else if (ui.planId !== linked) {
+      // A newly linked plan brings its own named references, unless the founder has already made choices.
+      if (!ui.customized) ui.order = defaultSelection(cands);
+      ui.planId = linked;
+    }
+    const byKey = new Map(cands.map((c) => [c.key, c]));
+    for (const c of cands) ui.known.set(c.key, { name: c.name, where: c.placements.map((p) => p.label).join(', ') });
+    ui.missing = ui.order.map((k, i) => ({ key: k, number: i + (ui.mode === 'edit' ? 2 : 1), name: ui.known.get(k)?.name ?? 'an earlier reference' })).filter((m) => !byKey.has(m.key));
+    for (const c of cands) c.selected = ui.order.includes(c.key);
+    ui.candidates = cands;
+    ui.refs = cands;
+    return cands;
+  }
+  const chosen = () => { const byKey = new Map(ui.candidates.map((c) => [c.key, c])); return ui.order.map((k) => byKey.get(k)).filter(Boolean); };
+  const numberOf = (key) => { const i = chosen().findIndex((c) => c.key === key); return i < 0 ? null : i + (ui.mode === 'edit' ? 2 : 1); };
 
   async function assemble() {
     const lib = await ctx.loadLibrary();
-    if (ui.projectId !== state.project.id) {
-      Object.assign(ui, { projectId: state.project.id, refs: [], disabled: [], promptOverride: null, instruction: '', editBase: '', size: null, last: null, error: null, mode: 'generate', target: 'sheet' });
-      ui.refs = referenceCandidates({ project: state.project, register: lib.register, artwork: lib.artwork, plan: currentPlan(),
-        generated: (await loadGenerated()).filter((g) => g.record?.asset?.code && g.record.asset.code === state.project.asset?.code) });
-    }
+    if (ui.projectId !== state.project.id) switchProject();
+    if (!ui.generatedLoaded) await loadGenerated();
+    sync(lib);
     const plan = currentPlan();
     ui.pkg = assemblePackage({ template: state.template, project: state.project, register: lib.register, plan,
       planMarkdown: await planText(state.project.production?.plan?.markdown), context: await context(), target: target(), mode: ui.mode,
-      references: ui.refs.filter((r) => r.selected), instruction: ui.instruction, disabled: ui.disabled, promptOverride: ui.promptOverride, repository: await repository(), holds: lib.production?.holds ?? [] });
+      references: chosen(), instruction: ui.instruction, disabled: ui.disabled, promptOverride: ui.promptOverride, promptReferences: ui.promptReferences,
+      missingReferences: ui.missing, repository: await repository(), holds: lib.production?.holds ?? [] });
     if (!ui.size || !ui.sizeTouched) ui.size = defaultSize(ui.pkg.target.aspect);
     return ui.pkg;
   }
+  // The things that make an assembled package unsafe to hand to any tool, by hand or paid.
+  const UNSAFE = new Set(['reference-missing', 'prompt-references', 'plan-mismatch']);
+  const unsafe = () => ui.pkg?.blockers.find((b) => UNSAFE.has(b.id)) ?? null;
 
   // ---------- images ----------
 
+  // The exact bytes of a chosen reference, checked against its checksum: a different picture is never sent in its place.
   async function blobOfRef(r) {
-    if (r.path) return (await fetch(new URL(r.path, REPO_ROOT), { cache: 'no-store' })).blob();
-    if (r.sourceId) return state.sources[r.sourceId]?.blob ?? Promise.reject(Error('That sheet image is not loaded'));
-    if (r.generatedId) { const g = ui.generated.find((x) => x.id === r.generatedId); return (await fetch(g.data)).blob(); }
-    throw Error('Unknown reference');
+    let blob = null;
+    if (r.path) blob = await (await fetch(new URL(r.path, REPO_ROOT), { cache: 'no-store' })).blob().catch(() => null);
+    if (!blob && r.sourceId) blob = state.sources[r.sourceId]?.blob ?? null;
+    if (!blob && r.generatedId) { const g = ui.generated.find((x) => x.id === r.generatedId); if (g) blob = await (await fetch(g.data)).blob(); }
+    if (!blob) throw Error(`Reference "${r.name ?? r.title}" is not available on this device; nothing was made`);
+    if (r.sha256 && await ctx.sha256Hex(new Uint8Array(await blob.arrayBuffer())) !== r.sha256) throw Error(`Reference "${r.name ?? r.title}" does not match its checksum; nothing was made`);
+    return blob;
   }
   async function shrink(blob, maxEdge, type, quality = 0.9) {
     const url = URL.createObjectURL(blob);
@@ -95,31 +143,156 @@ export function createGenerateView(ctx) {
       return await new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(Error('Image encoding failed'))), type, quality));
     } finally { URL.revokeObjectURL(url); }
   }
+  // Pictures that can be edited, each once, named and placed: the selected panel's crop, then this sheet's and
+  // this asset's generated, imported and sheet artwork.
   function editBases() {
     const out = [];
     const p = selectedPanel();
-    if (p?.source) out.push({ key: 'panel', label: `Selected panel: ${p.label}` });
-    for (const g of mine()) out.push({ key: 'gen:' + g.id, label: `${g.record.providerLabel} · ${g.record.generatedAt.slice(0, 16).replace('T', ' ')}` });
-    for (const [id, s] of Object.entries(state.project.sources)) if (s.status !== 'placeholder') out.push({ key: 'src:' + id, label: `Sheet source: ${s.path?.split('/').pop() ?? s.name ?? id}` });
+    if (p?.source) out.push({ key: 'panel', label: `Selected panel as cropped: ${p.label}` });
+    for (const c of ui.candidates) {
+      if (c.scope === 'all' || (!c.generatedId && !c.sourceId) || c.kind === 'plan') continue;
+      const where = c.placements.length ? c.placements.map((x) => `${x.label}${x.pageLabel ? ' (' + x.pageLabel + ')' : ''}`).join(', ') : 'not placed';
+      out.push({ key: c.generatedId ? 'gen:' + c.generatedId : 'src:' + c.sourceId, label: `${c.name} · ${where} · ${c.review}` });
+    }
     return out;
   }
   async function editBaseBlob() {
     const k = ui.editBase || editBases()[0]?.key;
     if (!k) throw Error('Choose the artwork to edit');
     if (k === 'panel') return ctx.panelPng(selectedPanel());
-    if (k.startsWith('gen:')) return (await fetch(ui.generated.find((g) => g.id === k.slice(4)).data)).blob();
-    if (k.startsWith('src:')) return state.sources[k.slice(4)].blob;
+    if (k.startsWith('gen:')) { const g = ui.generated.find((x) => x.id === k.slice(4)); if (!g) throw Error('That artwork is no longer on this device'); return (await fetch(g.data)).blob(); }
+    if (k.startsWith('src:')) { const b = state.sources[k.slice(4)]?.blob; if (!b) throw Error('That sheet artwork is not loaded'); return b; }
     throw Error('Choose the artwork to edit');
   }
   async function thumbOf(blob) { return ctx.toDataUrl(await shrink(blob, 360, 'image/jpeg', 0.8)); }
 
-  // Keep a generated or imported image with its record on this device. Returns the stored item.
-  async function keep(blob, record) {
-    const item = { id: 'gen-' + record.sha256.slice(0, 16), kind: 'generation', projectId: state.project.id, record,
-      data: await ctx.toDataUrl(blob), thumb: await thumbOf(blob), createdAt: record.generatedAt };
+  // Keep a generated or imported image with its record on this device. Returns the stored item. A display name,
+  // when given, sits beside the record: it is metadata and never changes the record or the bytes.
+  async function keep(blob, record, name = '') {
+    const id = 'gen-' + record.sha256.slice(0, 16);
+    const prior = ui.generated.find((g) => g.id === id);
+    const item = { id, kind: 'generation', projectId: prior?.projectId ?? state.project.id, record: prior?.record ?? record,
+      data: prior?.data ?? await ctx.toDataUrl(blob), thumb: prior?.thumb ?? await thumbOf(blob), createdAt: prior?.createdAt ?? record.generatedAt,
+      ...(cleanName(name) || prior?.name ? { name: cleanName(name) || prior.name } : {}) };
     await store.putLibrary(item);
     await loadGenerated();
     return item;
+  }
+
+  // ---------- thumbnails and preview ----------
+
+  // Small previews, made once and kept as object URLs: Studio thumbnails for registered art, the stored thumbnail
+  // for generated and imported art, and one made from the bytes for a sheet source that has neither.
+  const thumbs = new Map(); // key -> { url, state: 'ready' | 'failed', why }
+  function dataUrlBlob(dataUrl) {
+    const [head, body] = dataUrl.split(',');
+    const mime = /^data:([^;,]+)/.exec(head)?.[1] ?? 'image/jpeg';
+    const bin = /;base64/.test(head) ? atob(body) : decodeURIComponent(body);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+  function thumbUrl(c) {
+    const hit = thumbs.get(c.key);
+    if (hit) return hit.state === 'ready' ? hit.url : null;
+    if (c.thumb && c.thumbKind === 'studio') return new URL(c.thumb, STUDIO).href;
+    if (c.thumb?.startsWith('data:')) {
+      try { const url = URL.createObjectURL(dataUrlBlob(c.thumb)); thumbs.set(c.key, { url, state: 'ready' }); return url; }
+      catch { thumbs.set(c.key, { state: 'failed', why: 'its stored preview could not be read' }); return null; }
+    }
+    return null;
+  }
+  async function makeThumb(c) {
+    try {
+      let blob = c.sourceId ? state.sources[c.sourceId]?.blob : null;
+      if (!blob && c.generatedId) { const g = ui.generated.find((x) => x.id === c.generatedId); if (g) blob = await (await fetch(g.data)).blob(); }
+      if (!blob && c.path) blob = await (await fetch(new URL(c.path, REPO_ROOT))).blob();
+      if (!blob) throw Error('its image is not loaded on this device');
+      thumbs.set(c.key, { url: URL.createObjectURL(await shrink(blob, 240, 'image/jpeg', 0.8)), state: 'ready' });
+    } catch (e) { thumbs.set(c.key, { state: 'failed', why: e.message.replace(/^[A-Z]/, (x) => x.toLowerCase()) }); }
+  }
+  // Fill in previews still being made, one at a time so a phone is never asked to decode dozens at once.
+  let filling = false;
+  async function fillThumbs() {
+    if (filling) return;
+    filling = true;
+    try {
+      for (;;) {
+        const ph = el()?.querySelector('[data-thumb-pending]');
+        if (!ph) break;
+        const key = ph.dataset.thumbPending;
+        const c = ui.candidates.find((x) => x.key === key);
+        if (!c) { ph.removeAttribute('data-thumb-pending'); continue; }
+        if (!thumbs.has(key)) await makeThumb(c);
+        for (const n of el().querySelectorAll(`[data-thumb-pending="${CSS.escape(key)}"]`)) n.outerHTML = thumbHtml(c);
+      }
+    } finally { filling = false; }
+  }
+  function thumbHtml(c) {
+    const url = thumbUrl(c);
+    if (url) return `<img class="thumb-img" src="${esc(url)}" alt="" loading="lazy" decoding="async" data-thumb-key="${esc(c.key)}">`;
+    const hit = thumbs.get(c.key);
+    if (hit?.state === 'failed') return `<span class="thumb-na" data-thumb-key="${esc(c.key)}">Preview unavailable</span>`;
+    return `<span class="thumb-ph" data-thumb-pending="${esc(c.key)}" aria-hidden="true"></span>`;
+  }
+  function failThumb(img) {
+    const key = img.dataset.thumbKey;
+    thumbs.set(key, { state: 'failed', why: 'the preview file could not be loaded' });
+    img.outerHTML = `<span class="thumb-na" data-thumb-key="${esc(key)}">Preview unavailable</span>`;
+    const card = el()?.querySelector(`[data-card="${CSS.escape(key)}"] .ref-why`);
+    if (card) { card.hidden = false; card.innerHTML = retryHtml({ key }, 'the preview file could not be loaded'); }
+  }
+  const retryHtml = (c, why) => `<span class="warn">Preview unavailable: ${esc(why)}.</span> <button class="ghost small" data-thumb-retry="${esc(c.key)}">Try the preview again</button>`;
+  async function retryThumb(key) {
+    const old = thumbs.get(key);
+    if (old?.url) URL.revokeObjectURL(old.url);
+    thumbs.delete(key);
+    const c = ui.candidates.find((x) => x.key === key);
+    if (c?.sourceId && !state.sources[c.sourceId]?.blob) await ctx.reloadSource?.(c.sourceId).catch(() => {});
+    if (c && !c.thumb) await makeThumb(c);
+    return render();
+  }
+
+  // A larger look at one picture. Opening it never changes which references are chosen.
+  let previewUrl = null, previewFrom = null;
+  async function openPreview(key, from) {
+    const c = ui.candidates.find((x) => x.key === key);
+    if (!c) return;
+    previewFrom = from ?? null;
+    const box = previewBox();
+    box.hidden = false;
+    box.innerHTML = `<div class="bd-card ap-card" role="document"><header><b>${esc(c.name)}</b><span class="muted">${esc(metaLine(c))}</span></header>
+      <div class="ap-body"><div class="ap-img"><span class="muted">Loading…</span></div>${detailsHtml(c, true)}</div>
+      <footer><button id="ap-close" class="primary">Close</button></footer></div>`;
+    $('ap-close').focus();
+    try {
+      let src = null;
+      if (c.generatedId) src = ui.generated.find((g) => g.id === c.generatedId)?.data ?? null;
+      if (!src && c.sourceId && state.sources[c.sourceId]?.blob) src = previewUrl = URL.createObjectURL(state.sources[c.sourceId].blob);
+      if (!src && c.path) src = new URL(c.path, REPO_ROOT).href;
+      if (!src) throw Error('its image is not loaded on this device');
+      const img = new Image(); img.alt = c.name; img.src = src; await img.decode();
+      box.querySelector('.ap-img').replaceChildren(img);
+    } catch (e) { box.querySelector('.ap-img').innerHTML = `<p class="warn">Preview unavailable: ${esc(e.message)}. Its name and record are above; reopen the sheet or restore a backup to bring the image back.</p>`; }
+  }
+  function closePreview() {
+    const box = $('art-preview');
+    if (!box || box.hidden) return;
+    box.hidden = true; box.innerHTML = '';
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    previewFrom?.focus?.();
+  }
+  function previewBox() {
+    let box = $('art-preview');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'art-preview'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Artwork preview');
+      document.body.appendChild(box);
+      box.addEventListener('click', (e) => { if (e.target === box || e.target.closest('#ap-close')) closePreview(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) { e.stopPropagation(); closePreview(); } }, true);
+    }
+    return box;
   }
 
   // ---------- Sunburst ----------
@@ -132,7 +305,7 @@ export function createGenerateView(ctx) {
     } catch (e) { ui.status = null; ui.statusError = e.message === 'not-hosted' || e instanceof TypeError ? 'not-hosted' : e.message; }
     return ui.status;
   }
-  const imagesFor = () => ui.refs.filter((r) => r.selected).length + (ui.mode === 'edit' ? 1 : 0);
+  const imagesFor = () => chosen().length + (ui.mode === 'edit' ? 1 : 0);
   const currentEstimate = () => estimate({ quality: ui.quality, size: ui.size, promptChars: ui.pkg?.prompt.length ?? 0, images: imagesFor() }, ui.status?.calibration ?? {});
   const pending = () => { try { return JSON.parse(localStorage.getItem(PENDING) ?? 'null'); } catch { return null; } };
 
@@ -169,7 +342,7 @@ export function createGenerateView(ctx) {
       const files = [];
       if (ui.mode === 'edit') files.push(new File([await shrink(await editBaseBlob(), 2048, 'image/png')], 'artwork.png', { type: 'image/png' }));
       let i = 0;
-      for (const r of ui.refs.filter((x) => x.selected)) files.push(new File([await shrink(await blobOfRef(r), 1536, 'image/jpeg')], `reference-${++i}.jpg`, { type: 'image/jpeg' }));
+      for (const r of pkgRefs(pkg)) files.push(new File([await shrink(await blobOfRef(r), 1536, 'image/jpeg')], `reference-${++i}.jpg`, { type: 'image/jpeg' }));
       const meta = { asset: pkg.asset.code, assignment: pkg.asset.assignment ?? '', plan: pkg.plan?.id ?? '', planApproved: !!pkg.plan?.approved, target: pkg.target.kind === 'sheet' ? 'sheet' : pkg.target.ids.join(','), project: pkg.asset.project };
       const body = new FormData();
       body.append('request', JSON.stringify({ key: c.key, mode: ui.mode, prompt: pkg.prompt, ...settings, confirmedUsd: c.est.usd, meta }));
@@ -230,16 +403,27 @@ export function createGenerateView(ctx) {
 
   // ---------- packages ----------
 
+  // The chosen references exactly as numbered in the package. Refuses if the package and the list disagree.
+  function pkgRefs(pkg) {
+    const list = chosen();
+    if (list.length !== pkg.references.length || list.some((r, i) => r.key !== pkg.references[i].key)) throw Error('The chosen references changed while the package was being made; nothing was made. Try again.');
+    return list;
+  }
+  function refuseUnsafe() {
+    const b = unsafe();
+    if (b) { toast(b.text); throw Error(b.text); }
+  }
+
   async function packageZip(withPackage = true) {
     const pkg = await assemble();
+    refuseUnsafe();
     const files = [];
-    const refs = ui.refs.filter((r) => r.selected);
+    const refs = pkgRefs(pkg);
     let n = ui.mode === 'edit' ? 1 : 0;
     if (ui.mode === 'edit') files.push({ name: 'references/01-artwork-to-edit.png', data: await editBaseBlob() });
     for (const r of refs) {
       const b = await blobOfRef(r);
-      const ext = b.type === 'image/jpeg' ? 'jpg' : b.type === 'image/webp' ? 'webp' : 'png';
-      files.push({ name: `references/${String(++n).padStart(2, '0')}-${r.title.replace(/[^A-Za-z0-9-]+/g, '-').slice(0, 40)}.${ext}`, data: b });
+      files.push({ name: `references/${fileNameFor(r.name, extensionOf(b.type)).replace(/^/, String(++n).padStart(2, '0') + '-')}`, data: b });
     }
     const root = `${(pkg.asset.code || pkg.asset.project).replace(/[^A-Za-z0-9-]/g, '_')}-generation-${pkg.createdAt.slice(0, 10)}`;
     if (withPackage) {
@@ -251,19 +435,53 @@ export function createGenerateView(ctx) {
     ctx.deliver(`${root}${withPackage ? '' : '-references'}.zip`, zip);
   }
 
-  async function importFile(file, provider, model) {
-    if (!file.type.startsWith('image/')) return toast(`${file.name} is not an image`);
+  // Panels on this sheet, for the import's "For panel" choice.
+  const importPanelId = () => (ui.importPanel ?? selectedPanel()?.id ?? '');
+  const importSuggestion = () => { const p = panelList().find((x) => x.id === importPanelId()); return p ? suggestName(code(), p.label) : ''; };
+
+  // Import pictures made elsewhere. One file takes the name shown (the suggestion for its panel, or the founder's
+  // own); several files keep their own filenames. The original filename is always kept in the record.
+  async function importFile(fileOrFiles, provider, model, { name = null, panelId = undefined } = {}) {
+    const files = [...(fileOrFiles?.length !== undefined && !(fileOrFiles instanceof Blob) ? fileOrFiles : [fileOrFiles])].filter(Boolean);
+    if (!files.length) return;
     const pkg = await assemble();
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const blob = new Blob([bytes], { type: file.type });
-    const { width, height } = await ctx.imageSize(blob);
-    const record = artworkRecord(pkg, { provider, model: model || null, settings: { note: 'settings as used in the external tool; not recorded by the Studio' },
-      sha256: await ctx.sha256Hex(bytes), width, height, title: file.name });
-    record.importedFile = file.name;
-    const item = await keep(blob, record);
-    ui.last = item.id;
-    toast(`Imported ${file.name} from ${PROVIDERS[provider]?.label ?? provider}, unreviewed`);
+    const pid = panelId === undefined ? importPanelId() : panelId;
+    const p = pid ? panelList().find((x) => x.id === pid) : null;
+    const intended = p ? [{ id: p.id, label: niceLabel(p.label), page: p.page, pageLabel: pageLabels()[p.page] ?? null, section: p.section }] : null;
+    const typed = name ?? (ui.importNameTouched ? ui.importName : (p ? suggestName(code(), p.label) : ''));
+    let last = null;
+    for (const file of files) {
+      if (!file.type.startsWith('image/')) { toast(`${file.name} is not an image`); continue; }
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const blob = new Blob([bytes], { type: file.type });
+      const { width, height } = await ctx.imageSize(blob);
+      const record = artworkRecord(pkg, { provider, model: model || null, settings: { note: 'settings as used in the external tool; not recorded by the Studio' },
+        sha256: await ctx.sha256Hex(bytes), width, height, title: file.name, importedFile: file.name, intendedPanels: files.length === 1 ? intended : null, mime: file.type });
+      const taken = ui.candidates.filter((c) => c.generatedId && c.sha256 !== record.sha256).map((c) => ui.generated.find((g) => g.id === c.generatedId)).filter(Boolean).map(nameOf);
+      last = await keep(blob, record, files.length === 1 ? uniqueName(typed, taken) : '');
+      await assemble();
+    }
+    if (!last) return;
+    ui.last = last.id;
+    Object.assign(ui, { importName: '', importNameTouched: false });
+    toast(files.length === 1 ? `Imported "${nameOf(last)}" from ${PROVIDERS[provider]?.label ?? provider}, unreviewed` : `Imported ${files.length} pictures from ${PROVIDERS[provider]?.label ?? provider}, unreviewed`);
     render();
+  }
+
+  // Rename: metadata only. The bytes, checksum, record, placements and reviews stay exactly as they were.
+  async function rename(key, value) {
+    const c = ui.candidates.find((x) => x.key === key);
+    const name = cleanName(value);
+    if (!c || !name) return toast('Give the artwork a name');
+    if (c.generatedId) {
+      const g = ui.generated.find((x) => x.id === c.generatedId);
+      await store.putLibrary({ ...g, name });
+      await loadGenerated();
+    }
+    if (c.sha256) await ctx.nameSources?.(c.sha256, name);
+    ui.renaming = null;
+    toast(`Renamed to "${name}"`);
+    return render();
   }
 
   // ---------- render ----------
@@ -302,13 +520,157 @@ export function createGenerateView(ctx) {
       <div class="row"><button id="sb-off" class="ghost">Turn Sunburst off</button></div>`;
   }
 
+  // ---------- reference selector (G5) ----------
+
+  const when = (at) => String(at ?? '').slice(0, 16).replace('T', ' ');
+  function metaLine(c) {
+    return [c.provider, c.model, c.width && c.height ? `${c.width} × ${c.height}` : '', when(c.at)].filter(Boolean).join(' · ');
+  }
+  // Where the picture is: "Page 1 · Turnaround: Front, Side" for each page and section it is placed in.
+  function placesText(c) {
+    if (!c.placements.length) return '';
+    const groups = new Map();
+    for (const p of c.placements) { const k = whereText(p) || 'This sheet'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p.label); }
+    return [...groups].map(([k, labels]) => `${k}: ${labels.join(', ')}`).join(' · ');
+  }
+  const STATUS_WORDS_PANEL = { approved: 'approved', draft: 'draft', 'needs-changes': 'needs changes' };
+  // The artwork's own review (always unreviewed for a record) kept apart from each panel's review.
+  function reviewHtml(c) {
+    const own = c.review === 'registered' ? '<span class="st st-reg">registered</span>' : `<span class="st st-draft">${esc(c.review)}</span>`;
+    const panelReviews = c.placements.filter((p) => STATUS_WORDS_PANEL[p.status]).map((p) => `<span class="st st-${esc(p.status)}">${esc(p.label)} ${esc(STATUS_WORDS_PANEL[p.status])}</span>`);
+    return [own, ...panelReviews].join(' ');
+  }
+  function detailsHtml(c, open = false) {
+    const rows = [
+      ['Name', c.name], ['Role', c.role], ['Panels', placesText(c) || 'Not placed on this sheet'], ['Made with', [c.provider, c.model].filter(Boolean).join(' · ')],
+      ['Original file', c.file], ['Repository path', c.path], ['Date', when(c.at)], ['Size', c.width && c.height ? `${c.width} × ${c.height} px` : ''],
+      ['Identity', c.sha256 ? `SHA-256 ${c.sha256.slice(0, 16)}…` : ''], ['Also kept as', c.also.length ? c.also.join(', ') : ''],
+    ].filter(([, v]) => v);
+    return `<dl class="ref-dl ${open ? '' : 'compact'}">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  }
+  function refCard(c) {
+    const n = numberOf(c.key);
+    const thumb = thumbs.get(c.key);
+    const renaming = ui.renaming === c.key;
+    const canRename = !!(c.generatedId || c.sourceId) && c.review !== 'registered';
+    return `<div class="ref ref-card ${n ? 'chosen' : ''}" data-card="${esc(c.key)}">
+      <label class="ref-check"><input type="checkbox" data-refkey="${esc(c.key)}" ${n ? 'checked' : ''} aria-label="Use ${esc(c.name)} as a reference"></label>
+      <button type="button" class="ref-thumb" data-preview="${esc(c.key)}" aria-label="Preview ${esc(c.name)}">${thumbHtml(c)}</button>
+      <div class="ref-body">
+        ${renaming ? renameForm(c) : `<b class="ref-name">${esc(c.name)}</b>`}
+        ${c.placements.length ? `<span class="ref-where">${esc(placesText(c))}</span>` : ''}
+        <span class="ref-meta">${esc(c.role)}</span>
+        <span class="ref-status">${reviewHtml(c)}</span>
+        <span class="ref-why" ${thumb?.state === 'failed' ? '' : 'hidden'}>${thumb?.state === 'failed' ? retryHtml(c, thumb.why) : ''}</span>
+        <details class="ref-more"><summary class="muted">Details</summary>${detailsHtml(c)}${canRename && !renaming ? `<div class="row"><button class="ghost small" data-rename="${esc(c.key)}">Rename</button></div>` : ''}</details>
+      </div>
+      ${n ? `<span class="ref-num" aria-label="Sent as image ${n}">${n}</span>` : ''}
+    </div>`;
+  }
+  const renameForm = (c) => `<form class="rename-form" data-rename-form="${esc(c.key)}"><label class="sr" for="rn-${esc(shortId(c.sha256) || 'x')}">New name</label>
+    <input type="text" id="rn-${esc(shortId(c.sha256) || 'x')}" name="name" value="${esc(c.name)}" maxlength="120" autocomplete="off">
+    <button type="submit" class="primary small">Save name</button><button type="button" class="ghost small" data-rename-cancel>Cancel</button></form>`;
+
+  function visible(c) {
+    const q = ui.search.trim().toLowerCase();
+    if (q) {
+      const hay = [c.name, c.file, c.path, c.role, c.provider, c.model, code(), ...c.placements.flatMap((p) => [p.label, p.section, p.pageLabel])].filter(Boolean).join(' ').toLowerCase();
+      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    if (c.group === 'plan') return true;
+    if (ui.scope === 'all') return true;
+    if (ui.scope === 'asset') return c.scope !== 'all';
+    if (ui.scope.startsWith('page:')) return c.placements.some((p) => p.page === ui.scope.slice(5));
+    return c.scope === 'sheet' || c.placements.length > 0;
+  }
+  function referencesHtml() {
+    const pages = state.template.pages ?? [];
+    const scopes = [['sheet', 'This sheet'], ...(pages.length > 1 ? pages.map((p, i) => [`page:${p.id}`, `Page ${i + 1}`]) : []), ['asset', 'This asset'], ['all', 'All']];
+    const list = chosen();
+    const groups = [
+      ['plan', 'Approved plan references', 'The images the approved plan names. They start chosen.'],
+      ['sheet', `On this sheet${code() ? ' · ' + code() : ''}`, 'Artwork placed in panels, with its page, section and panel.'],
+      ['asset', `Imported and generated for ${code() || 'this asset'}`, 'Kept on this device. Not placed in a panel on this sheet yet.'],
+      ['related', 'Related registered and library artwork', 'Register pointers, registered art of this asset and artwork from other sheets.'],
+    ];
+    const first = ui.mode === 'edit' ? 2 : 1;
+    return `
+      <h3 class="ph">References <span class="muted">${list.length} of ${ui.candidates.length} chosen</span>${helpTip('generate-references')}</h3>
+      <p class="muted">Each chosen picture is sent as an image, numbered in the order below; that order is the same in the prompt, both ZIPs and Sunburst. Tap a picture to look at it closely; only the checkbox chooses.</p>
+      ${ui.missing.length ? `<div class="ref-missing" role="alert">${ui.missing.map((m) => `<div class="row"><span class="warn" style="flex:1">Unavailable: "${esc(m.name)}" (was image ${m.number}). Nothing is made until you remove it or bring it back.</span><button class="small" data-unchoose="${esc(m.key)}">Remove from chosen</button></div>`).join('')}</div>` : ''}
+      <ol class="ref-order" aria-label="Chosen references, in the order they are sent">
+        ${ui.mode === 'edit' ? `<li class="ref-row base"><span class="ref-num">1</span><span class="ref-row-name">The artwork to edit</span></li>` : ''}
+        ${list.map((c, i) => `<li class="ref-row" data-row="${esc(c.key)}"><span class="ref-num">${i + first}</span><button type="button" class="ref-thumb mini" data-preview="${esc(c.key)}" aria-label="Preview ${esc(c.name)}">${thumbHtml(c)}</button>
+          <span class="ref-row-name">${esc(c.name)}${c.placements.length ? `<span class="muted"> · ${esc(c.placements.map((p) => p.label).join(', '))}</span>` : ''}</span>
+          <span class="ref-row-tools"><button type="button" class="ghost small" data-move="up" data-key="${esc(c.key)}" ${i === 0 ? 'disabled' : ''} aria-label="Move ${esc(c.name)} earlier">↑</button><button type="button" class="ghost small" data-move="down" data-key="${esc(c.key)}" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Move ${esc(c.name)} later">↓</button><button type="button" class="ghost small" data-unchoose="${esc(c.key)}" aria-label="Stop using ${esc(c.name)}">✕</button></span></li>`).join('')
+          || (ui.mode === 'edit' ? '' : '<li class="muted ref-row-empty">No reference chosen. Tick pictures below.</li>')}
+      </ol>
+      <div class="ref-tools">
+        <input type="search" id="ref-search" value="${esc(ui.search)}" placeholder="Search artwork, panel or filename" aria-label="Search references" autocomplete="off">
+        <div class="chip-row" role="group" aria-label="Show references from">${scopes.map(([id, label]) => `<button type="button" class="chip ${ui.scope === id ? 'sel' : ''}" data-scope="${esc(id)}" aria-pressed="${ui.scope === id}">${esc(label)}</button>`).join('')}</div>
+      </div>
+      ${groups.map(([gid, title, note]) => {
+        const all = ui.candidates.filter((c) => c.group === gid);
+        if (!all.length) return '';
+        const shown = all.filter(visible);
+        const did = `refg-${gid}`;
+        return `<details class="ref-group" id="${did}" ${ui.closed.has(did) ? '' : 'open'}><summary><b>${esc(title)}</b> <span class="muted">${shown.length}${shown.length !== all.length ? ` of ${all.length}` : ''}</span></summary>
+          <p class="muted ref-note">${esc(note)}</p>
+          <div class="ref-list">${shown.map(refCard).join('') || `<p class="muted">Nothing here matches${ui.search ? ` "${esc(ui.search)}"` : ''} in this view. ${ui.scope !== 'all' ? 'Try All.' : ''}</p>`}</div></details>`;
+      }).join('') || '<p class="muted">No candidate references found for this sheet.</p>'}
+      <div class="row"><select id="gen-add-ref" aria-label="Add a reference from the library" style="flex:1"><option value="">Add a reference from the library…</option>${(state.library?.artwork ?? []).filter((a) => !ui.candidates.some((r) => r.path === a.path)).map((a) => `<option value="${esc(a.path)}">${esc([a.code, a.title].filter(Boolean).join(' '))}</option>`).join('')}</select></div>`;
+  }
+
+  // ---------- generated and imported collection (G5) ----------
+
+  function genVisible(c) {
+    if (!c.generatedId) return false;
+    const q = ui.genSearch.trim().toLowerCase();
+    if (q) {
+      const hay = [c.name, c.file, c.provider, c.model, c.role, ...c.placements.flatMap((p) => [p.label, p.section, p.pageLabel])].filter(Boolean).join(' ').toLowerCase();
+      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    if (ui.genScope === 'all') return true;
+    if (ui.genScope === 'asset') return c.scope !== 'all';
+    if (ui.genScope === 'placed') return c.placements.length > 0;
+    if (ui.genScope === 'unplaced') return c.scope !== 'all' && !c.placements.length;
+    return c.scope === 'sheet' || c.placements.length > 0;
+  }
   function generatedHtml() {
-    const list = mine();
-    return `<div class="row"><label class="row muted"><input type="checkbox" id="gen-all" ${ui.showAll ? 'checked' : ''}> every sheet</label></div>
-      <div class="gen-list">${list.map((g) => { const r = g.record; return `<div class="gen-item ${ui.last === g.id ? 'gen-last' : ''}" data-gen="${esc(g.id)}">
-        <img src="${g.thumb}" alt="${esc(r.title)}"><div><b>${esc(r.providerLabel)}</b>${r.model ? ` <span class="muted">${esc(r.model)}</span>` : ''}<br>
-        <span class="muted">${esc(r.generatedAt.slice(0, 16).replace('T', ' '))} · ${r.width} × ${r.height}${r.cost?.actualUsd != null ? ` · ${money(r.cost.actualUsd)}` : r.cost?.estimateUsd != null ? ` · up to ${money(r.cost.estimateUsd)}` : ''} · <span class="st st-draft">unreviewed</span></span>
-        <div class="row wrap"><button data-place="${esc(g.id)}">Place in selected panel</button><button data-save="${esc(g.id)}">Save</button><button class="ghost" data-info="${esc(g.id)}">Record</button><button class="ghost" data-forget="${esc(g.id)}">Remove</button></div></div></div>`; }).join('') || '<p class="muted">Nothing generated or imported for this sheet yet.</p>'}</div>`;
+    const all = ui.candidates.filter((c) => c.generatedId).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    const list = all.filter(genVisible);
+    const scopes = [['sheet', 'This sheet'], ['placed', 'Placed'], ['unplaced', 'Not placed'], ['asset', 'This asset'], ['all', 'Every sheet']];
+    return `<div class="ref-tools"><input type="search" id="gen-search" value="${esc(ui.genSearch)}" placeholder="Search names, panels or filenames" aria-label="Search generated and imported artwork" autocomplete="off">
+      <div class="chip-row" role="group" aria-label="Show artwork from">${scopes.map(([id, label]) => `<button type="button" class="chip ${ui.genScope === id ? 'sel' : ''}" data-genscope="${esc(id)}" aria-pressed="${ui.genScope === id}">${esc(label)}</button>`).join('')}</div></div>
+      <div class="gen-list">${list.map((c) => { const g = ui.generated.find((x) => x.id === c.generatedId); const r = g.record; const renaming = ui.renaming === c.key;
+        const intended = !c.placements.length && r.intendedPanels?.length ? `Imported for ${r.intendedPanels.map((p) => [p.label, p.pageLabel].filter(Boolean).join(', ')).join('; ')}` : '';
+        return `<div class="gen-item ${ui.last === g.id ? 'gen-last' : ''}" data-gen="${esc(g.id)}" data-card="${esc(c.key)}">
+        <button type="button" class="ref-thumb gen-thumb" data-preview="${esc(c.key)}" aria-label="Preview ${esc(c.name)}">${thumbHtml(c)}</button><div>
+        ${renaming ? renameForm(c) : `<b class="gen-name">${esc(c.name)}</b>`}
+        <span class="muted gen-sub">${esc([r.providerLabel, r.model].filter(Boolean).join(' · '))}</span>
+        <span class="ref-where">${esc(placesText(c) || intended || (c.scope === 'all' ? `From ${r.asset?.code || 'another sheet'}` : 'Not placed on this sheet'))}</span>
+        <span class="muted gen-sub">${esc(when(r.generatedAt))} · ${r.width} × ${r.height}${r.cost?.actualUsd != null ? ` · ${money(r.cost.actualUsd)}` : r.cost?.estimateUsd != null ? ` · up to ${money(r.cost.estimateUsd)}` : ''}${r.importedFile ? ' · ' + esc(r.importedFile) : ''}</span>
+        <span class="ref-status">${reviewHtml(c)}</span>
+        <span class="ref-why" ${thumbs.get(c.key)?.state === 'failed' ? '' : 'hidden'}>${thumbs.get(c.key)?.state === 'failed' ? retryHtml(c, thumbs.get(c.key).why) : ''}</span>
+        <div class="row wrap"><button data-place="${esc(g.id)}">Place in selected panel</button><button data-rename="${esc(c.key)}" aria-label="Rename ${esc(c.name)}">Rename</button><button data-save="${esc(g.id)}">Save</button><button class="ghost" data-info="${esc(g.id)}">Record</button><button class="ghost" data-forget="${esc(g.id)}">Remove</button></div></div></div>`; }).join('')
+        || `<p class="muted">${all.length ? 'Nothing here matches this view.' : 'Nothing generated or imported for this sheet yet.'}</p>`}</div>`;
+  }
+
+  function importHtml() {
+    const ps = panelList().filter((p) => p.status !== 'hidden');
+    const labels = pageLabels();
+    const byPage = new Map();
+    for (const p of ps) { const k = p.page ?? ''; if (!byPage.has(k)) byPage.set(k, []); byPage.get(k).push(p); }
+    const pid = importPanelId();
+    const opt = (p) => `<option value="${esc(p.id)}" ${p.id === pid ? 'selected' : ''}>${esc(niceLabel(p.label))}${p.section ? ' · ' + esc(p.section.replace(/-/g, ' ')) : ''}</option>`;
+    const options = byPage.size > 1 ? [...byPage].map(([pg, list]) => `<optgroup label="${esc(labels[pg] ?? 'Sheet')}">${list.map(opt).join('')}</optgroup>`).join('') : ps.map(opt).join('');
+    const value = ui.importNameTouched ? ui.importName : importSuggestion();
+    return `<h3 class="ph">Import artwork made elsewhere${helpTip('generate-import')}</h3>
+      <div class="row"><select id="gen-provider" aria-label="Made with">${Object.entries(PROVIDERS).filter(([k]) => k !== 'sunburst').map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select><input type="text" id="gen-model" placeholder="model (optional)" aria-label="Model used (optional)" style="flex:1;min-width:90px"></div>
+      <div class="row"><label for="gen-import-panel">For panel</label><select id="gen-import-panel" style="flex:1"><option value="">No particular panel</option>${options}</select></div>
+      <div class="row"><label for="gen-import-name">Name</label><input type="text" id="gen-import-name" value="${esc(value)}" placeholder="the original filename" maxlength="120" autocomplete="off" style="flex:1"></div>
+      <p class="muted">The name is suggested from the panel; change it or leave it. The original filename is kept as well, and you can rename the artwork later.</p>
+      <div class="row"><label class="filebtn">Import artwork<input type="file" id="gen-import" accept="image/png,image/jpeg,image/webp" multiple></label></div>`;
   }
 
   async function render() {
@@ -321,10 +683,13 @@ export function createGenerateView(ctx) {
         <p class="muted">Nothing is assembled, copied or generated for this sheet until the founder explicitly releases the hold.</p>`;
       return;
     }
-    const wasOpen = new Set([...root.querySelectorAll('details[id]')].filter((d) => d.open).map((d) => d.id));
+    const focus = document.activeElement && root.contains(document.activeElement) && document.activeElement.id ? { id: document.activeElement.id, start: document.activeElement.selectionStart } : null;
+    const wasOpen = new Set([...root.querySelectorAll('details[id]:not(.ref-group)')].filter((d) => d.open).map((d) => d.id));
+    const scrollTop = root.closest('.tp')?.scrollTop ?? 0;
     const p = selectedPanel();
     const bases = editBases();
-    const selected = ui.refs.filter((r) => r.selected).length;
+    const reconcile = pkg.blockers.some((b) => b.id === 'prompt-references');
+    const assembledMoved = ui.promptOverride != null && !reconcile && pkg.promptEdited && ui.promptBase != null && ui.promptBase !== pkg.assembledPrompt;
     root.innerHTML = `
       ${pkg.blockers.length ? `<ul class="checks">${pkg.blockers.map((b) => `<li class="warn">${esc(b.text)}</li>`).join('')}</ul><p class="muted">Why Generate waits ${helpTip('generate-gate')}</p>` : ''}
       ${pkg.warnings.length ? `<ul class="checks">${pkg.warnings.map((w) => `<li>${esc(w.text)}</li>`).join('')}</ul>` : ''}
@@ -336,36 +701,71 @@ export function createGenerateView(ctx) {
       : `<div class="row"><label for="gen-base">Artwork to edit</label><select id="gen-base" style="flex:1">${bases.map((b) => `<option value="${esc(b.key)}" ${b.key === ui.editBase ? 'selected' : ''}>${esc(b.label)}</option>`).join('') || '<option value="">Nothing to edit yet</option>'}</select></div>
         <label for="gen-instruction" class="muted">What to change (everything else stays)</label><textarea id="gen-instruction" placeholder="e.g. Change only the winter panel: add a thin frost edge to the whips.">${esc(ui.instruction)}</textarea>`}
 
-      <h3 class="ph">References <span class="muted">${selected} of ${ui.refs.length} chosen</span></h3>
-      <p class="muted">The images the approved plan names start chosen. Each one is sent as an image, numbered in this order; check them against the reference roles in the plan's brief.</p>
-      <div class="ref-list">${ui.refs.map((r, i) => `<label class="ref"><input type="checkbox" data-ref="${i}" ${r.selected ? 'checked' : ''}>${r.thumb ? `<img src="${esc(new URL(r.thumb, STUDIO).href)}" alt="">` : '<span class="ref-ph" aria-hidden="true"></span>'}<span><b>${esc(r.title)}</b><span class="muted">${esc(r.role)}${r.path ? ' · ' + esc(r.path) : ''}</span></span></label>`).join('') || '<p class="muted">No candidate references found for this sheet.</p>'}</div>
-      <div class="row"><select id="gen-add-ref" aria-label="Add a reference from the library" style="flex:1"><option value="">Add a reference from the library…</option>${(state.library?.artwork ?? []).filter((a) => !ui.refs.some((r) => r.path === a.path)).map((a) => `<option value="${esc(a.path)}">${esc([a.code, a.title].filter(Boolean).join(' '))}</option>`).join('')}</select></div>
+      ${referencesHtml()}
 
       <details id="gen-context"><summary>What goes into the prompt <span class="muted">(${pkg.sections.filter((s) => s.on).length} of ${pkg.sections.length} parts)</span></summary>
         ${pkg.sections.map((s) => `<div class="ctx"><label class="row"><input type="checkbox" data-section="${esc(s.id)}" ${s.on ? 'checked' : ''}><b>${esc(s.title)}</b></label><div class="muted">${esc(s.source ?? '')}</div><details><summary class="muted">Read</summary><pre>${esc(s.text)}</pre></details></div>`).join('')}
       </details>
+      ${reconcile ? `<div class="ref-missing" role="alert"><p class="warn">Your edited prompt was written for different references. Its image numbers no longer match what will be sent.</p>
+        <div class="row wrap"><button id="gen-prompt-fix" class="primary">Update the reference lines in my prompt</button><button id="gen-prompt-reset2">Use the assembled prompt</button></div></div>` : ''}
+      ${assembledMoved ? '<p class="muted">The assembled prompt has changed since you edited yours. Your edit is kept; open Prompt to compare, or go back to the assembled prompt.</p>' : ''}
       <details id="gen-prompt-box"><summary>Prompt <span class="muted">${pkg.prompt.length.toLocaleString()} characters${pkg.promptEdited ? ' · edited by you' : ''}</span></summary>
         <textarea id="gen-prompt" aria-label="Prompt" spellcheck="true">${esc(pkg.prompt)}</textarea>
         <div class="row"><button id="gen-prompt-reset" ${ui.promptOverride == null ? 'disabled' : ''}>Back to the assembled prompt</button></div>
       </details>
       <div class="row wrap"><button id="gen-copy">Copy prompt</button><button id="gen-refs">References (ZIP)</button><button id="gen-package" class="primary">Generation package (ZIP)</button></div>
-      <p class="muted">For ChatGPT: download the package or references, attach the images in order, paste the prompt, then import the result below.</p>
+      <p class="muted">For ChatGPT: download the package or references, attach the images in the numbered order, paste the prompt, then import the result below.</p>
 
-      <h3 class="ph">Import artwork made elsewhere</h3>
-      <div class="row"><select id="gen-provider" aria-label="Made with">${Object.entries(PROVIDERS).filter(([k]) => k !== 'sunburst').map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select><input type="text" id="gen-model" placeholder="model (optional)" style="flex:1;min-width:90px"></div>
-      <div class="row"><label class="filebtn">Import artwork<input type="file" id="gen-import" accept="image/png,image/jpeg,image/webp"></label></div>
+      ${importHtml()}
 
       <h3 class="ph">Sunburst <span class="muted">optional, paid</span>${helpTip('sunburst-spend')}</h3>
       ${ui.error ? `<p class="warn" role="alert">${esc(ui.error)}</p>` : ''}
       ${sunburstHtml()}
 
       <h3 class="ph">Generated and imported artwork</h3>
-      <p class="muted">Kept on this device and in backups, each with its record. Placing one in a panel starts its review as a draft; it is never approved for you.</p>
+      <p class="muted">Kept on this device and in backups, each with its record. Placing one in a panel starts that panel's review as a draft; the artwork itself stays unreviewed and is never approved for you.</p>
       ${generatedHtml()}`;
     for (const id of wasOpen) { const d = $(id); if (d) d.open = true; }
+    const tp = root.closest('.tp'); if (tp) tp.scrollTop = scrollTop;
+    if (focus) { const f = $(focus.id); if (f) { f.focus({ preventScroll: true }); if (focus.start != null && f.setSelectionRange) try { f.setSelectionRange(focus.start, focus.start); } catch { /* not a text field */ } } }
+    fillThumbs();
   }
 
+  // Live updates (G5D): the sheet changed while Generate is open. Wait while the founder is typing here.
+  let scheduled = null;
+  function schedule() {
+    clearTimeout(scheduled);
+    scheduled = setTimeout(() => {
+      if (state.tool !== 'generate' || !el()?.offsetParent && !el()?.closest('.tp:not([hidden])')) return;
+      const a = document.activeElement;
+      if (a && el().contains(a) && /^(TEXTAREA|INPUT)$/.test(a.tagName) && !['checkbox', 'file'].includes(a.type)) {
+        a.addEventListener('blur', schedule, { once: true });
+        return;
+      }
+      render();
+    }, 120);
+  }
+  // The device collection changed (import, rename, removal, a restored backup).
+  async function reload() { await loadGenerated(); return schedule(); }
+
   // ---------- events ----------
+
+  const choose = (key, on) => {
+    ui.customized = true;
+    ui.order = on ? (ui.order.includes(key) ? ui.order : [...ui.order, key]) : ui.order.filter((k) => k !== key);
+  };
+  function move(key, dir) {
+    const live = new Set(ui.candidates.map((c) => c.key));
+    const list = ui.order.filter((k) => live.has(k));
+    const i = list.indexOf(key), j = i + (dir === 'up' ? -1 : 1);
+    if (i < 0 || j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+    // Missing entries keep their place among the rest, so their warning still names the right number.
+    let k = 0;
+    ui.order = ui.order.map((x) => (live.has(x) ? list[k++] : x));
+    ui.customized = true;
+  }
+  const genOf = (id) => ui.generated.find((x) => x.id === id);
 
   function bind() {
     const root = el();
@@ -373,10 +773,25 @@ export function createGenerateView(ctx) {
       const t = e.target.closest('button');
       if (!t) return;
       if (t.classList.contains('hint')) { const h = $(t.getAttribute('aria-controls')); h.hidden = !h.hidden; t.setAttribute('aria-expanded', String(!h.hidden)); return; }
-      if (t.dataset.mode) { ui.mode = t.dataset.mode; ui.promptOverride = null; return render(); }
-      if (t.id === 'gen-copy') return ctx.copyText(ui.pkg.prompt, 'Prompt');
-      if (t.id === 'gen-package' || t.id === 'gen-refs') return ctx.runExport(t, () => packageZip(t.id === 'gen-package'));
-      if (t.id === 'gen-prompt-reset') { ui.promptOverride = null; return render(); }
+      if (t.dataset.preview) return openPreview(t.dataset.preview, t);
+      if (t.dataset.thumbRetry) return retryThumb(t.dataset.thumbRetry);
+      if (t.dataset.move) { move(t.dataset.key, t.dataset.move); await render(); return $(`[data-row="${CSS.escape(t.dataset.key)}"] [data-move="${t.dataset.move}"]`)?.focus(); }
+      if (t.dataset.unchoose) { choose(t.dataset.unchoose, false); return render(); }
+      if (t.dataset.scope) { ui.scope = t.dataset.scope; return render(); }
+      if (t.dataset.genscope) { ui.genScope = t.dataset.genscope; return render(); }
+      if (t.dataset.rename) { ui.renaming = t.dataset.rename; await render(); const f = root.querySelector(`[data-rename-form="${CSS.escape(t.dataset.rename)}"] input`); f?.focus(); f?.select(); return; }
+      if ('renameCancel' in t.dataset) { ui.renaming = null; return render(); }
+      if (t.dataset.mode) { ui.mode = t.dataset.mode; return render(); }
+      if (t.id === 'gen-copy') { if (unsafe()) return toast(unsafe().text); return ctx.copyText(ui.pkg.prompt, 'Prompt'); }
+      if (t.id === 'gen-package' || t.id === 'gen-refs') { if (unsafe()) return toast(unsafe().text); return ctx.runExport(t, () => packageZip(t.id === 'gen-package')); }
+      if (t.id === 'gen-prompt-reset' || t.id === 'gen-prompt-reset2') { ui.promptOverride = null; ui.promptReferences = null; ui.promptBase = null; return render(); }
+      if (t.id === 'gen-prompt-fix') {
+        const next = replaceReferenceLines(ui.promptOverride, ui.pkg.referenceLines.split('\n'));
+        if (next == null) return toast('Your prompt has no REFERENCE IMAGES section to update. Edit it by hand, or use the assembled prompt.');
+        ui.promptOverride = next; ui.promptReferences = ui.pkg.referenceLines;
+        toast('Reference lines updated; the rest of your prompt is unchanged');
+        return render();
+      }
       if (t.id === 'sb-generate' || t.id === 'sb-edit') return askConfirm();
       if (t.id === 'sb-recover') return recover();
       if (t.id === 'sb-on' || t.id === 'sb-off') {
@@ -392,30 +807,55 @@ export function createGenerateView(ctx) {
         toast(r.ok ? 'Reconciled' : 'That entry could not be reconciled');
         await refreshStatus(); return render();
       }
-      const g = ui.generated.find((x) => x.id === (t.dataset.place ?? t.dataset.save ?? t.dataset.info ?? t.dataset.forget));
+      const g = genOf(t.dataset.place ?? t.dataset.save ?? t.dataset.info ?? t.dataset.forget);
       if (!g) return;
-      if (t.dataset.place) return ctx.placeGenerated(g);
-      if (t.dataset.save) return ctx.deliver(`${(g.record.asset?.code || 'artwork').replace(/[^A-Za-z0-9-]/g, '_')}-${g.record.provider}-${g.record.generatedAt.slice(0, 10)}-${g.record.sha256.slice(0, 8)}.png`, await (await fetch(g.data)).blob());
-      if (t.dataset.info) return ctx.deliver(`${g.id}.record.json`, new Blob([JSON.stringify(g.record, null, 2) + '\n'], { type: 'application/json' }));
-      if (t.dataset.forget && confirm('Remove this artwork from this device? Sheets that already use it keep their copy.')) { await store.deleteLibrary(g.id); await loadGenerated(); render(); }
+      const name = nameOf(g);
+      if (t.dataset.place) return ctx.placeGenerated(g, name);
+      if (t.dataset.save) return ctx.deliver(fileNameFor(name, extensionOf(g.record.mime ?? g.data), shortId(g.record.sha256)), await (await fetch(g.data)).blob());
+      if (t.dataset.info) return ctx.deliver(fileNameFor(name, 'json', 'record'), new Blob([JSON.stringify({ displayName: name, id: g.id, record: g.record }, null, 2) + '\n'], { type: 'application/json' }));
+      if (t.dataset.forget && confirm(`Remove "${name}" from this device? Sheets that already use it keep their copy.`)) { await store.deleteLibrary(g.id); await loadGenerated(); render(); }
+    });
+    root.addEventListener('submit', (e) => {
+      const f = e.target.closest('[data-rename-form]');
+      if (!f) return;
+      e.preventDefault();
+      rename(f.dataset.renameForm, f.elements.name.value);
+    });
+    root.addEventListener('toggle', (e) => {
+      const d = e.target;
+      if (d.classList?.contains('ref-group')) { if (d.open) ui.closed.delete(d.id); else ui.closed.add(d.id); }
+    }, true);
+    root.addEventListener('error', (e) => { if (e.target.classList?.contains('thumb-img')) failThumb(e.target); }, true);
+    root.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.id === 'ref-search' || t.id === 'gen-search') {
+        ui[t.id === 'ref-search' ? 'search' : 'genSearch'] = t.value;
+        clearTimeout(ui.searchTimer);
+        ui.searchTimer = setTimeout(render, 180);
+      } else if (t.id === 'gen-import-name') { ui.importName = t.value; ui.importNameTouched = true; }
     });
     root.addEventListener('change', async (e) => {
       const t = e.target;
-      if (t.dataset.ref !== undefined) { ui.refs[Number(t.dataset.ref)].selected = t.checked; ui.promptOverride = null; }
-      else if (t.dataset.section) { ui.disabled = t.checked ? ui.disabled.filter((x) => x !== t.dataset.section) : [...ui.disabled, t.dataset.section]; ui.promptOverride = null; }
-      else if (t.id === 'gen-target') { ui.target = t.value; ui.sizeTouched = false; ui.promptOverride = null; }
+      if (t.dataset.refkey !== undefined) choose(t.dataset.refkey, t.checked);
+      else if (t.dataset.section) ui.disabled = t.checked ? ui.disabled.filter((x) => x !== t.dataset.section) : [...ui.disabled, t.dataset.section];
+      else if (t.id === 'gen-target') { ui.target = t.value; ui.sizeTouched = false; }
       else if (t.id === 'gen-base') ui.editBase = t.value;
-      else if (t.id === 'gen-instruction') { ui.instruction = t.value; ui.promptOverride = null; }
-      else if (t.id === 'gen-prompt') ui.promptOverride = t.value;
+      else if (t.id === 'gen-instruction') ui.instruction = t.value;
+      else if (t.id === 'gen-prompt') {
+        // Keep the founder's words; remember what the references were when they wrote them.
+        if (t.value === ui.pkg.assembledPrompt) { ui.promptOverride = null; ui.promptReferences = null; ui.promptBase = null; }
+        else { if (ui.promptOverride == null) { ui.promptReferences = ui.pkg.referenceLines; ui.promptBase = ui.pkg.assembledPrompt; } ui.promptOverride = t.value; }
+      }
       else if (t.id === 'sb-quality') ui.quality = t.value;
       else if (t.id === 'sb-complexity') ui.complexity = t.value;
       else if (t.id === 'sb-size') { ui.size = t.value; ui.sizeTouched = true; }
-      else if (t.id === 'gen-all') { ui.showAll = t.checked; }
+      else if (t.id === 'gen-import-panel') { ui.importPanel = t.value; if (!ui.importNameTouched) ui.importName = ''; }
+      else if (t.id === 'gen-import-name') { ui.importName = t.value; ui.importNameTouched = true; return; }
       else if (t.id === 'gen-add-ref' && t.value) {
         const a = state.library.artwork.find((x) => x.path === t.value);
-        ui.refs.push({ key: a.path, path: a.path, sha256: a.sha256, width: a.width, height: a.height, title: [a.code, a.title].filter(Boolean).join(' '), thumb: a.thumb, role: 'Added by the founder from the library', kind: 'library', selected: true });
-        ui.promptOverride = null;
-      } else if (t.id === 'gen-import' && t.files[0]) { await importFile(t.files[0], $('gen-provider').value, $('gen-model').value.trim()); t.value = ''; return; }
+        if (!ui.added.includes(a.path)) ui.added.push(a.path);
+        choose(a.sha256 ? 'sha:' + a.sha256 : a.path, true);
+      } else if (t.id === 'gen-import' && t.files.length) { await importFile(t.files, $('gen-provider').value, $('gen-model').value.trim()); t.value = ''; return; }
       else return;
       render();
     });
@@ -434,5 +874,5 @@ export function createGenerateView(ctx) {
   }
 
   bind();
-  return { ui, open, render, refreshStatus, recover, importFile, keep, assemble, submit, askConfirm };
+  return { ui, open, render, schedule, reload, refreshStatus, recover, importFile, keep, rename, assemble, submit, askConfirm, chosen, openPreview, closePreview };
 }

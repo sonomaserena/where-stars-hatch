@@ -5,6 +5,8 @@
 import { panels, identityOf, sheetDestination, APPROVED_PLAN } from './production.js';
 import { paletteOf } from './batch.js';
 import { holdFor } from './holds.js';
+import { displayName, sourceName, placementsOf, distinguish } from './artwork-names.js';
+import { linkMismatch } from './plan-link.js';
 
 export { holdFor };
 
@@ -17,6 +19,7 @@ export const PROVIDERS = {
   other: { label: 'Another tool', paid: false },
 };
 const IMAGE = /\.(png|jpe?g|webp)$/i;
+const DASH = ' — ';
 
 // The plan's own image-generation brief: the section headed "Image-generation brief" (or the older
 // "Generation instructions"), up to the next heading of the same or higher level.
@@ -37,35 +40,93 @@ const plainSentences = (s, max = 900) => {
   return out.join(' ');
 };
 
-// Images that could go with a generation, best first. The approved plan is the asset-specific authority, so
-// the images it names come first and start chosen; the register's reference pointers follow and start chosen
-// only when the plan names no image. Registered art of the same assets and art already on the sheet follow.
-export function referenceCandidates({ project, register = null, artwork = [], plan = null, generated = [] }) {
+// Every image that could go with a generation, best first, each once. Identity is the image's checksum, so
+// the same picture kept in the generated collection and placed on the sheet is one candidate that knows both
+// homes; different crops of one file are panels of one candidate, because the whole file is what is sent.
+// The approved plan is the asset-specific authority: the images it names come first and start chosen; the
+// register's pointers follow and start chosen only when the plan names no image.
+//
+// Each candidate carries what the selector shows: name, thumbnail (a Studio path, a data URL, or none for a
+// sheet source whose preview the browser makes from its bytes), its panels on this sheet with page and section,
+// its review, its group (plan, sheet, asset, related) and its scope (sheet, asset, all) for the filters.
+// options: template and pageLabels give panel placements; generated is this device's collection; added are
+// library paths the founder added by hand.
+const GROUPS = { plan: 'plan', register: 'related', asset: 'related', library: 'related' };
+export function referenceCandidates({ project, template = null, register = null, artwork = [], plan = null, generated = [], added = [], pageLabels = {} }) {
   const id = identityOf(project, register);
+  const code = id.code || project.asset?.code || '';
   const byPath = new Map(artwork.map((a) => [a.path, a]));
+  const panelList = template ? panels(template, project) : [];
+  const where = (sha) => placementsOf(sha, { sources: project.sources, slots: project.slots, panelList, pageLabels });
+  const generatedBySha = new Map(generated.filter((g) => g.record?.sha256).map((g) => [g.record.sha256, g]));
   const out = [];
-  const seen = new Set();
-  const add = (art, role, kind, extra = {}) => {
-    const key = art.path ?? art.id;
-    if (!key || seen.has(key)) return;
-    seen.add(key);
-    out.push({ key, path: art.path ?? null, sha256: art.sha256 ?? null, width: art.width ?? null, height: art.height ?? null,
-      title: [art.code, art.title].filter(Boolean).join(' ') || art.name || key, thumb: art.thumb ?? null, role, kind, ...extra });
+  const bySha = new Map();
+  const add = (c) => {
+    const key = c.sha256 ? 'sha:' + c.sha256 : c.path ?? c.sourceId ?? c.generatedId;
+    if (!key) return;
+    const have = out.find((x) => x.key === key);
+    if (have) { // the same bytes again: keep the first (best) role, remember the other homes
+      for (const k of ['path', 'sourceId', 'generatedId', 'thumb', 'provider', 'model', 'file', 'at', 'projectId']) have[k] ??= c[k] ?? null;
+      if (c.kind !== have.kind && !have.also.includes(c.kind)) have.also.push(c.kind);
+      return;
+    }
+    const placements = c.sha256 ? where(c.sha256) : [];
+    const c2 = { key, path: null, sourceId: null, generatedId: null, thumb: null, provider: null, model: null, file: null, at: null, projectId: null, required: false,
+      ...c, placements, also: [] };
+    c2.title = c2.name;
+    if (placements.length && c2.group !== 'plan') c2.group = 'sheet';
+    out.push(c2);
+    if (c.sha256) bySha.set(c.sha256, c2);
   };
-  for (const r of plan?.references ?? []) if (IMAGE.test(r.path) && byPath.has(r.path)) add(byPath.get(r.path), `Reference named in the approved plan ${plan.id}`, 'plan', { required: true });
-  for (const p of id.record?.referencePaths ?? []) if (byPath.has(p)) add(byPath.get(p), 'Reference pointer in the Master Asset Register (check it against the plan)', 'register');
+  const reg = (a, role, kind, extra = {}) => add({ sha256: a.sha256 ?? null, path: a.path, width: a.width ?? null, height: a.height ?? null,
+    name: [a.code, a.title].filter(Boolean).join(DASH) || a.path, thumb: a.thumb ?? null, thumbKind: 'studio', role, kind, group: GROUPS[kind] ?? 'related',
+    scope: kind === 'library' ? 'all' : 'asset', review: 'registered', file: a.path.split('/').pop(), ...extra });
+  const genItem = (g, role, kind, scope, extra = {}) => { const r = g.record; return { sha256: r.sha256, width: r.width, height: r.height,
+    name: displayName(g, { panels: where(r.sha256), code }), thumb: g.thumb ?? null, thumbKind: 'data', role, kind, group: 'asset', scope, review: 'unreviewed',
+    provider: r.providerLabel ?? r.provider, model: r.model ?? null, file: r.importedFile ?? null, at: r.generatedAt ?? null, projectId: g.projectId ?? null, generatedId: g.id, ...extra }; };
+
+  for (const r of plan?.references ?? []) if (IMAGE.test(r.path) && byPath.has(r.path)) reg(byPath.get(r.path), `Named in the approved plan ${plan.id}`, 'plan', { required: true, scope: 'sheet' });
+  for (const p of id.record?.referencePaths ?? []) if (byPath.has(p)) reg(byPath.get(p), 'Register pointer (check it against the plan)', 'register');
   const subjects = new Set(id.subjects);
-  for (const a of artwork) if ((a.registerRefs ?? []).some((r) => subjects.has(r.id) || r.id === id.assignment)) add(a, 'Registered artwork of this asset', 'asset');
+  for (const a of artwork) if ((a.registerRefs ?? []).some((r) => subjects.has(r.id) || r.id === id.assignment)) reg(a, 'Registered artwork of this asset', 'asset');
   for (const [sid, s] of Object.entries(project.sources ?? {})) {
     if (s.status === 'placeholder') continue;
-    if (s.path && byPath.has(s.path)) add(byPath.get(s.path), 'Artwork already on this sheet', 'sheet');
-    else if (s.generation || s.data) add({ id: 'source:' + sid, name: s.name ?? sid, sha256: s.sha256, width: s.width, height: s.height }, 'Imported or generated artwork on this sheet (unreviewed unless reviewed)', 'sheet', { sourceId: sid });
+    if (s.path && byPath.has(s.path)) { reg(byPath.get(s.path), 'Registered artwork on this sheet', 'sheet', { scope: 'sheet', sourceId: sid }); continue; }
+    const g = generatedBySha.get(s.sha256);
+    if (g) { add(genItem(g, g.record.provider === 'sunburst' ? 'Generated with Sunburst' : `Imported · ${g.record.providerLabel}`, 'sheet', 'sheet', { sourceId: sid })); continue; }
+    const ps = where(s.sha256);
+    add({ sha256: s.sha256 ?? null, path: s.path ?? null, width: s.width ?? null, height: s.height ?? null, name: sourceName(s, { panels: ps, code }),
+      thumb: null, thumbKind: 'source', role: s.generation ? `Imported · ${s.generation.providerLabel ?? s.generation.provider}` : 'Imported on this sheet', kind: 'sheet', group: 'sheet', scope: 'sheet',
+      review: s.generation ? 'unreviewed' : 'imported, unreviewed', provider: s.generation?.providerLabel ?? null, model: s.generation?.model ?? null,
+      file: s.generation?.importedFile ?? s.name ?? null, at: s.generation?.generatedAt ?? s.importedAt ?? null, sourceId: sid });
   }
-  for (const g of generated) add({ id: 'gen:' + g.id, name: g.title ?? g.id, sha256: g.sha256, width: g.width, height: g.height }, 'Earlier generated artwork for this asset (unreviewed unless reviewed)', 'generated', { generatedId: g.id });
+  for (const g of generated) {
+    if (!g.record?.sha256) continue;
+    const forSheet = g.projectId === project.id;
+    const forAsset = !!code && g.record.asset?.code === code;
+    const role = g.record.provider === 'sunburst' ? 'Generated with Sunburst' : `Imported · ${g.record.providerLabel ?? g.record.provider}`;
+    add(genItem(g, forSheet || forAsset ? role : `${role} for ${g.record.asset?.code || 'another sheet'}`, 'generated', forSheet ? 'sheet' : forAsset ? 'asset' : 'all', forSheet || forAsset ? {} : { group: 'related' }));
+  }
+  for (const p of added) if (byPath.has(p)) reg(byPath.get(p), 'Added by you from the library', 'library', { scope: 'sheet' });
+  distinguish(out);
+  for (const c of out) c.title = c.name;
   const first = out.some((c) => c.kind === 'plan') ? 'plan' : 'register';
   let on = 0;
   for (const c of out) c.selected = c.kind === first && on++ < 4;
   return out;
+}
+
+// The default chosen references, in order, as stable keys.
+export const defaultSelection = (candidates) => candidates.filter((c) => c.selected).map((c) => c.key);
+
+// Rewrite the reference lines of an edited prompt so they name the current images, leaving the founder's other
+// words alone. Returns null when the prompt has no REFERENCE IMAGES section to update.
+export function replaceReferenceLines(prompt, lines) {
+  const m = /(^|\n)REFERENCE IMAGES\n([\s\S]*?)(?=\n\n|$)/.exec(String(prompt ?? ''));
+  if (!m) return null;
+  const start = m.index + m[1].length;
+  const end = start + 'REFERENCE IMAGES\n'.length + m[2].length;
+  return prompt.slice(0, start) + 'REFERENCE IMAGES\n' + (lines.join('\n') || 'None.') + prompt.slice(end);
 }
 
 // What the sheet or the chosen panels look like, in words a generator can follow.
@@ -87,8 +148,10 @@ function layoutText(template, project, target) {
 
 // Assemble the package. options: target { kind: 'sheet' } | { kind: 'panels', ids }, mode 'generate' | 'edit',
 // selected references (from referenceCandidates), instruction (edit), disabled section ids, prompt override.
+// missingReferences: chosen references that are no longer available; promptReferences: the reference lines
+// the founder's edited prompt was written against (an edited prompt is kept, never silently replaced).
 export function assemblePackage({ template, project, register = null, plan = null, planMarkdown = '', context, target = { kind: 'sheet' }, mode = 'generate',
-  references = [], instruction = '', disabled = [], promptOverride = null, repository = null, holds = [], now = new Date().toISOString() }) {
+  references = [], instruction = '', disabled = [], promptOverride = null, promptReferences = null, missingReferences = [], repository = null, holds = [], now = new Date().toISOString() }) {
   const id = identityOf(project, register);
   const link = project.production?.plan ?? null;
   const approved = !!link && APPROVED_PLAN.test(link.status ?? '') && (!plan || APPROVED_PLAN.test(plan.status ?? ''));
@@ -99,6 +162,10 @@ export function assemblePackage({ template, project, register = null, plan = nul
   if (hold) blockers.push({ id: 'hold', text: `${hold.title} is on a founder hold${hold.source?.path ? ` (${hold.source.path})` : ''}. No generation until the founder releases it.` });
   if (!link) blockers.push({ id: 'plan', text: 'No concept plan is linked. Link the approved plan under Handoff first.' });
   else if (!approved) blockers.push({ id: 'plan', text: `Plan ${link.id} is ${link.status}. Generation waits for founder approval of the plan.` });
+  const mismatch = linkMismatch(project, register);
+  if (mismatch) blockers.push({ id: 'plan-mismatch', text: mismatch.text });
+  else if (plan && link && plan.assignment && link.assignment && plan.assignment !== link.assignment) blockers.push({ id: 'plan-mismatch', text: `The linked plan record says ${link.assignment}, but plan ${plan.id} is for ${plan.assignment}. Relink the plan under Handoff.` });
+  for (const m of missingReferences) blockers.push({ id: 'reference-missing', text: `Chosen reference "${m.name}" is no longer available on this device. Remove it from the chosen references or restore it; nothing is made with a different picture in its place.` });
   if (plan && link && plan.sha256?.markdown && link.sha256?.markdown && plan.sha256.markdown !== link.sha256.markdown) warnings.push({ id: 'plan-changed', text: 'The plan file changed since it was linked. Relink it under Handoff so the package uses the current text.' });
   if (mode === 'edit' && !String(instruction).trim()) blockers.push({ id: 'instruction', text: 'Say what to change in the artwork.' });
   if (!references.length && mode === 'generate') warnings.push({ id: 'no-reference', text: 'No reference image is selected. The identity will come from words alone.' });
@@ -142,6 +209,9 @@ export function assemblePackage({ template, project, register = null, plan = nul
   }
   const assembled = sections.filter((s) => s.on).map((s) => `${s.title.toUpperCase()}\n${s.text}`).join('\n\n');
   const prompt = promptOverride ?? assembled;
+  const currentLines = (mode === 'edit' ? ['Image 1: the artwork to edit. Change only what the instruction asks.', ...refLines] : refLines).join('\n');
+  const referencesChanged = promptOverride != null && promptReferences != null && promptReferences !== currentLines;
+  if (referencesChanged) blockers.push({ id: 'prompt-references', text: 'The chosen references changed after you edited the prompt, so its image numbers may be wrong. Update its reference lines, or go back to the assembled prompt.' });
   if (prompt.length > PROMPT_LIMIT) blockers.push({ id: 'length', text: `The prompt is ${prompt.length.toLocaleString()} characters; the limit is ${PROMPT_LIMIT.toLocaleString()}. Turn off a section or shorten it.` });
   const aspect = target.kind === 'panels' && target.ids.length === 1
     ? (() => { const p = panels(template, project).find((x) => x.id === target.ids[0]); return p ? p.box.w / p.box.h : template.canvas.width / template.canvas.height; })()
@@ -152,14 +222,17 @@ export function assemblePackage({ template, project, register = null, plan = nul
     plan: link ? { id: link.id, revision: link.revision, status: link.status, statusDate: link.statusDate ?? null, markdown: link.markdown, sha256: link.sha256 ?? null, approved } : null,
     template: `${template.id}@${template.revision}`, target: { ...target, aspect },
     repository, context: context ? { format: context.format, version: context.version } : null,
-    references: references.map((r, i) => ({ number: mode === 'edit' ? i + 2 : i + 1, path: r.path, sha256: r.sha256, title: r.title, role: r.role, kind: r.kind })),
+    references: references.map((r, i) => ({ number: mode === 'edit' ? i + 2 : i + 1, key: r.key ?? null, path: r.path, sha256: r.sha256, title: r.title, role: r.role, kind: r.kind })),
+    referenceLines: currentLines, assembledPrompt: assembled, referencesChanged,
     instruction: mode === 'edit' ? String(instruction).trim() : null,
     sections, prompt, promptEdited: promptOverride != null && promptOverride !== assembled, blockers, warnings,
   };
 }
 
 // The record kept with every piece of generated or imported artwork (provider-independent).
-export function artworkRecord(pkg, { provider, model = null, settings = {}, cost = {}, sha256, width, height, requestId = null, ledgerKey = null, now = new Date().toISOString(), title }) {
+// importedFile: the original filename of an import; intendedPanels: the panels chosen for it at import
+// ({ id, label, page, section }). The founder's display name is not part of the record: it lives beside it.
+export function artworkRecord(pkg, { provider, model = null, settings = {}, cost = {}, sha256, width, height, requestId = null, ledgerKey = null, now = new Date().toISOString(), title, importedFile = null, intendedPanels = null, mime = null }) {
   return {
     format: ARTWORK_FORMAT, version: 1, provider, providerLabel: PROVIDERS[provider]?.label ?? provider, model, settings,
     asset: pkg?.asset ?? null, plan: pkg?.plan ? { id: pkg.plan.id, revision: pkg.plan.revision, status: pkg.plan.status, sha256: pkg.plan.sha256 } : null,
@@ -168,6 +241,7 @@ export function artworkRecord(pkg, { provider, model = null, settings = {}, cost
     cost: { estimateUsd: cost.estimateUsd ?? null, actualUsd: cost.actualUsd ?? null, basis: cost.basis ?? (provider === 'sunburst' ? 'ledger' : 'not tracked') },
     requestId, ledgerKey, generatedAt: now, sha256, width, height, title: title ?? `${pkg?.asset?.code ?? 'artwork'} ${now.slice(0, 10)}`,
     review: { status: 'unreviewed', note: 'Generated or imported artwork enters review unreviewed. It is never approved automatically.' },
+    ...(importedFile ? { importedFile } : {}), ...(intendedPanels?.length ? { intendedPanels } : {}), ...(mime ? { mime } : {}),
   };
 }
 

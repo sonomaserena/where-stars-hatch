@@ -113,8 +113,16 @@ export async function handleSunburst(request, env, ctx, url) {
   return reply({ error: 'not-found' }, 404);
 }
 
-// Validate the founder's confirmed request. Returns { req, images } or { error }.
-export function parseSubmission(req, images, holds = []) {
+// The register assignment a published plan belongs to, from the production index's links (G5), or null.
+export function planAssignment(links, planId) {
+  if (!links || !planId) return null;
+  for (const [assignment, l] of Object.entries(links)) if ((l?.plans ?? []).some((p) => p.id === planId)) return assignment;
+  return null;
+}
+
+// Validate the founder's confirmed request. Returns { req, images } or { error }. links, when given, is the
+// published production index's plan links: a plan published for another assignment is refused (G5).
+export function parseSubmission(req, images, holds = [], links = null) {
   if (!req || typeof req !== 'object') return { error: 'The request is missing.' };
   if (!/^[A-Za-z0-9-]{8,64}$/.test(req.key ?? '')) return { error: 'The request key is missing.' };
   if (!['generate', 'edit'].includes(req.mode)) return { error: 'Unknown mode.' };
@@ -135,6 +143,8 @@ export function parseSubmission(req, images, holds = []) {
   const hold = holdFor(holds, meta.asset, meta.assignment);
   if (hold) return { error: `${hold.title} is on a founder hold. Nothing is generated until the founder releases it.`, status: 423 };
   if (meta.planApproved !== true) return { error: 'Generation waits for an approved concept plan.', status: 409 };
+  const owner = planAssignment(links, meta.plan);
+  if (owner && meta.assignment && owner !== meta.assignment) return { error: `Plan ${meta.plan} belongs to ${owner}, not ${meta.assignment}. Link this sheet's own plan.`, status: 409 };
   const short = (v) => String(v ?? '').slice(0, 120);
   return { req: { ...req, meta: { asset: short(meta.asset), assignment: short(meta.assignment), plan: short(meta.plan), target: short(meta.target), project: short(meta.project) } } };
 }
@@ -171,13 +181,15 @@ async function submit(request, env, ctx, budget) {
   try { raw = JSON.parse(String(form.get('request') ?? '')); } catch { raw = null; }
   const images = form.getAll('image');
   // Holds are read from the Studio's own published index on every request; if they cannot be read, nothing is sent.
-  let holds;
+  let holds, links = null;
   try {
     const r = await env.ASSETS.fetch(new Request(new URL(PRODUCTION_INDEX, request.url)));
-    holds = r.ok ? (await r.json()).holds : null;
+    const index = r.ok ? await r.json() : null;
+    holds = index?.holds ?? null;
+    links = index?.links ?? null;
   } catch { holds = null; }
   if (!Array.isArray(holds)) return reply({ error: 'holds-unavailable', plain: 'The Studio could not read its founder holds, so nothing was sent.' }, 503);
-  const parsed = parseSubmission(raw, images, holds);
+  const parsed = parseSubmission(raw, images, holds, links);
   if (parsed.error) return reply({ error: 'invalid', plain: parsed.error }, parsed.status ?? 400);
   const req = parsed.req;
   const status = await ledger(env, 'status', { budget });

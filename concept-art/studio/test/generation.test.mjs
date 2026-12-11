@@ -51,7 +51,7 @@ test('the package assembles the approved plan, canonical context, palette and pr
   assert.equal(pkg.plan.approved, true);
   const ids = pkg.sections.map((s) => s.id);
   for (const id of ['task', 'references', 'plan', 'layout', 'folkcraft', 'standard', 'materials', 'negative', 'production', 'preserve', 'avoid', 'decisions', 'repeat']) assert.ok(ids.includes(id), id);
-  assert.match(pkg.prompt, /Image 1: CF-01 Orchard Approach\. Reference named in the approved plan/);
+  assert.match(pkg.prompt, /Image 1: CF-01 — Orchard Approach\. Named in the approved plan/);
   assert.match(pkg.prompt, /Create a fresh, refined professional/, 'the plan brief is carried verbatim');
   assert.match(pkg.prompt, /Blender, sometimes started from a Meshy draft, and shipped to PlayCanvas/);
   assert.match(pkg.prompt, /Swatches \(name and value\): .*#[0-9A-F]{6}/);
@@ -102,7 +102,7 @@ test('edit packages carry the instruction and keep everything else fixed', async
   const pkg = assemblePackage({ template, project, register: lib.register, plan, context, mode: 'edit', instruction: 'Add frost to the winter panel only.', references: [ref] });
   assert.deepEqual(pkg.blockers, []);
   assert.match(pkg.prompt, /^EDIT INSTRUCTION\nEdit Image 1\. Change only this: Add frost/);
-  assert.match(pkg.prompt, /Image 2: CF-01 Orchard Approach/);
+  assert.match(pkg.prompt, /Image 2: CF-01 — Orchard Approach/);
   assert.equal(pkg.references[0].number, 2);
   assert.doesNotMatch(pkg.prompt, /SHEET LAYOUT/, 'an edit sends a short prompt');
 });
@@ -128,7 +128,7 @@ test('the artwork record keeps identity, plan, provider, settings, prompt, refer
   assert.equal(ext.providerLabel, 'ChatGPT (by hand)');
   assert.equal(ext.cost.basis, 'not tracked');
   const text = promptMarkdown(pkg);
-  assert.match(text, /## References\n\n1\. CF-01 Orchard Approach/);
+  assert.match(text, /## References\n\n1\. CF-01 — Orchard Approach/);
   assert.ok(text.includes(pkg.prompt));
 });
 
