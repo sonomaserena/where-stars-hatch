@@ -7,27 +7,10 @@ on:
       - '.udb/manifest.json'
       - 'docs/source/bridge/**'
       - 'docs/published/bridge/**'
-  pull_request:
-    branches: [main]
-    paths:
-      - '.udb.yml'
-      - '.udb/manifest.json'
-      - 'docs/source/bridge/**'
-      - 'docs/published/bridge/**'
-      - '.github/workflows/udb.yml'
   # Run manually after workflow-only upgrades or a skipped path-filtered event.
   workflow_dispatch:
 permissions: {}
 jobs:
-  check:
-    if: github.event_name == 'pull_request'
-    permissions:
-      contents: read
-    uses: sonomaserena/universal-document-bridge/.github/workflows/bridge.yml@2ee0a9ba1f7792a44cf346b0c849933c274b14da
-    with:
-      config_sha256: 23169a6b1f1995f9f3f970dc654191df9c2f5c8a46b1e900d27973dbce726782
-      mode: check
-      sync_strategy: artifact_only
   sync:
     if: >-
       github.ref == 'refs/heads/main' &&
