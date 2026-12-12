@@ -2,12 +2,12 @@ schema_version: 1
 sources:
   - root: docs/source/bridge
     dialect: pandoc-markdown
-    include: ['**/*.markdown']
+    include: ['**/*.markdown', '**/*.md']
 outputs:
   gfm:
     destination: docs/published/bridge
     storage: commit
 policies:
-  synchronization: pull_request
+  synchronization: direct
   deletion: retain
   on_loss: fail_material
