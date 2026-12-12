@@ -4,7 +4,7 @@
   "project_id": "c0051b9a-9b7f-446c-b353-cc106964b25c",
   "project_label": "Where Stars Hatch",
   "project_type": "game development founder files",
-  "organization_policy_version": "1.0.0",
+  "organization_policy_version": "1.1.0",
   "approved_policy": {
     "folder_rules": [
       {
@@ -40,8 +40,36 @@
         "purpose": "Artwork for the COL-008 soft-textiles collection sheet, with its plan."
       },
       {
+        "path": "Concept Art Library/Residents",
+        "purpose": "Resident character sheets, plus front, side and back views of the Angler, Mrs. Birdsong and Button."
+      },
+      {
+        "path": "Concept Art Library/Companions",
+        "purpose": "The four companion families, hatchling expressions, the egg, and the Budling and Bloom growth stages."
+      },
+      {
+        "path": "Concept Art Library/Player and Wardrobe",
+        "purpose": "The player doll, skin tones, hair, clothing and capes."
+      },
+      {
+        "path": "Concept Art Library/Trees and Ground Cover",
+        "purpose": "The tree and ground-cover master sheet and the individual tree sheets."
+      },
+      {
+        "path": "Concept Art Library/Places",
+        "purpose": "Landmark sheets: gardens, woods, paths, buildings and quiet places."
+      },
+      {
+        "path": "Concept Art Library/Key Scenes",
+        "purpose": "Key scene paintings and the material-language and four-seasons sheets."
+      },
+      {
         "path": "Concept Art",
-        "purpose": "Concept-sheet artwork, one folder per assignment ID"
+        "purpose": "Work-in-progress concept-sheet panels, one folder per assignment ID"
+      },
+      {
+        "path": "Concept Art Library",
+        "purpose": "Finished concept sheets from the repository, by subject"
       }
     ],
     "naming_rules": [
@@ -49,6 +77,7 @@
         "style": "Title Case with spaces; plain words, no underscores",
         "versions": "keep version markers (v0.1, v3, r01, edition); compressed and full-size copies say so in the name",
         "concept art": "ASSET-ID NN - Panel Name, numbered in the order of the approved Studio sheet so gaps show missing panels",
+        "concept art library": "CODE Title, with the companion's given name after a dash when the sheet has one; turnarounds end in Front, Side or Back View",
         "repo copies": "named for what they are, with the decision number (D-0xx) when the document carries one",
         "in development": "drafts not yet in the repository live in In Development until they are committed"
       }
@@ -61,6 +90,13 @@
         "status": "approved",
         "at": "2026-12-12T02:10:55+00:00",
         "summary": "Approved folder scheme (9 folders) and naming policy, policy v1.0.0"
+      },
+      {
+        "decision_id": "run_57dee44fefd6",
+        "source": "owner_approved_in_chat",
+        "status": "approved",
+        "at": "2026-12-12T02:15:09+00:00",
+        "summary": "Approved folder scheme (16 folders) and naming policy, policy v1.1.0"
       }
     ]
   },
@@ -71,6 +107,7 @@
   },
   "structure": [
     "Concept Art",
+    "Concept Art Library",
     "Concept Art Planning",
     "Creative Direction",
     "Founder Guides",
@@ -443,16 +480,512 @@
       "file_id": "5cab97d4-d5ab-45c5-859b-a883d2d39eb1",
       "source_path": "_new/00 Folder Index.md",
       "current_path": "00 Folder Index.md",
-      "content_fingerprint": "c8ba8038516e8730111d1e2db8a3999031304d11cb4e0eac9a93d57f80211245",
-      "action_history_reference": "run_d669d843df5d",
+      "content_fingerprint": "9096b8ae0f33472afda1161a50dd9c39136800b804f8a0bf759b0ea01393ef32",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "057c841b-f4d8-4f43-a045-1628228a2771",
+      "source_path": "_from repo/concept-art/characters/CH-01-the-angler.png",
+      "current_path": "Concept Art Library/Residents/CH-01 The Angler.png",
+      "content_fingerprint": "ff1902ded15ce902cb5afa04b44ef3b76d7a56ce351052539a8c267df87f4075",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "3379acca-c905-42b8-a2ea-0d034d323c55",
+      "source_path": "_from repo/concept-art/characters/CH-02-mrs-birdsong.png",
+      "current_path": "Concept Art Library/Residents/CH-02 Mrs. Birdsong.png",
+      "content_fingerprint": "9e590a51f140efdf7a971609adc04f73840317331f4260e28f2d3904f4ddff7f",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "800fec61-9660-4a53-b57f-74503c7f7862",
+      "source_path": "_from repo/concept-art/characters/CH-03-button.png",
+      "current_path": "Concept Art Library/Residents/CH-03 Button.png",
+      "content_fingerprint": "4fb3e949501d23656f2c3fb510bd69ad80d07be643e3d892bcf745d967d488c8",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "2a4077ec-aae0-448b-b82e-d08ee775d60e",
+      "source_path": "_from repo/concept-art/characters/CH-17-the-gardener.png",
+      "current_path": "Concept Art Library/Residents/CH-17 The Gardener.png",
+      "content_fingerprint": "dfe43619e99e74cbccea0f54ba774a3511cd43f83a9e5ce44bb5ba86e8370a74",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "6a277ac4-60bf-4f8c-9de1-6417954b984b",
+      "source_path": "_from repo/concept-art/characters/CH-18-the-cartographer.png",
+      "current_path": "Concept Art Library/Residents/CH-18 The Cartographer.png",
+      "content_fingerprint": "08189c105b51ad745bbb83a22b1d4996c84fd2c66a39208481b2e3c7d321b693",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "4cd47fb8-a8fa-409f-9e10-16828a9f4454",
+      "source_path": "_from repo/concept-art/characters/CH-19-the-mothkeeper.png",
+      "current_path": "Concept Art Library/Residents/CH-19 The Mothkeeper.png",
+      "content_fingerprint": "f9f3c177590faebfcbd9dd7a06c9d5a69fd266c970a4850c17e0021c2a9b9175",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "704a4be4-e852-428b-9c9a-4eba900a881c",
+      "source_path": "_from repo/concept-art/characters/CH-20-juniper.png",
+      "current_path": "Concept Art Library/Residents/CH-20 Juniper.png",
+      "content_fingerprint": "8f0461b742386f34c411e2b39e47596c4c5c2012bdf56f22033d5bb85df92b90",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "949fb89d-1011-412e-82cb-b899bc5b58e4",
+      "source_path": "_from repo/concept-art/characters/CH-21-bramble.png",
+      "current_path": "Concept Art Library/Residents/CH-21 Bramble.png",
+      "content_fingerprint": "f38a2a6b979454f865ed114acd241825de365429bfa5ad52568c13ad009f8eef",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "23831f98-ab7f-4acb-bee6-c2f2c6988b3f",
+      "source_path": "_from repo/concept-art/characters/CH-22-mallow.png",
+      "current_path": "Concept Art Library/Residents/CH-22 Mallow.png",
+      "content_fingerprint": "e8f2d963ce32c61c13abcaea0f6cc3e45c7ac4e27bec4ac09ef1b5f7b3d5ffa3",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "4807c28a-f5bf-4ba6-bf7d-344b9b69d8ca",
+      "source_path": "_from repo/concept-art/characters/CH-23-clover.png",
+      "current_path": "Concept Art Library/Residents/CH-23 Clover.png",
+      "content_fingerprint": "7a3f48d26e491ec382e9c6913bd108fbaf51cd1adc651e417b26e5fecc7769f8",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "245799f0-3ed9-4156-96b0-f7ce77403207",
+      "source_path": "_from repo/concept-art/characters/CH-24-peregrine.png",
+      "current_path": "Concept Art Library/Residents/CH-24 Peregrine.png",
+      "content_fingerprint": "ab74a064a8e2e89136aeec6ba059ad7da1709709d3832b8ad6a9ec6653dfeca6",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "7f093c7f-61dd-466b-8c1a-3eb9d4c33e15",
+      "source_path": "_from repo/concept-art/characters/CH-25-fern.png",
+      "current_path": "Concept Art Library/Residents/CH-25 Fern.png",
+      "content_fingerprint": "8fc30562c6b74742c0d0cf77941e4f700d62c410c4a685b334bb01c57a4cc847",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "54512669-ca5e-437d-8d72-8118a6faff51",
+      "source_path": "_from repo/concept-art/characters/CH-26-nettle.png",
+      "current_path": "Concept Art Library/Residents/CH-26 Nettle.png",
+      "content_fingerprint": "f91bd16ccb12870764550c60a11aba7431508265e8e141c3694e3ecc23c3979d",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "7c56bc04-c54f-4298-9b72-e958071e967d",
+      "source_path": "_from repo/concept-art/characters/CH-27-wisp.png",
+      "current_path": "Concept Art Library/Residents/CH-27 Wisp.png",
+      "content_fingerprint": "ea4e918e317b5b11cff18e080b8b7af00f3a1a1f7bb69355399dbe46a0fce1b5",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "a2c70013-6900-43aa-9af4-496f3a4cf112",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-01-angler-back.png",
+      "current_path": "Concept Art Library/Residents/CH-01 The Angler - Back View.png",
+      "content_fingerprint": "a7eea584a543f587097f66a28c721ca990ff1b7f76b775320911fe05c2ce238d",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "354e1731-2a4b-4a2a-828a-da299f0a5d2c",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-01-angler-front.png",
+      "current_path": "Concept Art Library/Residents/CH-01 The Angler - Front View.png",
+      "content_fingerprint": "0367a89a278152960aab24ca5b480806c0281912023327fb417dde27fe126498",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "6fa568f4-5b70-4047-92f0-1f731ebe8869",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-01-angler-side.png",
+      "current_path": "Concept Art Library/Residents/CH-01 The Angler - Side View.png",
+      "content_fingerprint": "2a95110cca6008ab6f40881805c3db93b926b9f3bc8d02844654ac8c38407a10",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "0205dc79-4b95-4884-bd49-ef333e8b147e",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+      "current_path": "Concept Art Library/Residents/CH-02 Mrs. Birdsong - Back View.png",
+      "content_fingerprint": "3ef97fc1b41bc1ea20705b0923a52c081e3af95e16e147e3966ad9c21409af56",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "ba9bd9b8-0176-413e-9e0e-eb8e1ce405e5",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+      "current_path": "Concept Art Library/Residents/CH-02 Mrs. Birdsong - Front View.png",
+      "content_fingerprint": "c7dbcf4d09df8fb2582d7f967970091f590984a7451dc42539edeb73ecde403d",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "4dc7f44c-d391-4227-8eef-5f338956c62d",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+      "current_path": "Concept Art Library/Residents/CH-02 Mrs. Birdsong - Side View.png",
+      "content_fingerprint": "d0c588a20ddbc7adf15cfb0fe4038c47618406c498b2c014f46506b7b0a20e3c",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "64830b49-94a1-4d7f-bc72-18f50ef8ccb7",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-03-button-back.png",
+      "current_path": "Concept Art Library/Residents/CH-03 Button - Back View.png",
+      "content_fingerprint": "c3cc8c0456ab25d6fbf4fbe4196730084341dcf8568d34756214314fc7220896",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "10f2c50e-2de7-4561-b16b-7ac522f38822",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-03-button-front.png",
+      "current_path": "Concept Art Library/Residents/CH-03 Button - Front View.png",
+      "content_fingerprint": "d702f39d7b5d27d69674fbc0e0375587f8d026e02cf82d182ee84efca7db5866",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "2766adac-02de-4ec9-bbee-41abf23950b5",
+      "source_path": "_from repo/concept-art/characters/turnarounds/CH-03-button-side.png",
+      "current_path": "Concept Art Library/Residents/CH-03 Button - Side View.png",
+      "content_fingerprint": "cd58f560a78e79ce118643afa752301bc52fca70c2e275727d47536df4980c4b",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "a0675286-532d-48ed-bb15-b19526f87e9e",
+      "source_path": "_from repo/concept-art/companions/CH-04-fox-family.png",
+      "current_path": "Concept Art Library/Companions/CH-04 Fox Family.png",
+      "content_fingerprint": "a35d40c43b711175777c5e8c00c45a3b430472fa409c93f265324a830ea989d8",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "cf58eeb1-c603-4670-89a9-52f4f91d085e",
+      "source_path": "_from repo/concept-art/companions/CH-05-bear-family.png",
+      "current_path": "Concept Art Library/Companions/CH-05 Bear Family.png",
+      "content_fingerprint": "a6848b8e60ac933909fd8e234b4fd9250c6b4e82a0d4bd385450af1c8ba75b53",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f8c7557e-52fc-4775-8749-09bdc0b17696",
+      "source_path": "_from repo/concept-art/companions/CH-06-bunny-family.png",
+      "current_path": "Concept Art Library/Companions/CH-06 Bunny Family.png",
+      "content_fingerprint": "7bed4deab9b897307ead32682d1f6d13eebc08b270ff939744cc44a595b8ef7d",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "6fc20a6e-b571-4a22-8174-c839618cfa09",
+      "source_path": "_from repo/concept-art/companions/CH-07-axolotl-family.png",
+      "current_path": "Concept Art Library/Companions/CH-07 Axolotl Family.png",
+      "content_fingerprint": "6a591540d216c019f410f73bac31cb72a812b73df0a140d9c183648101d31dbd",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f235d6b0-a6ec-48e9-8103-a7de7e7cee5b",
+      "source_path": "_from repo/concept-art/companions/CH-08-hatchling-expressions.png",
+      "current_path": "Concept Art Library/Companions/CH-08 Hatchling Expressions.png",
+      "content_fingerprint": "c720478bae90601880f08a764c51e6449c6b7aab8767b6a71e129057c2af3d3c",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "c56b0a7f-9777-4b1f-9d84-9331d1e78d94",
+      "source_path": "_from repo/concept-art/companions/CH-09-what-the-charts-change.png",
+      "current_path": "Concept Art Library/Companions/CH-09 What the Charts Change.png",
+      "content_fingerprint": "c900c50afdaa8987df7f38b268e637f2566897a99ea9bbac2bf3eb35c0574a6f",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "939b6e27-280f-4af3-ad19-1e177675c48a",
+      "source_path": "_from repo/concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "current_path": "Concept Art Library/Companions/CH-13 The Egg and the Meeting of Two Stars.png",
+      "content_fingerprint": "2c6e6525237c521830c235f0ee7e0e736877e3d77afed3a2173385a294de6a4f",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "0ef9b6d2-5f1e-4aa0-a714-81b97b125652",
+      "source_path": "_from repo/concept-art/places/LM-01-moon-garden-earlier-version.png",
+      "current_path": "Concept Art Library/Places/LM-01 Moon Garden - Earlier Version.png",
+      "content_fingerprint": "84613159bed0ea1f9f8315e9081620cc88d7644665d810266f77e049e7c58eea",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "8296fd02-1e75-4252-b4e9-b5850b4d7f4b",
+      "source_path": "_from repo/concept-art/places/LM-01-moon-garden.png",
+      "current_path": "Concept Art Library/Places/LM-01 Moon Garden.png",
+      "content_fingerprint": "78524dad2ae5cce2e23746cddbc81e70d05c5472ed058a0fd4b164562f3aeed8",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "d1441a38-a85c-4445-816a-0228d2da92c6",
+      "source_path": "_from repo/concept-art/places/LM-02-lanternwood.png",
+      "current_path": "Concept Art Library/Places/LM-02 Lanternwood.png",
+      "content_fingerprint": "c37cdf1e21a32016db7d5aef6c3e9887894b7ad7db9e3bea7908b87fa43c71c7",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "37cbe88e-206d-4c83-befa-94701d4d5345",
+      "source_path": "_from repo/concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "current_path": "Concept Art Library/Places/LM-03 Paths, Rests and Waymarks.png",
+      "content_fingerprint": "f2029f4c92567e1801a4f508474775656dc510b52d6ebdcd9606b1a08a4b408e",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "6d5e3635-b1a9-4ef0-a844-a6ea16b7882a",
+      "source_path": "_from repo/concept-art/places/LM-04-building-kit.png",
+      "current_path": "Concept Art Library/Places/LM-04 Building Kit.png",
+      "content_fingerprint": "9e8ddae871d8ee4631b848e3455939beae4c1d2b67fdf89abd8ba478e23aece4",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "118e3679-612f-443b-875c-e0341b649e8e",
+      "source_path": "_from repo/concept-art/places/LM-06-little-bakery.png",
+      "current_path": "Concept Art Library/Places/LM-06 Little Bakery.png",
+      "content_fingerprint": "38724b3c3345a6331f83f44e460008c7190fe5e8eda34e93fb303853ff18605e",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "75e6109e-0c1a-48ff-8a95-54e68fd58f26",
+      "source_path": "_from repo/concept-art/places/LM-07-grove-and-hollow.png",
+      "current_path": "Concept Art Library/Places/LM-07 Grove and Hollow.png",
+      "content_fingerprint": "94ed5d89ba0ba8d3a720f342bb6d1fdf2ceaad7041e10c71bca253c0038cb9da",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "d3a5e177-c1ae-46cd-bf07-bb339c22358e",
+      "source_path": "_from repo/concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "current_path": "Concept Art Library/Places/LM-08 Wayside Objects and Small Mysteries.png",
+      "content_fingerprint": "c137eaf1c53722c4f271a717cd9082530b627f116f9ed2b2cd096cbec6f43199",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f8e8b567-c0b7-401f-80d7-9cfc98aa6a0a",
+      "source_path": "_from repo/concept-art/places/LM-10-quiet-places.png",
+      "current_path": "Concept Art Library/Places/LM-10 Quiet Places.png",
+      "content_fingerprint": "aceb7e52e01262a37baf8f1b2979d87b90fc3ecbe8dac1eb155b2639f850fffc",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "cf06d6f1-0691-4ff5-b7c7-6cced52c2876",
+      "source_path": "_from repo/concept-art/scenes/CF-01-orchard-approach.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-01 Orchard Approach.png",
+      "content_fingerprint": "d09b27959edd614c9c54fce00cb5c23b1772dbd12f6e04ba8c2232d5eb30b321",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "150c4fce-518c-4b8e-8ff9-1c248236a3a9",
+      "source_path": "_from repo/concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-03 The Cottage at Twilight.png",
+      "content_fingerprint": "91111f2e6848aac1fefd2ca7e2f80aee0fab547af8cccd9628495c2d22dc821e",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "c6eacda0-6b89-4694-b2db-d1ca6ec8fe7e",
+      "source_path": "_from repo/concept-art/scenes/CF-04-the-little-planet-at-night.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-04 The Little Planet at Night.png",
+      "content_fingerprint": "6db057bcf04f5a8cbef62852cc4b8772f165e85b3e2113f09a82f4772286b6bf",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b3eda849-c1cf-4519-9cbc-b8d16861beff",
+      "source_path": "_from repo/concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-05A The Lantern Dock.png",
+      "content_fingerprint": "0e468d648989970fe631008c875f796afed1f9e9c849a1a96c7852ebf1c3f1d2",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "52fca085-c1b0-48cf-8172-b92e67fddf6a",
+      "source_path": "_from repo/concept-art/scenes/CF-06A-the-material-language.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-06A The Material Language.png",
+      "content_fingerprint": "fac4039d6f71e1577a8d6ebaf7b19e51b69193f2185cc2d4934ace6791d36a06",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "799c4d95-4d3d-44f0-a6ae-96a2b715a417",
+      "source_path": "_from repo/concept-art/scenes/CF-06B-the-four-seasons.png",
+      "current_path": "Concept Art Library/Key Scenes/CF-06B The Four Seasons.png",
+      "content_fingerprint": "0eb7c2d1fa8ede3ec877a0f455d9239368335b3f0a1548bf02ed7e75bf3a5753",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "541bc614-07d0-4494-a9f8-d1dfe6926065",
+      "source_path": "_from repo/concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-10 Player Base and Skin Tones.png",
+      "content_fingerprint": "e92e73909552a4b3e1475121cea2e47b73137c7d97a2ab9ad9a9df93c70b7452",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "809841e7-7cf7-42ae-99dd-6a037fe62148",
+      "source_path": "_from repo/concept-art/wardrobe/CH-11-hair.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-11 Hair.png",
+      "content_fingerprint": "6352d07c1e303c6e85205f0d07ab8d42d1bf31235242a59d0badaca0cbd73fd7",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "d8301fd6-2139-419c-bae2-74073452a42d",
+      "source_path": "_from repo/concept-art/wardrobe/CH-12-clothing-and-accessories.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-12 Clothing and Accessories.png",
+      "content_fingerprint": "d61d9c157010435287acbc0a0a593d3e7cfb756a7a3b008c542d4ef295c03058",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "3cae0d48-0612-4a1b-a125-4e4e4ea93712",
+      "source_path": "_from repo/concept-art/wardrobe/CH-14-hair-second-sheet.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-14 Hair - Second Sheet.png",
+      "content_fingerprint": "1f01310df379ffc023af69dba8fe69a5012ca3ec0040698131f384106e09824a",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "508a408e-91de-4145-9eaa-72ff6a258f18",
+      "source_path": "_from repo/concept-art/wardrobe/CH-15-clothing-second-sheet.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-15 Clothing - Second Sheet.png",
+      "content_fingerprint": "49b860661db89c1b11431d7ffa00e22864c9549dc6982822a5f1199aa263d023",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "a4caeb4b-fa17-4bfe-bae6-8df13cc53bfa",
+      "source_path": "_from repo/concept-art/wardrobe/CH-16-capes.png",
+      "current_path": "Concept Art Library/Player and Wardrobe/CH-16 Capes.png",
+      "content_fingerprint": "3d8d73ca5b6b03b6ba64159c1315953531a5bc64b08b4d8b782061759ce16e06",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "9b6604c2-a3cb-4a5c-b17e-b9c417bff023",
+      "source_path": "_from repo/concept-art/companions/CH-28-bunny-budling.png",
+      "current_path": "Concept Art Library/Companions/CH-28 Bunny Budling.png",
+      "content_fingerprint": "e3df8b9dd3a4e401789fcfbcf58b829e8884bb0ec8a0923671dbc65d5524e6a9",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "13d398a4-b573-4bdd-95a6-4e01509438f9",
+      "source_path": "_from repo/concept-art/companions/CH-29-bunny-bloom.png",
+      "current_path": "Concept Art Library/Companions/CH-29 Bunny Bloom - The Dandelion Fairy.png",
+      "content_fingerprint": "809902c95c050bbad14c5f93b34db656f333bd7dde4048a24f79787860697230",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "802fda76-77e0-4c0e-9118-56e88e0098de",
+      "source_path": "_from repo/concept-art/companions/CH-30-bear-budling.png",
+      "current_path": "Concept Art Library/Companions/CH-30 Bear Budling - The Woodland Bear.png",
+      "content_fingerprint": "ee1b6fb82d9186c53c23c33dfb7ec5f86f7128b55e6f1a67b34ef300afbda5c3",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "e113bd4d-9f41-4422-ad57-3e1dd28b4cb6",
+      "source_path": "_from repo/concept-art/companions/CH-31-bear-bloom.png",
+      "current_path": "Concept Art Library/Companions/CH-31 Bear Bloom - The Clover Guardian.png",
+      "content_fingerprint": "eff5930d0da558c1bf639f753810e3f1915567e70a169bc6bf89734de7fe8f17",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "47bf6e00-4123-47f1-8e4d-891f2a1928cf",
+      "source_path": "_from repo/concept-art/companions/CH-32-axolotl-budling.png",
+      "current_path": "Concept Art Library/Companions/CH-32 Axolotl Budling - The Pond Blossom.png",
+      "content_fingerprint": "099e4139eec92c9395914a4fb0cb5c2407cc73140932a5f5a3ff376e9dd6e6e8",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "abdd4660-fbda-4a45-80c4-9444ac0e72d7",
+      "source_path": "_from repo/concept-art/companions/CH-33-axolotl-bloom.png",
+      "current_path": "Concept Art Library/Companions/CH-33 Axolotl Bloom - The Moonveil Dragon.png",
+      "content_fingerprint": "fb730b9ecb975f00c3f8f5c80607728d89efd36f99a2252ec8417e9de28659e5",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "cbe5df5b-3935-47b2-af72-3dc429c94e49",
+      "source_path": "_from repo/concept-art/companions/CH-34-fox-budling.png",
+      "current_path": "Concept Art Library/Companions/CH-34 Fox Budling - Emberheart.png",
+      "content_fingerprint": "2e75d3eb2bc7718e0be60d8bfb8ae76b20038885f628bfb7281a1bd374310987",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "1ddb8608-cc92-4dd3-8e54-b96b567332ab",
+      "source_path": "_from repo/concept-art/companions/CH-35-fox-bloom.png",
+      "current_path": "Concept Art Library/Companions/CH-35 Fox Bloom - The Cinderveil.png",
+      "content_fingerprint": "39e871f721e12834e0920b17c229031ab3984a1f7584faf47f49b31e0fd54d63",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "5957c092-1c5a-4fd0-88f1-0cf1c8c9a325",
+      "source_path": "_from repo/concept-art/environment/trees-and-ground-cover.png",
+      "current_path": "Concept Art Library/Trees and Ground Cover/Trees and Ground Cover - Master Sheet.png",
+      "content_fingerprint": "bf5fa1fce983e0bb4380412f42d63a434569dc67b22ae96ed8c48f599c9bddd6",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "7da537eb-09a5-4392-aae5-8595238b1e6c",
+      "source_path": "_from repo/concept-art/environment/T01-cloudblossom-tree.png",
+      "current_path": "Concept Art Library/Trees and Ground Cover/T01 Cloudblossom Tree.png",
+      "content_fingerprint": "796f7dd2c7ef62ff973b62545d35cf8bb20e7293ff9034c60ed124319bacc375",
+      "action_history_reference": "run_57dee44fefd6",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b2574fef-7d9c-4e81-a8ea-e99669675aeb",
+      "source_path": "_from repo/concept-art/environment/T02-species-turnaround-r01.png",
+      "current_path": "Concept Art Library/Trees and Ground Cover/T02 Lantern Willow - Species Turnaround r01.png",
+      "content_fingerprint": "2ca33273a647317e8be5f4b724f7f487369cf66b30c73fa983e42a879dacac49",
+      "action_history_reference": "run_57dee44fefd6",
       "observation_status": "PRESENT"
     }
   ],
-  "manifest_revision": 1,
+  "manifest_revision": 2,
   "identity": {
     "branch_id": "main",
-    "lineage_status": "INITIAL"
+    "lineage_status": "MAINTAINED"
   },
-  "last_successful_organization": "2026-12-12T02:10:55+00:00",
+  "last_successful_organization": "2026-12-12T02:15:09+00:00",
   "optional_memory_store_reference": null
 }

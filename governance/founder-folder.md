@@ -1,11 +1,11 @@
 # Founder folder
 
-The founder keeps a personal working copy of key Where Stars Hatch files, outside Git, on iPad and iPhone. This page records its layout so any contributor can maintain it. It was organized on December 12, 2026 with the [Adaptive Folder Organizer](https://github.com/sonomaserena/adaptive-intelligent-folder-organizer) (engine 0.4.0). [layout.json](founder-folder/layout.json) is a copy of the folder's own `.organizer/project_manifest.json`: its approved folders, naming rules and file hashes.
+The founder keeps a personal working copy of key Where Stars Hatch files, outside Git, on iPad and iPhone. This page records its layout so any contributor can maintain it. It was organized on December 12, 2026 with the [Adaptive Folder Organizer](https://github.com/sonomaserena/adaptive-intelligent-folder-organizer) (engine 0.4.0); the Concept Art Library was added the same day. [layout.json](founder-folder/layout.json) is a copy of the folder's own `.organizer/project_manifest.json`: its approved folders, naming rules and file hashes.
 
 ## Maintaining it
 
 - **New or stray files:** the founder zips the whole folder and hands it to the organize-folders skill. The hidden `.organizer` folder carries the layout. If it was lost, put `layout.json` back as `Where Stars Hatch/.organizer/project_manifest.json` first.
-- **Repo copies:** when a source below changes on main, offer the founder a fresh copy under the same name. Repo copies were taken at `aa89b5f`.
+- **Repo copies:** when a source below changes on main, offer the founder a fresh copy under the same name. Documents were copied at `aa89b5f`. The art library was copied at `19401f2`.
 - **In Development:** the founder's drafts that are not in the repository yet (the Verbal Identity study, the Visual Bible v0.6 and the Operations Manual blueprint). When one is committed, record its repo path in the table below.
 - **Founder's Guide:** the folder holds both the full-size PDF from `concept-art/studio/guide/downloads/` and the founder's own compressed copy, used for uploads. Refresh both together when a new edition ships.
 
@@ -33,6 +33,8 @@ The founder keeps a personal working copy of key Where Stars Hatch files, outsid
 | `design/asset-register.md` | Concept Art Planning/Master Asset Register.md |
 | `concept-art/engine/plans/BOT-023-species-study-r01.md` | Concept Art/BOT-023 Cream Button Mushroom/BOT-023 - Approved Sheet Plan r01.md |
 | `concept-art/engine/plans/COL-008-overview-r01.md` | Concept Art/COL-008 Soft Textiles/COL-008 - Approved Sheet Plan r01.md |
+
+The Concept Art Library holds every sheet in `concept-art/manifest.tsv` (62 images, about 145 MB). Each one is copied from `concept-art/<category>/<file>.png` into `Concept Art Library/<subject>/` and renamed `CODE Title` (see the layout below). When a sheet is added to the manifest, offer the founder a copy.
 
 ## Layout
 
@@ -121,3 +123,95 @@ Artwork for the COL-008 soft-textiles collection sheet, with its plan.
 
 - **COL-008 - Approved Sheet Plan r01.md** *(repo copy)*: The approved plan for the soft-textiles sheet.
 - **COL-008 - Flat Repeat (Medium).jpeg**: The flat-repeat panel: textile swatches and the doll-skin tone strip.
+
+### Concept Art Library/Residents
+
+Resident character sheets, plus front, side and back views of the Angler, Mrs. Birdsong and Button.
+
+- **CH-01 The Angler.png** *(repo copy)*: Resident character sheet.
+- **CH-02 Mrs. Birdsong.png** *(repo copy)*: Resident character sheet.
+- **CH-03 Button.png** *(repo copy)*: Resident character sheet.
+- **CH-17 The Gardener.png** *(repo copy)*: Resident character sheet.
+- **CH-18 The Cartographer.png** *(repo copy)*: Resident character sheet.
+- **CH-19 The Mothkeeper.png** *(repo copy)*: Resident character sheet.
+- **CH-20 Juniper.png** *(repo copy)*: Resident character sheet.
+- **CH-21 Bramble.png** *(repo copy)*: Resident character sheet.
+- **CH-22 Mallow.png** *(repo copy)*: Resident character sheet.
+- **CH-23 Clover.png** *(repo copy)*: Resident character sheet.
+- **CH-24 Peregrine.png** *(repo copy)*: Resident character sheet.
+- **CH-25 Fern.png** *(repo copy)*: Resident character sheet.
+- **CH-26 Nettle.png** *(repo copy)*: Resident character sheet.
+- **CH-27 Wisp.png** *(repo copy)*: Resident character sheet.
+- **CH-01 The Angler - Back View.png** *(repo copy)*: The Angler, back view (single-view turnaround).
+- **CH-01 The Angler - Front View.png** *(repo copy)*: The Angler, front view (single-view turnaround).
+- **CH-01 The Angler - Side View.png** *(repo copy)*: The Angler, side view (single-view turnaround).
+- **CH-02 Mrs. Birdsong - Back View.png** *(repo copy)*: Mrs. Birdsong, back view (single-view turnaround).
+- **CH-02 Mrs. Birdsong - Front View.png** *(repo copy)*: Mrs. Birdsong, front view (single-view turnaround).
+- **CH-02 Mrs. Birdsong - Side View.png** *(repo copy)*: Mrs. Birdsong, side view (single-view turnaround).
+- **CH-03 Button - Back View.png** *(repo copy)*: Button, back view (single-view turnaround).
+- **CH-03 Button - Front View.png** *(repo copy)*: Button, front view (single-view turnaround).
+- **CH-03 Button - Side View.png** *(repo copy)*: Button, side view (single-view turnaround).
+
+### Concept Art Library/Companions
+
+The four companion families, hatchling expressions, the egg, and the Budling and Bloom growth stages.
+
+- **CH-04 Fox Family.png** *(repo copy)*: Companion sheet.
+- **CH-05 Bear Family.png** *(repo copy)*: Companion sheet.
+- **CH-06 Bunny Family.png** *(repo copy)*: Companion sheet.
+- **CH-07 Axolotl Family.png** *(repo copy)*: Companion sheet.
+- **CH-08 Hatchling Expressions.png** *(repo copy)*: Companion sheet.
+- **CH-09 What the Charts Change.png** *(repo copy)*: How the two birth charts change a hatchling.
+- **CH-13 The Egg and the Meeting of Two Stars.png** *(repo copy)*: The egg and the hatching moment.
+- **CH-28 Bunny Budling.png** *(repo copy)*: Companion sheet.
+- **CH-29 Bunny Bloom - The Dandelion Fairy.png** *(repo copy)*: Companion sheet.
+- **CH-30 Bear Budling - The Woodland Bear.png** *(repo copy)*: Companion sheet.
+- **CH-31 Bear Bloom - The Clover Guardian.png** *(repo copy)*: Companion sheet.
+- **CH-32 Axolotl Budling - The Pond Blossom.png** *(repo copy)*: Companion sheet.
+- **CH-33 Axolotl Bloom - The Moonveil Dragon.png** *(repo copy)*: Companion sheet.
+- **CH-34 Fox Budling - Emberheart.png** *(repo copy)*: Companion sheet.
+- **CH-35 Fox Bloom - The Cinderveil.png** *(repo copy)*: Companion sheet.
+
+### Concept Art Library/Player and Wardrobe
+
+The player doll, skin tones, hair, clothing and capes.
+
+- **CH-10 Player Base and Skin Tones.png** *(repo copy)*: The player doll and its eight skin tones.
+- **CH-11 Hair.png** *(repo copy)*: Player and wardrobe sheet.
+- **CH-12 Clothing and Accessories.png** *(repo copy)*: Player and wardrobe sheet.
+- **CH-14 Hair - Second Sheet.png** *(repo copy)*: Player and wardrobe sheet.
+- **CH-15 Clothing - Second Sheet.png** *(repo copy)*: Player and wardrobe sheet.
+- **CH-16 Capes.png** *(repo copy)*: Player and wardrobe sheet.
+
+### Concept Art Library/Trees and Ground Cover
+
+The tree and ground-cover master sheet and the individual tree sheets.
+
+- **Trees and Ground Cover - Master Sheet.png** *(repo copy)*: Master sheet: trees T01–T06 and ground covers G01–G06.
+- **T01 Cloudblossom Tree.png** *(repo copy)*: Tree and ground-cover sheet.
+- **T02 Lantern Willow - Species Turnaround r01.png** *(repo copy)*: Lantern Willow species turnaround, revision 1.
+
+### Concept Art Library/Places
+
+Landmark sheets: gardens, woods, paths, buildings and quiet places.
+
+- **LM-01 Moon Garden - Earlier Version.png** *(repo copy)*: The earlier, more ornate version of the Moon Garden sheet.
+- **LM-01 Moon Garden.png** *(repo copy)*: Landmark sheet.
+- **LM-02 Lanternwood.png** *(repo copy)*: Landmark sheet.
+- **LM-03 Paths, Rests and Waymarks.png** *(repo copy)*: Landmark sheet.
+- **LM-04 Building Kit.png** *(repo copy)*: Landmark sheet.
+- **LM-06 Little Bakery.png** *(repo copy)*: Landmark sheet.
+- **LM-07 Grove and Hollow.png** *(repo copy)*: Landmark sheet.
+- **LM-08 Wayside Objects and Small Mysteries.png** *(repo copy)*: Landmark sheet.
+- **LM-10 Quiet Places.png** *(repo copy)*: Landmark sheet.
+
+### Concept Art Library/Key Scenes
+
+Key scene paintings and the material-language and four-seasons sheets.
+
+- **CF-01 Orchard Approach.png** *(repo copy)*: Key scene sheet.
+- **CF-03 The Cottage at Twilight.png** *(repo copy)*: Key scene sheet.
+- **CF-04 The Little Planet at Night.png** *(repo copy)*: Key scene sheet.
+- **CF-05A The Lantern Dock.png** *(repo copy)*: Key scene sheet.
+- **CF-06A The Material Language.png** *(repo copy)*: How felt, knit, weave and embroidery should look.
+- **CF-06B The Four Seasons.png** *(repo copy)*: The planet across the four seasons.
