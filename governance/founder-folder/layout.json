@@ -1,0 +1,458 @@
+{
+  "schema_version": "0.3.0",
+  "engine_version": "0.4.0",
+  "project_id": "c0051b9a-9b7f-446c-b353-cc106964b25c",
+  "project_label": "Where Stars Hatch",
+  "project_type": "game development founder files",
+  "organization_policy_version": "1.0.0",
+  "approved_policy": {
+    "folder_rules": [
+      {
+        "path": "Founder Guides",
+        "purpose": "How to use the Concept Art Studio: the full and compressed Founder’s Guide and the one-page quick reference."
+      },
+      {
+        "path": "In Development",
+        "purpose": "Your working drafts that are not in the repository yet. They move into the repo when finished."
+      },
+      {
+        "path": "Creative Direction",
+        "purpose": "The look of the game: Celestial Folkcraft, the visual specification, the title screen and the doll-skin material."
+      },
+      {
+        "path": "Game Design",
+        "purpose": "What the game is and how it plays: the design document, approved feature specs and the decision log."
+      },
+      {
+        "path": "Resident Character Bible",
+        "purpose": "The three volumes about the residents and their community."
+      },
+      {
+        "path": "Concept Art Planning",
+        "purpose": "Deciding what art to make next: the priority guide, the Master Asset Register and sheet master plans."
+      },
+      {
+        "path": "Concept Art/BOT-023 Cream Button Mushroom",
+        "purpose": "Panels for the BOT-023 species study, numbered in the order they sit on the approved Studio sheet, with the plan."
+      },
+      {
+        "path": "Concept Art/COL-008 Soft Textiles",
+        "purpose": "Artwork for the COL-008 soft-textiles collection sheet, with its plan."
+      },
+      {
+        "path": "Concept Art",
+        "purpose": "Concept-sheet artwork, one folder per assignment ID"
+      }
+    ],
+    "naming_rules": [
+      {
+        "style": "Title Case with spaces; plain words, no underscores",
+        "versions": "keep version markers (v0.1, v3, r01, edition); compressed and full-size copies say so in the name",
+        "concept art": "ASSET-ID NN - Panel Name, numbered in the order of the approved Studio sheet so gaps show missing panels",
+        "repo copies": "named for what they are, with the decision number (D-0xx) when the document carries one",
+        "in development": "drafts not yet in the repository live in In Development until they are committed"
+      }
+    ],
+    "protected_paths": [],
+    "approved_decisions": [
+      {
+        "decision_id": "run_d669d843df5d",
+        "source": "owner_approved_in_chat",
+        "status": "approved",
+        "at": "2026-12-12T02:10:55+00:00",
+        "summary": "Approved folder scheme (9 folders) and naming policy, policy v1.0.0"
+      }
+    ]
+  },
+  "inferred_policy": {
+    "folder_rules": [],
+    "naming_rules": [],
+    "pending_decisions": []
+  },
+  "structure": [
+    "Concept Art",
+    "Concept Art Planning",
+    "Creative Direction",
+    "Founder Guides",
+    "Game Design",
+    "In Development",
+    "Resident Character Bible"
+  ],
+  "file_records": [
+    {
+      "file_id": "99e25746-813b-4926-bb94-184aa735a791",
+      "source_path": "Docs/Where_Stars_Hatch_Concept_Art_Priority_Guide_v3.docx",
+      "current_path": "Concept Art Planning/Concept Art Priority Guide v3.docx",
+      "content_fingerprint": "f062ccbb9f30bbc7337b2f1d9800a9cb8dd7d4e6a6d3dd62663d0dd31d0fe45f",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "287c05d9-226f-47e2-8a99-7b8782e142d2",
+      "source_path": "Docs/Celestial_Folkcraft_Visual_Bible_v0.6_compressed.docx",
+      "current_path": "In Development/Celestial Folkcraft Visual Bible v0.6 - Compressed.docx",
+      "content_fingerprint": "8b2620bc1dbfd2b0b19ae99026c0da732ee1c84df88cb9a700de2266f9433841",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "fa14ce24-1579-41b4-a705-f8f3569db00d",
+      "source_path": "Docs/founders-guide-under-3mb.pdf",
+      "current_path": "Founder Guides/Founders Guide - 4th Edition - Compressed for Uploads.pdf",
+      "content_fingerprint": "c5c68c1d2abaa3a8cfe710f145869b2291556a94813d0cadf682becadaa83587",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "a15fadee-6ec5-4144-9dbc-897908eb80a6",
+      "source_path": "Docs/WSH_Founders_Operations_Manual_Development_Blueprint_v0.1.docx",
+      "current_path": "In Development/Founders Operations Manual - Development Blueprint v0.1.docx",
+      "content_fingerprint": "1f193a9a2af00d4628adcd6bfae0d8647e506fc601cd7734a225fb52cfbbb133",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "0667a629-675e-46c4-8346-ffa96141fded",
+      "source_path": "Docs/Where_Wonder_Sleeps_Illustrated_Concept_Sheet_Master_Plan.pdf",
+      "current_path": "Concept Art Planning/Where Wonder Sleeps - Illustrated Concept Sheet Master Plan.pdf",
+      "content_fingerprint": "218c44cd94e1d2d7ecf91b7d128245673cedab66d7e4c146bfe560a2eb063735",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b05987a0-e859-403b-9855-cc697b468d17",
+      "source_path": "Docs/Celestial_Storybook_English_Verbal_Identity_v0.1.pdf",
+      "current_path": "In Development/Celestial Storybook English - Verbal Identity v0.1.pdf",
+      "content_fingerprint": "5a3b45c7b97bfb94f8f8c12480bca62dc7d009c0f0fdabd14138da626f455034",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "56779303-9222-40d7-b2d4-cc18e3564d66",
+      "source_path": "Docs/quick-reference.pdf",
+      "current_path": "Founder Guides/Studio Quick Reference.pdf",
+      "content_fingerprint": "c686d49de78db45abbe67d53818198c24b4317b7ed5679e13f86638bd0ee41e6",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "e02423d2-1a78-4363-8545-90819152584c",
+      "source_path": "illustrations/Dusk.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 19 - Dusk.jpeg",
+      "content_fingerprint": "8435aef7bb9e2cd1d4c865df912b8b0234a576813f67835c3ba482188e7fbf6b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "da5a014e-e38f-4214-ba28-dd1012cf8672",
+      "source_path": "illustrations/Phone read.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 10 - Phone Read.jpeg",
+      "content_fingerprint": "f038d46b801c511c85bd06c777a515a24f839e2abfa44bbaabfc4083178858b0",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f94397c8-069a-4571-a294-75a678a02287",
+      "source_path": "illustrations/Fall.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 13 - Autumn.jpeg",
+      "content_fingerprint": "e6a8440080ce48b5a1f6715ed50126de92e68a4c1c7f44914eb6fde9d941319e",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b7c6ea92-2d53-4562-907d-676def45c687",
+      "source_path": "illustrations/Night.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 20 - Night.jpeg",
+      "content_fingerprint": "eeccb758c3787ddc1786121fa36d7df5be3ae0d75db6a32122b75cd7e7d05848",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b0b9770e-d9b7-4957-a704-bf5693dc8830",
+      "source_path": "illustrations/Colony.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 15 - Colony.jpeg",
+      "content_fingerprint": "73801c7dc447d3c459af89f78e1e44327ba772d5909d7311df52492a16a2aea5",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "a1cae6d8-786d-44c8-af53-c894fc692747",
+      "source_path": "illustrations/With a resident.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 05 - With a Resident.jpeg",
+      "content_fingerprint": "8783f98db618595f236d88029b000a5620ac410cac73adcb192aa176267c8f73",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b66977f6-31cf-497a-820c-24b489776c3f",
+      "source_path": "illustrations/Front.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 01 - Front.jpeg",
+      "content_fingerprint": "b80e14c5086d352fa792dc84f51790032160dde9b1eaee84af8ed3b5c2f3fe55",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "e529bffd-01e7-461d-9887-e71c732bf35d",
+      "source_path": "illustrations/Winter.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 14 - Winter.jpeg",
+      "content_fingerprint": "152f43d89d272fae2340b577a277ccb9b0b69e901e59a3ef6d846cdd725b272b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "9aa7ad63-0fb3-4c77-89c8-1e8cad20ab45",
+      "source_path": "illustrations/COL-008-flat-repeat Medium.jpeg",
+      "current_path": "Concept Art/COL-008 Soft Textiles/COL-008 - Flat Repeat (Medium).jpeg",
+      "content_fingerprint": "cbbdf356db93d08a02c63e1bc5c3fed49fce708e9204188e737481a885515bae",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f053949d-8f53-42df-9126-72b9d6df8a0a",
+      "source_path": "illustrations/Button : mature.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 08 - Button and Mature Cap.jpeg",
+      "content_fingerprint": "f8df0667010e988f61e6a8430f8b6d76d166c5650483fc80048932af4cdcbafa",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b91f9871-7986-47c2-a087-f5b4160eed69",
+      "source_path": "illustrations/Day.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 18 - Day.jpeg",
+      "content_fingerprint": "7c14a736913e0c80bbee0f54ac77d9f9f96be593cb9a5a47e706b6edb508c9ca",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "f662af2a-0b64-4006-8697-148222e85743",
+      "source_path": "illustrations/Plan view.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 21 - Plan View.jpeg",
+      "content_fingerprint": "f6e9629de79984a5fe063d4f491da1774eeae46fc414f7c81d6221c53f044cfd",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "44dcdb94-9a71-4852-b2f5-c2c9dc21a594",
+      "source_path": "illustrations/Colony Edge.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 16 - Colony Edge.jpeg",
+      "content_fingerprint": "1ebd3b89aeced4b63abc9f9ea48470ad5390c318cc300fd505f2956f6c03e54d",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b461f85a-b9c9-4f70-82ab-f5e972b8d8c6",
+      "source_path": "illustrations/Summer.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 12 - Summer.jpeg",
+      "content_fingerprint": "510c32f1d9b10e5c0421094936dd84e5397d542a1a1705fed005e90024380b90",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "80adfcaf-1e8d-4307-9ed8-4c6e77baebad",
+      "source_path": "illustrations/Gills : Underside.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 06 - Gills and Underside.jpeg",
+      "content_fingerprint": "26bc892d15b10469884ea1a69d5973d96764edc54c2ccf1456aedcb4570d7d5b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "b0e44f1f-fb0f-43d1-839b-22918d4282fb",
+      "source_path": "illustrations/Stem & Attachment.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 07 - Stem and Attachment.jpeg",
+      "content_fingerprint": "def85feba57ba0aa9f6ac8f462fb8eb02d9fbf51ab19e3bb2bc1d0e0ce63dfc1",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "25c27ffe-8754-4c22-9ca1-0f184c2881f2",
+      "source_path": "illustrations/Spring.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 11 - Spring.jpeg",
+      "content_fingerprint": "2e9aa18ae4af79b8169a1e8117b7b6242fdee18d711cde89702068de86247a84",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "854cb7f6-ce82-4736-82e6-a9af486ba6b9",
+      "source_path": "illustrations/Cap Rim & Gills.jpeg",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 09 - Cap Rim and Gills.jpeg",
+      "content_fingerprint": "b2cc9c34b3dc5e7b6d61c98e0a38f17e717c5cf22fc86537fe2b957301ddf08c",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "513d9d4f-532e-4b4f-aca3-3d717390d791",
+      "source_path": "_from repo/founders-guide.pdf",
+      "current_path": "Founder Guides/Founders Guide - 4th Edition - Full Size.pdf",
+      "content_fingerprint": "904b76e5338d80b4e5bc88ff61c18969affd9fdda0a0d17c513cc46f2da8ba63",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "ca52f7fc-c033-44e8-82da-979fcb8137bc",
+      "source_path": "_from repo/celestial-folkcraft.md",
+      "current_path": "Creative Direction/Celestial Folkcraft - Art Direction (D-050).md",
+      "content_fingerprint": "93815e1e026368e330e064395cccf9f91eab831ad5cba69bbc8d692f90250f36",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "496f3131-f3dc-4e3b-b23a-dcea2d875672",
+      "source_path": "_from repo/visual-spec.md",
+      "current_path": "Creative Direction/Visual Specification v1 (D-022).md",
+      "content_fingerprint": "7c817f23a1737c72dada1f0ae6cd1d9a09ca3805c21cb1f069d4d13b98f56de0",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "e0b9a7b3-2d49-48ef-8918-cea31a957e5e",
+      "source_path": "_from repo/title-screen.md",
+      "current_path": "Creative Direction/Where Wonder Sleeps - Title Screen and Brand Identity (D-031).md",
+      "content_fingerprint": "076bb4d061e8a0a27d279a26eeac87cba6e4c233aa2ebc8a25e68438a58bc876",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "4f7f23ea-75a0-4d63-a054-bdd69dd25b69",
+      "source_path": "_from repo/doll-skin.md",
+      "current_path": "Creative Direction/Doll Skin - MAT-015 (D-042).md",
+      "content_fingerprint": "4f2f86be5587ce3eacd81dd073443fc34341920ce5c8f3d54c43efccefac44c4",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "05f404ae-c424-40cf-b2a8-72f1cdb701b2",
+      "source_path": "_from repo/game-design.md",
+      "current_path": "Game Design/Game Design Document.md",
+      "content_fingerprint": "83b426bafdc687425f0e3c80f1b23a7ab5d437cd848897dea94c9b118e44fd5b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "24532ab1-0bc2-44d0-b326-ad65e859cbf5",
+      "source_path": "_from repo/decisions.md",
+      "current_path": "Game Design/Decision Log.md",
+      "content_fingerprint": "75d410731e5d3d1554c92b725383316557bcbca0ca1055804c97d605bb10ee08",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "2dc4bc65-5448-4891-8691-8075189a704d",
+      "source_path": "_from repo/cottage-spec.md",
+      "current_path": "Game Design/The Hearth Between Two Stars - Cottage (ARC-001).md",
+      "content_fingerprint": "b8b8c939c003f9526b89c9ac5b6943b95c8c09f013409c0014bbd2930b393e6b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "3b8f6627-9214-4236-97eb-ea1484af1ba8",
+      "source_path": "_from repo/living-rhythm.md",
+      "current_path": "Game Design/The Living Rhythm - Plants, Wildlife and Residents.md",
+      "content_fingerprint": "2e929877dca2d70103f7c721d8f0a8f563cfa82571c99d8c066690b22ca09e66",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "94c135ff-cd00-4daa-bce2-8b77c3e4e347",
+      "source_path": "_from repo/starpost.md",
+      "current_path": "Game Design/Starpost - Letters and Gifts.md",
+      "content_fingerprint": "01982badae1a01196f2962e746191d62b7966af541ee3d3ac949241f30e432ad",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "41d5bfb2-bbf7-489a-b8ef-23f987dfe211",
+      "source_path": "_from repo/audio-spec.md",
+      "current_path": "Game Design/The Sound of Little Stars - Music and Sound.md",
+      "content_fingerprint": "0c8e17d28972f9c2f5de63ff1e48a3a632c823e8a91636f06fce7042c709c540",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "938f29f9-c48f-4fde-91b2-a261064e2774",
+      "source_path": "_from repo/midnight-railway.md",
+      "current_path": "Game Design/The Midnight Railway.md",
+      "content_fingerprint": "449ef2e8fc7f3d8c3ed810ee78cbd82074c9242961f6e2629281e24c2c0e3425",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "07f0c0cf-f10c-4514-bec7-3036bd1d6941",
+      "source_path": "_from repo/book-of-two-stars.md",
+      "current_path": "Game Design/The Book of Two Stars - Birth Entry.md",
+      "content_fingerprint": "178c67230eeb8df106e93b67bb6de4f0f77c133ef4446745bf647784645b2e78",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "26e2f73d-b8c0-43a2-8ca7-c6a555e94787",
+      "source_path": "_from repo/commercial-sustainability.md",
+      "current_path": "Game Design/Commercial Sustainability.md",
+      "content_fingerprint": "9c87131c6eabba4870dcad8e8c8b4abc4bed31a3577b2d5b27877613debc174f",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "ab315a54-3f4e-4bcd-a0a9-39e2db96aa33",
+      "source_path": "_from repo/Volume-I-Founding-Residents.md",
+      "current_path": "Resident Character Bible/Volume I - The Founding Residents.md",
+      "content_fingerprint": "b25023d0f3a54d75ec411836514a5503bc9991bcd11a68e6669af2f4e5c8ad9d",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "d9b7057c-1e9e-4033-879d-7c9c4ab88f93",
+      "source_path": "_from repo/Volume-II-Wider-Community.md",
+      "current_path": "Resident Character Bible/Volume II - The Wider Community.md",
+      "content_fingerprint": "184ede8626cb138b01133021480aaf95846db8e61de5b785b721c02fd4da29de",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "fff947fb-eb24-4c74-85d9-9773b51d625d",
+      "source_path": "_from repo/Volume-III-A-Living-Community.md",
+      "current_path": "Resident Character Bible/Volume III - A Living Community.md",
+      "content_fingerprint": "41acba7b8e1ae922f54e369fa5c248d16fe8bf697ca50569d8a5a4e7fdd5287f",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "3777cfdd-961d-4b68-82c6-4f45f62bc5ad",
+      "source_path": "_from repo/asset-register.md",
+      "current_path": "Concept Art Planning/Master Asset Register.md",
+      "content_fingerprint": "39a95d6564a500ab1de224b92fa15d9ba2c1e354c1045c75ba1d50120e4bbd7b",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "cadf5aa9-ebab-41f2-814c-83284d84ca65",
+      "source_path": "_from repo/BOT-023-species-study-r01.md",
+      "current_path": "Concept Art/BOT-023 Cream Button Mushroom/BOT-023 - Approved Sheet Plan r01.md",
+      "content_fingerprint": "6a4a67f01b401fc1eeaf049400c2b03b94651b57e1c770081ca266b7c7f46d74",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "965d4507-9b9e-40d7-b3c5-36a1d2351549",
+      "source_path": "_from repo/COL-008-overview-r01.md",
+      "current_path": "Concept Art/COL-008 Soft Textiles/COL-008 - Approved Sheet Plan r01.md",
+      "content_fingerprint": "f309c2457f3d4aed1856a6bb469217197ae4f6d03b32f6da65dc6e51b9b34f68",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    },
+    {
+      "file_id": "5cab97d4-d5ab-45c5-859b-a883d2d39eb1",
+      "source_path": "_new/00 Folder Index.md",
+      "current_path": "00 Folder Index.md",
+      "content_fingerprint": "c8ba8038516e8730111d1e2db8a3999031304d11cb4e0eac9a93d57f80211245",
+      "action_history_reference": "run_d669d843df5d",
+      "observation_status": "PRESENT"
+    }
+  ],
+  "manifest_revision": 1,
+  "identity": {
+    "branch_id": "main",
+    "lineage_status": "INITIAL"
+  },
+  "last_successful_organization": "2026-12-12T02:10:55+00:00",
+  "optional_memory_store_reference": null
+}
