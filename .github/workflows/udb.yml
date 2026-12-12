@@ -2,8 +2,20 @@ name: Universal Document Bridge
 on:
   push:
     branches: [main]
+    paths:
+      - '.udb.yml'
+      - '.udb/manifest.json'
+      - 'docs/source/bridge/**'
+      - 'docs/published/bridge/**'
   pull_request:
     branches: [main]
+    paths:
+      - '.udb.yml'
+      - '.udb/manifest.json'
+      - 'docs/source/bridge/**'
+      - 'docs/published/bridge/**'
+      - '.github/workflows/udb.yml'
+  # Run manually after workflow-only upgrades or a skipped path-filtered event.
   workflow_dispatch:
 permissions: {}
 jobs:
