@@ -49,7 +49,7 @@ Founder direction, December 4, 2026, in force until the founder changes it:
 - Record consequential decisions and their rationale in GitHub: design and product decisions in [design/decisions.md](design/decisions.md), research decisions with their research records.
 - Escalate only substantial irreversible changes, actual spending, security or privacy risks, public deployment, or fundamental changes to the game's identity. Every escalation carries a clear recommendation and a default course of action.
 
-The current game design lives in [design/](design/README.md).
+The current game design lives in [design/](design/README.md). For visual and concept assignments, consult the [Celestial Folkcraft art direction and production integration](design/celestial-folkcraft.md) (D-050); preserve exact approved plans and artwork, with typography still undecided.
 
 ## Shared agent operating model
 

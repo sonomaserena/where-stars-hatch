@@ -2,6 +2,7 @@
 
 The current creative and product design for Where Stars Hatch.
 
+- [Celestial Folkcraft — art direction and production integration](celestial-folkcraft.md): six founder-established signatures, typography exception, sixteen-chapter lookup and production workflow (D-050).
 - [Game design](game-design.md): what the game is and how it plays, with each part marked as approved direction, exploratory, deferred or an open technical decision.
 - [Cottage architecture and gameplay — ARC-001](cottage-spec.md): approved home, layout, domestic synastry, discovery, growth and production brief (D-027).
 - [The Living Rhythm](living-rhythm.md): approved botanical ecology, wildlife availability, resident routines and environmental production requirements (D-029).
