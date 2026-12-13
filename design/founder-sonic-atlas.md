@@ -74,7 +74,42 @@ Exact founder refinement brief:
 
 Founder supersedes the earlier proposed phonetic-identity step with this refinement. Mrs. Birdsong remains the pilot. Three original local source-filter studies use continuous phase within utterances, smoothly varying vocal-tract resonances, rounded excitation, restrained pitch movement and phrase-level articulation. A Liquid Murmur: flowing vowel transitions; B Velvet Babble: felt-like timbre with more syllabic definition; C Humming Speech: nasal resonance and restrained pitch. Each 10.86-second isolated study contains matched greeting, question, thoughtfulness and delight intentions. All isolated files measure -29.38 dBFS whole-file RMS, roughly 8–9 dB quieter than Round 3A. Each 18-second contextual study uses the same excerpt (5–23 s) of the accepted Round 2 offline garden reconstruction (not live game audio) and a new temporary procedural breeze/rustle mockup (not approved final ambience). Voice nominal active phrase RMS -34 dBFS; music nominal -25 dBFS RMS before fades. No ducking or candidate-specific mix changes. A voice-free contextual reference is included. Actual perceived naturalness, speech recognition, mix comfort and phone playback remain for founder evaluation; technical validation only. No AI vendor, paid service, recording, game changes or final approval.
 
-Evidence: `Where_Stars_Hatch_Hearthspeech_Round_3B.zip`, SHA-256 `c7acf446abf30dd850195078ae6c8ddc7b512f042b2fa3f59dc074b1c91fe85b` (7 WAV masters, 7 MP3s, synthesis source, manifest, checksums, README and embedded-audio HTML listening room). Standalone `Hearthspeech_Round_3B_Listening_Room.html`, SHA-256 `9815899a9fb94427876de1908df0b3cd5f766fb034dff9ce46d6d1be4157a906`. ZIP CRC and MP3 decode checks passed. Binary archive upload for Rounds 3A–3B remains outstanding alongside earlier archive custody; preserve these exact originals under audio-research/founder-sonic-atlas/ and verify hashes. Await founder review of Round 3B before selecting or further refining a direction. Remaining phonetic, conversational, individual voice, village conversation and feasibility work stays open; numbering to follow founder direction.
+Evidence: `Where_Stars_Hatch_Hearthspeech_Round_3B.zip`, SHA-256 `c7acf446abf30dd850195078ae6c8ddc7b512f042b2fa3f59dc074b1c91fe85b` (7 WAV masters, 7 MP3s, synthesis source, manifest, checksums, README and embedded-audio HTML listening room). Standalone `Hearthspeech_Round_3B_Listening_Room.html`, SHA-256 `9815899a9fb94427876de1908df0b3cd5f766fb034dff9ce46d6d1be4157a906`. ZIP CRC and MP3 decode checks passed. Binary archive upload for Rounds 3A–3B remains outstanding alongside earlier archive custody; preserve these exact originals under audio-research/founder-sonic-atlas/ and verify hashes. Round 3B acoustic acceptance and revised direction are recorded below. Remaining phonetic, conversational, individual voice, village conversation and feasibility work stays open; numbering to follow founder direction.
+
+### Round 3B — Founder acceptance and new direction (December 13, 2026)
+
+Founder accepted the **acoustic foundation** (warmth, softness, volume balance and ambient integration); no final voice texture accepted. Exact founder feedback and instruction:
+
+> I loved the acoustics of Round 3B. Preserve its warmth, softness, volume balance and ambient integration as the acoustic foundation for Hearthspeech.
+>
+> However, I’ve realized that I want the voices themselves to draw more inspiration from Animalese in Animal Crossing, interpreted through our own Celestial Folkcraft aesthetic.
+>
+> I want playful, pitch-shifted, synthesized vocal chatter that is bubbly, chirpy, rhythmic, expressive and recognizably speech-like. A degree of digital artificiality is welcome, provided it remains soft, fluid and pleasant to hear.
+>
+> The attached creative handoff explores this revised direction in greater detail.
+>
+> Proceed with Round 3C — Playful Phonetic Synthesis, exploring:
+>
+> * Woodland Chatter
+> * Thimble Talk
+> * Brookbabble
+> * A hybrid of Woodland Chatter and Brookbabble
+>
+> Explore text-driven vocal synthesis and character-specific pitch, cadence and vocal texture. Develop an original sonic identity without copying Animalese’s recordings or exact synthesis method.
+>
+> Provide both isolated vocal samples and contextual garden listening samples, preserving the acoustics I loved in Round 3B.
+>
+> Keep this exploratory. I want to discover the right vocal identity through listening and iterative refinement before committing to a final design.
+
+The supplied Hearthspeech Round 3C Creative Handoff (1).pdf, SHA-256 `3360c52f4d4cf2823eef2b6d6cc5a5c1ff3ce07a2a9c0a9af3a98e5417fb4584`, pp. 1–4, is preserved in the portable archive. Its target artistic values (playfulness 85, fluidity 85, softness 90, speech recognition 90, digital character 55, prominence 30, sharpness 20) are creative targets, not measured results. Its text-driven architecture remains proposed. No final algorithm, persona or voice is approved.
+
+### Round 3C — Playful Phonetic Synthesis (awaiting founder review)
+
+Four original text-driven procedural vocal studies with Mrs. Birdsong as pilot: A Woodland Chatter (rapid rounded rhythmic syllables); B Thimble Talk (more discrete retro-toy fragments); C Brookbabble (gentler gliding connections); D Woodland Chatter + Brookbabble hybrid (temporary short name Woodland Brook). Each renders the same greeting, question, thoughtful line and delight with original vowel-group mapping, soft consonant gestures, punctuation pauses, continuous phase, variable formant/pitch trajectories and rounded harmonic excitation. No Nintendo recordings, algorithm, actual voice recording, paid inference or runtime game integration. The hybrid same-line character demo compares Mrs. Birdsong, Angler, Clover and Bramble using exploratory pitch, speed, texture and contour settings. Written dialogue remains authoritative; Button, hatchling and Wisp's separate treatment remains unchanged.
+
+Exact 3B garden reference WAV reused unchanged (SHA-256 `92ea2d57e0dc297836249d14c72ad2e319f93bd4df83c674eea05d3b11a2f5e3`); accepted Round 2 offline garden music reconstruction plus temporary breeze/rustle, not final wildlife or live runtime capture. Same phrase-level RMS targets (-28 dBFS isolated, -34 dBFS contextual), same context slots (3.2, 6.7, 10, 14 seconds), no ducking. All isolated files 10.86 s, contextual files 18 s. Faster speech leaves longer gaps; isolated whole-file RMS ranges -31.09 to -30.47 dBFS, contextual -24.81 to -24.79 dBFS; RMS is not perceptual loudness. Technical file decode and ZIP CRC checks passed; no listening quality, browser/device or runtime verification claimed. Keep all four exploratory pending founder review.
+
+Evidence: `Where_Stars_Hatch_Hearthspeech_Round_3C.zip` SHA-256 `638db2ff009d5df1d1db70fad3296927e47bfea2111bfefe2efeb54bcf99c9f1` (10 WAVs including exact prior garden bed, 11 MP3s including both prior references, synthesis and packaging code, manifest, README, checksums, source handoff PDF and self-contained listening room). Standalone `Hearthspeech_Round_3C_Listening_Room.html` SHA-256 `311492931aa7c7079b29b52fe2da3f19e112bf60a01001c7a762558d9c8fe77f`. Binary archive custody remains outstanding; transfer exact files to audio-research/founder-sonic-atlas/ and verify checksums. No production game changes or spending. Next: founder evaluation of 3C's speech recognition, playful character, fluidity and retained acoustic comfort before further selection/refinement.
 
 ## Remaining listening roadmap
 
