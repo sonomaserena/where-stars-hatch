@@ -44,6 +44,38 @@ Hearthspeech is a working candidate name for the Village Murmur signature, not a
 
 Resume 3A with Mrs. Birdsong as proposed pilot, matched phrases across four directions, then 3B phonetic identity, 3C conversational expression, 3D character identity, 3E village conversations and 3F feasibility. Judge recognizable speech, emotional readability, distinctiveness, repeat-listening comfort, mix and licensing. Obtain founder listening selection before promoting creative proposals. Original Round 3 stays historical; do not ask for redundant acceptance of Rounds 1–2.
 
+### Round 3A — Vocal Texture Laboratory (listening complete; refine all)
+
+December 13, 2026, founder feedback: A Storybook Murmur — Refine; B Felted Voices — Refine; C Woodland Folk Speech — Refine; D Celestial Whisper — Refine. Speech recognition: Yes. Preferred direction: B — Felted Voices. No final voice accepted. Original local source-filter prototypes and question comparison remain exploratory evidence: `Where_Stars_Hatch_Hearthspeech_Round_3A.zip`, SHA-256 `f11601614894fe39e780dcfce72b7f113dd48363e20a90ec65bd4d04efa9541b`.
+
+Exact founder refinement brief:
+
+> The initial Hearthspeech prototypes have potential, but the current voices are too loud, sharp and robotic for the Celestial Folkcraft aesthetic.
+>
+> Proceed with Round 3B — Vocal Softness, Fluidity & Ambient Integration.
+>
+> Explore three directions:
+>
+> * Liquid Murmur
+> * Velvet Babble
+> * Humming Speech
+>
+> Prioritize fluid transitions between syllables, rounded vowels, organic vocal resonance, softened articulation and gentle conversational prosody.
+>
+> The voices should remain clearly recognizable as communication while blending naturally into the game’s existing ambient soundscape. They should never overwhelm the music or environmental sounds.
+>
+> Avoid metallic resonance, abrupt electronic tones, aggressive pitch changes, excessive brightness, baby talk, literal water effects and exaggerated cartoon delivery.
+>
+> Include both isolated listening samples and, if the existing game audio is available, contextual listening samples with approved background music and environmental ambience.
+>
+> Retain Round 3A as an exploratory reference. Do not establish final voices or implement production changes until further founder review.
+
+### Round 3B — Vocal Softness, Fluidity & Ambient Integration (awaiting founder listening)
+
+Founder supersedes the earlier proposed phonetic-identity step with this refinement. Mrs. Birdsong remains the pilot. Three original local source-filter studies use continuous phase within utterances, smoothly varying vocal-tract resonances, rounded excitation, restrained pitch movement and phrase-level articulation. A Liquid Murmur: flowing vowel transitions; B Velvet Babble: felt-like timbre with more syllabic definition; C Humming Speech: nasal resonance and restrained pitch. Each 10.86-second isolated study contains matched greeting, question, thoughtfulness and delight intentions. All isolated files measure -29.38 dBFS whole-file RMS, roughly 8–9 dB quieter than Round 3A. Each 18-second contextual study uses the same excerpt (5–23 s) of the accepted Round 2 offline garden reconstruction (not live game audio) and a new temporary procedural breeze/rustle mockup (not approved final ambience). Voice nominal active phrase RMS -34 dBFS; music nominal -25 dBFS RMS before fades. No ducking or candidate-specific mix changes. A voice-free contextual reference is included. Actual perceived naturalness, speech recognition, mix comfort and phone playback remain for founder evaluation; technical validation only. No AI vendor, paid service, recording, game changes or final approval.
+
+Evidence: `Where_Stars_Hatch_Hearthspeech_Round_3B.zip`, SHA-256 `c7acf446abf30dd850195078ae6c8ddc7b512f042b2fa3f59dc074b1c91fe85b` (7 WAV masters, 7 MP3s, synthesis source, manifest, checksums, README and embedded-audio HTML listening room). Standalone `Hearthspeech_Round_3B_Listening_Room.html`, SHA-256 `9815899a9fb94427876de1908df0b3cd5f766fb034dff9ce46d6d1be4157a906`. ZIP CRC and MP3 decode checks passed. Binary archive upload for Rounds 3A–3B remains outstanding alongside earlier archive custody; preserve these exact originals under audio-research/founder-sonic-atlas/ and verify hashes. Await founder review of Round 3B before selecting or further refining a direction. Remaining phonetic, conversational, individual voice, village conversation and feasibility work stays open; numbering to follow founder direction.
+
 ## Remaining listening roadmap
 
 | Round | Scope | Status |
