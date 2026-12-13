@@ -133,7 +133,7 @@ Exact founder observations and direction:
 >
 > Individual resident voices and production implementation remain subject to further review.
 
-### Round 3D — Resident Vocal Identity (awaiting founder review)
+### Round 3D — Resident Vocal Identity (founder mix accepted; see founder review below)
 
 Twelve speaking resident auditions and nine canonical scene rehearsals (eight voiced exchanges and one silent encounter) in isolated and garden versions. Source: Resident Character Bible [I](narrative/Volume-I-Founding-Residents.md), blob 7110c9acdf956a3777635cc574e153b4abf603ce; [II](narrative/Volume-II-Wider-Community.md), blob a9d05e5bb747229c7e1d9e97aa5c7014cfaeb52b; [III](narrative/Volume-III-A-Living-Community.md), blob d121d089895eec706377a6eef1d63d98cd086691. Canon dialogue follows AE-01/04/07/09/10/11/12/14/17; neutral stage captions sometimes summarized. Individual auditions contain source-informed greeting, same bird question for comparison, distinctive line (some rehearsal-only wording). These are auditions, not new canonical dialogue or implemented scenes. Actual activity, eligibility and relationships remain governed by the Bible.
 
@@ -142,6 +142,26 @@ Original Study D isolated and garden WAVs/MP3s, original synthesis script and ma
 All individual auditions 18 s; scenes 24–24.96 s. Exact 3B bed SHA-256 `92ea2d57e0dc297836249d14c72ad2e319f93bd4df83c674eea05d3b11a2f5e3` reused; longer scenes extend it with 1.2 s crossfades and final fade. Same phrase RMS targets (-28 dBFS isolated, -34 dBFS context), no ducking. Context is accepted offline garden music plus temporary breeze/rustle, not final wildlife or live runtime. Word-group reveal derived from offline renderer's actual token timings; full transcript, native audio controls, mute, replay, mode selection and copyable feedback. No real-time runtime synthesis or lip-sync. 42 new MP3s decoded, no clipping, embedded media references and timing bounds checked, ZIP CRC passed; HTML script syntax checked. Chromium at mobile viewport 390×844 tested via set_content (local file navigation blocked by test environment): loaded 21 selections, no horizontal overflow, seek and timed text for AE-04, full line, isolated playback, mute, feedback preparation; no page errors. Real iOS playback and perceptual evaluation not yet verified.
 
 Evidence: `Where_Stars_Hatch_Hearthspeech_Round_3D.zip`, SHA-256 `b55b66fdb314d8daa8d31d556b2d299e26c493358b0be45b41d59e2c98543f0c`, 60,425,477 bytes, with 42 new WAVs and 42 MP3s, 5 reference MP3s including three original baseline previews, original baseline WAVs and code, build/package scripts, manifest, README, checksum inventory and self-contained listening room. Standalone `Hearthspeech_Round_3D_Listening_Room.html`, SHA-256 `6c9cfea0892ab58671243183829eec671bde0dca004412664dd2db3b882a63fa`, 19,874,168 bytes. Prior binary custody and 3D upload still outstanding; transfer exact archives to audio-research/founder-sonic-atlas/ and verify checksums. No paid inference, external audio recordings, final individual voices, production changes or deployment. Next: founder listening review of resident distinction, personality, expression, conversational coherence and acoustic balance. Retain accepted baseline D.
+
+### Round 3D — Founder review and mix (December 13, 2026, with Claude)
+
+The founder moved the Round 3D review from ChatGPT to Claude and designated this session as Round 3D — Resident Vocal Identity. Founder observation before the review: the ambient sound was too loud over the voices, and the voices should lean further into the Animalese-inspired direction in an original Celestial Folkcraft interpretation.
+
+Measured, Round 3D as deployed: voices sat about 6 dB below their isolated level in the garden versions, with no ducking, and from −7.8 to +1.5 dB against the garden in the 300–4,000 Hz range while someone spoke. Low-pitched voices sat deepest (Nettle −7.5, Bramble −6.8, Angler −6.3, AE-10 −7.8). The bed's weight is 80–300 Hz with breeze/rustle above 1,200 Hz. The voices carry almost nothing above about 1,200 Hz.
+
+Claude built a mix bench from the Round 3D media: voice stems and the shared bed recovered from the deployed listening room (garden minus isolated; bed matches the 3B reference to within MP3 noise), with live garden, voice, lean-back (ducking), space (800 Hz dip) and sparkle (1,800 Hz high shelf) controls. All controls at zero reproduce the Round 3D garden mix. At the founder's request it was deployed publicly to the founder's Netlify account as project `hearthspeech-mix-bench`, https://hearthspeech-mix-bench.netlify.app (production open, non-production behind team login), because the founder's phone cannot open Claude-hosted pages.
+
+Exact founder feedback and selection:
+
+> Done and I think Sparkle is what was missing. The setting below I think fit best for the game:
+>
+> Hearthspeech mix: garden +1 dB, voices +7 dB, leans back 6.5 dB, space for voices 5.5 dB, sparkle 8 dB.
+
+**Accepted:** the founder mix as the Hearthspeech balance reference: garden +1 dB, voices +7 dB, lean-back 6.5 dB while speaking, 5.5 dB space dip, 8 dB sparkle. With it the voices sit 7.4–17.1 dB clear of the garden in the speech range while speaking; low voices and AE-10 remain the least clear at about 7–10 dB. Brightness was the missing element: soft-bodied voices with a bright top over a full garden. Individual resident distinction, personality and scene coherence were not rated separately.
+
+**Founder-agreed direction for the next round:** most of the 8 dB sparkle lifts a very faint top, so generate the upper range in the renderer itself and treat the sparkle EQ as a trim. The D style sets `cut` 2,150 and `tilt` 1.36. These look like the likely controls, but the renderer source was not in hand for this review, so confirm their function from the Round 3D archive first. Recheck the low voices after that change.
+
+Evidence: `audio-research/founder-sonic-atlas/Where_Stars_Hatch_Hearthspeech_Round_3D_Founder_Mix.zip`, SHA-256 `d44c1cdc102c861d51421ad2787797c006bf70ad372c96ff13870ee22ca40c92`, 46,737,288 bytes. Contains 21 founder-mix garden renders (WAV 48 kHz mono 16-bit and MP3; AE-17 garden only), 20 isolated voice renders (MP3), the render script matching the bench's processing, levels.json (settings, peaks, before/after separation), the mix bench source and stems, README and SHA256SUMS. Peaks: garden −11.6 to −12.4 dBFS, voices −15.6 to −18.7 dBFS; no clipping. Source limits: stems derive from the deployed listening room's MP3 previews (downloaded 19,874,703 bytes, a later copy than the 19,874,168-byte standalone recorded above), so these are listening references, not production masters. For production, re-render from the original D renderer and WAV masters with these settings. Tested: offline render levels, bench in Chromium at 390×844 (playback start, presets, sliders, original/A-B toggle, silent AE-17, no page errors) and live site HTTP checks. Real iOS playback was not verified by Claude; the founder used the deployed bench on her phone. No paid inference, recordings, game changes or production integration.
 
 ## Remaining listening roadmap
 
@@ -161,6 +181,10 @@ Archive destination: repository-root audio-research/founder-sonic-atlas/ (outsid
 - Where_Stars_Hatch_Round_2_WAV_Collection.zip — 886cfcf469611cd3e1b5cbc158dcddbf339fb6f9906e52ffb7fe18a4763df24f
 - Where_Stars_Hatch_Round_3_Village_Voices.zip — ad8037d0870968e4dbd4a4bd91a627b9e4bd058799facb88566ab4b95b8e803b
 - Where_Stars_Hatch_Hearthspeech_ICD_v0.1(1).html — faa94aeb726076c138d3ad59667cbf4daa2bf5faac47edeb6d3a9779dd2a25b4
+
+Uploaded December 13, 2026 (Claude), hashes verified before commit:
+- Where_Stars_Hatch_Hearthspeech_Round_3D_Founder_Mix.zip — d44c1cdc102c861d51421ad2787797c006bf70ad372c96ff13870ee22ca40c92
+- Hearthspeech_Round_3C_Creative_Handoff.pdf — 3360c52f4d4cf2823eef2b6d6cc5a5c1ff3ce07a2a9c0a9af3a98e5417fb4584 (matches the 3C handoff recorded above; supplied by the founder as Hearthspeech_Round_3C_Creative_Handoff.zip)
 
 Original ZIP CRC checks passed; collectively 31 WAV masters (including group previews), three synthesis scripts, two README manifests and one JSON manifest. MP3 previews and the ICD are retained in the consolidated portable archive. Procedural studies used original material and no external audio or paid tools; approximate level matching and no runtime/browser or independent listening test claimed. For Round 3 provenance: founding Bible blob 7110c9acdf956a3777635cc574e153b4abf603ce, wider Bible a9d05e5bb747229c7e1d9e97aa5c7014cfaeb52b, audio spec 1be99e100f190cbe5bd4eba3c2a74a6cbcaeeed9. Repository source checkpoint 67de83f30ad3b9a695650354b4039a0af0923e5c. The portable archive is prepared separately; binary GitHub upload is outstanding until remote hashes are verified. Do not assume attachments are already in the repository. Next authorized engineering session: upload the archive files and preview folders to the stated destination, compare hashes, record final commit here; do not regenerate accepted studies.
 
