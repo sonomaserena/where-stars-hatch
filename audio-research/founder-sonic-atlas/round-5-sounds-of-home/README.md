@@ -21,3 +21,14 @@ Self-contained Sounds_of_Home_Listening_Room.html, master and isolated/context M
 ## Founder selection and footstep refinement
 
 Exact feedback: “H1 and T1. \n\nFor the wooden footsteps are those only if a player or resident is walking in the cottage? If not then omit them altogether, if so they could sound more lighter and softer right now it sounds like someone using a hammer on something”. H1 Hearthside Crackle (AUD-012) and T1 Little Cottage Clock (AUD-013) creatively accepted; H2/T2 unselected. S1/S2 rejected for hard hammer-like impact. AUD-015 remains movement-triggered only: wooden footsteps may occur solely in sync with actual player or resident walking on the relevant cottage surface; never ambient, idle, phantom, off-screen simulated footsteps or independently scheduled background cues. Respect existing eligibility, distance, indoor attenuation and sound controls. Refine to light padded foot contact, softened transients, minimal board resonance, quiet contextual balance and natural cadence. If movement synchronization cannot be established, omit the cue until verified. Preserve historical samples. No runtime implementation or production acceptance implied; subsequent comparative audition and runtime synchronization testing remain open. Ground surfaces and household interaction studies remain open, along with all prior acquisition and custody gates.
+
+## EXP-0010 — Soft cottage footstep refinement
+
+Founder authorized continuation. H1 and T1 remain accepted; S1/S2 rejected. Two independent filtered-noise foot-contact studies, no tonal board oscillators, gradual 18–25 ms onset, soft low/mid contact and a subtle toe layer; small early reflection, no ringing. Shared seed 5122, same seven events at 4.0, 4.64, 5.31, 5.98, 11.6, 12.28, 12.96 s and unchanged reference SHA-256 0330509ad5b71b1d8257c7c0a796f8da6c4b7b3ee18ce6b7d5e7c825a9f4f336. Both cue RMS -43 dBFS (6 dB below S1/S2), isolated preview +3 dB. No field recording or perceptual loudness equivalence claimed.
+
+| Study | Candidate / recipe / SIR | Cue peak dBFS | Spectral power centroid Hz |
+|---|---|---:|---:|
+| S3 Felt Slippers | CAN-0019 / RCP-0019 / SIR-0019 | -23.87 | 470 |
+| S4 Gentle Footfall | CAN-0020 / RCP-0020 / SIR-0020 | -23.85 | 737 |
+
+Mix peaks -11.08 dBFS; finite samples, no clipping, MP3 decoding and archive CRC verified. Archive Where_Stars_Hatch_Round_5A_Soft_Footsteps.zip SHA-256 3fe2ec5183c14176117d9adb341dfb26e4335a14b4d731b337cc3e70fc582979 contains isolated/context WAV/MP3, embedded listening room, build script, manifest, checksums and reference. Binary archive not committed. Founder evaluation pending. Preview timings are illustrative; actual movement synchronization, surface eligibility, distance and device/production testing remain open. Never use footsteps as independently scheduled ambience. No runtime changes or advancement.
