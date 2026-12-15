@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "decision": "D-032–D-034",
-  "scope": "Audio production identities, separate from visual asset register. Required scope; source exists where indicated; no audio acceptance or runtime implementation implied.",
+  "decision": "D-032–D-034; D-055",
+  "scope": "Audio production identities, separate from visual asset register. Required scope except explicit exclusions; preserve excluded IDs for traceability; no runtime implementation implied.",
   "specification": "design/audio-spec.md",
   "entries": [
     {
@@ -136,12 +136,12 @@
     },
     {
       "id": "AUD-014",
-      "name": "Wings and nocturnal insects",
+      "name": "Insect wingbeats and flutter (excluded)",
       "category": "ambience",
-      "action": "produce",
-      "context": "Eligible evenings/night",
-      "source": "Moths etc.; quiet wing/flutter",
-      "requirement": "required",
+      "action": "omit",
+      "context": "All contexts, including eligible evenings/night",
+      "source": "D-055; founder rejected F1/F2; no audible insect wings or flutter",
+      "requirement": "excluded",
       "status": "pending-verification"
     },
     {

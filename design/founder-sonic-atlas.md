@@ -187,7 +187,7 @@ Acceptance covers the presented creative refinement as a whole. The founder did 
 
 | Round | Scope | Status |
 | --- | --- | --- |
-| 4 — The Living Woodland | AUD-004–011, 014: mourning dove, birds, wind/leaves, daytime insects, frogs, crickets, owls, water/reeds, wings and nocturnal insects; schedule by ecology | Pending |
+| 4 — The Living Woodland | AUD-004–011: mourning dove, birds, wind/leaves, daytime insects, frogs, crickets, owls, water/reeds; AUD-014 excluded (D-055); schedule by ecology | In progress |
 | 5 — The Sounds of Home | AUD-012–013, 015, 018: hearth, clock, footsteps, interaction sounds | Pending |
 | 6 — Celestial Enchantment | Sonic mark, four seasonal one-shots, magical/milestone cues; preserve existing cues | Pending |
 | 7 — The Midnight Railway | AUD-016–017: whistle, rolling and steam; actual eligible event only (D-033) | Pending |
@@ -211,3 +211,7 @@ Original ZIP CRC checks passed; collectively 31 WAV masters (including group pre
 ## Maintenance contract
 
 After every round, preserve original media and source, exact founder feedback, selection and status, alternatives, evidence and open production requirements before starting the next. Keep this record as creative evidence, audio-spec.md as canonical production direction, the audio register as production asset status, and Visual Bible Phase 4B as the final creative signature chapter. Decisions from this checkpoint do not change pending runtime verification. No game files, deployment, new generation or spending in the documentation checkpoint.
+
+## Round 4C — The Little Lives (December 14, 2026)
+
+Founder feedback: “B2. As for F1-2 let’s skip the fluttering and omit from the game. Being able to hear bug wings is unsettling no matter how you spin it”. B2 selected for soft bee sound; F1/F2 rejected and insect wingbeats/flutter excluded from game audio (D-055). Round 4D remains frogs, crickets and owls; no further wing auditions. [Study and decision record](../audio-research/founder-sonic-atlas/round-4c-little-lives/README.md). Production verification and earlier acquisition/custody gates remain open.

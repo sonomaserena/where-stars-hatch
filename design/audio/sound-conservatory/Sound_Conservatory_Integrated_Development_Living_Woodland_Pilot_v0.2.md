@@ -240,3 +240,7 @@ The Bridge translates listening observations into testable acoustic hypotheses a
 - Skills Book: https://github.com/sonomaserena/a-common-place/blob/main/catalog/skills-book/The_Skills_Book_v1.0.md — exact ACP IDs in section 05. Candidate leads and external tools remain untested; discovery was targeted rather than a full repository audit.
 
 **Next authorized work package:** conduct the Round 4A preparation and listening pilot under the above gates when explicitly instructed to execute. Report actual outputs, blocked work and the founder decision required; preserve all existing game and research materials.
+
+## Founder scope amendment — December 14, 2026 (D-055)
+
+The founder selected B2 in Round 4C and excluded audible insect wingbeats/flutter from the game, including nighttime moth flutter. This supersedes the original AUD-014 production assignment and all wing-flutter audition instructions above. Retain AUD-014 as an excluded historical requirement, not a production asset. Round 4C bee exploration retains B2; Round 4D continues with AUD-008 frogs, AUD-009 crickets and AUD-010 owls. Visual insects remain unchanged. Prior plan text and historical study evidence are preserved. No production implementation or closure of outstanding acquisition, custody, device and verification gates.
