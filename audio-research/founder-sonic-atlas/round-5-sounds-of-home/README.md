@@ -63,3 +63,7 @@ D1 playback failed on founder device; no creative judgment. D1 is a door opening
 ## D1 playback and founder acceptance
 
 Exact feedback: “D1 is fine”. Following the playback retry, D1 Cottage Door is creatively accepted alongside K1 Gentle Knocking. No further door audition required. G1 remains unrated; outdoor footstep refinement remains open. D-056 food audio exclusion and strict movement synchronization remain binding. No production or runtime acceptance implied.
+
+## G1 founder feedback
+
+Exact feedback: “Of for G1 I guess I can’t tell what it’s supposed to be? Is it leaves? If not then no.” G1 Gathering Little Treasures rejected because the intended gathering action is not recognizable; the study was a rustle followed by object contact, not a dedicated leaf sound. Recommend a subtle, recognizable pickup cue for eligible collection actions as the next exploratory comparison. No replacement accepted; retain existing interaction effects subject to D-056. D1/K1 remain accepted; outdoor footstep refinement remains open. No runtime changes or production acceptance.
