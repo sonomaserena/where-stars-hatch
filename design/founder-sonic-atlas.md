@@ -215,3 +215,7 @@ After every round, preserve original media and source, exact founder feedback, s
 ## Round 4C — The Little Lives (December 14, 2026)
 
 Founder feedback: “B2. As for F1-2 let’s skip the fluttering and omit from the game. Being able to hear bug wings is unsettling no matter how you spin it”. B2 selected for soft bee sound; F1/F2 rejected and insect wingbeats/flutter excluded from game audio (D-055). Round 4D remains frogs, crickets and owls; no further wing auditions. [Study and decision record](../audio-research/founder-sonic-atlas/round-4c-little-lives/README.md). Production verification and earlier acquisition/custody gates remain open.
+
+## Round 5B — Everyday Little Things (December 14, 2026)
+
+K1 gentle knocking accepted as a separate action; D1 playback retry and G1 review pending. E1 and audible eating excluded by D-056; outdoor W1/W2 rejected, refine toward S3-like barely noticeable padded dry footsteps. Strict actual walking/surface synchronization. [Round 5 study record](../audio-research/founder-sonic-atlas/round-5-sounds-of-home/README.md). Runtime and other outstanding verification gates remain open.

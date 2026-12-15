@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "decision": "D-032–D-034; D-055",
+  "decision": "D-032–D-034; D-055; D-056",
   "scope": "Audio production identities, separate from visual asset register. Required scope except explicit exclusions; preserve excluded IDs for traceability; no runtime implementation implied.",
   "specification": "design/audio-spec.md",
   "entries": [
@@ -150,7 +150,7 @@
       "category": "sfx",
       "action": "adapt-existing",
       "context": "Movement and surface",
-      "source": "Existing movement sound families; not continuous ambience",
+      "source": "Existing movement sound families; not continuous ambience; D-056: soft, low-prominence footfalls synchronized to actual eligible movement and surface; disable until verified",
       "requirement": "required",
       "status": "pending-verification"
     },
@@ -180,7 +180,7 @@
       "category": "sfx",
       "action": "retain-existing",
       "context": "Tap, discovery, egg/hatching, orchard, growth and other existing cues",
-      "source": "game/src/platform/audio.js; preserve cues",
+      "source": "game/src/platform/audio.js; preserve cues; D-056 excludes audible food consumption including eating-only nibble; preserve other interaction and milestone cues",
       "requirement": "required",
       "status": "pending-verification"
     },
