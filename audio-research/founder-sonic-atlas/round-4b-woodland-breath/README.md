@@ -17,3 +17,7 @@ W1 band-limited noise, two gust swells; W2 same gust timing with seeded short le
 Self-contained listening room, reference WAV, isolated/context WAVs and MP3s, exact script, manifest, plots and checksums delivered in chat archive `Where_Stars_Hatch_Round_4B_Woodland_Breath_Study_01.zip` SHA-256 `8b483d30711e74ef78db2e54ef69ea86e8c9b5200375104ecbef10440094315c`. Archive binaries not committed. Founder question: preferred wind texture W1/W2/both/neither, preferred pond texture P1/P2/both/neither; note volume if needed.
 
 No founder selection, production import, runtime changes, new automation, spending or full milestone closure. Round 4C waits for founder direction.
+
+## Founder listening decision
+
+Exact feedback: “W1-2 are good. P1 sounds like ocean tides and P2 sounds like someone rubbing fabric together”. W1 and W2 creatively accepted as complementary AUD-006 wind/foliage textures; no redundant audition unless subsequent context warrants it. P1 and P2 rejected as AUD-011 pond textures; preserve historical evidence. Next iteration prioritizes rights-cleared authentic freshwater pond-edge/dock ripples and sparse small splashes; avoid surf-like periodic swells and cloth-like reed noise. The observations are founder judgments, not measured acoustic equivalences. Natural field recording comparison, binary custody, runtime/device verification and production approval remain open; no milestone closure or runtime change.
