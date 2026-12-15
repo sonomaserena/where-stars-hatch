@@ -12,3 +12,7 @@ EXP-0004: same compressed authentic excerpt as the corrected offline listening r
 | A2 | d8affbab898ad41f48efcd54fda4d65d0508311bbe1ef4214443d198f8956ab7 | dd6bfb1cb60b43c5aad92abca8c98b8362bf2ac4175917121a6deb60bec5bee1 |
 
 Self-contained HTML and MP3s provided in chat; new binaries not committed. Full authentic call still required; no looping or extrapolating the shortened excerpt to represent a full vocalization. No new production approval, runtime modifications, milestone closure or Round 4B advancement. Founder question: which prominence evokes the desired nostalgia without overwhelming the garden?
+
+## Founder selection
+
+Exact feedback: “A2 is the good one”. A2 — Nostalgic Morning selected as preferred AUD-004 creative prominence reference, +12 dB relative to the corrected A preview; A1 unselected. Preserve the authentic call's distinctive nostalgic presence and intermittent morning eligibility. D3 remains selected for AUD-005. No further volume audition required unless the full recording or changed context reveals an issue. Creative direction selected; full authentic recording acquisition, binary custody for the refinement, production integration and full pilot acceptance remain open. No production approval or milestone closure implied.
