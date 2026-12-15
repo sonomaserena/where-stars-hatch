@@ -98,16 +98,18 @@ Two discoveries changed the order of the steps:
 
 **Room 1 result, December 15.** Serena chose Fire A, SRC-036 `fire_crackling.wav` by ceich93: “Fire A for sure.” Claude's sealed prediction had ranked it most likely ([outcome](https://github.com/sonomaserena/sound-conservatory/blob/main/bridge/round-5d-room-1-outcome.md)). H1 is retired, so step 5 changes. No cottage mix survives to compare against, so room 2 compares the edited versions of SRC-036 with each other and with the unedited excerpt. The cottage context test moves to step 6, on Serena's phone in the actual game, where the fire sits with the real music and clock. SRC-037 and SRC-038 stay on file as fallbacks.
 
+**Room 2, December 15.** Serena uploaded the original (SHA-256 `4e1be30593c00f9d67b58bd948ace38d884ead0cd08dcd8039a58a1e3bf68fcb`, matching the Freesound listing). Two edits were made from it. Version 1, “by the hearth,” removes sub-bass and softens only the snaps that jump out, about nine a minute. Version 2, “across the room,” also softens the treble. Both are 55.2-second seamless loops, rebuilt byte for byte by [the recipe](https://github.com/sonomaserena/sound-conservatory/blob/main/workshop/recipes/src036_hearth_loop.py). Claude's predictions were sealed in `1a78655` before the room was built.
+
 ## At a glance
 
 | Step | Who | Status |
 | --- | --- | --- |
-| 0. Allow Freesound; download the chosen original | Serena | Waiting: SRC-036 `fire_crackling.wav`, 15.1 MB |
+| 0. Allow Freesound; download the chosen original | Serena | Done: SRC-036 original received |
 | 1. Create private conservatory repository | Serena's yes, then Claude | Done |
-| 2. Rights receipts | Claude | Done; original hashes on arrival |
+| 2. Rights receipts | Claude | Done; SRC-036 original hashed `4e1be305…` |
 | 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Done: Fire A, SRC-036, “for sure” |
-| 4. Edit chosen fire, at most two versions | Claude | After 3 |
-| 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | After 4 |
+| 4. Edit chosen fire, at most two versions | Claude | Done: two 55.2 s seamless loops, reproducible recipe |
+| 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | Sent; waiting on her choice |
 | 6. Game integration and phone test | Serena's yes, Claude, then Serena | After 5 |
 | 7. Record, register, Skill House skill | Claude | After 6 |
 
