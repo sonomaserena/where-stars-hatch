@@ -36,3 +36,20 @@ Mix peaks -11.08 dBFS; finite samples, no clipping, MP3 decoding and archive CRC
 ## Founder refinement acceptance
 
 Exact feedback: “I would pick S3”. S3 Felt Slippers (CAN-0019 / RCP-0019 / SIR-0019) selected as the creative reference for AUD-015 wooden cottage footfalls; S4 unselected. H1 and T1 remain accepted. Round 5A creative listening complete; no redundant audition required. Preserve strict actual-character movement and surface synchronization requirements; disable footsteps if these cannot be verified. Ground surface and household interaction studies remain open. Binary custody, runtime integration, device testing and all earlier outstanding gates remain open. No runtime modifications or broad milestone closure.
+
+## Round 5B — Everyday Little Things (EXP-0011)
+
+Founder authorized continuation following S3 acceptance. Six independent seeded NumPy/SciPy procedural studies, with game audio.js blob 2b51f412a4cfa9ace08f05245a586c1d1bbf84ba inspected (knock, rustle, thump, nibble, shuffle); FoleyKit ground contact patterns previously inspected in 5A. No existing game SFX replaced, no upstream code executed or field recordings acquired. These are exploratory comparisons; AUD-018 retain-existing direction remains binding absent separate production approval.
+
+| Study | Requirement | Candidate / recipe / SIR | Seed | Cue RMS dBFS | Cue peak dBFS | Mix peak dBFS |
+|---|---|---|---:|---:|---:|---:|
+| D1 Cottage Door | AUD-018 | CAN-0021 / RCP-0021 / SIR-0021 | 5201 | -40 | -20.39 | -10.45 |
+| K1 Gentle Knocking | AUD-018 | CAN-0022 / RCP-0022 / SIR-0022 | 5202 | -43 | -20.95 | -10.18 |
+| G1 Gathering Little Treasures | AUD-018 | CAN-0023 / RCP-0023 / SIR-0023 | 5203 | -43 | -23.65 | -11.08 |
+| E1 Little Bites | AUD-018 | CAN-0024 / RCP-0024 / SIR-0024 | 5204 | -46 | -24.74 | -10.89 |
+| W1 Meadow Steps | AUD-015 | CAN-0025 / RCP-0025 / SIR-0025 | 5205 | -43 | -23.89 | -10.53 |
+| W2 Garden Path Steps | AUD-015 | CAN-0026 / RCP-0026 / SIR-0026 | 5205 | -43 | -23.87 | -10.55 |
+
+W1/W2 labels scoped to Round 5B; do not confuse with Round 4B wind W1/W2. Matched seven-step timing and family RMS for grass/earth surfaces; no tonal board oscillators. Door uses brief latch and hinge movement with separate opening and closing; knock softened; gathering short rustle/object contact; eating dry tiny crunch, no wet mouth sounds. Whole-file RMS is not perceived loudness. Events around 4–6 and 11–13 seconds. 18 s, 48 kHz stereo PCM24 and 128 kbps MP3. Unchanged garden bed SHA-256 0330509ad5b71b1d8257c7c0a796f8da6c4b7b3ee18ce6b7d5e7c825a9f4f336, temporary ambience, not cottage capture or final runtime/D-053 mix. Isolated cues +3 dB. Finite samples, headroom, MP3 decoding and ZIP CRC passed. Human listening/device verification remain open. All cues require actual eligible action; footsteps require verified movement/surface synchronization or remain disabled. No autonomous background footsteps, knocking, doors, gathering or eating. D-055 applies.
+
+Archive Where_Stars_Hatch_Round_5B_Everyday_Little_Things.zip SHA-256 fcaded38abe77dbdaa26c306878ea1204fea632185dda35adaf16e7b18ee1fa4 includes six context and isolated WAV/MP3 pairs, embedded HTML, source script, manifest, reference and checksums. Binary custody in GitHub remains open. Founder rates each cue and may accept both distinct outdoor surfaces. Preserve H1, T1, S3 and outstanding Round 4/5 gates. No production import, runtime modifications, spending or milestone closure.
