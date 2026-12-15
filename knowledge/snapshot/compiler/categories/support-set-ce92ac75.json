@@ -1,0 +1,26 @@
+[
+  {
+    "collection": null,
+    "id": "res-6be3b248614d1f5433a4",
+    "path": ".udb/",
+    "status": "review",
+    "summary": "",
+    "title": ".udb"
+  },
+  {
+    "collection": null,
+    "id": "res-8ef7d72155eb053bc67d",
+    "path": "assets/",
+    "status": "review",
+    "summary": "",
+    "title": "assets"
+  },
+  {
+    "collection": null,
+    "id": "res-756dcfcddff993c7fd6c",
+    "path": "docs/",
+    "status": "review",
+    "summary": "",
+    "title": "docs"
+  }
+]

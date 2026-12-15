@@ -1,0 +1,85 @@
+# Decision index
+
+[Library home](README.md) · Always cite the log together with its number.
+
+- [Project/D-001](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L5) · The round planet is fixed
+- [Project/D-002](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L9) · The Resident Character Bible is preserved in full
+- [Project/D-003](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L13) · Commercial sustainability and monetization
+- [Project/D-004](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L19) · Sorting of the Astral Bloom blueprint
+- [Project/D-005](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L30) · Private hosting for the engine demonstrations
+- [Project/D-006](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L34) · Working mode while founder bandwidth is limited
+- [Project/D-007](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L38) · A light copy of the doll for phone testing
+- [Project/D-008](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L42) · Founder notes from the planet doll test
+- [Project/D-009](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L53) · Soothing ambient music and gentle sound
+- [Project/D-010](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L57) · Project files live in the repository
+- [Project/D-011](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L61) · PlayCanvas for the next prototype stage
+- [Project/D-012](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L65) · The doll is the test character; the next stage builds
+- [Project/D-013](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L69) · Start building the game
+- [Project/D-014](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L73) · PlayCanvas as the production engine, browser first
+- [Project/D-015](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L82) · Companion growth silhouettes and persistent celestial genetics
+- [Project/D-016](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L88) · Companion growth rituals and lifelong companionship
+- [Project/D-017](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L94) · Ambitious companion evolution with recognizable lineage
+- [Project/D-018](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L100) · Axolotl aquatic evolution and visual parity
+- [Project/D-019](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L106) · Mandatory negative space and articulation across asset builds
+- [Project/D-020](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L110) · Internal Asset Foundry and production intelligence
+- [Project/D-021](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L114) · Celestial Folkcraft visual-development pipeline
+- [Project/D-022](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L118) · Canonical visual systems and production-aware concept engine
+- [Project/D-023](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L126) · Internal Concept Art Studio
+- [Project/D-024](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L130) · Concept Art Studio: standardized templates and workspace architecture
+- [Project/D-025](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L134) · Concept Art Studio: private hosting and the mobile workspace
+- [Project/D-026](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L138) · Master Asset Register and concept sheet assignment model
+- [Project/D-027](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L142) · The Hearth Between Two Stars — cottage architecture and gameplay
+- [Project/D-028](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L146) · Concept Art Studio: production integration and handoff
+- [Project/D-029](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L152) · The Living Rhythm — botanical ecology, wildlife and resident availability
+- [Project/D-030](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L156) · Starpost — correspondence, gifts and social connection
+- [Project/D-031](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L160) · Where Wonder Sleeps — title screen and brand identity
+- [Project/D-032](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L166) · The Sound of Little Stars — musical identity and ambience
+- [Project/D-033](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L170) · The Midnight Railway — rare ambient encounter
+- [Project/D-034](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L174) · The Book of Two Stars — illustrated onboarding
+- [Project/D-035](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L178) · Concept Art Studio M4: production expansion and the Assets workspace
+- [Project/D-036](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L190) · Concept Art Studio M5: optional Sunburst image provider
+- [Project/D-037](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L206) · Concept Art Studio G4: built-in Help and the single-source Founder's Guide
+- [Project/D-038](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L219) · Concept Art Studio G5: artwork names, reference selection and plan-link integrity
+- [Project/D-041](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L230) · Concept Art Studio M6 Stage 1: the Studio agent
+- [Project/D-042](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L242) · Doll skin is one fine felt for every tone
+- [Project/D-043](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L253) · Concept Art Studio M6 Stage 2: the shared workspace
+- [Project/D-044](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L264) · Concept Art Studio M6: the guide-first Studio Bridge
+- [Project/D-045](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L288) · Master Prompt Coverage Pipeline
+- [Project/D-046](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L301) · Accepted companion growth-stage art and production backlog terminology
+- [Project/D-047](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L318) · Experience Design workspace and guide-first stopping point
+- [Project/D-048](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L324) · Experience Design families and the lettering exception
+- [Project/D-049](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L329) · Batch Concept Planner
+- [Project/D-050](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L341) · Celestial Folkcraft visual bible and production integration
+- [Project/D-051](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L345) · Interactive Creative Dossiers and cross-AI handoff
+- [Project/D-052](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L372) · Founder Sonic Atlas — Phase 4B listening checkpoint
+- [Project/D-053](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L376) · Hearthspeech Round 3D founder mix
+- [Project/D-054](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L380) · Hearthspeech creative exploration closeout
+- [Project/D-055](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L384) · Woodland insect audio — omit wingbeats and flutter
+- [Project/D-056](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L388) · Everyday audio — silent eating and soft synchronized steps
+- [Project/D-057](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/decisions.md#L392) · Authentic recordings for sounds of the world
+- [Playable/D-015](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L5) · The first slice is the first evening at the dock
+- [Playable/D-016](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L9) · The Astral Bloom chart engine, creatures and field notes come in
+- [Playable/D-017](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L13) · Trees step aside
+- [Playable/D-018](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L19) · The garden is kept with the player's account
+- [Playable/D-019](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L27) · The stargazing hill and Mrs. Birdsong
+- [Playable/D-020](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L41) · The front door: two births and the chart
+- [Playable/D-021](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L80) · The front door, round two: the falling stars, the egg and the hatching
+- [Playable/D-022](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L110) · Mrs. Birdsong's chart question
+- [Playable/D-023](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L130) · The orchard
+- [Playable/D-024](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L154) · The four hatchling families
+- [Playable/D-025](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L174) · What the charts give the hatchling
+- [Playable/D-026](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L208) · Companion growth silhouettes and persistent celestial genetics
+- [Playable/D-027](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L214) · Companion growth rituals and lifelong companionship
+- [Playable/D-028](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L220) · Ambitious companion evolution with recognizable lineage
+- [Playable/D-029](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L226) · Axolotl aquatic evolution and visual parity
+- [Playable/D-030](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L234) · Venus ornaments, the favourite spot and the saved genetic profile
+- [Playable/D-031](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L271) · Look Closer becomes a stage
+- [Playable/D-032](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L293) · Quirks, their encounters and the Bond Book
+- [Playable/D-033](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L344) · Tapping the little one, and one bar for the books and the door
+- [Playable/D-034](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L357) · A private Cloudflare home for the game
+- [Playable/D-035](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L369) · Meshy credits authorized for the Budling work
+- [Playable/D-036](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L373) · Growing up to Budling, and the Fox Budling's model
+- [Playable/D-037](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L383) · Deploys go through GitHub
+- [Playable/D-038](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L394) · The Fox Budling follows CH-34 above the shoulders
+- [Playable/D-039](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L405) · Textured materials for the whole game, later
+- [Playable/D-040](https://github.com/sonomaserena/where-stars-hatch/blob/598befb43bd12ac754ae72f76279b3b19ac3abab/design/playable-slice-decisions.md#L409) · The Bunny Budling keeps its petal buds as felt

@@ -1,0 +1,506 @@
+[
+  {
+    "collection": null,
+    "id": "res-43ac4d20a2495c74f542",
+    "path": "assets/budlings/bunny/scripts/build_budling.py",
+    "status": "review",
+    "summary": "",
+    "title": "build_budling.py"
+  },
+  {
+    "collection": null,
+    "id": "res-2136559b67afaa526a92",
+    "path": "assets/budlings/bunny/scripts/poses.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "poses.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-8ac11ce283ad5be08158",
+    "path": "assets/budlings/fox/scripts/bud_clearance.py",
+    "status": "review",
+    "summary": "",
+    "title": "bud_clearance.py"
+  },
+  {
+    "collection": null,
+    "id": "res-46457cdcd1086078791d",
+    "path": "assets/budlings/fox/scripts/build_budling.py",
+    "status": "review",
+    "summary": "",
+    "title": "build_budling.py"
+  },
+  {
+    "collection": null,
+    "id": "res-87ecbebac370295dbe2e",
+    "path": "assets/budlings/fox/scripts/part_clearance.py",
+    "status": "review",
+    "summary": "",
+    "title": "part_clearance.py"
+  },
+  {
+    "collection": null,
+    "id": "res-497a173e6c3337dc2922",
+    "path": "assets/budlings/fox/scripts/pose_check.py",
+    "status": "review",
+    "summary": "",
+    "title": "pose_check.py"
+  },
+  {
+    "collection": null,
+    "id": "res-9b658be8b207e2a9179e",
+    "path": "assets/budlings/fox/scripts/preview.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "preview.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-0523ac93e11a9180e46b",
+    "path": "assets/budlings/fox/scripts/turntable.py",
+    "status": "review",
+    "summary": "",
+    "title": "turntable.py"
+  },
+  {
+    "collection": null,
+    "id": "res-21530fe087c223962932",
+    "path": "concept-art/studio/guide/tools/build-pdfs.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-pdfs.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-d47761626714a95be698",
+    "path": "concept-art/studio/guide/tools/capture-screenshots.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "capture-screenshots.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-f4b6024cb17118887a26",
+    "path": "concept-art/studio/guide/tools/compress-screenshots.py",
+    "status": "extracted",
+    "summary": "Reduce Founder's Guide screenshots to 256-colour PNGs (G4). Called by capture-screenshots.mjs after each run; also usable alone: python3 guide/tools/compress-screenshots.py guide/screenshots/ipad-help.png ... Interface screenshots are flat colour and type, so a median-cut palette without dithering keeps text crisp at a",
+    "title": "compress-screenshots.py"
+  },
+  {
+    "collection": null,
+    "id": "res-5876c661904e782f0569",
+    "path": "concept-art/studio/src/app.js",
+    "status": "review",
+    "summary": "",
+    "title": "app.js"
+  },
+  {
+    "collection": null,
+    "id": "res-3b2a9aebe11eae067979",
+    "path": "concept-art/studio/src/artwork-names.js",
+    "status": "review",
+    "summary": "",
+    "title": "artwork-names.js"
+  },
+  {
+    "collection": null,
+    "id": "res-b16d48a2a1817aee761e",
+    "path": "concept-art/studio/src/assets-view.js",
+    "status": "review",
+    "summary": "",
+    "title": "assets-view.js"
+  },
+  {
+    "collection": null,
+    "id": "res-0597b435901260d77a54",
+    "path": "concept-art/studio/src/batch-ui.js",
+    "status": "review",
+    "summary": "",
+    "title": "batch-ui.js"
+  },
+  {
+    "collection": null,
+    "id": "res-68c152188ef2754069b0",
+    "path": "concept-art/studio/src/batch.js",
+    "status": "review",
+    "summary": "",
+    "title": "batch.js"
+  },
+  {
+    "collection": null,
+    "id": "res-3d78e3a500ee66595a39",
+    "path": "concept-art/studio/src/catalog.js",
+    "status": "review",
+    "summary": "",
+    "title": "catalog.js"
+  },
+  {
+    "collection": null,
+    "id": "res-290af97607b3a0d002d9",
+    "path": "concept-art/studio/src/clipboard.js",
+    "status": "review",
+    "summary": "",
+    "title": "clipboard.js"
+  },
+  {
+    "collection": null,
+    "id": "res-5df99eb62c33cc07dcea",
+    "path": "concept-art/studio/src/compose.js",
+    "status": "review",
+    "summary": "",
+    "title": "compose.js"
+  },
+  {
+    "collection": null,
+    "id": "res-cbaa959923c500907cc6",
+    "path": "concept-art/studio/src/fonts.js",
+    "status": "review",
+    "summary": "",
+    "title": "fonts.js"
+  },
+  {
+    "collection": null,
+    "id": "res-477e3908d424489b7665",
+    "path": "concept-art/studio/src/generate-view.js",
+    "status": "review",
+    "summary": "",
+    "title": "generate-view.js"
+  },
+  {
+    "collection": null,
+    "id": "res-5ddd46eca310f8cb252c",
+    "path": "concept-art/studio/src/generation.js",
+    "status": "review",
+    "summary": "",
+    "title": "generation.js"
+  },
+  {
+    "collection": null,
+    "id": "res-267350a9d395d50fa387",
+    "path": "concept-art/studio/src/guide-parse.js",
+    "status": "review",
+    "summary": "",
+    "title": "guide-parse.js"
+  },
+  {
+    "collection": null,
+    "id": "res-1d8eb1e42d7918a1e9e5",
+    "path": "concept-art/studio/src/guide-ui.js",
+    "status": "review",
+    "summary": "",
+    "title": "guide-ui.js"
+  },
+  {
+    "collection": null,
+    "id": "res-4a2e0c364af0bab79fb0",
+    "path": "concept-art/studio/src/help.css",
+    "status": "review",
+    "summary": "",
+    "title": "help.css"
+  },
+  {
+    "collection": null,
+    "id": "res-a6446ddcd122bfbd6f74",
+    "path": "concept-art/studio/src/help.js",
+    "status": "review",
+    "summary": "",
+    "title": "help.js"
+  },
+  {
+    "collection": null,
+    "id": "res-57d02cfa1971d78956a4",
+    "path": "concept-art/studio/src/holds.js",
+    "status": "review",
+    "summary": "",
+    "title": "holds.js"
+  },
+  {
+    "collection": null,
+    "id": "res-2b992f1eb31c0663e861",
+    "path": "concept-art/studio/src/layout.js",
+    "status": "review",
+    "summary": "",
+    "title": "layout.js"
+  },
+  {
+    "collection": null,
+    "id": "res-7f4f38e791cc75ed6467",
+    "path": "concept-art/studio/src/library-view.js",
+    "status": "review",
+    "summary": "",
+    "title": "library-view.js"
+  },
+  {
+    "collection": null,
+    "id": "res-c7efb1cbaac227b322dd",
+    "path": "concept-art/studio/src/model.js",
+    "status": "review",
+    "summary": "",
+    "title": "model.js"
+  },
+  {
+    "collection": null,
+    "id": "res-09783d82286fb4b329f8",
+    "path": "concept-art/studio/src/panel-guide.js",
+    "status": "review",
+    "summary": "",
+    "title": "panel-guide.js"
+  },
+  {
+    "collection": null,
+    "id": "res-0ba1d34c3f80890e5820",
+    "path": "concept-art/studio/src/pdf.js",
+    "status": "review",
+    "summary": "",
+    "title": "pdf.js"
+  },
+  {
+    "collection": null,
+    "id": "res-aa69cb3c80614b6b113c",
+    "path": "concept-art/studio/src/placeholders.js",
+    "status": "review",
+    "summary": "",
+    "title": "placeholders.js"
+  },
+  {
+    "collection": null,
+    "id": "res-f4ff036d2c4ac51082e7",
+    "path": "concept-art/studio/src/plan-link.js",
+    "status": "review",
+    "summary": "",
+    "title": "plan-link.js"
+  },
+  {
+    "collection": null,
+    "id": "res-cb2d4b64771773adae1a",
+    "path": "concept-art/studio/src/planner-core.js",
+    "status": "review",
+    "summary": "",
+    "title": "planner-core.js"
+  },
+  {
+    "collection": null,
+    "id": "res-037f10761b73991cea33",
+    "path": "concept-art/studio/src/planner-view.js",
+    "status": "review",
+    "summary": "",
+    "title": "planner-view.js"
+  },
+  {
+    "collection": null,
+    "id": "res-9e6e5f741eedce9f4829",
+    "path": "concept-art/studio/src/production.js",
+    "status": "review",
+    "summary": "",
+    "title": "production.js"
+  },
+  {
+    "collection": null,
+    "id": "res-9e6c70ce85afc06759de",
+    "path": "concept-art/studio/src/register.js",
+    "status": "review",
+    "summary": "",
+    "title": "register.js"
+  },
+  {
+    "collection": null,
+    "id": "res-881153bd08620f28ce08",
+    "path": "concept-art/studio/src/store.js",
+    "status": "review",
+    "summary": "",
+    "title": "store.js"
+  },
+  {
+    "collection": null,
+    "id": "res-6e5c1e1cdc15a04f6503",
+    "path": "concept-art/studio/src/studio.css",
+    "status": "review",
+    "summary": "",
+    "title": "studio.css"
+  },
+  {
+    "collection": null,
+    "id": "res-fbe329542b41d6cbc9cd",
+    "path": "concept-art/studio/src/sunburst-cost.js",
+    "status": "review",
+    "summary": "",
+    "title": "sunburst-cost.js"
+  },
+  {
+    "collection": null,
+    "id": "res-e93af7980f26e0c853e1",
+    "path": "concept-art/studio/src/text-viewer.js",
+    "status": "review",
+    "summary": "",
+    "title": "text-viewer.js"
+  },
+  {
+    "collection": null,
+    "id": "res-27d08c1b1ed8d0923abb",
+    "path": "concept-art/studio/src/workspace-client.js",
+    "status": "review",
+    "summary": "",
+    "title": "workspace-client.js"
+  },
+  {
+    "collection": null,
+    "id": "res-c1181e3e486c7bd344fe",
+    "path": "concept-art/studio/src/workspace-core.js",
+    "status": "review",
+    "summary": "",
+    "title": "workspace-core.js"
+  },
+  {
+    "collection": null,
+    "id": "res-d69811e89d5a2a6d57bd",
+    "path": "concept-art/studio/src/workspace.js",
+    "status": "review",
+    "summary": "",
+    "title": "workspace.js"
+  },
+  {
+    "collection": null,
+    "id": "res-66d37d518d614b121c27",
+    "path": "concept-art/studio/src/zip.js",
+    "status": "review",
+    "summary": "",
+    "title": "zip.js"
+  },
+  {
+    "collection": null,
+    "id": "res-90227ed88774c20cf6fe",
+    "path": "concept-art/studio/tools/build-icons.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-icons.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-9a5c660b48add7b0d49c",
+    "path": "concept-art/studio/tools/build-library.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-library.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-1003ed6ab8594b98a4b6",
+    "path": "concept-art/studio/tools/build-pdf-fonts.py",
+    "status": "extracted",
+    "summary": "Convert the Studio's bundled OFL WOFF2 fonts to TrueType for PDF embedding, plus a metrics table. Run once when fonts change: python3 concept-art/studio/tools/build-pdf-fonts.py (needs fontTools and brotli, development-time only). Writes fonts/pdf/*.ttf and fonts/pdf/metrics.json. The PDF writer (src/pdf.js) embeds the",
+    "title": "build-pdf-fonts.py"
+  },
+  {
+    "collection": null,
+    "id": "res-3912202c75b99e55ad84",
+    "path": "concept-art/studio/tools/build-production.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-production.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-c5600500ac165e7677bc",
+    "path": "concept-art/studio/tools/build-site.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-site.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-47dfeee8607998632f53",
+    "path": "concept-art/studio/tools/build-thumbs.py",
+    "status": "extracted",
+    "summary": "Make library thumbnails (360 px wide JPEG) for every artwork in library/index.json. Usage: python3 concept-art/studio/tools/build-thumbs.py (needs Pillow) Thumbnails are browsing previews only, never sources: the Studio always composes from the checksummed master. Existing thumbnails are kept; names derive from the mas",
+    "title": "build-thumbs.py"
+  },
+  {
+    "collection": null,
+    "id": "res-aa159c8b2da93ff20b6a",
+    "path": "concept-art/studio/tools/guide-contracts.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "guide-contracts.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-1d5b0148efd2ca834e5c",
+    "path": "concept-art/studio/tools/make-t01-reference-sheet.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "make-t01-reference-sheet.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-a1d991efe75226fe953a",
+    "path": "concept-art/studio/tools/preview-blank.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "preview-blank.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-d75a30eafee7f65491d1",
+    "path": "concept-art/studio/tools/prompt-corpus.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "prompt-corpus.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-c39ffc079ed09628d6d0",
+    "path": "concept-art/studio/tools/run-m4d-pilots.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "run-m4d-pilots.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-06c1bb8f141aeb3612d3",
+    "path": "concept-art/studio/tools/run-pilot.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "run-pilot.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-c215fc1b221a712b9141",
+    "path": "experiments/",
+    "status": "review",
+    "summary": "",
+    "title": "experiments"
+  },
+  {
+    "collection": null,
+    "id": "res-6a2ec5ab64a1172633fa",
+    "path": "game/tools/build-places.mjs",
+    "status": "review",
+    "summary": "",
+    "title": "build-places.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-4c8df5c8d6ce476c0d4a",
+    "path": "game/tools/chart-reference.py",
+    "status": "review",
+    "summary": "",
+    "title": "chart-reference.py"
+  },
+  {
+    "collection": null,
+    "id": "res-e2c436642549ea7aaea9",
+    "path": "game/tools/expression-study.js",
+    "status": "review",
+    "summary": "",
+    "title": "expression-study.js"
+  },
+  {
+    "collection": null,
+    "id": "res-09af46c9e8926c5be442",
+    "path": "governance/",
+    "status": "review",
+    "summary": "",
+    "title": "governance"
+  }
+]

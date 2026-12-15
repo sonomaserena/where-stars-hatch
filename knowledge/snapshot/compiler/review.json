@@ -1,0 +1,879 @@
+[
+  {
+    "fingerprint": "67e82512cb17fdc689788cc6c1eaaaf932bd78bf66c489c86f7029e708babe0d",
+    "id": "res-11ae9ad8f6b5daad0f73",
+    "issues": [
+      "needs description"
+    ],
+    "path": ".github/workflows/deploy-studio.yml",
+    "title": "deploy-studio.yml"
+  },
+  {
+    "fingerprint": "d54faaf68f9be975e5ee80496b7a3c8f52938dd2ab287b06274bc125bd5e2ba2",
+    "id": "res-28802fbf11c83a2eee09",
+    "issues": [
+      "needs description"
+    ],
+    "path": ".github/workflows/deploy.yml",
+    "title": "deploy.yml"
+  },
+  {
+    "fingerprint": "bdf073803c6b3d3625bc1231fdff8d4eb658d7fd93d81684ddfd36080cebacf3",
+    "id": "res-83c4fd327c1d0a36ad13",
+    "issues": [
+      "needs description"
+    ],
+    "path": ".github/workflows/udb.yml",
+    "title": "udb.yml"
+  },
+  {
+    "fingerprint": "b92e4180a28ace876a49dc73c72f2a93264be0c669e2563dfc7b515142bff765",
+    "id": "res-6be3b248614d1f5433a4",
+    "issues": [
+      "needs description"
+    ],
+    "path": ".udb/",
+    "title": ".udb"
+  },
+  {
+    "fingerprint": "f90db0e77cd12441309c8a71d954e9d17a12d3fb9dd4b6a91de3db3fbe68cef1",
+    "id": "res-20e3b37c834954e4de4f",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "asset-foundry/integration/README.md",
+    "title": "D-022 playable garden handoff"
+  },
+  {
+    "fingerprint": "8f0d73364073f87fc5e40e7cd1770df08f51307ba26cfff7cb5c5395f465f1f0",
+    "id": "res-fcd4d5250679ab13cd06",
+    "issues": [
+      "needs description"
+    ],
+    "path": "asset-foundry/integration/visual-review.pdf",
+    "title": "visual-review.pdf"
+  },
+  {
+    "fingerprint": "10da3d3341b0b5a2b74f3712e86588ec6e646598e064945d8c2ea08079208e87",
+    "id": "res-7d1c99e87bb3d41e9dea",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "assets/budlings/README.md",
+    "title": "Budlings"
+  },
+  {
+    "fingerprint": "b2afd33c46d7ed8ff3d656a5bc384f65a9af34923cb5e4dedb342f6d69d24d83",
+    "id": "res-43ac4d20a2495c74f542",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/bunny/scripts/build_budling.py",
+    "title": "build_budling.py"
+  },
+  {
+    "fingerprint": "878bc2514807181a53860491a088fc041dc55c0585bc4b1a0c64f50275071eff",
+    "id": "res-2136559b67afaa526a92",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/bunny/scripts/poses.mjs",
+    "title": "poses.mjs"
+  },
+  {
+    "fingerprint": "13557bb80e75e69b62f021a1efd7e55ef295601ecc389e1318c8ef930f5a88f2",
+    "id": "res-8ac11ce283ad5be08158",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/bud_clearance.py",
+    "title": "bud_clearance.py"
+  },
+  {
+    "fingerprint": "df3dce20f90577834790294c87e7a4ce2776697c6d0eb2572c46ec259c69a0b0",
+    "id": "res-46457cdcd1086078791d",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/build_budling.py",
+    "title": "build_budling.py"
+  },
+  {
+    "fingerprint": "75155e40e030a06ec6d7728814837c641ae71829df185f39bc464e263852ac1d",
+    "id": "res-87ecbebac370295dbe2e",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/part_clearance.py",
+    "title": "part_clearance.py"
+  },
+  {
+    "fingerprint": "ec70241c68bf5958909767ca70bfb7a6edb2fad435096427f8cf10b3416e367a",
+    "id": "res-497a173e6c3337dc2922",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/pose_check.py",
+    "title": "pose_check.py"
+  },
+  {
+    "fingerprint": "ca99679423c9432eb1e35bc695b633b1fec4815e1c36e9b90a1bd50722292fc6",
+    "id": "res-9b658be8b207e2a9179e",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/preview.mjs",
+    "title": "preview.mjs"
+  },
+  {
+    "fingerprint": "c3545d73bd30092dd6bbbd368a52ae6144bfbdccc2ce6d942a7980412dd49b90",
+    "id": "res-0523ac93e11a9180e46b",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/budlings/fox/scripts/turntable.py",
+    "title": "turntable.py"
+  },
+  {
+    "fingerprint": "6eab92a4668092fa022bfab8e2c7710a304359f0e28b86ea321af9c1c5ca647f",
+    "id": "res-8220a17e7d9827bc981b",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "assets/doll/README.md",
+    "title": "The doll"
+  },
+  {
+    "fingerprint": "df28c78f740047f9487db1e14651831c7c9822c3b9884d5c309d6ea8d7f2c540",
+    "id": "res-8ef7d72155eb053bc67d",
+    "issues": [
+      "needs description"
+    ],
+    "path": "assets/",
+    "title": "assets"
+  },
+  {
+    "fingerprint": "5c1726f171366845752d65cc9be71e811e40d0ced451fe3af50dbbdf852be5c6",
+    "id": "res-3fb83a2d6d712e4e2908",
+    "issues": [
+      "needs description"
+    ],
+    "path": "audio-research/founder-sonic-atlas/Hearthspeech_Round_3C_Creative_Handoff.pdf",
+    "title": "Hearthspeech_Round_3C_Creative_Handoff.pdf"
+  },
+  {
+    "fingerprint": "c307a516e3a945ae83a99e5e58604de4e55c5ec6ab6eeb87408270a8aab60112",
+    "id": "res-f072a037707058404857",
+    "issues": [
+      "contents not inspected",
+      "needs description"
+    ],
+    "path": "audio-research/founder-sonic-atlas/Where_Stars_Hatch_Hearthspeech_Round_3D_Founder_Mix.zip",
+    "title": "Where_Stars_Hatch_Hearthspeech_Round_3D_Founder_Mix.zip"
+  },
+  {
+    "fingerprint": "618928ef7befab78318c38a7e1749fb446e4e45a1f72f5d46d78e215d6477b65",
+    "id": "res-13690b7b55945a37e585",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/engine/plans/BRD-002-bedroom-composition-r01.md",
+    "title": "BRD-002 \u2014 Where Wonder Sleeps \u2014 master bedroom vignette | r01"
+  },
+  {
+    "fingerprint": "7c29320171d23fad3f394857207b54caae5d01b71dcb7ac8603b2536a45a3e83",
+    "id": "res-cfd4cbb56e604972310d",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/engine/plans/BRD-002-modular-layers-r01.md",
+    "title": "BRD-002 \u2014 Where Wonder Sleeps \u2014 modular illustration library | r01"
+  },
+  {
+    "fingerprint": "2f94e1bfcd1ece7ba741d043da42c55d3989ebfe1d8358ad8a1b069ebd2fa8d4",
+    "id": "res-dcb2ba38de735efcc6d8",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/engine/plans/T02-species-turnaround-r01.md",
+    "title": "T02 \u2014 Lantern Willow | Species turnaround r01"
+  },
+  {
+    "fingerprint": "bb0b39cbcd01b0124427ea54c2221ea63c604f135be087f6fc058bd627cd6589",
+    "id": "res-ae0ca480df1f34fef498",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "concept-art/studio/README.md",
+    "title": "Where Stars Hatch \u2014 Concept Art Studio"
+  },
+  {
+    "fingerprint": "b6d68d9c9535378b2c1daf3871c3dd9f4ff43aab47e9f7b7e7f937f67231cc58",
+    "id": "res-4b1092ee1eb29d2d71c6",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/guide/downloads/founders-guide.pdf",
+    "title": "founders-guide.pdf"
+  },
+  {
+    "fingerprint": "f0780ac9899b44bbbf10074e3e652b8ca08b92e5093b861c049a6c10bbd4d580",
+    "id": "res-499a32ffca9fbde05323",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/guide/downloads/quick-reference.pdf",
+    "title": "quick-reference.pdf"
+  },
+  {
+    "fingerprint": "ca67b793ddaa56e242ad0f5d3b417523281c30591dc6c6cfb2d6f3422cc2876e",
+    "id": "res-21530fe087c223962932",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/guide/tools/build-pdfs.mjs",
+    "title": "build-pdfs.mjs"
+  },
+  {
+    "fingerprint": "785225f48c6048ed3911c5f145b185d3e5b512dc7ee6096a6b90c98664e12da0",
+    "id": "res-d47761626714a95be698",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/guide/tools/capture-screenshots.mjs",
+    "title": "capture-screenshots.mjs"
+  },
+  {
+    "fingerprint": "0da6e34cb5870ed228c7a3e8629c5b9a07d47b1486f37f508dc39a1e02fc51ca",
+    "id": "res-5876c661904e782f0569",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/app.js",
+    "title": "app.js"
+  },
+  {
+    "fingerprint": "d06b9ae26fa5260b82bedc39d8b51f9101795d4f6faa758d3254e393d49801b0",
+    "id": "res-3b2a9aebe11eae067979",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/artwork-names.js",
+    "title": "artwork-names.js"
+  },
+  {
+    "fingerprint": "76664c0d534ab156ae7f7bb6d3781b91815a0d6ce3238ae6c9e6e571614e32d3",
+    "id": "res-b16d48a2a1817aee761e",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/assets-view.js",
+    "title": "assets-view.js"
+  },
+  {
+    "fingerprint": "19de895d14d665294d612b70509d4e84ff14551c4831860bc0f53d4291b10896",
+    "id": "res-0597b435901260d77a54",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/batch-ui.js",
+    "title": "batch-ui.js"
+  },
+  {
+    "fingerprint": "1426eb8b3423e72b7992ae4dbf064ced30c27878fd9bef8a5ac633709077a40f",
+    "id": "res-68c152188ef2754069b0",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/batch.js",
+    "title": "batch.js"
+  },
+  {
+    "fingerprint": "3cf5b91effd3d8ad73b353a5c7ccd26e037e5490ffee72bdbe2414ac58e5e2d0",
+    "id": "res-3d78e3a500ee66595a39",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/catalog.js",
+    "title": "catalog.js"
+  },
+  {
+    "fingerprint": "9f85960b7cddb980eccf6329075bdd5f78568eac4a2a54d2fbbcc9716276b5d9",
+    "id": "res-290af97607b3a0d002d9",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/clipboard.js",
+    "title": "clipboard.js"
+  },
+  {
+    "fingerprint": "6dbfd409afbad276ec62f56d512fa5d8707b5b685a3c9bb046ada98c46b4a4dd",
+    "id": "res-5df99eb62c33cc07dcea",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/compose.js",
+    "title": "compose.js"
+  },
+  {
+    "fingerprint": "9bec956ff722bfe072091d521cda8c9432bcb8a15f62540d4e0bc63af1d3a3e8",
+    "id": "res-cbaa959923c500907cc6",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/fonts.js",
+    "title": "fonts.js"
+  },
+  {
+    "fingerprint": "a1ab1ff69cbec17fbd6e90b2847a225d3a83b14309400c188ce819a29e87a63e",
+    "id": "res-477e3908d424489b7665",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/generate-view.js",
+    "title": "generate-view.js"
+  },
+  {
+    "fingerprint": "5c83f17514add2d3b83e113eeaa1ef77dcdf2801f8b53eb1bfed4f21710a8844",
+    "id": "res-5ddd46eca310f8cb252c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/generation.js",
+    "title": "generation.js"
+  },
+  {
+    "fingerprint": "647826aa18cd27d70a9d59a1961860dd5fe15b3567927ed216e643c0944437a2",
+    "id": "res-267350a9d395d50fa387",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/guide-parse.js",
+    "title": "guide-parse.js"
+  },
+  {
+    "fingerprint": "d5bb1631aa96f1a178feca27d7093db691bc3fd10a170e1d36a1c30cb54ae2cb",
+    "id": "res-1d8eb1e42d7918a1e9e5",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/guide-ui.js",
+    "title": "guide-ui.js"
+  },
+  {
+    "fingerprint": "da4ae76b8b8719f1cf8dad508e950c069c88670a81429c984f2c2d59adfd5a56",
+    "id": "res-4a2e0c364af0bab79fb0",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/help.css",
+    "title": "help.css"
+  },
+  {
+    "fingerprint": "002ac19e63b89801adfd41aa734e65754be324ece8c380040ed5826def1538b7",
+    "id": "res-a6446ddcd122bfbd6f74",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/help.js",
+    "title": "help.js"
+  },
+  {
+    "fingerprint": "02b253de9b7a14d17948decc587e39981d5eeedaffc1c9109cb24befeacb688f",
+    "id": "res-57d02cfa1971d78956a4",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/holds.js",
+    "title": "holds.js"
+  },
+  {
+    "fingerprint": "45f916f19dca1e68fcf5503471dc7e2248c35a7a004449820e5a1f38c1866f27",
+    "id": "res-2b992f1eb31c0663e861",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/layout.js",
+    "title": "layout.js"
+  },
+  {
+    "fingerprint": "f2579ae08900a4f79149db84f1e575e30be51e89adbd425c71fd242fd17b253a",
+    "id": "res-7f4f38e791cc75ed6467",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/library-view.js",
+    "title": "library-view.js"
+  },
+  {
+    "fingerprint": "e7114e81f2b6b41d9c0a432f8c1f7dfe216881bbeeed12809c878c839d5402c4",
+    "id": "res-c7efb1cbaac227b322dd",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/model.js",
+    "title": "model.js"
+  },
+  {
+    "fingerprint": "94aea1390303fd5cd2829a8e6538621326f5d2d339fd32da105c3a25fd7ca535",
+    "id": "res-09783d82286fb4b329f8",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/panel-guide.js",
+    "title": "panel-guide.js"
+  },
+  {
+    "fingerprint": "8b08704b47cbb08302eaab61d519a521b84aa7482c3414b3813d214fe29fe009",
+    "id": "res-0ba1d34c3f80890e5820",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/pdf.js",
+    "title": "pdf.js"
+  },
+  {
+    "fingerprint": "9beccb1b8e5c328d5df627c794c391c71e0de2c62174f6a0a6c35ee2e1106b49",
+    "id": "res-aa69cb3c80614b6b113c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/placeholders.js",
+    "title": "placeholders.js"
+  },
+  {
+    "fingerprint": "1e8420686c697e48c377fd950246bbf8ac3a8a8f4748b4a462754227ee79cfa5",
+    "id": "res-f4ff036d2c4ac51082e7",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/plan-link.js",
+    "title": "plan-link.js"
+  },
+  {
+    "fingerprint": "9c4623328599f8c04eb585cd8a57613cc0ea9f0c104ab2fab38bc9aca4891e1f",
+    "id": "res-cb2d4b64771773adae1a",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/planner-core.js",
+    "title": "planner-core.js"
+  },
+  {
+    "fingerprint": "5edb6c22f239f87db34fcc8ceca5b4673f0ae05065ef9ab4a9044a819f2304a0",
+    "id": "res-037f10761b73991cea33",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/planner-view.js",
+    "title": "planner-view.js"
+  },
+  {
+    "fingerprint": "abf63332c2856eea063cdca0cddd600e864a3e7253aba1dba2facf2475717a43",
+    "id": "res-9e6e5f741eedce9f4829",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/production.js",
+    "title": "production.js"
+  },
+  {
+    "fingerprint": "fab996a134c10ebe6cc3ce01d64bcc96c4b9e6e6ac3ddecab06399b7d49cc7d2",
+    "id": "res-9e6c70ce85afc06759de",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/register.js",
+    "title": "register.js"
+  },
+  {
+    "fingerprint": "955ca8afe73c6deaaaecc931203f0c94c8d024bfd708222a6e93510e677c1824",
+    "id": "res-881153bd08620f28ce08",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/store.js",
+    "title": "store.js"
+  },
+  {
+    "fingerprint": "9c841aa4e3a8db76a35c2bb0638203b3b94a6ae03d536fb8337237d49503087b",
+    "id": "res-6e5c1e1cdc15a04f6503",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/studio.css",
+    "title": "studio.css"
+  },
+  {
+    "fingerprint": "4c138f99af29d776323b6ab942a994342b9453f376958dde392cc7814c5315f2",
+    "id": "res-fbe329542b41d6cbc9cd",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/sunburst-cost.js",
+    "title": "sunburst-cost.js"
+  },
+  {
+    "fingerprint": "2a3d0cb8fcc6f0b7bbf54ff600690f64dade0970b115658a692d18fc109ce377",
+    "id": "res-e93af7980f26e0c853e1",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/text-viewer.js",
+    "title": "text-viewer.js"
+  },
+  {
+    "fingerprint": "bb3a551a60b2ffb16f68bbc44559176f79d4206f06635aa6371c46946dec790d",
+    "id": "res-27d08c1b1ed8d0923abb",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/workspace-client.js",
+    "title": "workspace-client.js"
+  },
+  {
+    "fingerprint": "f73ac51043c20f3ca8096c6d9650fd3da398c8514f8e51109ecba5e317c6c1c8",
+    "id": "res-c1181e3e486c7bd344fe",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/workspace-core.js",
+    "title": "workspace-core.js"
+  },
+  {
+    "fingerprint": "916d07f147e9fb7083b41206c776b9e37652553007dfffe36945cbc66e9f0ac3",
+    "id": "res-d69811e89d5a2a6d57bd",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/workspace.js",
+    "title": "workspace.js"
+  },
+  {
+    "fingerprint": "2ade933e9f0eed725732a819cb4c2f9a07de5cf5c682033659da0c877efda9bf",
+    "id": "res-66d37d518d614b121c27",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/src/zip.js",
+    "title": "zip.js"
+  },
+  {
+    "fingerprint": "62ab84c95bc91c8cc821fd1e5b584a5126243c50b3bbc5470a6ab0729ff2919e",
+    "id": "res-90227ed88774c20cf6fe",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/build-icons.mjs",
+    "title": "build-icons.mjs"
+  },
+  {
+    "fingerprint": "463eff74d9ade1ba853bb2474e8c0b4bbcb64a0ace5cb25b2c5a07c5802f246e",
+    "id": "res-9a5c660b48add7b0d49c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/build-library.mjs",
+    "title": "build-library.mjs"
+  },
+  {
+    "fingerprint": "33b2a8378a7df6a0841eee87f1dc658a7b683dc563fcdc418d262d87c4b7d6ab",
+    "id": "res-3912202c75b99e55ad84",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/build-production.mjs",
+    "title": "build-production.mjs"
+  },
+  {
+    "fingerprint": "2e799f93ef1800a5de03b424efcf06eb88b4aaaf45f80378021d4bb790de99b3",
+    "id": "res-c5600500ac165e7677bc",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/build-site.mjs",
+    "title": "build-site.mjs"
+  },
+  {
+    "fingerprint": "36f41eef783a7d55afdf5d78a19572856053335cbbf0662d638b805a663683ea",
+    "id": "res-aa159c8b2da93ff20b6a",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/guide-contracts.mjs",
+    "title": "guide-contracts.mjs"
+  },
+  {
+    "fingerprint": "1b23786b62137c251be8aab93bbec3f9e6b3f17a321aadd6875ea923bff0c8bc",
+    "id": "res-1d5b0148efd2ca834e5c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/make-t01-reference-sheet.mjs",
+    "title": "make-t01-reference-sheet.mjs"
+  },
+  {
+    "fingerprint": "d1b34ccf89604569dab346d27ff53857bc7c148d57309833037d04f001bb919c",
+    "id": "res-a1d991efe75226fe953a",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/preview-blank.mjs",
+    "title": "preview-blank.mjs"
+  },
+  {
+    "fingerprint": "9b6661f65d366d1588bb51eda6ffaad059ab1b036d85fc4ba2eb58010faf95e8",
+    "id": "res-d75a30eafee7f65491d1",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/prompt-corpus.mjs",
+    "title": "prompt-corpus.mjs"
+  },
+  {
+    "fingerprint": "ebd453f3c74e697e548987be38ddeccdc8494c8de097ef19148c16825b0e9dc3",
+    "id": "res-c39ffc079ed09628d6d0",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/run-m4d-pilots.mjs",
+    "title": "run-m4d-pilots.mjs"
+  },
+  {
+    "fingerprint": "7af56128ae64d0a7f8d2eec14f7abfbf18c4270f8fa409043c6776f1ec3ae384",
+    "id": "res-06c1bb8f141aeb3612d3",
+    "issues": [
+      "needs description"
+    ],
+    "path": "concept-art/studio/tools/run-pilot.mjs",
+    "title": "run-pilot.mjs"
+  },
+  {
+    "fingerprint": "3bc32cca82e50d051cd675575418ba168ba4648c80172a2760e03e3b04c0e918",
+    "id": "res-756dcfcddff993c7fd6c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "docs/",
+    "title": "docs"
+  },
+  {
+    "fingerprint": "b2de66207fad3a3c7acb11b973c589751fced28126a86c17a3e24414f65d1dbb",
+    "id": "res-75017f55ab3c5ff7c6e7",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-1/babylon/package.json",
+    "title": "wsh-p3-02a-babylon"
+  },
+  {
+    "fingerprint": "eb997d49e3a0417d395dcd3ba353c359a8f03651f3b88d9643b9aa4bfe31f36f",
+    "id": "res-ddbec8c9dfdee5449df6",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-1/godot/project.godot",
+    "title": "project.godot"
+  },
+  {
+    "fingerprint": "59e79ef7a01fbcccdda788f0964ac42a4133aee1fa19e3114fdcdbc9f3f7045c",
+    "id": "res-87a48a2bab37b65f0623",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-1/playcanvas/package.json",
+    "title": "wsh-p3-02b-playcanvas"
+  },
+  {
+    "fingerprint": "2cf76b7598aae7a6aab85dbd4f87dfde848ca88ecc757165e4d4aaef0fc28077",
+    "id": "res-87ff8018b9da08c7633d",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-2/babylon/package.json",
+    "title": "wsh-p3-03b-babylon"
+  },
+  {
+    "fingerprint": "4d63504f19ce4e263174a01e4cdfdd913e2b520a083d3d425cbcb6d73b9f25a5",
+    "id": "res-1263a309ab7a512a1aac",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "experiments/phase-3/gate-2/godot/README.md",
+    "title": "Godot Web shared engineering controls"
+  },
+  {
+    "fingerprint": "97c4c2f83d0195474033a48c2f84d8d5534609f8b81de7d208f1d904b8562af5",
+    "id": "res-d65f67b3982a5979d093",
+    "issues": [
+      "contents not inspected",
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-2/godot/evidence/recovery/rebuild-scene-differences.zip",
+    "title": "rebuild-scene-differences.zip"
+  },
+  {
+    "fingerprint": "8fa0cb706d0f51c25a80e9cf78c4a6b0e329f2fd59828bad8f62a9f556d7a083",
+    "id": "res-d9b1a8eb2c5f79167cee",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-2/godot/project/project.godot",
+    "title": "project.godot"
+  },
+  {
+    "fingerprint": "6847fe6379740ba18af383a27317de8846544575a09f82f94c1600fae0f3c2a6",
+    "id": "res-e7a12c1d09d049a8b7c3",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-2/planet-doll/package.json",
+    "title": "wsh-p3-planet-doll"
+  },
+  {
+    "fingerprint": "980e402bd6f3cc03a678bd309f2f8699b26eb75f38f95ac4bd3ead4cb62f293d",
+    "id": "res-67ab395a4b32b967e123",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "experiments/phase-3/gate-2/planet-doll/jog/README.md",
+    "title": "P3-04B jog scripts"
+  },
+  {
+    "fingerprint": "245ef14d929f4567aa08808e99ae55d16317084b1f07ad2faf70207588f60ef7",
+    "id": "res-06fe60d7ec14c3e22266",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/phase-3/gate-2/playcanvas/package.json",
+    "title": "wsh-p3-03c-playcanvas"
+  },
+  {
+    "fingerprint": "5f622ef7030446d0ff79c11d31ebc23c57496b7bec9bf01402bbcf55893ce6e3",
+    "id": "res-c215fc1b221a712b9141",
+    "issues": [
+      "needs description"
+    ],
+    "path": "experiments/",
+    "title": "experiments"
+  },
+  {
+    "fingerprint": "7ae9119bf7444c719a9601a5a31684cc354d8e16ea88d466db48734b3e8c82c3",
+    "id": "res-e56d7f24ec6446c0635a",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "game/package.json",
+    "title": "where-stars-hatch"
+  },
+  {
+    "fingerprint": "af3861e2c50be7571c907875ac5f76101220309df5de7ca7470252db665a857c",
+    "id": "res-6a2ec5ab64a1172633fa",
+    "issues": [
+      "needs description"
+    ],
+    "path": "game/tools/build-places.mjs",
+    "title": "build-places.mjs"
+  },
+  {
+    "fingerprint": "1934ae70d9eca4331eac95c8aaa8b17511b36b3ab1a8391a553a012bbeb0751e",
+    "id": "res-4c8df5c8d6ce476c0d4a",
+    "issues": [
+      "needs description"
+    ],
+    "path": "game/tools/chart-reference.py",
+    "title": "chart-reference.py"
+  },
+  {
+    "fingerprint": "b68b093e77941d423232b7bb95719de33d1fd8174d89d54f96c187f590037fa1",
+    "id": "res-e2c436642549ea7aaea9",
+    "issues": [
+      "needs description"
+    ],
+    "path": "game/tools/expression-study.js",
+    "title": "expression-study.js"
+  },
+  {
+    "fingerprint": "97f1ad2f47c6be5af4380609c3d5e5f1636e17799d4a3df2bf5cca16ea412b08",
+    "id": "res-09af46c9e8926c5be442",
+    "issues": [
+      "needs description"
+    ],
+    "path": "governance/",
+    "title": "governance"
+  },
+  {
+    "fingerprint": "d9b52471985e4a8b1d5245abc5abb45d00134a7440b13b2594709bb9a73a0f12",
+    "id": "res-300585b98ac718428828",
+    "issues": [
+      "needs description"
+    ],
+    "path": "research/phase-3/02-compatibility/P3-02B-playcanvas.md",
+    "title": "P3-02B \u2014 PlayCanvas code-only compatibility and reproducibility"
+  },
+  {
+    "fingerprint": "bef829411270959dbb46e16c528d87fca3d543f5cfaef4b2f6b65e50bc5e099d",
+    "id": "res-ab091b672cc458dd9026",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "research/phase-3/README.md",
+    "title": "Phase 3 \u2014 Comparative feasibility preparation"
+  },
+  {
+    "fingerprint": "d21243469b9a8d86e3a0533531bc2600098180b9f8fd1963c6b8680aec08410c",
+    "id": "res-d7a58bdbf04c3b7cf165",
+    "issues": [
+      "contents not inspected",
+      "needs description"
+    ],
+    "path": "research/phase-3/02-compatibility/evidence/babylon-P3-02A-ae57e50a6ec5.tar.gz",
+    "title": "babylon-P3-02A-ae57e50a6ec5.tar.gz"
+  },
+  {
+    "fingerprint": "235590333af91048ff22e78ec982413126539343fd293210e4a86e0a0e1b9dfd",
+    "id": "res-e3e29389cd35c5a8bbc6",
+    "issues": [
+      "contents not inspected",
+      "needs description"
+    ],
+    "path": "research/phase-3/02-compatibility/godot-evidence/initial-export-differences.zip",
+    "title": "initial-export-differences.zip"
+  },
+  {
+    "fingerprint": "39a5bf166b4c44663b370cc70d85a1b949fe51d677ae08401c11314fe91754ac",
+    "id": "res-8c9fd8590cc3a68d47b8",
+    "issues": [
+      "unclassified file format"
+    ],
+    "path": "research/phase-3/02-compatibility/r1/README.md",
+    "title": "P3-02A-R1 \u2014 Visual correction and phone preview"
+  },
+  {
+    "fingerprint": "31a0b24e60248c3904b03b635646c1a66102821ed895b652f01ca833b34d04fd",
+    "id": "res-d7190be7c48a7f01ce82",
+    "issues": [
+      "needs description"
+    ],
+    "path": "research/phase-3/03-assets/P3-03C-accepted-closeout.md",
+    "title": "P3-03C \u2014 Accepted closeout"
+  },
+  {
+    "fingerprint": "d399eb7d4a91c263c6a9690f2b9ada59b0a8c9bc3c60ba1c36fce879196f8f9b",
+    "id": "res-b87b33b90dcb1fa8284c",
+    "issues": [
+      "needs description"
+    ],
+    "path": "research/studio-bridge-v1.2-plan.docx",
+    "title": "studio-bridge-v1.2-plan.docx"
+  },
+  {
+    "fingerprint": "f7bbc60b27d0263dd4329964f7b4e63c7133a573b1576b704da91c4cac883a7a",
+    "id": "ref-a5639769148c9c92e9be",
+    "issues": [
+      "external reference not inspected"
+    ],
+    "path": "https://github.com/sonomaserena/astral-bloom",
+    "title": "https://github.com/sonomaserena/astral-bloom"
+  }
+]

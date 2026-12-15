@@ -1,0 +1,97 @@
+{
+  "archive": {
+    "count": 4,
+    "guide": "categories/archive-0eb3e36b.md",
+    "records": "categories/archive-0eb3e36b.json"
+  },
+  "art": {
+    "count": 6,
+    "guide": "categories/art-d3cec991.md",
+    "records": "categories/art-d3cec991.json"
+  },
+  "births": {
+    "count": 4,
+    "guide": "categories/births-52b136ef.md",
+    "records": "categories/births-52b136ef.json"
+  },
+  "browser": {
+    "count": 8,
+    "guide": "categories/browser-d4c3e8a1.md",
+    "records": "categories/browser-d4c3e8a1.json"
+  },
+  "code": {
+    "count": 63,
+    "guide": "categories/code-5694d08a.md",
+    "records": "categories/code-5694d08a.json"
+  },
+  "community": {
+    "count": 4,
+    "guide": "categories/community-f354ee99.md",
+    "records": "categories/community-f354ee99.json"
+  },
+  "companion": {
+    "count": 8,
+    "guide": "categories/companion-c989edf1.md",
+    "records": "categories/companion-c989edf1.json"
+  },
+  "configuration": {
+    "count": 3,
+    "guide": "categories/configuration-b7d64a92.md",
+    "records": "categories/configuration-b7d64a92.json"
+  },
+  "continuity": {
+    "count": 2,
+    "guide": "categories/continuity-0adc3605.md",
+    "records": "categories/continuity-0adc3605.json"
+  },
+  "document": {
+    "count": 130,
+    "guide": "categories/document-43cc23fa.md",
+    "records": "categories/document-43cc23fa.json"
+  },
+  "external": {
+    "count": 1,
+    "guide": "categories/external-3c462384.md",
+    "records": "categories/external-3c462384.json"
+  },
+  "foundation": {
+    "count": 7,
+    "guide": "categories/foundation-2bd8b7b0.md",
+    "records": "categories/foundation-2bd8b7b0.json"
+  },
+  "garden": {
+    "count": 10,
+    "guide": "categories/garden-23eeb69c.md",
+    "records": "categories/garden-23eeb69c.json"
+  },
+  "geometry": {
+    "count": 3,
+    "guide": "categories/geometry-8148b7fe.md",
+    "records": "categories/geometry-8148b7fe.json"
+  },
+  "guide": {
+    "count": 36,
+    "guide": "categories/guide-83ca68be.md",
+    "records": "categories/guide-83ca68be.json"
+  },
+  "package": {
+    "count": 7,
+    "guide": "categories/package-bc4a7118.md",
+    "records": "categories/package-bc4a7118.json"
+  },
+  "production": {
+    "count": 7,
+    "guide": "categories/production-ab8e18ef.md",
+    "records": "categories/production-ab8e18ef.json"
+  },
+  "sound": {
+    "count": 2,
+    "guide": "categories/sound-dd29442d.md",
+    "records": "categories/sound-dd29442d.json"
+  },
+  "support-set": {
+    "count": 3,
+    "guide": "categories/support-set-ce92ac75.md",
+    "records": "categories/support-set-ce92ac75.json"
+  }
+}

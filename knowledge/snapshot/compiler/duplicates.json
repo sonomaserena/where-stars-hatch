@@ -1,0 +1,119 @@
+{
+  "asset-foundry/runtime/cosmos.mjs": [
+    "game/src/core/cosmos.mjs"
+  ],
+  "asset-foundry/runtime/expressions.mjs": [
+    "game/src/core/expressions.mjs"
+  ],
+  "asset-foundry/runtime/seasons.mjs": [
+    "game/src/core/seasons.mjs"
+  ],
+  "experiments/phase-3/gate-1/babylon/.gitignore": [
+    "experiments/phase-3/gate-1/playcanvas/.gitignore",
+    "experiments/phase-3/gate-2/planet-doll/.gitignore"
+  ],
+  "experiments/phase-3/gate-1/godot/fixture.gd.uid": [
+    "experiments/phase-3/gate-2/godot/project/fixture.gd.uid"
+  ],
+  "experiments/phase-3/gate-2/babylon/.gitignore": [
+    "experiments/phase-3/gate-2/playcanvas/.gitignore"
+  ],
+  "experiments/phase-3/gate-2/babylon/evidence/diagnostics/dusk-baseline.png": [
+    "experiments/phase-3/gate-2/babylon/evidence/diagnostics/dusk-restored-normal.png",
+    "experiments/phase-3/gate-2/babylon/evidence/diagnostics/dusk-restored-roughness.png",
+    "experiments/phase-3/gate-2/babylon/evidence/retry/textile-close-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/babylon/evidence/diagnostics/neutral-baseline.png": [
+    "experiments/phase-3/gate-2/babylon/evidence/diagnostics/neutral-restored-normal.png",
+    "experiments/phase-3/gate-2/babylon/evidence/diagnostics/neutral-restored-roughness.png",
+    "experiments/phase-3/gate-2/babylon/evidence/retry/textile-close-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/diagnostics/dusk-baseline.png": [
+    "experiments/phase-3/gate-2/godot/evidence/diagnostics/dusk-restored-normal-off.png",
+    "experiments/phase-3/gate-2/godot/evidence/diagnostics/dusk-restored-roughness-075.png",
+    "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/textile-close-dusk.png",
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/textile-close-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/diagnostics/neutral-baseline.png": [
+    "experiments/phase-3/gate-2/godot/evidence/diagnostics/neutral-restored-normal-off.png",
+    "experiments/phase-3/gate-2/godot/evidence/diagnostics/neutral-restored-roughness-075.png",
+    "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/textile-close-neutral.png",
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/textile-close-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/Walking_A-0.800.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/Walking_A-0.800.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/Walking_A-close-0.800.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/Walking_A-close-0.800.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/environment-close-dusk.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/environment-close-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/environment-close-neutral.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/environment-close-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/environment-gameplay-dusk.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/environment-gameplay-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/environment-gameplay-neutral.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/environment-gameplay-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/knight-close-dusk.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/knight-close-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/knight-close-neutral.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/knight-close-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/knight-gameplay-dusk.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/knight-gameplay-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/knight-gameplay-neutral.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/knight-gameplay-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/textile-gameplay-dusk.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/textile-gameplay-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/godot/evidence/first-pass/browser/textile-gameplay-neutral.png": [
+    "experiments/phase-3/gate-2/godot/evidence/retry/browser/textile-gameplay-neutral.png"
+  ],
+  "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/dusk-baseline.png": [
+    "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/dusk-restored-normal.png",
+    "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/dusk-restored-roughness.png",
+    "experiments/phase-3/gate-2/playcanvas/evidence/first-pass/textile-close-dusk.png"
+  ],
+  "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/neutral-baseline.png": [
+    "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/neutral-restored-normal.png",
+    "experiments/phase-3/gate-2/playcanvas/evidence/diagnostics/neutral-restored-roughness.png",
+    "experiments/phase-3/gate-2/playcanvas/evidence/first-pass/textile-close-neutral.png"
+  ],
+  "research/phase-3/02-compatibility/evidence/A-amber.png": [
+    "research/phase-3/02-compatibility/evidence/B-amber.png"
+  ],
+  "research/phase-3/02-compatibility/evidence/A-blue.png": [
+    "research/phase-3/02-compatibility/evidence/B-blue.png"
+  ],
+  "research/phase-3/02-compatibility/godot-evidence/A-amber.png": [
+    "research/phase-3/02-compatibility/godot-evidence/B-amber.png"
+  ],
+  "research/phase-3/02-compatibility/godot-evidence/A-blue.png": [
+    "research/phase-3/02-compatibility/godot-evidence/B-blue.png"
+  ],
+  "research/phase-3/02-compatibility/godot-evidence/A.sha256": [
+    "research/phase-3/02-compatibility/godot-evidence/B.sha256"
+  ],
+  "research/phase-3/02-compatibility/playcanvas-evidence/A-amber.png": [
+    "research/phase-3/02-compatibility/playcanvas-evidence/B-amber.png"
+  ],
+  "research/phase-3/02-compatibility/playcanvas-evidence/A-blue.png": [
+    "research/phase-3/02-compatibility/playcanvas-evidence/B-blue.png"
+  ],
+  "research/phase-3/02-compatibility/playcanvas-evidence/A.sha256": [
+    "research/phase-3/02-compatibility/playcanvas-evidence/B.sha256"
+  ],
+  "research/phase-3/02-compatibility/r1/A-amber.png": [
+    "research/phase-3/02-compatibility/r1/B-amber.png"
+  ],
+  "research/phase-3/02-compatibility/r1/A-blue.png": [
+    "research/phase-3/02-compatibility/r1/B-blue.png"
+  ]
+}

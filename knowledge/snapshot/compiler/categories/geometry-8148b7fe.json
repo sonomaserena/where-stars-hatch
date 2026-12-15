@@ -1,0 +1,26 @@
+[
+  {
+    "collection": null,
+    "id": "res-1e41ba1a7c36fcaedb25",
+    "path": "game/src/core/math.js",
+    "status": "described",
+    "summary": "Provides vector, quaternion and interpolation operations for the spherical world.",
+    "title": "math.js"
+  },
+  {
+    "collection": null,
+    "id": "res-4f2cbf3df837e0ec6c50",
+    "path": "game/src/core/mesh.js",
+    "status": "described",
+    "summary": "Builds engine-independent indexed geometry with normals and vertex colors.",
+    "title": "mesh.js"
+  },
+  {
+    "collection": null,
+    "id": "res-2f595541152cf61a7630",
+    "path": "game/src/core/props.js",
+    "status": "described",
+    "summary": "Builds movable scene details including fishing gear, the frog and wing buds.",
+    "title": "props.js"
+  }
+]

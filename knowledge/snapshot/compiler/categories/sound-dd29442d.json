@@ -1,0 +1,18 @@
+[
+  {
+    "collection": null,
+    "id": "res-178a39841c572528e0e3",
+    "path": "design/audio-spec.md",
+    "status": "described",
+    "summary": "Defines The Sound of Little Stars and the intended musical and environmental experience.",
+    "title": "The Sound of Little Stars"
+  },
+  {
+    "collection": null,
+    "id": "res-f53a5a0d62291fe2086d",
+    "path": "design/founder-sonic-atlas.md",
+    "status": "described",
+    "summary": "Preserves listening decisions and creative direction for sound production.",
+    "title": "Founder Sonic Atlas"
+  }
+]

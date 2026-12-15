@@ -1,0 +1,58 @@
+[
+  {
+    "collection": null,
+    "id": "res-b335630551682c19a781",
+    "path": "README.md",
+    "status": "described",
+    "summary": "Introduces the two-birth premise, Celestial Folkcraft and the PlayCanvas slice.",
+    "title": "Where Stars Hatch"
+  },
+  {
+    "collection": null,
+    "id": "res-e1218bdf2442d8c87cbb",
+    "path": "design/decisions.md",
+    "status": "described",
+    "summary": "Tracks project decisions including D-046 companion art, D-050 visual direction and D-057 authentic recordings.",
+    "title": "Design decision log"
+  },
+  {
+    "collection": null,
+    "id": "res-7f20f7f514b3ac625588",
+    "path": "design/game-design.md",
+    "status": "described",
+    "summary": "Defines the intended little planet, companion, community, continuity and long-term experience.",
+    "title": "Where Stars Hatch \u00b7 Game design"
+  },
+  {
+    "collection": null,
+    "id": "res-f6ed44783b8bb7b675eb",
+    "path": "design/playable-slice-decisions.md",
+    "status": "described",
+    "summary": "Preserves the playable branch\u2019s separate numbering for mechanics and implementation decisions.",
+    "title": "Playable-slice decision lineage"
+  },
+  {
+    "collection": null,
+    "id": "res-e56d7f24ec6446c0635a",
+    "path": "game/package.json",
+    "status": "review",
+    "summary": "Pins PlayCanvas, astronomy-engine and esbuild and defines the game build and test commands.",
+    "title": "where-stars-hatch"
+  },
+  {
+    "collection": null,
+    "id": "res-90c96faa63ba20946174",
+    "path": "game/HANDOFF.md",
+    "status": "described",
+    "summary": "Records dated playable milestones including the accepted Bunny and Fox Budlings and the hold on remaining families.",
+    "title": "Handoff: the hill and Mrs. Birdsong"
+  },
+  {
+    "collection": null,
+    "id": "res-96f1773ca447466f230d",
+    "path": "game/README.md",
+    "status": "described",
+    "summary": "Introduces the dock evening, return visits and layout, followed by dated build notes.",
+    "title": "The game"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "collection": null,
+    "id": "res-68f449f9f10ee3e389a4",
+    "path": "concept-art/README.md",
+    "status": "described",
+    "summary": "Indexes concept images and their role as visual references.",
+    "title": "Concept sheets"
+  },
+  {
+    "collection": null,
+    "id": "res-e281de3e689b1b2d6dda",
+    "path": "design/asset-register.md",
+    "status": "described",
+    "summary": "Explains identity reservations, sheet assignments and the distinction between registration and approval.",
+    "title": "Master Asset Register"
+  },
+  {
+    "collection": null,
+    "id": "res-86a0f8a1b561f56e001a",
+    "path": "design/celestial-folkcraft.md",
+    "status": "described",
+    "summary": "Maps six artistic signatures to production choices and preserves the open typography question.",
+    "title": "Celestial Folkcraft \u2014 art direction and production integration"
+  },
+  {
+    "collection": null,
+    "id": "res-46804abc50af790d8318",
+    "path": "design/cottage-spec.md",
+    "status": "described",
+    "summary": "Describes the cottage as the garden\u2019s home landmark and a production design subject.",
+    "title": "ARC-001 \u2014 The Hearth Between Two Stars"
+  },
+  {
+    "collection": null,
+    "id": "res-6eb39870e2e99b2e0dcf",
+    "path": "design/title-screen.md",
+    "status": "described",
+    "summary": "Defines Where Wonder Sleeps and records the founder checkpoint for the six title plans.",
+    "title": "Where Wonder Sleeps"
+  },
+  {
+    "collection": null,
+    "id": "res-f95d63effa180778ba0a",
+    "path": "design/visual-spec.md",
+    "status": "described",
+    "summary": "Specifies the visual requirements against which the staged rollout can be read.",
+    "title": "WSH Visual Specification v1 \u2014 canonical scope"
+  }
+]

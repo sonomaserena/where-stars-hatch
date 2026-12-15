@@ -1,0 +1,58 @@
+[
+  {
+    "collection": null,
+    "id": "res-92fded0120f199b2721e",
+    "path": "asset-foundry/README.md",
+    "status": "described",
+    "summary": "Introduces shared 3D production and validation tools.",
+    "title": "Where Stars Hatch Asset Foundry"
+  },
+  {
+    "collection": null,
+    "id": "res-7d1c99e87bb3d41e9dea",
+    "path": "assets/budlings/README.md",
+    "status": "review",
+    "summary": "Documents the older companion models and their production sources.",
+    "title": "Budlings"
+  },
+  {
+    "collection": null,
+    "id": "res-8220a17e7d9827bc981b",
+    "path": "assets/doll/README.md",
+    "status": "review",
+    "summary": "Catalogs the dressed doll and its model variants.",
+    "title": "The doll"
+  },
+  {
+    "collection": null,
+    "id": "res-4aee4053cfc6e8eadd62",
+    "path": "assets/hatchlings/README.md",
+    "status": "described",
+    "summary": "Documents the sculpted young companion families.",
+    "title": "Hatchlings"
+  },
+  {
+    "collection": null,
+    "id": "res-ae0ca480df1f34fef498",
+    "path": "concept-art/studio/README.md",
+    "status": "review",
+    "summary": "Describes the separate internal artwork planning and review application.",
+    "title": "Where Stars Hatch \u2014 Concept Art Studio"
+  },
+  {
+    "collection": null,
+    "id": "res-230ea8fa5a166242c992",
+    "path": "concept-planner/README.md",
+    "status": "described",
+    "summary": "Documents batch planning for concept sheets.",
+    "title": "Batch Concept Planner"
+  },
+  {
+    "collection": null,
+    "id": "res-bfbe2dc858c00b88d30c",
+    "path": "studio-agent/README.md",
+    "status": "described",
+    "summary": "Documents agent tooling for the internal Studio workflow.",
+    "title": "Studio agent"
+  }
+]

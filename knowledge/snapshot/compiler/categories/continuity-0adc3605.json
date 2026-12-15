@@ -1,0 +1,18 @@
+[
+  {
+    "collection": null,
+    "id": "res-eab2b66b46f812cbd773",
+    "path": "game/src/core/save.js",
+    "status": "described",
+    "summary": "Validates versioned gardens, rotates local slots and filters sensitive fields for optional account copies.",
+    "title": "save.js"
+  },
+  {
+    "collection": null,
+    "id": "res-6f06bd272a09275a476b",
+    "path": "game/src/platform/account.js",
+    "status": "described",
+    "summary": "Connects to an available private host document store and bypasses it in the hosted build.",
+    "title": "account.js"
+  }
+]

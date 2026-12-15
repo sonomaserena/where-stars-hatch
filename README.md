@@ -4,6 +4,8 @@ A mobile-first cozy life simulation about two birth moments, a unique companion 
 
 **AI contributors:** ChatGPT, Claude Chat, Claude Code, Codex and other contributors must retrieve the current [AGENTS.md on main](https://github.com/sonomaserena/where-stars-hatch/blob/main/AGENTS.md) at session startup. The [branch register](governance/branches.md) explains outstanding work. The playable source is in [game](game/README.md).
 
+**[Knowledge library](knowledge/README.md)** · Follow the [playable systems](knowledge/snapshot/GUIDE.md), trace [assets](knowledge/snapshot/ASSETS.md), or query the [machine-readable index](knowledge/snapshot/knowledge.json). The library is a dated guide. Check the current sources linked from each topic before acting.
+
 ## The experience
 
 Two birth charts shape the creature that hatches, the little world it calls home, and discoveries that reveal the connection between two people. Players care for their companion, explore their surroundings, meet residents and return to a world that develops a sense of familiarity and belonging.

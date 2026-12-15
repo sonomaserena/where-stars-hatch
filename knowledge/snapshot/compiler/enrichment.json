@@ -1,0 +1,429 @@
+{
+  "res-0bc428e76cc0cf08b3d4": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/traits.js",
+    "fingerprint": "9870fa9c108822ff9d47599464956a9c4f29c37f4cd3ea6e5faa7e06325c0711",
+    "summary": "Translates the two charts into felt colors, Moon markings, Mars tail behavior and Venus ornaments."
+  },
+  "res-0d13d3d319ba2dd23a2f": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/orchard.js",
+    "fingerprint": "f186590867d54dbbc36a390597794a39972ca4dd3ba795582032f35bad6929f9",
+    "summary": "Models seasonal tree shaking, falling objects and giving a stored apple to the companion."
+  },
+  "res-0efc21327ba93aa91ec3": {
+    "by": "Codex",
+    "category": "community",
+    "evidence": "design/starpost.md",
+    "fingerprint": "7da4514264352f5b627f3e1c9226acff503161aecda79f2cdc369359f2c18dfb",
+    "summary": "Defines free correspondence, gifts and social connection requirements."
+  },
+  "res-178a39841c572528e0e3": {
+    "by": "Codex",
+    "category": "sound",
+    "evidence": "design/audio-spec.md",
+    "fingerprint": "11a39a403e24f8c9efa7294aa6ba02445af91c7ca43f0d46f012bd6c103d1a1e",
+    "summary": "Defines The Sound of Little Stars and the intended musical and environmental experience."
+  },
+  "res-19bc2648dcad95c18808": {
+    "by": "Codex",
+    "category": "births",
+    "evidence": "design/book-of-two-stars.md",
+    "fingerprint": "c9ac3645cedb1daddd974206e5afea76b4ddf7c8cea1b1fd1dccca8fd91589e5",
+    "summary": "Specifies an illustrated redesign of birth entry and chart confirmation."
+  },
+  "res-1e41ba1a7c36fcaedb25": {
+    "by": "Codex",
+    "category": "geometry",
+    "evidence": "game/src/core/math.js",
+    "fingerprint": "ce3f1ec12c01a0696c1abbced623ccfcb54d131df4cbaabb878bd205bf705b20",
+    "summary": "Provides vector, quaternion and interpolation operations for the spherical world."
+  },
+  "res-230ea8fa5a166242c992": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "concept-planner/README.md",
+    "fingerprint": "cdd61cc008bc09ab3d27b3c81577c4913b629114b3800fddc4568917ffab4a98",
+    "summary": "Documents batch planning for concept sheets."
+  },
+  "res-2417d6282c273c31143a": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/world.js",
+    "fingerprint": "b0d33fd6cc3c2aae32281e8634db2d9629153035c882033d9aac82ada526c81a",
+    "summary": "Places landmarks and generates the miniature planet and its scenery."
+  },
+  "res-29b7760372506c5d0982": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/cosmos.mjs",
+    "fingerprint": "b18601c05a4418723f9fd17ec23770e80e8eaad964f07eb2bdde428fe7034733",
+    "summary": "Derives a repeatable decorative sky identity from a limited palette and aspect motif."
+  },
+  "res-2f595541152cf61a7630": {
+    "by": "Codex",
+    "category": "geometry",
+    "evidence": "game/src/core/props.js",
+    "fingerprint": "b868626d393b30422421d7bc542145fdafc2255f67a597ad2590f89b2f85b9fb",
+    "summary": "Builds movable scene details including fishing gear, the frog and wing buds."
+  },
+  "res-3370d9a93fbf5fd923cd": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/content.js",
+    "fingerprint": "4f8a681c3879456b502c00298c22c54b9f241d6b495fbc8ff494574d79b0189f",
+    "summary": "Collects resident lines, journal copy and companion writing."
+  },
+  "res-35e571ad302008b42889": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/platform/audio.js",
+    "fingerprint": "95db1a24d561abc8cdec0a263af8ca8818af7d0f5539732292401c8e7efaf04b",
+    "summary": "Synthesizes a Web Audio soundscape with separate music, effects and voice controls."
+  },
+  "res-3cf291522022804ad330": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/egg.js",
+    "fingerprint": "edee24b52d7496bc6da116a642cbc9c233fe03252330d49ae26bcac04d414d04",
+    "summary": "Constructs the CH-13 felt egg geometry for the opening."
+  },
+  "res-3e1b7da7b3b977362e1a": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/foliage.js",
+    "fingerprint": "052adfc40ec488a881dbdee9fe305f4a56eb97110c30f55f2ad0fa90f9b02783",
+    "summary": "Fades trees that obstruct the camera, player or companion."
+  },
+  "res-46804abc50af790d8318": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "design/cottage-spec.md",
+    "fingerprint": "e1ca424067e19da136d8be08e0d452f078ea277a70c1ae87936bfcd037a9f306",
+    "summary": "Describes the cottage as the garden\u2019s home landmark and a production design subject."
+  },
+  "res-4aee4053cfc6e8eadd62": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "assets/hatchlings/README.md",
+    "fingerprint": "db5c131d4c20c31b6acc4c0374c6ec27a67d236512c5b72e3a9d55dab304dfe6",
+    "summary": "Documents the sculpted young companion families."
+  },
+  "res-4f2cbf3df837e0ec6c50": {
+    "by": "Codex",
+    "category": "geometry",
+    "evidence": "game/src/core/mesh.js",
+    "fingerprint": "4d2122e4cc8e77044065f1afe510f155714f9c4e07c00d2df4fc23ad9677804e",
+    "summary": "Builds engine-independent indexed geometry with normals and vertex colors."
+  },
+  "res-52defd642353167c1c2d": {
+    "by": "Codex",
+    "category": "births",
+    "evidence": "game/src/core/chart.js",
+    "fingerprint": "e0bf839506399f6aca7acf23228e309ae63f1accb9e250748fa42339f5c2002b",
+    "summary": "Calculates the two natal charts and their inter-chart aspects."
+  },
+  "res-66e09a267d2a8837410c": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/hill.js",
+    "fingerprint": "d6de7cb9402dab1f19fa50439f375d6493c5622f5c7661bfd9656db44346ee64",
+    "summary": "Governs Mrs. Birdsong\u2019s routine, conversation and telescope encounters."
+  },
+  "res-68f449f9f10ee3e389a4": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "concept-art/README.md",
+    "fingerprint": "e60d94b8f5a61bf8cfb88845c8562a5ceb7c2207311037e5c15934c026b804b6",
+    "summary": "Indexes concept images and their role as visual references."
+  },
+  "res-6eb39870e2e99b2e0dcf": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "design/title-screen.md",
+    "fingerprint": "3d7ee21dc86b077db4e367a65f73612e61b432c3c51a93d92e4a413fa1da90ad",
+    "summary": "Defines Where Wonder Sleeps and records the founder checkpoint for the six title plans."
+  },
+  "res-6f06bd272a09275a476b": {
+    "by": "Codex",
+    "category": "continuity",
+    "evidence": "game/src/platform/account.js",
+    "fingerprint": "465d44b5f388c8ce457d13febda41e27e498ba0d215950d15e5163f2558d87d0",
+    "summary": "Connects to an available private host document store and bypasses it in the hosted build."
+  },
+  "res-7d1c99e87bb3d41e9dea": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "assets/budlings/README.md",
+    "fingerprint": "10da3d3341b0b5a2b74f3712e86588ec6e646598e064945d8c2ea08079208e87",
+    "summary": "Documents the older companion models and their production sources."
+  },
+  "res-7f20f7f514b3ac625588": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "design/game-design.md",
+    "fingerprint": "b283a66729ce693288145f00ecbaad80a45b2402036117a2295992668a34590a",
+    "summary": "Defines the intended little planet, companion, community, continuity and long-term experience."
+  },
+  "res-7f97f94f30d2e4eb3f0a": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/seasons.mjs",
+    "fingerprint": "12d5cd2c36d1b44729f159193058243a2bfac14c298269f8e54d6b9c50630d8a",
+    "summary": "Defines seasonal palettes and visit-stable garden layers."
+  },
+  "res-8220a17e7d9827bc981b": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "assets/doll/README.md",
+    "fingerprint": "6eab92a4668092fa022bfab8e2c7710a304359f0e28b86ea321af9c1c5ca647f",
+    "summary": "Catalogs the dressed doll and its model variants."
+  },
+  "res-86a0f8a1b561f56e001a": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "design/celestial-folkcraft.md",
+    "fingerprint": "c71bc629004179b37b47ef7b0d5d43e8c2d0c5bdb4d126e19468f3b5d75b3b49",
+    "summary": "Maps six artistic signatures to production choices and preserves the open typography question."
+  },
+  "res-87bbfb475b8433e644ac": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/game.js",
+    "fingerprint": "bd91e4d126b091711fee4ffcfe674cf8425200ae367b52a2e3dd69b92d568497",
+    "summary": "Coordinates the evening, emitting frame state and events for dialogue, discovery, sound and saves."
+  },
+  "res-8d60c3e431a55f1fdd60": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/silhouettes.js",
+    "fingerprint": "eacdf54eb3e9769a7bfd01f8aeb49e1fe7fe5806197331b8f8c918d9030e8c02",
+    "summary": "Draws family-specific SVG outlines for Look Closer across Hatchling, Budling and Bloom."
+  },
+  "res-90c96faa63ba20946174": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "game/HANDOFF.md",
+    "fingerprint": "bba983897c1cd782834158b6b5c9a670bae86001b3862302bd3aea8752cdf8b2",
+    "summary": "Records dated playable milestones including the accepted Bunny and Fox Budlings and the hold on remaining families."
+  },
+  "res-92fded0120f199b2721e": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "asset-foundry/README.md",
+    "fingerprint": "bb638c9773116fbd038791314a63db61257735c8afa9be91d5c7f9642c38526c",
+    "summary": "Introduces shared 3D production and validation tools."
+  },
+  "res-945ec4efcfaaa69f4f22": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/movement.js",
+    "fingerprint": "9afa4475c7685630024cebd4f50f44365ce6687dcec6d31e5d69b67924bbb87f",
+    "summary": "Handles movement on the sphere, follow camera and picking rays."
+  },
+  "res-96f1773ca447466f230d": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "game/README.md",
+    "fingerprint": "d2ab2808b85b06e0b623c05f919ec7ff64f5665ec9bfca0f17e0de2f1c523848",
+    "summary": "Introduces the dock evening, return visits and layout, followed by dated build notes."
+  },
+  "res-9ac93d829116d881512c": {
+    "by": "Codex",
+    "category": "births",
+    "evidence": "game/src/core/places.js",
+    "fingerprint": "d2fac4c2fe8e4fdfedcbb6d31da3cf94de5931d564d68bc36187d48c045f90f1",
+    "summary": "Reads and searches the compact birthplace database."
+  },
+  "res-a24dedfbdbf20194a70e": {
+    "by": "Codex",
+    "category": "community",
+    "evidence": "design/midnight-railway.md",
+    "fingerprint": "f795290a5d275bf86f3a03ac823acbe2b505690521c38ab90e1719cfd94c04b4",
+    "summary": "Specifies a rare train encounter that can be watched voluntarily."
+  },
+  "res-a7fb85b6100ee476c13d": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/app/births.js",
+    "fingerprint": "8410028ebc0e1bc38500a704df1fd66b4c5b8dd9f85235ddec98f5da0acb042a",
+    "summary": "Collects the two birth records and chart choices."
+  },
+  "res-ae0ca480df1f34fef498": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "concept-art/studio/README.md",
+    "fingerprint": "bb0b39cbcd01b0124427ea54c2221ea63c604f135be087f6fc058bd627cd6589",
+    "summary": "Describes the separate internal artwork planning and review application."
+  },
+  "res-b335630551682c19a781": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "README.md",
+    "fingerprint": "afd15c8427297f020203f27cc0ed292f1dca0c34a96be112458f6740650caa5e",
+    "summary": "Introduces the two-birth premise, Celestial Folkcraft and the PlayCanvas slice."
+  },
+  "res-bc374e44384beb0b2b82": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/platform/doll.js",
+    "fingerprint": "38bb13b7fef59df59731b34cf45f2a2777c85154e82e8a4807173576a15778aa",
+    "summary": "Verifies and unpacks the doll for display and animation."
+  },
+  "res-bcea3a4016ec08a4e226": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/app/main.js",
+    "fingerprint": "b22b452d17616ee9025d43dcb5cbe6526aa9e9d4f078da8180455950d3f6dbff",
+    "summary": "Connects input, scenes, cards, audio, persistence and rendering to the game loop."
+  },
+  "res-bed2643def08b1f1efe1": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/quirks.js",
+    "fingerprint": "e0ecd99b6f575edde47a42328594410f813dcba0c74f1427db7c59a6fd62aee0",
+    "summary": "Turns squares and oppositions into discoverable habits, with labeled substitutes when contacts run short."
+  },
+  "res-bfbe2dc858c00b88d30c": {
+    "by": "Codex",
+    "category": "production",
+    "evidence": "studio-agent/README.md",
+    "fingerprint": "12d84821624a6b80bb8b39060620e93eb4366709307339f488d43d9db3c79047",
+    "summary": "Documents agent tooling for the internal Studio workflow."
+  },
+  "res-c055f1a6711b680e42c6": {
+    "by": "Codex",
+    "category": "community",
+    "evidence": "design/living-rhythm.md",
+    "fingerprint": "01febed06bf0e669b256fa808c0d0427841eb1320745447506c41bfb572c1c9d",
+    "summary": "Connects botanical ecology, wildlife encounters and resident availability."
+  },
+  "res-c5d5e7899c2d978971ee": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/hatching.js",
+    "fingerprint": "69785bc07ba016023356dc2f7cf6e69125e8c351df383f99ff720e5e3a6b8702",
+    "summary": "Chooses the family from combined elements and stages the falling stars, three warmings and first meeting."
+  },
+  "res-c6b74ea19db87440f586": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/growth.js",
+    "fingerprint": "42ac1a1f72e676e3803f2389ff1e0a629b950821d9192711a6da5b775f39219d",
+    "summary": "Connects completed Bond Book pages to sleep, tucking in, the Budling transition and doorframe marks."
+  },
+  "res-cccdfcd467af77158862": {
+    "by": "Codex",
+    "category": "community",
+    "evidence": "design/narrative/Volume-I-Founding-Residents.md",
+    "fingerprint": "882d0cedba57ba89ea854713df83d7a06eb569de02be4a6cd0e67b1b3a317ee6",
+    "summary": "Defines the Angler, Mrs. Birdsong and Button, including the voice behind dock and hill interactions."
+  },
+  "res-e0fc05a33d7ad733934b": {
+    "by": "Codex",
+    "category": "births",
+    "evidence": "game/src/core/birth.js",
+    "fingerprint": "6acb93da2cb986275a2534d2a3880e2c72b579476c8e7d08040ab50b3da53abe",
+    "summary": "Validates birth input and resolves local times to instants."
+  },
+  "res-e1218bdf2442d8c87cbb": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "design/decisions.md",
+    "fingerprint": "b5869762d5a1980140546e8972d440f60ee47689d4727560b71b5e5b2347d136",
+    "summary": "Tracks project decisions including D-046 companion art, D-050 visual direction and D-057 authentic recordings."
+  },
+  "res-e281de3e689b1b2d6dda": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "design/asset-register.md",
+    "fingerprint": "da2a1eb9f90180c01bdc27ad8f0b38e36ab714ce4200dedad1e94f25ddad97af",
+    "summary": "Explains identity reservations, sheet assignments and the distinction between registration and approval."
+  },
+  "res-e56d7f24ec6446c0635a": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "game/package.json",
+    "fingerprint": "7ae9119bf7444c719a9601a5a31684cc354d8e16ea88d466db48734b3e8c82c3",
+    "summary": "Pins PlayCanvas, astronomy-engine and esbuild and defines the game build and test commands."
+  },
+  "res-e8d03dcf244a4027a1b4": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/expressions.mjs",
+    "fingerprint": "bafe43cdbe3cdca015934b289b2449f264e5e23fe7314a7f2708ed209a4352ce",
+    "summary": "Defines neutral-relative expression targets for conversion by individual rigs."
+  },
+  "res-e8fc26dfa2fd9b1e63dd": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/render/playcanvas.js",
+    "fingerprint": "5a0e94a142fc66c7bf0dd3c3b2ef140e793312da81c2c26246515a5060d9048f",
+    "summary": "Converts scene geometry and frame state into PlayCanvas rendering."
+  },
+  "res-eab2b66b46f812cbd773": {
+    "by": "Codex",
+    "category": "continuity",
+    "evidence": "game/src/core/save.js",
+    "fingerprint": "fce95b918e73dca7adf6cba6d4f6fd00c60d0d85e861e7906220ced39059a80e",
+    "summary": "Validates versioned gardens, rotates local slots and filters sensitive fields for optional account copies."
+  },
+  "res-f531d98b8f3fa5fd43b4": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/app/garden-sky.js",
+    "fingerprint": "8794f4ee3cff7380618ba430c104a0b50870911b644d350257b69c19c6de48dd",
+    "summary": "Updates the sky overlay for identity, viewport, camera and event changes."
+  },
+  "res-f53a5a0d62291fe2086d": {
+    "by": "Codex",
+    "category": "sound",
+    "evidence": "design/founder-sonic-atlas.md",
+    "fingerprint": "1abba2e803b6ed3b8e4d9f8ac98116d067355f2c3cb00e2d3d49d6c2c7ca730b",
+    "summary": "Preserves listening decisions and creative direction for sound production."
+  },
+  "res-f6ed44783b8bb7b675eb": {
+    "by": "Codex",
+    "category": "foundation",
+    "evidence": "design/playable-slice-decisions.md",
+    "fingerprint": "621e0d1990e4072c77ee567bc0bfb0cfc2e922821e19354b1e4c66f2c40077e5",
+    "summary": "Preserves the playable branch\u2019s separate numbering for mechanics and implementation decisions."
+  },
+  "res-f8eab32221f0b5b917d0": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/platform/places.js",
+    "fingerprint": "e97ccde7bfed03e786a7794e8b17273c0f6175497fa945eb1a539f2dc4f76547",
+    "summary": "Loads the packed place list on first demand by the birth form."
+  },
+  "res-f9278a464998800fc11c": {
+    "by": "Codex",
+    "category": "browser",
+    "evidence": "game/src/app/chartview.js",
+    "fingerprint": "fe93e727afe2e57711ae532329f160461aa931cdaa8ca9c739a940f92874bba8",
+    "summary": "Presents Our chart as an interactive wheel and list."
+  },
+  "res-f95d63effa180778ba0a": {
+    "by": "Codex",
+    "category": "art",
+    "evidence": "design/visual-spec.md",
+    "fingerprint": "609d6d01769720e39baa8b6ae04d0d28b6d2dda029bd7a9dadb771e4d22a92a1",
+    "summary": "Specifies the visual requirements against which the staged rollout can be read."
+  },
+  "res-fe493c1f0ab141e1b03c": {
+    "by": "Codex",
+    "category": "garden",
+    "evidence": "game/src/core/sky.js",
+    "fingerprint": "cab985857a792fc2cf1cc21901a0116123463474b51c380944d2f3724cf17b2d",
+    "summary": "Sets evening lighting and frog timing, and estimates the Moon and telescope target by date."
+  },
+  "res-ff1371aa8e4acb3b4cfa": {
+    "by": "Codex",
+    "category": "companion",
+    "evidence": "game/src/core/creatures.js",
+    "fingerprint": "6ca6c02723972ac0db73b9c8e5bd79f57a76618054b57920568eb91eb56eed88",
+    "summary": "Selects the sculpted model by family and stage, prepares the mesh and poses the companion."
+  }
+}

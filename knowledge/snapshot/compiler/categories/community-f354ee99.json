@@ -1,0 +1,34 @@
+[
+  {
+    "collection": null,
+    "id": "res-c055f1a6711b680e42c6",
+    "path": "design/living-rhythm.md",
+    "status": "described",
+    "summary": "Connects botanical ecology, wildlife encounters and resident availability.",
+    "title": "The Living Rhythm"
+  },
+  {
+    "collection": null,
+    "id": "res-a24dedfbdbf20194a70e",
+    "path": "design/midnight-railway.md",
+    "status": "described",
+    "summary": "Specifies a rare train encounter that can be watched voluntarily.",
+    "title": "The Midnight Railway"
+  },
+  {
+    "collection": null,
+    "id": "res-cccdfcd467af77158862",
+    "path": "design/narrative/Volume-I-Founding-Residents.md",
+    "status": "described",
+    "summary": "Defines the Angler, Mrs. Birdsong and Button, including the voice behind dock and hill interactions.",
+    "title": "Where Stars Hatch \u2014 Resident Character Bible \u00b7 Volume I \u2014 The Founding Residents"
+  },
+  {
+    "collection": null,
+    "id": "res-0efc21327ba93aa91ec3",
+    "path": "design/starpost.md",
+    "status": "described",
+    "summary": "Defines free correspondence, gifts and social connection requirements.",
+    "title": "Starpost"
+  }
+]

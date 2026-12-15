@@ -1,0 +1,290 @@
+[
+  {
+    "collection": null,
+    "id": "res-20e3b37c834954e4de4f",
+    "path": "asset-foundry/integration/README.md",
+    "status": "review",
+    "summary": "The candidate extends the existing PlayCanvas game at `da08c9afaba7fa8bfd4e3a187e87e9415ea8ab93` (claude/fox-budling-concept-redesign-ak2d1i). Baseline hosted-format build `game-f468c66e54`; candidate `game-09f6462faf`. The tested candidate is integrated under game/ on main. The patch is retained for exact\u2026",
+    "title": "D-022 playable garden handoff"
+  },
+  {
+    "collection": null,
+    "id": "res-a4bf1215ccdae0896805",
+    "path": "audio-research/founder-sonic-atlas/round-4a-morning-coo/README.md",
+    "status": "extracted",
+    "summary": "Founder preferred D3 for AUD-005; retain D2 alternate. AUD-004 remains under review. Full 4.1-second Wikimedia original could not be fetched in the working container. Acquired an exact 1.5-second WAV derivative from [Birdwatch](https://github.com/kgkgzrtk/birdwatch/blob/main/assets/birds/samples/mourningdove.wav),\u2026",
+    "title": "Round 4A \u2014 authentic mourning dove excerpt (checkpoint 03)"
+  },
+  {
+    "collection": null,
+    "id": "res-4e453d9ac754f17cb89a",
+    "path": "audio-research/founder-sonic-atlas/round-4b-woodland-breath/README.md",
+    "status": "extracted",
+    "summary": "Status: founder listening pending. December 14, 2026 Pacific. Founder authorization: proceed after A2 and D3 creative selections in Round 4A. Follow [Integrated Development & Living Woodland Pilot Plan\u2026",
+    "title": "Round 4B \u2014 The Woodland Breath: study 01"
+  },
+  {
+    "collection": null,
+    "id": "res-4906eb8a19518637d967",
+    "path": "audio-research/founder-sonic-atlas/round-4c-little-lives/README.md",
+    "status": "extracted",
+    "summary": "Status: founder listening pending. Governing plan: [Integrated Development & Living Woodland Pilot Plan v0.2](../../../design/audio/sound-conservatory/Sound_Conservatory_Integrated_Development_Living_Woodland_Pilot_v0.2.md). Founder authorized continuation after P3 source selection. Preserve A2/D3, W1/W2, P3 and\u2026",
+    "title": "Round 4C \u2014 The Little Lives: study 01"
+  },
+  {
+    "collection": null,
+    "id": "res-d1a3b20c9a415042eafe",
+    "path": "audio-research/founder-sonic-atlas/round-4d-evening-chorus/README.md",
+    "status": "extracted",
+    "summary": "Status: founder listening pending. Founder authorized continuation after B2 selection and D-055 (no insect wingbeats/flutter). Preserve A2/D3, W1/W2, P3, B2 and all outstanding acquisition, custody, contextual mixing and production gates. Round 4D covers AUD-008 frogs (WLD-005), AUD-009 crickets and AUD-010 owl\u2026",
+    "title": "Round 4D \u2014 The Evening Chorus: source audition 01"
+  },
+  {
+    "collection": null,
+    "id": "res-7571d61dff45cb968de9",
+    "path": "audio-research/founder-sonic-atlas/round-4e-living-woodland/README.md",
+    "status": "extracted",
+    "summary": "Status: partial contextual audition, founder review pending. EXP-0008. Governing plan: [Integrated Development & Living Woodland Pilot Plan v0.2](../../../design/audio/sound-conservatory/Sound_Conservatory_Integrated_Development_Living_Woodland_Pilot_v0.2.md), amended by D-055. Founder authorized continuation after\u2026",
+    "title": "Round 4E \u2014 The Living Woodland: combined study 01"
+  },
+  {
+    "collection": null,
+    "id": "res-db0e76c18602c6d2134a",
+    "path": "audio-research/founder-sonic-atlas/round-5-sounds-of-home/README.md",
+    "status": "extracted",
+    "summary": "Status: founder listening pending. Founder authorized continuation following acceptance of both Round 4E morning/daytime mixes. Preserve all Round 4 decisions and pending recording acquisition, dusk/night mix, binary custody, device and production gates. D-055 remains binding. Round 5A is a working subdivision for\u2026",
+    "title": "Round 5A \u2014 The Sounds of Home: study 01"
+  },
+  {
+    "collection": null,
+    "id": "res-a1fcee300add033ab0b9",
+    "path": "concept-art/engine/README.md",
+    "status": "extracted",
+    "summary": "Retrieve this contract, the [coverage and panel templates](coverage.json), the [inventory](../README.md), the current [visual spec](../../design/visual-spec.md) and establish the exact approved identity reference before each new sheet, using the founder's directly supplied images first. The category index tracks\u2026",
+    "title": "Celestial Folkcraft Concept Engine"
+  },
+  {
+    "collection": null,
+    "id": "res-77207143fd1f4d497b15",
+    "path": "concept-art/studio/pilots/m3-t01/README.md",
+    "status": "extracted",
+    "summary": "Run December 10, 2026 by Claude Code with `node concept-art/studio/tools/run-pilot.mjs`, which drives the real Studio page in headless Chromium. It shows the whole M3 path working on existing reference art. It is not a new concept sheet, it is not artistic acceptance, and it does not reopen T01.",
+    "title": "M3 pilot: T01 from plan to Foundry handoff"
+  },
+  {
+    "collection": null,
+    "id": "res-49a7c6de51d78564b5da",
+    "path": "concept-art/studio/pilots/m4d/ARC-001-blueprint/README.md",
+    "status": "extracted",
+    "summary": "Generated by the Where Stars Hatch Concept Art Studio on 2026-12-10. Start here, then read `asset-spec.json`.",
+    "title": "ARC-001 \u00b7 production reference package"
+  },
+  {
+    "collection": null,
+    "id": "res-98ab884879db4ac25f00",
+    "path": "concept-art/studio/pilots/m4d/CH-01-identity-turnaround/README.md",
+    "status": "extracted",
+    "summary": "Generated by the Where Stars Hatch Concept Art Studio on 2026-12-10. Start here, then read `asset-spec.json`.",
+    "title": "CH-01 \u00b7 production reference package"
+  },
+  {
+    "collection": null,
+    "id": "res-993fe94d5ea5d7b4c243",
+    "path": "concept-art/studio/pilots/m4d/COL-002-overview/README.md",
+    "status": "extracted",
+    "summary": "Generated by the Where Stars Hatch Concept Art Studio on 2026-12-10. Start here, then read `asset-spec.json`.",
+    "title": "COL-002 \u00b7 production reference package"
+  },
+  {
+    "collection": null,
+    "id": "res-fd78e77a7f29d600c247",
+    "path": "concept-art/studio/pilots/m4d/PRP-023-mailbox-function/README.md",
+    "status": "extracted",
+    "summary": "Generated by the Where Stars Hatch Concept Art Studio on 2026-12-10. Start here, then read `asset-spec.json`.",
+    "title": "PRP-023 \u00b7 production reference package"
+  },
+  {
+    "collection": null,
+    "id": "res-0644a60881bbf8021b64",
+    "path": "concept-art/studio/pilots/m4d/README.md",
+    "status": "extracted",
+    "summary": "December 10, 2026. Studio revision: the commit that adds this file on main. Register v6 (SHA-256 `e9076d01\u2026`, approved 2026-12-10). Machine-readable results: [baseline.json](baseline.json). Re-run with `node concept-art/studio/tools/run-m4d-pilots.mjs`.",
+    "title": "M4d workflow pilots: baseline"
+  },
+  {
+    "collection": null,
+    "id": "res-4f1a22a20e095b9e0c65",
+    "path": "concept-art/studio/pilots/m4d/UI-001-birth-entry/README.md",
+    "status": "extracted",
+    "summary": "Generated by the Where Stars Hatch Concept Art Studio on 2026-12-10. Start here, then read `asset-spec.json`.",
+    "title": "UI-001 \u00b7 production reference package"
+  },
+  {
+    "collection": null,
+    "id": "res-7a08ff7823f72212ed39",
+    "path": "design/README.md",
+    "status": "extracted",
+    "summary": "The current creative and product design for Where Stars Hatch.",
+    "title": "Design"
+  },
+  {
+    "collection": null,
+    "id": "res-3ef890c753d9c70a3399",
+    "path": "design/experience-design/README.md",
+    "status": "extracted",
+    "summary": "The Studio's Experience Design workspace covers branding, layered 2D illustration, modular components, responsive interface and motion studies. It is a shelf of five reusable sheet families inside the existing Studio. They share its library, projects, references, D-044 panel guides, prompt compiler, reviews and\u2026",
+    "title": "Experience Design in the Concept Art Studio"
+  },
+  {
+    "collection": null,
+    "id": "res-186af41f02383a952f70",
+    "path": "design/narrative/README.md",
+    "status": "extracted",
+    "summary": "These three volumes are the canonical writing for the residents of Where Stars Hatch: who they are, how they talk, what makes them funny, how their days go, who they care about, the mysteries they keep, the community's traditions and the scripted encounters between them. The founder approved all three in full, and\u2026",
+    "title": "Resident Character Bible"
+  },
+  {
+    "collection": null,
+    "id": "res-121c99ec73ea6942c0de",
+    "path": "experiments/phase-3/gate-1/babylon/README.md",
+    "status": "extracted",
+    "summary": "Babylon is under evaluation, not selected. Original synthetic geometry and behavior are frozen in scene.json; future candidates should reproduce its formulas, tessellation, dimensions, colors, camera and light. Egg axes describe its base ellipsoid; the explicit radial formula adds an egg taper. No external art,\u2026",
+    "title": "Disposable Gate 1 fixture"
+  },
+  {
+    "collection": null,
+    "id": "res-e00bf24bf2e8faf7d3c8",
+    "path": "experiments/phase-3/gate-1/godot/README.md",
+    "status": "extracted",
+    "summary": "Godot 4.7.2 stable, GDScript, Compatibility and the standard single-threaded Web release template. Restore this project and the sibling Babylon scene specification from the same commit.",
+    "title": "Godot Web Gate 1 fixture"
+  },
+  {
+    "collection": null,
+    "id": "res-3f2d7047db8a25247aa7",
+    "path": "experiments/phase-3/gate-1/playcanvas/README.md",
+    "status": "extracted",
+    "summary": "The code-only WebGL2 experiment reads the frozen fixture from the sibling Babylon directory. Restore both directories from the source commit. Use Node 24.22.3 and npm 11.19.1.",
+    "title": "PlayCanvas Gate 1 fixture"
+  },
+  {
+    "collection": null,
+    "id": "res-410afaa786d19ffdc0ff",
+    "path": "experiments/phase-3/gate-2/babylon/README.md",
+    "status": "extracted",
+    "summary": "This isolated code-only WebGL2 fixture uses the accepted Gate 2 assets unaltered. See the [experiment report](../../../../research/phase-3/03-assets/P3-03B-babylon.md) and [approved manifest](../../../../research/phase-3/03-assets/fixture-manifest.json).",
+    "title": "P3-03B \u00b7 Babylon.js engineering controls"
+  },
+  {
+    "collection": null,
+    "id": "res-1263a309ab7a512a1aac",
+    "path": "experiments/phase-3/gate-2/godot/README.md",
+    "status": "review",
+    "summary": "Godot 4.7.2 stable, GDScript, single-threaded Web Compatibility and WebGL2. The [results report](../../../../research/phase-3/03-assets/P3-03D-godot.md) links the immutable distributions and documents the first pass, animation import retry and founder session.",
+    "title": "Godot Web shared engineering controls"
+  },
+  {
+    "collection": null,
+    "id": "res-f90f5c455d244fc1d58f",
+    "path": "experiments/phase-3/gate-2/planet-doll/README.md",
+    "status": "extracted",
+    "summary": "A private, matched comparison prototype for Gate 2. The same doll walks on the same small, fully traversable round planet, built once in Babylon.js and once in PlayCanvas, so the founder can compare the two engines on an iPhone. It is an isolated feasibility prototype, not production code, and it selects no engine.",
+    "title": "Planet doll test (Babylon.js and PlayCanvas)"
+  },
+  {
+    "collection": null,
+    "id": "res-67ab395a4b32b967e123",
+    "path": "experiments/phase-3/gate-2/planet-doll/jog/README.md",
+    "status": "review",
+    "summary": "Run with Blender 4.3.2 (`blender -b <file> --python <script> --python-exit-code 1 -- <args>`) or standalone `python3 -I`, as each header says. The [P3-04B record](../../../../../research/phase-3/04-engine-comparison/P3-04B-jog.md) has the results and hashes.",
+    "title": "P3-04B jog scripts"
+  },
+  {
+    "collection": null,
+    "id": "res-078471b04609a46b31ef",
+    "path": "experiments/phase-3/gate-2/planet-doll/slim/README.md",
+    "status": "extracted",
+    "summary": "Scripts for the slimmer-doll candidates. Results, hashes and limits are in the [P3-04D record](../../../../../research/phase-3/04-engine-comparison/P3-04D-slimmer-doll.md).",
+    "title": "Issue #7: slimming the doll"
+  },
+  {
+    "collection": null,
+    "id": "res-95a41b5c91225dd8b35e",
+    "path": "experiments/phase-3/gate-2/playcanvas/README.md",
+    "status": "extracted",
+    "summary": "This code-only WebGL2 fixture imports the [frozen Gate 2 pack](../../../../research/phase-3/03-assets/fixture-manifest.json) through PlayCanvas Engine 2.24.2's container handler. See the [results and founder run card](../../../../research/phase-3/03-assets/P3-03C-playcanvas.md).",
+    "title": "P3-03C \u00b7 PlayCanvas engineering controls"
+  },
+  {
+    "collection": null,
+    "id": "res-7457dc94d4573a7b15c6",
+    "path": "research/README.md",
+    "status": "extracted",
+    "summary": "Identify professional, contemporary methods for delivering an engaging mobile-first 3D cozy life simulation with a handcrafted tactile art direction, reliable persistent player worlds and a practical small-team development workflow. Determine the strongest candidates for feasibility experiments before committing to\u2026",
+    "title": "Production research agenda"
+  },
+  {
+    "collection": null,
+    "id": "res-108beb639d569fa14d62",
+    "path": "research/batch-concept-planner/README.md",
+    "status": "extracted",
+    "summary": "Founder assignment, December 11, 2026: the Batch Concept Planner Implementation Blueprint v1.0.0, with the Planning.pdf it is based on. No artwork generation, spending or deployment is authorized. Decision: [D-049](../../design/decisions.md). Tool and usage: [concept-planner/README.md](../../concept-planner/README.md).",
+    "title": "Batch Concept Planner: implementation record"
+  },
+  {
+    "collection": null,
+    "id": "res-e3d4cceb18f228d259bb",
+    "path": "research/master-prompt-coverage/phase-1/README.md",
+    "status": "extracted",
+    "summary": "The register at `8add702` contains **250 identities, 47 collections and 223 distinct sheet assignments**. Requirement splits are 214 required, eight conditional and one optional. Methods are 149 focused, 58 group and 16 system studies. Count a shared assignment once regardless of subject count or page count.",
+    "title": "Master coverage audit \u00b7 Phase 1"
+  },
+  {
+    "collection": null,
+    "id": "res-0bd5d57a50d63ae76430",
+    "path": "research/master-prompt-coverage/phase-2/README.md",
+    "status": "extracted",
+    "summary": "Prompt readiness: 1 / 205 = 0.49%. Across all 223 rows, 11 saved plans, 10 approved, two valid guides; 212 assignments without plans (including preserved and conditional/optional rows). No new prompt readiness is claimed.",
+    "title": "Phase 2 \u00b7 Administrative reconciliation"
+  },
+  {
+    "collection": null,
+    "id": "res-b33dc3c148d2cf6b21ed",
+    "path": "research/phase-3/01-technical-readiness/README.md",
+    "status": "extracted",
+    "summary": "30 November 2026 \u00b7 Planning complete. Gate 1 execution requires independent review and explicit owner approval.",
+    "title": "P3-01 \u00b7 Technical readiness for owner review"
+  },
+  {
+    "collection": null,
+    "id": "res-39ce4a127f932661a86d",
+    "path": "research/phase-3/01-technical-readiness/claude-code-blender/README.md",
+    "status": "extracted",
+    "summary": "1 December 2026 \u00b7 Environment preparation only, authorized by the owner as separate from P3-03F. No P3-03F research, character construction or engine work was performed. Measurements below come from the Claude Code cloud container attached to the personal \"Where Stars Hatch\" environment.",
+    "title": "Claude Code Blender environment \u00b7 readiness record"
+  },
+  {
+    "collection": null,
+    "id": "res-ab091b672cc458dd9026",
+    "path": "research/phase-3/README.md",
+    "status": "review",
+    "summary": "The [technical readiness package](01-technical-readiness/README.md) is accepted with the [owner-approved independent review qualifications](01-technical-readiness/accepted-closeout.md). The original five deliverables are preserved unchanged. The closeout supersedes conflicting proposals in those documents.",
+    "title": "Phase 3 \u2014 Comparative feasibility preparation"
+  },
+  {
+    "collection": null,
+    "id": "res-8c9fd8590cc3a68d47b8",
+    "path": "research/phase-3/02-compatibility/r1/README.md",
+    "status": "review",
+    "summary": "Build P3-02A-4f18f06b9aeb comes from source commit f1812e68efbd160d5f83138106463d71d55ece92. The previous report and failed screenshots remain in their original paths.",
+    "title": "P3-02A-R1 \u2014 Visual correction and phone preview"
+  },
+  {
+    "collection": null,
+    "id": "res-b5abba19db7f5fbafb3a",
+    "path": "research/phase-3/03-assets/README.md",
+    "status": "extracted",
+    "summary": "For current character research, see the [P3-03G consolidated closeout](P3-03G-consolidated-assessment.md) and [Phase 3 index](../README.md). The fixture inventory below records the original shared engineering pack.",
+    "title": "P3-03A \u00b7 Shared representative asset preparation"
+  }
+]

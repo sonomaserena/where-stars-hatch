@@ -1,0 +1,82 @@
+[
+  {
+    "collection": null,
+    "id": "res-3370d9a93fbf5fd923cd",
+    "path": "game/src/core/content.js",
+    "status": "described",
+    "summary": "Collects resident lines, journal copy and companion writing.",
+    "title": "content.js"
+  },
+  {
+    "collection": null,
+    "id": "res-29b7760372506c5d0982",
+    "path": "game/src/core/cosmos.mjs",
+    "status": "described",
+    "summary": "Derives a repeatable decorative sky identity from a limited palette and aspect motif.",
+    "title": "cosmos.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-3e1b7da7b3b977362e1a",
+    "path": "game/src/core/foliage.js",
+    "status": "described",
+    "summary": "Fades trees that obstruct the camera, player or companion.",
+    "title": "foliage.js"
+  },
+  {
+    "collection": null,
+    "id": "res-87bbfb475b8433e644ac",
+    "path": "game/src/core/game.js",
+    "status": "described",
+    "summary": "Coordinates the evening, emitting frame state and events for dialogue, discovery, sound and saves.",
+    "title": "game.js"
+  },
+  {
+    "collection": null,
+    "id": "res-66e09a267d2a8837410c",
+    "path": "game/src/core/hill.js",
+    "status": "described",
+    "summary": "Governs Mrs. Birdsong\u2019s routine, conversation and telescope encounters.",
+    "title": "hill.js"
+  },
+  {
+    "collection": null,
+    "id": "res-945ec4efcfaaa69f4f22",
+    "path": "game/src/core/movement.js",
+    "status": "described",
+    "summary": "Handles movement on the sphere, follow camera and picking rays.",
+    "title": "movement.js"
+  },
+  {
+    "collection": null,
+    "id": "res-0d13d3d319ba2dd23a2f",
+    "path": "game/src/core/orchard.js",
+    "status": "described",
+    "summary": "Models seasonal tree shaking, falling objects and giving a stored apple to the companion.",
+    "title": "orchard.js"
+  },
+  {
+    "collection": null,
+    "id": "res-7f97f94f30d2e4eb3f0a",
+    "path": "game/src/core/seasons.mjs",
+    "status": "described",
+    "summary": "Defines seasonal palettes and visit-stable garden layers.",
+    "title": "seasons.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-fe493c1f0ab141e1b03c",
+    "path": "game/src/core/sky.js",
+    "status": "described",
+    "summary": "Sets evening lighting and frog timing, and estimates the Moon and telescope target by date.",
+    "title": "sky.js"
+  },
+  {
+    "collection": null,
+    "id": "res-2417d6282c273c31143a",
+    "path": "game/src/core/world.js",
+    "status": "described",
+    "summary": "Places landmarks and generates the miniature planet and its scenery.",
+    "title": "world.js"
+  }
+]

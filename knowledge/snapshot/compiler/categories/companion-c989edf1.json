@@ -1,0 +1,66 @@
+[
+  {
+    "collection": null,
+    "id": "res-ff1371aa8e4acb3b4cfa",
+    "path": "game/src/core/creatures.js",
+    "status": "described",
+    "summary": "Selects the sculpted model by family and stage, prepares the mesh and poses the companion.",
+    "title": "creatures.js"
+  },
+  {
+    "collection": null,
+    "id": "res-3cf291522022804ad330",
+    "path": "game/src/core/egg.js",
+    "status": "described",
+    "summary": "Constructs the CH-13 felt egg geometry for the opening.",
+    "title": "egg.js"
+  },
+  {
+    "collection": null,
+    "id": "res-e8d03dcf244a4027a1b4",
+    "path": "game/src/core/expressions.mjs",
+    "status": "described",
+    "summary": "Defines neutral-relative expression targets for conversion by individual rigs.",
+    "title": "expressions.mjs"
+  },
+  {
+    "collection": null,
+    "id": "res-c6b74ea19db87440f586",
+    "path": "game/src/core/growth.js",
+    "status": "described",
+    "summary": "Connects completed Bond Book pages to sleep, tucking in, the Budling transition and doorframe marks.",
+    "title": "growth.js"
+  },
+  {
+    "collection": null,
+    "id": "res-c5d5e7899c2d978971ee",
+    "path": "game/src/core/hatching.js",
+    "status": "described",
+    "summary": "Chooses the family from combined elements and stages the falling stars, three warmings and first meeting.",
+    "title": "hatching.js"
+  },
+  {
+    "collection": null,
+    "id": "res-bed2643def08b1f1efe1",
+    "path": "game/src/core/quirks.js",
+    "status": "described",
+    "summary": "Turns squares and oppositions into discoverable habits, with labeled substitutes when contacts run short.",
+    "title": "quirks.js"
+  },
+  {
+    "collection": null,
+    "id": "res-8d60c3e431a55f1fdd60",
+    "path": "game/src/core/silhouettes.js",
+    "status": "described",
+    "summary": "Draws family-specific SVG outlines for Look Closer across Hatchling, Budling and Bloom.",
+    "title": "silhouettes.js"
+  },
+  {
+    "collection": null,
+    "id": "res-0bc428e76cc0cf08b3d4",
+    "path": "game/src/core/traits.js",
+    "status": "described",
+    "summary": "Translates the two charts into felt colors, Moon markings, Mars tail behavior and Venus ornaments.",
+    "title": "traits.js"
+  }
+]

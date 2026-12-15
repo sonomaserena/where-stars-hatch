@@ -1,0 +1,66 @@
+[
+  {
+    "collection": null,
+    "id": "res-a7fb85b6100ee476c13d",
+    "path": "game/src/app/births.js",
+    "status": "described",
+    "summary": "Collects the two birth records and chart choices.",
+    "title": "births.js"
+  },
+  {
+    "collection": null,
+    "id": "res-f9278a464998800fc11c",
+    "path": "game/src/app/chartview.js",
+    "status": "described",
+    "summary": "Presents Our chart as an interactive wheel and list.",
+    "title": "chartview.js"
+  },
+  {
+    "collection": null,
+    "id": "res-f531d98b8f3fa5fd43b4",
+    "path": "game/src/app/garden-sky.js",
+    "status": "described",
+    "summary": "Updates the sky overlay for identity, viewport, camera and event changes.",
+    "title": "garden-sky.js"
+  },
+  {
+    "collection": null,
+    "id": "res-bcea3a4016ec08a4e226",
+    "path": "game/src/app/main.js",
+    "status": "described",
+    "summary": "Connects input, scenes, cards, audio, persistence and rendering to the game loop.",
+    "title": "main.js"
+  },
+  {
+    "collection": null,
+    "id": "res-35e571ad302008b42889",
+    "path": "game/src/platform/audio.js",
+    "status": "described",
+    "summary": "Synthesizes a Web Audio soundscape with separate music, effects and voice controls.",
+    "title": "audio.js"
+  },
+  {
+    "collection": null,
+    "id": "res-bc374e44384beb0b2b82",
+    "path": "game/src/platform/doll.js",
+    "status": "described",
+    "summary": "Verifies and unpacks the doll for display and animation.",
+    "title": "doll.js"
+  },
+  {
+    "collection": null,
+    "id": "res-f8eab32221f0b5b917d0",
+    "path": "game/src/platform/places.js",
+    "status": "described",
+    "summary": "Loads the packed place list on first demand by the birth form.",
+    "title": "places.js"
+  },
+  {
+    "collection": null,
+    "id": "res-e8fc26dfa2fd9b1e63dd",
+    "path": "game/src/render/playcanvas.js",
+    "status": "described",
+    "summary": "Converts scene geometry and frame state into PlayCanvas rendering.",
+    "title": "playcanvas.js"
+  }
+]

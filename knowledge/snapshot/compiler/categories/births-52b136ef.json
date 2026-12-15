@@ -1,0 +1,34 @@
+[
+  {
+    "collection": null,
+    "id": "res-19bc2648dcad95c18808",
+    "path": "design/book-of-two-stars.md",
+    "status": "described",
+    "summary": "Specifies an illustrated redesign of birth entry and chart confirmation.",
+    "title": "The Book of Two Stars"
+  },
+  {
+    "collection": null,
+    "id": "res-e0fc05a33d7ad733934b",
+    "path": "game/src/core/birth.js",
+    "status": "described",
+    "summary": "Validates birth input and resolves local times to instants.",
+    "title": "birth.js"
+  },
+  {
+    "collection": null,
+    "id": "res-52defd642353167c1c2d",
+    "path": "game/src/core/chart.js",
+    "status": "described",
+    "summary": "Calculates the two natal charts and their inter-chart aspects.",
+    "title": "chart.js"
+  },
+  {
+    "collection": null,
+    "id": "res-9ac93d829116d881512c",
+    "path": "game/src/core/places.js",
+    "status": "described",
+    "summary": "Reads and searches the compact birthplace database.",
+    "title": "places.js"
+  }
+]
