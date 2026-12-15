@@ -22,7 +22,7 @@ Anything that exists in the world comes from a real recording, edited as much as
 
 All three are leads from the December 13 source registry. None has been downloaded, heard or license-checked. Source numbers follow the SRC mapping in plan v0.2, so they can't be confused with the game's own AUD-012 hearth requirement. A recording that fails the rights check is dropped, not worked around. If fewer than two survive, Freesound is searched for more CC0 indoor fireplace recordings before anything is put in front of Serena, and the search is recorded.
 
-H1 stays in the listening rooms, labeled *built in code, reference*. It is a sketch of what Serena liked, kept for comparison, and is no longer a candidate.
+~~H1 stays in the listening rooms as a labeled reference.~~ *Retired December 15: Serena doesn't have the file and "didn't care for it anyway."*
 
 ## Steps
 
@@ -96,16 +96,18 @@ Two discoveries changed the order of the steps:
 - **Room 1 runs on previews.** GitHub's website accepts uploads only up to 25 MB, and two of the originals are larger. Asking Serena to move 237 MB of files she might reject was the wrong order. Room 1 instead plays 30-second excerpts cut from Freesound's high-quality previews at frame boundaries, so nothing is re-encoded. The fires are labeled A, B and C, and Claude's predictions were committed before the room was built (`818ca9e`). Only the original of the fire she picks gets downloaded.
 - **H1 is missing.** H1 and the Round 5C cottage mix exist only in archives from earlier sessions, which were never committed. Room 1 runs without the H1 reference. Room 2 needs `Where_Stars_Hatch_Round_5A_Sounds_of_Home.zip` and the Round 5C archive, if Serena still has them. Otherwise the chosen fire is compared in a rebuilt cottage bed, and the record says so.
 
+**Room 1 result, December 15.** Serena chose Fire A, SRC-036 `fire_crackling.wav` by ceich93: “Fire A for sure.” Claude's sealed prediction had ranked it most likely ([outcome](https://github.com/sonomaserena/sound-conservatory/blob/main/bridge/round-5d-room-1-outcome.md)). H1 is retired, so step 5 changes. No cottage mix survives to compare against, so room 2 compares the edited versions of SRC-036 with each other and with the unedited excerpt. The cottage context test moves to step 6, on Serena's phone in the actual game, where the fire sits with the real music and clock. SRC-037 and SRC-038 stay on file as fallbacks.
+
 ## At a glance
 
 | Step | Who | Status |
 | --- | --- | --- |
-| 0. Allow Freesound; download the chosen original | Serena | Freesound allowed; download waits on her pick |
+| 0. Allow Freesound; download the chosen original | Serena | Waiting: SRC-036 `fire_crackling.wav`, 15.1 MB |
 | 1. Create private conservatory repository | Serena's yes, then Claude | Done |
 | 2. Rights receipts | Claude | Done; original hashes on arrival |
-| 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Sent; waiting on her choice |
+| 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Done: Fire A, SRC-036, “for sure” |
 | 4. Edit chosen fire, at most two versions | Claude | After 3 |
-| 5. Room 2: cottage mix against H1 | Claude, then Serena | After 4 |
+| 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | After 4 |
 | 6. Game integration and phone test | Serena's yes, Claude, then Serena | After 5 |
 | 7. Record, register, Skill House skill | Claude | After 6 |
 
