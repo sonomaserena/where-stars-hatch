@@ -32,3 +32,7 @@ Founder authorized continuation. H1 and T1 remain accepted; S1/S2 rejected. Two 
 | S4 Gentle Footfall | CAN-0020 / RCP-0020 / SIR-0020 | -23.85 | 737 |
 
 Mix peaks -11.08 dBFS; finite samples, no clipping, MP3 decoding and archive CRC verified. Archive Where_Stars_Hatch_Round_5A_Soft_Footsteps.zip SHA-256 3fe2ec5183c14176117d9adb341dfb26e4335a14b4d731b337cc3e70fc582979 contains isolated/context WAV/MP3, embedded listening room, build script, manifest, checksums and reference. Binary archive not committed. Founder evaluation pending. Preview timings are illustrative; actual movement synchronization, surface eligibility, distance and device/production testing remain open. Never use footsteps as independently scheduled ambience. No runtime changes or advancement.
+
+## Founder refinement acceptance
+
+Exact feedback: “I would pick S3”. S3 Felt Slippers (CAN-0019 / RCP-0019 / SIR-0019) selected as the creative reference for AUD-015 wooden cottage footfalls; S4 unselected. H1 and T1 remain accepted. Round 5A creative listening complete; no redundant audition required. Preserve strict actual-character movement and surface synchronization requirements; disable footsteps if these cannot be verified. Ground surface and household interaction studies remain open. Binary custody, runtime integration, device testing and all earlier outstanding gates remain open. No runtime modifications or broad milestone closure.
