@@ -244,3 +244,7 @@ The Bridge translates listening observations into testable acoustic hypotheses a
 ## Founder scope amendment — December 14, 2026 (D-055)
 
 The founder selected B2 in Round 4C and excluded audible insect wingbeats/flutter from the game, including nighttime moth flutter. This supersedes the original AUD-014 production assignment and all wing-flutter audition instructions above. Retain AUD-014 as an excluded historical requirement, not a production asset. Round 4C bee exploration retains B2; Round 4D continues with AUD-008 frogs, AUD-009 crickets and AUD-010 owls. Visual insects remain unchanged. Prior plan text and historical study evidence are preserved. No production implementation or closure of outstanding acquisition, custody, device and verification gates.
+
+## Founder direction — December 15, 2026 (D-057)
+
+Real-world sounds come from real recordings. Synthesis is limited to sounds with no real-world source. The stop rule in section 08 step 3 is binding: an unreachable or uncleared recording is reported as a blocker and never replaced with a synthetic stand-in. Synthetic "procedural equivalents" for identifiable real-world sounds are withdrawn from audition. The next work package is [The Real Hearth pilot](hearth-pilot.md). The text above is preserved as history.
