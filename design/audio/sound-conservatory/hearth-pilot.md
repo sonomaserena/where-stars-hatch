@@ -100,6 +100,8 @@ Two discoveries changed the order of the steps:
 
 **Room 2, December 15.** Serena uploaded the original (SHA-256 `4e1be30593c00f9d67b58bd948ace38d884ead0cd08dcd8039a58a1e3bf68fcb`, matching the Freesound listing). Two edits were made from it. Version 1, “by the hearth,” removes sub-bass and softens only the snaps that jump out, about nine a minute. Version 2, “across the room,” also softens the treble. Both are 55.2-second seamless loops, rebuilt byte for byte by [the recipe](https://github.com/sonomaserena/sound-conservatory/blob/main/workshop/recipes/src036_hearth_loop.py). Claude's predictions were sealed in `1a78655` before the room was built.
 
+**Room 2 result, December 15.** Serena chose Version 1, “by the hearth” (`bd85484a…`), now the creatively accepted hearth loop for AUD-012. Claude's sealed prediction had picked Version 2, a miss that is recorded in the [Bridge outcome](https://github.com/sonomaserena/sound-conservatory/blob/main/bridge/round-5d-room-2-outcome.md). Serena also noted that each listening room costs her a save and a Netlify upload, and that this sound work is more strenuous than expected. Step 6 needs no upload from her, because a push to `game/` deploys the private test page automatically.
+
 ## At a glance
 
 | Step | Who | Status |
@@ -109,7 +111,7 @@ Two discoveries changed the order of the steps:
 | 2. Rights receipts | Claude | Done; SRC-036 original hashed `4e1be305…` |
 | 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Done: Fire A, SRC-036, “for sure” |
 | 4. Edit chosen fire, at most two versions | Claude | Done: two 55.2 s seamless loops, reproducible recipe |
-| 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | Sent; waiting on her choice |
+| 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | Done: Version 1, “by the hearth” |
 | 6. Game integration and phone test | Serena's yes, Claude, then Serena | After 5 |
 | 7. Record, register, Skill House skill | Claude | After 6 |
 

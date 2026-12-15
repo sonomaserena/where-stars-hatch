@@ -106,3 +106,7 @@ Founder feedback: “Sounds kinda worse. I wasn’t aware they weren’t authent
 ## Round 5D: The Real Hearth, room 1 — December 15, 2026 Pacific
 
 Under D-057, the hearth moved to the [Real Hearth pilot](../../../design/audio/sound-conservatory/hearth-pilot.md) and the private Sound Conservatory repository. Three CC0 Freesound field recordings were heard blind, unedited and loudness-matched. Exact feedback: “Fire A for sure. Also I don't have H1 but I didn't care for it anyway so it shouldn't even matter.” Fire A is SRC-036, `fire_crackling.wav` by ceich93 (Freesound 263864, CC0 1.0), now the chosen source for AUD-012. H1 is retired as a reference, and H2–H4 remain rejected or unselected. Editing waits on the original WAV. No runtime change.
+
+## Round 5D: The Real Hearth, room 2 — December 15, 2026 Pacific
+
+Exact feedback: “Version 1. Also I have to save those files and upload them to Netlify each time. Currently asked Codex to build a mobile friendly audio player to see if it will help . We will see. This music and sound stuff is a lot more strenuous/complicated than I thought.” Version 1, “by the hearth,” is SRC-036 with sub-bass removed and outlier snaps softened, as a 55.2 s seamless loop (`bd85484ab69e64e06ccfa701a5dffbf3316eb6bbdb4f5f0581285165244afb05`, in the private Sound Conservatory). It is creatively accepted for AUD-012. Version 2 was not chosen. Runtime integration awaits separate founder approval.
