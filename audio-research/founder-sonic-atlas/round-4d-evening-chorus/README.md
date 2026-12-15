@@ -21,3 +21,13 @@ Excluded Tim Kahn Freesound 338908 (CC BY-NC 4.0; commercial use prohibited with
 
 ## Handoff
 Self-contained F0 audio and external source links in Evening_Chorus_Listening_Room.html; source script, manifest, WAV/MP3, plot and SHA256SUMS included in chat archive Where_Stars_Hatch_Round_4D_Evening_Chorus_Source_Audition.zip SHA-256 42463dabf8882a7696eab7cb330c27c651ad907554cac65942e62b08c47de23b. Binary archive not committed. Founder listens for peaceful, familiar summer-night calls, chooses F0/F1/F2, C1/C2, O1/O2 or rejects; ignore level differences in source previews. No production import, runtime changes, milestone closure or 4E advancement.
+
+## Founder selection and refinement direction
+
+Exact feedback: “F1 but it needs to sound much more distant background noise and not right against a microphone. C1. O2 if you pull it from the background noses in that audio clip.”
+
+- AUD-008: F1 (Kamix0, Freesound 391520) selected as the frog source with mandatory distance refinement. Use reduced presence, softened upper frequencies and subtle spatial treatment; preserve recognizable calls and pond eligibility. F0/F2 not selected for ambient use; existing interaction/clue sound remains unchanged pending separate production review.
+- AUD-009: C1 (Speziax, Freesound 645329) selected. Preserve recognizable cricket character and natural cadence; calibrate contextual level and quiet intervals later.
+- AUD-010: O2 (Sclolex, Freesound 363472) conditionally selected; isolate the owl from background sounds with source-preserving editing and evaluate residual noise and artifacts. If isolation cannot achieve the desired quality, retain the open gate and source a suitable alternate for founder review. O1 unselected.
+
+These are source-level decisions. Original bytes remain unacquired, so distance treatment, owl isolation, actual garden/night mixing, measurements, custody and production verification are outstanding. No successful processing or founder acceptance of adapted clips implied. D-055 remains binding; no insect wingbeats/flutter. Proceed to 4E only upon founder authorization, preserving these gates.
