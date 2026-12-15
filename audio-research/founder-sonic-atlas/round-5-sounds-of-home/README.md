@@ -67,3 +67,16 @@ Exact feedback: “D1 is fine”. Following the playback retry, D1 Cottage Door 
 ## G1 founder feedback
 
 Exact feedback: “Of for G1 I guess I can’t tell what it’s supposed to be? Is it leaves? If not then no.” G1 Gathering Little Treasures rejected because the intended gathering action is not recognizable; the study was a rustle followed by object contact, not a dedicated leaf sound. Recommend a subtle, recognizable pickup cue for eligible collection actions as the next exploratory comparison. No replacement accepted; retain existing interaction effects subject to D-056. D1/K1 remain accepted; outdoor footstep refinement remains open. No runtime changes or production acceptance.
+
+## EXP-0012 — Quiet Everyday Things refinement
+
+Founder authorized continuation after G1 rejection. Preserve accepted D1/K1/H1/T1/S3 and D-056. G2/G3 are original subtle action confirmation studies for gathering; they do not represent a particular physical object's sound. G2 short rounded wooden pluck/contact; G3 two soft tonal notes (660/880 Hz). No replacement of existing SFX authorized. W3/W4 derive from accepted S3 WAV SHA-256 0dd19a61bbbf86d483711f0897c3b65a02fd0c7aec8a57429179200c5179f1a6 minus identical reference bed SHA-256 0330509ad5b71b1d8257c7c0a796f8da6c4b7b3ee18ce6b7d5e7c825a9f4f336; 6 dB quieter than S3, 12 dB quieter than S1/S2, dry filtered surface texture 19 dB below recovered contact; same seven walking events, no added board resonator or heel impulse. G2/G3 at 4.5/12.1 seconds; W3/W4 at 4,4.64,5.31,5.98,11.6,12.28,12.96 seconds.
+
+| Study | Requirement | Candidate / recipe / SIR | Seed | Cue RMS dBFS | Cue peak dBFS | Mix peak dBFS |
+|---|---|---|---:|---:|---:|---:|
+| G2 Little Wooden Pickup | AUD-018 | CAN-0027 / RCP-0027 / SIR-0027 | 5222 | -44 | -11.88 | -9.75 |
+| G3 Small Discovery | AUD-018 | CAN-0028 / RCP-0028 / SIR-0028 | 5222 | -44 | -19.23 | -11.08 |
+| W3 Soft Meadow Steps | AUD-015 | CAN-0029 / RCP-0029 / SIR-0029 | 5221 | -49 | -28.45 | -11.08 |
+| W4 Soft Earth Steps | AUD-015 | CAN-0030 / RCP-0030 / SIR-0030 | 5221 | -49 | -28.87 | -11.08 |
+
+18 s 48 kHz stereo PCM24 masters, mono 44.1 kHz 96 kbps MP3 consistent with successful D1 playback retry format; isolated cues +3 dB. Finite samples, no clipping, MP3 decode and ZIP CRC verified. Whole-file RMS does not establish equal perceived loudness; G2 has a higher transient peak and requires founder listening. No device playback or runtime tests for these variants. No field recordings. Reference includes temporary ambience, not final mix. Archive Where_Stars_Hatch_Round_5B_Quiet_Everyday_Things.zip SHA-256 1b9cfe01dead93a5252fa9e1c638f63c4d4e65a88e0b1e9b64e906726338f6e4 includes exact S3 input, reference, scripts, WAV/MP3, manifest, checksums and embedded listening room. Binary archive custody pending. Founder review: G2/G3/neither and W3/W4/both/neither. All walking effects require actual verified movement and surface synchronization. Preserve earlier gates; no runtime modifications, production acceptance or milestone closure.
