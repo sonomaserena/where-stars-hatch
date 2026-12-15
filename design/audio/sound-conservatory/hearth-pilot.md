@@ -1,6 +1,6 @@
 # The Real Hearth: authentic sound pilot
 
-**December 15, 2026 · Founder-requested plan ([D-057](../../decisions.md)).** This is the first pilot of the authentic-sound workflow. It builds on the [Sound Conservatory plan v0.2](Sound_Conservatory_Integrated_Development_Living_Woodland_Pilot_v0.2.md) and replaces that plan's habit of synthesizing real-world sounds when a recording couldn't be reached. Status: planned, nothing executed. Steps marked **founder** wait on Serena's action or yes.
+**December 15, 2026 · Founder-requested plan ([D-057](../../decisions.md)).** This is the first pilot of the authentic-sound workflow. It builds on the [Sound Conservatory plan v0.2](Sound_Conservatory_Integrated_Development_Living_Woodland_Pilot_v0.2.md) and replaces that plan's habit of synthesizing real-world sounds when a recording couldn't be reached. Status: steps 0–2 done and room 1 sent for listening, December 15, 2026 (see [progress](#progress)). Steps marked **founder** wait on Serena's action or yes.
 
 ## Why the fireplace
 
@@ -16,9 +16,9 @@ Anything that exists in the world comes from a real recording, edited as much as
 
 | Source | Recording | Where | License as last reported |
 | --- | --- | --- | --- |
-| SRC-036 (legacy AUD-036) | Fire crackling, by ceich93 | [Freesound 263864](https://freesound.org/people/ceich93/sounds/263864/) | CC0, unverified |
-| SRC-037 (legacy AUD-037) | Inside fireplace, by Sadiquecat | [Freesound 800660](https://freesound.org/people/Sadiquecat/sounds/800660/) | CC0, unverified |
-| SRC-038 (legacy AUD-038) | Open-door fireplace, by Sadiquecat | [Freesound 853081](https://freesound.org/people/Sadiquecat/sounds/853081/) | Not yet checked |
+| SRC-036 (legacy AUD-036) | Fire crackling, by ceich93 | [Freesound 263864](https://freesound.org/people/ceich93/sounds/263864/) | CC0 1.0, confirmed December 15 |
+| SRC-037 (legacy AUD-037) | Inside fireplace, by Sadiquecat | [Freesound 800660](https://freesound.org/people/Sadiquecat/sounds/800660/) | CC0 1.0, confirmed December 15 |
+| SRC-038 (legacy AUD-038) | Open-door fireplace, by Sadiquecat | [Freesound 853081](https://freesound.org/people/Sadiquecat/sounds/853081/) | CC0 1.0, confirmed December 15 |
 
 All three are leads from the December 13 source registry. None has been downloaded, heard or license-checked. Source numbers follow the SRC mapping in plan v0.2, so they can't be confused with the game's own AUD-012 hearth requirement. A recording that fails the rights check is dropped, not worked around. If fewer than two survive, Freesound is searched for more CC0 indoor fireplace recordings before anything is put in front of Serena, and the search is recorded.
 
@@ -47,7 +47,7 @@ sound-conservatory/
   bridge/        Sonic Identity Records: measurements, predictions, her words
 ```
 
-The other folders in plan v0.2 arrive when there is something to put in them. For now the raw files go straight into Git. Three fire recordings come to a few dozen megabytes, far below GitHub's 100 MB per-file limit. Storage gets reconsidered when the repository nears a gigabyte. The game repository keeps the list of required sounds and receives only finished, approved files.
+The other folders in plan v0.2 arrive when there is something to put in them. For now the raw files go straight into Git. SRC-036 and SRC-037 fit (15.1 MB and 46.6 MB). SRC-038 is 175.5 MB, over GitHub's 100 MB per-file limit, so it would need Git LFS. *(Corrected December 15: this plan first said all three came to a few dozen megabytes.)* The game repository keeps the list of required sounds and receives only finished, approved files.
 
 ### 2. Clear the rights
 
@@ -87,14 +87,23 @@ The export uses a format iPhone Safari plays reliably. It gets a credit line if 
 
 The outcome goes into the decisions log and the audio register, along with anything the workflow got wrong. The working procedure is then captured as a skill in The Skill House, so ChatGPT, Codex and later Claude sessions follow the same rule without being reminded.
 
+## Progress
+
+**December 15, 2026.** Serena approved the repository and the Freesound access. The environment now allows `freesound.org` and `cdn.freesound.org`. The private repository [`sonomaserena/sound-conservatory`](https://github.com/sonomaserena/sound-conservatory) exists, with receipts for SRC-036, SRC-037 and SRC-038. All three are CC0 1.0 on their live pages, which were saved as dated snapshots.
+
+Two discoveries changed the order of the steps:
+
+- **Room 1 runs on previews.** GitHub's website accepts uploads only up to 25 MB, and two of the originals are larger. Asking Serena to move 237 MB of files she might reject was the wrong order. Room 1 instead plays 30-second excerpts cut from Freesound's high-quality previews at frame boundaries, so nothing is re-encoded. The fires are labeled A, B and C, and Claude's predictions were committed before the room was built (`818ca9e`). Only the original of the fire she picks gets downloaded.
+- **H1 is missing.** H1 and the Round 5C cottage mix exist only in archives from earlier sessions, which were never committed. Room 1 runs without the H1 reference. Room 2 needs `Where_Stars_Hatch_Round_5A_Sounds_of_Home.zip` and the Round 5C archive, if Serena still has them. Otherwise the chosen fire is compared in a rebuilt cottage bed, and the record says so.
+
 ## At a glance
 
 | Step | Who | Status |
 | --- | --- | --- |
-| 0. Allow Freesound; download three originals | Serena | Waiting |
-| 1. Create private conservatory repository | Serena's yes, then Claude | Waiting |
-| 2. Rights receipts | Claude | After 0 |
-| 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | After 2 |
+| 0. Allow Freesound; download the chosen original | Serena | Freesound allowed; download waits on her pick |
+| 1. Create private conservatory repository | Serena's yes, then Claude | Done |
+| 2. Rights receipts | Claude | Done; original hashes on arrival |
+| 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Sent; waiting on her choice |
 | 4. Edit chosen fire, at most two versions | Claude | After 3 |
 | 5. Room 2: cottage mix against H1 | Claude, then Serena | After 4 |
 | 6. Game integration and phone test | Serena's yes, Claude, then Serena | After 5 |
