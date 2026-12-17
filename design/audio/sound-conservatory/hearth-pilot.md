@@ -104,6 +104,10 @@ Two discoveries changed the order of the steps:
 
 **In the game, December 17.** Version 1 ships as `assets/audio/hearth-src036-v1.m4a` (AAC 192k, `0328cbe6…`), the first recorded sound in the game ([D-058](../../decisions.md#d-058--the-hearth-the-first-recorded-sound-in-the-game)). The cottage has no interior and no clock yet, so the fire plays under the goodnight card after "Go in for the night" and fades when you leave it. It loops by overlapping copies with a 0.4 s equal-power blend, which hides any codec padding, and sits about 5 dB under the night garden music. A headless pass of the hosted build confirmed it loads only on the card, crosses its loop point and fades out. What remains is Serena's listen on her phone.
 
+**Accepted in the game, December 17.** Serena, after listening on her phone: “It feels like sitting by the fire, the level is right.” AUD-012 is accepted at gain 1.6, and her words are kept in the conservatory ([in-game feedback](https://github.com/sonomaserena/sound-conservatory/blob/main/listening/round-5d-real-hearth/in-game-feedback.md)).
+
+**What the pilot taught.** The rule held: a real fire, edited only to tame its loudest snaps, was chosen over every built-in-code version. Four lessons for the sounds that follow. Previews let Serena judge before downloading anything, so she fetches only the file she picks. A loud original can't be loudness-matched until its single-sample snaps are softened by a peak detector, because an RMS detector misses them. A complaint about a synthetic sound doesn't carry over to a real one, which is the Bridge's recorded miss. And each listening room cost Serena a save and an upload, while the game step cost her nothing, because a push deploys the test page. Future rooms should be private links she can open on her phone.
+
 ## At a glance
 
 | Step | Who | Status |
@@ -114,8 +118,8 @@ Two discoveries changed the order of the steps:
 | 3. Room 1: unedited fires, sealed predictions | Claude, then Serena | Done: Fire A, SRC-036, “for sure” |
 | 4. Edit chosen fire, at most two versions | Claude | Done: two 55.2 s seamless loops, reproducible recipe |
 | 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | Done: Version 1, “by the hearth” |
-| 6. Game integration and phone test | Serena's yes, Claude, then Serena | In the game December 17 (D-058); Serena's phone test pending |
-| 7. Record, register, Skill House skill | Claude | After 6 |
+| 6. Game integration and phone test | Serena's yes, Claude, then Serena | Done: accepted on her phone December 17, “the level is right” |
+| 7. Record, register, Skill House skill | Claude | Recorded and registered December 17; the skill is next |
 
 ## After the hearth
 

@@ -578,3 +578,7 @@ Questions for the founder:
 
 1. On your phone, go in for the night and listen for a minute. Does it feel like you've come in by the fire?
 2. Is it the right loudness under the music, or should it come closer or step back?
+
+### Founder test, December 17, 2026: the hearth accepted
+
+Serena, after going in for the night on her phone: “It feels like sitting by the fire, the level is right.” The fire stays at gain 1.6 under the goodnight card until the cottage has an interior.
