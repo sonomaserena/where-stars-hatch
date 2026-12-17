@@ -108,6 +108,8 @@ Two discoveries changed the order of the steps:
 
 **What the pilot taught.** The rule held: a real fire, edited only to tame its loudest snaps, was chosen over every built-in-code version. Four lessons for the sounds that follow. Previews let Serena judge before downloading anything, so she fetches only the file she picks. A loud original can't be loudness-matched until its single-sample snaps are softened by a peak detector, because an RMS detector misses them. A complaint about a synthetic sound doesn't carry over to a real one, which is the Bridge's recorded miss. And each listening room cost Serena a save and an upload, while the game step cost her nothing, because a push deploys the test page. Future rooms should be private links she can open on her phone.
 
+**Pilot closed, December 17.** The procedure is now a Skill House skill, [`sound-conservatory`](https://github.com/sonomaserena/The-Skill-House/tree/main/skills/sound-conservatory) 0.1.0, registered as a candidate and not yet behaviour-tested. The next sound follows it, starting with the cottage clock, T1.
+
 ## At a glance
 
 | Step | Who | Status |
@@ -119,7 +121,7 @@ Two discoveries changed the order of the steps:
 | 4. Edit chosen fire, at most two versions | Claude | Done: two 55.2 s seamless loops, reproducible recipe |
 | 5. Room 2: the edited versions, then judged in the game | Claude, then Serena | Done: Version 1, “by the hearth” |
 | 6. Game integration and phone test | Serena's yes, Claude, then Serena | Done: accepted on her phone December 17, “the level is right” |
-| 7. Record, register, Skill House skill | Claude | Recorded and registered December 17; the skill is next |
+| 7. Record, register, Skill House skill | Claude | Done December 17: [`sound-conservatory`](https://github.com/sonomaserena/The-Skill-House/tree/main/skills/sound-conservatory) 0.1.0, a candidate |
 
 ## After the hearth
 
