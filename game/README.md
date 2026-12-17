@@ -562,3 +562,19 @@ Questions for the founder:
 1. In the Garden menu, under For the founder, tap "See the fox budling". Does it look like the fox you met at hatching, only grown, and is it still soft enough to love?
 2. Its tail is a long brush with a cream point now, like the concept sheet's. Does that feel right, or too much tail?
 3. When you're happy to let your own little one grow up (it's for good), tap "Grow it up now" twice, follow it home and tuck it in. When it wakes, does the morning feel like a real moment, and can you see both buds?
+
+## Published, December 17, 2026: the hearth, the first real sound (D-058)
+
+- When you tap "Go in for the night", a real wood fire now crackles under the goodnight card: an edited field recording (SRC-036, CC0, ceich93) that Serena chose in the Sound Conservatory. It fades in over 3 s, loops without a seam and fades when you leave the card. The Sounds switch turns it off.
+- The cottage has no interior or clock yet; the fire moves inside when there is one.
+- The recording is in the hosted (Cloudflare) build only. The single page leaves it out for room.
+
+Checks:
+
+- `test/loop.test.js`: 4 pass (padding trim, silence, overlapping starts, equal power).
+- Headless Chromium, hosted build, as a returning synthetic garden: the fire is fetched only when the card opens, plays at its set level, crosses its 55 s loop point, and stops after "Stay out a little longer". No page errors. Its level was measured against the night garden music in the same browser.
+
+Questions for the founder:
+
+1. On your phone, go in for the night and listen for a minute. Does it feel like you've come in by the fire?
+2. Is it the right loudness under the music, or should it come closer or step back?

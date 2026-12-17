@@ -843,10 +843,11 @@ function showDiscovery(e) {
 function showEnd(e) {
   $('fade').classList.add('on');
   speech?.remove();
+  audio.ambience('hearth', true);   // inside by the fire: the first recorded sound in the game (D-058)
   const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-stay>Stay out a little longer</button></div>`);
   el.onclick = ev => {
-    if (ev.target.closest('[data-title]')) reopen();
-    else if (ev.target.closest('[data-stay]')) { $('fade').classList.remove('on'); el.remove(); }
+    if (ev.target.closest('[data-title]')) { audio.ambience('hearth', false); reopen(); }
+    else if (ev.target.closest('[data-stay]')) { audio.ambience('hearth', false); $('fade').classList.remove('on'); el.remove(); }
   };
 }
 
@@ -1162,4 +1163,4 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { get parts() { return parts; }, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { get parts() { return parts; }, audio, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

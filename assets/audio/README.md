@@ -1,0 +1,12 @@
+# Recorded sound for the game
+
+Real field recordings, prepared in the private Sound Conservatory and packed into the hosted build by `game/build.mjs`, which checks each file against the SHA-256 below (D-057, D-058). The single-page test build leaves them out for room; the game stays quiet without them.
+
+## hearth-src036-v1.m4a (AUD-012, the hearth)
+
+- **What it is:** an edited field recording of a real wood fire. 55.2 s seamless loop, AAC-LC 192 kbps, 44.1 kHz stereo, 1,524,140 bytes.
+- **SHA-256:** `0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017`
+- **Source:** "fire_crackling" by ceich93, Freesound sound 263864, CC0 1.0 (checked December 15, 2026). CC0 asks for no credit; we credit ceich93 as a courtesy.
+- **Master:** Version 1, "by the hearth" (`SRC-036-A-by-the-hearth-loop.wav`, SHA-256 `bd85484ab69e64e06ccfa701a5dffbf3316eb6bbdb4f5f0581285165244afb05`), built by the conservatory recipe `workshop/recipes/src036_hearth_loop.py`: 45 Hz high-pass, the sharpest snaps softened, a 2.5 s loop crossfade, −35 LUFS. Chosen by Serena on December 15, 2026.
+- **Encoding:** `ffmpeg -i master.wav -c:a aac -b:a 192k -movflags +faststart -map_metadata -1 -fflags +bitexact hearth-src036-v1.m4a`. Band energies stay within ±0.44 dB of the master.
+- **In the game:** plays under the goodnight card after "Go in for the night", at gain 1.6, about 5 dB under the night garden music (measured in Chromium). It follows the Sounds switch.

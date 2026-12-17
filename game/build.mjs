@@ -23,6 +23,10 @@ const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).path
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
   fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
+// recorded ambience (D-057, D-058): real field recordings prepared in the Sound Conservatory. Hosted build only:
+// the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
+const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, files: {
+  hearth: ['hearth-src036-v1.m4a', '0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -94,6 +98,11 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
+if (HOSTED) for (const [key, [file, sha]] of Object.entries(AUDIO.files)) {
+  const bytes = readFileSync(AUDIO.dir + file), got = sha256(bytes);
+  if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
+  asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);
+}
 if (HOSTED) codeBlock = `<script type="application/json" id="manifest">${JSON.stringify(manifest)}</script>`;
 const page = readFileSync('index.html', 'utf8').replace('%B85%', () => B85).replace('<!--CODE-->', () => codeBlock).replace('<!--EMBED-->', () => blocks.join('\n'));
 if (!HOSTED && Buffer.byteLength(page) > LIMIT) throw new Error('page is over the 16 MiB limit: ' + Buffer.byteLength(page));

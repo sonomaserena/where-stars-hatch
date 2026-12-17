@@ -2,6 +2,9 @@
 // sounds for taps, discoveries, the frog and two invented voices. Original work for this game (D-009).
 // Engine-independent. Working principles from design 10: a slow pulse, nothing sudden, warm low and
 // middle registers, room between phrases, no words. Music, sounds and voices each switch off alone.
+// Recorded ambience (D-058): real field recordings, looped seamlessly; the first is the hearth, a real fire
+// (SRC-036, CC0, from the Sound Conservatory), heard once you go in for the night. It counts as a sound.
+import { soundedRange, fadeCurves } from '../core/loop.js';
 
 const PENT = [0, 2, 4, 7, 9];                       // major pentatonic steps
 const CHORDS = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]; // D, Bm, G, A (MIDI)
@@ -11,9 +14,14 @@ const hz = m => 440 * 2 ** ((m - 69) / 12);
 const LULLABY = [[[66, 1], [69, 1], [74, 1]], [[73, 2], [71, 1]], [[71, 1], [67, 1], [74, 1]], [[73, 3]],
   [[66, 1], [69, 1], [78, 1]], [[76, 1.5], [74, 0.5], [71, 1]], [[71, 1], [73, 1], [76, 1]], [[74, 3]]];
 const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
+// each recorded ambience: its playback gain (the file is mastered at -35 LUFS) and its fades in seconds
+// hearth: measured in Chromium (Dec 17, 2026) about 9 dB under the night garden music at gain 1; 1.6 puts it about 5 dB under
+const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 } };
+const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
-  let ctx = null, master, musicBus, sfxBus, voiceBus, delay, started = false;
+  let ctx = null, master, musicBus, sfxBus, voiceBus, ambBus, delay, started = false;
+  const amb = {}, curves = fadeCurves(64);
   const on = { music: true, sounds: true, voices: true };
   let night = 0, chord = 0, nextChord = 0, nextPluck = 0, timer = null, mode = 'garden', bar = 0, nextBar = 0;
 
@@ -24,8 +32,8 @@ export function createAudio() {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3; comp.connect(master);
-    musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain();
-    for (const b of [musicBus, sfxBus, voiceBus]) b.connect(comp);
+    musicBus = ctx.createGain(); sfxBus = ctx.createGain(); voiceBus = ctx.createGain(); ambBus = ctx.createGain();
+    for (const b of [musicBus, sfxBus, voiceBus, ambBus]) b.connect(comp);
     musicBus.gain.value = 0;
     // a soft echo for the plucked notes
     delay = ctx.createDelay(2); delay.delayTime.value = 0.62;
@@ -75,7 +83,54 @@ export function createAudio() {
       nextBar = start + BEAT * 3 * (i === LULLABY.length - 1 ? 2 : 1); bar++;
     }
   }
+  // ---------- recorded ambience: decoded once, trimmed of codec padding, played as overlapping copies ----------
+  function load(name) {
+    const a = amb[name];
+    return a.loading || (a.loading = (async () => {
+      const { bytes } = await window.__asset(name);
+      const buf = await ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+      const [s, e] = soundedRange([...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)));
+      Object.assign(a, { buf, from: s / buf.sampleRate, len: (e - s) / buf.sampleRate });
+    })().catch(err => { a.failed = String(err?.message || err); }));
+  }
+  function copyAt(a, when) {
+    const src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = a.buf; g.gain.value = 0;
+    g.gain.setValueCurveAtTime(curves.up, when, OVERLAP);
+    g.gain.setValueCurveAtTime(curves.down, when + a.len - OVERLAP, OVERLAP);
+    src.connect(g); g.connect(a.gain); src.start(when, a.from, a.len);
+    a.copies.push(src); src.onended = () => { a.copies = a.copies.filter(c => c !== src); };
+  }
+  function ambTick(now) {
+    for (const a of Object.values(amb)) {
+      if (a.stopAt && now >= a.stopAt) { for (const c of a.copies) try { c.stop(); } catch {} a.copies = []; a.stopAt = 0; a.next = 0; }
+      if (a.next && a.next < now) a.next = now + 0.05;   // the timer stalled: start a fresh copy rather than one in the past
+      if (a.next) while (a.next < now + 1.5) { copyAt(a, a.next); a.next += a.len - OVERLAP; }
+    }
+  }
+  function wake(name) {   // the first tap makes the context; an ambience asked for before then starts with it
+    if (!ctx) return;
+    if (!amb[name].gain) { amb[name].gain = ctx.createGain(); amb[name].gain.gain.value = 0; amb[name].gain.connect(ambBus); }
+    applyAmb(name);
+  }
+  async function applyAmb(name) {
+    const a = amb[name], spec = AMBIENCE[name];
+    if (!ctx) return;
+    const now = t0(), g = a.gain.gain;
+    if (a.want && on.sounds) {
+      await load(name);
+      if (!a.buf || !a.want || !on.sounds) return;
+      const t = t0();
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(spec.level, t + spec.fadeIn);
+      a.stopAt = 0; if (!a.next) { a.next = t + 0.05; ambTick(t); }
+    } else if (a.next) {
+      g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(0, now + spec.fadeOut);
+      a.stopAt = now + spec.fadeOut + 0.1;
+    }
+  }
+
   function tick() {
+    if (ctx) ambTick(t0());
     if (!ctx || !on.music) return;
     const now = t0();
     if (mode === 'lullaby') return lullaby(now);
@@ -132,13 +187,14 @@ export function createAudio() {
     async start() {
       if (!init()) return false;
       try { await ctx.resume(); } catch { return false; }
-      if (!started) { started = true; timer = setInterval(tick, 250); }
+      if (!started) { started = true; timer = setInterval(tick, 250); for (const n of Object.keys(amb)) wake(n); }
       musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(on.music ? 0.9 : 0, t0(), 2.5);
       return true;
     },
     set(kind, value) {
       on[kind] = value;
       if (!ctx) return;
+      if (kind === 'sounds') for (const n of Object.keys(amb)) applyAmb(n);
       if (kind === 'music') { musicBus.gain.cancelScheduledValues(t0()); musicBus.gain.setTargetAtTime(value ? 0.9 : 0, t0(), value ? 2.5 : 0.4); nextChord = t0(); }
     },
     night(k) { night = Math.max(0, Math.min(1, k)); },
@@ -152,6 +208,15 @@ export function createAudio() {
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();
     },
+    // a recorded ambience on or off ('hearth'); it fades, loops without a seam and follows the Sounds switch.
+    // A build without the recording (the single-page test build) simply stays quiet.
+    ambience(name, want) {
+      if (!AMBIENCE[name]) return;
+      if (!amb[name]) amb[name] = { want: false, copies: [], next: 0, stopAt: 0, gain: null };
+      amb[name].want = want;
+      wake(name);
+    },
+    ambienceInfo(name) { const a = amb[name]; return a && { want: a.want, playing: !!a.next, copies: a.copies.length, seconds: a.len, failed: a.failed || null, gain: a.gain?.gain.value }; },
     suspend() { ctx?.suspend(); },
     resume() { if (started) ctx?.resume(); },
   };
