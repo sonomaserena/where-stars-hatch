@@ -125,7 +125,7 @@ Two discoveries changed the order of the steps:
 
 ## After the hearth
 
-Each of these repeats the pilot on a smaller scale. First come the sounds Serena accepted that were built in code and now need real recordings. In the cottage, where they are easiest to find, these are T1 the clock, D1 the door, K1 the knock, S3 the felt slippers and G2 the little wooden pickup. Outdoors there are W1 and W2 for wind and leaves, and B2 for the bee.
+Each of these repeats the pilot on a smaller scale. First come the sounds Serena accepted that were built in code and now need real recordings. In the cottage, where they are easiest to find, these are T1 the clock (now [The Real Clock](real-clock.md)), D1 the door, K1 the knock, S3 the felt slippers and G2 the little wooden pickup. Outdoors there are W1 and W2 for wind and leaves, and B2 for the bee.
 
 Three are already real recordings that were chosen but never acquired in original quality: F1 the frog (Freesound 391520), C1 the cricket (Freesound 645329) and O2 the owl (Freesound 363472, still needing its background cleaned). The D3 mourning dove is a real but shortened excerpt. The full original is still preferred.
 
