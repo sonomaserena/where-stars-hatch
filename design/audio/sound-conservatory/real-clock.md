@@ -11,10 +11,12 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 | Step | Who | Status |
 | --- | --- | --- |
 | 1. Name the sound, find and clear sources | Claude | Done December 19: SRC-061–063, all CC0 |
-| 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Live on Netlify December 19; waiting for her choice |
-| 3. Download the chosen original | Serena | After room 1. All three are under GitHub's 25 MB web-upload limit |
+| 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Done December 19: Clock A, SRC-061, “I pick Clock A”; Bridge prediction matched |
+| 3. Download the chosen original | Serena | Next: SRC-061 WAV, 16.5 MB, into the conservatory's `sources/incoming/` |
 | 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | After the original arrives |
 | 5. Game integration and phone test | Serena's yes, Claude, then Serena | After room 2 |
 | 6. Records | Claude | At acceptance |
+
+**Room 1 result, December 19.** Serena chose Clock A, SRC-061, Yuval's small clock with a little room around it: “I pick Clock A.” Claude's sealed prediction had ranked it most likely. It is the real clock nearest the T1 study she accepted, one small, even tick a second. SRC-062 and SRC-063 stay on file as fallbacks.
 
 No spending, agents or game changes before Serena's yes.
