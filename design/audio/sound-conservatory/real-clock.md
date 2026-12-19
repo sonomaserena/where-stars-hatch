@@ -6,12 +6,12 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 
 **Sources.** Three CC0 Freesound recordings, found and cleared on December 19 and held in the private Sound Conservatory with dated page snapshots: SRC-061, a small clock with some room around it ([Freesound 211192](https://freesound.org/people/Yuval/sounds/211192/)), SRC-062, a small clock close up with a strong tick and soft tock ([256544](https://freesound.org/people/Kodack/sounds/256544/)), and SRC-063, an old table clock with a pendulum ([657259](https://freesound.org/people/Tom_Kaszuba/sounds/657259/)). New finds are numbered from SRC-061, because plan v0.2 reserves SRC-001–060 for the December 13 source registry and its proposed leads.
 
-**Room 1.** The three play unedited and loudness-matched as Clocks A, B and C. Claude's predictions were sealed first (conservatory `663cb19`). The room went to Serena as a private Claude artifact she opens on her phone, so it costs her no save or upload (conservatory `f7fb8c1`).
+**Room 1.** The three play unedited and loudness-matched as Clocks A, B and C. Claude's predictions were sealed first (conservatory `663cb19`). It was first made a private Claude artifact, which the Claude app wouldn't open without iOS 26. Serena: “Yes, put it on Netlify.” Claude deployed it through the Netlify connector to an unlisted, `noindex` site, `wsh-listening-210ad49059.netlify.app`, which holds only the CC0 excerpts and the question. Later listening rooms go to the same site, so a room costs her no save or upload (conservatory `f7fb8c1`, the room).
 
 | Step | Who | Status |
 | --- | --- | --- |
 | 1. Name the sound, find and clear sources | Claude | Done December 19: SRC-061–063, all CC0 |
-| 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Sent December 19; waiting for her choice |
+| 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Live on Netlify December 19; waiting for her choice |
 | 3. Download the chosen original | Serena | After room 1. All three are under GitHub's 25 MB web-upload limit |
 | 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | After the original arrives |
 | 5. Game integration and phone test | Serena's yes, Claude, then Serena | After room 2 |
