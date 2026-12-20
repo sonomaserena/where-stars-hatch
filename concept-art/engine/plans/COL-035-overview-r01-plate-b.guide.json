@@ -1,0 +1,168 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-035-overview-r01",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "details": 2,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "Plate B · Shade & Moonlight. Specimen grid and comparison are in this plate. Full focused views are deferred to the separate species assignments. The existing Studio template shows six slots in a strip; the final illustration composes those same slots as a 3×2 grid.",
+  "consistency": "Two matched landscape plates, each with six large specimens in a 3×2 grid. Aligned baseline within each row; same camera, relative scale, light direction, line weight, margin, swatches and typography on both plates. Matte felt, soft rounded edges, fabric grain and sparing thread. Leave visible soil contact and clear space between stems. Add exact short specimen labels in the Studio or as typeset overlays, not as model-generated fine print.",
+  "references": [
+    {
+      "id": "garden-overview",
+      "path": "concept-art/environment/COL-002-overview-r01.png",
+      "role": "Accepted visual hierarchy, felt construction and shadows, not individual flower shapes.",
+      "required": true
+    },
+    {
+      "id": "moon-garden",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Petal softness and scale vocabulary only, not a new garden layout or color mechanic.",
+      "required": true
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "Forget-me-not",
+      "subject": "Forget-me-not (BOT-012), Pond edges and woodland. Low branched spray of tiny five-lobed blue flowers with pinprick light centers. Quiet blue accent, good negative space between flowers.",
+      "purpose": "Forget-me-not (BOT-012), Pond edges and woodland. Low branched spray of tiny five-lobed blue flowers with pinprick light centers. Quiet blue accent, good negative space between flowers.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-2": {
+      "label": "Violet",
+      "subject": "Violet (BOT-013), Shaded woodland. Low sideways purple flower with an asymmetric lower lip above broad heart-shaped leaves. A single low accent, not a hanging bell.",
+      "purpose": "Violet (BOT-013), Shaded woodland. Low sideways purple flower with an asymmetric lower lip above broad heart-shaped leaves. A single low accent, not a hanging bell.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-3": {
+      "label": "Bluebell",
+      "subject": "Bluebell (BOT-014), Woodland grove. Small blue-lavender tubular bells drooping from one side of a curved stem, with slim strap leaves below. Less upright and less densely stacked than foxglove.",
+      "purpose": "Bluebell (BOT-014), Woodland grove. Small blue-lavender tubular bells drooping from one side of a curved stem, with slim strap leaves below. Less upright and less densely stacked than foxglove.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-4": {
+      "label": "Foxglove",
+      "subject": "Foxglove (BOT-015), Woodland edge. Tall upright tapering tower of gently drooping lavender-peach tubes with subtle speckling, thick lower leaves. No food, recipe or harvesting cue.",
+      "purpose": "Foxglove (BOT-015), Woodland edge. Tall upright tapering tower of gently drooping lavender-peach tubes with subtle speckling, thick lower leaves. No food, recipe or harvesting cue.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-5": {
+      "label": "Snowdrop",
+      "subject": "Snowdrop (BOT-019), Late winter / early spring. Slender low bowed stem with a single white lantern-like bloom, long outer petals and dark sage blades. Daylight specimen, no emission.",
+      "purpose": "Snowdrop (BOT-019), Late winter / early spring. Slender low bowed stem with a single white lantern-like bloom, long outer petals and dark sage blades. Daylight specimen, no emission.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-6": {
+      "label": "Moonbell",
+      "subject": "Moonbell (BOT-020), Original fictional night-opening celestial flower. Low forked stem bearing two asymmetric crescent cups folded by day, open at night. Moon-pearl lining and a tiny local lavender edge light only; include an equally legible no-glow version. Not a recolored bluebell or snowdrop.",
+      "purpose": "Moonbell (BOT-020), Original fictional night-opening celestial flower. Low forked stem bearing two asymmetric crescent cups folded by day, open at night. Moon-pearl lining and a tiny local lavender edge light only; include an equally legible no-glow version. Not a recolored bluebell or snowdrop.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "Silhouette check",
+      "subject": "Six same-scale silhouettes in grid order, no color labels needed to tell them apart.",
+      "purpose": "Six same-scale silhouettes in grid order, no color labels needed to tell them apart.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.distance.distance": {
+      "label": "Phone read",
+      "subject": "Use miniature linked versions of the same six silhouettes; preserve legibility at thumbnail size, not a meadow layout.",
+      "purpose": "Use miniature linked versions of the same six silhouettes; preserve legibility at thumbnail size, not a meadow layout.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.scale.with-resident": {
+      "label": "With a resident",
+      "subject": "A small neutral resident silhouette and relative plant height landmarks, no numeric size claims.",
+      "purpose": "A small neutral resident silhouette and relative plant height landmarks, no numeric size claims.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-1": {
+      "label": "Three hanging forms",
+      "subject": "Compare drooping bluebell raceme, upright foxglove tower and single pale snowdrop at shared scale.",
+      "purpose": "Compare drooping bluebell raceme, upright foxglove tower and single pale snowdrop at shared scale.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-2": {
+      "label": "Moonbell · closed / open",
+      "subject": "One plant by day and by night; pair the open pose with an equally legible no-glow silhouette. Keep effect separate from fabric.",
+      "purpose": "One plant by day and by night; pair the open pose with an equally legible no-glow silhouette. Keep effect separate from fabric.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

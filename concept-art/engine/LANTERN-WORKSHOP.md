@@ -55,3 +55,7 @@ Serena accepted the Garden, Woodland and Aquatic collection overviews. The exact
 ## LW-05 closeout · December 20, 2026
 
 Serena accepted the corrected Lantern Willow sheet and its branch and palette key together. The exact PNGs are registered under the existing T02 plan. The original sheet remains historical evidence. The companion resolves branch identifiers and palette values without asking the founder to decipher raster text. Appearance reference only; no model or game changes.
+
+## LW-06 · Flower Species Library
+
+[COL-035 r01](plans/COL-035-overview-r01.md) proposes one overview with two six-specimen plates to keep all twelve silhouettes readable. One verdict for rendering; artwork acceptance stays separate. Individual flower studies and meadow composition remain unapproved.

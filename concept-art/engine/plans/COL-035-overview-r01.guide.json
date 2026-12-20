@@ -1,0 +1,168 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-035-overview-r01",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "details": 2,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "Plate A · Meadow & Cottage. Specimen grid and comparison are in this plate. Full focused views are deferred to the separate species assignments. The existing Studio template shows six slots in a strip; the final illustration composes those same slots as a 3×2 grid.",
+  "consistency": "Two matched landscape plates, each with six large specimens in a 3×2 grid. Aligned baseline within each row; same camera, relative scale, light direction, line weight, margin, swatches and typography on both plates. Matte felt, soft rounded edges, fabric grain and sparing thread. Leave visible soil contact and clear space between stems. Add exact short specimen labels in the Studio or as typeset overlays, not as model-generated fine print.",
+  "references": [
+    {
+      "id": "garden-overview",
+      "path": "concept-art/environment/COL-002-overview-r01.png",
+      "role": "Accepted visual hierarchy, felt construction and shadows, not individual flower shapes.",
+      "required": true
+    },
+    {
+      "id": "moon-garden",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Petal softness and scale vocabulary only, not a new garden layout or color mechanic.",
+      "required": true
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "Dandelion",
+      "subject": "Dandelion (BOT-009), Meadows and clearings. Low serrated rosette, single leafless stalk, tight yellow fringe disc. Show yellow bloom and seed head as the same plant; give the drifting seeds a quiet, optional inset.",
+      "purpose": "Dandelion (BOT-009), Meadows and clearings. Low serrated rosette, single leafless stalk, tight yellow fringe disc. Show yellow bloom and seed head as the same plant; give the drifting seeds a quiet, optional inset.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-2": {
+      "label": "Daisy",
+      "subject": "Daisy (BOT-010), Grasslands and cottage paths. Open white ray wheel over gold button, low spoon-leaf tuft. Keep the bloom flatter and more open than chamomile's domed center.",
+      "purpose": "Daisy (BOT-010), Grasslands and cottage paths. Open white ray wheel over gold button, low spoon-leaf tuft. Keep the bloom flatter and more open than chamomile's domed center.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-3": {
+      "label": "Buttercup",
+      "subject": "Buttercup (BOT-011), Sunny meadow. A few small, upturned butter-yellow cups with blunt petals, fine branching stems, and clearly lobed leaves. Matte felt, not metallic shine.",
+      "purpose": "Buttercup (BOT-011), Sunny meadow. A few small, upturned butter-yellow cups with blunt petals, fine branching stems, and clearly lobed leaves. Matte felt, not metallic shine.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-4": {
+      "label": "Lavender",
+      "subject": "Lavender (BOT-016), Cottage garden. Several fine upright stems with short stacked lavender buds and narrow grey-sage leaves. Tighter spikes and smaller heads than foxglove.",
+      "purpose": "Lavender (BOT-016), Cottage garden. Several fine upright stems with short stacked lavender buds and narrow grey-sage leaves. Tighter spikes and smaller heads than foxglove.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-5": {
+      "label": "Chamomile",
+      "subject": "Chamomile (BOT-017), Cottage garden and meadow. Raised gold dome with white rays folding slightly back, several small blooms above finely divided, feathery foliage. Not a repeat of daisy.",
+      "purpose": "Chamomile (BOT-017), Cottage garden and meadow. Raised gold dome with white rays folding slightly back, several small blooms above finely divided, feathery foliage. Not a repeat of daisy.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-6": {
+      "label": "Cosmos",
+      "subject": "Cosmos (BOT-018), Open field. Broad shallow peach-pink spokes on a long open stem with airy threadlike foliage. Larger, more irregular petal spacing than daisy.",
+      "purpose": "Cosmos (BOT-018), Open field. Broad shallow peach-pink spokes on a long open stem with airy threadlike foliage. Larger, more irregular petal spacing than daisy.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "Silhouette check",
+      "subject": "Six same-scale silhouettes in grid order, no color labels needed to tell them apart.",
+      "purpose": "Six same-scale silhouettes in grid order, no color labels needed to tell them apart.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.distance.distance": {
+      "label": "Phone read",
+      "subject": "Use miniature linked versions of the same six silhouettes; preserve legibility at thumbnail size, not a meadow layout.",
+      "purpose": "Use miniature linked versions of the same six silhouettes; preserve legibility at thumbnail size, not a meadow layout.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.scale.with-resident": {
+      "label": "With a resident",
+      "subject": "A small neutral resident silhouette and relative plant height landmarks, no numeric size claims.",
+      "purpose": "A small neutral resident silhouette and relative plant height landmarks, no numeric size claims.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-1": {
+      "label": "Dandelion, same plant",
+      "subject": "Bud, yellow bloom and closed/open seed-head study on one recognizable rosette; a few quiet drift seeds. Sugar remains a game-only interaction.",
+      "purpose": "Bud, yellow bloom and closed/open seed-head study on one recognizable rosette; a few quiet drift seeds. Sugar remains a game-only interaction.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-2": {
+      "label": "Daisy vs. chamomile",
+      "subject": "Compare flower face and leaf cutouts: flat disc and spoon leaf versus domed center and feathery leaf.",
+      "purpose": "Compare flower face and leaf cutouts: flat disc and spoon leaf versus domed center and feathery leaf.",
+      "mode": "generate",
+      "from": "§1 Plate and species grid",
+      "references": [
+        "garden-overview",
+        "moon-garden"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

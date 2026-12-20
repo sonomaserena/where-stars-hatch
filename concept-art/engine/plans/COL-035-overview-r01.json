@@ -1,0 +1,23 @@
+{
+  "code": "COL-035",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Flower Species Library — two matched lineup plates",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-002-overview-r01.png",
+      "commit": "eacbebf79f4ef7159fb637f5beb70c87f663cfc6"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "eacbebf79f4ef7159fb637f5beb70c87f663cfc6"
+    }
+  ],
+  "identity": "BOT-009 Dandelion — Low serrated rosette, single leafless stalk, tight yellow fringe disc. Show yellow bloom and seed head as the same plant; give the drifting seeds a quiet, optional inset. BOT-010 Daisy — Open white ray wheel over gold button, low spoon-leaf tuft. Keep the bloom flatter and more open than chamomile's domed center. BOT-011 Buttercup — A few small, upturned butter-yellow cups with blunt petals, fine branching stems, and clearly lobed leaves. Matte felt, not metallic shine. BOT-016 Lavender — Several fine upright stems with short stacked lavender buds and narrow grey-sage leaves. Tighter spikes and smaller heads than foxglove. BOT-017 Chamomile — Raised gold dome with white rays folding slightly back, several small blooms above finely divided, feathery foliage. Not a repeat of daisy. BOT-018 Cosmos — Broad shallow peach-pink spokes on a long open stem with airy threadlike foliage. Larger, more irregular petal spacing than daisy. BOT-012 Forget-me-not — Low branched spray of tiny five-lobed blue flowers with pinprick light centers. Quiet blue accent, good negative space between flowers. BOT-013 Violet — Low sideways purple flower with an asymmetric lower lip above broad heart-shaped leaves. A single low accent, not a hanging bell. BOT-014 Bluebell — Small blue-lavender tubular bells drooping from one side of a curved stem, with slim strap leaves below. Less upright and less densely stacked than foxglove. BOT-015 Foxglove — Tall upright tapering tower of gently drooping lavender-peach tubes with subtle speckling, thick lower leaves. No food, recipe or harvesting cue. BOT-019 Snowdrop — Slender low bowed stem with a single white lantern-like bloom, long outer petals and dark sage blades. Daylight specimen, no emission. BOT-020 Moonbell — Low forked stem bearing two asymmetric crescent cups folded by day, open at night. Moon-pearl lining and a tiny local lavender edge light only; include an equally legible no-glow version. Not a recolored bluebell or snowdrop.",
+  "materials": "Shared matte wool felt, modest stitch details, parchment and restrained light; use the exact palette in the plan.",
+  "scale": "Two six-specimen 3×2 grids at matched scale and camera, with silhouette, phone-read and neutral resident comparisons; no numeric dimensions.",
+  "states": "Dandelion bloom and seed head, Moonbell closed/day and open/night with optional no-glow state. All other studies are collection comparison.",
+  "clearances": "Negative space between stems and specimens, clear ground contact, fixed framing and matched margins on the pair.",
+  "variation": "Use form and foliage before color; no new mechanics, licenses or outside specimens. Preserve the existing twelve IDs.",
+  "sourceStatus": "Registered COL-002 and LM-01 artwork visually inspected. Rendering pending founder approval of saved r01."
+}

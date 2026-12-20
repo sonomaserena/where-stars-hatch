@@ -5298,7 +5298,11 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-BOT-04"
+      "collectionId": "COL-BOT-04",
+      "planPaths": [
+        "concept-art/engine/plans/COL-035-overview-r01.md"
+      ],
+      "note": "LW-06: two-plate lineup plan saved for review. No artwork rendered or accepted; individual species and meadow composition remain separate."
     },
     {
       "id": "COL-036-overview",
