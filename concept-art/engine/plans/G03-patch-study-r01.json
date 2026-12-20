@@ -1,0 +1,23 @@
+{
+  "code": "G03",
+  "revision": 1,
+  "category": "ground",
+  "title": "Golden Seedgrass — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    }
+  ],
+  "identity": "A light-catching honey-straw mound for open hills, with upright tapered plumes of many little packed seeds and thin warm blades between them. The angled golden seed heads, not flowers or luminous effects, are its silhouette. Tiny white flowers from the master can be a separate accent.",
+  "materials": "Show one straw blade face/edge and a thin bending stalk with an offset dotted seed head. Build a staggered mixed-height three-stalk module, with seed crowns on separate short attachments and empty space between them.",
+  "scale": "Use one repeat cell and same ground pivot; compare top, grazing and Wander distance without claiming measured game dimensions.",
+  "states": "Young olive blades in the same tuft placements, short pale emerging heads. Ripe honey-gold angled plumes over soft warm-green blades. Dry ochre and straw, thinned heads catching light without glowing. Only a few bleached stalks and small separate snow pockets; no all-over snow mass.",
+  "clearances": "Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+  "variation": "Change only season and stated density. Vegetation, removable accent and edge dressings stay separate; no waterline needed.",
+  "sourceStatus": "Registered master inspected; no individual plan or art recorded for this assignment before this r01. Await founder approval."
+}

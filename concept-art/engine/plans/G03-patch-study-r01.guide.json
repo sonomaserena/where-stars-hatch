@@ -1,0 +1,184 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "G03-patch-study-r01",
+  "family": "ground-cover@1",
+  "layout": {
+    "hiddenSections": [
+      "waterline"
+    ],
+    "counts": {
+      "edges": 4,
+      "materials": 6
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "One square repeat cell, identical season footprint, readable gap between foliage and ground, removable accents. A light-catching honey-straw mound for open hills, with upright tapered plumes of many little packed seeds and thin warm blades between them. The angled golden seed heads, not flowers or luminous effects, are its silhouette. Tiny white flowers from the master can be a separate accent.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Only G03, third study from left in the bottom row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "patch.patch-views.top": {
+      "label": "TOP VIEW",
+      "subject": "A light-catching honey-straw mound for open hills, with upright tapered plumes of many little packed seeds and thin warm blades between them. The angled golden seed heads, not flowers or luminous effects, are its silhouette. Tiny white flowers from the master can be a separate accent. Orthographic square repeat cell visible on all edges.",
+      "purpose": "A light-catching honey-straw mound for open hills, with upright tapered plumes of many little packed seeds and thin warm blades between them. The angled golden seed heads, not flowers or luminous effects, are its silhouette. Tiny white flowers from the master can be a separate accent. Orthographic square repeat cell visible on all edges.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.grazing": {
+      "label": "GRAZING VIEW",
+      "subject": "Low angle of the same cell; preserve clear blade profiles.",
+      "purpose": "Low angle of the same cell; preserve clear blade profiles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.patch-views.tuft-section": {
+      "label": "TUFT SECTION",
+      "subject": "Show one straw blade face/edge and a thin bending stalk with an offset dotted seed head. Build a staggered mixed-height three-stalk module, with seed crowns on separate short attachments and empty space between them.",
+      "purpose": "Show one straw blade face/edge and a thin bending stalk with an offset dotted seed head. Build a staggered mixed-height three-stalk module, with seed crowns on separate short attachments and empty space between them.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.blade": {
+      "label": "BLADE & LEAF",
+      "subject": "Isolated blade face, edge and detachable accent anatomy. Show one straw blade face/edge and a thin bending stalk with an offset dotted seed head. Build a staggered mixed-height three-stalk module, with seed crowns on separate short attachments and empty space between them.",
+      "purpose": "Isolated blade face, edge and detachable accent anatomy. Show one straw blade face/edge and a thin bending stalk with an offset dotted seed head. Build a staggered mixed-height three-stalk module, with seed crowns on separate short attachments and empty space between them.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Young olive blades in the same tuft placements, short pale emerging heads.",
+      "purpose": "Young olive blades in the same tuft placements, short pale emerging heads.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Ripe honey-gold angled plumes over soft warm-green blades.",
+      "purpose": "Ripe honey-gold angled plumes over soft warm-green blades.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Dry ochre and straw, thinned heads catching light without glowing.",
+      "purpose": "Dry ochre and straw, thinned heads catching light without glowing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Only a few bleached stalks and small separate snow pockets; no all-over snow mass.",
+      "purpose": "Only a few bleached stalks and small separate snow pockets; no all-over snow mass.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.density.seam-sparse": {
+      "label": "SEAM · SPARSE",
+      "subject": "Two side-by-side copies, honest seams, visibly sparse. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "purpose": "Two side-by-side copies, honest seams, visibly sparse. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.density.seam-dense": {
+      "label": "SEAM · DENSE",
+      "subject": "Same join at the fuller planting, still no straight stripe. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "purpose": "Same join at the fuller planting, still no straight stripe. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.density.seam-sparse"
+      ]
+    },
+    "patch.density.path": {
+      "label": "PATH CLEARANCE",
+      "subject": "Keep a clear continuous lane and show tapering edges. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "purpose": "Keep a clear continuous lane and show tapering edges. Stagger sparse wind-combed clusters and fuller hilltop patches, preserving gaps between plumes. Taper the verge with shorter tufts; do not use seed heads to block paths or silhouette landmarks.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-1": {
+      "label": "WANDER",
+      "subject": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "purpose": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-2": {
+      "label": "MOSS EDGE",
+      "subject": "Show moss as neighboring surface at the patch border.",
+      "purpose": "Show moss as neighboring surface at the patch border.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-3": {
+      "label": "LITTER EDGE",
+      "subject": "Show a separately placed litter strip that does not obscure the plant base.",
+      "purpose": "Show a separately placed litter strip that does not obscure the plant base.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-4": {
+      "label": "SNOWY EDGE",
+      "subject": "Show patch edge under small removable snow piles.",
+      "purpose": "Show patch edge under small removable snow piles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    }
+  }
+}

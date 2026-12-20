@@ -1,0 +1,23 @@
+{
+  "code": "G01",
+  "revision": 1,
+  "category": "ground",
+  "title": "Meadow Grass — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    }
+  ],
+  "identity": "A low, soft carpet of short, gently rounded blades. Fresh green tips, butter-green down in the clump, and the little white daisies in the master are occasional, removable accents. Keep the top lumpy and breathable, not a mown lawn or identical starburst tufts.",
+  "materials": "A tight six-to-nine-blade family with blunt rounded tips and a compact basal sheath, plus a low smaller satellite tuft and a separate daisy accent. Show a soft nap on leaf faces, neither a sharp paper edge nor ribbed metal.",
+  "scale": "Use one repeat cell and same ground pivot; compare top, grazing and Wander distance without claiming measured game dimensions.",
+  "states": "Light new rounded blades, one optional white daisy accent. Full fresh soft greens with low white accents sparsely mixed in. Tipped honey-sage blades, smaller pockets of green, and separate dry litter. Short compressed muted oat stubble and sparse removable pearl frost, no daisy.",
+  "clearances": "Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+  "variation": "Change only season and stated density. Vegetation, removable accent and edge dressings stay separate; no waterline needed.",
+  "sourceStatus": "Registered master inspected; no individual plan or art recorded for this assignment before this r01. Await founder approval."
+}

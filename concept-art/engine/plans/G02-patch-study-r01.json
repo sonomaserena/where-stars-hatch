@@ -1,0 +1,23 @@
+{
+  "code": "G02",
+  "revision": 1,
+  "category": "ground",
+  "title": "Tall Wild Grass — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    }
+  ],
+  "identity": "Loose upright and sweeping long blades at a woodland edge, with one deep bend flowing sideways. Olive and soft blade-green predominate. A few seed tips and the small lavender edge flecks in the master are accents, never the strong gold silhouette of G03.",
+  "materials": "Expose a tall single tapered, basally folded blade; introduce two shorter blades that counterbalance the main sweep. Make a repeatable fan clump with a clean hinge at the soil line. Seed wands and occasional lavender verge flowers are detachable, not baked across every tuft.",
+  "scale": "Use one repeat cell and same ground pivot; compare top, grazing and Wander distance without claiming measured game dimensions.",
+  "states": "Fresh upright shoots and two low sweeping edges, sparse and cool-green. Tall olive-green arc with deep gaps at the base and a few subtle seed tips. Warm straw-colored ends over a little olive; arch remains at the same rooted positions. Sparse bent straw blades with separable thin frost; leave a clear open path.",
+  "clearances": "Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+  "variation": "Change only season and stated density. Vegetation, removable accent and edge dressings stay separate; no waterline needed.",
+  "sourceStatus": "Registered master inspected; no individual plan or art recorded for this assignment before this r01. Await founder approval."
+}

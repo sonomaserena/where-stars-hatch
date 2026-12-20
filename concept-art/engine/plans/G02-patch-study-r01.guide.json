@@ -1,0 +1,184 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "G02-patch-study-r01",
+  "family": "ground-cover@1",
+  "layout": {
+    "hiddenSections": [
+      "waterline"
+    ],
+    "counts": {
+      "edges": 4,
+      "materials": 6
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "One square repeat cell, identical season footprint, readable gap between foliage and ground, removable accents. Loose upright and sweeping long blades at a woodland edge, with one deep bend flowing sideways. Olive and soft blade-green predominate. A few seed tips and the small lavender edge flecks in the master are accents, never the strong gold silhouette of G03.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Only G02, second study from left in the bottom row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "patch.patch-views.top": {
+      "label": "TOP VIEW",
+      "subject": "Loose upright and sweeping long blades at a woodland edge, with one deep bend flowing sideways. Olive and soft blade-green predominate. A few seed tips and the small lavender edge flecks in the master are accents, never the strong gold silhouette of G03. Orthographic square repeat cell visible on all edges.",
+      "purpose": "Loose upright and sweeping long blades at a woodland edge, with one deep bend flowing sideways. Olive and soft blade-green predominate. A few seed tips and the small lavender edge flecks in the master are accents, never the strong gold silhouette of G03. Orthographic square repeat cell visible on all edges.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.grazing": {
+      "label": "GRAZING VIEW",
+      "subject": "Low angle of the same cell; preserve clear blade profiles.",
+      "purpose": "Low angle of the same cell; preserve clear blade profiles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.patch-views.tuft-section": {
+      "label": "TUFT SECTION",
+      "subject": "Expose a tall single tapered, basally folded blade; introduce two shorter blades that counterbalance the main sweep. Make a repeatable fan clump with a clean hinge at the soil line. Seed wands and occasional lavender verge flowers are detachable, not baked across every tuft.",
+      "purpose": "Expose a tall single tapered, basally folded blade; introduce two shorter blades that counterbalance the main sweep. Make a repeatable fan clump with a clean hinge at the soil line. Seed wands and occasional lavender verge flowers are detachable, not baked across every tuft.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.blade": {
+      "label": "BLADE & LEAF",
+      "subject": "Isolated blade face, edge and detachable accent anatomy. Expose a tall single tapered, basally folded blade; introduce two shorter blades that counterbalance the main sweep. Make a repeatable fan clump with a clean hinge at the soil line. Seed wands and occasional lavender verge flowers are detachable, not baked across every tuft.",
+      "purpose": "Isolated blade face, edge and detachable accent anatomy. Expose a tall single tapered, basally folded blade; introduce two shorter blades that counterbalance the main sweep. Make a repeatable fan clump with a clean hinge at the soil line. Seed wands and occasional lavender verge flowers are detachable, not baked across every tuft.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Fresh upright shoots and two low sweeping edges, sparse and cool-green.",
+      "purpose": "Fresh upright shoots and two low sweeping edges, sparse and cool-green.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Tall olive-green arc with deep gaps at the base and a few subtle seed tips.",
+      "purpose": "Tall olive-green arc with deep gaps at the base and a few subtle seed tips.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Warm straw-colored ends over a little olive; arch remains at the same rooted positions.",
+      "purpose": "Warm straw-colored ends over a little olive; arch remains at the same rooted positions.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Sparse bent straw blades with separable thin frost; leave a clear open path.",
+      "purpose": "Sparse bent straw blades with separable thin frost; leave a clear open path.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.density.seam-sparse": {
+      "label": "SEAM · SPARSE",
+      "subject": "Two side-by-side copies, honest seams, visibly sparse. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "purpose": "Two side-by-side copies, honest seams, visibly sparse. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.density.seam-dense": {
+      "label": "SEAM · DENSE",
+      "subject": "Same join at the fuller planting, still no straight stripe. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "purpose": "Same join at the fuller planting, still no straight stripe. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.density.seam-sparse"
+      ]
+    },
+    "patch.density.path": {
+      "label": "PATH CLEARANCE",
+      "subject": "Keep a clear continuous lane and show tapering edges. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "purpose": "Keep a clear continuous lane and show tapering edges. Use an asymmetrical backbone of open and compact clumps. A graduated fringe of shorter blades tapers away from the path; retain the silhouette behind the path border and test overlap against a neutral player proxy at Wander distance.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-1": {
+      "label": "WANDER",
+      "subject": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "purpose": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-2": {
+      "label": "MOSS EDGE",
+      "subject": "Show moss as neighboring surface at the patch border.",
+      "purpose": "Show moss as neighboring surface at the patch border.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-3": {
+      "label": "LITTER EDGE",
+      "subject": "Show a separately placed litter strip that does not obscure the plant base.",
+      "purpose": "Show a separately placed litter strip that does not obscure the plant base.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-4": {
+      "label": "SNOWY EDGE",
+      "subject": "Show patch edge under small removable snow piles.",
+      "purpose": "Show patch edge under small removable snow piles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    }
+  }
+}

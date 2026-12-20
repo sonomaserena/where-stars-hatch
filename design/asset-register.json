@@ -2988,7 +2988,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G01-patch-study-r01.md"
+      ],
+      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
     },
     {
       "id": "G02-patch-study",
@@ -3001,7 +3005,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G02-patch-study-r01.md"
+      ],
+      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
     },
     {
       "id": "G03-patch-study",
@@ -3014,7 +3022,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G03-patch-study-r01.md"
+      ],
+      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
     },
     {
       "id": "G04-patch-study",

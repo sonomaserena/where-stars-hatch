@@ -1,0 +1,184 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "G01-patch-study-r01",
+  "family": "ground-cover@1",
+  "layout": {
+    "hiddenSections": [
+      "waterline"
+    ],
+    "counts": {
+      "edges": 4,
+      "materials": 6
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "One square repeat cell, identical season footprint, readable gap between foliage and ground, removable accents. A low, soft carpet of short, gently rounded blades. Fresh green tips, butter-green down in the clump, and the little white daisies in the master are occasional, removable accents. Keep the top lumpy and breathable, not a mown lawn or identical starburst tufts.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Only G01, first study from left in the bottom row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "patch.patch-views.top": {
+      "label": "TOP VIEW",
+      "subject": "A low, soft carpet of short, gently rounded blades. Fresh green tips, butter-green down in the clump, and the little white daisies in the master are occasional, removable accents. Keep the top lumpy and breathable, not a mown lawn or identical starburst tufts. Orthographic square repeat cell visible on all edges.",
+      "purpose": "A low, soft carpet of short, gently rounded blades. Fresh green tips, butter-green down in the clump, and the little white daisies in the master are occasional, removable accents. Keep the top lumpy and breathable, not a mown lawn or identical starburst tufts. Orthographic square repeat cell visible on all edges.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.grazing": {
+      "label": "GRAZING VIEW",
+      "subject": "Low angle of the same cell; preserve clear blade profiles.",
+      "purpose": "Low angle of the same cell; preserve clear blade profiles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.patch-views.tuft-section": {
+      "label": "TUFT SECTION",
+      "subject": "A tight six-to-nine-blade family with blunt rounded tips and a compact basal sheath, plus a low smaller satellite tuft and a separate daisy accent. Show a soft nap on leaf faces, neither a sharp paper edge nor ribbed metal.",
+      "purpose": "A tight six-to-nine-blade family with blunt rounded tips and a compact basal sheath, plus a low smaller satellite tuft and a separate daisy accent. Show a soft nap on leaf faces, neither a sharp paper edge nor ribbed metal.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.blade": {
+      "label": "BLADE & LEAF",
+      "subject": "Isolated blade face, edge and detachable accent anatomy. A tight six-to-nine-blade family with blunt rounded tips and a compact basal sheath, plus a low smaller satellite tuft and a separate daisy accent. Show a soft nap on leaf faces, neither a sharp paper edge nor ribbed metal.",
+      "purpose": "Isolated blade face, edge and detachable accent anatomy. A tight six-to-nine-blade family with blunt rounded tips and a compact basal sheath, plus a low smaller satellite tuft and a separate daisy accent. Show a soft nap on leaf faces, neither a sharp paper edge nor ribbed metal.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Light new rounded blades, one optional white daisy accent.",
+      "purpose": "Light new rounded blades, one optional white daisy accent.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Full fresh soft greens with low white accents sparsely mixed in.",
+      "purpose": "Full fresh soft greens with low white accents sparsely mixed in.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Tipped honey-sage blades, smaller pockets of green, and separate dry litter.",
+      "purpose": "Tipped honey-sage blades, smaller pockets of green, and separate dry litter.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Short compressed muted oat stubble and sparse removable pearl frost, no daisy.",
+      "purpose": "Short compressed muted oat stubble and sparse removable pearl frost, no daisy.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.density.seam-sparse": {
+      "label": "SEAM · SPARSE",
+      "subject": "Two side-by-side copies, honest seams, visibly sparse. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "purpose": "Two side-by-side copies, honest seams, visibly sparse. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.density.seam-dense": {
+      "label": "SEAM · DENSE",
+      "subject": "Same join at the fuller planting, still no straight stripe. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "purpose": "Same join at the fuller planting, still no straight stripe. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.density.seam-sparse"
+      ]
+    },
+    "patch.density.path": {
+      "label": "PATH CLEARANCE",
+      "subject": "Keep a clear continuous lane and show tapering edges. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "purpose": "Keep a clear continuous lane and show tapering edges. Low-to-medium path-border planting; use small islands and sparse offsets, keeping a continuous clear lane. Sparse leaves reveal parchment soil; dense patches fill the ground without forming a hard hedge.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-1": {
+      "label": "WANDER",
+      "subject": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "purpose": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-2": {
+      "label": "MOSS EDGE",
+      "subject": "Show moss as neighboring surface at the patch border.",
+      "purpose": "Show moss as neighboring surface at the patch border.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-3": {
+      "label": "LITTER EDGE",
+      "subject": "Show a separately placed litter strip that does not obscure the plant base.",
+      "purpose": "Show a separately placed litter strip that does not obscure the plant base.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-4": {
+      "label": "SNOWY EDGE",
+      "subject": "Show patch edge under small removable snow piles.",
+      "purpose": "Show patch edge under small removable snow piles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    }
+  }
+}
