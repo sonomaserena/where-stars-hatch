@@ -1,6 +1,6 @@
 # ARC-001 — The Hearth Between Two Stars | Blueprint r02
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's direction: draw the cottage by the blueprint, not by what is in the game now, and make sure it has room for all the cozy things without feeling cramped (“we can change anything in the blueprint or spec or whatever based on your recommendations”). Plan approval is not artwork acceptance, production validation or authorization to spend or transfer restricted references. Generation needs its separate instruction.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r02 on 2026-12-20 in conversation with Claude Code: “No just approve it I trust your updates.” Immutable approval target: 94efd4f68892e2a5339dfa459b9206e2b9beb5ea. Supersedes r01. Drafted by Claude Code on 2026-12-20 at the founder's direction: draw the cottage by the blueprint, not by what is in the game now, and make sure it has room for all the cozy things without feeling cramped (“we can change anything in the blueprint or spec or whatever based on your recommendations”). Plan approval is not artwork acceptance, production validation or authorization to spend or transfer restricted references. Generation needs its separate instruction.
 - Assignment: ARC-001-blueprint, focus sheet, required; category architecture; subject ARC-001 Cottage; Studio family architecture-documentation@1. Same assignment and panel set as r01.
 - Intended output: `ARC-001-blueprint-r02.png` composite for review, from one two-page editable Studio project. Proposed destination `concept-art/places/ARC-001-blueprint-r02.png`, then Asset Foundry.
 - Previous revision: [ARC-001-blueprint-r01](ARC-001-blueprint-r01.md), approved 2026-12-11. It stays approved until the founder approves this revision, which would then supersede it. The r01 sheets already drawn from it are the review that led here.
@@ -189,6 +189,6 @@ Every panel shows the same cottage with the same materials, proportions and open
 ## Handoff
 
 - Saved together: this file, `ARC-001-blueprint-r02.json` and `ARC-001-blueprint-r02.guide.json`. The commit is reported in the handoff message.
-- Approval boundary: awaiting founder approval of this exact revision. Approval supersedes r01 and covers the plan and its guide only. Generation needs the founder's separate instruction.
+- Approval boundary: approved 2026-12-20; supersedes r01. Approval covers the plan and its guide only. Generation needs the founder's separate instruction.
 - Reference images to attach for generation: CF-03, LM-04, and the r01 three-quarter exterior render.
-- Next action: founder review. Separately, rebuild the greybox to §3 and §5 so the founder can walk the new size on her phone.
+- Next action: draft the supplied drawings from §3 and §5 and generate the illustrations from the brief above. Separately, rebuild the greybox to §3 and §5 so the founder can walk the new size on her phone.

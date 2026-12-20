@@ -2,7 +2,7 @@
  "format": "wsh-studio-panel-guide",
  "version": 1,
  "plan": "ARC-001-blueprint-r02",
- "planSha256": "a46cae92fc32bc30dc3406c388bfbb48396d216e7bb1ce132d7fead03a84e1c0",
+ "planSha256": "2f19ecc0e3e2c419579fd8f2f96ffef77694824509bc9a5d14c16e33b55d93f0",
  "family": "architecture-documentation@1",
  "author": "Claude Code, December 20, 2026, with the r02 plan. Organizes the plan per panel; adds no new content.",
  "layout": {
@@ -36,11 +36,11 @@
  "text": {
   "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
   "elevations.header.kicker": "BLUEPRINT · R02 · EMPTY SHELL",
-  "elevations.footer.status": "ARC-001 · r02 · Awaiting approval · All dimensions provisional until the greybox measures them.",
+  "elevations.footer.status": "ARC-001 · r02 · Approved 2026-12-20 · All dimensions provisional until the greybox measures them.",
   "elevations.sidebar.identity-text": "A round, welcoming home for two people and their companion: one open ground floor, a sleeping loft over the back, the fire in a stone nook beneath it.",
   "elevations.sidebar.basis-text": "Cottage specification (D-027), r02 space budget (D-062), CF-03 silhouette, LM-04 construction. Sized for its furniture, not from the game. Empty: no furniture in the primary drawings.",
   "elevations.sidebar.scale-text": "Metres, against the 1.7 m doll. Provisional: Ø 7.0 m inside, 38.5 m², eave 3.4 m, loft deck +2.5 m, ring beam +5.0 m, apex ≈ +7.25 m, door 1.0 × 2.2 m.",
-  "elevations.sidebar.sources-text": "ARC-001-blueprint r02 · source 425c1d1 · CF-03, LM-04 and r01 renders inspected · plan awaiting approval.",
+  "elevations.sidebar.sources-text": "ARC-001-blueprint r02 · source 425c1d1 · CF-03, LM-04 and r01 renders inspected · plan approved 2026-12-20.",
   "elevations.elevations.note": "Provisional · common datum at finished floor",
   "construction.modules.note": "Wall bay · door · roof segment · chimney",
   "construction.furniture.title": "BLOCKOUT OVERLAY — ENVELOPES ONLY"
@@ -354,5 +354,6 @@
   "How large the outside looks on the 7 m planet is decided in ARC-001-exterior; the blueprint documents the true house.",
   "The paired-star emblem is designed in ARC-001-exterior; this sheet marks its position.",
   "No measured envelope yet for the largest companion with wings open; the overlay uses a labelled estimate."
- ]
+ ],
+ "notes": "planSha256 re-pinned 2026-12-20 after the plan file recorded the founder's approval; the guide is otherwise unchanged from 94efd4f."
 }

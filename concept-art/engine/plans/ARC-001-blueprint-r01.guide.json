@@ -2,10 +2,10 @@
  "format": "wsh-studio-panel-guide",
  "version": 1,
  "plan": "ARC-001-blueprint-r01",
- "planSha256": "e8b23638b219db3a5aa649670f8f3184fc8d10164e515c2192b4307003cde521",
+ "planSha256": "a4a3dfe779b2299a9537000c189bf985af0fd9b2adab95c7e371bebd7f5e9236",
  "family": "architecture-documentation@1",
  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-01. Organizes the plan per panel; adds no new content.",
- "notes": "planSha256 re-pinned 2026-12-11 after the plan file recorded the founder's approval; the guide is otherwise byte-for-byte the approved one at 6f565e4.",
+ "notes": "planSha256 re-pinned 2026-12-20 after the plan was marked superseded by r02; the guide is otherwise unchanged. Use the r02 guide.",
  "layout": {
   "counts": {
    "materials": 6,
