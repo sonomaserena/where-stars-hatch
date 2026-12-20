@@ -99,7 +99,7 @@ test('the asset spec labels every value and the Foundry seed is the pending temp
   const readiness = readinessReview(template, p, { register: library.register, currentPlan: plan });
   const spec = assetSpec(template, p, { register: library.register, currentPlan: plan, readiness, foundryTemplate: library.foundry });
   assert.equal(spec.identity.primaryAssetId, 'T01');
-  assert.equal(spec.identity.sheetAssignment.registerStatus, 'reference-registered');
+  assert.equal(spec.identity.sheetAssignment.registerStatus, 'art-approved', 'Cloudblossom has accepted art; Foundry gates remain pending');
   assert.equal(spec.identity.basis, 'register-pointer');
   assert.ok(Object.values(spec.written).every((w) => w.basis === 'proposed'));
   assert.ok(spec.panels.every((x) => ['artistic-reference', 'studio-review'].includes(x.basis)));
