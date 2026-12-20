@@ -1,0 +1,417 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-012-correspondence-r01",
+  "planSha256": "5c2cc299296cc8f4bcc5b386c95e1f929ce4f1e86faf548dea8b20777cd46396",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 4
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The writing desk of The Hearth Between Two Stars, by the same hand as the accepted COL-015 chair, table, cabinet and arched bookcase: honey wood, turned details, small painted leaves, a little brass. FUR-012 a small honey-wood writing desk, 1.0 m wide, on four slender turned legs, its front edge gently curved, a cream felt writing surface, a low gallery of pigeonholes under a softly arched top with a thin painted band of small leaves, one wide shallow drawer with a brass knob and a small brass keyhole. Under the round stained glass (amber, rose and lavender, two faint rings) between the bookcase and a wall shelf, the gallery below the sill. The accepted spindle-back chair FUR-005 pulled up to it. PRP-011 on its honey tray: ribbon-tied letters, rose wax seal, quill in a brass-lidded ink pot, small brass seal. Paper cream, ink brown, wax rose; writing only as soft unreadable lines.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here the felt and paper; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; COL-014 tint panel; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; here the wax; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted Living & storage furniture: the chair FUR-005 (shown unchanged), table, cabinet and arched bookcase. Match the hand.",
+      "required": true
+    },
+    {
+      "id": "wall",
+      "path": "concept-art/places/COL-015-overview-r01-page-2.png",
+      "role": "Accepted reading wall 268 to 330 degrees with the desk envelope under the stained glass, and the chair's construction.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the round stained glass at 285 degrees and the reading corner.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "object.header.title": "FUR-012 — The writing desk",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "object.sidebar.identity-text": "A small honey writing desk under the stained glass: the cosy place to write, seal and keep letters.",
+    "object.sidebar.use-text": "Sit to open the Correspondence Book at a fresh page. Optional: every letter also works from the book anywhere.",
+    "object.sidebar.family-text": "Same hand as the accepted chair and bookcase; chair FUR-005 unchanged; writing set PRP-011 from COL-033.",
+    "object.sidebar.sources-text": "FUR-012 correspondence r01 · source 79c86d7 · COL-015, ARC-001 interior, COL-033 plan inspected · approved under D-066.",
+    "variations.production-notes.text": "Writing shown only as unreadable lines. Paper colours are examples. Stationery, seals, display board and Starpost have their own sheets."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The writing desk straight on, empty: slender turned legs, curved front, cream felt writing surface, the low arched gallery of pigeonholes with its painted leaf band, the wide drawer with brass knob and keyhole.",
+      "purpose": "Front",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same desk from the front left with the accepted spindle-back chair tucked under it.",
+      "purpose": "Three-quarter",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The desk from its side: the depth, the gallery's low profile, the turned legs.",
+      "purpose": "Side",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The desk from behind: the plain honey back of the gallery and the drawer box.",
+      "purpose": "Back",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan of the desk: the felt, the gallery, the drawer's pull-out, the curved front, with sizes.",
+      "purpose": "Top",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "wall",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Tidy",
+      "required": true,
+      "subject": "The desk under the stained glass in daylight, the writing set on its tray, a few letters standing in the pigeonholes, the chair tucked in.",
+      "purpose": "Tidy",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Writing",
+      "required": true,
+      "subject": "A sheet of cream paper on the felt, half covered in soft unreadable lines, the quill resting by the open ink pot, coloured light from the glass across the page.",
+      "purpose": "Writing",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Sealing",
+      "required": true,
+      "subject": "A folded letter with a dab of rose wax and the small brass seal pressed into it.",
+      "purpose": "Sealing",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Drawer open",
+      "required": true,
+      "subject": "The drawer pulled out, holding two ribbon-tied bundles of kept letters, its little brass key in the lock.",
+      "purpose": "Drawer open",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "Under the glass",
+      "required": true,
+      "subject": "Plan and unrolled elevation of the reading wall 268°–318°: the desk centred at 285° under the glass with the gallery below the sill, the bookcase and wall shelf either side, the chair tucked and pulled out with its 0.6 m, and the envelopes of the Orrery's table and the reading lamp.",
+      "purpose": "Under the glass",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "wall",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Sitting to write",
+      "required": true,
+      "subject": "Section through the desk and chair with a seated doll: seat +0.45, desk +0.75, knee room under the drawer, reach to the pigeonholes, and the glass above.",
+      "purpose": "Sitting to write",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "wall",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll sitting at the desk writing a letter in the stained glass's coloured light, and a bear Budling with its chin on the desk's edge, watching the wax seal.",
+      "purpose": "With a resident",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior",
+        "budling"
+      ],
+      "exclude": "Readable writing, text, numbers, glyphs, other furniture, a second person, extra creatures. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Pigeonholes",
+      "required": true,
+      "subject": "Close view of the gallery's arched pigeonholes with two letters standing in them and the painted leaf band above.",
+      "purpose": "Pigeonholes",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Quill and ink",
+      "required": true,
+      "subject": "Close view of the goose quill in the brass-lidded ink pot on the honey tray.",
+      "purpose": "Quill and ink",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "The seal",
+      "required": true,
+      "subject": "Close view of the brass seal lifting from a fresh rose-wax seal pressed with a simple flower.",
+      "purpose": "The seal",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Keyhole",
+      "required": true,
+      "subject": "Close view of the drawer's brass knob and small brass keyhole on the honey drawer front.",
+      "purpose": "Keyhole",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "Glass light",
+      "required": true,
+      "subject": "Close view of amber, rose and lavender light from the stained glass falling across a blank sheet on the cream felt.",
+      "purpose": "Glass light",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "First visit",
+      "required": true,
+      "subject": "The desk nearly bare: the writing set, a short stack of blank paper and empty pigeonholes.",
+      "purpose": "First visit",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Much later",
+      "required": true,
+      "subject": "Every pigeonhole holding letters and postcards, a small parcel on the corner, a pressed flower tucked into one.",
+      "purpose": "Much later",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Evening",
+      "required": true,
+      "subject": "The desk at night lit by a beeswax candle in its brass chamberstick, a letter half written, the stained glass dark above.",
+      "purpose": "Evening",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Two writers",
+      "required": true,
+      "subject": "The desk shared: two letters in progress side by side, one on peach paper and one on lavender, each with its own ribbon, showing two people's colours as examples only.",
+      "purpose": "Two writers",
+      "from": "FUR-012 correspondence plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, glyphs or symbols, other furniture beyond the accepted chair, people unless asked. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Stationery, seals and stamps are COL-043 and COL-044; the display board is COL-047; mailbox, book and paper bird are PRP-024.",
+    "ARC-001-furnished places the desk, Orrery table and reading lamp together."
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "code": "FUR-012",
+  "revision": 1,
+  "category": "furniture",
+  "title": "The writing desk — correspondence focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01-page-2.png",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "design/starpost.md",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-015-overview-r01.md",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "79c86d7639ff480560ee69745e932031f7a4deab"
+    }
+  ],
+  "identity": "The writing desk of The Hearth Between Two Stars, by the same hand as the accepted COL-015 chair, table, cabinet and arched bookcase: honey wood, turned details, small painted leaves, a little brass. FUR-012 a small honey-wood writing desk, 1.0 m wide, on four slender turned legs, its front edge gently curved, a cream felt writing surface, a low gallery of pigeonholes under a softly arched top with a thin painted band of small leaves, one wide shallow drawer with a brass knob and a small brass keyhole. Under the round stained glass (amber, rose and lavender, two faint rings) between the bookcase and a wall shelf, the gallery below the sill. The accepted spindle-back chair FUR-005 pulled up to it. PRP-011 on its honey tray: ribbon-tied letters, rose wax seal, quill in a brass-lidded ink pot, small brass seal. Paper cream, ink brown, wax rose; writing only as soft unreadable lines.",
+  "materials": "Honey wood, cream felt, cream paper, brown ink, rose wax, muted brass, painted leaves, coloured light from leaded glass. Matte, visible grain. Neutral daylight; one evening variant by candle.",
+  "scale": "Common metre scale with the accepted COL-015 furniture and a 1.7 m doll. Desk 1.0 x 0.55 m, top +0.75, gallery to +0.97 below the 1.0 m sill; chair seat +0.45; tray 0.3 x 0.2 m. Provisional.",
+  "states": "Tidy with letters in the pigeonholes; writing; sealing; drawer open with kept letters.",
+  "clearances": "Against the wall at 285 degrees under the stained glass, between the bookcase (about 268 to 278) and the wall shelf near 307; chair needs about 0.6 m pulled out, clear of the Orrery table and reading lamp. ARC-001-furnished places them.",
+  "variation": "Bare on a first visit, full much later, evening by candle, two writers' letters side by side in example colours.",
+  "sourceStatus": "COL-015 and ARC-001 interior accepted; COL-033 approved. Plan approved under D-066 (founder pre-approval). No game change."
+}

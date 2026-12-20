@@ -5189,6 +5189,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
+      "planPaths": [
+        "concept-art/engine/plans/FUR-012-correspondence-r01.md"
+      ],
       "note": "Primary identity is FUR-012; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
     },
     {
