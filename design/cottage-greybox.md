@@ -1,6 +1,6 @@
 # ARC-001 cottage greybox: the first walkable blockout
 
-**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). Every size and position here is provisional. The greybox exists to test them against the [cottage brief](cottage-spec.md) before any blueprint, concept sheet or furniture is drawn. Nothing here is accepted until Serena has walked it on her phone.
+**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). Every size and position here is provisional. The greybox exists to test them against the [cottage brief](cottage-spec.md) before any blueprint, concept sheet or furniture is drawn. Nothing here is accepted until Serena has walked it on her phone. Since D-062 the blueprint leads: [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) sets a 7.0 m room with the fire in an inglenook under the loft's edge, and this greybox is to be rebuilt to it.
 
 ## How to reach it
 

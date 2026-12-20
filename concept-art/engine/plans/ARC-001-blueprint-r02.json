@@ -1,0 +1,63 @@
+{
+ "code": "ARC-001",
+ "revision": 2,
+ "category": "architecture",
+ "title": "The Hearth Between Two Stars — blueprint",
+ "references": [
+  {
+   "path": "AGENTS.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "design/cottage-spec.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "design/cottage-greybox.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/engine/plans/ARC-001-blueprint-r01.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "design/visual-spec.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "design/asset-register.json",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/engine/README.md",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/engine/coverage.json",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/engine/brief.mjs",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  },
+  {
+   "path": "concept-art/places/LM-04-building-kit.png",
+   "commit": "425c1d12df0a13a745bb948d77d2a20266c9dc6f"
+  }
+ ],
+ "identity": "Round Celestial Folkcraft cottage, a real habitable home for two people and their companion: one open ground floor 7.0 m across inside and a partial open sleeping loft over the back third. Fire in a low stone inglenook under the loft's edge; living space in the double-height room in front of it; stone chimney breast rising through the loft between two equal beds; companion nook under the round front window. Preserve the round plan, rose bell-curved shingle roof, paired-star door emblem position, curved doorway, stone plinth and steps, little porch, chimney right of the apex from the front, and CF-03's broad landmark silhouette. Sized from the specification's furniture, not from the current game. Empty blueprint: no furniture in the primary drawings; a separate labelled bounding-volume overlay shows zones, furniture envelopes, two avatars, the largest companion and routes.",
+ "materials": "Cream plaster-look felt walls (#F9D9B3, LM-04 sample), rose shingles (#C96872), mottled fieldstone plinth and chimney (#A07D77, LM-04 sample), honey wood floors, beams and frames (#ECA140, LM-04 sample), lavender painted door (#A99BC9), muted brass (#C98D36, LM-04 sample). Matte throughout; soft sheen on brass only. Sampled values carry LM-04's warm cast and are concept values.",
+ "scale": "Metre scale with the 1.7 m doll. Provisional values from the r02 space budget: inside diameter 7.0 m (about 38.5 m2), wall 0.25 m, 7.5 m outside; plinth 0.4 m with two 0.2 m steps; eave 3.4 m; loft deck +2.5 m over the back third (12.8 m2) with 2.3 m clear beneath and a 1.0 m rail; ring beam about +5.0 m; apex about +7.25 m inside; door 1.0 x 2.2 m hinged right; stair of 13 risers of 0.19 m with 0.25 m goings along the right wall. Every figure marked provisional until the rebuilt greybox measures it. The outside's apparent size on the planet is ARC-001-exterior's decision.",
+ "states": "One neutral daylight state. Openings closed in elevations, open in the door-swing and moving-parts drawings. Seasons, weather, cozy and festive layers and day phases are left to ARC-001-exterior and ARC-001-atmosphere.",
+ "clearances": "Physical asset under the Negative Space and Articulation Protocol: real door and window openings, stairwell at the loft's right-hand corner, open loft edge, rail gaps, masonry chimney breast through the loft with at least 0.6 m to each bed, two dormer openings, eave gap. Door leaf and shutters hinged; curtains separate cloth; smoke an emitter; roof and front wall arc separate groups for the camera cutaway. Attachment points separate parts: lantern brackets, window boxes, trellis, porch hood, Starpost post, chimney cap. Verify door swing against the companion nook, the nook with the largest companion's wings open, two avatars passing, stair headroom, loft standing room and camera visibility of the inglenook in the rebuilt greybox.",
+ "variation": "Roof curve, finial, shingle size, stone pattern, opening proportions and beam spacing may be refined within approval; provisional numbers change when the blockout measures them. Moving a zone, adding or removing an opening, or changing the loft's share or position needs a new revision.",
+ "sourceStatus": "CF-03 and LM-04 inspected firsthand for r01 and unchanged; r01 sheet renders supplied by the founder as conversation attachments on 2026-12-20 and inspected, not in repository custody. Current game exterior deliberately not used. Plan awaiting founder approval; no artwork generated."
+}
