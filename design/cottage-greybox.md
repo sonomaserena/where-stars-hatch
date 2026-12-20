@@ -37,6 +37,7 @@ These are observations from the tests and one headless phone-browser pass (an em
 - Walking toward the fire lifts the loft away, and the inglenook reads as a low stone recess with the stove inside it.
 - On the loft the shallower roof crossed the view, so the greybox now hides more of the near roof while you are up there.
 - The beds keep at least 0.6 m from the chimney breast (tested). A storage chest at a bed's foot would overhang the rail, so the chests stand beside the beds instead. That is a small departure from r02 §3, to settle in the furnished plan.
+- Serena's first walk (December 20, 2026): “Much roomier.” She noticed the right-hand bed's box sits where you step off the stair. It does: at 134° the bed spans about 122°–146°, and the landing ends at 124°. The boxes are placeholders with no collision, so nothing needs fixing in the greybox. But the real bed would be in the way too, so the furnished plan should move or turn that bed clear of the landing while keeping 0.6 m from the chimney breast.
 - Tap-to-travel climbs to the loft and back down (tested), and the stair's action button shows at its foot but not in the companion nook (checked).
 
 ## Not in the greybox yet
