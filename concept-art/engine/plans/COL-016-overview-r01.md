@@ -100,3 +100,10 @@ Three kitchen pieces from the same hand as the accepted beds and armchairs, on w
 ## Handoff
 
 Saved with its brief and guide. Approved 2026-12-20; Momo picks it up from the repository. Next: the founder reviews the pages Momo draws. After the three furniture collections come the focused sheets (sleeping arrangements, growth bed, hearth and cake, Dressing Nook, correspondence). No game change.
+
+## Review record
+
+Founder accepted both Cottage Kitchen pages on 2026-12-20 after visual review. Approved for concept art only. Page 2 governs the provisional plan and cabinet swing directions; page 1 is an appearance study. Dimensions and clearances have not been fit-tested. No game changes.
+
+- Page 1: [COL-016-overview-r01.png](../../places/COL-016-overview-r01.png) · SHA-256 `1b2252473f7ea3900cce83ea9c3389593b12a1c5a77c88a2374444ce944e4bd6`.
+- Page 2: [COL-016-overview-r01-page-2.png](../../places/COL-016-overview-r01-page-2.png) · SHA-256 `08983823dc850de5cdb28e4a292a0cd64b712f40228aeffd66c9456650c8b610`.
