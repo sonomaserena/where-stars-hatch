@@ -1,0 +1,199 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-037-habitat-composition-r01",
+  "family": "system-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "cases": 4,
+      "comparison": 2,
+      "materials": 5
+    },
+    "hiddenPages": [
+      "conditions"
+    ]
+  },
+  "notes": "One compact composition plate. Keep notes short and the environment panels visually dominant.",
+  "consistency": "Celestial Folkcraft: felted moss and cap wool, layered cut-cloth earth, matte hand stitching, dusk made with muted ink blue rather than neon. Small cap-and-stem silhouettes remain readable at phone width. Only the accepted Mooncap may emit; use a soft local crescent-like rim, never a luminous ring. No movement effects, swirling glitter, encounter icon, forced event, gate, reward or performance claim. No new character, fungus or mesh design.",
+  "references": [
+    {
+      "id": "col-036",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Approved group silhouettes and relative scale; not ring geometry.",
+      "required": true
+    },
+    {
+      "id": "bot-021",
+      "path": "concept-art/environment/BOT-021-species-study-r01.png",
+      "role": "A few red caps at the far edge, away from the clear route.",
+      "required": true
+    },
+    {
+      "id": "bot-022",
+      "path": "concept-art/environment/BOT-022-species-study-r01.png",
+      "role": "Low ochre folds accent one side; keep approved form.",
+      "required": true
+    },
+    {
+      "id": "bot-023",
+      "path": "concept-art/environment/BOT-023-species-study-r01.png",
+      "role": "Low cream buttons near moss; ordinary non-emissive form.",
+      "required": true
+    },
+    {
+      "id": "bot-024",
+      "path": "concept-art/environment/BOT-024-species-study-r01.png",
+      "role": "Place only on a grounded fallen-wood edge, never as upright ring posts.",
+      "required": true
+    },
+    {
+      "id": "bot-025",
+      "path": "concept-art/environment/BOT-025-species-study-r01.png",
+      "role": "Tiny low clusters fill selected gaps, not the whole circumference.",
+      "required": true
+    },
+    {
+      "id": "bot-026",
+      "path": "concept-art/environment/BOT-026-species-study-r01.png",
+      "role": "Small subdued patch; only this species can glow and only when shown on.",
+      "required": true
+    }
+  ],
+  "panels": {
+    "system.overview.overview": {
+      "label": "MUSHROOM HOLLOW",
+      "subject": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Ordinary daytime. The inviting path and quiet clearing are the hero, not a featureless catalog of species.",
+      "purpose": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Ordinary daytime. The inviting path and quiet clearing are the hero, not a featureless catalog of species.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.diagram.diagram": {
+      "label": "AN OPEN ROUTE",
+      "subject": "Overhead wool-paper plan of the same clearing; show path and clear exit, broken cap arcs, small gaps, one separate fallen-wood shelf module and an unplanted interior. No grid or prescribed dimensions.",
+      "purpose": "Overhead wool-paper plan of the same clearing; show path and clear exit, broken cap arcs, small gaps, one separate fallen-wood shelf module and an unplanted interior. No grid or prescribed dimensions.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.cases.case-1": {
+      "label": "ORDINARY DAY",
+      "subject": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Soft daytime; no glow and no encounter figures.",
+      "purpose": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Soft daytime; no glow and no encounter figures.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.cases.case-2": {
+      "label": "ORDINARY NIGHT",
+      "subject": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same view and scale as day; moonlit edges, passable route and no encounter figures. Show Mooncap off for a clean control.",
+      "purpose": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same view and scale as day; moonlit edges, passable route and no encounter figures. Show Mooncap off for a clean control.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.cases.case-3": {
+      "label": "QUIET ENCOUNTER",
+      "subject": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same night exposure and route as ordinary night. On an eligible evening, a single dim Mooncap patch, Fern waiting off the route, a small curious companion near the margin and a single tiny moth. No blocked exit, implied chase or mandatory interaction. Use neutral silhouettes only for companions, resident and moth.",
+      "purpose": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same night exposure and route as ordinary night. On an eligible evening, a single dim Mooncap patch, Fern waiting off the route, a small curious companion near the margin and a single tiny moth. No blocked exit, implied chase or mandatory interaction. Use neutral silhouettes only for companions, resident and moth.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.cases.case-4": {
+      "label": "QUIET AGAIN",
+      "subject": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same night camera with figures absent; resting caps and the same unobstructed exit. Do not imply a required event sequence; this is an ordinary return comparison.",
+      "purpose": "A shallow woodland clearing in three-quarter view. One pale soil route enters at lower left and continues around the near edge toward an open exit at upper right. A low mossy root at back left, a paired stone at the near mouth and an empty off-path patch inside the irregular ring stay fixed across views. The ring has broken arcs and uneven gaps, not a geometric wreath. Same night camera with figures absent; resting caps and the same unobstructed exit. Do not imply a required event sequence; this is an ordinary return comparison.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-021",
+        "bot-022",
+        "bot-023",
+        "bot-024",
+        "bot-025",
+        "bot-026"
+      ],
+      "required": true
+    },
+    "system.comparison.compare-1": {
+      "label": "REUSABLE MODULES",
+      "subject": "Cutaway-free near-edge detail: soil colony of cream buttons and tiny clusters versus shelf attached to fallen wood. Leave editable placement gaps; do not model new assets.",
+      "purpose": "Cutaway-free near-edge detail: soil colony of cream buttons and tiny clusters versus shelf attached to fallen wood. Leave editable placement gaps; do not model new assets.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "bot-023",
+        "bot-024",
+        "bot-025"
+      ],
+      "required": true
+    },
+    "system.comparison.compare-2": {
+      "label": "SCALE AT THE EDGE",
+      "subject": "Same path margin and scale cues: generic Fern silhouette as resident height, smaller companion at the margin, tiny stationary moth. Keep the clear travel line; no final character details, rigging or wildlife animation.",
+      "purpose": "Same path margin and scale cues: generic Fern silhouette as resident height, smaller companion at the margin, tiny stationary moth. Keep the clear travel line; no final character details, rigging or wildlife animation.",
+      "mode": "generate",
+      "from": "§1 Composition and comparisons",
+      "references": [
+        "col-036",
+        "bot-023",
+        "bot-026"
+      ],
+      "required": true
+    }
+  },
+  "text": {
+    "system.sidebar.system-text": "One hollow, a broken ring, an always-open route.",
+    "system.sidebar.rules-text": "Only the Mooncap can emit; visits without an encounter are normal.",
+    "system.sidebar.read-text": "Keep the same camera, landmarks and clear route.",
+    "system.sidebar.sources-text": "Approved lineup and six species studies; scale silhouettes are illustrative."
+  }
+}
