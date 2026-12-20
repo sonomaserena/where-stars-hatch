@@ -3,7 +3,7 @@
 - Status: `approved` (2026-12-20)
 - Rendering approval: “Render all three” on December 20, 2026 at 3:01 a.m. Pacific for the [exact saved r01 plan and guide](https://github.com/sonomaserena/where-stars-hatch/blob/0cb28ac6c0710446441fd2cf7ea86e602b7c3980/concept-art/engine/plans/BOT-011-species-study-r01.md). Artistic acceptance is separate.
 - Lantern Workshop LW-08 · `BOT-011-species-study` · required focused botanical study (BOT-001 / COL-BOT-04).
-- Planned art: `concept-art/environment/BOT-011-species-study-r01.png`, paired companion only if full coverage will not stay readable. No artwork accepted.
+- Planned art: `concept-art/environment/BOT-011-species-study-r01.png`, paired companion only if full coverage will not stay readable. The exact illustrated sheet is accepted as concept art.
 
 ## 1. Art and panel plan
 
@@ -38,3 +38,12 @@ Use the [Asset Register](../../../design/asset-register.json), [Living Rhythm](.
 - [Moon Garden / LM-01](https://github.com/sonomaserena/where-stars-hatch/blob/c2dd30a5448a3c88e59597dd6b3986354173c4cf/concept-art/places/LM-01-moon-garden.png) · SHA-256 `78524dad2ae5cce2e23746cddbc81e70d05c5472ed058a0fd4b164562f3aeed8`. Textile and scale reference only.
 
 Use the [panel guide](BOT-011-species-study-r01.guide.json) in Studio. Inspect actual full-size and reduced-width artwork against the frozen identity and required panels. Correct material omissions or mistaken attachments while preserving good parts. No picking claim for this species. Existing dandelion sugar, pink dock lily dew and Moon Garden mechanics stay intact. No foraging, new ingredients, geometry, production acceptance, deployment, paid generation or runtime changes.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/BOT-011-species-study-r01.png`
+- **Artwork:** [BOT-011-species-study-r01.png](../../environment/BOT-011-species-study-r01.png), 1536 × 1024 PNG, 2,432,523 bytes. SHA-256: `9204e08c53a904aef3d888858ac6d8817c383304c5e5a5671fb31b325b80aa7e`.
+
+Founder artistic verdict: approved.
+
+**Agent review:** `appearance reference`. Serena accepted the exact rendered sheet on December 20, 2026. Momo and independent reviewer Selvedge inspected the final PNG at full and reduced width against COL-035. The matte upward-facing cups, distinct lobed foliage and grounded branching crown match the approved lineup. No picking or recipe cues. Palette chips and scale figures are illustrative; this is not a model, true rotation, seasonal calendar, game or device validation.

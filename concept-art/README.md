@@ -167,3 +167,6 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Dandelion r01](environment/BOT-009-species-study-r01.png) · [Plan and review](engine/plans/BOT-009-species-study-r01.md)
 - [Daisy r01](environment/BOT-010-species-study-r01.png) · [Plan and review](engine/plans/BOT-010-species-study-r01.md)
 - [Chamomile r01](environment/BOT-017-species-study-r01.png) · [Plan and review](engine/plans/BOT-017-species-study-r01.md)
+- [Buttercup r01](environment/BOT-011-species-study-r01.png) · [Plan and review](engine/plans/BOT-011-species-study-r01.md)
+- [Lavender r01](environment/BOT-016-species-study-r01.png) · [Plan and review](engine/plans/BOT-016-species-study-r01.md)
+- [Cosmos r01](environment/BOT-018-species-study-r01.png) · [Plan and review](engine/plans/BOT-018-species-study-r01.md)
