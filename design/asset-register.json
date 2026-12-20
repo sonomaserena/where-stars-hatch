@@ -3523,7 +3523,7 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/COL-014-overview-r01.md"
       ],
