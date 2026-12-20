@@ -105,3 +105,12 @@ Four everyday pieces from the same hand as the accepted beds and armchairs, in h
 ## Handoff
 
 Saved with its brief and guide. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After this comes Kitchen (COL-016). No game change.
+
+## Review record
+
+The founder accepted both Living & Storage pages as concept art on December 20, 2026. Momo and Selvedge visually reviewed the exact delivered pages. The sheets cover the matching rush-seat chairs, tripod pedestal table, low painted cabinet and two shelf forms, with member views and schematic room placements. The art was made from this brief and the approved cottage and furniture references, not from the temporary in-game layout.
+
+- Page 1: `concept-art/places/COL-015-overview-r01.png` (SHA-256 `ab6e463457dba27ae70f5bf99c577244be1ce4e5f966878b63e101e5cce0286f`).
+- Page 2: `concept-art/places/COL-015-overview-r01-page-2.png` (SHA-256 `3f48607e2191b68ca1c362d2dab8513a056d6cc1ab984259e9a5a2a69ac3eebe`).
+
+Appearance only. The plan governs exact placement; model fit, clearance and gameplay are unverified. No game files changed.
