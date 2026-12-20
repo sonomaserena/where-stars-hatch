@@ -1,0 +1,247 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-013-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use the Studio’s form and colony pages, or a legible combined review plate. Hide optional waterline and map plates; only Forget-me-not may show a shallow moist bank in its colony study, with rooted land plants.",
+  "consistency": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "role": "Exact previous founder-accepted species identity, not unrelated flowers or new habitats.",
+      "required": true
+    },
+    {
+      "id": "study-format",
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "role": "Matching four-band study format and tactile finish only. Never copy Lavender’s form.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "purpose": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Lift a single heart-shaped felt leaf, showing its basal notch, pale vein fan and distinct leaf stalk emerging at the notch.",
+      "purpose": "Lift a single heart-shaped felt leaf, showing its basal notch, pale vein fan and distinct leaf stalk emerging at the notch.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & BASAL CROWN",
+      "subject": "Show the short separate leaf stalks and curved flower stalk sharing the same grounded basal crown; keep the violet's throat and lower-lip form evident on the side.",
+      "purpose": "Show the short separate leaf stalks and curved flower stalk sharing the same grounded basal crown; keep the violet's throat and lower-lip form evident on the side.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD & BLOOM",
+      "subject": "One folded plum bud held on a low bowed stem. One asymmetric sideways open flower with a rounded lower lip; keep the broad heart-leaf fan.",
+      "purpose": "One folded plum bud held on a low bowed stem. One asymmetric sideways open flower with a rounded lower lip; keep the broad heart-leaf fan.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "A faded folded flower and sparse stems at the same base; no halo, harvest, forage or food cue.",
+      "purpose": "A faded folded flower and sparse stems at the same base; no halo, harvest, forage or food cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "purpose": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Low new heart leaves and one tight bud.",
+      "purpose": "Low new heart leaves and one tight bud.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Open sideways plum flower.",
+      "purpose": "Open sideways plum flower.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Sparse faded flower and subdued leaves.",
+      "purpose": "Sparse faded flower and subdued leaves.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Low near-ground basal crown without flowers.",
+      "purpose": "Low near-ground basal crown without flowers.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Repeat small irregular low heart-leaf clumps beneath an implied shaded canopy, broken openings through the patch and a safe walking lane. No additional named companion plants.",
+      "purpose": "Repeat small irregular low heart-leaf clumps beneath an implied shaded canopy, broken openings through the patch and a safe walking lane. No additional named companion plants.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Shaded woodland. Show a grounded colony taper and a visibly open route.",
+      "purpose": "Shaded woodland. Show a grounded colony taper and a visibly open route.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "One folded plum bud held on a low bowed stem.",
+      "purpose": "One folded plum bud held on a low bowed stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN",
+      "subject": "One asymmetric sideways open flower with a rounded lower lip; keep the broad heart-leaf fan.",
+      "purpose": "One asymmetric sideways open flower with a rounded lower lip; keep the broad heart-leaf fan.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "A faded folded flower and sparse stems at the same base; no halo, harvest, forage or food cue.",
+      "purpose": "A faded folded flower and sparse stems at the same base; no halo, harvest, forage or food cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

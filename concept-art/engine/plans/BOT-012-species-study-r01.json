@@ -1,0 +1,23 @@
+{
+  "code": "BOT-012",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Forget-me-not — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    },
+    {
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    }
+  ],
+  "identity": "Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+  "materials": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "scale": "Matched four views, neutral resident and phone-distance silhouette, on shared soil without numbers.",
+  "states": "Bud: Tight miniature buds in a branched spray, same basal leaves. Open: Low open spray with five soft lobes and pinpoint pale centers. Spent: A few small spent heads on the same branches; do not add white seed puffs or a harvest icon. Spring: New low leaves and fine buds. Summer: Small open blue spray. Autumn: Sparse fading clusters and muted leaves. Dormant: Low quiet basal leaves or remnant at soil; no flower.",
+  "clearances": "Use separated low felt sprays along the damp bank or woodland path, with a visible unplanted walking lane. Roots remain on land above the waterline; no aquatic rooting or pond-system additions.",
+  "variation": "Show the softer lighter underside of one small elliptic leaf with a tapered point, gently rolled edge and visible midrib. Show little branching stems, individual flower stalks and low leaf attachment; the basal crown is rooted in damp soil, not in the pond.",
+  "sourceStatus": "Exact founder-accepted Shade & Moonlight artwork is the identity authority. Plan awaiting render decision."
+}

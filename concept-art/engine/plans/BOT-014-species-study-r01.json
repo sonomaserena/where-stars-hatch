@@ -1,0 +1,23 @@
+{
+  "code": "BOT-014",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Bluebell — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    },
+    {
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    }
+  ],
+  "identity": "Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+  "materials": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "scale": "Matched four views, neutral resident and phone-distance silhouette, on shared soil without numbers.",
+  "states": "Bud: Several tight hanging buds along one curved stem. Open: Small open downward tubular bells in a one-sided chain; optional subtle flared edges. Spent: Sparse drooped forms on the same curved stem, with dried closed bells. No bulb scavenging, picking or use. Spring: Thin leaves and a bowed stem with developing buds. Summer: Peak display of gently drooping blue-lavender bells. Autumn: A sparse spent stem at the same footprint, subdued leaves. Dormant: Low leaf remnant or bare ground crown; no standing open bell.",
+  "clearances": "Lightly stagger multiple same-species stems in a loose grove edge, leaving separations between the bowed profiles and a distinct path. No blanket planting or new seasonal spawning claim.",
+  "variation": "Show a pale narrow strap leaf reverse, gentle fold and a restrained linear felt seam, rather than a wide leaf. Show the bowed stem rising separately from a narrow-leaved base at soil contact, with an inset showing a pendant neck attaching to the upper stem. Keep the crown visible instead of only the bell.",
+  "sourceStatus": "Exact founder-accepted Shade & Moonlight artwork is the identity authority. Plan awaiting render decision."
+}

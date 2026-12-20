@@ -1,0 +1,23 @@
+{
+  "code": "BOT-013",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Violet — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    },
+    {
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "commit": "5f0ef583d5c33e9978ab1ead25a71593439d7b69"
+    }
+  ],
+  "identity": "Match the accepted low deep-plum violet: one strongly asymmetric sideways flower, broad lower lip with a small soft pale throat accent, one secondary bud, and a fan of heart-shaped leaves. Keep the basal heart foliage low and splayed, not a spiky tower, broad daisy wheel, or raceme.",
+  "materials": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "scale": "Matched four views, neutral resident and phone-distance silhouette, on shared soil without numbers.",
+  "states": "Bud: One folded plum bud held on a low bowed stem. Open: One asymmetric sideways open flower with a rounded lower lip; keep the broad heart-leaf fan. Spent: A faded folded flower and sparse stems at the same base; no halo, harvest, forage or food cue. Spring: Low new heart leaves and one tight bud. Summer: Open sideways plum flower. Autumn: Sparse faded flower and subdued leaves. Dormant: Low near-ground basal crown without flowers.",
+  "clearances": "Repeat small irregular low heart-leaf clumps beneath an implied shaded canopy, broken openings through the patch and a safe walking lane. No additional named companion plants.",
+  "variation": "Lift a single heart-shaped felt leaf, showing its basal notch, pale vein fan and distinct leaf stalk emerging at the notch. Show the short separate leaf stalks and curved flower stalk sharing the same grounded basal crown; keep the violet's throat and lower-lip form evident on the side.",
+  "sourceStatus": "Exact founder-accepted Shade & Moonlight artwork is the identity authority. Plan awaiting render decision."
+}

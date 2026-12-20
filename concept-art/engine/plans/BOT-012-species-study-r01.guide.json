@@ -1,0 +1,247 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-012-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use the Studio’s form and colony pages, or a legible combined review plate. Hide optional waterline and map plates; only Forget-me-not may show a shallow moist bank in its colony study, with rooted land plants.",
+  "consistency": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "role": "Exact previous founder-accepted species identity, not unrelated flowers or new habitats.",
+      "required": true
+    },
+    {
+      "id": "study-format",
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "role": "Matching four-band study format and tactile finish only. Never copy Lavender’s form.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "purpose": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Show the softer lighter underside of one small elliptic leaf with a tapered point, gently rolled edge and visible midrib.",
+      "purpose": "Show the softer lighter underside of one small elliptic leaf with a tapered point, gently rolled edge and visible midrib.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & BASAL CROWN",
+      "subject": "Show little branching stems, individual flower stalks and low leaf attachment; the basal crown is rooted in damp soil, not in the pond.",
+      "purpose": "Show little branching stems, individual flower stalks and low leaf attachment; the basal crown is rooted in damp soil, not in the pond.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD & BLOOM",
+      "subject": "Tight miniature buds in a branched spray, same basal leaves. Low open spray with five soft lobes and pinpoint pale centers.",
+      "purpose": "Tight miniature buds in a branched spray, same basal leaves. Low open spray with five soft lobes and pinpoint pale centers.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "A few small spent heads on the same branches; do not add white seed puffs or a harvest icon.",
+      "purpose": "A few small spent heads on the same branches; do not add white seed puffs or a harvest icon.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "purpose": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted low branched spray of tiny pond-blue, five-lobed round blossoms with pinprick light centers, above soft broad sage leaves. Several groups of tiny heads leave airy gaps; do not inflate them to Daisy size or make them hang like Bluebell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "New low leaves and fine buds.",
+      "purpose": "New low leaves and fine buds.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Small open blue spray.",
+      "purpose": "Small open blue spray.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Sparse fading clusters and muted leaves.",
+      "purpose": "Sparse fading clusters and muted leaves.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Low quiet basal leaves or remnant at soil; no flower.",
+      "purpose": "Low quiet basal leaves or remnant at soil; no flower.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Use separated low felt sprays along the damp bank or woodland path, with a visible unplanted walking lane. Roots remain on land above the waterline; no aquatic rooting or pond-system additions.",
+      "purpose": "Use separated low felt sprays along the damp bank or woodland path, with a visible unplanted walking lane. Roots remain on land above the waterline; no aquatic rooting or pond-system additions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Damp pond banks and woodland margins. Show a grounded colony taper and a visibly open route.",
+      "purpose": "Damp pond banks and woodland margins. Show a grounded colony taper and a visibly open route.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "Tight miniature buds in a branched spray, same basal leaves.",
+      "purpose": "Tight miniature buds in a branched spray, same basal leaves.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN",
+      "subject": "Low open spray with five soft lobes and pinpoint pale centers.",
+      "purpose": "Low open spray with five soft lobes and pinpoint pale centers.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "A few small spent heads on the same branches; do not add white seed puffs or a harvest icon.",
+      "purpose": "A few small spent heads on the same branches; do not add white seed puffs or a harvest icon.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

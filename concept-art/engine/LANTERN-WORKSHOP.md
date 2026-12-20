@@ -73,3 +73,7 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 [Buttercup](plans/BOT-011-species-study-r01.md), [Lavender](plans/BOT-016-species-study-r01.md), [Cosmos](plans/BOT-018-species-study-r01.md) complete the proposed individual studies for the Meadow & Cottage half of COL-035 once the exact artwork is accepted. One rendering decision for the batch; no artwork or game implementation is approved by this planning record.
 
 **LW-08 closeout · December 20, 2026.** Buttercup, Lavender and Cosmos were accepted. All six focused Meadow & Cottage concept studies now have founder approval. The Shade & Moonlight individual studies and other production work are separate. Exact assets and reviews are recorded in the three plans.
+
+## LW-09 · Forget-me-not, Violet and Bluebell
+
+[Forget-me-not](plans/BOT-012-species-study-r01.md), [Violet](plans/BOT-013-species-study-r01.md), [Bluebell](plans/BOT-014-species-study-r01.md) begin the focused Shade & Moonlight studies under the approved COL-035 appearance reference. Plans and Studio guides are ready for one founder rendering decision; no artwork accepted or game behavior changed.

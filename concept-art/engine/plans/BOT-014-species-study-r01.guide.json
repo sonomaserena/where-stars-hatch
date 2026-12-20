@@ -1,0 +1,247 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-014-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use the Studio’s form and colony pages, or a legible combined review plate. Hide optional waterline and map plates; only Forget-me-not may show a shallow moist bank in its colony study, with rooted land plants.",
+  "consistency": "Match the prior four-band botanical study format: warm parchment, restrained ink blue, pale ochre borders, matte layered wool and sparing stitched details. Use the same relative perspective, light and scale across four angles, explicit soil attachment and large legible shape details. No measurement or true model rotation claim.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "role": "Exact previous founder-accepted species identity, not unrelated flowers or new habitats.",
+      "required": true
+    },
+    {
+      "id": "study-format",
+      "path": "concept-art/environment/BOT-016-species-study-r01.png",
+      "role": "Matching four-band study format and tactile finish only. Never copy Lavender’s form.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "purpose": "Same mature specimen at this view, grounded, with silhouette and attachments readable. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "purpose": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Show a pale narrow strap leaf reverse, gentle fold and a restrained linear felt seam, rather than a wide leaf.",
+      "purpose": "Show a pale narrow strap leaf reverse, gentle fold and a restrained linear felt seam, rather than a wide leaf.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & BASAL CROWN",
+      "subject": "Show the bowed stem rising separately from a narrow-leaved base at soil contact, with an inset showing a pendant neck attaching to the upper stem. Keep the crown visible instead of only the bell.",
+      "purpose": "Show the bowed stem rising separately from a narrow-leaved base at soil contact, with an inset showing a pendant neck attaching to the upper stem. Keep the crown visible instead of only the bell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD & BLOOM",
+      "subject": "Several tight hanging buds along one curved stem. Small open downward tubular bells in a one-sided chain; optional subtle flared edges.",
+      "purpose": "Several tight hanging buds along one curved stem. Small open downward tubular bells in a one-sided chain; optional subtle flared edges.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "Sparse drooped forms on the same curved stem, with dried closed bells. No bulb scavenging, picking or use.",
+      "purpose": "Sparse drooped forms on the same curved stem, with dried closed bells. No bulb scavenging, picking or use.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "purpose": "Show the same plant at reduced scale in one dark value: do not rely on hue or letters. Match the accepted Bluebell silhouette: one long visibly bowed stem, small blue-lavender tubular bells drooping sequentially from one side, with thin strap foliage at the base. Back and side still respect the same bent raceme. Distinguish from upright Lavender, tall Foxglove’s stacked tubes, Snowdrop’s lone white flower and Moonbell’s upward crescent bowls. No glow.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Thin leaves and a bowed stem with developing buds.",
+      "purpose": "Thin leaves and a bowed stem with developing buds.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Peak display of gently drooping blue-lavender bells.",
+      "purpose": "Peak display of gently drooping blue-lavender bells.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "A sparse spent stem at the same footprint, subdued leaves.",
+      "purpose": "A sparse spent stem at the same footprint, subdued leaves.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Low leaf remnant or bare ground crown; no standing open bell.",
+      "purpose": "Low leaf remnant or bare ground crown; no standing open bell.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Lightly stagger multiple same-species stems in a loose grove edge, leaving separations between the bowed profiles and a distinct path. No blanket planting or new seasonal spawning claim.",
+      "purpose": "Lightly stagger multiple same-species stems in a loose grove edge, leaving separations between the bowed profiles and a distinct path. No blanket planting or new seasonal spawning claim.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Woodland grove. Show a grounded colony taper and a visibly open route.",
+      "purpose": "Woodland grove. Show a grounded colony taper and a visibly open route.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "Several tight hanging buds along one curved stem.",
+      "purpose": "Several tight hanging buds along one curved stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN",
+      "subject": "Small open downward tubular bells in a one-sided chain; optional subtle flared edges.",
+      "purpose": "Small open downward tubular bells in a one-sided chain; optional subtle flared edges.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Sparse drooped forms on the same curved stem, with dried closed bells. No bulb scavenging, picking or use.",
+      "purpose": "Sparse drooped forms on the same curved stem, with dried closed bells. No bulb scavenging, picking or use.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}
