@@ -104,3 +104,10 @@ A small honey-wood writing desk under a round stained-glass window, from the sam
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the correspondence displays (COL-047). No game change.
+
+## Review record
+
+Founder accepted both Writing Desk pages on 2026-12-20 after independent visual review. Approved for concept art only. The approved reading-wall plan governs placement and gallery height; setting variations are illustrative. The desk is optional and uses the same portable Correspondence Book. This acceptance does not cover final stationery, lighting, reach, clearances, mechanisms or game behavior. No game changes.
+
+- Page 1: [FUR-012-correspondence-r01.png](../../places/FUR-012-correspondence-r01.png) · SHA-256 `94ea48c0b8604424b743f1d621e25e03c9a224bb761d1f6c04bef0b6e46b1e8c`.
+- Page 2: [FUR-012-correspondence-r01-page-2.png](../../places/FUR-012-correspondence-r01-page-2.png) · SHA-256 `32b132ad98c0d2cae652aff03eff57fa2d5669c93033a211fafa9c24f764771c`.

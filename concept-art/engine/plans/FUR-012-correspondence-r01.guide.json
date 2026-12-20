@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-012-correspondence-r01",
-  "planSha256": "5c2cc299296cc8f4bcc5b386c95e1f929ce4f1e86faf548dea8b20777cd46396",
+  "planSha256": "10d5ceac2fa5e945aad4d2fc80b20a4f7cd213892f6b39d1baf8e8d148c80e93",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {
