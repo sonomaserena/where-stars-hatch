@@ -133,3 +133,13 @@ Founder approved the four reviewed appearance pages for COL-008 and MAT-015 on D
 ### LW-18 closeout — Playable Character Expressions
 
 The founder accepted the corrected CH-10 expression sheet on December 20, 2026. The independent visual review confirmed the same worried expression across three sample tones and that Content and Sleepy read differently. Approved as an appearance reference only. Existing Studio drafts, the CH-10 turnaround, MAT-015 and the game are unchanged.
+
+### LW-19 closeout — The Hearth Between Two Stars, r02
+
+Founder accepted both exact r02 pages on December 20, 2026, as provisional concept art. The earlier r01 artwork remains on hold and was not added to the register. The r02 brief (D-062) governed the geometry; the temporary game layout was not used. CF-03, LM-04 and the r01 exterior informed appearance only.
+
+- **Agent review:** `appearance reference`. Momo and Selvedge opened both exact PNGs at full and reduced scale. The revision separates established visual identity from the new 7.0 m interior target, rear-third loft, low inglenook and companion nook beneath the round front window. Fit, clearances, articulation and game implementation are not approved or changed.
+- Page 1: `concept-art/places/ARC-001-blueprint-r02.png` · 1800 × 1440 · 828190 bytes · SHA-256 `3ae274c28f2680d64c7f363f683a0c74c2e910fb14045f2500ec43337e6204a9`.
+- Page 2: `concept-art/places/ARC-001-blueprint-r02-page-2.png` · 1800 × 1440 · 843278 bytes · SHA-256 `013451ff61c96423e41819cdef9405751641c194ebc9e2bbab0c2299ef007b55`.
+
+The approved plan and its guide, editable Studio drafts, and the existing game/greybox remain unchanged.

@@ -4983,10 +4983,17 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified",
+      "revision": 2,
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
-      "note": "Empty plans, sections, elevations and separately labelled scaled blockout overlay. Prerequisite to final furniture dimensions."
+      "note": "Empty plans, sections, elevations and separately labelled scaled blockout overlay. Prerequisite to final furniture dimensions.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-001-blueprint-r02.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-001-blueprint-r02.png",
+        "concept-art/places/ARC-001-blueprint-r02-page-2.png"
+      ]
     },
     {
       "id": "ARC-001-furnished",
