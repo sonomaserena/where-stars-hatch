@@ -1,6 +1,6 @@
 # ARC-001 — The Hearth Between Two Stars | Interior r01
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's request ("yes start the interior plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate, spend or transfer restricted references; rendering needs its own instruction.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r01 on 2026-12-20 in conversation with Claude Code: “yes approve this and send to Momo.” Immutable approval target: 0a2d941c8dad8018a3ececaa8bafccf26207d433. The same message sent it to Momo (dots) to draw. Drafted by Claude Code on 2026-12-20 at the founder's request ("yes start the interior plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate, spend or transfer restricted references; rendering needs its own instruction.
 - Assignment: `ARC-001-interior`, required focused architecture sheet; subject ARC-001. Studio family `architecture-documentation@1`. Step 3 of the [cottage specification §9](../../../design/cottage-spec.md#9-mandatory-concept-production-sequence) sequence.
 - Intended output: one two-page Studio concept of the empty interior shell (elevations, plan and section; construction, modules and fit); reviewed PNG pages after visual QA. Proposed destination `concept-art/places/ARC-001-interior-r01.png` and `-page-2.png`.
 - Previous revision: none for the interior. Upstream: [blueprint r02](ARC-001-blueprint-r02.md) (approved, governs geometry) and [exterior r01](ARC-001-exterior-r01.md) (approved, governs what the openings look like from outside).
@@ -113,4 +113,4 @@ Make the master view first: the empty round room from the high front camera, hon
 
 ## Handoff
 
-The brief, the Studio panel guide and this plan are saved together. The next steps, each needing the founder's say-so: approve this plan; authorize rendering; review the pages. After that come the furniture collection plans, starting with the pieces that set the layout (the beds, the companion's bed, the stove, the armchairs, the table and the kitchen run). No game model or live change.
+The brief, the Studio panel guide and this plan are saved together. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After that come the furniture collection plans, starting with the pieces that set the layout (the beds, the companion's bed, the stove, the armchairs, the table and the kitchen run). No game model or live change.

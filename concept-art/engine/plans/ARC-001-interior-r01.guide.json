@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "ARC-001-interior-r01",
-  "planSha256": "63c22142f15f11ffa9792e86c6a492c1683570e457cf83131e983dbcd8e66231",
+  "planSha256": "e47103248752424faf5f153e4178b48106723951f4a9e9e661fa982a31e49514",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
@@ -92,11 +92,11 @@
   "text": {
     "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
     "elevations.header.kicker": "INTERIOR · R01 · EMPTY SHELL",
-    "elevations.footer.status": "ARC-001 interior r01 · awaiting approval · all dimensions provisional until the greybox measures them.",
+    "elevations.footer.status": "ARC-001 interior r01 · approved 2026-12-20 · all dimensions provisional until the greybox measures them.",
     "elevations.sidebar.identity-text": "The inside of the round house, empty: one tall room, a sleeping loft over the back, the fire in a stone nook beneath it.",
     "elevations.sidebar.basis-text": "Blueprint r02 (D-062) governs geometry; exterior r01 governs the openings. Cottage specification (D-027). Fixed architecture only: furniture comes in the next sheets.",
     "elevations.sidebar.scale-text": "Metres, against the 1.7 m doll. Ø 7.0 m inside, picture rail +2.1, under-loft +2.3, deck +2.5, eave +3.4, ring beam +5.0, apex ≈ +7.25.",
-    "elevations.sidebar.sources-text": "ARC-001-interior r01 · source d032cfc · r02, exterior r01, LM-04 and CF-06A inspected · awaiting approval.",
+    "elevations.sidebar.sources-text": "ARC-001-interior r01 · source d032cfc · r02, exterior r01, LM-04 and CF-06A inspected · plan approved 2026-12-20.",
     "elevations.elevations.note": "Unrolled wall developments · common datum",
     "construction.modules.note": "Two windows · stair · ring beam · washroom door"
   },
