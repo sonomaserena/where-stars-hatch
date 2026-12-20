@@ -12,11 +12,13 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 | --- | --- | --- |
 | 1. Name the sound, find and clear sources | Claude | Done December 19: SRC-061–063, all CC0 |
 | 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Done December 19: Clock A, SRC-061, “I pick Clock A”; Bridge prediction matched |
-| 3. Download the chosen original | Serena | Next: SRC-061 WAV, 16.5 MB, into the conservatory's `sources/incoming/` |
-| 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | After the original arrives |
+| 3. Download the chosen original | Serena | Done December 20: uploaded and verified, SHA-256 `cd70d80a…` |
+| 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | Room 2 live December 20 on the same Netlify link; waiting for her choice |
 | 5. Game integration and phone test | Serena's yes, Claude, then Serena | After room 2 |
 | 6. Records | Claude | At acceptance |
 
 **Room 1 result, December 19.** Serena chose Clock A, SRC-061, Yuval's small clock with a little room around it: “I pick Clock A.” Claude's sealed prediction had ranked it most likely. It is the real clock nearest the T1 study she accepted, one small, even tick a second. SRC-062 and SRC-063 stay on file as fallbacks.
+
+**Room 2, December 20.** Two loops cut from the original by a reproducible recipe: Version 1, as it ticks, and Version 2, a little warmer, with the treble softened. A clock can't be crossfaded like a fire without doubling a tick, so each loop is cut in the quiet between ticks to exactly 58 of the clock's own beats, plus the 0.4 s the game's loop helper overlaps. The beat across the seam measures inside the clock's natural range. Claude's prediction was sealed first (conservatory `5e5094d`).
 
 No spending, agents or game changes before Serena's yes.
