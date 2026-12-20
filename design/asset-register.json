@@ -3524,6 +3524,9 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/COL-014-overview-r01.md"
+      ],
       "collectionId": "COL-FUR-01"
     },
     {

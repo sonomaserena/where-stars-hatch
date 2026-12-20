@@ -1,0 +1,59 @@
+{
+  "code": "COL-014",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Bedroom & comfort — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "ee5ca56be7cc6083bbd5b69eb375871f80483785"
+    }
+  ],
+  "identity": "Four handmade pieces for The Hearth Between Two Stars, one maker's hand: honey wood with softly rounded edges, cream wool, lavender felt and dusty rose, small embroidered gold stars used sparingly. FUR-001 two identical low single beds (1.9 x 0.9 m) with rounded posts, a low arched headboard with one round cut-out and a tintable painted panel. FUR-002 the companion's round woven-willow growth bed (1.2 m across) with a deep felted cushion and a stuffed rim that changes with each stage. FUR-003 one blanket design in two sizes: a cream-and-lavender patch quilt for people, a small cream leaf-vine knit for the companion. FUR-004 two identical deep rounded armchairs in dusty-rose wool with cream piping and turned honey-wood feet. Equal pieces for either player; no other furniture designed here.",
+  "materials": "Honey wood, cream wool and felt, lavender felt, dusty-rose wool, woven willow, a little muted brass. Matte, tactile, visible grain and stitch. Neutral daylight.",
+  "scale": "Common metre scale against the 1.7 m doll and the largest companion (Bloom about 0.93 m, estimate). Bed mattress 1.9 x 0.9 m at +0.45; companion bed 1.2 m across; quilt 2.0 x 1.4 m; armchair 0.8 x 0.8 m, seat +0.42. All provisional.",
+  "states": "Companion bed at Hatchling, Budling and Bloom settings. Blankets folded, draped and tucked. Beds and chairs identical, tintable per player.",
+  "clearances": "Loft beds lie parallel to the rail, heads outward under the roof slope, leaving a 0.7 m walkway along the rail and the stair landing clear. Companion bed under the round window with room for a kneeling doll and a Bloom's open wings. Not a fit test.",
+  "variation": "Refine carving, stitch, weave and upholstery. Keep the beds and the chairs identical to each other. No other furniture.",
+  "sourceStatus": "ARC-001 interior accepted. This plan awaits founder approval; no render authorized. No game change."
+}

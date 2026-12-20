@@ -1,0 +1,347 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-014-overview-r01",
+  "planSha256": "1d03300e97a011d93f7e67f8dacb88bd0fdc393f91a08fdddf269383ccd41b3e",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 4,
+      "details": 4,
+      "materials": 6,
+      "members": 6
+    },
+    "hiddenPages": []
+  },
+  "consistency": "Four handmade pieces for The Hearth Between Two Stars, one maker's hand: honey wood with softly rounded edges, cream wool, lavender felt and dusty rose, small embroidered gold stars used sparingly. FUR-001 two identical low single beds (1.9 x 0.9 m) with rounded posts, a low arched headboard with one round cut-out and a tintable painted panel. FUR-002 the companion's round woven-willow growth bed (1.2 m across) with a deep felted cushion and a stuffed rim that changes with each stage. FUR-003 one blanket design in two sizes: a cream-and-lavender patch quilt for people, a small cream leaf-vine knit for the companion. FUR-004 two identical deep rounded armchairs in dusty-rose wool with cream piping and turned honey-wood feet. Equal pieces for either player; no other furniture designed here.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "Proposed in this plan, from CF-06A cream knit; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender felt",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "Proposed in this plan, softened from the approved rose; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted cottage interior: the loft under the roof slope, the nook under the round window, the inglenook. Where these pieces stand.",
+      "required": true
+    },
+    {
+      "id": "textiles",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Wood grain, embroidered star cloth, cream leaf-vine knit and fringe. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "role": "Largest companion form and its Woodland Slumber pose, wings folded over itself; the growth bed must hold this.",
+      "required": true
+    },
+    {
+      "id": "bears",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Hatchling size and shape for the nest's smallest setting.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-014 — Bedroom & comfort",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "lineup.sidebar.collection-text": "FUR-001 Bed, FUR-002 Companion cushion, FUR-003 Blanket, FUR-004 Soft seat: where the household sleeps and rests.",
+    "lineup.sidebar.shared-text": "Honey wood with rounded edges; cream wool, lavender felt and dusty rose; a few embroidered stars.",
+    "lineup.sidebar.differences-text": "Low bed with arched headboard; round nest; patch quilt and small knit; deep rose armchair.",
+    "lineup.sidebar.sources-text": "COL-014 r01 · source ee5ca56 · ARC-001 interior, CF-06A, CH-31, CH-05 inspected · awaiting approval.",
+    "lineup.lineup.note": "One scale · beds and chairs are identical pairs",
+    "members.production-notes.text": "Loft beds lie parallel to the rail, heads under the slope (plan §3). Companion sizes are estimates until the Blooms are modelled. The focused sleeping-arrangements and growth-bed sheets refine these."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Bed",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-001: the single honey-wood bed with rounded posts, low arched headboard with its round cut-out and tintable lavender-painted panel, lower footboard, thick cream mattress and pillow, the quilt folded back at the foot.",
+      "purpose": "Bed",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Companion cushion",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-002: the round woven-willow base ring with its deep felted cream cushion and stuffed dusty-rose rim, the small cream knit blanket folded on one side. Empty, at its Budling setting.",
+      "purpose": "Companion cushion",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Blanket",
+      "required": true,
+      "subject": "FUR-003, both sizes laid out flat and slightly folded side by side: the cream-and-lavender patch quilt with a few small gold embroidered stars and stitched border, and the little cream knit with its leaf-vine border and fringe.",
+      "purpose": "Blanket",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Soft seat",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-004: the deep rounded armchair, gently winged back, wide padded arms, dusty-rose wool with cream piping, one round cushion, short turned honey-wood feet.",
+      "purpose": "Soft seat",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The four members in value only, on one ground line in metres, with a 1.7 m doll and the largest companion (a Bloom, about 0.93 m, labelled estimate).",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, with the two armchairs facing the inglenook, the companion's bed under the round window, and the two beds on the loft laid out as in §3. Nothing else added. The question is whether each piece reads at that size.",
+      "purpose": "From the game camera",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, furniture other than the four members (no rug, lantern, kitchen, shelves, decoration), people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll sitting in the armchair, a Budling companion perched on its wide arm, at the fire. Warm but neutral daylight.",
+      "purpose": "With a resident",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Text, letters, numbers, other furniture, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-4"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Bed under the slope",
+      "required": true,
+      "subject": "Close view of the bed's head end tucked under the sloping roof beside the knee wall, a dormer's light falling on the pillow, the arched headboard clearing the rafters.",
+      "purpose": "Bed under the slope",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "The growing nest",
+      "required": true,
+      "subject": "The companion cushion three times from the same angle: with the inner ring in and a sleeping Hatchling; ring out with a curled Budling; rim lowered on one side with a Bloom asleep under its own folded wings, as in CH-31's Woodland Slumber.",
+      "purpose": "The growing nest",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Tucked in",
+      "required": true,
+      "subject": "The small knit blanket drawn over a sleeping companion in the nest, the fold and fringe soft, wings or tail showing at the edge.",
+      "purpose": "Tucked in",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Chair construction",
+      "required": true,
+      "subject": "The armchair partly cut away: honey-wood frame, springs or padding layer, wool cover and piping, the turned foot joint.",
+      "purpose": "Chair construction",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "textiles"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (chests, mirror, rug, lantern, shelves), extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-4"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Bed",
+      "required": true,
+      "subject": "Front, side and top of FUR-001 with provisional sizes, the separate mattress, pillow, quilt and tint panel, and the headboard height against the roof slope.",
+      "purpose": "Bed",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "Companion cushion",
+      "required": true,
+      "subject": "Top and section of FUR-002: base ring, cushion, removable inner ring, rim with its lowered side, and the three stage settings with Hatchling, Budling and Bloom envelopes (estimates).",
+      "purpose": "Companion cushion",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Blanket",
+      "required": true,
+      "subject": "Both sizes flat with dimensions, the drape and fold states, and where the cloth simulation pins it (bed edge, companion shoulders).",
+      "purpose": "Blanket",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Soft seat",
+      "required": true,
+      "subject": "Front, side and top of FUR-004 with seat, arm and back heights, the seated doll pose envelope and the arm-perch spot for a companion.",
+      "purpose": "Soft seat",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Loft beds",
+      "required": true,
+      "subject": "The loft plan from §3: both beds parallel to the rail, heads under the slope, the chimney breast, the dormers, the stair landing, the 0.7 m walkway and the chests' places under the eaves, with the 2.0 m headroom line.",
+      "purpose": "Loft beds",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Companion nook",
+      "required": true,
+      "subject": "The nook plan (25°–52°) with the cushion under the round window, the approach for a kneeling doll, and the Bloom's open-wing envelope (about 1.1 m, estimate).",
+      "purpose": "Companion nook",
+      "from": "COL-014 plan §4",
+      "references": [
+        "interior",
+        "bloom",
+        "bears"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Plan §3 replaces the r02 heads-to-the-knee-wall bed arrangement; the interior sheet's dashed bays are not redrawn.",
+    "For the stair and rail sheet: the top two steps sit under the roof slope; the walking line should hug the inner rail there.",
+    "Companion sizes are estimates until the Blooms are modelled."
+  ]
+}
