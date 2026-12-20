@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-002-growth-bed-r01",
-  "planSha256": "80abe60e31e7f833945599471c44addacdeb120e72baa0bc97d1950a346f147a",
+  "planSha256": "43d62d9443f725811d7a47ce3e7b3cdb305f3a9212f06f9e8f4b6b71e4ca006a",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

@@ -108,3 +108,10 @@ The round woven-willow nest from the accepted bedroom sheet, with its deep cream
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the Dressing Nook focus sheet (FUR-018). No game change.
+
+## Review record
+
+Founder accepted both Growth Bed pages on 2026-12-20 after independent visual review. Approved for concept art only. The approved cottage plan controls placement; the drawings and character envelopes are illustrative. The garden copy is a daytime rest, not the main growth bed. Mesh fit, wing and frill clearance, and animation remain unverified. No game changes.
+
+- Page 1: [FUR-002-growth-bed-r01.png](../../places/FUR-002-growth-bed-r01.png) · SHA-256 `46151250104db4eee2da3225a1e9e037933e6a2132262c612f82dbd70082c034`.
+- Page 2: [FUR-002-growth-bed-r01-page-2.png](../../places/FUR-002-growth-bed-r01-page-2.png) · SHA-256 `a46b8c1f728d61fadf0df2995e8976e37c0e94e91190954d1c1d5491b53a8362`.
