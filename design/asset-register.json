@@ -5308,7 +5308,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "collectionId": "COL-FUR-04"
+      "collectionId": "COL-FUR-04",
+      "planPaths": [
+        "concept-art/engine/plans/COL-032-overview-r01.md"
+      ]
     },
     {
       "id": "COL-033-overview",

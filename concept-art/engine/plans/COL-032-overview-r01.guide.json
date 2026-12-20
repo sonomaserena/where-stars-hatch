@@ -1,0 +1,498 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-032-overview-r01",
+  "planSha256": "0d1b72ab5d4807625fe119f2835bac7be656d504ada52ba3f6097043ed1f0f96",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 7,
+      "members": 7
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The whole domestic furniture family of The Hearth Between Two Stars at one scale, one maker's hand: honey wood with softly rounded edges, turned feet, small painted flowers and leaves, a little muted brass, cream wool, lavender and dusty rose. Sixteen pieces exactly as accepted or planned: FUR-001 low honey beds with arched headboard and round cut-out, FUR-003 cream-and-lavender patched quilt and small leaf-vine knit, FUR-013 slim personal chests; FUR-002 round woven-willow growth bed with cream felt and dusty-rose rim; FUR-018 honey cupboard door with a low round flower-rimmed mirror and a peg rail; FUR-004 deep dusty-rose armchair with cream piping; FUR-015 small round-shouldered iron stove with an ember-red oven door on a stone slab; FUR-006 round honey table on a turned pedestal with a sage leaf band and FUR-005 spindle-back chairs with rush seats; FUR-007 low cabinet with lavender painted doors; FUR-008 arched sage-sided bookshelf and wall shelf; FUR-009 moss-sage kitchen counter with honey worktop, FUR-010 three-legged stool, FUR-011 plate rack; FUR-012 small writing desk with cream felt and an arched gallery; FUR-014 domed keepsake chest with painted flower bands. Three new: FUR-016 a small honey washstand with a painted cream basin and jug, a round copper tub with a honey rim and lavender band on curved feet, towels on a peg rail, a little stool; FUR-017 two round cable-knit poufs, cream and moss sage, a lavender star on top; FUR-019 a wall-hung honey display shelf, two lipped tiers under an arched top painted with small gold stars, a niche for the first-flower vase.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Copper",
+      "hex": "#B8724A",
+      "valueSource": "Proposed for the washroom tub; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "sleep",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted beds, growth bed, blankets and armchair. Match exactly; sets the family's hand.",
+      "required": true
+    },
+    {
+      "id": "living",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted chair, table, cabinet, bookshelf and wall shelf. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "kitchen",
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "role": "Accepted counter, stool and plate rack. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "hearth",
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "role": "Accepted woodstove and hearth. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "loft",
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "role": "Accepted loft beds with the personal chests at their foot. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "nest",
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "role": "Accepted growth bed at its settings. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "keepsakes",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Accepted keepsakes: painted vase, wish jar and small discoveries for the new shelf.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: washroom partition, rose door and high window; keepsakes wall; arched window.",
+      "required": true
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong as accepted, visiting, for the with-a-resident panel.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling, asleep on a pouf.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-032 — Domestic furniture",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "lineup.sidebar.collection-text": "Every piece of furniture in the cottage, FUR-001 to FUR-019, at one scale.",
+    "lineup.sidebar.shared-text": "One maker: honey wood, rounded edges, turned feet, small painted flowers, a little brass, cream wool.",
+    "lineup.sidebar.differences-text": "Sixteen as accepted or planned. New here: washroom fixtures, guest poufs, keepsake shelf.",
+    "lineup.sidebar.sources-text": "COL-032 r01 · source 371d556 · COL-014, COL-015, COL-016, FUR-015, FUR-001, FUR-002, COL-033, ARC-001 interior inspected · approved under D-066.",
+    "lineup.lineup.note": "One scale · accepted pieces unchanged",
+    "members.production-notes.text": "The tub is washroom capacity for a later care feature; no bath activity is designed here. ARC-001-furnished places every piece exactly."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Loft beds",
+      "required": true,
+      "subject": "FUR-001 as accepted: the honey bed with its arched headboard and round cut-out, the cream-and-lavender patched quilt with small gold stars, and the slim personal chest FUR-013 across its foot. Three-quarter view, neutral daylight.",
+      "purpose": "Loft beds",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "loft"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Companion nook",
+      "required": true,
+      "subject": "FUR-002 as accepted: the round woven-willow growth bed with its cream felt cushion and dusty-rose rim, the small leaf-vine knit folded on it, and behind it the honey cupboard door with its low round flower-rimmed mirror.",
+      "purpose": "Companion nook",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Fireside",
+      "required": true,
+      "subject": "FUR-004 as accepted, the deep dusty-rose armchair with cream piping, beside FUR-015 as accepted, the small round-shouldered iron stove with its ember-red oven door on its stone slab.",
+      "purpose": "Fireside",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "hearth"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Table for two",
+      "required": true,
+      "subject": "FUR-006 as accepted, the round honey table on its turned pedestal with the painted sage leaf band, and the two FUR-005 spindle-back chairs with rush seats and lavender cushions.",
+      "purpose": "Table for two",
+      "from": "COL-032 plan §4",
+      "references": [
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Storage",
+      "required": true,
+      "subject": "FUR-007 as accepted, the low cabinet with lavender painted doors, beside FUR-008, the arched sage-sided bookshelf and the single wall shelf on carved brackets.",
+      "purpose": "Storage",
+      "from": "COL-032 plan §4",
+      "references": [
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Kitchen",
+      "required": true,
+      "subject": "FUR-009, FUR-010 and FUR-011 as accepted: one moss-sage counter module with its honey worktop and painted flowers, the round three-legged stool with its hand-hole, and one honey plate rack with cup hooks above.",
+      "purpose": "Kitchen",
+      "from": "COL-032 plan §4",
+      "references": [
+        "kitchen"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Desk and chest",
+      "required": true,
+      "subject": "FUR-012 from its plan, the small honey writing desk with cream felt and a low arched gallery of pigeonholes, beside FUR-014 from COL-047, the domed keepsake chest with painted flower bands and a brass hasp.",
+      "purpose": "Desk and chest",
+      "from": "COL-032 plan §4",
+      "references": [
+        "living",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Washroom",
+      "required": true,
+      "subject": "FUR-016: the honey washstand with the painted cream basin and jug, the small round copper tub with its honey rim and lavender band on curved feet, two embroidered towels on a peg rail, the little stool.",
+      "purpose": "Washroom",
+      "from": "COL-032 plan §4",
+      "references": [
+        "living",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "Guest seating",
+      "required": true,
+      "subject": "FUR-017: the two round cable-knit poufs, one cream and one moss sage, each with a small lavender star on top and a rose piped seam.",
+      "purpose": "Guest seating",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "Keepsake shelf",
+      "required": true,
+      "subject": "FUR-019: the wall-hung honey display shelf with two lipped tiers under a softly arched top painted with small gold stars, the painted vase with one flower in its niche, the wish jar of folded paper stars and a few small found things on the tiers.",
+      "purpose": "Keepsake shelf",
+      "from": "COL-032 plan §4",
+      "references": [
+        "living",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "All nineteen pieces in value only on one ground line in metres, wall-hung pieces at their hanging heights, with a 1.7 m doll and a Hatchling. The check is that the rounded edges, turned feet and low heights read as one family.",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, fully furnished: armchairs and poufs round the rug by the fire, the table for two, the kitchen run, the desk under the stained glass, the nook under the round window, the keepsakes corner, the washroom door shut. The question is whether the room reads as one warm household and not a showroom.",
+      "purpose": "From the game camera",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, people, clutter beyond the planned keepsakes. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3",
+        "lineup.lineup.member-4"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A visit: Mrs. Birdsong sitting on the cream pouf by the fire with a teacup, a 1.7 m player doll in the armchair opposite, a bear Budling asleep on the sage pouf.",
+      "purpose": "With a resident",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "birdsong",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, extra people or creatures, redesign of Mrs. Birdsong or the Budling. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3",
+        "lineup.lineup.member-9"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Basin and jug",
+      "required": true,
+      "subject": "Close view of the round cream basin and its jug on the washstand, hand-painted with small rose flowers and a thin brass rim.",
+      "purpose": "Basin and jug",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-8"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "The knit",
+      "required": true,
+      "subject": "Close view of a pouf's thick cable knit, the stitched lavender star and the rose piped seam.",
+      "purpose": "The knit",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-9"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "The niche",
+      "required": true,
+      "subject": "Close view of the keepsake shelf's arched top with its painted gold stars and the vase in its niche.",
+      "purpose": "The niche",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-10"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "One hand",
+      "required": true,
+      "subject": "Three turned feet side by side, from the bed, the armchair and the washstand, showing the same turning, the same rounded honey edge and the same small painted leaf.",
+      "purpose": "One hand",
+      "from": "COL-032 plan §4",
+      "references": [
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1",
+        "lineup.lineup.member-3",
+        "lineup.lineup.member-8"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Washroom plan",
+      "required": true,
+      "subject": "Plan of the washroom wedge 118°–158° inside its partition, with the washstand at about 137°, the tub at about 151°, the standing space, the towel pegs and the door's swing, and an unrolled elevation of the back wall with the high window over the washstand.",
+      "purpose": "Washroom plan",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "The washroom",
+      "required": true,
+      "subject": "Looking in through the open rose door: the washstand under the small high window, light falling on the basin, the copper tub beside it, towels on their pegs. Calm, clean, warm.",
+      "purpose": "The washroom",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, labels, people unless asked, any toilet, redesign of accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-8"
+      ]
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Guest seating",
+      "required": true,
+      "subject": "Front and top of FUR-017 with sizes, a seated doll's pose on it, and the living plan showing the poufs' resting place at the rug's edge and where they can be pulled to.",
+      "purpose": "Guest seating",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Keepsake shelf",
+      "required": true,
+      "subject": "Front and side of FUR-019 with its five set places, and the keepsakes wall 315°–360° unrolled: the arched window and cabinet, the shelf above the chest, the certificate, the height marks and the door's casing, with every clearance.",
+      "purpose": "Keepsake shelf",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Size chart",
+      "required": true,
+      "subject": "All nineteen pieces as a schedule of outline drawings, each with its ID, main sizes and seat, top or rail heights, for the greybox.",
+      "purpose": "Size chart",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Ground plan",
+      "required": true,
+      "subject": "The ground floor with every piece as an outline in its zone, the living rug with the armchairs and poufs, and the walking routes kept clear.",
+      "purpose": "Ground plan",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "members.members.close-7": {
+      "mode": "supplied",
+      "label": "Loft plan",
+      "required": true,
+      "subject": "The loft with the two beds, their chests back to back, the bedside nightlights and the stair's landing.",
+      "purpose": "Loft plan",
+      "from": "COL-032 plan §4",
+      "references": [
+        "interior",
+        "living"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Bathing is a later care feature with its own staged timing; the tub is capacity only.",
+    "ARC-001-furnished places every piece; the poufs need only a resting place.",
+    "If FUR-012, FUR-014 or FUR-018 art is accepted with changes, their lineup places follow it."
+  ]
+}

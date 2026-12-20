@@ -1,0 +1,83 @@
+{
+  "code": "COL-032",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Domestic furniture — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-012-correspondence-r01.md",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-047-overview-r01.md",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-018-dressing-nook-r01.md",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "371d556184e76e012bc4e6e09b24b98bd8833737"
+    }
+  ],
+  "identity": "The whole domestic furniture family of The Hearth Between Two Stars at one scale, one maker's hand: honey wood with softly rounded edges, turned feet, small painted flowers and leaves, a little muted brass, cream wool, lavender and dusty rose. Sixteen pieces exactly as accepted or planned: FUR-001 low honey beds with arched headboard and round cut-out, FUR-003 cream-and-lavender patched quilt and small leaf-vine knit, FUR-013 slim personal chests; FUR-002 round woven-willow growth bed with cream felt and dusty-rose rim; FUR-018 honey cupboard door with a low round flower-rimmed mirror and a peg rail; FUR-004 deep dusty-rose armchair with cream piping; FUR-015 small round-shouldered iron stove with an ember-red oven door on a stone slab; FUR-006 round honey table on a turned pedestal with a sage leaf band and FUR-005 spindle-back chairs with rush seats; FUR-007 low cabinet with lavender painted doors; FUR-008 arched sage-sided bookshelf and wall shelf; FUR-009 moss-sage kitchen counter with honey worktop, FUR-010 three-legged stool, FUR-011 plate rack; FUR-012 small writing desk with cream felt and an arched gallery; FUR-014 domed keepsake chest with painted flower bands. Three new: FUR-016 a small honey washstand with a painted cream basin and jug, a round copper tub with a honey rim and lavender band on curved feet, towels on a peg rail, a little stool; FUR-017 two round cable-knit poufs, cream and moss sage, a lavender star on top; FUR-019 a wall-hung honey display shelf, two lipped tiers under an arched top painted with small gold stars, a niche for the first-flower vase.",
+  "materials": "Honey wood, cream wool and felt, lavender and dusty-rose paint and upholstery, moss-sage paint and knit, muted brass, painted cream ceramic, iron, copper. Matte, visible grain and knit. Neutral daylight.",
+  "scale": "Common metre scale with the accepted furniture and a 1.7 m doll. New: washstand 0.5 x 0.35, top +0.8; tub 0.65 across, rim +0.4; poufs 0.42 across x 0.4; keepsake shelf 0.6 x 0.18 x 0.6 hung +1.05 to +1.65. Provisional.",
+  "states": "Every piece at rest as on its own sheet; poufs at the rug's edge or pulled to the fire for a visitor.",
+  "clearances": "Washroom wedge 118-158 degrees about 2.4 m2: washstand at about 137 under the high window, tub at about 151, 0.6 m standing room, door swing clear by about 1.1 m. Keepsake shelf at about 330-342 degrees between the arched window and the certificate, above the keepsake chest.",
+  "variation": "None beyond the accepted pieces' own states; the new pieces take the shared palette.",
+  "sourceStatus": "COL-014, COL-015, COL-016, FUR-015, FUR-001, FUR-002, COL-033 and ARC-001 interior accepted; FUR-012, COL-047, FUR-018 plans approved. Plan approved under D-066 (founder pre-approval). No game change."
+}
