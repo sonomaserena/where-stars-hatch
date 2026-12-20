@@ -1,0 +1,67 @@
+{
+  "code": "PRP-024",
+  "revision": 1,
+  "category": "prop",
+  "title": "Starpost — system sheet",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01-page-2.png",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "design/starpost.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "design/living-rhythm.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-012-correspondence-r01.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-047-overview-r01.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r02.md",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    },
+    {
+      "path": "concept-art/studio/templates/system-study.layout.json",
+      "commit": "e59c383605f0ad281eaf07db0db49989deaf45f9"
+    }
+  ],
+  "identity": "Starpost, the magical post of The Hearth Between Two Stars, drawn by the same hand as the accepted cottage sheets: rose shingles, cream walls, fieldstone steps, honey wood, a little brass, parchment ground. One letter seen many ways: the Starpost mailbox by the entry steps (painted wood, small curved roof, brass star on its door, a little flag raised for waiting mail); the Correspondence Book, a portable mulberry address book with parchment pages that opens anywhere; Button, the accepted small round bird, unchanged, sometimes carrying a letter or a ribbon-tied parcel; a folded celestial paper bird of cream paper with tiny gold stars; a corked glass message bottle at the dock; the writing desk, letter board and keepsake chest indoors. Envelopes cream, wax rose, ribbons rose and lavender. Every letter is a synthetic example; writing only as soft unreadable lines.",
+  "materials": "Painted wood, honey wood, muted brass, cream paper, rose wax, ribbon, mulberry cloth binding, parchment pages, clear glass and cork. Matte, visible grain. Gold late-afternoon light for the hero; neutral daylight for cases.",
+  "scale": "Common metre scale with the accepted cottage and a 1.7 m doll. Mailbox and book sizes are set on PRP-023 and PRP-024 book-and-interface; shown here only in proportion to the steps, sill and dock.",
+  "states": "Flag up at the mailbox; the book open by the pond; Button carrying a parcel; a paper bird unfolding on the sill; a bottle at the dock; a postcard pinned and letters kept.",
+  "clearances": "Mailbox beside the entry steps, clear of the right-hinged door swing and the step approach; exact fit on ARC-001-exterior and ARC-001-furnished. Desk, board and chest as planned on FUR-012 and COL-047.",
+  "variation": "Comparisons: resident and real person; solo and shared bottle; home and anywhere. Conditions: exactly once, quiet, couriers optional, private by default, reduced motion, accessible entry.",
+  "sourceStatus": "Starpost D-030 approved brief; ARC-001 exterior and interior, COL-015 and CH-03 accepted; FUR-012 and COL-047 plans approved. Plan approved under D-066 (founder pre-approval). No game change."
+}

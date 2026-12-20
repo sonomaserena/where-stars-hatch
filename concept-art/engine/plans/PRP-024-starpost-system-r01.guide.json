@@ -1,0 +1,343 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-024-starpost-system-r01",
+  "planSha256": "eee88a2e8878d288f762b58496316ab913456163f92d6cbe3c802cb7cd2c57d7",
+  "family": "system-study@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "cases": 6,
+      "comparison": 3,
+      "materials": 7,
+      "conditions": 6
+    },
+    "hiddenPages": []
+  },
+  "consistency": "Starpost, the magical post of The Hearth Between Two Stars, drawn by the same hand as the accepted cottage sheets: rose shingles, cream walls, fieldstone steps, honey wood, a little brass, parchment ground. One letter seen many ways: the Starpost mailbox by the entry steps (painted wood, small curved roof, brass star on its door, a little flag raised for waiting mail); the Correspondence Book, a portable mulberry address book with parchment pages that opens anywhere; Button, the accepted small round bird, unchanged, sometimes carrying a letter or a ribbon-tied parcel; a folded celestial paper bird of cream paper with tiny gold stars; a corked glass message bottle at the dock; the writing desk, letter board and keepsake chest indoors. Envelopes cream, wax rose, ribbons rose and lavender. Every letter is a synthetic example; writing only as soft unreadable lines.",
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "system.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here envelopes and paper birds; not final."
+    },
+    "system.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; not final."
+    },
+    "system.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; here wax and ribbons; not final."
+    },
+    "system.materials.swatch-5": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "system.materials.swatch-6": {
+      "name": "Mulberry",
+      "hex": "#7E4A66",
+      "valueSource": "Named in Starpost §2; proposed value for the book cover; not final."
+    },
+    "system.materials.swatch-7": {
+      "name": "Parchment",
+      "hex": "#EFDDBA",
+      "valueSource": "Named in Starpost §2; proposed value for the book pages; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "exterior",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Accepted cottage exterior: porch, fieldstone steps, right-hinged lavender door, round window, rose shingles. The mailbox stands beside the steps, clear of the door.",
+      "required": true
+    },
+    {
+      "id": "button",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Accepted Button. Shown unchanged as an occasional courier.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: round window sill and the reading corner.",
+      "required": true
+    },
+    {
+      "id": "wall",
+      "path": "concept-art/places/COL-015-overview-r01-page-2.png",
+      "role": "Accepted reading wall: desk envelope, wall shelf, where the letter board and keepsake chest go.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling for the book-by-the-pond case.",
+      "required": false
+    }
+  ],
+  "text": {
+    "system.header.title": "PRP-024 — Starpost",
+    "system.header.kicker": "CELESTIAL FOLKCRAFT · SYSTEMS",
+    "system.sidebar.system-text": "One letter, many ways to see it: book, mailbox, desk, Button, paper bird, bottle.",
+    "system.sidebar.rules-text": "Claimed once everywhere. Replies follow the Living Rhythm. Couriers are optional and never delay mail. No streaks, badges or timers.",
+    "system.sidebar.read-text": "The flag is up, a soft mark in the book. Read it anywhere; it is read everywhere. Real people write their own words, privately.",
+    "system.sidebar.sources-text": "PRP-024 Starpost system r01 · source e59c383 · Starpost D-030, ARC-001, COL-015, CH-03 · approved under D-066.",
+    "conditions.production-notes.text": "Every message is a synthetic example with unreadable writing. Stages follow Starpost §8: resident post, then timing and optional scenes, then real-person letters once safety is verified."
+  },
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "One letter's journey",
+      "required": true,
+      "subject": "The cottage's front entry on a gold late afternoon. Beside the stone steps stands the Starpost mailbox on its post: painted wood, a little curved roof, a brass star on its door and its flag raised. Button perches on the roof with a ribbon-tied envelope in his beak. High over the rose shingles a folded celestial paper bird glides down. On the top step lies the Correspondence Book, open, a pressed flower between its pages.",
+      "purpose": "One letter's journey",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "button"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio."
+    },
+    "system.diagram.diagram": {
+      "mode": "supplied",
+      "label": "One delivery, many views",
+      "required": true,
+      "subject": "A single letter at the centre with its stable identity. Around it, the ways it can be seen: the book anywhere, the mailbox flag, the desk, Button, the paper bird and the bottle. One tick shows that claiming it at any route settles all of them. In from the left, the resident's Living Rhythm state sets when a reply comes.",
+      "purpose": "One delivery, many views",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "Flag up",
+      "required": true,
+      "subject": "The mailbox by the steps with its flag raised and the corner of a cream envelope showing at the half-open door.",
+      "purpose": "Flag up",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "button"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "The book anywhere",
+      "required": true,
+      "subject": "The Correspondence Book open on a picnic blanket by the pond, a resident's letter with a pressed flower on one page and a little sketch of reeds on the other, a bear Budling peering in.",
+      "purpose": "The book anywhere",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "budling"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "Button's parcel",
+      "required": true,
+      "subject": "Button in flight near the orchard carrying a small ribbon-tied parcel by its string, looking very pleased with himself.",
+      "purpose": "Button's parcel",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "button"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "A paper bird",
+      "required": true,
+      "subject": "A folded celestial paper bird, cream paper with tiny gold stars, alighting on the round window's sill and unfolding into a letter.",
+      "purpose": "A paper bird",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-5": {
+      "mode": "generate",
+      "label": "A bottle at the dock",
+      "required": true,
+      "subject": "A small glass bottle with a rolled note and a cork, nudged against the dock's post on still water.",
+      "purpose": "A bottle at the dock",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "button"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-6": {
+      "mode": "generate",
+      "label": "Kept",
+      "required": true,
+      "subject": "A resident's postcard pinned to the letter board above the wall shelf, and a ribbon-tied bundle going into the keepsake chest.",
+      "purpose": "Kept",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "wall",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, letters of the alphabet, numbers, names, addresses, glyphs or symbols, notification badges, phones or screens, people unless asked. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "supplied",
+      "label": "Resident and real person",
+      "required": true,
+      "subject": "Two columns. A resident: authored letters in their own paper, replies on the Living Rhythm, gentle invitations, a polite \"later\". The invited person: their own words and gifts, no simulated replies, no online status, no read receipts, mute, block and report always at hand.",
+      "purpose": "Resident and real person",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "system.comparison.compare-2": {
+      "mode": "supplied",
+      "label": "Alone or together",
+      "required": true,
+      "subject": "The bottle's two paths. Solo: thrown from the dock, it washes back on a later visit. Shared: the other player finds it at their dock.",
+      "purpose": "Alone or together",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "system.comparison.compare-3": {
+      "mode": "supplied",
+      "label": "At home or anywhere",
+      "required": true,
+      "subject": "The mailbox and desk beside the open book, with one arrow showing the same letter in both, read once.",
+      "purpose": "At home or anywhere",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-1": {
+      "mode": "supplied",
+      "label": "Exactly once",
+      "required": true,
+      "subject": "One parcel claimed at the mailbox while the book, a reload, a retry and a second device all show it already collected. One parcel, never two.",
+      "purpose": "Exactly once",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-2": {
+      "mode": "supplied",
+      "label": "Quiet, not nagging",
+      "required": true,
+      "subject": "The raised flag and a soft mark in the book as the only signs. Beside them, crossed out: streak counters, a lit badge, a ticking timer, a wilting gift, an alarm bell.",
+      "purpose": "Quiet, not nagging",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-3": {
+      "mode": "supplied",
+      "label": "Couriers are optional",
+      "required": true,
+      "subject": "Button off in the orchard and no paper bird in sight, and the letter still lands in the book and the mailbox on time.",
+      "purpose": "Couriers are optional",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-4": {
+      "mode": "supplied",
+      "label": "Private by default",
+      "required": true,
+      "subject": "A shared garden with its two people only. Consent before letters open between them; mute, block, report, delete and withdraw; a separate book for each garden; nothing from the invited person displayed on the board without their say.",
+      "purpose": "Private by default",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-5": {
+      "mode": "supplied",
+      "label": "Still and calm",
+      "required": true,
+      "subject": "Reduced motion side by side with full motion: the paper bird arrives already resting on the sill as a still card, Button is simply perched with the letter, the flag change reads without animation, and a spoken announcement stands in for every scene.",
+      "purpose": "Still and calm",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    },
+    "conditions.conditions.condition-6": {
+      "mode": "supplied",
+      "label": "Easy to reach",
+      "required": true,
+      "subject": "The book's entry point tucked into a quiet corner of the screen clear of Our Chart, the Bond Book, the map and the door controls, with readable type, strong contrast, large touch targets, keyboard order and phone safe areas.",
+      "purpose": "Easy to reach",
+      "from": "PRP-024 Starpost system plan §4",
+      "references": [
+        "exterior",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real names, addresses or message text. Labels come from Studio."
+    }
+  },
+  "open": [
+    "Mailbox PRP-023, book screens PRP-024-book-and-interface, paper bird PRP-029, bottle PRP-030 and Button's delivery motion have their own sheets.",
+    "The mailbox's exact place at the entry is fitted on ARC-001-exterior and ARC-001-furnished.",
+    "Mulberry and parchment are proposed values."
+  ]
+}

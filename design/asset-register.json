@@ -6529,6 +6529,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/starpost.md",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-024-starpost-system-r01.md"
+      ],
       "note": "Unified communication, physical and remote routes, availability states, privacy, notifications and accessible alternatives."
     },
     {
