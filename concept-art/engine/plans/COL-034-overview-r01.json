@@ -1,0 +1,67 @@
+{
+  "code": "COL-034",
+  "revision": 1,
+  "category": "decor",
+  "title": "Textiles and celestial decor — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-3.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-exterior-r01.md",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "7ccc98a38b23436de25259a9e137e8c7704b8f58"
+    }
+  ],
+  "identity": "The textiles and quiet celestial decor of The Hearth Between Two Stars, by the same hand as the accepted COL-014 quilt and knit blanket: cream wool and linen, embroidered flowers and leaves in dusty rose, lavender and moss sage, honey wood, muted brass, restrained and mostly plain. One motif recurs: two quiet concentric rings, in the stained glass, the carved ceiling medallion and the centre of the round rug; never a glyph, chart line or astrological symbol. DEC-013 a 2.0 m round cream rug with an embroidered flower border, a honey band and two stitched rings at the centre. DEC-018 a 1.0 m round chunky cream-and-rose knitted rug. DEC-017 a half-round woven rush doormat with a stitched leaf border. DEC-008 cream linen curtains with an embroidered hem on honey rods with brass ends and cord tie-backs. DEC-006 a beeswax pillar candle in a brass chamberstick. DEC-014, DEC-015 and DEC-016 exactly as in the accepted interior and exterior. DEC-002 tiny warm bulbs on fine brass wire; DEC-003 round cream and rose paper lanterns on a cord. DEC-012 paper stars and a sill garland; DEC-011 a dried-flower, wheat and rose-ribbon wreath on willow.",
+  "materials": "Cream wool and linen, embroidery thread, chunky knit, woven rush, beeswax, muted brass, leaded glass, carved beam timber, gold leaf, paper, dried flowers and willow. Matte, visible stitches and grain. Neutral daylight.",
+  "scale": "Common metre scale with the accepted COL-014 pieces, the 1.7 m doll and a Hatchling. Round rug 2.0 m; companion rug 1.0 m; doormat 0.9 x 0.5 m; candle 0.12 m; stained glass 0.9 m; medallion 0.6 m; door stars 0.16 and 0.12 m; wreath 0.4 m. All provisional.",
+  "states": "Curtains open and drawn; candle lit; fairy lights lit; festive layer on and off.",
+  "clearances": "Rug in front of the hearth under the armchairs' back feet; knitted rug in the nook 25 to 52 degrees; doormat clear of the door swing; candles never on cloth; the festive layer never covers the door's stars, window glass or the steps. Not a fit test.",
+  "variation": "Refine embroidery, knit and lantern detail. The glass, medallion and door stars stay as accepted. No glyphs. No other furniture.",
+  "sourceStatus": "ARC-001 exterior, interior and COL-014 accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

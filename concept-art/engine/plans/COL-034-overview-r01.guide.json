@@ -1,0 +1,476 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-034-overview-r01",
+  "planSha256": "bc2a63a1ceb4e6b90f5531401488b95e65658ea2e404096dd693a597a0eedc40",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 6,
+      "members": 7
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The textiles and quiet celestial decor of The Hearth Between Two Stars, by the same hand as the accepted COL-014 quilt and knit blanket: cream wool and linen, embroidered flowers and leaves in dusty rose, lavender and moss sage, honey wood, muted brass, restrained and mostly plain. One motif recurs: two quiet concentric rings, in the stained glass, the carved ceiling medallion and the centre of the round rug; never a glyph, chart line or astrological symbol. DEC-013 a 2.0 m round cream rug with an embroidered flower border, a honey band and two stitched rings at the centre. DEC-018 a 1.0 m round chunky cream-and-rose knitted rug. DEC-017 a half-round woven rush doormat with a stitched leaf border. DEC-008 cream linen curtains with an embroidered hem on honey rods with brass ends and cord tie-backs. DEC-006 a beeswax pillar candle in a brass chamberstick. DEC-014, DEC-015 and DEC-016 exactly as in the accepted interior and exterior. DEC-002 tiny warm bulbs on fine brass wire; DEC-003 round cream and rose paper lanterns on a cord. DEC-012 paper stars and a sill garland; DEC-011 a dried-flower, wheat and rose-ribbon wreath on willow.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; also the door stars; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted Bedroom & comfort sheet: the quilt and knit blanket set the textile hand. Match it.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: windows and curtain rods, the stained glass, the carved apex medallion, loft rail and picture rail. Glass and medallion must match exactly.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Embroidered textiles and hand-painted flowers. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "exterior",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Accepted exterior construction: the door's two hand-cut gold stars, one slightly larger. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "hatchling",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Hatchling size for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-034 — Textiles and celestial decor",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE DECOR",
+    "lineup.sidebar.collection-text": "Rugs, doormat, curtains, candle, strung lights and the festive layer, with the glass, medallion and door stars.",
+    "lineup.sidebar.shared-text": "Same hand as the quilt and knit blanket. Two quiet rings recur: glass, medallion, rug. Never a glyph.",
+    "lineup.sidebar.differences-text": "Embroidered, knitted and woven cloth; brass and wax; paper and dried flowers; glass, timber and gold as accepted.",
+    "lineup.sidebar.sources-text": "COL-034 r01 · source 7ccc98a · COL-014, ARC-001 interior and exterior, CF-06A inspected · approved under D-066.",
+    "lineup.lineup.note": "One scale with COL-014 · glass, medallion and stars as accepted",
+    "members.production-notes.text": "Festive layer removable; never over the door's stars, window glass or steps. Candles never on cloth. Glow, seasons and reduced motion belong to ARC-001-atmosphere."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Embroidered rug",
+      "required": true,
+      "subject": "DEC-013 seen from above at a slight angle: round cream wool rug with a deep embroidered border of flowers and leaves in dusty rose, lavender and moss sage, a narrow honey band, and two quiet concentric rings stitched at the centre.",
+      "purpose": "Embroidered rug",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Companion rug",
+      "required": true,
+      "subject": "DEC-018: round chunky hand-knit rug in cream and dusty rose rings, soft and a little uneven.",
+      "purpose": "Companion rug",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Doormat",
+      "required": true,
+      "subject": "DEC-017: half-round woven rush mat with a stitched border of small leaves. No words.",
+      "purpose": "Doormat",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Curtains",
+      "required": true,
+      "subject": "DEC-008: a pair of cream linen curtains with a narrow embroidered hem of small flowers, on a honey wood rod with brass ends, one tied back with a cord, against a cream plaster wall.",
+      "purpose": "Curtains",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Candle",
+      "required": true,
+      "subject": "DEC-006: honey beeswax pillar candle in a brass chamberstick with a finger loop, lit with a small steady flame.",
+      "purpose": "Candle",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Stained glass",
+      "required": true,
+      "subject": "DEC-014 as on the accepted interior: the round window with leaded quarters in amber, rose and lavender and two faint concentric rings, seen straight on in its deep cream reveal.",
+      "purpose": "Stained glass",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Ceiling medallion",
+      "required": true,
+      "subject": "DEC-015 as on the accepted interior: the carved round boss with two concentric rings, seen from below where the rafters meet.",
+      "purpose": "Ceiling medallion",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Door stars",
+      "required": true,
+      "subject": "DEC-016 as on the accepted exterior: the two hand-cut gold stars, one slightly larger, set into a lavender plank of the door.",
+      "purpose": "Door stars",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces",
+        "exterior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "Strung lights",
+      "required": true,
+      "subject": "DEC-002 and DEC-003: a swag of tiny warm bulbs on fine brass wire, and beside it a short string of round paper lanterns in cream and rose on a cord with ribbon ties.",
+      "purpose": "Strung lights",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "Festive window and wreath",
+      "required": true,
+      "subject": "DEC-012 and DEC-011: a few paper stars hanging on thread in front of a window with a sprig garland on its sill, and beside it a wreath of dried flowers, wheat ears and a rose ribbon on a willow ring.",
+      "purpose": "Festive window and wreath",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces",
+        "exterior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The members in value only on one ground line in metres, with the accepted armchair from COL-014, a 1.7 m doll and a Hatchling.",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, dressed only with this collection and the accepted furniture: the embroidered rug under the armchairs before the fire, the knitted rug in the nook, the doormat, curtains at the windows, fairy lights along the loft rail. Evening, the curtains warm.",
+      "purpose": "From the game camera",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, any furniture other than the accepted COL-014, COL-015, COL-016 and hearth pieces, people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll sitting cross-legged on the embroidered rug by the fire, a bear Hatchling curled asleep at the rug's edge, an armchair behind them.",
+      "purpose": "With a resident",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "hatchling"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, other furniture beyond one armchair, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Rug border",
+      "required": true,
+      "subject": "Close view of the rug's embroidered border of flowers and leaves meeting the honey band, the stitches visible.",
+      "purpose": "Rug border",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Knit",
+      "required": true,
+      "subject": "Close view of the companion rug's chunky cream and rose knit.",
+      "purpose": "Knit",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Curtain hem",
+      "required": true,
+      "subject": "Close view of the curtain's embroidered hem and its cord tie-back.",
+      "purpose": "Curtain hem",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-4"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Lights",
+      "required": true,
+      "subject": "Close view of a fairy-light bulb on its brass wire and a paper lantern's ribbon tie.",
+      "purpose": "Lights",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-9"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Embroidered rug",
+      "required": true,
+      "subject": "Plan and edge section of DEC-013: the border, band and centre rings to scale, and where the armchairs' feet stand on its back edge.",
+      "purpose": "Embroidered rug",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "Companion rug and doormat",
+      "required": true,
+      "subject": "Plans and edge sections of DEC-018 and DEC-017, with the door's swing drawn over the doormat.",
+      "purpose": "Companion rug and doormat",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Window treatments",
+      "required": true,
+      "subject": "Each window with its curtains drawn on the opening: the two round windows' tied-back pairs, the kitchen café curtain, the washroom curtain, the arched window's shutters. Rod heights, open and drawn.",
+      "purpose": "Window treatments",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Glass, medallion and stars",
+      "required": true,
+      "subject": "DEC-014, DEC-015 and DEC-016 side by side in line drawing, with their sizes, and the two-ring motif shared by the glass, the medallion and the rug's centre.",
+      "purpose": "Glass, medallion and stars",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "exterior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Small lights",
+      "required": true,
+      "subject": "The candle and its chamberstick in elevation, where candles may stand (shelf, table, sill, never on cloth), and the routes of the fairy lights (loft rail, picture rail) and the lantern string (porch) on the plans.",
+      "purpose": "Small lights",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Festive layer",
+      "required": true,
+      "subject": "Where the paper stars, sill garland and wreath may go on the interior and exterior, with the door's stars, every window's glass and the steps marked as always clear.",
+      "purpose": "Festive layer",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "exterior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-7": {
+      "mode": "supplied",
+      "label": "Where they go",
+      "required": true,
+      "subject": "Ground plan with the embroidered rug, knitted rug and doormat in place, the armchairs and growth nest as outlines.",
+      "purpose": "Where they go",
+      "from": "COL-034 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Night, seasons and glow across the room are ARC-001-atmosphere.",
+    "Reduced-motion flames and twinkling are a runtime setting, noted for ARC-001-atmosphere."
+  ]
+}
