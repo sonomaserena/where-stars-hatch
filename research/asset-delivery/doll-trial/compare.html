@@ -1,0 +1,39 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<canvas id="c" width="360" height="480"></canvas>
+<script type="module">
+import * as pc from './node_modules/playcanvas/build/playcanvas.mjs';
+import { MeshoptDecoder } from './node_modules/meshoptimizer/meshopt_decoder.mjs';
+pc.meshoptInitialize({ decoder: MeshoptDecoder });
+const canvas = document.getElementById('c');
+const app = new pc.Application(canvas, { graphicsDeviceOptions: { preserveDrawingBuffer: true, antialias: false } });
+app.setCanvasFillMode(pc.FILLMODE_NONE); app.setCanvasResolution(pc.RESOLUTION_FIXED, 360, 480);
+app.scene.ambientLight = new pc.Color(0.5, 0.5, 0.5);
+const cam = new pc.Entity(); cam.addComponent('camera', { clearColor: new pc.Color(1, 1, 1), fov: 30 });
+cam.setPosition(0.9, 1.25, 3.6); cam.lookAt(0, 0.85, 0); app.root.addChild(cam);
+const sun = new pc.Entity(); sun.addComponent('light', { type: 'directional', intensity: 1.2 }); sun.setEulerAngles(45, 30, 0); app.root.addChild(sun);
+const load = url => new Promise((res, rej) => { const a = new pc.Asset(url, 'container', { url }); app.assets.add(a); a.ready(() => res(a)); a.on('error', rej); app.assets.load(a); });
+const poses = [['Idle', 0.4], ['Walk', 0.3], ['Greeting', 0.5], ['Sit', 0.6], ['Jog', 0.25], ['Face | Blink and smile', 0.5]];
+async function shots(url) {
+  const asset = await load(url); const e = asset.resource.instantiateRenderEntity(); app.root.addChild(e);
+  e.addComponent('anim', { activate: true }); const dur = {};
+  for (const a of asset.resource.animations) { e.anim.assignAnimation(a.resource.name, a.resource); dur[a.resource.name] = a.resource.duration; }
+  const out = [];
+  for (const [name, phase] of poses) {
+    e.anim.baseLayer.transition(name, 0); e.anim.baseLayer.activeStateCurrentTime = dur[name] * phase;
+    app.update(0); app.update(0); app.render();
+    const c2 = document.createElement('canvas'); c2.width = 360; c2.height = 480; const g = c2.getContext('2d'); g.drawImage(canvas, 0, 0);
+    out.push({ name, img: g.getImageData(0, 0, 360, 480), url: c2.toDataURL() });
+  }
+  e.destroy(); return out;
+}
+try {
+  const A = await shots('doll-walk-baked.glb'), B = await shots('d-safe.glb'), report = [];
+  for (let i = 0; i < A.length; i++) {
+    const a = A[i].img.data, b = B[i].img.data; let diff = 0, big = 0, max = 0, fg = 0;
+    for (let p = 0; p < a.length; p += 4) { const d = Math.max(Math.abs(a[p]-b[p]), Math.abs(a[p+1]-b[p+1]), Math.abs(a[p+2]-b[p+2]));
+      if (a[p] < 250 || a[p+1] < 250 || a[p+2] < 250) fg++; if (d > 0) diff++; if (d > 24) big++; if (d > max) max = d; }
+    report.push({ pose: A[i].name, dollPixels: fg, anyDifference: diff, clearlyDifferent: big, maxChannelDiff: max });
+  }
+  window.__result = { report, A: A.map(x => x.url), B: B.map(x => x.url) };
+} catch (err) { window.__result = { error: String(err && err.stack || err) }; }
+</script></body></html>
