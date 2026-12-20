@@ -1,0 +1,26 @@
+[
+ {
+  "view": "front",
+  "plantPixels": 18438,
+  "coverageDifferentPixels": 0,
+  "colourClearlyDifferentPixels": 1011,
+  "colourChangeBox": [
+   162,
+   138,
+   281,
+   223
+  ]
+ },
+ {
+  "view": "threequarter",
+  "plantPixels": 23676,
+  "coverageDifferentPixels": 0,
+  "colourClearlyDifferentPixels": 572,
+  "colourChangeBox": [
+   170,
+   137,
+   273,
+   209
+  ]
+ }
+]

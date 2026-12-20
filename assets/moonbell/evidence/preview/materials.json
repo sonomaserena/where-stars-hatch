@@ -1,0 +1,90 @@
+[
+ {
+  "name": "Moonbell_Felt",
+  "diffuseVertexColor": true,
+  "useSheen": true,
+  "sheen": [
+   0.317,
+   0.295,
+   0.274
+  ],
+  "sheenGloss": 0.649999976,
+  "sheenGlossInvert": true,
+  "gloss": 0.9,
+  "glossInvert": true,
+  "emissive": [
+   0,
+   0,
+   0
+  ],
+  "emissiveIntensity": 1,
+  "morphTargets": 5,
+  "skinned": true
+ },
+ {
+  "name": "Moonbell_Felt",
+  "diffuseVertexColor": true,
+  "useSheen": true,
+  "sheen": [
+   0.317,
+   0.295,
+   0.274
+  ],
+  "sheenGloss": 0.649999976,
+  "sheenGlossInvert": true,
+  "gloss": 0.9,
+  "glossInvert": true,
+  "emissive": [
+   0,
+   0,
+   0
+  ],
+  "emissiveIntensity": 1,
+  "morphTargets": 5,
+  "skinned": true
+ },
+ {
+  "name": "Moonbell_Pearl",
+  "diffuseVertexColor": true,
+  "useSheen": true,
+  "sheen": [
+   0.317,
+   0.295,
+   0.274
+  ],
+  "sheenGloss": 0.649999976,
+  "sheenGlossInvert": true,
+  "gloss": 0.9,
+  "glossInvert": true,
+  "emissive": [
+   0.767,
+   0.679,
+   0.501
+  ],
+  "emissiveIntensity": 0.25,
+  "morphTargets": 0,
+  "skinned": true
+ },
+ {
+  "name": "Moonbell_Felt",
+  "diffuseVertexColor": true,
+  "useSheen": true,
+  "sheen": [
+   0.317,
+   0.295,
+   0.274
+  ],
+  "sheenGloss": 0.649999976,
+  "sheenGlossInvert": true,
+  "gloss": 0.9,
+  "glossInvert": true,
+  "emissive": [
+   0,
+   0,
+   0
+  ],
+  "emissiveIntensity": 1,
+  "morphTargets": 0,
+  "skinned": true
+ }
+]

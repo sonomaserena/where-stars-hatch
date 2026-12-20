@@ -1,0 +1,136 @@
+{
+  "assetId": "BOT-020-moonbell-pilot",
+  "sourceRevision": "concept-art/environment/BOT-020-species-study-r01.png sha256 0d6d261ca2b1ebe6740cdac00f9fbc71d811e51a5a22795aed9f9b1165cd4ec5 (art-approved for appearance only); repository base origin/main 58fea19c71074093c7926c5b3abfa33a1fa01e52",
+  "route": "blender (procedural, scripted; no Meshy, no generation, no paid service)",
+  "intent": {
+    "requiredGaps": [
+      "seam between the two felt halves of each cup, closed and open (built gap 2 x 0.8 mm before scale; measured minimum 2.7 mm)",
+      "pearl rests in the cup without touching the felt walls (measured minimum 8.6 mm)",
+      "sepals stay clear of the cup as it widens (measured minimum 4.5 mm)",
+      "the two flower heads never meet (measured minimum 50.5 mm)",
+      "cups never touch stems, trunk, leaves or veins; stems never touch leaves or veins"
+    ],
+    "allowedConnections": [
+      "pearl sits on its receptacle (required contact)",
+      "trunk enters the soil (required contact)",
+      "each cup half is skinned to its own head bone; halves share no vertices"
+    ],
+    "movingParts": [
+      "two cups (opening morphs, 5 targets each, from a half-open base)",
+      "two forked stems (2 bones each)",
+      "two heads (lift)",
+      "six sepals (relax outward as the cup opens)"
+    ],
+    "rangeOfMotion": [
+      "Opening 4.25 s: closed bud to open crescent with a 4.5 % overshoot and settle; head lift up to 3 degrees; second head 0.25 s behind",
+      "Closing 5 s: open to closed bud",
+      "Sway 6 s loop: stems about 1 degree"
+    ],
+    "targetCamera": "garden wander camera (game.js: distance 4.2, pitch 0.38, lift 1.0) on a 780 x 1688 phone frame, beside the resident doll",
+    "budgetBasis": "12,194 triangles, 13 joints, one 4-mesh GLB; packed 177,248 bytes (119,929 gzipped). Budget chosen for a single hero plant; colonies would need instancing or a lighter variant."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "Concept hash verified against the plan and register; panels inspected at pixel level. The register approves the sheet for appearance only, so this pilot changes no approval record. Gaps, contacts and moving parts were listed before modelling (intent above). Assumption: 1.30 design units per metre, so the closed plant stands about 0.5 m; the sheet's resident-scale panel implies a different ratio against a childlike figure. Placement scale is an open question for the founder.",
+      "evidence": [
+        "concept-art/environment/BOT-020-species-study-r01.png",
+        "assets/moonbell/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pass",
+      "note": "27 parts and 13 bones present as expected; the Foundry Blender inspection reports no errors. Clay renders show an open seam, a free pearl and clear sepals at rest. The inspection is base-mesh only and is not proof of motion clearance; that is the articulation gate.",
+      "evidence": [
+        "assets/moonbell/evidence/inspect-blend.json",
+        "assets/moonbell/evidence/clay/front-closed-clay.png",
+        "assets/moonbell/evidence/clay/threequarter-open-clay.png"
+      ]
+    },
+    "articulation": {
+      "status": "pass",
+      "note": "BVH overlap gate on the evaluated meshes at every frame of all three clips (369 frames, step 1): 0 failures. Required contacts hold. Smallest gaps: seam 2.7 mm, sepal 4.5 mm, pearl 8.6 mm, head to head 50.5 mm. Film of the opening and closing reviewed for floating and silhouette loss in emulation.",
+      "evidence": [
+        "assets/moonbell/evidence/clearance.json",
+        "assets/moonbell/evidence/preview/opening.mp4",
+        "assets/moonbell/evidence/preview/closing.mp4"
+      ]
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "Emulation only so far: PlayCanvas 2.24.2 in headless Chromium with SwiftShader software WebGL. Raw and packed GLBs load and play; they differ by 88 to 112 clearly different pixels out of 230,400 across eight poses. Light off changes 0 silhouette pixels. Packed morph weights match raw; packed normals within 6.8 degrees of raw with any target fully on. Not yet tested on a phone, not yet placed in the game, and not yet reviewed by the founder. Do not read this as a pass.",
+      "evidence": [
+        "assets/moonbell/evidence/preview/preview-report.json",
+        "assets/moonbell/evidence/check-packed.json",
+        "assets/moonbell/evidence/validate-packed.json"
+      ]
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "assets/moonbell/moonbell-03-materials.blend",
+      "sha256": "3b4cad8c741031d4677b532d5a4b7c0fd3f6fc38cc24768a5c0e999279c9bc97"
+    },
+    "runtime": {
+      "path": "assets/moonbell/moonbell-packed.glb",
+      "sha256": "2db750c282f655abd12316f9449d3ec7180ad9d23730392f37a04c1e29df2132"
+    }
+  },
+  "checkpoints": [
+    {"stage": "geometry", "path": "assets/moonbell/moonbell-01-geometry.blend", "sha256": "3c3273890fcf3429640487fc58dd0f8edd2e64ced71aa03d38681b2ff5b6b3a4"},
+    {"stage": "animation", "path": "assets/moonbell/moonbell-02-animation.blend", "sha256": "01000ad37860ea87df655a2d1003af2fce62e4e1099c1d4647f2b1aff419b15c"},
+    {"stage": "materials (master)", "path": "assets/moonbell/moonbell-03-materials.blend", "sha256": "3b4cad8c741031d4677b532d5a4b7c0fd3f6fc38cc24768a5c0e999279c9bc97"},
+    {"stage": "raw runtime export", "path": "assets/moonbell/moonbell.glb", "sha256": "fdef470fdea235e92272aaebfbd0eec04332f84af1b2e7cc9dcdfc8e8533c036"},
+    {"stage": "packed runtime (D-063)", "path": "assets/moonbell/moonbell-packed.glb", "sha256": "2db750c282f655abd12316f9449d3ec7180ad9d23730392f37a04c1e29df2132"},
+    {"stage": "note", "path": "assets/moonbell/reproduce.sh", "sha256": "", "note": "A repeat build reproduces both GLBs byte for byte. The .blend files are not byte-stable between builds (Blender stamps each save), so rebuild rather than compare their hashes."}
+  ],
+  "failures": [
+    {"n": 1, "kind": "asset", "what": "Each cup half hinged rigidly at the base opened into two tall ears, not a crescent bowl.", "fix": "Tried a second hinge (next)."},
+    {"n": 2, "kind": "asset", "what": "Lip hinge at 40 % height with smooth weights: still ears.", "fix": "Tried curl bones (next)."},
+    {"n": 3, "kind": "asset", "what": "Horn-tip curl bones made wings, a butterfly silhouette.", "fix": "Read the concept crops again: the open cup is a bowl whose rim dips front and back and rises into curled horns at the sides. Bones cannot bend one surface into that."},
+    {"n": 4, "kind": "asset", "what": "Strategy change: the cup became one parametric surface sampled at several openings and stored as morph targets, blended in polar terms so points travel on arcs.", "fix": "Kept. Bones now carry only stems, head lift and sepals."},
+    {"n": 5, "kind": "asset", "what": "Cups too small; stems too long and thin against the concept.", "fix": "Rescaled heads, shortened and thickened stems, enlarged leaves."},
+    {"n": 6, "kind": "asset", "what": "Leaves read first as a flat skirt, then as a vase.", "fix": "Retuned leaf lift and droop."},
+    {"n": 7, "kind": "asset", "what": "Clearance gate: sepals intersected the widening open bowl (422 failures, then 262).", "fix": "The lower bowl keeps one curve in every state; the wall widens only higher up."},
+    {"n": 8, "kind": "asset", "what": "Remaining sepal failures came from a sign error: the sepals rotated inward as the cup opened (a probe showed the tip moving from 80.2 to 72.8 mm off the axis).", "fix": "Flipped the sign; the probe shows 84.5 mm; gate passed."},
+    {"n": 9, "kind": "asset", "what": "GLB carried a duplicate COLOR_1; the first fix dropped vertex colour entirely.", "fix": "export_vertex_color ACTIVE with export_all_vertex_colors off."},
+    {"n": 10, "kind": "asset", "what": "17,164 triangles, heavy for one plant.", "fix": "Lighter cup, stitch, leaf and vein grids: 12,194."},
+    {"n": 11, "kind": "tooling", "what": "Playwright would not load as an ES module from the preview runner.", "fix": "createRequire, which honours NODE_PATH."},
+    {"n": 12, "kind": "tooling", "what": "AgX view transform washed out the review stills.", "fix": "Standard view transform."},
+    {"n": 13, "kind": "tooling", "what": "A plant-pixel heuristic in the raw-vs-packed comparison measured nothing useful.", "fix": "Compare whole images."},
+    {"n": 14, "kind": "asset", "what": "Packed opening lost its overshoot: gltfpack stores morph weights unsigned and clamps them to 0..1, and the overshoot used extrapolated weights (-0.17, 1.17).", "fix": "Added an overshoot morph target so every weight stays in 0..1."},
+    {"n": 15, "kind": "asset", "what": "Petals rendered deep purple in PlayCanvas: the exporter wrote Blender's default 0.8 grey as baseColorFactor over the vertex colours.", "fix": "Set the unlinked Base Color default to white."},
+    {"n": 16, "kind": "asset", "what": "Packed open cups shaded wrongly inside: gltfpack stores morph normal deltas as signed bytes clamped to -1..1, and from a closed base the open cup's deltas reached 1.8.", "fix": "Rebased the morphs on the half-open shape, so each target sits closer to the base."},
+    {"n": 17, "kind": "asset", "what": "Trial: base at 60 % open.", "fix": "Rejected: it moved the error onto the closed bud (11 degrees), the pose players see most. Kept 50 %."},
+    {"n": 18, "kind": "asset", "what": "New packing check, testing each target fully on, found the 1.10 overshoot target 16 degrees off once packed.", "fix": "Overshoot target moved to 1.05 (the clip peaks at 1.045): every target now within 6.8 degrees."}
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": 55,
+    "elapsedNote": "Wall clock from orientation (about 20:47Z) to final evidence (21:37Z, 2026-12-20), one Claude Code session on included plan capacity. Full rebuild of masters, GLBs, checks, stills and preview: 2 min 19 s.",
+    "repairAttempts": 18,
+    "repairNote": "15 asset repairs (one a rejected trial, one a strategy change) and 3 tooling repairs; listed under failures.",
+    "usage": "Not observable from inside the session; no paid calls, no generation, no agents."
+  },
+  "visual": {
+    "status": "pending founder review",
+    "conceptRevision": "BOT-020-species-study-r01 (sha256 0d6d261c...cd4ec5)",
+    "materialRecipes": [
+      "Moonbell_Felt: Principled, vertex colour (Col) with a seeded nap noise, roughness 0.9, specular 0.3, sheen 1.0 tinted to the game's felt sheen (0.32/0.30/0.28 gamma), sheen roughness 0.65",
+      "Moonbell_Pearl: as felt plus emission #FFE2A8 at 0.55; light off sets emission to 0 and changes nothing else"
+    ],
+    "textureMaps": [],
+    "uvScale": "UVs exported but unused; no texture maps (vertex colour only).",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "Palette from the BOT-020 plan: petal #B596BD, inner #CDB8D4, stitch #F7E6C9, pearl #F7EAD2, stems #74865A, leaves #8DA673, veins #D9B24E, soil #776044. No genetic tint channel yet.",
+    "lightingProfile": "Game afternoon (17:00) and dusk (19:24) keys from game/src/core/sky.js, ACES, sun with shadows; Blender review stills use a separate neutral rig.",
+    "comparisonEvidence": [
+      "assets/moonbell/evidence/concept-vs-render.png",
+      "assets/moonbell/evidence/preview/views.png",
+      "assets/moonbell/evidence/preview/phone.png",
+      "assets/moonbell/evidence/preview/glow.png"
+    ],
+    "deviceMeasurements": null
+  }
+}

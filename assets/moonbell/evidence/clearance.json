@@ -1,0 +1,18 @@
+{
+ "tool": "assets/moonbell/check_clearance.py",
+ "blender": "4.3.2",
+ "file": "/home/user/where-stars-hatch/assets/moonbell/moonbell-03-materials.blend",
+ "frames_checked": 369,
+ "step": 1,
+ "failures": [],
+ "smallest_gaps_m": {
+  "CupA felt to sepals (m)": 0.00535,
+  "CupA seam, half to half (m)": 0.00322,
+  "CupA to CupB (m)": 0.05055,
+  "CupB felt to sepals (m)": 0.00449,
+  "CupB seam, half to half (m)": 0.0027,
+  "PearlA to felt (m)": 0.0103,
+  "PearlB to felt (m)": 0.00864
+ },
+ "passed": true
+}
