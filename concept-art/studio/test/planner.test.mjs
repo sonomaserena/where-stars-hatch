@@ -21,9 +21,13 @@ test('Studio request ids, results first look and the decision message', async ()
   assert.match(studioRequestId('2026-12-11', c, ['A']), /^SR-20261211-[0-9a-f]{8}$/);
 
   const plan = readFileSync(new URL('../../engine/plans/ARC-001-blueprint-r01.md', import.meta.url), 'utf8');
-  const asNew = plan.replace(/^- Status: `approved`.*$/m, '- Status: `awaiting-approval` (2026-12-11).');
+  // This historical plan can be superseded in production; test each intake status explicitly.
+  const withStatus = (status) => plan.replace(/^- Status: `[^`]+`.*$/m, `- Status: \`${status}\` (2026-12-11).`);
+  const asNew = withStatus('awaiting-approval');
   assert.deepEqual(planShape(asNew), []);
-  assert.ok(planShape(plan).some((e) => /awaiting-approval, not approved/.test(e)), 'a new plan cannot claim approval');
+  for (const status of ['approved', 'superseded']) {
+    assert.ok(planShape(withStatus(status)).some((e) => e.includes(`awaiting-approval, not ${status}`)), `a new plan cannot claim ${status}`);
+  }
   assert.ok(planShape('# x\n').length >= 10);
 
   const req = { id: 'SR-20261211-0badc0de', commit: c, assignments: [{ id: 'ARC-001-blueprint', target: 'ARC-001-blueprint-r01', deliverables: ['plan', 'brief', 'guide'] }] };
