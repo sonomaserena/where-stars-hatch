@@ -39,4 +39,11 @@ Show the four patch and anatomy panels, the four matched seasons, sparse and den
 
 ## Handoff
 
-Render only the saved plan after founder approval of LW-03; apply Workshop visual review to each actual render, then deliver successful sheets together for a separate art verdict. No game or modeling work. 
+Render only the saved plan after founder approval of LW-03; apply Workshop visual review to each actual render, then deliver successful sheets together for a separate art verdict. No game or modeling work.
+
+## Generation and review record
+
+- **Artwork:** [`G05-patch-study-r01.png`](../../environment/G05-patch-study-r01.png), unchanged 1536 × 1024 PNG, 2,653,013 bytes. SHA-256: `430cb9618e9620f45d3fb5fb5c2d3d4fb4e60a44a8d68e8c2e7a7547e70fc9bc`.
+- **Inputs:** Approved r01 plan at `232ee903e14be361f0e010e3b09620ab61665b6a`; shared [Trees & Ground Cover master](../../environment/trees-and-ground-cover.png), bottom row study 5, at `dc01e1295959cafffed287b3e23082d47599368d`.
+- Founder artistic verdict: approved.
+- **Scope:** Serena approved the exact rendered sheet as concept art on December 20, 2026. **Agent review:** `appearance reference`. Momo and independent reviewer Selvedge opened the actual PNG. Illustrated seams and sample chips are not verification of tiling, exact color, runtime behavior or model readiness. Use the separate named material values in this plan.

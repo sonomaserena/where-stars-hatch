@@ -148,3 +148,6 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Meadow Grass r01](environment/G01-patch-study-r01.png) · [Plan and review](engine/plans/G01-patch-study-r01.md)
 - [Tall Wild Grass r01](environment/G02-patch-study-r01.png) · [Plan and review](engine/plans/G02-patch-study-r01.md)
 - [Golden Seedgrass r01](environment/G03-patch-study-r01.png) · [Plan and review](engine/plans/G03-patch-study-r01.md)
+- [Pondside Reeds r01](environment/G04-patch-study-r01.png) · [Plan and review](engine/plans/G04-patch-study-r01.md)
+- [Clover Ground Cover r01](environment/G05-patch-study-r01.png) · [Plan and review](engine/plans/G05-patch-study-r01.md)
+- [Moonlit Grass r01](environment/G06-patch-study-r01.png) · [Plan and review](engine/plans/G06-patch-study-r01.md)

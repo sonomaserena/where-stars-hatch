@@ -39,3 +39,7 @@ The read-only [handoff helper](visual-review/founder-flow.mjs) is for the coordi
 ## LW-03 · Finish the ground-cover family
 
 After the founder asked to continue, the Workshop prepared [Pondside Reeds](plans/G04-patch-study-r01.md), [Clover Ground Cover](plans/G05-patch-study-r01.md), and [Moonlit Grass](plans/G06-patch-study-r01.md). Next action: obtain one approval of the saved r01 plans, then render with the established internal visual review. Reeds require the shoreline panel; its earlier calibration image cannot serve as the sheet. The accepted three grasses and T02 status are unchanged. No game or modeling changes.
+
+## LW-03 closeout · December 20, 2026
+
+Serena accepted Pondside Reeds, Clover Ground Cover and Moonlit Grass as concept art. Momo and Selvedge visually reviewed all three. Reeds passed its shoreline panel on the first pass; clover took one seam correction and Moonlit Grass two corrections for seams and silver-tip shape. All three exact PNGs are registered; no modeling, tiling qualification or game changes. No subsequent production batch is authorized by this verdict.
