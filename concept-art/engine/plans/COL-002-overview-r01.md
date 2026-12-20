@@ -47,3 +47,10 @@ Produce a landscape botanical collection overview headed **COL-002 · Garden Pla
 ## Handoff
 
 Validate actual PNGs against this plan and guide, with one comparative thumbnail view and a full-size panel pass. Preserve the accepted images, links and prior holds. Bring only internally reviewed candidates to the founder. This group sheet is not approval of focused individual sheets, modeling, game deployment or asset readiness.
+
+## Generation and review record
+
+- **Artwork:** [`COL-002-overview-r01.png`](../../environment/COL-002-overview-r01.png), unchanged 1536 × 1024 PNG, 2,555,033 bytes. SHA-256: `d8e53185556dde2297c8ac92787d7217a288a9191cd0de7cba2ea1c2ca6c2f7b`.
+- **Inputs:** Approved r01 plan at `f8468edab514cb392f853509257cdc68601da79c`; the exact source paths and pixels listed under **Visually inspected artwork** above.
+- Founder artistic verdict: approved.
+- **Scope:** Serena approved the exact rendered sheet as concept art on December 20, 2026. **Agent review:** `appearance reference`. Momo and independent reviewer Selvedge opened the actual PNG. Dormant winter crowns restored without changing the cottage path and family silhouettes. Concept overview only; no individual-species, exact color, geometry or runtime acceptance. Use the separately named swatches in this plan.

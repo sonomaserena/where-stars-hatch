@@ -47,3 +47,7 @@ Serena accepted Pondside Reeds, Clover Ground Cover and Moonlit Grass as concept
 ## LW-04 · Botanical collections
 
 [Garden Plants](plans/COL-002-overview-r01.md), [Woodland Plants](plans/COL-003-overview-r01.md) and [Aquatic Plants](plans/COL-004-overview-r01.md) are the next three group overviews. The existing Garden Plants pilot documents a placeholder layout, not finished art. Save and get one founder plan decision before rendering; preserve the recently accepted Pondside Reeds in the aquatic lineup. No named focused species are closed by a group sheet. Lantern Willow's separate correction is unchanged.
+
+## LW-04 closeout · December 20, 2026
+
+Serena accepted the Garden, Woodland and Aquatic collection overviews. The exact PNGs and material-plan pointers are registered. Visual review caught dormant winter details, caps copied too literally from the woodland reference, and mature heads in spring reeds; focused edits restored the plans. G04 and Lantern Willow records are unchanged. These overviews do not close the focused species queue or authorize technical work. No next batch is authorized by this verdict.

@@ -46,3 +46,10 @@ Produce a landscape botanical collection overview headed **COL-003 · Woodland P
 ## Handoff
 
 Validate actual PNGs against this plan and guide, with one comparative thumbnail view and a full-size panel pass. Preserve the accepted images, links and prior holds. Bring only internally reviewed candidates to the founder. This group sheet is not approval of focused individual sheets, modeling, game deployment or asset readiness.
+
+## Generation and review record
+
+- **Artwork:** [`COL-003-overview-r01.png`](../../environment/COL-003-overview-r01.png), unchanged 1536 × 1024 PNG, 2,746,278 bytes. SHA-256: `23c7cf6b40949b8c08baa8a17d50cdc5c4f27bd585ac7df03ebaeb7aa1d16427`.
+- **Inputs:** Approved r01 plan at `f8468edab514cb392f853509257cdc68601da79c`; the exact source paths and pixels listed under **Visually inspected artwork** above.
+- Founder artistic verdict: approved.
+- **Scope:** Serena approved the exact rendered sheet as concept art on December 20, 2026. **Agent review:** `appearance reference`. Momo and independent reviewer Selvedge opened the actual PNG. Plain ochre/cream caps and a true cap-and-gill section replace reference bleed while preserving vine, moss and habitat. Concept overview only; no individual-species, exact color, geometry or runtime acceptance. Use the separately named swatches in this plan.

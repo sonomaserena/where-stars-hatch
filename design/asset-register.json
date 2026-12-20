@@ -3111,12 +3111,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-BOT-01",
       "planPaths": [
         "concept-art/engine/plans/COL-002-overview-r01.md"
       ],
-      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
+      "note": "LW-04: founder accepted exact r01 PNG as concept art on 2026-12-20. Overview only; individual-species, geometry and runtime status are unchanged.",
+      "referencePaths": [
+        "concept-art/environment/COL-002-overview-r01.png"
+      ]
     },
     {
       "id": "COL-003-overview",
@@ -3131,12 +3134,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-BOT-02",
       "planPaths": [
         "concept-art/engine/plans/COL-003-overview-r01.md"
       ],
-      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
+      "note": "LW-04: founder accepted exact r01 PNG as concept art on 2026-12-20. Overview only; individual-species, geometry and runtime status are unchanged.",
+      "referencePaths": [
+        "concept-art/environment/COL-003-overview-r01.png"
+      ]
     },
     {
       "id": "COL-004-overview",
@@ -3151,12 +3157,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-BOT-03",
       "planPaths": [
         "concept-art/engine/plans/COL-004-overview-r01.md"
       ],
-      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
+      "note": "LW-04: founder accepted exact r01 PNG as concept art on 2026-12-20. Overview only; individual-species, geometry and runtime status are unchanged.",
+      "referencePaths": [
+        "concept-art/environment/COL-004-overview-r01.png"
+      ]
     },
     {
       "id": "COL-005-overview",

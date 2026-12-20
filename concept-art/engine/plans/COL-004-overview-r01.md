@@ -47,3 +47,10 @@ Produce a landscape botanical collection overview headed **COL-004 · Aquatic Pl
 ## Handoff
 
 Validate actual PNGs against this plan and guide, with one comparative thumbnail view and a full-size panel pass. Preserve the accepted images, links and prior holds. Bring only internally reviewed candidates to the founder. This group sheet is not approval of focused individual sheets, modeling, game deployment or asset readiness.
+
+## Generation and review record
+
+- **Artwork:** [`COL-004-overview-r01.png`](../../environment/COL-004-overview-r01.png), unchanged 1536 × 1024 PNG, 2,463,115 bytes. SHA-256: `f273c83f8889dacd1107e9ee7ff9f24e5e9214305a1126e869bcb170c123978a`.
+- **Inputs:** Approved r01 plan at `f8468edab514cb392f853509257cdc68601da79c`; the exact source paths and pixels listed under **Visually inspected artwork** above.
+- Founder artistic verdict: approved.
+- **Scope:** Serena approved the exact rendered sheet as concept art on December 20, 2026. **Agent review:** `appearance reference`. Momo and independent reviewer Selvedge opened the actual PNG. Spring reeds remain headless while mature heads, lily-pad attachment, and the open bank/water layers are preserved. Concept overview only; no individual-species, exact color, geometry or runtime acceptance. Use the separately named swatches in this plan.

@@ -151,3 +151,9 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Pondside Reeds r01](environment/G04-patch-study-r01.png) · [Plan and review](engine/plans/G04-patch-study-r01.md)
 - [Clover Ground Cover r01](environment/G05-patch-study-r01.png) · [Plan and review](engine/plans/G05-patch-study-r01.md)
 - [Moonlit Grass r01](environment/G06-patch-study-r01.png) · [Plan and review](engine/plans/G06-patch-study-r01.md)
+
+## Botanical collection overviews
+
+- [Garden Plants r01](environment/COL-002-overview-r01.png) · [Plan and review](engine/plans/COL-002-overview-r01.md)
+- [Woodland Plants r01](environment/COL-003-overview-r01.png) · [Plan and review](engine/plans/COL-003-overview-r01.md)
+- [Aquatic Plants r01](environment/COL-004-overview-r01.png) · [Plan and review](engine/plans/COL-004-overview-r01.md)
