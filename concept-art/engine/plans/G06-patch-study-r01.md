@@ -1,6 +1,7 @@
 # G06 — Moonlit Grass | Patch study r01
 
-- Status: `proposed` (2026-12-20); saved for founder plan review, not authorized for rendering yet.
+- Status: `approved` (2026-12-20)
+- Founder approval: “Render all three” on December 20, 2026, 1:39 a.m. Pacific, approved rendering the exact [saved plan and companion guide](https://github.com/sonomaserena/where-stars-hatch/blob/19edfacb4f3d41dfc2e677f051f11b6677bd6d2b/concept-art/engine/plans/G06-patch-study-r01.md) as part of LW-03. Artistic acceptance remains separate.
 - Lantern Workshop LW-03 · `G06-patch-study` · required focused ground cover · first revision
 - Target: `concept-art/environment/G06-patch-study-r01.png`. No individual plan or art existed for this assignment on the reviewed main. The shared master is identity reference only.
 
