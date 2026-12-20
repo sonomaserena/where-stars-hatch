@@ -99,3 +99,7 @@ Four handmade pieces in the same honey wood, cream wool, lavender and dusty rose
 ## Handoff
 
 Saved with its brief and guide. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After this come the focused sheets for the sleeping arrangements and the growth bed, then Living & storage and Kitchen. No game change.
+
+## Review record
+
+Momo (dots) drew both pages from this plan, and the founder supplied them in conversation on 2026-12-20. They are filed as `concept-art/places/COL-014-overview-r01.png` (SHA-256 `adadaa01aea953bffe3a810b5d0712df03899d187602bf8f9321f48a1361a7c9`) and `-page-2.png` (`9ab31dbdc448763540b7a27ae83c2c8a84b0179e01ec75f0b6614eb2f08d9cf1`), both 2100 × 1680. Claude Code reviewed them once against §2–§6 and found nothing structural wrong. All four members are present, and the beds and chairs are identical pairs. The nest changes at each stage and holds a Bloom under its folded wings. The loft beds lie parallel to the rail with their heads outward, as §3 asks. The game-camera view adds no other furniture, and every panel is present. Recommended for acceptance. One small difference is carried forward rather than sent back: the nook diagram draws the 25°–52° sector as a narrow wedge, not to scale. The FUR-002 growth-bed sheet redraws it. Founder acceptance is pending.

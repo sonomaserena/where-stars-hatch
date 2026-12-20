@@ -3527,6 +3527,10 @@
       "planPaths": [
         "concept-art/engine/plans/COL-014-overview-r01.md"
       ],
+      "referencePaths": [
+        "concept-art/places/COL-014-overview-r01.png",
+        "concept-art/places/COL-014-overview-r01-page-2.png"
+      ],
       "collectionId": "COL-FUR-01"
     },
     {
