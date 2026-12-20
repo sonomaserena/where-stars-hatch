@@ -107,3 +107,10 @@ A small round-shouldered cast-iron cookstove in a stone inglenook, from the same
 ## Handoff
 
 Saved with its brief and guide. Approved 2026-12-20; Momo picks it up from the repository. Next: the founder reviews the pages Momo draws. After this: textiles (COL-034). No game change.
+
+## Review record
+
+Founder accepted both Hearth & Bloom Day Cake pages on 2026-12-20 after independent visual review. Approved for concept art only. The front view and schematic define the bottom-hinged oven. Color variations are illustrations, not fixed combinations. Fit, clearance, reach, interaction and animation remain untested. No game changes.
+
+- Page 1: [FUR-015-hearth-and-cake-r01.png](../../places/FUR-015-hearth-and-cake-r01.png) · SHA-256 `87d2bc01b74dff1e3552f395de6cbbd01d94d5d1809af3c339aab43efe51b0ab`.
+- Page 2: [FUR-015-hearth-and-cake-r01-page-2.png](../../places/FUR-015-hearth-and-cake-r01-page-2.png) · SHA-256 `8efe355ad742bf0d56ca4644c02ed480a964bb3fa944728fcd32ad84b4e1d71d`.

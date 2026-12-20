@@ -5138,12 +5138,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "planPaths": [
         "concept-art/engine/plans/FUR-015-hearth-and-cake-r01.md"
       ],
-      "note": "Primary identity is FUR-015; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+      "note": "Primary identity is FUR-015; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
+      "referencePaths": [
+        "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+        "concept-art/places/FUR-015-hearth-and-cake-r01-page-2.png"
+      ]
     },
     {
       "id": "FUR-018-dressing-nook",
