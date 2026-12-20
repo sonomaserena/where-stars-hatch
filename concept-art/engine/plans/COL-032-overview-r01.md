@@ -126,3 +126,10 @@ The whole furniture family of a round storybook cottage at one scale, from the s
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the focused studies ARC-012 stair, PRP-010 Orrery, PRP-013 clock and PRP-014 bowl, then the three whole-house ARC-001 sheets. No game change.
+
+## Review record
+
+Founder accepted both Cottage Furniture Lineup pages after independent visual review. Concept art only. Prior art governs the sixteen existing identities; this sheet adds washroom fixtures, guest seating and keepsake shelf proposals. The approved cottage plan governs placement. Illustrative size and circulation cues do not verify fit, clearances, reach, rigging or behavior. No game changes.
+
+- Page 1: [COL-032-overview-r01.png](../../places/COL-032-overview-r01.png) · SHA-256 `782ce6e9c34e2a169cf12545e2b0f08c9848e9cbb9c02f13633f855a6afac2dd`.
+- Page 2: [COL-032-overview-r01-page-2.png](../../places/COL-032-overview-r01-page-2.png) · SHA-256 `168c6081be67e4e4224694e89557f51e57c3c8323840c124d2a398a7bedbaff9`.

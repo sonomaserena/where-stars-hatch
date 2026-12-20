@@ -5337,11 +5337,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "collectionId": "COL-FUR-04",
       "planPaths": [
         "concept-art/engine/plans/COL-032-overview-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-032-overview-r01.png",
+        "concept-art/places/COL-032-overview-r01-page-2.png"
       ]
     },
     {
