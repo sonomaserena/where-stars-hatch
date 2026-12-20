@@ -5353,7 +5353,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-BOT-06"
+      "collectionId": "COL-BOT-06",
+      "planPaths": [
+        "concept-art/engine/plans/COL-037-overview-r01.md"
+      ]
     },
     {
       "id": "COL-038-overview",
@@ -5373,7 +5376,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-BOT-07"
+      "collectionId": "COL-BOT-07",
+      "planPaths": [
+        "concept-art/engine/plans/COL-038-overview-r01.md"
+      ]
     },
     {
       "id": "COL-039-overview",

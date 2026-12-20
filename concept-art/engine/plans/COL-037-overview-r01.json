@@ -1,0 +1,25 @@
+{
+  "code": "COL-037",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Woodland Foliage",
+  "references": [
+    {
+      "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+      "commit": "77cc7b27e848ebd3842bc7393acaaa0fb69f8339",
+      "sha256": "4781207257d1f6504fb612fc08b203be7c6e5a6343bece61dda1c4ffa7b662db"
+    },
+    {
+      "path": "concept-art/environment/BOT-013-species-study-r01.png",
+      "commit": "77cc7b27e848ebd3842bc7393acaaa0fb69f8339",
+      "sha256": "6d693daf4b418bd02dd06ff6a98ef2b62712686673a22336ed86c3cb77f135af"
+    }
+  ],
+  "identity": "BOT-027 — Broad Fern — A basal fan of matte sage pinnate fronds, one curled fiddlehead visibly growing from the same crown, separate fern leaves rather than a palm.; BOT-028 — Ivy — Small dark lobed felt leaves on sinuous creeping stems, hugging a short bark sample; observable rootlet attachment.; BOT-029 — Moonleaf Shrub — Low compact shrub, dusky deep sage leaves turned to reveal pale silver undersides. A leaf surface reflecting light, never emitting; not the T06 Moonleaf tree.; BOT-030 — Berry Bush — Round twiggy shrub with irregular muted red berry clusters tucked into sprigs. No harvest UI or redesign of existing fruit.; BOT-031 — Flowering Climbing Vine — A light upward twining stem with spaced small flowers on a short branch support; growth reaches upward unlike creeping, rootlet-held ivy.; BOT-032 — Moss Cushion — Low irregular raised velvet felt mound, tight short fibers and a gently ragged contact edge; not grass and no vertical blades.",
+  "materials": "Celestial Folkcraft: tactile needle-felt wool, matte cloth and wool stitching, calm muted sage and parchment, ink-blue labels. Keep the six silhouettes legible side-by-side in a landscape 3×2 grid. Eight restrained swatches. No unrelated decoration.",
+  "scale": "Qualitative relative size, with a generic resident as reference; no measurement claims.",
+  "states": "Representative quiet daylight. Show structural and attachment differences. Focused studies address growth and seasonal variants separately.",
+  "clearances": "Low moss at foot edge, fern and shrub behind it; keep an uninterrupted path, rounded silhouettes and breathable spacing. Ivy and vine need support, not a blocked doorway.",
+  "variation": "CLIMB VS. CREEP: Same scale: ivy pressed to bark with small gripping rootlets versus flowering vine twining around a slim support. Keep the physical supports visible. YOUNG TO MATURE: One hooked fiddlehead beside an open fern frond from the same crown, with a detached moonleaf turned to expose its matte pale underside, no emission.",
+  "sourceStatus": "Existing approved reference art; this plan awaits rendering authorization."
+}

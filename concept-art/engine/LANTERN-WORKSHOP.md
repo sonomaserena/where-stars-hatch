@@ -109,3 +109,7 @@ The founder accepted all six exact reviewed r01 sheets (BOT-021–026) as concep
 ### LW-14 closeout — Mushroom Hollow
 
 Founder accepted the exact BOT-037 composition after Momo and Selvedge checked the full render and a phone-width proof. The sheet reuses the accepted fungi and distinguishes ordinary visits from the quiet encounter without closing the route. No new species or runtime changes.
+
+### LW-15 — Finish the plant queue
+
+Prepare COL-037 Woodland Foliage and COL-038 Aquatic & Pond-Edge Plants first, then use the accepted lineups for the eight separately required focused studies. Preserve current artwork and keep stones, debris, forest floor and wildlife outside this batch. Present only reviewed art for the founder’s verdict. Soft textiles and doll skin are next after the plant batch.
