@@ -6482,6 +6482,9 @@
       "status": "unverified",
       "specification": "design/starpost.md",
       "note": "Board, pinned/framed/archived options, private/shared consent states.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-047-overview-r01.md"
+      ],
       "collectionId": "COL-DEC-05"
     },
     {
