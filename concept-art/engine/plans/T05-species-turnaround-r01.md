@@ -1,6 +1,7 @@
 # T05 — Whispering Tree | Species turnaround r01
 
-- Status: `awaiting-approval`
+- Status: `approved` (2026-12-20)
+- Founder approval: Serena Sonoma selected “Approve all three for rendering” at 12:33 a.m. Pacific on December 20, 2026. Applies to the exact [saved r01 plan and companion guide](https://github.com/sonomaserena/where-stars-hatch/blob/88e9b9149d5de96e86acb6f56b61f5d5177a751c/concept-art/engine/plans/T05-species-turnaround-r01.md) as part of LW-01. Finished artwork and technical production remain unapproved.
 - Assignment: `T05-species-turnaround` · required, focused, tree · Pilot LW-01
 - Intended output: `concept-art/environment/T05-species-turnaround-r01.png` · first revision; no prior individual plan or plate found in accessible holdings.
 - Destination: visual reference for Asset Foundry. This is not a game mesh, texture bake, or measured technical sheet.
@@ -48,4 +49,4 @@ Turnaround: **FRONT, LEFT, REAR, RIGHT, 3/4**, equal height, true direction chan
 
 ## Handoff
 
-Save `concept-art/engine/plans/T05-species-turnaround-r01.md` with its JSON and panel guide. The immutable commit is supplied for batch approval after read-back. Wait for the founder's approval of this exact saved revision before rendering. Attach the inspected master at generation; do not assume a URL alone passes image pixels. A missing separate master is not asserted: the collection plate is the current identity authority. The brief is authored here; if the Studio builds its index, the normal compiler validates only the companion structure, not the art. After rendering, review the exact output for founder artistic acceptance and record QA before any modeling or release. No paid generation or game change.
+Save `concept-art/engine/plans/T05-species-turnaround-r01.md` with its JSON and panel guide. The immutable commit is supplied for batch approval after read-back. Exact r01 approval recorded above; proceed to render this revision only. Attach the inspected master at generation; do not assume a URL alone passes image pixels. A missing separate master is not asserted: the collection plate is the current identity authority. The brief is authored here; if the Studio builds its index, the normal compiler validates only the companion structure, not the art. After rendering, review the exact output for founder artistic acceptance and record QA before any modeling or release. No paid generation or game change.
