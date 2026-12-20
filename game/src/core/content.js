@@ -69,9 +69,9 @@ export const HATCHLING = {
   // the first time in an evening it settles in its favourite spot (D-030)
   favourite: (name, spot) => `${name} has settled ${{ step: 'on the cottage step', jetty: 'at the end of the jetty', bench: 'at the dock bench', hilltop: 'at the top of the hill', chair: 'by Mrs. Birdsong’s chair', orchard: 'under the apple trees' }[spot]}. It seems to like it here best of anywhere.`,
   // once, for a garden whose hatchling first showed as the bunny stand-in and now has its own felt (D-024)
-  becomes: (name, family) => `${name} looks more like itself tonight: a little felt ${family}, the way your stars said.`,
+  becomes: (name, family) => `${name} looks more like itself tonight: a felt ${family}, the way your stars said.`,
   // never text for its feelings: these describe what it does, for readers with sound off
-  pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks; it nudges your knee.'],
+  pet: ['It leans into your hand and its ears go soft.', 'It squeezes its eyes shut, pleased.', 'One ear flicks, and it nudges your knee.'],
   hopUp: 'Your hatchling hops up into the space beside the Angler.',
   // Admire (founder, December 9, 2026): it sits up, turns slowly round for you and looks back. Each line
   // notices one thing the charts gave it; one that needs a trait it doesn't have is skipped.
@@ -108,20 +108,20 @@ export const HINTS = {
   hill: 'A lamp has come on up the hill, along the path past the pond. Somebody is setting up a telescope.',
   orchard: 'The path home runs through the orchard. Give a tree a shake, or take an apple from the basket.',
   bond: 'Your Bond Book keeps what you learn about your hatchling. It’s up at the top, any time.',
-  sleepy: 'Your hatchling is sleepy. Follow it home; it knows the way.',
+  sleepy: 'Your hatchling is sleepy. Follow it home. It knows the way.',
   budling: 'Your budling can carry things now. Try giving it an apple from the orchard.',
 };
 
 // Growing up (design 5, "Budling"). Like its other lines, these say what it does, never what it feels,
 // and nothing explains the wing buds.
 export const GROWTH = {
-  sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks toward home.`,
+  sleepy: n => `${n} yawns, so wide its ears go back. It blinks at you slowly, then looks towards home.`,
   waits: 'It sits down on the path to wait for you, eyes half shut.',
   cushion: n => `${n} climbs onto its cushion by the door, turns round three times and lies down, very nearly asleep.`,
   tuck: n => `You tuck the blanket round ${n}. It sighs, one ear twitches, and it’s asleep.`,
   asleep: 'It’s fast asleep. One ear twitches.',
   stay: 'You leave it sleeping by the door.',
-  bedtime: 'You could turn in now, and see it in the morning. Or let it sleep and carry on with your evening; it will still be asleep by the door when you come back.',
+  bedtime: 'You could turn in now, and see it in the morning. Or let it sleep and carry on with your evening. It will still be asleep by the door when you come back.',
   // waking up bigger: after a bedtime-to-morning, or on the next visit
   morning: 'Morning. Something on the cushion by the door is still asleep, and there seems to be rather more of it.',
   nextVisit: n => `${n} is still asleep on its cushion by the door. There seems to be rather more of it than you remember.`,
@@ -138,7 +138,7 @@ export const GROWTH = {
   // its own voice, waiting on each return, before the hatchling ones come round again
   diary: [
     'I woke up and my feet were further away.',
-    'Something on my back moves when I’m happy. I keep turning round to catch it.',
+    'Something on my back moves when I am happy. I keep turning round to catch it.',
     'I carried a leaf all the way to the step. Nobody asked me to.',
   ],
 };
@@ -148,7 +148,7 @@ export const GROWTH = {
 export const ORCHARD_TEXT = {
   shake: {
     spring: ['Blossom comes down all round you. Your hatchling sneezes.', 'A shower of petals. A few stay caught on your hatchling.', 'The whole tree lets go of a little blossom, and keeps the rest.'],
-    summer: ['The leaves hush. The little green apples hold on; they aren’t ready yet.', 'A few leaves come down, and nothing else. The apples are still small and hard.'],
+    summer: ['The leaves hush. The little green apples hold on. They aren’t ready yet.', 'A few leaves come down, and nothing else. The apples are still small and hard.'],
     autumn: ['Thump. An apple lets go and rolls.', 'Leaves, then an apple, bouncing off a root.', 'Something drops through the branches and rolls off into the clover.'],
     winter: ['Frost comes down in a glitter. Your hatchling sneezes.', 'The branches are bare. A little frost sifts down and catches the light.', 'A twig shrugs off its frost, then holds still again.'],
   },
@@ -313,7 +313,7 @@ export const BOND = {
       does: 'Wherever you stop, it has to make the spot its own before it can rest: three turns, a flop, and sometimes all of it again.',
       planet: 'The Moon is the part of a chart that needs to feel at home.',
       square: 'A square puts a corner in that feeling, so home takes a little arranging first.',
-      opposition: 'An opposition pulls it two ways at once, toward here and toward somewhere else, so it turns until the two agree.' },
+      opposition: 'An opposition pulls it two ways at once, towards here and towards somewhere else, so it turns until the two agree.' },
     chatter: { title: 'It answers back',
       observe: 'The frog croaks. {n} trills straight back at him. The frog croaks again. So does {n}.',
       respond: 'Listen',
@@ -383,8 +383,8 @@ export const BOND = {
   symbolic: 'Your two charts don’t have enough squares and oppositions between them to give it three quirks, so this one is simply its own: a stand-in, not a reading.',
   loose: 'It leans on a Moon that needs a birth time, so hold this one loosely.',
   found: 'A new page in your Bond Book',
-  unfound: 'A page still to find. Keep it company; it will show you.',
+  unfound: 'A page still to find. Keep it company, and it will show you.',
   all: n => `Every page found. You understand ${n} a little better than you did.`,
   some: (k, total) => `${k} of ${total} pages found.`,
-  none: n => `Nothing here yet. Keep ${n} company; it has a few habits of its own to show you.`,
+  none: n => `Nothing here yet. Keep ${n} company. It has a few habits of its own to show you.`,
 };

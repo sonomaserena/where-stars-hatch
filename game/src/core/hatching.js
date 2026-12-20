@@ -41,7 +41,7 @@ export function createOpening({ spot, facing, eggHeight, seamToward, emit, reduc
     open: new Array(8).fill(0), seam: new Array(8).fill(0), goal: { glow: 0, open: new Array(8).fill(0), seam: new Array(8).fill(0) },
     sparks: [], sparkT: 0, scale: reducedMotion ? 1 : 0, creature: 0, done: false, time: 0 };
   const at = (h, x = 0, z = 0) => v.add(v.mul(up, RADIUS + h), v.add(v.mul(r0, x), v.mul(f0, z)));
-  emit('caption', { text: reducedMotion ? 'Something is inside. Tap the egg to keep it warm.' : 'Two stars are falling toward the garden.' });
+  emit('caption', { text: reducedMotion ? 'Something is inside. Tap the egg to keep it warm.' : 'Two stars are falling towards the garden.' });
   if (!reducedMotion) emit('sound', { name: 'starfall' });
 
   function warm(cameraLocal) {

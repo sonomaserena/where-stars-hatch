@@ -51,7 +51,7 @@ How to use the Concept Art Studio: the full and compressed Founder’s Guide and
 Your working drafts that are not in the repository yet. They move into the repo when finished.
 
 - **Founders Operations Manual - Development Blueprint v0.1.docx**: Review draft of the plan for a founder-facing operations manual. Not in the repo yet.
-- **Celestial Storybook English - Verbal Identity v0.1.pdf**: Working study of the game’s voice and player-facing language. Not in the repo yet.
+- **Celestial Storybook English - Verbal Identity v0.1.pdf**: The founder’s first working study of the game’s voice. Not in the repo; the accepted voice is [Celestial Storybook English](../design/celestial-storybook-english.md) (D-064).
 - **Celestial Folkcraft Visual Bible v0.6 - Compressed.docx**: Volume I of the art direction and brand bible, compressed edition. Not in the repo yet.
 
 ### Creative Direction

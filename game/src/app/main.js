@@ -69,7 +69,7 @@ function titleState() {
     $('return-sub').textContent = (garden.birth ? garden.birth.a.name + ' and ' + garden.birth.b.name + ' · ' : '') + summary(garden).text;
     $('play-sub').textContent = 'Start a fresh garden';
   }
-  if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read; bring back a copy from the Garden menu';
+  if (loaded.status === 'damaged') $('play-sub').textContent = 'The saved garden could not be read. Bring back a copy from the Garden menu';
 }
 titleState();
 
@@ -947,7 +947,7 @@ function openJournal() {
     const j = JOURNAL[id]; if (!j) return '';
     const date = new Date(e.foundAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long' });
     return `<div class="entry">${id === 'pondFrog' ? FROG_SVG : ''}<div><h3 class="name">${esc(j.title)}</h3><p class="meta">${esc(j.place)} · ${esc(j.when)} · noted ${esc(date)}</p><p>${esc(j.note)}</p><p class="soft">${esc(j.angler)}</p></div></div>`;
-  }).join('') : `<p>Nothing noted yet. The planet is full of small lives; there’s no hurry.</p>`;
+  }).join('') : `<p>Nothing noted yet. The planet is full of small lives. There’s no hurry.</p>`;
   $('journal').hidden = false;
 }
 
@@ -972,7 +972,7 @@ function writeSave() {
   if (r.ok && withAccount && !mirrorHeld) lastPush = mirror.push(encode(forMirror(garden), store.seq));
   lastSaveNote = !store.persistent && !withAccount ? 'This viewer keeps no saved data, so this garden lasts only while the page is open. Save a copy to keep it.'
     : r.ok || withAccount ? 'Your garden is saved' + (withAccount ? (store.persistent ? ' on this device and with your account.' : ' with your account.') : ' on this device.')
-    : 'The last save didn’t go through (' + r.error + '). Your previous save is safe; save a copy to be sure.';
+    : 'The last save didn’t go through (' + r.error + '). Your previous save is safe. Save a copy to be sure.';
   return r;
 }
 // the private host can offer the file as a download; ask once, early, and fall back to copying the text

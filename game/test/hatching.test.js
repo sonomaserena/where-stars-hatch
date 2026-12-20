@@ -109,7 +109,7 @@ test('a hatchling first shown as the bunny stand-in is noticed once in its own f
   const now = Date.UTC(2026, 11, 9, 23), garden = newGarden(now);
   garden.visits = 5; garden.hatched = { at: new Date(now).toISOString(), name: 'Rimi', family: 'bear', element: 'earth', elements: { a: 'air', b: 'earth' }, colours: ['#ffd866', '#98cc86'] };
   const caps = g => { const out = []; for (let i = 0; i < 300; i++) { if (i === 30) { const h = g.debug.hatch; h.mode = 'follow'; h.asleep = false; h.w.n = g.debug.player.w.n.map((x, k) => x + [0.05, 0.05, 0][k]); } g.update(1 / 30, {}); out.push(...g.events.splice(0).filter(e => e.type === 'caption').map(e => e.text)); } return out; };
-  assert.ok(caps(createGame({ garden, now, seed: 3 })).includes('Rimi looks more like itself tonight: a little felt bear, the way your stars said.'));
+  assert.ok(caps(createGame({ garden, now, seed: 3 })).includes('Rimi looks more like itself tonight: a felt bear, the way your stars said.'));
   assert.equal(garden.hatched.shownAs, 'bear');
   assert.ok(!caps(createGame({ garden, now: now + 864e5, seed: 3 })).some(t => /looks more like itself/.test(t)));
 });

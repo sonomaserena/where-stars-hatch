@@ -147,6 +147,6 @@ function list(birth, C, names, asp) {
     if (!ov.length) continue;
     h += `<h3 class="name">${esc(poss(names[o]))} planets in ${esc(poss(names[w]))} houses</h3><table>` + ov.map(x => `<tr><td class="g" style="color:${COLOURS[o]}">${GLYPH[x.planet]}</td><td>${NAME[x.planet]}</td><td class="n">${ord(x.house)} house</td></tr>`).join('') + '</table>';
   }
-  h += `<p class="soft" style="margin-top:14px">Tropical zodiac, whole-sign houses. Positions are worked out on this phone (${esc(CHART_VERSION)}) and agree with NASA JPL’s ephemeris to within twenty arcseconds. Comparing with a chart website? Signs and degrees should match to the minute; houses can differ, because many sites use Placidus houses.</p>`;
+  h += `<p class="soft" style="margin-top:14px">Tropical zodiac, whole-sign houses. Positions are worked out on this phone (${esc(CHART_VERSION)}) and agree with NASA JPL’s ephemeris to within twenty arcseconds. Comparing with a chart website? Signs and degrees should match to the minute. Houses can differ, because many sites use Placidus houses.</p>`;
   return h;
 }

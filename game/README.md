@@ -644,3 +644,12 @@ Questions for the founder:
 ### Founder test, December 20, 2026: the packed doll accepted
 
 Serena, on her phone: “He looks great.” D-063 is accepted for how the boy looks and moves. Load time wasn't reported and isn't a remaining obligation.
+
+## Published, December 20, 2026: the house voice (D-064)
+
+- About eighteen small lines now follow [Celestial Storybook English](../design/celestial-storybook-english.md): semicolons became full stops or commas, “toward” became “towards”, your hatchling's diary says “when I am happy”, and it is “a felt bear” rather than “a little felt bear”. The setting “Cozy garden decorations” is now **Lantern strings**. Nothing else changed.
+- `test/voice.test.js` checks every player-facing line on each push: words kept out, exclamation marks, semicolons, British spelling, and no contractions in the hatchling's diary.
+
+Checks:
+
+- `npm test`: 136 pass, including the six voice checks. No browser pass, since only text changed.
