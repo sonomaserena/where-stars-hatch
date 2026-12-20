@@ -119,3 +119,10 @@ The soft things of the cottage from the same hand as the accepted quilt and knit
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: planetary furnishings and keepsakes (COL-033). No game change.
+
+## Review record
+
+Founder accepted both Cottage Textiles & Celestial Decor pages on 2026-12-20 after independent visual review. Approved for concept art only. Stained glass, apex medallion and paired door stars are carried forward directly from accepted ARC-001 artwork. The cottage views illustrate atmosphere; page 2 and the approved architecture govern provisional placement. Attachment, fit, clearance and game behavior remain untested. No game changes.
+
+- Page 1: [COL-034-overview-r01.png](../../places/COL-034-overview-r01.png) · SHA-256 `b19bf69afea952ffcd19145101008a4753f7622f9561540e1814d73824542981`.
+- Page 2: [COL-034-overview-r01-page-2.png](../../places/COL-034-overview-r01-page-2.png) · SHA-256 `d83d6a35b21b2a65e21ef6794fa83c598669f74e36869c84c718364c53e9c948`.
