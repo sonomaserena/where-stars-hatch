@@ -1,8 +1,9 @@
 # COL-035 · Flower Species Library | Collection overview r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
+- Founder approval: “Render both” on December 20, 2026 at 2:37 a.m. Pacific, for the exact [saved r01 plan and its two guides](https://github.com/sonomaserena/where-stars-hatch/blob/787a06dccd6f581e608667dad26ba6c5691f0bcc/concept-art/engine/plans/COL-035-overview-r01.md). This approves rendering only.
 - Lantern Workshop LW-06 · `COL-035-overview` · `COL-BOT-04`. One required overview, two companion plates, one rendering decision.
-- Planned outputs: `concept-art/environment/COL-035-overview-r01.png` and `concept-art/environment/COL-035-overview-r01-plate-b.png`. No artwork generated or accepted; keep existing mechanics and focused studies separate.
+- Planned outputs: `concept-art/environment/COL-035-overview-r01.png` and `concept-art/environment/COL-035-overview-r01-plate-b.png`. No artwork accepted; keep existing mechanics and focused studies separate.
 
 ## 1. Plate and species grid
 
