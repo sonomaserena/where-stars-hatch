@@ -1,0 +1,23 @@
+{
+  "code": "BOT-025",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Tiny Clustered Mushroom · species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "commit": "bd5d5fd6ba2d3206b67c559082b4e095417057c1"
+    },
+    {
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "commit": "bd5d5fd6ba2d3206b67c559082b4e095417057c1"
+    }
+  ],
+  "identity": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems.",
+  "materials": "Matte woodland wool, tactile substrate, subdued parchment. Anatomy cues shown separately.",
+  "scale": "Four stylized angles; neutral resident and one-color phone silhouette; no exact measurements.",
+  "states": "Little pin caps; mixed-height mature cluster; muted dry pin caps still distinct. Small pin heads; loose full cluster; dry darker tiny heads among leaf litter; mostly low stubble and moss. Compare the same intact identity in DAY, DUSK and NIGHT, without emission. Show substrate and open route; no harvesting.",
+  "clearances": "Use irregular islands at low height rather than a carpet or circle. Show gaps and walkable lane; keep smallest main-scale species.",
+  "variation": "Gently recessed fine radial textile marks under one tiny turned cap. Separate stem-to-litter contacts zoomed at the base. Different stem heights; use shadows between stems.",
+  "sourceStatus": "Founder authorized rendering the six individual studies on December 20, 2026 at 05:10 Pacific, after accepting the lineup. Artistic acceptance follows review of the exact output."
+}

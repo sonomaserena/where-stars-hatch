@@ -97,3 +97,7 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 [COL-036 r01](plans/COL-036-overview-r01.md) compares all six required forms on one sheet. Reuses accepted woodland craft references and the existing written Cream Button design. Does not replace the Cream Button pilot, close individual studies, or start the fairy ring. Plan proposed; no artwork or game changes.
 
 **LW-12 closeout · December 20, 2026.** The founder accepted the six-member mushroom and fungi lineup. The exact PNG, checksum, plan and Studio thumbnail are registered. The founder separately authorized rendering the six individual studies; final image acceptance remains separate. No fairy-ring, 3D or runtime work.
+
+## LW-13 · Six focused mushroom studies
+
+Founder authorized rendering of both batches after accepting the lineup. First: Red-capped Toadstool, Chanterelle-inspired Mushroom and Cream Button Mushroom. Second: Shelf Fungus, Tiny Clustered Mushroom and Mooncap. The original Cream Button Studio pilot and existing generation assets remain in place. Each exact final image must pass visual review and await founder artistic acceptance; no fairy-ring or technical changes.

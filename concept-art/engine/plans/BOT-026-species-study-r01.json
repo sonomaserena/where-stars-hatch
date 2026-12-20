@@ -1,0 +1,23 @@
+{
+  "code": "BOT-026",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Mooncap · species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "commit": "bd5d5fd6ba2d3206b67c559082b4e095417057c1"
+    },
+    {
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "commit": "bd5d5fd6ba2d3206b67c559082b4e095417057c1"
+    }
+  ],
+  "identity": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls.",
+  "materials": "Matte woodland wool, tactile substrate, subdued parchment. Anatomy cues shown separately.",
+  "scale": "Four stylized angles; neutral resident and one-color phone silhouette; no exact measurements.",
+  "states": "Small closed matte nub; mature crescent-stitched form; weathered and subdued version, not a light-state change. Early small matte caps; healthy open cap; muted sparse form; dark stubble with no glow. In addition to growth and season panels, clearly compare DAY, GLOW and NO GLOW. The last two are the same open cap and same light background; only the edge emission changes.",
+  "clearances": "Three sparse separate matching Mooncaps by a clear shaded path; compare DAY / GLOW / NO GLOW on identical framing and dim background for glow pair. Glow is a tiny lavender cap-edge halo; no glow matte, no halo or particles.",
+  "variation": "Distinct lavender radial pleats beneath cap with crescent stitch only along the cap rim. Moss-grounded complete stalk and visible cap/stalk join; no floating.",
+  "sourceStatus": "Founder authorized rendering the six individual studies on December 20, 2026 at 05:10 Pacific, after accepting the lineup. Artistic acceptance follows review of the exact output."
+}

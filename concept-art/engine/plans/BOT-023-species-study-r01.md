@@ -113,3 +113,7 @@ Use the exact page/section/panel arrangement in §3. For generation of one secti
 ## Handoff
 
 Saved path: `concept-art/engine/plans/BOT-023-species-study-r01.md`, with structured brief JSON alongside it. The saving commit is reported by the planning agent after verification; do not invent a commit inside the source file. Next action: once the approved record appears in the deployed Studio plan index, open Plans → BOT-023 r01 → New sheet for this plan (or link the approved revision to an existing draft through Handoff). Obtain separate generation instruction before creating artwork. No artwork or paid request has been made.
+
+## Lantern Workshop rendering authorization
+
+Founder authorized rendering the six individual studies on December 20, 2026 at 05:10 Pacific, after accepting the lineup. Artistic acceptance follows review of the exact output. Reuse the existing BOT-023 written plan and available existing reference fragments. Deliver a separate concept review image without replacing the original editable Studio pilot. [Approved mushroom lineup](https://github.com/sonomaserena/where-stars-hatch/blob/bd5d5fd6ba2d3206b67c559082b4e095417057c1/concept-art/environment/COL-036-overview-r01.png) is the approved collection reference.

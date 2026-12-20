@@ -1,0 +1,256 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-025-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical Studio family, adapted for fungi. Relabel the lower-surface and growth panels, keep substrate, and hide optional map.",
+  "consistency": "Grounded wool-felt fungi, warm parchment, calm lines, clear silhouettes. No geometry, foraging or gameplay claims.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Exact founder-accepted lineup defines the named specimen's appearance, not game size.",
+      "required": true
+    },
+    {
+      "id": "format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band layout and tactile felt finish only; no flower structures are reused.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "purpose": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup",
+        "format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "GILLS / UNDERSIDE",
+      "subject": "Gently recessed fine radial textile marks under one tiny turned cap.",
+      "purpose": "Gently recessed fine radial textile marks under one tiny turned cap.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & ATTACHMENT",
+      "subject": "Separate stem-to-litter contacts zoomed at the base. Different stem heights; use shadows between stems.",
+      "purpose": "Separate stem-to-litter contacts zoomed at the base. Different stem heights; use shadows between stems.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "YOUNG & MATURE",
+      "subject": "Little pin caps; mixed-height mature cluster; muted dry pin caps still distinct.",
+      "purpose": "Little pin caps; mixed-height mature cluster; muted dry pin caps still distinct.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "CAP EDGE DETAIL",
+      "subject": "Same cap edge and recess at larger scale. Gently recessed fine radial textile marks under one tiny turned cap.",
+      "purpose": "Same cap edge and recess at larger scale. Gently recessed fine radial textile marks under one tiny turned cap.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Single dark value and no text reliance.",
+      "purpose": "Low collection of tiny tawny felt domes on separate narrow brown stalks in damp woodland litter. Uneven heights with clear spaces, no fused stems. Single dark value and no text reliance.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Small pin heads",
+      "purpose": "Small pin heads",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "loose full cluster",
+      "purpose": "loose full cluster",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "dry darker tiny heads among leaf litter",
+      "purpose": "dry darker tiny heads among leaf litter",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "mostly low stubble and moss.",
+      "purpose": "mostly low stubble and moss.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "Use irregular islands at low height rather than a carpet or circle. Show gaps and walkable lane; keep smallest main-scale species.",
+      "purpose": "Use irregular islands at low height rather than a carpet or circle. Show gaps and walkable lane; keep smallest main-scale species.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "Show a small cluster on appropriate substrate next to a visibly open path. Use irregular islands at low height rather than a carpet or circle. Show gaps and walkable lane; keep smallest main-scale species.",
+      "purpose": "Show a small cluster on appropriate substrate next to a visibly open path. Use irregular islands at low height rather than a carpet or circle. Show gaps and walkable lane; keep smallest main-scale species.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same cluster by the same route in day lighting; no emission.",
+      "purpose": "Same cluster by the same route in day lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same cluster by the same route in dusk lighting; no emission.",
+      "purpose": "Same cluster by the same route in dusk lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same cluster by the same route in night lighting; no emission.",
+      "purpose": "Same cluster by the same route in night lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "SUBSTRATE",
+      "subject": "Separate stem-to-litter contacts zoomed at the base. Different stem heights; use shadows between stems. Show only local substrate, not water.",
+      "purpose": "Separate stem-to-litter contacts zoomed at the base. Different stem heights; use shadows between stems. Show only local substrate, not water.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

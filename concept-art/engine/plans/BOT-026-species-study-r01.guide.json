@@ -1,0 +1,256 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-026-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical Studio family, adapted for fungi. Relabel the lower-surface and growth panels, keep substrate, and hide optional map.",
+  "consistency": "Grounded wool-felt fungi, warm parchment, calm lines, clear silhouettes. No geometry, foraging or gameplay claims.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Exact founder-accepted lineup defines the named specimen's appearance, not game size.",
+      "required": true
+    },
+    {
+      "id": "format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band layout and tactile felt finish only; no flower structures are reused.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "purpose": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup",
+        "format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "GILLS / UNDERSIDE",
+      "subject": "Distinct lavender radial pleats beneath cap with crescent stitch only along the cap rim.",
+      "purpose": "Distinct lavender radial pleats beneath cap with crescent stitch only along the cap rim.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & ATTACHMENT",
+      "subject": "Moss-grounded complete stalk and visible cap/stalk join; no floating.",
+      "purpose": "Moss-grounded complete stalk and visible cap/stalk join; no floating.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "YOUNG & MATURE",
+      "subject": "Small closed matte nub; mature crescent-stitched form; weathered and subdued version, not a light-state change.",
+      "purpose": "Small closed matte nub; mature crescent-stitched form; weathered and subdued version, not a light-state change.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "CAP EDGE DETAIL",
+      "subject": "Same cap edge and recess at larger scale. Distinct lavender radial pleats beneath cap with crescent stitch only along the cap rim.",
+      "purpose": "Same cap edge and recess at larger scale. Distinct lavender radial pleats beneath cap with crescent stitch only along the cap rim.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Single dark value and no text reliance.",
+      "purpose": "Fictional blue-lavender felt cap, a small stitched crescent hem, soft radial pleats, moss-grounded slender stalk. Readable without light; no flower crescent bowls. Single dark value and no text reliance.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Early small matte caps",
+      "purpose": "Early small matte caps",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "healthy open cap",
+      "purpose": "healthy open cap",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "muted sparse form",
+      "purpose": "muted sparse form",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "dark stubble with no glow.",
+      "purpose": "dark stubble with no glow.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "Three sparse separate matching Mooncaps by a clear shaded path; compare DAY / GLOW / NO GLOW on identical framing and dim background for glow pair. Glow is a tiny lavender cap-edge halo; no glow matte, no halo or particles.",
+      "purpose": "Three sparse separate matching Mooncaps by a clear shaded path; compare DAY / GLOW / NO GLOW on identical framing and dim background for glow pair. Glow is a tiny lavender cap-edge halo; no glow matte, no halo or particles.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "Show a small cluster on appropriate substrate next to a visibly open path. Three sparse separate matching Mooncaps by a clear shaded path; compare DAY / GLOW / NO GLOW on identical framing and dim background for glow pair. Glow is a tiny lavender cap-edge halo; no glow matte, no halo or particles.",
+      "purpose": "Show a small cluster on appropriate substrate next to a visibly open path. Three sparse separate matching Mooncaps by a clear shaded path; compare DAY / GLOW / NO GLOW on identical framing and dim background for glow pair. Glow is a tiny lavender cap-edge halo; no glow matte, no halo or particles.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Daylight on matte cap, no emission.",
+      "purpose": "Daylight on matte cap, no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "GLOW",
+      "subject": "Tiny soft lavender glow along stitched cap margin only.",
+      "purpose": "Tiny soft lavender glow along stitched cap margin only.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NO GLOW",
+      "subject": "Exact same pose, cap geometry, background and camera as GLOW, but matte seam and no emission.",
+      "purpose": "Exact same pose, cap geometry, background and camera as GLOW, but matte seam and no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "SUBSTRATE",
+      "subject": "Moss-grounded complete stalk and visible cap/stalk join; no floating. Show only local substrate, not water.",
+      "purpose": "Moss-grounded complete stalk and visible cap/stalk join; no floating. Show only local substrate, not water.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

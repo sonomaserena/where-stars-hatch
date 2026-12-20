@@ -5711,7 +5711,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-021-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-022-species-study",
@@ -5726,7 +5729,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-022-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-023-species-study",
@@ -5741,7 +5747,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: existing founder-approved written Cream Button r01 and Studio pilot preserved. Rendering authorized; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-023-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-024-species-study",
@@ -5756,7 +5765,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-024-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-025-species-study",
@@ -5771,7 +5783,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-025-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-026-species-study",
@@ -5786,7 +5801,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Cap, gills/underside, stem/attachment, clustered form, size, seasonal and light states."
+      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-026-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-027-species-study",

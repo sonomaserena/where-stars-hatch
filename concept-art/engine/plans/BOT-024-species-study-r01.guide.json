@@ -1,0 +1,256 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-024-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical Studio family, adapted for fungi. Relabel the lower-surface and growth panels, keep substrate, and hide optional map.",
+  "consistency": "Grounded wool-felt fungi, warm parchment, calm lines, clear silhouettes. No geometry, foraging or gameplay claims.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Exact founder-accepted lineup defines the named specimen's appearance, not game size.",
+      "required": true
+    },
+    {
+      "id": "format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band layout and tactile felt finish only; no flower structures are reused.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "purpose": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "purpose": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup",
+        "format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "PORES / UNDERSIDE",
+      "subject": "Show the dull fine pores on the lower face, no radial gills or folds.",
+      "purpose": "Show the dull fine pores on the lower face, no radial gills or folds.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "SHELF & BARK",
+      "subject": "Large clear side-section where shelves join textured upright bark, no stem or soil roots.",
+      "purpose": "Large clear side-section where shelves join textured upright bark, no stem or soil roots.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "YOUNG & MATURE",
+      "subject": "Small new nub on bark; two layered mature shelves; weathered dull edge still attached.",
+      "purpose": "Small new nub on bark; two layered mature shelves; weathered dull edge still attached.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "CAP EDGE DETAIL",
+      "subject": "Same cap edge and recess at larger scale. Show the dull fine pores on the lower face, no radial gills or folds.",
+      "purpose": "Same cap edge and recess at larger scale. Show the dull fine pores on the lower face, no radial gills or folds.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Single dark value and no text reliance.",
+      "purpose": "Two or three stemless ochre and cream half-shelves, visibly joined to vertical brown bark. Preserve shelf profile and banded felt rims; never place one on a central stalk. Single dark value and no text reliance.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "New rim on the same bark",
+      "purpose": "New rim on the same bark",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "fuller two-shelf stack",
+      "purpose": "fuller two-shelf stack",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "muted ochre edges",
+      "purpose": "muted ochre edges",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "one weathered shelf and minimal frost on same bark.",
+      "purpose": "one weathered shelf and minimal frost on same bark.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "Two small occupied wood sections away from the path. No ground mushrooms in this sheet.",
+      "purpose": "Two small occupied wood sections away from the path. No ground mushrooms in this sheet.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "Show a small cluster on appropriate substrate next to a visibly open path. Two small occupied wood sections away from the path. No ground mushrooms in this sheet.",
+      "purpose": "Show a small cluster on appropriate substrate next to a visibly open path. Two small occupied wood sections away from the path. No ground mushrooms in this sheet.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same cluster by the same route in day lighting; no emission.",
+      "purpose": "Same cluster by the same route in day lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same cluster by the same route in dusk lighting; no emission.",
+      "purpose": "Same cluster by the same route in dusk lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same cluster by the same route in night lighting; no emission.",
+      "purpose": "Same cluster by the same route in night lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "SUBSTRATE",
+      "subject": "Large clear side-section where shelves join textured upright bark, no stem or soil roots. Show only local substrate, not water.",
+      "purpose": "Large clear side-section where shelves join textured upright bark, no stem or soil roots. Show only local substrate, not water.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

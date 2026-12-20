@@ -1,0 +1,256 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-021-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical Studio family, adapted for fungi. Relabel the lower-surface and growth panels, keep substrate, and hide optional map.",
+  "consistency": "Grounded wool-felt fungi, warm parchment, calm lines, clear silhouettes. No geometry, foraging or gameplay claims.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-036-overview-r01.png",
+      "role": "Exact founder-accepted lineup defines the named specimen's appearance, not game size.",
+      "required": true
+    },
+    {
+      "id": "format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band layout and tactile felt finish only; no flower structures are reused.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "purpose": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "purpose": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "purpose": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "purpose": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Same specimen and ground datum at the indicated angle.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "purpose": "Neutral resident comparison with one specimen sharing the ground line. No numeric measurement.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup",
+        "format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "GILLS / UNDERSIDE",
+      "subject": "Radial cream gills under the receding cap rim and separate soft skirt below it.",
+      "purpose": "Radial cream gills under the receding cap rim and separate soft skirt below it.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & ATTACHMENT",
+      "subject": "Short stalk firmly emerging from woodland soil and moss, skirt hangs free.",
+      "purpose": "Short stalk firmly emerging from woodland soil and moss, skirt hangs free.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "YOUNG & MATURE",
+      "subject": "Tight spotted dome; broad mature spotted cap; slightly muted, folded or aged cap.",
+      "purpose": "Tight spotted dome; broad mature spotted cap; slightly muted, folded or aged cap.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "CAP EDGE DETAIL",
+      "subject": "Same cap edge and recess at larger scale. Radial cream gills under the receding cap rim and separate soft skirt below it.",
+      "purpose": "Same cap edge and recess at larger scale. Radial cream gills under the receding cap rim and separate soft skirt below it.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Single dark value and no text reliance.",
+      "purpose": "The lineup’s brick-red cap, a few big raised cream flecks, a lightly skirted ivory stalk. Rounded cap, no face. Single dark value and no text reliance.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Sparse small domes",
+      "purpose": "Sparse small domes",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "mature red caps",
+      "purpose": "mature red caps",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "dulled burgundy and amber litter",
+      "purpose": "dulled burgundy and amber litter",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "frost and substrate with just a low remnant.",
+      "purpose": "frost and substrate with just a low remnant.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "Two to four loosely scattered mushrooms at the wood edge, open path beside, not a ring.",
+      "purpose": "Two to four loosely scattered mushrooms at the wood edge, open path beside, not a ring.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "Show a small cluster on appropriate substrate next to a visibly open path. Two to four loosely scattered mushrooms at the wood edge, open path beside, not a ring.",
+      "purpose": "Show a small cluster on appropriate substrate next to a visibly open path. Two to four loosely scattered mushrooms at the wood edge, open path beside, not a ring.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same cluster by the same route in day lighting; no emission.",
+      "purpose": "Same cluster by the same route in day lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same cluster by the same route in dusk lighting; no emission.",
+      "purpose": "Same cluster by the same route in dusk lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same cluster by the same route in night lighting; no emission.",
+      "purpose": "Same cluster by the same route in night lighting; no emission.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "SUBSTRATE",
+      "subject": "Short stalk firmly emerging from woodland soil and moss, skirt hangs free. Show only local substrate, not water.",
+      "purpose": "Short stalk firmly emerging from woodland soil and moss, skirt hangs free. Show only local substrate, not water.",
+      "mode": "generate",
+      "from": "§1 Fungal design",
+      "references": [
+        "lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}
