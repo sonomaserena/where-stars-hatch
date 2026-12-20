@@ -1,0 +1,63 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — interior",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02-page-2.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r02.md",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-exterior-r01.md",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "d032cfc004ff0c92eb10e5dcecf08c1f7fb6dee2"
+    }
+  ],
+  "identity": "The inside of the same r02 house, empty: one tall round room 7.0 m across inside, honey plank floor running door to hearth, curved cream felt-plaster wall with honey skirting and a picture rail at +2.1 m, a sleeping loft over the back third (deck +2.5 m, 2.3 m clear beneath) with an edge beam on curved wall brackets and a turned-baluster rail, a fieldstone chimney breast at the back rising through the loft with a shallow inglenook at the floor (timber lintel +2.3 m), a curved stair up the right-hand wall landing at the loft's right corner, a curved plaster washroom partition with a rose plank door at the back right, exposed rafters and a ring beam at +5.0 m under a carved apex medallion. Openings match the approved exterior exactly. No furniture, stove, rug, lantern or decoration. Never copy or rescale the temporary game cottage or the greybox.",
+  "materials": "Cream felt-plaster walls, honey wood planks and skirting, deeper honey beam timber for rafters, beams and lintel, fieldstone breast and inglenook, muted brass fittings, lavender plank door face, rose painted plank washroom door. Leaded stained glass in amber, rose and lavender. Neutral daylight; no practical light sources are drawn.",
+  "scale": "Common r02 metre scale and datum at finished floor against the 1.7 m doll. 7.0 m inside, eave 3.4, picture rail 2.1, lintel and under-loft 2.3, deck 2.5, ring beam 5.0, apex about 7.25. All provisional until measured in the greybox.",
+  "states": "None on this sheet. Lighting, seasons, weather and cozy/festive layers belong to ARC-001-atmosphere. Camera views: default dollhouse camera, eye height at the hearth, and the loft with the roof lifted.",
+  "clearances": "Front door hinged right, inward 90°, resting 8°–24°. Stair 0.8 m wide, 13 risers, landing at the loft's right corner. Standing headroom 2.0 m under the loft and on the loft from the rail to about 2.5 m from the centre. No interaction target behind a wall the camera keeps. Fit is not proven by art.",
+  "variation": "Refine plaster texture, plank grain, stone joints, baluster turning and the medallion carving. Do not move openings, the stair, the loft edge or the breast. No temporary game references.",
+  "sourceStatus": "Blueprint r02 and exterior r01 approved. Interior plan awaiting founder approval; no render authorized. No game build, models or measurements."
+}

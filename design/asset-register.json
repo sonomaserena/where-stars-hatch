@@ -3365,7 +3365,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Empty shell and cutaways after scaled blueprint; no final loose furniture."
+      "note": "Empty shell and cutaways after scaled blueprint; no final loose furniture.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-001-interior-r01.md"
+      ]
     },
     {
       "id": "COL-013-overview",

@@ -1,0 +1,430 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-001-interior-r01",
+  "planSha256": "63c22142f15f11ffa9792e86c6a492c1683570e457cf83131e983dbcd8e66231",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "joins": 3,
+      "modules": 5
+    },
+    "hiddenSections": [
+      "furniture"
+    ],
+    "hiddenPages": [
+      "states"
+    ]
+  },
+  "consistency": "The inside of the same r02 house, empty: one tall round room 7.0 m across inside, honey plank floor running door to hearth, curved cream felt-plaster wall with honey skirting and a picture rail at +2.1 m, a sleeping loft over the back third (deck +2.5 m, 2.3 m clear beneath) with an edge beam on curved wall brackets and a turned-baluster rail, a fieldstone chimney breast at the back rising through the loft with a shallow inglenook at the floor (timber lintel +2.3 m), a curved stair up the right-hand wall landing at the loft's right corner, a curved plaster washroom partition with a rose plank door at the back right, exposed rafters and a ring beam at +5.0 m under a carved apex medallion. Openings match the approved exterior exactly. No furniture, stove, rug, lantern or decoration. Never copy or rescale the temporary game cottage or the greybox.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Cream plaster",
+      "hex": "#F9D9B3",
+      "valueSource": "Approved r02 and exterior r01 concept reference; not final material colour."
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Honey floor",
+      "hex": "#ECA140",
+      "valueSource": "Approved r02 and exterior r01 concept reference; not final material colour."
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Beam timber",
+      "hex": "#A8743A",
+      "valueSource": "Proposed in this plan: a deeper honey for rafters, beams and lintel; not final."
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "Approved r02 and exterior r01 concept reference; not final material colour."
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "Approved r02 and exterior r01 concept reference; not final material colour."
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Door lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Approved r02 and exterior r01 concept reference; not final material colour."
+    }
+  },
+  "references": [
+    {
+      "id": "blueprint",
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "role": "Governs the shell geometry. Its empty cutaway panel is the interior look to keep; its drawings give every height and angle.",
+      "required": true
+    },
+    {
+      "id": "build",
+      "path": "concept-art/places/ARC-001-blueprint-r02-page-2.png",
+      "role": "Openings schedule, door swing, loft join and the zone overlay. Envelopes only; fit is not proven.",
+      "required": true
+    },
+    {
+      "id": "exterior",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Approved exterior. Every opening seen from inside must be the same opening seen from outside.",
+      "required": true
+    },
+    {
+      "id": "exteriorbuild",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Approved door and round window modules; the inside faces must match them. The stars are on the outside face only.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "role": "Felt-plaster, stone joints and timber construction. Not cottage scale.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Painted plank, wood grain and stone surface language only. Its props, textiles and lanterns are not part of this empty shell.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
+    "elevations.header.kicker": "INTERIOR · R01 · EMPTY SHELL",
+    "elevations.footer.status": "ARC-001 interior r01 · awaiting approval · all dimensions provisional until the greybox measures them.",
+    "elevations.sidebar.identity-text": "The inside of the round house, empty: one tall room, a sleeping loft over the back, the fire in a stone nook beneath it.",
+    "elevations.sidebar.basis-text": "Blueprint r02 (D-062) governs geometry; exterior r01 governs the openings. Cottage specification (D-027). Fixed architecture only: furniture comes in the next sheets.",
+    "elevations.sidebar.scale-text": "Metres, against the 1.7 m doll. Ø 7.0 m inside, picture rail +2.1, under-loft +2.3, deck +2.5, eave +3.4, ring beam +5.0, apex ≈ +7.25.",
+    "elevations.sidebar.sources-text": "ARC-001-interior r01 · source d032cfc · r02, exterior r01, LM-04 and CF-06A inspected · awaiting approval.",
+    "elevations.elevations.note": "Unrolled wall developments · common datum",
+    "construction.modules.note": "Two windows · stair · ring beam · washroom door"
+  },
+  "groups": {},
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Facing the hearth",
+      "required": true,
+      "subject": "Unrolled wall 120°–240° (7.3 m). Chimney breast and inglenook at 172° with lintel and hearth slab; washroom window at 140° and the washroom partition drawn dashed in front of 118°–158°; kitchen window at 230°. Loft deck line at +2.3 / +2.5 across the whole panel, knee wall above it to the eave, the dormers as openings above the deck. Picture rail and skirting.",
+      "purpose": "Facing the hearth",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Left and right walls",
+      "required": true,
+      "subject": "Two unrolled halves side by side, same scale. Right, 60°–120°: the stair climbing toward the back with its handrail, the cupboard under its low end, the open space under its high end, the loft edge meeting the wall at about 105° on its bracket, the landing. Left, 240°–300°: the end of the kitchen wall, the loft edge meeting the wall at about 255° on its bracket, the round stained glass at 285°.",
+      "purpose": "Left and right walls",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "The door wall",
+      "required": true,
+      "subject": "Unrolled wall 300°–60°. Arched shuttered window at 322°, the keepsake wall 325°–350°, the door at 0° with its arch and right hinge (open leaf drawn dashed along 8°–24°), the round four-pane window at 38° over the nook, and the foot of the stair at 55°. Picture rail and skirting.",
+      "purpose": "The door wall",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "Empty room",
+      "required": true,
+      "subject": "The master view, from the game's default dollhouse camera: high in front of the door, looking down into the room at about 35°, the front wall arc (300°–60°) cut down to a 0.4 m stub and the front quarter of the roof removed. Honey plank floor, cream curved wall with its picture rail, the loft across the back with its rail and edge beam, the stone breast rising through it, the dark inglenook beneath, the stair rising along the right-hand wall, the rose washroom door half hidden beside it, the rafters, ring beam and medallion above. Quiet neutral daylight. Empty.",
+      "purpose": "Empty room",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Ground, loft and ceiling plans",
+      "required": true,
+      "subject": "Ground plan with the wall ring, every opening at its angle, door swing, stair with UP arrow and cupboard, washroom partition and door, chimney breast and inglenook, hearth slab, dashed loft edge. Loft plan with deck, rail, landing, breast passing through, both dormers, the two bed bays marked only as dashed bays. Reflected ceiling plan with rafters, ring beam, lantern hook and medallion. Common scale bar, door axis vertical.",
+      "purpose": "Ground, loft and ceiling plans",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Sections",
+      "required": true,
+      "subject": "Longitudinal on the door–hearth axis (through the door, the tall room, the inglenook and the breast) and transverse along the loft edge looking back (through the stair, the washroom and the kitchen wall). Heights written on the drawing: 0.00, picture rail 2.1, door crown 2.2, under-loft and lintel 2.3, deck 2.5, rail 3.5, eave 3.4, ring beam 5.0, apex 7.25. Dashed 2.0 m headroom lines above both floors.",
+      "purpose": "Sections",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "At the hearth",
+      "required": true,
+      "subject": "Eye height (about 1.5 m), standing in the tall room a metre in front of the loft edge, looking at the inglenook. The loft's edge beam and rail frame the top of the view like a low lintel across the room; the stone breast and its empty fireback are straight ahead under the low ceiling; the curve of the kitchen wall to the left, the washroom partition and its rose door to the right. Empty, quiet daylight from the kitchen window.",
+      "purpose": "At the hearth",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "On the loft",
+      "required": true,
+      "subject": "One 1.7 m player doll standing on the loft's standing strip with a hand on the rail, seen from the high front camera with the roof lifted away. The stone breast rises behind between two empty bed bays, a dormer either side, the knee wall, the room below. Shows that the loft is a real place to stand, not a shelf.",
+      "purpose": "On the loft",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, beds, stove, rug, lantern, decoration, any second person or companion. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "Headroom",
+      "required": true,
+      "subject": "The longitudinal section with 1.7 m dolls: one under the loft by the inglenook (2.3 m clear), one in the tall room, one at the loft rail and one where the roof slope meets 2.0 m headroom on the loft. The largest companion envelope (labelled estimate) in the nook.",
+      "purpose": "Headroom",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "generate",
+      "label": "Interior assembly",
+      "required": true,
+      "subject": "The interior parts lifted apart in order: floor disc with its plank direction and hearth slab; wall ring with reveals, skirting and picture rail; washroom partition with its door; chimney breast with inglenook cheeks and lintel; loft deck with joists, edge beam and brackets; loft rail; stair with handrail and cupboard; ring beam with lantern hook; rafters and boarding; the apex medallion. No furniture.",
+      "purpose": "Interior assembly",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-1": {
+      "mode": "generate",
+      "label": "Loft edge on the wall",
+      "required": true,
+      "subject": "The edge beam meeting the curved wall on its timber bracket, deck boards over joists above, a rail post and balusters.",
+      "purpose": "Loft edge on the wall",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.joins.join-2": {
+      "mode": "generate",
+      "label": "Stair to landing",
+      "required": true,
+      "subject": "The top treads arriving at the landing, the stair handrail turning into the loft rail.",
+      "purpose": "Stair to landing",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.joins.join-3": {
+      "mode": "generate",
+      "label": "Breast through the deck",
+      "required": true,
+      "subject": "Fieldstone breast passing up through the loft deck, the deck trimmed round it with a stone collar and a small clear gap, and the timber lintel of the inglenook below.",
+      "purpose": "Breast through the deck",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.modules.module-1": {
+      "mode": "generate",
+      "label": "Companion window",
+      "required": true,
+      "subject": "The round four-pane oak window from inside: deep plaster reveal, honey sill wide enough for a small object, a curtain rod and a pair of plain curtains tied back. It must match the exterior module exactly.",
+      "purpose": "Companion window",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "exteriorbuild",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.modules.module-2": {
+      "mode": "generate",
+      "label": "Stained glass",
+      "required": true,
+      "subject": "The round stained glass from inside: leaded quarters in amber, rose and lavender, two faint concentric rings, deep reveal and sill. No glyphs.",
+      "purpose": "Stained glass",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "exteriorbuild",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.modules.module-3": {
+      "mode": "generate",
+      "label": "Stair and rail",
+      "required": true,
+      "subject": "One curved run of the stair: closed honey treads, turned balusters, handrail, the cupboard door beneath its low end.",
+      "purpose": "Stair and rail",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "exteriorbuild",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.modules.module-4": {
+      "mode": "generate",
+      "label": "Ring beam and medallion",
+      "required": true,
+      "subject": "A segment of the ring beam with its brass lantern hook, and the carved apex boss with two concentric rings, seen from below among the rafters.",
+      "purpose": "Ring beam and medallion",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "exteriorbuild",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.modules.module-5": {
+      "mode": "generate",
+      "label": "Washroom door",
+      "required": true,
+      "subject": "The rose painted plank door in its plaster partition: small iron latch, simple frame, the partition curving away either side.",
+      "purpose": "Washroom door",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "exterior",
+        "kit",
+        "exteriorbuild",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture, stove, rug, lantern, plants, decoration, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Doors",
+      "required": true,
+      "subject": "The front door from inside, hinged on the right, opening 90° to rest along 8°–24°, with its clear zone; the washroom door's swing into the washroom; the cupboard doors under the stair.",
+      "purpose": "Doors",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Openings from inside",
+      "required": true,
+      "subject": "The r02 schedule drawn as seen from inside, each with sill and head heights, reveal depth 0.25 m, sill and curtain rod; plus the washroom door (0.75 × 2.0) and the inglenook opening (1.6 wide in the breast, lintel 2.3).",
+      "purpose": "Openings from inside",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Where things will hang",
+      "required": true,
+      "subject": "Attachment points for the furniture and displays to come, drawn on the ground and loft plans and the wall developments, with no furniture shown. The picture rail all round as the hanging line for framed memories, the letter board and the mirror. Shelf battens in the keepsake and reading zones. A counter line at 0.9 m and a splashback band along the kitchen wall. A height-mark strip on the wall beside the door's left jamb. Hooks for the companion's tiny hangers in the nook. Curtain rods over every window. The lantern hook. The hearth slab.",
+      "purpose": "Where things will hang",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "Camera and moving parts",
+      "required": true,
+      "subject": "The cutaway groups: front wall arc down to its stub, the front roof quarter, the whole roof, and the loft deck lifting away so the camera can see under it. Front door, washroom door, cupboard doors and curtains as moving parts. The fire's glow and the chimney smoke are emitters with static reduced-motion alternatives. No interaction target may sit behind a wall the camera keeps.",
+      "purpose": "Camera and moving parts",
+      "from": "Interior plan §3",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Lettering, numbers in the art, furniture, stove, rug, lantern, decoration, people. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "The right-hand loft bed at 134° crowds the stair landing (ends 124°); the bed collection plan resolves it. This sheet draws only the bed bays.",
+    "Lighting, seasons and cozy/festive layers are ARC-001-atmosphere.",
+    "Final heights, the washroom partition line and the stair's exact run are measured in the greybox."
+  ]
+}
