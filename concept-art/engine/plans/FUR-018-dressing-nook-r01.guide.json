@@ -1,0 +1,440 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-018-dressing-nook-r01",
+  "planSha256": "b6db60ae873d8335ba9effd40746d864d336659dbcda4ecf85907e3b84f0c128",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 7,
+      "variations": 4
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The companion's Dressing Nook in The Hearth Between Two Stars, in the same hand as the accepted interior and furniture: honey wood, cream wool, dusty rose, a little brass. FUR-018: the stair's built-in cupboard beside the companion nook becomes a little wardrobe. Its honey plank door, top sloping under the treads, has a round mirror set low at companion height in a honey frame with a thin painted rim of small flowers, a wooden turn-button latch and a small brass knob. Inside, a short rail of tiny honey-wood hangers on brass hooks, hat pegs and a shallow shelf. Above the nest, a honey rail of turned pegs at the picture-rail line for finished scarves and hats. The accepted round willow nest (FUR-002) under the round window and the chunky cream-and-rose knitted rug (DEC-018). Clothes are plain knit stand-ins: a scarf, a tiny pompom hat, an oversized sweater. Companions exactly as on their accepted concept sheets.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; COL-014 tint panel; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-7": {
+      "name": "Mirror glass",
+      "hex": "#D9DEE3",
+      "valueSource": "Proposed in this plan: soft silvered glass, never chrome; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the companion nook under the round window, the stair from 55 degrees with its cupboard under the low end. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "nest",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted nest and furniture family. Show the nest unchanged.",
+      "required": true
+    },
+    {
+      "id": "bear",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Accepted bear line; with CH-30 Budling and CH-31 Bloom.",
+      "required": true
+    },
+    {
+      "id": "fox",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "Accepted fox Hatchling.",
+      "required": true
+    },
+    {
+      "id": "bunny",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Accepted bunny Hatchling.",
+      "required": true
+    },
+    {
+      "id": "axolotl",
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "role": "Accepted axolotl Hatchling.",
+      "required": true
+    }
+  ],
+  "text": {
+    "object.header.title": "FUR-018 — The Dressing Nook",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "object.sidebar.identity-text": "The companion's dressing corner: a little wardrobe under the stair with a low round mirror, and a peg rail above its bed.",
+    "object.sidebar.use-text": "A paw pushes the latch; tapping the mirror opens the Dressing Table for the companion. Any clothing fits any creature.",
+    "object.sidebar.family-text": "Stair and cupboard as accepted; nest FUR-002; knitted rug DEC-018. Clothes are stand-ins for COL-025.",
+    "object.sidebar.sources-text": "FUR-018 dressing-nook r01 · source 96482b4 · ARC-001 interior, COL-014, CH-04 to CH-07, CH-30, CH-31 inspected · approved under D-066.",
+    "variations.production-notes.text": "Measured: no wall or floor room in the nook, so the stair cupboard beside it becomes the wardrobe. Clothes are plain stand-ins. Companion sizes are estimates."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Mirror door",
+      "required": true,
+      "subject": "The stair cupboard's door straight on, closed: honey planks, sloping top under the treads, the low round mirror in its painted honey frame, the turn-button latch and brass knob.",
+      "purpose": "Mirror door",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Door open",
+      "required": true,
+      "subject": "The same door swung open from the front left: inside, a short rail with tiny honey hangers holding a stand-in scarf and sweater, a hat on a peg at the back, a folded scarf on the shelf.",
+      "purpose": "Door open",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Under the stair",
+      "required": true,
+      "subject": "The stair's low end from the room, the cupboard beneath it with the mirror door, the nook and nest just to its left.",
+      "purpose": "Under the stair",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Peg rail",
+      "required": true,
+      "subject": "The rail of turned pegs above the round window, two stand-in scarves and a tiny hat hanging from it over the nest.",
+      "purpose": "Peg rail",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Plan",
+      "required": true,
+      "subject": "Plan of the cupboard under the stair's low end, the door's swing and the rail inside, with sizes.",
+      "purpose": "Plan",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Hello, you",
+      "required": true,
+      "subject": "A bear Hatchling on the knitted rug, nose to the low round mirror, greeting its reflection.",
+      "purpose": "Hello, you",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Whose hat?",
+      "required": true,
+      "subject": "A fox Hatchling in a tiny knit hat, looking up and up to see it.",
+      "purpose": "Whose hat?",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Snug",
+      "required": true,
+      "subject": "A bunny Hatchling snuggled deep into a knit scarf, only its eyes and ears showing.",
+      "purpose": "Snug",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "bunny"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Where did it go?",
+      "required": true,
+      "subject": "An oversized knit sweater on the rug with an axolotl Hatchling's frills and tail poking out of it.",
+      "purpose": "Where did it go?",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "axolotl"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "In the nook",
+      "required": true,
+      "subject": "Plan of the nook and the stair's foot: nest at 38°, knitted rug, the 0.9 m kneeling space, the cupboard door at 70°–80° and its swing, the stair foot's clear approach, the peg rail line, and the entry path, all kept clear.",
+      "purpose": "In the nook",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "At the mirror",
+      "required": true,
+      "subject": "Elevation of the mirror door with Hatchling, Budling and Bloom envelopes standing in front (estimates), their eye lines against the mirror, the latch and knob heights, and the rail and pegs inside.",
+      "purpose": "At the mirror",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll kneeling at the open cupboard holding out a tiny knit scarf, a bear Budling beside them turning to look at itself in the round mirror.",
+      "purpose": "With a resident",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, other furniture, a second person, extra creatures. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Mirror frame",
+      "required": true,
+      "subject": "Close view of the round mirror's honey frame and its thin painted rim of small flowers.",
+      "purpose": "Mirror frame",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Tiny hanger",
+      "required": true,
+      "subject": "Close view of a tiny honey-wood hanger on its brass hook holding a folded stand-in sweater.",
+      "purpose": "Tiny hanger",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Paw latch",
+      "required": true,
+      "subject": "Close view of the wooden turn-button latch, worn smooth, and a small paw pushing it.",
+      "purpose": "Paw latch",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Hat peg",
+      "required": true,
+      "subject": "Close view of a turned peg on the rail above the window with a tiny knit hat hanging from it.",
+      "purpose": "Hat peg",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "Rug edge",
+      "required": true,
+      "subject": "Close view of the knitted rug's edge meeting the foot of the mirror door.",
+      "purpose": "Rug edge",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "A Bloom at the mirror",
+      "required": true,
+      "subject": "A bear Bloom with its leaf wings folded, wearing a knit scarf, looking at itself in the low mirror, showing the mirror suits a grown companion too.",
+      "purpose": "A Bloom at the mirror",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "First visit",
+      "required": true,
+      "subject": "The cupboard open and nearly empty: bare tiny hangers and one folded scarf.",
+      "purpose": "First visit",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Much later",
+      "required": true,
+      "subject": "The cupboard open and full: hangers of little knits, hats on every peg.",
+      "purpose": "Much later",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "By the bed",
+      "required": true,
+      "subject": "The peg rail over the nest hung with several finished scarves and hats, a companion asleep in the nest below.",
+      "purpose": "By the bed",
+      "from": "FUR-018 dressing-nook plan §4",
+      "references": [
+        "interior",
+        "nest",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, patterned or branded clothing, any redesign of the accepted stair, nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Companion clothes and accessories are COL-025's to design.",
+    "Companion sizes are estimates until the Blooms are modelled."
+  ]
+}

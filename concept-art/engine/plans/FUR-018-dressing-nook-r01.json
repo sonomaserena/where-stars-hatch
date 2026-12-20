@@ -1,0 +1,79 @@
+{
+  "code": "FUR-018",
+  "revision": 1,
+  "category": "furniture",
+  "title": "The Dressing Nook — focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-002-growth-bed-r01.md",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-034-overview-r01.md",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-031-overview-r01.md",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "96482b4c270eaa8967d9c6e0b3b2759d3eee5862"
+    }
+  ],
+  "identity": "The companion's Dressing Nook in The Hearth Between Two Stars, in the same hand as the accepted interior and furniture: honey wood, cream wool, dusty rose, a little brass. FUR-018: the stair's built-in cupboard beside the companion nook becomes a little wardrobe. Its honey plank door, top sloping under the treads, has a round mirror set low at companion height in a honey frame with a thin painted rim of small flowers, a wooden turn-button latch and a small brass knob. Inside, a short rail of tiny honey-wood hangers on brass hooks, hat pegs and a shallow shelf. Above the nest, a honey rail of turned pegs at the picture-rail line for finished scarves and hats. The accepted round willow nest (FUR-002) under the round window and the chunky cream-and-rose knitted rug (DEC-018). Clothes are plain knit stand-ins: a scarf, a tiny pompom hat, an oversized sweater. Companions exactly as on their accepted concept sheets.",
+  "materials": "Honey wood planks, painted frame, soft silvered mirror glass, brass, chunky knit, plain knit stand-in clothes. Matte, visible grain and stitches. Neutral daylight.",
+  "scale": "Common metre scale with the accepted interior, nest and a 1.7 m doll. Cupboard door about 0.46 wide, 0.5 to 0.95 high; mirror 0.4 m, centre +0.4; inner rail 0.4 m at about +0.55; tiny hangers 0.2 m; peg rail at +2.1, pegs 0.15 apart. Companions estimated from the bear Bloom at about 0.93 m. Provisional.",
+  "states": "Cupboard closed and open; four first reactions (greeting its reflection, looking up at its own hat, snuggled into a scarf, lost inside an oversized sweater); cupboard nearly empty and full.",
+  "clearances": "Measured: the nook wall is mostly round window; the nest fills the floor; the 0.9 m kneeling space, the stair foot approach and the entry path stay clear. Cupboard door at about 70 to 80 degrees on the stair's room-facing side, about 1.7 m from the nest centre. To be checked in the greybox.",
+  "variation": "A Bloom at the mirror; the wardrobe empty on a first visit and full much later; the peg rail by the bed full of finished knits.",
+  "sourceStatus": "ARC-001 interior, COL-014 and the companion concept sheets accepted; FUR-002, COL-031 and COL-034 plans approved. Plan approved under D-066 (founder pre-approval). No game change."
+}
