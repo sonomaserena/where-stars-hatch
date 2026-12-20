@@ -1,6 +1,6 @@
 # COL-016 — Kitchen | Collection overview r01
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the Kitchen plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r01 on 2026-12-20 in conversation with Claude Code: “Momo already see it when you push in repo but you can approve it no need for crosswalk.” Immutable approval target: 57c7e068d22cf756207063ce92cf69a33445c013. Momo picks it up from the repository; no crosswalk message sent. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the Kitchen plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
 - Assignment: `COL-016-overview`, group sheet, required; category furniture; Studio family `collection-lineup@1`. Collection COL-FUR-03: FUR-009 Counter, FUR-010 Kitchen seat, FUR-011 Kitchen storage. Step 4 of the [cottage specification §9](../../../design/cottage-spec.md#9-mandatory-concept-production-sequence) sequence.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/places/COL-016-overview-r01.png` and `-page-2.png`.
 - Previous revision: none. Same furniture family as the accepted [COL-014](COL-014-overview-r01.md) and the approved [COL-015](COL-015-overview-r01.md).
@@ -99,4 +99,4 @@ Three kitchen pieces from the same hand as the accepted beds and armchairs, on w
 
 ## Handoff
 
-Saved with its brief and guide. Next: the founder approves this plan and sends it to Momo to draw. After the three furniture collections come the focused sheets (sleeping arrangements, growth bed, hearth and cake, Dressing Nook, correspondence). No game change.
+Saved with its brief and guide. Approved 2026-12-20; Momo picks it up from the repository. Next: the founder reviews the pages Momo draws. After the three furniture collections come the focused sheets (sleeping arrangements, growth bed, hearth and cake, Dressing Nook, correspondence). No game change.

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-016-overview-r01",
-  "planSha256": "53a9d5a19691c138405c1b8ff3ffb0f5c8614b4458d280de81eb9e8b3b1a85fe",
+  "planSha256": "0bec2e3d73b72dc5073ffb5bcb36fd9520fc8683f65c10b9f3100cc622781237",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -79,7 +79,7 @@
     "lineup.sidebar.collection-text": "FUR-009 Counter, FUR-010 Kitchen seat, FUR-011 Kitchen storage: the kitchen run under the loft.",
     "lineup.sidebar.shared-text": "Same hand as the beds and armchairs: honey wood, turned details, sage painted panels with small flowers.",
     "lineup.sidebar.differences-text": "Three angled counter modules with a basin; a stool a companion can stand on; plate racks and hooks.",
-    "lineup.sidebar.sources-text": "COL-016 r01 · source 13d3a9f · COL-014, ARC-001 interior, CF-06A, CH-05 inspected · awaiting approval.",
+    "lineup.sidebar.sources-text": "COL-016 r01 · source 13d3a9f · COL-014, ARC-001 interior, CF-06A, CH-05 inspected · approved 2026-12-20.",
     "lineup.lineup.note": "One scale with COL-014 · the racks are an identical pair",
     "members.production-notes.text": "Stove, kettle, bowl and cookware belong to the hearth-and-cake sheet and the props. ARC-001-furnished places everything exactly."
   },
