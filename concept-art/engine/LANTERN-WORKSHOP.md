@@ -51,3 +51,7 @@ Serena accepted Pondside Reeds, Clover Ground Cover and Moonlit Grass as concept
 ## LW-04 closeout · December 20, 2026
 
 Serena accepted the Garden, Woodland and Aquatic collection overviews. The exact PNGs and material-plan pointers are registered. Visual review caught dormant winter details, caps copied too literally from the woodland reference, and mature heads in spring reeds; focused edits restored the plans. G04 and Lantern Willow records are unchanged. These overviews do not close the focused species queue or authorize technical work. No next batch is authorized by this verdict.
+
+## LW-05 closeout · December 20, 2026
+
+Serena accepted the corrected Lantern Willow sheet and its branch and palette key together. The exact PNGs are registered under the existing T02 plan. The original sheet remains historical evidence. The companion resolves branch identifiers and palette values without asking the founder to decipher raster text. Appearance reference only; no model or game changes.

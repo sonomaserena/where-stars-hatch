@@ -2889,14 +2889,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "needs-correction",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/environment/T02-species-turnaround-r01.png"
+        "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+        "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/T02-species-turnaround-r01.md"
       ],
-      "note": "Plan approved; output review needs correction; founder artistic verdict pending."
+      "note": "Founder accepted the corrected r01 sheet and branch/palette companion together as concept art, December 20, 2026. Original retained as historical review evidence. No geometry, Foundry or runtime approval."
     },
     {
       "id": "T03-species-turnaround",

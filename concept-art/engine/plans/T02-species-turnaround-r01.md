@@ -233,6 +233,19 @@ Attach the Trees & Ground Cover master before using this prompt. The words below
 
 ## Generation and review record
 
+**Corrected artwork and founder acceptance · December 20, 2026.**
+
+- [`T02-species-turnaround-r01-corrected.png`](../../environment/T02-species-turnaround-r01-corrected.png): 1536 × 1024 PNG, 2,447,938 bytes. SHA-256: `c237491c7f254f5da9a3804451405e545a544815011bbc82add943f5276521bf`.
+- [`T02-species-turnaround-r01-branch-and-palette.png`](../../environment/T02-species-turnaround-r01-branch-and-palette.png): 1440 × 1120 PNG, 158,459 bytes. SHA-256: `bab3dbdd795614071b0f99a63f5f21532e6f2af17b54b2d9af0e02b07553ecd2`.
+
+Founder artistic verdict: approved.
+
+**Agent review:** `appearance reference`. Momo and independent reviewer Selvedge inspected both exact images and determined they work as a pair. The lavender curtain and twisting trunk remain; the bare branches, folded paper lanterns, and distance views were corrected. The companion is authoritative for branch identifiers, partings, pivot, and actual palette values where raster microtype is ambiguous.
+
+Scope: exact paired r01 concept art only, under the unchanged approved plan at `f4ee4c2cf5c81b3363e3cab377a1a50603bd81da`. The sheet's rotations are appearance targets, not geometry. No Blender, Foundry, motion, game or runtime approval.
+
+## Historical generation and review record · December 10, 2026
+
 **Output.** Generated in ChatGPT from Part 2 and supplied by the founder to the Claude Code session on 2026-12-10 (attachment `2FC7458B-30F9-4044-8B22-BFA63690F8CB.png`). Registered as `concept-art/environment/T02-species-turnaround-r01.png`, 1536 × 1024 PNG, 2,971,142 bytes, SHA-256 `2ca33273a647317e8be5f4b724f7f487369cf66b30c73fa983e42a879dacac49`.
 
 **Agent review against §11** (Claude Code, 2026-12-10, visual inspection of the full sheet and enlarged band crops; no measurement): `needs correction` in specific panels. Founder artistic verdict: pending.
