@@ -1,6 +1,6 @@
 # ARC-001 cottage greybox: the first walkable blockout
 
-**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). Every size and position here is provisional. The greybox exists to test them against the [cottage brief](cottage-spec.md) before any blueprint, concept sheet or furniture is drawn. Nothing here is accepted until Serena has walked it on her phone. Since D-062 the blueprint leads: [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) sets a 7.0 m room with the fire in an inglenook under the loft's edge, and this greybox is to be rebuilt to it.
+**Status:** built and published to the private test page on December 20, 2026 (D-061), at Serena's go-ahead ("start the greybox"). Every size and position here is provisional. The greybox exists to test them against the [cottage brief](cottage-spec.md) before any blueprint, concept sheet or furniture is drawn. Nothing here is accepted until Serena has walked it on her phone. Since D-062 the blueprint leads: this greybox was rebuilt to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) on December 20, 2026.
 
 ## How to reach it
 
@@ -10,33 +10,34 @@ Go in for the night, then tap **Look around inside** on the goodnight card. The 
 
 Code: [`game/src/core/cottage.js`](../game/src/core/cottage.js), drawn on its own layer by the renderer as Look Closer's stage is (D-031). Tests: [`game/test/cottage.test.js`](../game/test/cottage.test.js).
 
+Rebuilt on December 20, 2026 to [blueprint r02](../concept-art/engine/plans/ARC-001-blueprint-r02.md) (D-062), at Serena's request. The first build, at 6.0 m, showed the zones nearly touching and the fire under the loft. Those findings led to r02.
+
 The room's frame puts the door at the front. Angles run from the door toward your right as you come in: 90° is the right wall, 180° the back.
 
-| Element | Greybox value | How it was chosen |
+| Element | Greybox value | Source |
 | --- | --- | --- |
-| Room | 6.0 m inside, 6.44 m outside, 28.3 m² | top of the brief's 5–6 m test range, because the full programme is long |
-| Wall | 3.4 m high inside | a 0.8 m knee wall above the loft floor |
-| Roof | rises 1.5 m per metre inward, apex 7.9 m | as steep as the present stand-in roof |
-| Door | 1.0 × 2.1 m, at the front | clears the 1.7 m doll |
-| Loft | over the back third, z < −0.8 m: 9.4 m², 33% of the floor | the brief's one-third target |
-| Loft floor | 2.6 m up, 2.4 m clear underneath | standing room under it |
-| Loft standing room | out to 2.37 m from the centre | where the roof still clears 1.75 m |
-| Stair | right wall, 36° to 100°, then a landing to 118° onto the loft | "stairs right" |
-| Steps | 13 risers of 0.20 m, 0.228 m going on the walking line, 41° | a steep cottage stair, at the usual limit |
-| Under the stair | walkable from about the eleventh step | 2.15 m clear |
-| Windows | six round ones: reading, kitchen, stair, washroom, and two in the loft | placeholders for the wheel window and bedside window |
+| Room | 7.0 m inside, 7.5 m outside, 38.5 m² | r02 §5, from its furniture budget |
+| Wall | 3.4 m high inside, a 0.9 m knee wall above the loft floor | r02 §5 |
+| Roof | rises 1.1 m per metre inward, apex 7.25 m; ring beam at 5.0 m | r02 §5 |
+| Door | 1.0 × 2.2 m at the front; its inward swing drawn on the floor, hinged right | r02 §3 |
+| Loft | over the back third, z < −0.93 m: 12.8 m², 33%; floor 2.5 m up, 2.3 m clear underneath, 1.0 m rail | r02 §3, §5 |
+| Loft standing room | out to 2.73 m from the centre | where the roof still clears 1.75 m |
+| Hearth | stone chimney breast at 172°: the stove in an inglenook between two stone cheeks under a lintel at 2.3 m; the breast rises through the loft between the beds | r02 §3 |
+| Stair | right wall, 55° to 111°, then a landing to 124° on the loft's right-hand corner | r02 §3 |
+| Steps | 13 risers of 0.192 m, 0.248 m going on the walking line, 37.7° | r02 §5 (the first build's was 41°) |
+| Windows | round front right over the companion nook (38°), front left, stained glass (−75°), kitchen (−130°), washroom, and one beside each loft bed | r02 §5 |
 
-The overlay marks every zone in §2 of the brief, with a rough box for each piece of furniture it needs: entry and keepsakes by the door, reading and the Garden Orrery front left, kitchen and a table for two on the left, the hearth at the back with a round rug and two armchairs, a washroom back right behind a faint partition, the companion nook inside the stair's curve with a dressing mirror by the door, and two equal beds under the loft's eaves. It also shows a second person (1.7 m) by the fire and the largest companion: a Bloom, 0.93 m to the ear tips with wings spread about 1.1 m. That wingspan is an estimate until a Bloom is modelled.
+The overlay marks every zone in r02 §3 with an envelope box for each piece of furniture in its §4 budget. Keepsakes are left of the door. Reading, the desk under the stained glass and the Garden Orrery are front left. The kitchen counter runs round the back-left wall with the table for two in front. The hearth sits in its nook, with the rug and two armchairs in the tall room just in front of the loft's edge. The washroom is back right under the loft, behind faint partitions. The companion nook is under the round front window, with the dressing mirror at its back by the stair's foot. On the loft, two equal beds lie heads to the knee wall, one either side of the chimney breast. A second person (1.7 m) stands by the armchairs. The largest companion, a Bloom, is 0.93 m to the ear tips with wings spread about 1.1 m, still an estimate until a Bloom is modelled.
 
 ## What walking it showed
 
-These are observations from the headless browser pass and the tests, not yet from Serena's phone.
+These are observations from the tests and one headless phone-browser pass (an emulated iPhone 13, December 20), not yet from Serena's phone.
 
-- The interior is about twice as wide as the stand-in shell you see outside, which is 3.2 m across. The brief allows a stylized enlargement. A truly 6.4 m cottage with a 7.9 m roof would tower over a 7 m planet, so the enlargement is probably the right call, but it's a decision for the exterior sheet, not this one.
-- The loft over the back puts the hearth under a 2.4 m ceiling, an inglenook, rather than in the double-height space the brief describes. The rug and armchairs straddle the loft's edge, so the living space is half under it. This is the main layout question to test.
-- 28 m² holds every zone, but the kitchen, reading corner and companion nook envelopes nearly touch. 5.5 m would not fit them without overlap.
-- The stair at 41° is as steep as a home stair should go. A gentler one needs more of the wall than the right side has between the door and the loft.
-- From the default camera the whole ground floor reads in portrait, with the loft rail along the top. Under the loft, the loft lifts away so you can see the fire. On the loft, only the loft's labels show.
+- From the default camera the whole 7 m ground floor reads in portrait, with the loft rail across the top and the fire glowing in its nook beneath it. The camera starts at 11 m rather than 8.4 m to fit the wider room.
+- Walking toward the fire lifts the loft away, and the inglenook reads as a low stone recess with the stove inside it.
+- On the loft the shallower roof crossed the view, so the greybox now hides more of the near roof while you are up there.
+- The beds keep at least 0.6 m from the chimney breast (tested). A storage chest at a bed's foot would overhang the rail, so the chests stand beside the beds instead. That is a small departure from r02 §3, to settle in the furnished plan.
+- Tap-to-travel climbs to the loft and back down (tested), and the stair's action button shows at its foot but not in the companion nook (checked).
 
 ## Not in the greybox yet
 
@@ -44,6 +45,6 @@ The companion doesn't come inside yet, and the tuck-in cushion stays outdoors (�
 
 ## Questions for Serena
 
-1. Does the room feel like the right size for the two of you and the little one, or does it want to be smaller and cosier?
-2. The loft is over the back, so the fire sits in a low nook under it. Does that feel snug, or should the fire stand in the tall open part of the room, with the loft over the door instead?
-3. Is the stair easy to use, by walking and by tapping it?
+1. Does the 7 m room feel roomy and still cozy, or would it be better a little smaller?
+2. Does the fire in its low stone nook, with the armchairs in the tall room, feel right?
+3. Is the gentler stair easy to use, by walking and by tapping it?

@@ -1,8 +1,9 @@
-// The cottage greybox (ARC-001 blockout, D-061): the first walkable test of the round home's inside at
-// true scale. Plain walls, the ground floor, a sleeping loft over the back third, a curved stair with its
-// rail, the door and round windows, and a see-through overlay of every zone of cottage-spec.md §2, the
-// furniture envelopes, a second person and the largest companion. Every size here is provisional: the
-// blockout is how they get tested (cottage-spec.md §1 and §9, step 1). Engine-independent.
+// The cottage greybox (ARC-001 blockout, D-061), rebuilt to blueprint r02 (D-062): the walkable test of the
+// round home's inside at true scale. Plain walls, the ground floor, a sleeping loft over the back third, the
+// fire in a stone inglenook under the loft's edge with its chimney breast rising between the beds, a curved
+// stair with its rail, the door and windows, a ring beam high in the cone, and a see-through overlay of every
+// zone of cottage-spec.md §2, the furniture envelopes, a second person and the largest companion. Every size
+// is provisional: the blockout is how they get tested. Engine-independent.
 //
 // The room's own frame: origin at the middle of the ground floor, y up, +z toward the door, +x to your
 // right as you come in. Angles (theta, degrees) run from the door (0) toward your right: 90 is the right
@@ -16,15 +17,17 @@ export const ROOM_AT = [0, 40, 0];   // where the room stands in the world, well
 const FRAME = { o: ROOM_AT, r: [1, 0, 0], u: [0, 1, 0], f: [0, 0, 1] };
 export const toWorld = (x, y, z) => [ROOM_AT[0] + x, ROOM_AT[1] + y, ROOM_AT[2] + z];
 
+// Blueprint r02 §5 (ARC-001-blueprint-r02.md), sized from its furniture budget, not from the game's stand-in.
 export const DIM = {
-  radius: 3.0,        // inside face of the wall: a 6 m round room, the top of the 5–6 m test range
-  wall: 0.22,         // wall thickness
-  eaves: 3.4,         // wall height inside: a 0.8 m knee wall above the loft floor
-  pitch: 1.5,         // the roof's rise per metre inward, as steep as the present stand-in's
-  door: { half: 0.5, height: 2.1 },
-  loft: { edge: -0.8, floor: 2.6, depth: 0.2, rail: 0.9 },   // the loft covers z < edge
-  // the stair hugs the right wall, from beside the door round toward the back, onto a landing at the loft
-  stair: { inner: 2.0, outer: 2.9, from: 36, to: 100, landing: 118, steps: 12, rise: 0.2 },
+  radius: 3.5,        // inside face of the wall: a 7 m round room, about 38.5 m²
+  wall: 0.25,         // wall thickness: 7.5 m across outside
+  eaves: 3.4,         // wall height inside: a 0.9 m knee wall above the loft floor
+  pitch: 1.1,         // the roof's rise per metre inward: apex about 7.25 m
+  ring: 5.0,          // the ring beam, the room's visual ceiling, carrying the lantern
+  door: { half: 0.5, height: 2.2 },
+  loft: { edge: -0.93, floor: 2.5, depth: 0.2, rail: 1.0 },   // the loft covers z < edge: a third of the floor
+  // the stair hugs the right wall from 55° round toward the back, onto a landing at the loft's right-hand corner
+  stair: { inner: 2.65, outer: 3.45, from: 55, to: 111, landing: 124, steps: 12, rise: 2.5 / 13 },
   body: 0.25,         // a walker's radius
   headroom: 1.75,     // where a 1.7 m doll can stand upright under the roof
 };
@@ -52,16 +55,25 @@ export function measures() {
 // ---------- where a walker may stand ----------
 // Under the stair you can walk once it is high enough overhead: past about its eleventh step.
 const UNDER_FROM = S.from + TREAD * (2.15 / S.rise - 0.5);
-export const STOVE = { at: [0, -(R - 0.45)], half: [0.375, 0.3] };   // the fire at the back, solid
+// The hearth: a stone chimney breast centred just right of the back (172°). Below the loft it is an inglenook,
+// the stove between two stone cheeks under a lintel; above, the breast rises through the loft between the beds.
+// half: [along the wall, out from it]. Solid on both floors.
+export const HEARTH = { theta: 172, out: R - 0.35, half: [0.8, 0.35], stove: [0.4, 0.3], lintel: 2.3 };
+export const STOVE = { at: at(HEARTH.out, HEARTH.theta), half: HEARTH.half };
+// a point in the hearth's own frame: along the wall (u) and out from it toward the room (n)
+const hearthLocal = (x, z) => { const [cx, cz] = STOVE.at, [ux, uz] = at(1, HEARTH.theta + 90), [nx, nz] = at(1, HEARTH.theta);
+  return [(x - cx) * ux + (z - cz) * uz, -((x - cx) * nx + (z - cz) * nz)]; };
+const inHearth = (x, z, pad) => { const [u, n] = hearthLocal(x, z); return Math.abs(u) < HEARTH.half[0] + pad && Math.abs(n) < HEARTH.half[1] + pad; };
 const inBand = r => r >= S.inner + 0.2 && r <= S.outer - 0.2;
 export function groundOK(x, z) {
   const [r, t] = polar(x, z);
   if (r > R - DIM.body) return false;
-  if (Math.abs(x - STOVE.at[0]) < STOVE.half[0] + DIM.body && Math.abs(z - STOVE.at[1]) < STOVE.half[1] + DIM.body) return false;
+  if (inHearth(x, z, DIM.body)) return false;
   return !(r > S.inner - DIM.body && t > S.from - 4 && t < UNDER_FROM);
 }
 export function loftOK(x, z) {
   const [r, t] = polar(x, z);
+  if (inHearth(x, z, DIM.body)) return false;
   if (z <= L.edge - 0.2 && r <= loftReach) return true;
   return inBand(r) && t >= S.to + 1 && t <= S.landing - 1;   // the landing
 }
@@ -97,7 +109,7 @@ export const floorOf = w => w.level === 'loft' ? L.floor : w.level === 'stair' ?
 const C = {
   floor: hex('#d9b98a'), wall: hex('#f3e6cf'), wallTop: hex('#e4d2b4'), loft: hex('#cfae7f'), loftEdge: hex('#a8835a'),
   tread: hex('#c9a273'), rail: hex('#8f6a4a'), roof: hex('#e9bcc1'), glass: hex('#9fb3d6'), frame: hex('#a07a55'),
-  fire: hex('#ffb35c'), flue: hex('#6d625c'),
+  fire: hex('#ffb35c'), flue: hex('#6d625c'), stone: hex('#a89890'), beam: hex('#9a7550'),
 };
 // the zones of cottage-spec.md §2, with their colours in the overlay
 const Z = {
@@ -163,7 +175,11 @@ const standing = (mb, x, y, z, face, w, d, h, col, a = 1) => box(mb, subFrame(FR
 const against = (mb, theta, w, d, h, col, a, y = 0) => { const [x, z] = at(R - d / 2 - 0.02, theta); standing(mb, x, y, z, theta + 180, w, d, h, col, a); };
 
 export const SECTORS = 12;   // the wall in 30-degree pieces, each hidden when it stands between camera and room
-export const WINDOWS = [[-58, 1.45, 0.34], [-112, 1.5, 0.3], [70, 1.95, 0.3], [140, 1.85, 0.22], [180, 3.05, 0.28], [-150, 3.0, 0.24]];
+// r02 §5: round four-pane front right (over the companion nook), arched shuttered front left, round stained
+// glass on the left wall, kitchen rear left, small high washroom window, and a window beside each loft bed
+// (the two dormers). All drawn as round openings in the greybox. [theta, centre height, radius]
+export const WINDOWS = [[38, 1.3, 0.5], [-38, 1.4, 0.42], [-75, 1.45, 0.42], [-130, 1.4, 0.36], [140, 1.85, 0.22], [140 - 4, 2.95, 0.25], [208, 2.95, 0.25]];
+const RING_R = R - (DIM.ring - DIM.eaves) / DIM.pitch;   // where the ring beam meets the roof
 export function buildCottage() {
   const shell = [], dt = DIM.door.half / R / DEG;
   for (let i = 0; i < SECTORS; i++) {
@@ -174,6 +190,8 @@ export function buildCottage() {
       box(mb, FRAME, [0, DIM.door.height + 0.05, R + DIM.wall / 2], [DIM.door.half + 0.05, 0.05, DIM.wall / 2 + 0.03], C.frame);
     } else wallPiece(mb, a0, a1, 0, DIM.eaves, false);
     roofPiece(mb, a0, a1);
+    // the ring beam's share of this piece, hidden with it when it stands between camera and room
+    tube(mb, FRAME, Array.from({ length: 7 }, (_, k) => { const [x, z] = at(RING_R - 0.08, a0 + 5 * k); return [x, DIM.ring - 0.12, z]; }), 0.09, C.beam, 6);
     for (const [th, y, r] of WINDOWS) if (((th - a0) % 360 + 360) % 360 < 30) windowAt(mb, th, y, r);
     shell.push({ mesh: mb.finish(), mid: i * 30 });
   }
@@ -200,14 +218,20 @@ export function buildCottage() {
   const rail = [[xs + 0.05, L.floor + L.rail, L.edge + 0.05], [xe, L.floor + L.rail, L.edge + 0.05]];
   tube(loft, FRAME, rail, 0.035, C.rail, 6);
   for (let x = xs + 0.3; x < xe; x += 0.55) tube(loft, FRAME, [[x, L.floor, L.edge + 0.05], [x, L.floor + L.rail, L.edge + 0.05]], 0.025, C.rail, 5);
-  // the fire: a stove-shaped block and its flue, up through the loft and the roof
-  const fire = new MeshBuilder(), [hx, hz] = STOVE.at;
-  standing(fire, hx, 0, hz, 0, STOVE.half[0] * 2, STOVE.half[1] * 2, 0.85, C.flue);
-  tube(fire, FRAME, [[hx, 0.85, hz], [hx, roofAt(R - 0.45) + 0.2, hz]], 0.09, C.flue, 8);
+  // the hearth: an inglenook under the loft (two stone cheeks, a lintel, the stove between), and the chimney
+  // breast above it, which goes with the loft so it lifts away too when you are under the loft
+  const fire = new MeshBuilder(), H = HEARTH, [hx, hz] = STOVE.at, face = H.theta + 180;
+  const hf = (u, n) => { const [ux, uz] = at(1, H.theta + 90), [nx, nz] = at(1, H.theta); return [hx + u * ux - n * nx, hz + u * uz - n * nz]; };
+  for (const s of [-1, 1]) { const [x, z] = hf(s * (H.half[0] - 0.14), 0); standing(fire, x, 0, z, face, 0.28, H.half[1] * 2, H.lintel, C.stone); }
+  { const [x, z] = hf(0, 0); standing(fire, x, H.lintel - 0.35, z, face, H.half[0] * 2, H.half[1] * 2, 0.35, C.stone); }
+  { const [x, z] = hf(0, -(H.half[1] - 0.06)); standing(fire, x, 0, z, face, H.half[0] * 2 - 0.56, 0.12, H.lintel - 0.35, C.stone); }   // the back of the nook
+  const [sx, sz] = hf(0, -0.08); standing(fire, sx, 0, sz, face, H.stove[0] * 2, H.stove[1] * 2, 0.8, C.flue);
+  { const [x, z] = hf(0, 0); standing(loft, x, L.floor, z, face, H.half[0] * 2 - 0.2, H.half[1] * 2, roofAt(H.out - H.half[1]) - L.floor + 0.6, C.stone); }
   const glow = new MeshBuilder();
-  box(glow, FRAME, [hx, 0.42, hz + 0.31], [0.22, 0.17, 0.01], C.fire);
+  { const [x, z] = hf(0, H.stove[1] - 0.07); standing(glow, x, 0.22, z, face, 0.44, 0.02, 0.34, C.fire); }
+  const [lx, lz] = hf(0, -1.0);
   return { shell, floor: floor.finish(), stair: stair.finish(), loft: loft.finish(), edge: edge.finish(), fire: fire.finish(), glow: glow.finish(),
-    hearth: toWorld(hx, 0.6, hz + 0.6), overlay: buildOverlay() };
+    hearth: toWorld(lx, 0.6, lz), overlay: buildOverlay() };
 }
 
 // ---------- the overlay: zones, furniture envelopes, a second person and the largest companion ----------
@@ -219,42 +243,50 @@ function buildOverlay() {
   const label = (text, x, y, z, loft = false) => LABELS.push({ text, at: [x, y, z], loft });
   const patch = (mb, outline, col, y = 0.012) => { const s = mb.count; for (const [x, z] of outline) mb.vertex(toWorld(x, y, z), [0, 1, 0], col, A); for (let i = 1; i < outline.length - 1; i++) mb.tri(s, s + i + 1, s + i); };
   const round = (x, z, r, n = 28) => Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * Math.PI * 2) * r, z + Math.sin(i / n * Math.PI * 2) * r]);
-  // entry and keepsakes, by the door
-  patch(ground, round(0, R - 0.65, 0.6), Z.entry); label('Door', 0, 2.3, R + 0.05);
-  against(ground, -24, 0.9, 0.32, 1.2, Z.entry, E); label('Keepsakes', ...xyz(-24, R - 0.3, 1.35));
-  // reading and correspondence, with the Garden Orrery
-  patch(ground, sector(1.2, R - 0.1, -78, -32, 8), Z.reading);
-  against(ground, -40, 0.9, 0.35, 1.9, Z.reading, E); against(ground, -60, 1.1, 0.55, 0.76, Z.reading, E);
-  { const [x, z] = at(1.55, -55); standing(ground, x, 0, z, 0, 0.6, 0.6, 0.7, Z.reading, E); }
-  label('Reading and Orrery', ...xyz(-55, 1.9, 1.1));
-  // kitchen and dining: a counter round the left wall, a table for two
-  patch(ground, sector(1.0, R - 0.1, -135, -88, 8), Z.kitchen);
-  against(ground, -100, 1.25, 0.6, 0.9, Z.kitchen, E); against(ground, -124, 1.25, 0.6, 0.9, Z.kitchen, E);
-  { const [x, z] = at(1.45, -112); standing(ground, x, 0, z, -112, 0.8, 0.8, 0.75, Z.kitchen, E);
-    for (const s of [-1, 1]) { const [cx, cz] = at(1.45, -112 + s * 26); standing(ground, cx, 0, cz, -112, 0.45, 0.45, 0.9, Z.kitchen, E); } }
-  label('Kitchen', ...xyz(-112, R - 0.35, 1.1)); label('Table for two', ...xyz(-112, 1.45, 0.95));
-  // the hearth and the living space in front of it: a round rug, two armchairs facing the fire
-  patch(ground, sector(1.75, R - 0.05, 160, 200, 8), Z.hearth); label('Hearth', ...xyz(180, R - 0.4, 1.25));
-  patch(ground, round(0, -0.55, 1.0, 36), Z.living); label('Living', 0, 0.3, -0.25);
-  for (const s of [-1, 1]) { const [x, z] = at(1.45, 180 - s * 30); standing(ground, x, 0, z, 180 - s * 30 + 180, 0.8, 0.8, 0.95, Z.living, E); }
-  // a discreet washroom, back right, behind a partition (drawn faintly: its line is provisional)
-  patch(ground, sector(1.85, R - 0.05, 122, 158, 8), Z.wash); label('Washroom', ...xyz(140, 2.4, 1.0));
-  against(ground, 132, 1.5, 0.72, 0.55, Z.wash, E); against(ground, 150, 0.5, 0.4, 0.85, Z.wash, E);
-  for (const [r0, r1, th] of [[1.85, R, 122], [1.85, R, 158]]) { const [x0, z0] = at(r0, th), [x1, z1] = at(r1, th); standing(ground, (x0 + x1) / 2, 0, (z0 + z1) / 2, th + 90, 0.06, r1 - r0, 2.3, Z.wash, 0.22); }
-  // the stair zone, its foot, and the companion nook inside its curve
-  patch(ground, sector(S.inner, S.outer, S.from - 10, S.from, 3), Z.stair); label('Stairs', ...xyz(S.from - 4, STAIR_LINE, 0.5));
-  patch(ground, round(...at(1.35, 58), 0.75), Z.nook); label('Companion nook', ...xyz(58, 1.35, 0.15));
-  { const [x, z] = at(1.35, 58); standing(ground, x, 0, z, 58 + 180, 0.7, 0.55, 0.14, Z.nook, 0.55);
+  // The zones of blueprint r02 §3, by angle from the door; envelopes from its §4 space budget.
+  // entry, the door's swing (hinged on the right, opening inward) and keepsakes on the left of the door
+  patch(ground, round(0, R - 0.75, 0.6), Z.entry); label('Door', 0, 2.4, R + 0.05);
+  patch(ground, [[DIM.door.half, R - 0.02], ...Array.from({ length: 9 }, (_, i) => { const a = Math.PI / 2 * i / 8; return [DIM.door.half - Math.cos(a), R - 0.02 - Math.sin(a)]; })], Z.entry);
+  against(ground, -23, 1.2, 0.45, 1.0, Z.entry, E); label('Keepsakes', ...xyz(-23, R - 0.3, 1.25));
+  // reading and correspondence: shelf, the writing desk under the stained glass, a chair, the Garden Orrery
+  patch(ground, sector(1.5, R - 0.1, -92, -42, 8), Z.reading);
+  against(ground, -52, 1.0, 0.35, 1.9, Z.reading, E); against(ground, -75, 1.1, 0.55, 0.76, Z.reading, E);
+  { const [x, z] = at(R - 1.0, -75); standing(ground, x, 0, z, 105, 0.6, 0.6, 0.9, Z.reading, E); }
+  { const [x, z] = at(1.9, -60); standing(ground, x, 0, z, 0, 0.7, 0.7, 0.8, Z.reading, E); }
+  label('Reading and Orrery', ...xyz(-66, 2.2, 1.1));
+  // kitchen and dining: cabinets and counter round the back-left wall, a table for two in front
+  patch(ground, sector(1.3, R - 0.1, -155, -102, 8), Z.kitchen);
+  for (const th of [-112, -130, -148]) against(ground, th, 1.1, 0.6, 0.9, Z.kitchen, E);
+  { const [x, z] = at(2.05, -128); standing(ground, x, 0, z, -128, 0.8, 0.8, 0.75, Z.kitchen, E);
+    for (const s of [-1, 1]) { const [cx, cz] = at(2.05, -128 + s * 22); standing(ground, cx, 0, cz, -128, 0.45, 0.45, 0.9, Z.kitchen, E); } }
+  label('Kitchen', ...xyz(-130, R - 0.35, 1.1)); label('Table for two', ...xyz(-128, 2.05, 0.95));
+  // the hearth in its inglenook, and the living space in the tall room in front: a round rug, two armchairs
+  // at its back edge facing the fire, just in front of the loft's edge
+  patch(ground, sector(R - 1.15, R - 0.05, 159, 185, 8), Z.hearth); label('Hearth', ...xyz(HEARTH.theta, R - 1.0, 1.3));
+  patch(ground, round(0, 0.05, 1.0, 36), Z.living); label('Living', 0, 0.3, 0.35);
+  for (const s of [-1, 1]) standing(ground, s * 0.62, 0, -0.5, 180 + s * 18, 0.8, 0.8, 0.95, Z.living, E);
+  // a discreet washroom, back right under the loft, behind partitions (drawn faintly: their line is provisional)
+  patch(ground, sector(1.9, R - 0.05, 118, 158, 8), Z.wash); label('Washroom', ...xyz(138, 2.5, 1.0));
+  against(ground, 128, 1.5, 0.72, 0.55, Z.wash, E); against(ground, 150, 0.5, 0.4, 0.85, Z.wash, E);
+  for (const [r0, r1, th] of [[1.9, R, 118], [1.9, R, 158]]) { const [x0, z0] = at(r0, th), [x1, z1] = at(r1, th); standing(ground, (x0 + x1) / 2, 0, (z0 + z1) / 2, th + 90, 0.06, r1 - r0, 2.3, Z.wash, 0.22); }
+  // the stair zone at its foot, and the companion nook under the round front window
+  patch(ground, sector(S.inner, S.outer, S.from - 6, S.from, 3), Z.stair); label('Stairs', ...xyz(S.from + 8, STAIR_LINE, 0.9));
+  patch(ground, sector(1.9, R - 0.05, 25, 52, 8), Z.nook); label('Companion nook', ...xyz(38, 2.2, 0.15));
+  { const [x, z] = at(R - 0.75, 38); standing(ground, x, 0, z, 38 + 180, 1.2, 0.8, 0.14, Z.nook, 0.55);
     // the largest companion: a Bloom (150% of the hatchling, 0.93 m to the ear tips), wings spread to about
     // 1.1 m (the bunny's 170% of its body length is the widest; an estimate until a Bloom is modelled)
-    standing(ground, x, 0.14, z, 58 + 180, 1.1, 0.55, 0.93, Z.companion, 0.38); label('Largest companion', x, 1.3, z); }
-  against(ground, 21, 0.6, 0.12, 1.5, Z.nook, E, 0.1);   // the dressing mirror, by the door
-  // a second person, 1.7 m tall, in the armchair's place by the fire
-  person(ground, ...at(1.15, 205), Z.person); label('Second person', ...xyz(205, 1.15, 1.95));
-  // the loft: two equal beds under the eaves, heads to the wall, and the bedside window
+    standing(ground, x, 0.14, z, 38 + 180, 1.1, 0.55, 0.93, Z.companion, 0.38); label('Largest companion', x, 1.3, z); }
+  against(ground, 49, 0.6, 0.12, 1.5, Z.nook, E, 0.1);   // the dressing mirror, at the nook's back by the stair foot
+  // a second person, 1.7 m tall, standing by the armchairs at the fire
+  person(ground, -1.35, -0.75, Z.person); label('Second person', -1.35, 1.95, -0.75);
+  // the loft: two equal beds, heads to the knee wall, one either side of the chimney breast, and a storage chest
+  // for each. A chest at the bed's foot would overhang the rail, so the chests stand beside the beds.
   { const tA = Math.acos(L.edge / R) / DEG; patch(upper, Array.from({ length: 25 }, (_, i) => at(R - 0.05, tA + (360 - 2 * tA) * i / 24)), Z.loft, L.floor + 0.012); }
-  for (const th of [158, -158]) { const [x, z] = at(R - 1.05, th); standing(upper, x, L.floor, z, th, 0.95, 2.0, 0.55, Z.loft, E); }
-  label('Two beds', 0, L.floor + 0.9, -2.2, true);
+  for (const [th, side] of [[134, -1], [210, 1]]) {
+    const [x, z] = at(R - 1.05, th); standing(upper, x, L.floor, z, th, 1.0, 2.0, 0.55, Z.loft, E);
+    against(upper, th + side * 17, 0.8, 0.45, 0.5, Z.loft, E, L.floor);
+  }
+  label('Two beds', 0, L.floor + 0.9, -2.3, true);
   return { ground: ground.finish(), upper: upper.finish() };
 }
 const xyz = (theta, r, y) => { const [x, z] = at(r, theta); return [x, y, z]; };
@@ -267,14 +299,15 @@ function person(mb, x, z, col) {
 
 // ---------- the walker, its camera and what can be tapped ----------
 export const DOOR_SPOT = [0, R - 0.55];
+const CAM_START = 11.0;   // the whole 7 m ground floor in a portrait phone view
 export function createCottage() {
   const w = { x: 0, z: 0, y: 0, level: 'ground', face: [0, -1], speed: 0, gait: 'Walk', clip: 'Idle', rate: 1 };
-  const cam = { heading: 0, pitch: 0.86, distance: 8.4 };
+  const cam = { heading: 0, pitch: 0.86, distance: CAM_START };
   let auto = null;
   const stairWay = up => {
     const arc = Array.from({ length: 7 }, (_, i) => at(STAIR_LINE, S.from - 2 + (S.to + 8 - S.from + 2) * i / 6));
     const into = at(STAIR_LINE - 0.15, S.landing - 2);   // from the landing well onto the loft
-    return up ? [at(STAIR_LINE, S.from - 12), ...arc, into, at(1.3, 150)] : [into, ...arc.reverse(), at(STAIR_LINE, S.from - 12), at(1.4, 30)];
+    return up ? [at(STAIR_LINE, S.from - 12), ...arc, into, at(1.6, 160)] : [into, ...arc.reverse(), at(STAIR_LINE, S.from - 12), at(1.6, 20)];
   };
   function travel() { auto = { way: w.level === 'ground' ? stairWay(true) : stairWay(false), best: Infinity, stall: 0 }; }
   function pose() {
@@ -284,7 +317,7 @@ export function createCottage() {
   }
   return {
     walker: w, cam,
-    enter() { Object.assign(w, { x: DOOR_SPOT[0], z: DOOR_SPOT[1], y: 0, level: 'ground', face: [0, -1], speed: 0, clip: 'Idle' }); cam.heading = 0; cam.pitch = 0.86; cam.distance = 8.4; auto = null; },
+    enter() { Object.assign(w, { x: DOOR_SPOT[0], z: DOOR_SPOT[1], y: 0, level: 'ground', face: [0, -1], speed: 0, clip: 'Idle' }); cam.heading = 0; cam.pitch = 0.86; cam.distance = CAM_START; auto = null; },
     update(dt, input) {
       dt = Math.min(dt, 0.1);
       let ix = input.x || 0, iy = input.y || 0, mag = Math.min(1, Math.hypot(ix, iy)), dir = null;
@@ -315,7 +348,9 @@ export function createCottage() {
     },
     frame() {
       const camera = pose(), hd = ((cam.heading / DEG) % 360 + 360) % 360;
-      const show = Array.from({ length: SECTORS }, (_, i) => { let d = Math.abs(i * 30 - hd) % 360; if (d > 180) d = 360 - d; return d > 75; });
+      // on the loft the camera looks down past the shallow cone, so more of the near roof is hidden
+      const keep = w.level === 'ground' ? 75 : 105;
+      const show = Array.from({ length: SECTORS }, (_, i) => { let d = Math.abs(i * 30 - hd) % 360; if (d > 180) d = 360 - d; return d > keep; });
       // the loft hides what is under it: lift it away while you are down there, near it
       const loft = !(w.level === 'ground' && w.z < L.edge + 0.9);
       return {
@@ -327,7 +362,7 @@ export function createCottage() {
       if (auto) return null;
       const [r, t] = polar(w.x, w.z);
       if (w.level === 'ground' && Math.hypot(w.x - DOOR_SPOT[0], w.z - DOOR_SPOT[1]) < 0.9) return { id: 'cottage:out', label: 'Go outside' };
-      if (w.level === 'ground' && r > 1.7 && t > S.from - 22 && t < S.from + 2) return { id: 'cottage:stairs', label: 'Go up to the loft' };
+      if (w.level === 'ground' && r > 2.3 && t > S.from - 12 && t < S.from + 2) return { id: 'cottage:stairs', label: 'Go up to the loft' };
       if (w.level === 'loft' && t > S.to - 4 && t < S.landing + 25 && r > 1.6) return { id: 'cottage:stairs', label: 'Go downstairs' };
       return null;
     },
@@ -341,7 +376,7 @@ export function createCottage() {
       return id === 'cottage:out';
     },
     turnCamera(dx, dy) { cam.heading += dx; cam.pitch = clamp(cam.pitch + dy, 0.35, 1.35); },
-    zoom(k) { cam.distance = clamp(cam.distance * k, 3.5, 12); },
+    zoom(k) { cam.distance = clamp(cam.distance * k, 3.5, 14); },
     get auto() { return auto; },
   };
 }
