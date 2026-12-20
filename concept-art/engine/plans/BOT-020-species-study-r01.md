@@ -1,8 +1,8 @@
 # BOT-020 · Moonbell | Focused species study r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
 - Lantern Workshop LW-10 · `BOT-020-species-study` · required focused botanical study (BOT-001 / COL-BOT-04).
-- Planned output: `concept-art/environment/BOT-020-species-study-r01.png`. No artwork generated or accepted.
+- Planned output: `concept-art/environment/BOT-020-species-study-r01.png`. No artwork accepted.
 
 ## 1. Art direction and panels
 
@@ -37,3 +37,7 @@
 - [Approved Bluebell study](https://github.com/sonomaserena/where-stars-hatch/blob/6b7a12051e9cd97cef737e5ae151b3c7be970a21/concept-art/environment/BOT-014-species-study-r01.png) · SHA-256 `875fb0b526cc0ccaab6a2bf2610436095a0d17b1f231ed6f5bf8b55d6d6a49ae`. Layout and felt finish only, not anatomy.
 
 Use the [Studio panel guide](BOT-020-species-study-r01.guide.json). Compare the exact rendering at full and reduced widths. Check soil attachment, species identity, panel completeness, clear path and flowerless dormancy. Check that the no-glow sample preserves the open shape and switches off only the light. No modeling or gameplay work. Artistic acceptance follows rendering.
+
+## Rendering authorization
+
+- Founder approved rendering at 04:32 Pacific on December 20, 2026, for the [pinned plans](https://github.com/sonomaserena/where-stars-hatch/commit/160a06ba4334511ad2d4f125a36d6e170e9d2624). Artistic acceptance is separate.
