@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-015-hearth-and-cake-r01",
-  "planSha256": "5597ce23fb58528167537bed70ef611fe46fd9cc7454c87ffcd6047b42106f7d",
+  "planSha256": "6bdd9eee68a3f5f3554b2bf51ce456a7d63f56a8c0b707c6dfcf72041761d8aa",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {
