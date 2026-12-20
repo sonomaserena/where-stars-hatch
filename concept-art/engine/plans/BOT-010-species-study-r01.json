@@ -1,0 +1,23 @@
+{
+  "code": "BOT-010",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Daisy — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    }
+  ],
+  "identity": "The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+  "materials": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "scale": "Same specimen at four angles with one grounded resident comparison and a game-distance silhouette. No measurements.",
+  "states": "BUD: A tight bud above the spoon-leaf tuft. BLOOM: Low gold button, flat ivory rays. SPENT: Spent head without a white seed puff. No dedicated harvest or item depiction. Small spoon-leaf tuft and modest bud. Open white flat daisy wheel at consistent angle. Sparse late or spent heads above the same leaves; study only, not a game calendar. Muted low basal tuft, no open flower.",
+  "clearances": "Small repeatable low rosettes around a cottage stone edge with offsets and quiet spacing; keep flowers away from the walkable surface.",
+  "variation": "Leaf underside: Pale broad spoon leaf underside with rounded end, smooth felt rim, and one visible midrib. Not segmented or feathery. Stem and attachment: Short stalk rises clearly from the broad-leaf basal tuft; show the flower collar from side/back and leaves touching soil. Bud and bloom: Compact bud and mature flat white rays around the low gold center; no domed center or drooping petals. Seed or spent head: Small closed spent head on the same stalk, light pollen-grain texture if visible at study scale; no dandelion puff.",
+  "sourceStatus": "Exact approved COL-035 artwork visually inspected; rendering awaits a founder decision."
+}

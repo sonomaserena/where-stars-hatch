@@ -1,0 +1,248 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-010-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "No aquatic slice or separate planting map is needed for this land species. Preserve the repeatable colony and path edge. Both Studio pages can be composed as one legible review sheet, or delivered as a matched pair where needed.",
+  "consistency": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Exact accepted silhouette, foliage, texture and flower-head identity. Use this specimen's cell and relevant comparison, not the other flowers.",
+      "required": true
+    },
+    {
+      "id": "material-anchor",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Felt treatment and scale vocabulary, not a new garden layout or growth rule.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen square to the front. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "purpose": "Same mature specimen square to the front. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE-QUARTER",
+      "subject": "Same specimen with a visible crown and depth. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "purpose": "Same specimen with a visible crown and depth. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same specimen in profile, petals still attached. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "purpose": "Same specimen in profile, petals still attached. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same specimen with leaf origins and flower collar readable. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "purpose": "Same specimen with leaf origins and flower collar readable. The accepted daisy has a broad wheel of flat white rays around a low stitched gold button, over broad rounded spoon leaves. Its open face and compact base must read apart from chamomile's raised dome and ferny foliage, even in silhouette.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "purpose": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Pale broad spoon leaf underside with rounded end, smooth felt rim, and one visible midrib. Not segmented or feathery.",
+      "purpose": "Pale broad spoon leaf underside with rounded end, smooth felt rim, and one visible midrib. Not segmented or feathery.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM AND ATTACHMENT",
+      "subject": "Short stalk rises clearly from the broad-leaf basal tuft; show the flower collar from side/back and leaves touching soil.",
+      "purpose": "Short stalk rises clearly from the broad-leaf basal tuft; show the flower collar from side/back and leaves touching soil.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD AND BLOOM",
+      "subject": "Compact bud and mature flat white rays around the low gold center; no domed center or drooping petals.",
+      "purpose": "Compact bud and mature flat white rays around the low gold center; no domed center or drooping petals.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SEED OR SPENT HEAD",
+      "subject": "Small closed spent head on the same stalk, light pollen-grain texture if visible at study scale; no dandelion puff.",
+      "purpose": "Small closed spent head on the same stalk, light pollen-grain texture if visible at study scale; no dandelion puff.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "purpose": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Small spoon-leaf tuft and modest bud.",
+      "purpose": "Small spoon-leaf tuft and modest bud.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Open white flat daisy wheel at consistent angle.",
+      "purpose": "Open white flat daisy wheel at consistent angle.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Sparse late or spent heads above the same leaves; study only, not a game calendar.",
+      "purpose": "Sparse late or spent heads above the same leaves; study only, not a game calendar.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER / DORMANT",
+      "subject": "Muted low basal tuft, no open flower.",
+      "purpose": "Muted low basal tuft, no open flower.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Small repeatable low rosettes around a cottage stone edge with offsets and quiet spacing; keep flowers away from the walkable surface.",
+      "purpose": "Small repeatable low rosettes around a cottage stone edge with offsets and quiet spacing; keep flowers away from the walkable surface.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Grassland and cottage path edges, with sparse groups that leave open stepping space. Keep visible spacing and a clear circulation lane.",
+      "purpose": "Grassland and cottage path edges, with sparse groups that leave open stepping space. Keep visible spacing and a clear circulation lane.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "A tight bud above the spoon-leaf tuft.",
+      "purpose": "A tight bud above the spoon-leaf tuft.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "BLOOM",
+      "subject": "Low gold button, flat ivory rays.",
+      "purpose": "Low gold button, flat ivory rays.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Spent head without a white seed puff. No dedicated harvest or item depiction.",
+      "purpose": "Spent head without a white seed puff. No dedicated harvest or item depiction.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

@@ -1,0 +1,248 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-017-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "No aquatic slice or separate planting map is needed for this land species. Preserve the repeatable colony and path edge. Both Studio pages can be composed as one legible review sheet, or delivered as a matched pair where needed.",
+  "consistency": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Exact accepted silhouette, foliage, texture and flower-head identity. Use this specimen's cell and relevant comparison, not the other flowers.",
+      "required": true
+    },
+    {
+      "id": "material-anchor",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Felt treatment and scale vocabulary, not a new garden layout or growth rule.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen square to the front. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "purpose": "Same mature specimen square to the front. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE-QUARTER",
+      "subject": "Same specimen with a visible crown and depth. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "purpose": "Same specimen with a visible crown and depth. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same specimen in profile, petals still attached. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "purpose": "Same specimen in profile, petals still attached. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same specimen with leaf origins and flower collar readable. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "purpose": "Same specimen with leaf origins and flower collar readable. Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "purpose": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "One lifted branching leaf segment, showing divided threadlike lobes and lighter underside with gaps; don't make a single big fern frond.",
+      "purpose": "One lifted branching leaf segment, showing divided threadlike lobes and lighter underside with gaps; don't make a single big fern frond.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM AND ATTACHMENT",
+      "subject": "Thin visible stems branch above a small soil-contact base; heads remain attached, never floating over the foliage.",
+      "purpose": "Thin visible stems branch above a small soil-contact base; heads remain attached, never floating over the foliage.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD AND BLOOM",
+      "subject": "Tiny tight button bud and raised gold dome with backward-drooping ivory rays, plus open spaces between the branches.",
+      "purpose": "Tiny tight button bud and raised gold dome with backward-drooping ivory rays, plus open spaces between the branches.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SEED OR SPENT HEAD",
+      "subject": "Small drying domed head with thinning rays on the original thin stalk, no puff, new item or food cue.",
+      "purpose": "Small drying domed head with thinning rays on the original thin stalk, no puff, new item or food cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "purpose": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Fine new foliage and button buds.",
+      "purpose": "Fine new foliage and button buds.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Several small domed blooms, spaced to preserve the airy silhouette.",
+      "purpose": "Several small domed blooms, spaced to preserve the airy silhouette.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Thinner petals and quiet drying heads, same base.",
+      "purpose": "Thinner petals and quiet drying heads, same base.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER / DORMANT",
+      "subject": "A low quiet dormant footprint or ground remnants, no full blooms or imposed game calendar.",
+      "purpose": "A low quiet dormant footprint or ground remnants, no full blooms or imposed game calendar.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "A cluster of lightly staggered thin stems near the meadow or cottage, broken silhouette edge, readable separation from neighboring daisy and grass.",
+      "purpose": "A cluster of lightly staggered thin stems near the meadow or cottage, broken silhouette edge, readable separation from neighboring daisy and grass.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Cottage gardening and meadow borders with loose, airy stems and visible gaps. Keep visible spacing and a clear circulation lane.",
+      "purpose": "Cottage gardening and meadow borders with loose, airy stems and visible gaps. Keep visible spacing and a clear circulation lane.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUTTON BUD",
+      "subject": "Small tight heads amid sparse feather foliage.",
+      "purpose": "Small tight heads amid sparse feather foliage.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN DOMES",
+      "subject": "Warm raised domes and ivory rays folding back.",
+      "purpose": "Warm raised domes and ivory rays folding back.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Dry domed heads at thinner density. No new harvest, recipe or real-world use.",
+      "purpose": "Dry domed heads at thinner density. No new harvest, recipe or real-world use.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

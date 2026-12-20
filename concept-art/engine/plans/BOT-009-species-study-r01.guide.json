@@ -1,0 +1,259 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-009-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 4
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "No aquatic slice or separate planting map is needed for this land species. Preserve the repeatable colony and path edge. Both Studio pages can be composed as one legible review sheet, or delivered as a matched pair where needed.",
+  "consistency": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Exact accepted silhouette, foliage, texture and flower-head identity. Use this specimen's cell and relevant comparison, not the other flowers.",
+      "required": true
+    },
+    {
+      "id": "material-anchor",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Felt treatment and scale vocabulary, not a new garden layout or growth rule.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same mature specimen square to the front. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "purpose": "Same mature specimen square to the front. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE-QUARTER",
+      "subject": "Same specimen with a visible crown and depth. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "purpose": "Same specimen with a visible crown and depth. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same specimen in profile, petals still attached. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "purpose": "Same specimen in profile, petals still attached. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same specimen with leaf origins and flower collar readable. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "purpose": "Same specimen with leaf origins and flower collar readable. The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "purpose": "A neutral resident silhouette beside grounded specimens, without measurement or a depiction of picking.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Matte lighter sage leaf reverse with one clear midrib, jagged lobes and felt edge.",
+      "purpose": "Matte lighter sage leaf reverse with one clear midrib, jagged lobes and felt edge.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM AND ATTACHMENT",
+      "subject": "Each toothed leaf starts at the low crown; one leafless flower stalk per head, no leaves halfway up. Crown seats in soil.",
+      "purpose": "Each toothed leaf starts at the low crown; one leafless flower stalk per head, no leaves halfway up. Crown seats in soil.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD AND BLOOM",
+      "subject": "Show smooth tight green bud beside the flat yellow fringe bloom; preserve the crown and stalk connection.",
+      "purpose": "Show smooth tight green bud beside the flat yellow fringe bloom; preserve the crown and stalk connection.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SEED OR SPENT HEAD",
+      "subject": "Show the folded post-bloom seed head with a pale fringe and the open white puff distinctly; a few drifting seeds are optional, with a static view as default.",
+      "purpose": "Show the folded post-bloom seed head with a pale fringe and the open white puff distinctly; a few drifting seeds are optional, with a static view as default.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "purpose": "Miniature seed or bloom and foliage silhouette shown at game distance. Emphasize shape rather than bright color or labels.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Low new rosette and green bud.",
+      "purpose": "Low new rosette and green bud.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Same crown with full butter-yellow disc.",
+      "purpose": "Same crown with full butter-yellow disc.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Show a closed post-bloom head and/or mature white puff rather than autumn recoloring alone.",
+      "purpose": "Show a closed post-bloom head and/or mature white puff rather than autumn recoloring alone.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER / DORMANT",
+      "subject": "Low muted crown at ground, no flower or elevated puff in the dormant illustration.",
+      "purpose": "Low muted crown at ground, no flower or elevated puff in the dormant illustration.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "A few irregularly spaced rosettes beside a clear meadow path; keep the seed-head silhouette distinguishable, never a new asset ID.",
+      "purpose": "A few irregularly spaced rosettes beside a clear meadow path; keep the seed-head silhouette distinguishable, never a new asset ID.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Sunny meadow and clearings, with open margins beside the path. Keep visible spacing and a clear circulation lane.",
+      "purpose": "Sunny meadow and clearings, with open margins beside the path. Keep visible spacing and a clear circulation lane.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "Closed green bud, same crown.",
+      "purpose": "Closed green bud, same crown.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "BLOOM",
+      "subject": "Open yellow disc, same crown.",
+      "purpose": "Open yellow disc, same crown.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SEED HEADS",
+      "subject": "Folded post-bloom head next to open puff; distinguish them without animation.",
+      "purpose": "Folded post-bloom head next to open puff; distinguish them without animation.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-4": {
+      "label": "GAME SUGAR",
+      "subject": "Optional existing game-only harvesting cue and the same plant after picking. No change to recipe or availability and no real-world harvesting advice.",
+      "purpose": "Optional existing game-only harvesting cue and the same plant after picking. No change to recipe or availability and no real-world harvesting advice.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

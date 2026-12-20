@@ -1,0 +1,23 @@
+{
+  "code": "BOT-017",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Chamomile — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    }
+  ],
+  "identity": "Use the lineup's raised, rounded warm-yellow domes and backward-folding ivory rays on several small heads. The plant is airy and finely divided, with feathery green foliage and thin branching stems. Do not use daisy's flat pinwheel or spoon-leaf base.",
+  "materials": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "scale": "Same specimen at four angles with one grounded resident comparison and a game-distance silhouette. No measurements.",
+  "states": "BUTTON BUD: Small tight heads amid sparse feather foliage. OPEN DOMES: Warm raised domes and ivory rays folding back. SPENT: Dry domed heads at thinner density. No new harvest, recipe or real-world use. Fine new foliage and button buds. Several small domed blooms, spaced to preserve the airy silhouette. Thinner petals and quiet drying heads, same base. A low quiet dormant footprint or ground remnants, no full blooms or imposed game calendar.",
+  "clearances": "A cluster of lightly staggered thin stems near the meadow or cottage, broken silhouette edge, readable separation from neighboring daisy and grass.",
+  "variation": "Leaf underside: One lifted branching leaf segment, showing divided threadlike lobes and lighter underside with gaps; don't make a single big fern frond. Stem and attachment: Thin visible stems branch above a small soil-contact base; heads remain attached, never floating over the foliage. Bud and bloom: Tiny tight button bud and raised gold dome with backward-drooping ivory rays, plus open spaces between the branches. Seed or spent head: Small drying domed head with thinning rays on the original thin stalk, no puff, new item or food cue.",
+  "sourceStatus": "Exact approved COL-035 artwork visually inspected; rendering awaits a founder decision."
+}

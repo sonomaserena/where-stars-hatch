@@ -1,0 +1,23 @@
+{
+  "code": "BOT-009",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Dandelion — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "e9b8b9ff536c6c9a8593d0407225220568880f3c"
+    }
+  ],
+  "identity": "The accepted butter-yellow fringe disc sits on one bare stalk over a deeply toothed, low spreading rosette. Show the same rosette under the dense flat flower and the seed puff. Keep several narrow felt rays rather than a daisy wheel or cup.",
+  "materials": "Shared warm cream parchment, quiet ink, matte wool felt, sparing stitched veins and visible contact at the planting line. A consistent three-quarter hero with matching front, side and back, same plant and scale; no exact mesh readings or independent seasonal models. Keep backgrounds limited to evidence for attachment, not a new scene. Reserve room for short typeset labels and exact palette legend.",
+  "scale": "Same specimen at four angles with one grounded resident comparison and a game-distance silhouette. No measurements.",
+  "states": "BUD: Closed green bud, same crown. BLOOM: Open yellow disc, same crown. SEED HEADS: Folded post-bloom head next to open puff; distinguish them without animation. GAME SUGAR: Optional existing game-only harvesting cue and the same plant after picking. No change to recipe or availability and no real-world harvesting advice. Low new rosette and green bud. Same crown with full butter-yellow disc. Show a closed post-bloom head and/or mature white puff rather than autumn recoloring alone. Low muted crown at ground, no flower or elevated puff in the dormant illustration.",
+  "clearances": "A few irregularly spaced rosettes beside a clear meadow path; keep the seed-head silhouette distinguishable, never a new asset ID.",
+  "variation": "Leaf underside: Matte lighter sage leaf reverse with one clear midrib, jagged lobes and felt edge. Stem and attachment: Each toothed leaf starts at the low crown; one leafless flower stalk per head, no leaves halfway up. Crown seats in soil. Bud and bloom: Show smooth tight green bud beside the flat yellow fringe bloom; preserve the crown and stalk connection. Seed or spent head: Show the folded post-bloom seed head with a pale fringe and the open white puff distinctly; a few drifting seeds are optional, with a static view as default.",
+  "sourceStatus": "Exact approved COL-035 artwork visually inspected; rendering awaits a founder decision."
+}

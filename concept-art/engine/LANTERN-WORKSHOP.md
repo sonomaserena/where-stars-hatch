@@ -61,3 +61,7 @@ Serena accepted the corrected Lantern Willow sheet and its branch and palette ke
 [COL-035 r01](plans/COL-035-overview-r01.md) proposes one overview with two six-specimen plates to keep all twelve silhouettes readable. One verdict for rendering; artwork acceptance stays separate. Individual flower studies and meadow composition remain unapproved.
 
 **LW-06 closeout · December 20, 2026.** Serena accepted both six-specimen plates. The exact artwork, visual review and register links are preserved in the [COL-035 plan](plans/COL-035-overview-r01.md). The focused Dandelion revision added the closed post-bloom head. Shade & Moonlight passed unchanged. No individual species, model or game work is accepted by this verdict.
+
+## LW-07 · Dandelion, Daisy and Chamomile
+
+The first focused flower batch follows the accepted Meadow & Cottage plate: [Dandelion](plans/BOT-009-species-study-r01.md), [Daisy](plans/BOT-010-species-study-r01.md) and [Chamomile](plans/BOT-017-species-study-r01.md). One shared plan decision; exact rendered art will be evaluated separately. Existing dandelion sugar remains game-only. No project or gameplay implementation is authorized.
