@@ -3112,7 +3112,11 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-BOT-01"
+      "collectionId": "COL-BOT-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-002-overview-r01.md"
+      ],
+      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
     },
     {
       "id": "COL-003-overview",
@@ -3128,7 +3132,11 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-BOT-02"
+      "collectionId": "COL-BOT-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-003-overview-r01.md"
+      ],
+      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
     },
     {
       "id": "COL-004-overview",
@@ -3144,7 +3152,11 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-BOT-03"
+      "collectionId": "COL-BOT-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-004-overview-r01.md"
+      ],
+      "note": "LW-04 overview plan proposed for founder review; no concept artwork rendered or accepted."
     },
     {
       "id": "COL-005-overview",

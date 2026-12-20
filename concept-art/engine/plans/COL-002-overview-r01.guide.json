@@ -1,0 +1,176 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-002-overview-r01",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6,
+      "members": 3
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "Cottage-side planting with three distinct height bands; a visible stepping-stone lane. Warmer folktale tones and more open spacing than Woodland. No wheel, bench, cottage elevation or new plot layout.",
+  "references": [
+    {
+      "id": "garden",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Habitat and tactile material only",
+      "required": true
+    },
+    {
+      "id": "grove",
+      "path": "concept-art/places/LM-07-grove-and-hollow.png",
+      "role": "Habitat and tactile material only",
+      "required": true
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "FLOWERS",
+      "subject": "Low felt-petal clusters. One rounded flower example with separate sprout, leaf, bud and petals. Draw from LM-01 petal texture and clustered height, not its layout, planting rules or color mechanics.",
+      "purpose": "Low felt-petal clusters. One rounded flower example with separate sprout, leaf, bud and petals. Draw from LM-01 petal texture and clustered height, not its layout, planting rules or color mechanics.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-1": {
+      "label": "FLOWERS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Low felt-petal clusters. One rounded flower example with separate sprout, leaf, bud and petals. Draw from LM-01 petal texture and clustered height, not its layout, planting rules or color mechanics.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Low felt-petal clusters. One rounded flower example with separate sprout, leaf, bud and petals. Draw from LM-01 petal texture and clustered height, not its layout, planting rules or color mechanics.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.lineup.member-2": {
+      "label": "SHRUBS",
+      "subject": "A small rounded shrub mound with visible woody branching under soft layered leaves. Make it unmistakably taller and broader than the flowers, with honey warmth only as a seasonal accent. No fruit gameplay or named variety added.",
+      "purpose": "A small rounded shrub mound with visible woody branching under soft layered leaves. Make it unmistakably taller and broader than the flowers, with honey warmth only as a seasonal accent. No fruit gameplay or named variety added.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-2": {
+      "label": "SHRUBS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A small rounded shrub mound with visible woody branching under soft layered leaves. Make it unmistakably taller and broader than the flowers, with honey warmth only as a seasonal accent. No fruit gameplay or named variety added.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A small rounded shrub mound with visible woody branching under soft layered leaves. Make it unmistakably taller and broader than the flowers, with honey warmth only as a seasonal accent. No fruit gameplay or named variety added.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.lineup.member-3": {
+      "label": "FERNS",
+      "subject": "Light arching fronds in a smaller soft tuft, with a visible base and a curled young frond. LM-07 is a form example only; this does not replace the individual woodland fern or give it a new identity.",
+      "purpose": "Light arching fronds in a smaller soft tuft, with a visible base and a curled young frond. LM-07 is a form example only; this does not replace the individual woodland fern or give it a new identity.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-3": {
+      "label": "FERNS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Light arching fronds in a smaller soft tuft, with a visible base and a curled young frond. LM-07 is a form example only; this does not replace the individual woodland fern or give it a new identity.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Light arching fronds in a smaller soft tuft, with a visible base and a curled young frond. LM-07 is a form example only; this does not replace the individual woodland fern or give it a new identity.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "SILHOUETTE LINEUP",
+      "subject": "Three same-baseline silhouettes, distinct scale and negative space.",
+      "purpose": "Three same-baseline silhouettes, distinct scale and negative space.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.distance.distance": {
+      "label": "PHONE READ",
+      "subject": "Cottage-side planting with three distinct height bands; a visible stepping-stone lane. Warmer folktale tones and more open spacing than Woodland. No wheel, bench, cottage elevation or new plot layout.",
+      "purpose": "Cottage-side planting with three distinct height bands; a visible stepping-stone lane. Warmer folktale tones and more open spacing than Woodland. No wheel, bench, cottage elevation or new plot layout.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Same assortment beside a neutral resident silhouette, no numbers.",
+      "purpose": "Same assortment beside a neutral resident silhouette, no numbers.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-1": {
+      "label": "BUD & BLOOM",
+      "subject": "flower bud, open face and prop-like petal texture",
+      "purpose": "flower bud, open face and prop-like petal texture",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-2": {
+      "label": "STEM & FROND",
+      "subject": "leafy stem attachment and fern underside/fiddlehead",
+      "purpose": "leafy stem attachment and fern underside/fiddlehead",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-3": {
+      "label": "COLONY EDGE",
+      "subject": "two adjoining clusters with a clear path and visible planting contact",
+      "purpose": "two adjoining clusters with a clear path and visible planting contact",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-4": {
+      "label": "FOUR SEASONS",
+      "subject": "the same three group footprints, spring buds, summer growth, autumn warm leaf margins, winter crowns/branches with removable snow.",
+      "purpose": "the same three group footprints, spring buds, summer growth, autumn warm leaf margins, winter crowns/branches with removable snow.",
+      "references": [
+        "garden",
+        "grove"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    }
+  },
+  "swatches": "plan"
+}

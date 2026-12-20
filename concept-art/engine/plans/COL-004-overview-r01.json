@@ -1,0 +1,23 @@
+{
+  "code": "COL-004",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Aquatic Plants — collection overview",
+  "references": [
+    {
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "commit": "b533ed8dd00709f26651a02ff3a1448aa0399b07"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "b533ed8dd00709f26651a02ff3a1448aa0399b07"
+    }
+  ],
+  "identity": "PONDSIDE REEDS: Reproduce the approved G04 identity: slender upright teal and sage blades and thin dark tobacco heads, rooted in silt at the bank. No redesign, broad cattail plumes or circular turf island.; LILY PADS: A low horizontal set of round notched leaves on the surface. Show a plausible stalk connection below the leaf; small detached bloom example only if clear. Keep representative pad shape distinct from the named focused water lily design.; OTHER AQUATIC PLANTS: A small low floating rosette and a soft submerged frond as representative layers. Their scale and silhouettes remain visibly distinct from the broad lily pad and upright reed. Do not add a new name, creature, harvest or unique effect.",
+  "materials": "Matte felt; common visual material hierarchy; exact named alternate swatches in plan.",
+  "scale": "Matched comparable angle studies, phone read and one neutral reference resident, no numeric dimensions.",
+  "states": "One same-scale four-season comparison; representative material and form studies only.",
+  "clearances": "A still, open slice of pond, with a recognizable shoreline, dry path on the bank, and a wide stretch of uncovered water. Vertical reeds, horizontal discs and low floating/submerged shapes read at phone distance.",
+  "variation": "Preserve family identities and separate foliage, substrate, blooms and effects.",
+  "sourceStatus": "Registered source art inspected; founder plan approval pending."
+}

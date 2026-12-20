@@ -43,3 +43,7 @@ After the founder asked to continue, the Workshop prepared [Pondside Reeds](plan
 ## LW-03 closeout · December 20, 2026
 
 Serena accepted Pondside Reeds, Clover Ground Cover and Moonlit Grass as concept art. Momo and Selvedge visually reviewed all three. Reeds passed its shoreline panel on the first pass; clover took one seam correction and Moonlit Grass two corrections for seams and silver-tip shape. All three exact PNGs are registered; no modeling, tiling qualification or game changes. No subsequent production batch is authorized by this verdict.
+
+## LW-04 · Botanical collections
+
+[Garden Plants](plans/COL-002-overview-r01.md), [Woodland Plants](plans/COL-003-overview-r01.md) and [Aquatic Plants](plans/COL-004-overview-r01.md) are the next three group overviews. The existing Garden Plants pilot documents a placeholder layout, not finished art. Save and get one founder plan decision before rendering; preserve the recently accepted Pondside Reeds in the aquatic lineup. No named focused species are closed by a group sheet. Lantern Willow's separate correction is unchanged.

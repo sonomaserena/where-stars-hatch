@@ -1,0 +1,176 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-004-overview-r01",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6,
+      "members": 3
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "A still, open slice of pond, with a recognizable shoreline, dry path on the bank, and a wide stretch of uncovered water. Vertical reeds, horizontal discs and low floating/submerged shapes read at phone distance.",
+  "references": [
+    {
+      "id": "reeds",
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "role": "Exact prior approved G04 identity, not alternatives",
+      "required": true
+    },
+    {
+      "id": "garden",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Habitat and tactile material only",
+      "required": true
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "PONDSIDE REEDS",
+      "subject": "Reproduce the approved G04 identity: slender upright teal and sage blades and thin dark tobacco heads, rooted in silt at the bank. No redesign, broad cattail plumes or circular turf island.",
+      "purpose": "Reproduce the approved G04 identity: slender upright teal and sage blades and thin dark tobacco heads, rooted in silt at the bank. No redesign, broad cattail plumes or circular turf island.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-1": {
+      "label": "PONDSIDE REEDS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Reproduce the approved G04 identity: slender upright teal and sage blades and thin dark tobacco heads, rooted in silt at the bank. No redesign, broad cattail plumes or circular turf island.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. Reproduce the approved G04 identity: slender upright teal and sage blades and thin dark tobacco heads, rooted in silt at the bank. No redesign, broad cattail plumes or circular turf island.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.lineup.member-2": {
+      "label": "LILY PADS",
+      "subject": "A low horizontal set of round notched leaves on the surface. Show a plausible stalk connection below the leaf; small detached bloom example only if clear. Keep representative pad shape distinct from the named focused water lily design.",
+      "purpose": "A low horizontal set of round notched leaves on the surface. Show a plausible stalk connection below the leaf; small detached bloom example only if clear. Keep representative pad shape distinct from the named focused water lily design.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-2": {
+      "label": "LILY PADS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A low horizontal set of round notched leaves on the surface. Show a plausible stalk connection below the leaf; small detached bloom example only if clear. Keep representative pad shape distinct from the named focused water lily design.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A low horizontal set of round notched leaves on the surface. Show a plausible stalk connection below the leaf; small detached bloom example only if clear. Keep representative pad shape distinct from the named focused water lily design.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.lineup.member-3": {
+      "label": "OTHER AQUATIC PLANTS",
+      "subject": "A small low floating rosette and a soft submerged frond as representative layers. Their scale and silhouettes remain visibly distinct from the broad lily pad and upright reed. Do not add a new name, creature, harvest or unique effect.",
+      "purpose": "A small low floating rosette and a soft submerged frond as representative layers. Their scale and silhouettes remain visibly distinct from the broad lily pad and upright reed. Do not add a new name, creature, harvest or unique effect.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "members.members.close-3": {
+      "label": "OTHER AQUATIC PLANTS · VIEWS",
+      "subject": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A small low floating rosette and a soft submerged frond as representative layers. Their scale and silhouettes remain visibly distinct from the broad lily pad and upright reed. Do not add a new name, creature, harvest or unique effect.",
+      "purpose": "Matched front, side, back and three-quarter or stated floating-form equivalents; show the attachment. A small low floating rosette and a soft submerged frond as representative layers. Their scale and silhouettes remain visibly distinct from the broad lily pad and upright reed. Do not add a new name, creature, harvest or unique effect.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "SILHOUETTE LINEUP",
+      "subject": "Three same-baseline silhouettes, distinct scale and negative space.",
+      "purpose": "Three same-baseline silhouettes, distinct scale and negative space.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.distance.distance": {
+      "label": "PHONE READ",
+      "subject": "A still, open slice of pond, with a recognizable shoreline, dry path on the bank, and a wide stretch of uncovered water. Vertical reeds, horizontal discs and low floating/submerged shapes read at phone distance.",
+      "purpose": "A still, open slice of pond, with a recognizable shoreline, dry path on the bank, and a wide stretch of uncovered water. Vertical reeds, horizontal discs and low floating/submerged shapes read at phone distance.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Same assortment beside a neutral resident silhouette, no numbers.",
+      "purpose": "Same assortment beside a neutral resident silhouette, no numbers.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-1": {
+      "label": "AT THE WATER",
+      "subject": "one labeled bank-to-water cross-section; sediment, floating level and submerged level legible",
+      "purpose": "one labeled bank-to-water cross-section; sediment, floating level and submerged level legible",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-2": {
+      "label": "PAD UNDERSIDE",
+      "subject": "radial veins, one cutaway at stalk attachment and clean notch",
+      "purpose": "radial veins, one cutaway at stalk attachment and clean notch",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-3": {
+      "label": "COLONY EDGE",
+      "subject": "below-water anchor and spacing with an uncrowded bank lane and open-water corridor",
+      "purpose": "below-water anchor and spacing with an uncrowded bank lane and open-water corridor",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    },
+    "lineup.details.detail-4": {
+      "label": "FOUR SEASONS",
+      "subject": "same bank framing, buds/new leaves to summer growth, autumn fading, winter sparse stems. Do not replace open water with all-over ice or snow.",
+      "purpose": "same bank framing, buds/new leaves to summer growth, autumn fading, winter sparse stems. Do not replace open water with all-over ice or snow.",
+      "references": [
+        "reeds",
+        "garden"
+      ],
+      "required": true,
+      "from": "§1 Production specification"
+    }
+  },
+  "swatches": "plan"
+}

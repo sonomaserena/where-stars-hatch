@@ -1,0 +1,23 @@
+{
+  "code": "COL-002",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Garden Plants — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "b533ed8dd00709f26651a02ff3a1448aa0399b07"
+    },
+    {
+      "path": "concept-art/places/LM-07-grove-and-hollow.png",
+      "commit": "b533ed8dd00709f26651a02ff3a1448aa0399b07"
+    }
+  ],
+  "identity": "FLOWERS: Low felt-petal clusters. One rounded flower example with separate sprout, leaf, bud and petals. Draw from LM-01 petal texture and clustered height, not its layout, planting rules or color mechanics.; SHRUBS: A small rounded shrub mound with visible woody branching under soft layered leaves. Make it unmistakably taller and broader than the flowers, with honey warmth only as a seasonal accent. No fruit gameplay or named variety added.; FERNS: Light arching fronds in a smaller soft tuft, with a visible base and a curled young frond. LM-07 is a form example only; this does not replace the individual woodland fern or give it a new identity.",
+  "materials": "Matte felt; common visual material hierarchy; exact named alternate swatches in plan.",
+  "scale": "Matched comparable angle studies, phone read and one neutral reference resident, no numeric dimensions.",
+  "states": "One same-scale four-season comparison; representative material and form studies only.",
+  "clearances": "Cottage-side planting with three distinct height bands; a visible stepping-stone lane. Warmer folktale tones and more open spacing than Woodland. No wheel, bench, cottage elevation or new plot layout.",
+  "variation": "Preserve family identities and separate foliage, substrate, blooms and effects.",
+  "sourceStatus": "Registered source art inspected; founder plan approval pending."
+}

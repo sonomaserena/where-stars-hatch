@@ -1,0 +1,19 @@
+{
+  "code": "COL-003",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Woodland Plants — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/LM-07-grove-and-hollow.png",
+      "commit": "b533ed8dd00709f26651a02ff3a1448aa0399b07"
+    }
+  ],
+  "identity": "VINES: Layered sage leaves along a slender bending vine attached to a bark sample at distinct contact points. Base and free-growing tip visible; use an existing woodland growth habit, not the design of a named vine.; MUSHROOMS & FUNGI: Cream and warm ochre cap forms grouped near fallen wood, tactile felt surface and separate stems. Use the scale/texture of LM-07, not its recognizable capped character or named species. Keep this group observational, not a foraging guide.; MOSS: Low olive velvety cushions sitting visibly on bark and rounded stone. A thin edge and open gaps differentiate moss from leafy ground cover; preserve substrate contact and no duplicate drip or aura.",
+  "materials": "Matte felt; common visual material hierarchy; exact named alternate swatches in plan.",
+  "scale": "Matched comparable angle studies, phone read and one neutral reference resident, no numeric dimensions.",
+  "states": "One same-scale four-season comparison; representative material and form studies only.",
+  "clearances": "The woody floor and fallen branch feel sheltered; vines climb, fungus clusters rise above the floor, and moss hugs the edges. Leave a legible unplanted walkway and breathing space between growths.",
+  "variation": "Preserve family identities and separate foliage, substrate, blooms and effects.",
+  "sourceStatus": "Registered source art inspected; founder plan approval pending."
+}
