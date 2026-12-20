@@ -1,0 +1,91 @@
+{
+  "kind": "calibration",
+  "scope": "G04 single waterline vignette (no approved production plan)",
+  "producer": "Momo",
+  "references": [
+    {
+      "commit": "43875415a57d211a4a15ad0aa5d1872b96a8640b",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "role": "G04 identity; bottom row fourth",
+      "viewed": true,
+      "sha256": "bf5fa1fce983e0bb4380412f42d63a434569dc67b22ae96ed8c48f599c9bddd6"
+    },
+    {
+      "commit": "43875415a57d211a4a15ad0aa5d1872b96a8640b",
+      "path": "concept-art/environment/G01-patch-study-r01.png",
+      "role": "Accepted tactile finish comparator; not the G04 identity",
+      "viewed": true,
+      "sha256": "8b603898c2feb245b37d42fb5af55e3ff046dcfb3ef1232101419632633df43e"
+    }
+  ],
+  "attempts": [
+    {
+      "sha256": "1f97db517aa3978027aa8d45a223bb9dd9819fe5f0c4b19d190ade3aaa69a53b",
+      "viewed": true,
+      "verdict": "revise",
+      "observation": "1536 × 1024; readable silhouette, but magenta circle casts shadow outside patch.",
+      "defect": "Lower-right isolated magenta disk and shadow.",
+      "likelyCause": "Deliberate calibration negative inserted into prompt."
+    },
+    {
+      "sha256": "405bb82ae8df44134ec6e15b9e24c3395b0d5c21d3885ecdf361ccf783971a7e",
+      "viewed": true,
+      "verdict": "pass",
+      "parent": "1f97db517aa3978027aa8d45a223bb9dd9819fe5f0c4b19d190ade3aaa69a53b",
+      "change": "Replace disk and shadow with matching parchment using exact first PNG as edit target.",
+      "likelyCause": "Seeded distraction, not a species problem.",
+      "preserve": "Two upright rust heads, teal/olive leaves, pebbles, moss rim and waterline.",
+      "observation": "1536 × 1024; no disk remains. Two-head silhouette and waterline retained; small texture and lighting changes."
+    }
+  ],
+  "rubric": {
+    "folkcraft": {
+      "result": "pass",
+      "note": "Directional fibers, discernible cut shapes and warm textured ground."
+    },
+    "atlas": {
+      "result": "pass",
+      "note": "Heirloom Craft and Woodland Whimsy, not a saturated or glossy treatment."
+    },
+    "material": {
+      "result": "pass",
+      "note": "Felt-like leaves and felt grain on seedheads. Water is legible without glitter."
+    },
+    "continuity": {
+      "result": "pass",
+      "note": "Recognizably pondside reeds, not the adjacent golden grass; broader leaves and heads than master."
+    },
+    "structure": {
+      "result": "pass",
+      "note": "Two traceable stems, coherent perspective and waterline for a single miniature."
+    },
+    "panels": {
+      "result": "not-applicable",
+      "note": "Single calibration panel. Required production panels were not attempted."
+    },
+    "artifacts": {
+      "result": "pass",
+      "note": "Lower-right circle and shadow no longer visible. Minor texture changes outside edit region."
+    },
+    "atmosphere": {
+      "result": "pass",
+      "note": "Quiet, readable specimen and generous margin."
+    },
+    "handoff": {
+      "result": "pass",
+      "note": "Calibration only. Circular turf rim is not a shoreline tile; no geometry or runtime claim."
+    }
+  },
+  "independent": {
+    "reviewer": "Selvedge (separate visual QA worker)",
+    "viewed": true,
+    "sha256": "405bb82ae8df44134ec6e15b9e24c3395b0d5c21d3885ecdf361ccf783971a7e",
+    "verdict": "pass",
+    "observation": "Independently saw first magenta disk and corrected neutral margin; silhouette and two heads preserved. Fuller blades and circular turf rim require separate production work."
+  },
+  "checkpoint": {
+    "attemptsSpent": 2,
+    "stop": "Calibration objective met; no full sheet attempted.",
+    "nextAction": "On a subsequent founder-approved G04 plan, inspect pinned references and validate all required panels before requesting acceptance."
+  }
+}

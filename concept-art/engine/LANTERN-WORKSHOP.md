@@ -19,3 +19,7 @@ The first three ground-cover plans share one patch layout: [Meadow Grass](plans/
 December 20 approval: the three grass plans are approved for rendering, not artwork acceptance. The fresh Cloudblossom r01 is separately accepted and registered unchanged; its earlier plate remains a reference. No game or model changes.
 
 **LW-02 closeout · December 20, 2026.** Serena accepted Meadow Grass, Tall Wild Grass and Golden Seedgrass as concept art. The exact r01 PNGs are registered with checksums and review notes. No game or modeling work; seam tiling and runtime checks remain pending. Further concept sheets are paused at Serena’s request.
+
+## Visual quality control
+
+The Workshop applies [visual review and correction](visual-review/README.md) before presenting every new render. Momo checks pixels first, makes at most two focused corrections, then an independent Selvedge worker visually reviews the exact candidate. The rubric and checkpoint keep draft, reviewer pass, founder verdict and technical validation separate. Use [reference search](visual-review/README.md#lantern-workshop-visual-review) and [scoped learning](visual-review/LEARNING.md) rather than making a second assets library. Existing accepted images are not reopened for approval. See the [bounded calibration](visual-review/calibration.json) for verified capability and scope.
