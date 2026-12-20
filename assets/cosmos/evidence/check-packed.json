@@ -1,0 +1,164 @@
+{
+ "raw": "assets/cosmos/cosmos.glb",
+ "packed": "assets/cosmos/cosmos-packed.glb",
+ "weights": [
+  {
+   "clip": "Opening",
+   "node": "CupA",
+   "min": 0,
+   "max": 1
+  },
+  {
+   "clip": "Opening",
+   "node": "CupB",
+   "min": 0,
+   "max": 1
+  },
+  {
+   "clip": "Closing",
+   "node": "CupA",
+   "min": 0,
+   "max": 1
+  },
+  {
+   "clip": "Closing",
+   "node": "CupB",
+   "min": 0,
+   "max": 1
+  },
+  {
+   "clip": "Sway",
+   "node": "CupA",
+   "min": 0,
+   "max": 1
+  },
+  {
+   "clip": "Sway",
+   "node": "CupB",
+   "min": 0,
+   "max": 1
+  }
+ ],
+ "meshes": [
+  {
+   "mesh": "CupA",
+   "targets": [
+    {
+     "target": "base",
+     "rawNormalDeltaMax": 0,
+     "errorDeg": {
+      "median": 0.36,
+      "p99": 0.84,
+      "max": 1.02
+     }
+    },
+    {
+     "target": 0,
+     "rawNormalDeltaMax": 1.024,
+     "errorDeg": {
+      "median": 0.35,
+      "p99": 0.91,
+      "max": 1.41
+     }
+    },
+    {
+     "target": 1,
+     "rawNormalDeltaMax": 0.515,
+     "errorDeg": {
+      "median": 0.38,
+      "p99": 0.89,
+      "max": 1.1
+     }
+    },
+    {
+     "target": 2,
+     "rawNormalDeltaMax": 0.525,
+     "errorDeg": {
+      "median": 0.39,
+      "p99": 0.94,
+      "max": 1.06
+     }
+    },
+    {
+     "target": 3,
+     "rawNormalDeltaMax": 0.992,
+     "errorDeg": {
+      "median": 0.36,
+      "p99": 0.9,
+      "max": 1.04
+     }
+    },
+    {
+     "target": 4,
+     "rawNormalDeltaMax": 1.072,
+     "errorDeg": {
+      "median": 0.36,
+      "p99": 0.97,
+      "max": 3.74
+     }
+    }
+   ]
+  },
+  {
+   "mesh": "CupB",
+   "targets": [
+    {
+     "target": "base",
+     "rawNormalDeltaMax": 0,
+     "errorDeg": {
+      "median": 0.36,
+      "p99": 0.86,
+      "max": 1.03
+     }
+    },
+    {
+     "target": 0,
+     "rawNormalDeltaMax": 1.019,
+     "errorDeg": {
+      "median": 0.36,
+      "p99": 0.89,
+      "max": 1.14
+     }
+    },
+    {
+     "target": 1,
+     "rawNormalDeltaMax": 0.523,
+     "errorDeg": {
+      "median": 0.39,
+      "p99": 0.95,
+      "max": 1.04
+     }
+    },
+    {
+     "target": 2,
+     "rawNormalDeltaMax": 0.51,
+     "errorDeg": {
+      "median": 0.38,
+      "p99": 0.86,
+      "max": 0.95
+     }
+    },
+    {
+     "target": 3,
+     "rawNormalDeltaMax": 0.996,
+     "errorDeg": {
+      "median": 0.35,
+      "p99": 0.82,
+      "max": 1.22
+     }
+    },
+    {
+     "target": 4,
+     "rawNormalDeltaMax": 1.088,
+     "errorDeg": {
+      "median": 0.35,
+      "p99": 0.99,
+      "max": 4.66
+     }
+    }
+   ]
+  }
+ ],
+ "ok": true,
+ "failures": []
+}

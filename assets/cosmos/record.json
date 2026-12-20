@@ -1,0 +1,56 @@
+{
+  "assetId": "BOT-018-cosmos-trial",
+  "sourceRevision": "concept-art/environment/BOT-018-species-study-r01.png sha256 d343ef3a86ee584e8b57e833fc13eda5e9a79be214466a1908e6ccc61315f699 (art-approved for appearance only); built from the Moonbell pilot at 378c497",
+  "route": "blender (procedural, scripted; reuse trial of the Moonbell toolkit; no generation, no paid service)",
+  "intent": {
+    "requiredGaps": ["neighbouring rays never cross (odd rays overlap from above; measured minimum 0.4 mm)", "disc clear of the rays (1.9 mm)", "bracts clear of the rays (8.8 mm)", "the two flowers never meet (40.8 mm)", "flowers clear of stems, trunk and fronds; stems clear of fronds"],
+    "allowedConnections": ["disc seated in its collar (required contact)", "trunk into the soil (required contact)", "fronds and stems into the crown"],
+    "movingParts": ["two ray wheels (5 opening morphs each, half-open base)", "two stems (2 bones each)", "two heads (lift)", "twelve bracts (fold back as the flower opens)"],
+    "rangeOfMotion": ["Opening 4.25 s with a 4.5 % overshoot", "Closing 5 s", "Sway 6 s loop"],
+    "targetCamera": "garden wander camera on a 780 x 1688 phone frame, beside the resident doll",
+    "budgetBasis": "11,744 triangles, 19 joints; packed 165,740 bytes (101,548 gzipped)"
+  },
+  "gates": {
+    "preflight": {"status": "pass", "note": "Concept hash and register status checked; plan growth stages (bud, open) support opening and closing. Scale assumption as for the Moonbell.", "evidence": ["concept-art/environment/BOT-018-species-study-r01.png", "assets/cosmos/README.md"]},
+    "geometry": {"status": "pass", "note": "33 parts and 19 bones present; Foundry Blender inspection reports no errors. Base mesh only.", "evidence": ["assets/cosmos/evidence/inspect-blend.json", "assets/cosmos/evidence/clay/front-closed-clay.png"]},
+    "articulation": {"status": "pass", "note": "Clearance gate at every frame of all three clips (369 frames): 0 failures after one repair. Margin between neighbouring rays is thin (0.4 mm).", "evidence": ["assets/cosmos/evidence/clearance.json", "assets/cosmos/evidence/preview/opening.mp4"]},
+    "runtime": {"status": "pending", "note": "Emulation only (PlayCanvas 2.24.2, SwiftShader). Raw and packed play and agree to 130-165 px of 230,400; packed normals within 4.7 degrees. No phone test, not placed in the game, not reviewed by the founder.", "evidence": ["assets/cosmos/evidence/preview/preview-report.json", "assets/cosmos/evidence/check-packed.json"]}
+  },
+  "artifacts": {
+    "master": {"path": "assets/cosmos/cosmos-03-materials.blend", "sha256": "616295bc6baff2c24ba34ca10609a60dbb5f3309f6b3697330d7804a4ac1170d"},
+    "runtime": {"path": "assets/cosmos/cosmos-packed.glb", "sha256": "71c16bfb32ade2c60d55daa2fd80e277c0da5c4d6301a3a325233d8ae3ba5cd9"}
+  },
+  "checkpoints": [
+    {"stage": "geometry", "path": "assets/cosmos/cosmos-01-geometry.blend", "sha256": "1062ebc6795333b25b0bc260bd07d54894497f0b0b029b369d6bfed7b38689fd"},
+    {"stage": "animation", "path": "assets/cosmos/cosmos-02-animation.blend", "sha256": "4e26d6de0b59eaa7626805e913d8865cb6a825caf001af5573b9b92534643f97"},
+    {"stage": "materials (master)", "path": "assets/cosmos/cosmos-03-materials.blend", "sha256": "616295bc6baff2c24ba34ca10609a60dbb5f3309f6b3697330d7804a4ac1170d"},
+    {"stage": "raw runtime export", "path": "assets/cosmos/cosmos.glb", "sha256": "89102d4c65323a2b210abedc50f9e0210f546c8c6814cbcca6e1fd604bf6de9b"},
+    {"stage": "packed runtime (D-063)", "path": "assets/cosmos/cosmos-packed.glb", "sha256": "71c16bfb32ade2c60d55daa2fd80e277c0da5c4d6301a3a325233d8ae3ba5cd9"}
+  ],
+  "failures": [
+    {"n": 1, "kind": "asset", "what": "First render: plant tall and spindly, flowers small against the concept.", "fix": "The one visual correction pass: larger heads, shorter stems, taller and fuller fronds."},
+    {"n": 2, "kind": "asset", "what": "Clearance gate: 1,136 failures. Neighbouring rays overlapped at their bases; bracts sat under the open rays; in the bud the rays pressed into the disc.", "fix": "Odd rays overlap from above, narrower ray bases, bracts fold back 38 degrees, smaller disc, rays start higher. Gate passed."},
+    {"n": 3, "kind": "asset", "what": "Sway held the bracts at the Moonbell's 13 degrees, a snap at the end of the opening.", "fix": "Sway uses the open angle, 38 degrees."},
+    {"n": 4, "kind": "tooling", "what": "Renamed copy still printed and grepped the Moonbell's build marker.", "fix": "Marker renamed in builder and reproduce script."}
+  ],
+  "measurements": {
+    "credits": 0,
+    "elapsedMinutes": 9,
+    "elapsedNote": "Wall clock 21:54:09Z to 22:03Z, December 20, 2026, from task pickup through final evidence and write-up; the final full pass (build, gate, export, pack, checks, stills, preview) ran 2 min 0 s. Moonbell: about 55 minutes, 18 repairs.",
+    "repairAttempts": 4,
+    "usage": "Not observable from inside the session."
+  },
+  "visual": {
+    "status": "pending founder review",
+    "conceptRevision": "BOT-018-species-study-r01",
+    "materialRecipes": ["Felt as the Moonbell (vertex colour with seeded nap, sheen); disc on the pearl material with emission 0"],
+    "textureMaps": [],
+    "uvScale": "UVs exported, unused",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "Plan palette: rays #E6A887 (upper) and #D68D7A (under). Greens and disc gold sampled from the approved sheet (#8A9A4E stems, #8C9A4A fronds, #7E8C47 collar, #E8B53A disc); the plan lists no yellow.",
+    "lightingProfile": "As the Moonbell: game afternoon and dusk keys in the preview; neutral rig for Blender stills.",
+    "comparisonEvidence": ["assets/cosmos/evidence/concept-vs-render.png", "assets/cosmos/evidence/preview/views.png", "assets/cosmos/evidence/preview/phone.png"],
+    "deviceMeasurements": null
+  }
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Isolated PlayCanvas preview of the Cosmos pilot (not the game). Serve the repository root over HTTP and open
+     /assets/cosmos/preview/preview.html?glb=/assets/cosmos/cosmos-packed.glb
+     The same PlayCanvas 2.24.2 and meshoptimizer 1.3.0 decoder the game bundles, the game's ACES/sRGB camera and FOV,
+     and its evening light keys (game/src/core/sky.js). By hand: buttons below. Headless: run-preview.mjs drives window.MB. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmos preview</title>
+<style>
+  html,body{margin:0;height:100%;background:#2b2a3a;font:14px system-ui;color:#f4ead8}
+  canvas{display:block;width:100%;height:100%}
+  #ui{position:fixed;left:8px;bottom:8px;display:flex;gap:6px;flex-wrap:wrap}
+  #ui button{font:inherit;padding:8px 10px;border-radius:8px;border:0;background:#f4ead8;color:#34365f}
+  body.headless #ui{display:none}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <button data-clip="Opening">Open</button><button data-clip="Closing">Close</button><button data-clip="Sway">Sway</button>
+  <button id="glow">Light on/off</button><button id="light">Afternoon/dusk</button><button id="view">Turn</button>
+</div>
+<script type="module">
+import * as pc from '/game/node_modules/playcanvas/build/playcanvas.mjs';
+import { MeshoptDecoder } from '/game/node_modules/meshoptimizer/meshopt_decoder.mjs';
+pc.meshoptInitialize({ decoder: MeshoptDecoder });
+
+const q = new URLSearchParams(location.search);
+if (q.has('headless')) document.body.classList.add('headless');
+const canvas = document.getElementById('c');
+const app = new pc.Application(canvas, { graphicsDeviceOptions: { preserveDrawingBuffer: true, antialias: true, alpha: true } });
+if (q.has('w')) { app.setCanvasFillMode(pc.FILLMODE_NONE); app.setCanvasResolution(pc.RESOLUTION_FIXED, +q.get('w'), +q.get('h')); }
+else { app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW); app.setCanvasResolution(pc.RESOLUTION_AUTO); addEventListener('resize', () => app.resizeCanvas()); }
+app.start();
+
+const FOV = 50;   // game/src/render/playcanvas.js
+const cam = new pc.Entity('camera');
+cam.addComponent('camera', { clearColor: new pc.Color(0, 0, 0, 0), fov: FOV, nearClip: 0.02, farClip: 60,
+  toneMapping: pc.TONEMAP_ACES, gammaCorrection: pc.GAMMA_SRGB });
+app.root.addChild(cam);
+const sun = new pc.Entity('sun');
+sun.addComponent('light', { type: 'directional', intensity: 1.1, castShadows: true, shadowResolution: 1024, shadowDistance: 8,
+  numCascades: 1, shadowType: pc.SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05 });
+app.root.addChild(sun);
+
+// the game's evening keys (sky.js): 17:00 late-afternoon gold and 19:24 dusk, when lanterns glow at 1.15
+const hex = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
+const LIGHTS = {
+  afternoon: { sun: '#fff1dc', si: 1.1, amb: '#dfe3f5', ai: 0.45, glow: 0.25, el: 48, bg: [0.98, 0.93, 0.85] },
+  dusk:      { sun: '#c9cdf5', si: 0.5, amb: '#9a9ad0', ai: 0.42, glow: 1.15, el: 40, bg: [0.42, 0.40, 0.62] },
+};
+let lightName = q.get('light') || 'afternoon', glowOn = q.get('glow') !== 'off';
+function applyLight() {
+  const L = LIGHTS[lightName], c = hex(L.sun), a = hex(L.amb);
+  sun.light.color = new pc.Color(c[0] ** (1 / 2.2), c[1] ** (1 / 2.2), c[2] ** (1 / 2.2)); sun.light.intensity = L.si;
+  app.scene.ambientLight = new pc.Color(a[0] ** (1 / 2.2) * L.ai, a[1] ** (1 / 2.2) * L.ai, a[2] ** (1 / 2.2) * L.ai);
+  sun.setEulerAngles(L.el, 35, 0);
+  if (!q.has('transparent')) cam.camera.clearColor = new pc.Color(...L.bg, 1);
+  for (const m of pearlMats) { m.emissiveIntensity = glowOn ? L.glow : 0; m.update(); }
+}
+
+// a felt-green ground disc, so the plant has somewhere to stand and something to cast its shadow on
+const groundMat = new pc.StandardMaterial(); groundMat.diffuse = new pc.Color(0.56, 0.63, 0.45); groundMat.gloss = 0.1; groundMat.update();
+const ground = new pc.Entity('ground'); ground.addComponent('render', { type: 'cylinder', material: groundMat, castShadows: false });
+ground.setLocalScale(3, 0.01, 3); ground.setPosition(0, -0.005, 0); app.root.addChild(ground);
+ground.enabled = !q.has('noground');
+
+const load = url => new Promise((res, rej) => { const a = new pc.Asset(url, 'container', { url }); app.assets.add(a); a.ready(() => res(a)); a.on('error', rej); app.assets.load(a); });
+const pearlMats = [];
+let plant, durations = {};
+async function loadPlant(url) {
+  const asset = await load(url);
+  const e = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true });
+  app.root.addChild(e);
+  e.addComponent('anim', { activate: true });
+  for (const a of asset.resource.animations) { e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, a.resource.name === 'Sway'); durations[a.resource.name] = a.resource.duration; }
+  pearlMats.length = 0;
+  for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+    if (mi.material.name === 'Cosmos_Pearl' && !pearlMats.includes(mi.material)) pearlMats.push(mi.material);
+  }
+  plant = e; applyLight();
+  return e;
+}
+// the resident doll, for scale beside the plant (the game's packed doll)
+async function loadDoll(x = -0.75) {
+  const asset = await load('/assets/doll/h-doll-slim-half-light-packed.glb');
+  const e = asset.resource.instantiateRenderEntity({ castShadows: true }); e.setPosition(x, 0, 0.1); e.setEulerAngles(0, 20, 0); app.root.addChild(e);
+  e.addComponent('anim', { activate: true });
+  for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource);
+  e.anim.baseLayer.transition('Idle', 0); e.anim.baseLayer.activeStateCurrentTime = 0.4; e.anim.speed = 0;
+  return e;
+}
+
+const VIEWS = {   // [azimuth deg (0 = front, the plant faces +Z), elevation deg, distance m, target height m]
+  front: [0, 6, 0.88, 0.27], side: [90, 6, 0.88, 0.27], back: [180, 6, 0.88, 0.27], threequarter: [-40, 14, 0.85, 0.27],
+  close: [-30, 18, 0.62, 0.36], high: [0, 45, 1.3, 0.2],
+};
+function view(name) {
+  const [az, el, d, h] = VIEWS[name], a = az * Math.PI / 180, e = el * Math.PI / 180;
+  cam.setPosition(Math.sin(a) * Math.cos(e) * d, h + Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d); cam.lookAt(0, h, 0);
+}
+// the garden's wandering camera (game/src/core/game.js: distance 4.2, pitch 0.38, lift 1.0) looking at a resident
+// standing beside the plant, so the Cosmos sits where a passing player would see it
+function gardenCamera(target = [-0.4, 0, 0]) {
+  const d = 4.2, p = 0.38, lift = 1.0;
+  cam.setPosition(target[0], target[1] + lift + Math.sin(p) * d, target[2] + Math.cos(p) * d); cam.lookAt(target[0], target[1] + lift, target[2]);
+}
+let clip = 'Opening', t = 0, playing = false;
+function pose(c, time) {
+  clip = c; t = time;
+  plant.anim.baseLayer.transition(c, 0); plant.anim.baseLayer.activeStateCurrentTime = time;
+  plant.anim.speed = 0; app.update(0); app.update(0);
+}
+function frame() { app.render(); return canvas.toDataURL('image/png'); }
+
+window.MB = {
+  loadPlant, loadDoll, view, gardenCamera, pose, frame, durations: () => durations,
+  light(name) { lightName = name; applyLight(); }, glow(on) { glowOn = on; applyLight(); },
+  silhouette(on) {   // one dark colour, unlit: the plan's phone silhouette check
+    for (const r of plant.findComponents('render')) for (const mi of r.meshInstances) {
+      if (on) { mi._orig = mi._orig || mi.material; const m = new pc.StandardMaterial(); m.diffuse = new pc.Color(0, 0, 0); m.emissive = new pc.Color(0.25, 0.2, 0.17); m.useLighting = false; m.update(); mi.material = m; }
+      else if (mi._orig) mi.material = mi._orig;
+    }
+  },
+  materialReport() {
+    const out = [];
+    for (const r of plant.findComponents('render')) for (const mi of r.meshInstances) {
+      const m = mi.material; out.push({ name: m.name, diffuseVertexColor: m.diffuseVertexColor, useSheen: m.useSheen, sheen: [m.sheen.r, m.sheen.g, m.sheen.b].map(x => +x.toFixed(3)),
+        sheenGloss: m.sheenGloss, sheenGlossInvert: m.sheenGlossInvert, gloss: +m.gloss.toFixed(3), glossInvert: m.glossInvert, emissive: [m.emissive.r, m.emissive.g, m.emissive.b].map(x => +x.toFixed(3)), emissiveIntensity: m.emissiveIntensity,
+        morphTargets: mi.morphInstance ? mi.morphInstance.morph.targets.length : 0, skinned: !!mi.skinInstance });
+    }
+    return out;
+  },
+};
+
+// by hand
+if (!q.has('headless')) {
+  await loadPlant(q.get('glb') || '/assets/cosmos/cosmos-packed.glb');
+  let vi = 0; const names = ['threequarter', 'front', 'side', 'back', 'close']; view(names[0]);
+  pose('Opening', 0);
+  for (const b of document.querySelectorAll('[data-clip]')) b.onclick = () => { clip = b.dataset.clip; t = 0; playing = true; plant.anim.baseLayer.transition(clip, 0); plant.anim.speed = 1; };
+  document.getElementById('glow').onclick = () => MB.glow(!glowOn);
+  document.getElementById('light').onclick = () => MB.light(lightName === 'afternoon' ? 'dusk' : 'afternoon');
+  document.getElementById('view').onclick = () => view(names[++vi % names.length]);
+}
+window.MB_READY = true;
+</script></body></html>

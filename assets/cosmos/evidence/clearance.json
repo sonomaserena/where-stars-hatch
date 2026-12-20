@@ -1,0 +1,18 @@
+{
+ "tool": "assets/cosmos/check_clearance.py",
+ "blender": "4.3.2",
+ "file": "/home/user/where-stars-hatch/assets/cosmos/cosmos-03-materials.blend",
+ "frames_checked": 369,
+ "step": 1,
+ "failures": [],
+ "smallest_gaps_m": {
+  "CupA felt to sepals (m)": 0.01229,
+  "CupA seam, half to half (m)": 0.00056,
+  "CupA to CupB (m)": 0.04075,
+  "CupB felt to sepals (m)": 0.00878,
+  "CupB seam, half to half (m)": 0.0004,
+  "PearlA to felt (m)": 0.00266,
+  "PearlB to felt (m)": 0.0019
+ },
+ "passed": true
+}
