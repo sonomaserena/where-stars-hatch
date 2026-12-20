@@ -36,7 +36,11 @@ test('stages come from recorded evidence only', () => {
   assert.equal(st('T02-species-turnaround').stage, 'needs-correction', 'agent review and register both say needs correction');
   assert.match(st('T02-species-turnaround').next.text, /verdict is not recorded/, 'founder verdict pending is not reported as a correction decision');
   assert.equal(st('T01-species-turnaround').stage, 'awaiting-generation', 'approved r01 plan, no r01 output registered');
-  assert.equal(R.dashboard(prod, ix, states).stages['art-approved'], 0, 'no founder art approval is recorded anywhere, so none is shown');
+  const orchard = st('T03-species-turnaround');
+  assert.equal(orchard.stage, 'art-approved');
+  assert.equal(orchard.review.founder, 'approved');
+  assert.equal(orchard.plan.status, 'retrospective', 'art acceptance must not approve a plan for generation');
+  assert.deepEqual(orchard.output, ['concept-art/environment/T03-species-turnaround-r01.png']);
   assert.equal(planReview('# x\n\n## Generation and review record\n\n**Agent review** (x): `needs correction`. Founder artistic verdict: pending.\n').founder, 'pending');
 });
 
@@ -55,7 +59,7 @@ test('the released title-screen hold preserves all six approved plans awaiting a
 test('recommendation explains itself and respects dependencies', () => {
   const rec = R.recommend(prod, ix, states);
   assert.ok(rec.pick && rec.reasons.length >= 2);
-  assert.equal(rec.nextPlanning.id, 'T03-species-turnaround', 'first unstarted required assignment without registered art, in roadmap order');
+  assert.equal(rec.nextPlanning.id, 'T04-species-turnaround', 'first unstarted required assignment without registered art, in roadmap order');
   assert.ok(st('ARC-001-furnished').blockedBy.includes('ARC-001-blueprint'));
   assert.ok(!rec.alternatives.some((s) => s.blockedBy.length));
 });
@@ -70,7 +74,7 @@ test('search finds names, aliases, display names and assignments', () => {
 test('planning assignment carries identity, coverage and the gate, and says it is not a plan', () => {
   const p = R.planningAssignment(prod, ix, st('T03-species-turnaround'), { today: '2026-12-10' });
   assert.equal(p.allowed, true);
-  assert.equal(p.file, 'T03-species-turnaround-r01');
+  assert.equal(p.file, 'T03-species-turnaround-r02', 'a new plan must never overwrite the accepted r01 evidence');
   for (const s of ['T03 Orchard Apple Tree', 'not a plan', 'coverage.json', 'Save the complete plan to main', prod.register.sha256.slice(0, 16)]) assert.ok(p.text.includes(s), s);
 });
 
