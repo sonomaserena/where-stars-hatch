@@ -1,0 +1,47 @@
+{
+  "code": "PRP-014",
+  "revision": 1,
+  "category": "prop",
+  "title": "The Neptune bowl — aquatic bowl focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "0ba370bcf4eb5cf8522acbe97509aed5f208b8a1"
+    }
+  ],
+  "identity": "The Neptune bowl of The Hearth Between Two Stars, exactly as accepted on COL-033: a round glass bowl 0.25 m across with a wide mouth and a faint sea-glass tint, on a little turned honey-wood stand with bun feet, holding clear water, one sprig of pondweed, a smooth grey stone and one small golden fish with soft rounded fins and a gentle face. It sits on the honey sill of the round four-pane window in the companion nook, where the companion watches it. In the discovery the smooth stone shows itself as a pebble of sea glass. No text or symbols.",
+  "materials": "Faintly tinted glass, clear water, pondweed, smooth stone, sea glass, honey wood. Window daylight, moonlight, mist and lamplight states.",
+  "scale": "Bowl 0.25 across x 0.2 high; stand 0.2 across; fish about 0.05 long. On the sill at +0.8 in a 0.25 m reveal. Common scale with a 1.7 m doll. Provisional.",
+  "states": "Watched nose to nose; resting at night; misty morning with dreamy light; the stone revealed as sea glass.",
+  "clearances": "Centred on the round window's 0.25 m honey sill at 38 degrees, +0.8, above the growth bed; the companion sits on the sill or the bed's rim.",
+  "variation": "In the nook by day; companion asleep beside it; winter; a Bloom watching from the bed's rim.",
+  "sourceStatus": "COL-033, ARC-001 interior and FUR-002 accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

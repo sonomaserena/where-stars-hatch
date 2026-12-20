@@ -1,0 +1,422 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-014-aquatic-bowl-r01",
+  "planSha256": "bd23c14763b6a3b8374597e6b475f5cebc21f9c3536a6ac931ffa917ec283594",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 4
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The Neptune bowl of The Hearth Between Two Stars, exactly as accepted on COL-033: a round glass bowl 0.25 m across with a wide mouth and a faint sea-glass tint, on a little turned honey-wood stand with bun feet, holding clear water, one sprig of pondweed, a smooth grey stone and one small golden fish with soft rounded fins and a gentle face. It sits on the honey sill of the round four-pane window in the companion nook, where the companion watches it. In the discovery the smooth stone shows itself as a pebble of sea glass. No text or symbols.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Sea glass",
+      "hex": "#A9C9C2",
+      "valueSource": "COL-033 proposed and accepted swatch; bowl tint and pebble; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; the fish gold; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch; pondweed; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; dusk light; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "bowl",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Accepted Neptune bowl and fish, and the sill scene with the bear companion. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "nook",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted round four-pane window at 38 degrees with its honey sill and reveal.",
+      "required": true
+    },
+    {
+      "id": "bed",
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "role": "Accepted growth bed below the window.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear companion, drawn at the size the panel names.",
+      "required": false
+    }
+  ],
+  "text": {
+    "object.header.title": "PRP-014 — The Neptune bowl",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE KEEPSAKE",
+    "object.sidebar.identity-text": "A sea-glass bowl on the nook's windowsill with one gentle golden fish: the companion's favourite thing to watch.",
+    "object.sidebar.use-text": "Needs no care. The fish comes to the companion's nose. On a misty morning, look closer: the stone is sea glass.",
+    "object.sidebar.family-text": "As accepted on COL-033. Sits on the round window's honey sill above the growth bed.",
+    "object.sidebar.sources-text": "PRP-014 aquatic bowl r01 · source 0ba370b · COL-033, ARC-001 interior, FUR-002 · approved under D-066.",
+    "variations.production-notes.text": "No feeding, cleaning or harm. Reduced motion stills the fish. Symbolic alternative when there is no Neptune contact."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The bowl straight on, as accepted: faint sea-glass round bowl on its little turned honey stand, pondweed, smooth stone, one small golden fish side-on.",
+      "purpose": "Front",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same from the front left, the fish turning toward the viewer.",
+      "purpose": "Three-quarter",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "From the side, the bowl's profile and wide mouth, the stand's bun feet.",
+      "purpose": "Side",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "From behind, through the glass: the weed and stone from the other side, the fish beyond.",
+      "purpose": "Back",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan and section with sizes: bowl, mouth, water line, stand, the fish's drifting loop, the sill depth it sits on.",
+      "purpose": "Top",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Watching",
+      "required": true,
+      "subject": "A bear Hatchling sitting on the sill, nose to the glass, the fish come over to meet it nose to nose.",
+      "purpose": "Watching",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Resting",
+      "required": true,
+      "subject": "Night, the fish resting by the pondweed, moonlight through the round window, the bowl glowing faintly.",
+      "purpose": "Resting",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Misty morning",
+      "required": true,
+      "subject": "Early mist outside the round window, the water holding a soft dreamy light, the companion watching.",
+      "purpose": "Misty morning",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Sea glass",
+      "required": true,
+      "subject": "The stone turned in the light to show itself as a sea-glass pebble, the fish beside it.",
+      "purpose": "Sea glass",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "On the sill",
+      "required": true,
+      "subject": "Section through the round window's reveal: the honey sill at +0.8 and 0.25 m deep, the bowl centred on it, the curtain rod above, the growth bed below, the companion's sitting spot and sightline.",
+      "purpose": "On the sill",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Its rhythm",
+      "required": true,
+      "subject": "Timing diagram: the fish's eight-second lap, its pause by the weed, coming to the companion's nose, the night rest, the tap-on-glass turn, the still reduced-motion pose. Then the Neptune sequence: watch → look closer → the fish goes to the stone → sea glass.",
+      "purpose": "Its rhythm",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll kneeling by the nook's bed, chin on folded arms on the sill beside the bowl, and a bear Budling next to them, both watching the fish.",
+      "purpose": "With a resident",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "The fish",
+      "required": true,
+      "subject": "Close view of the small golden fish, soft rounded fins, a gentle face.",
+      "purpose": "The fish",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Pondweed",
+      "required": true,
+      "subject": "Close view of the sprig of pondweed in the water.",
+      "purpose": "Pondweed",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "The stone",
+      "required": true,
+      "subject": "Close view of the smooth grey stone resting on the bowl's floor.",
+      "purpose": "The stone",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Light on the sill",
+      "required": true,
+      "subject": "Close view of the soft ripple of window light through the bowl on the honey sill.",
+      "purpose": "Light on the sill",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "The stand",
+      "required": true,
+      "subject": "Close view of the little turned honey stand and its bun feet under the glass.",
+      "purpose": "The stand",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "In the nook",
+      "required": true,
+      "subject": "The round window with the bowl on its sill and the growth bed below in daylight, seen from the room.",
+      "purpose": "In the nook",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "bed"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Asleep by it",
+      "required": true,
+      "subject": "A misty morning, the Hatchling asleep curled on the sill beside the bowl, the fish keeping watch.",
+      "purpose": "Asleep by it",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Winter",
+      "required": true,
+      "subject": "Snow on the round window's panes, the bowl and fish warm inside in lamplight.",
+      "purpose": "Winter",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "A Bloom's view",
+      "required": true,
+      "subject": "A larger winged companion sitting on the bed's rim with its face level with the bowl, wings folded, watching the fish.",
+      "purpose": "A Bloom's view",
+      "from": "PRP-014 bowl plan §4",
+      "references": [
+        "bowl",
+        "nook",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers on the face, zodiac signs, glyphs or symbols, other furniture beyond what the panel names, people unless asked, redesign of the accepted bowl or fish, spilled water, food or care items. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Swim and sill light are tuned for phone performance in prototype.",
+    "The Bloom's sitting height is an estimate until modelled."
+  ]
+}
