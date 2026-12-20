@@ -33,8 +33,11 @@ test('every register assignment has exactly one state, and counts add up', () =>
 });
 
 test('stages come from recorded evidence only', () => {
-  assert.equal(st('T02-species-turnaround').stage, 'needs-correction', 'agent review and register both say needs correction');
-  assert.match(st('T02-species-turnaround').next.text, /verdict is not recorded/, 'founder verdict pending is not reported as a correction decision');
+  const willow = st('T02-species-turnaround');
+  assert.equal(willow.stage, 'art-approved');
+  assert.equal(willow.review.founder, 'approved');
+  assert.deepEqual(willow.output, ["concept-art/environment/T02-species-turnaround-r01-corrected.png", "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png"], 'only the corrected pair is approved');
+  assert.ok(!willow.foundry.some((f) => f.gates?.accept === 'pass'), 'concept art does not clear Foundry acceptance');
   const cloud = st('T01-species-turnaround');
   assert.equal(cloud.stage, 'art-approved');
   assert.equal(cloud.review.founder, 'approved');

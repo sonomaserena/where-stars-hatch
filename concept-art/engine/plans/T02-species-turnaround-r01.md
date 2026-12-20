@@ -238,6 +238,9 @@ Attach the Trees & Ground Cover master before using this prompt. The words below
 - [`T02-species-turnaround-r01-corrected.png`](../../environment/T02-species-turnaround-r01-corrected.png): 1536 × 1024 PNG, 2,447,938 bytes. SHA-256: `c237491c7f254f5da9a3804451405e545a544815011bbc82add943f5276521bf`.
 - [`T02-species-turnaround-r01-branch-and-palette.png`](../../environment/T02-species-turnaround-r01-branch-and-palette.png): 1440 × 1120 PNG, 158,459 bytes. SHA-256: `bab3dbdd795614071b0f99a63f5f21532e6f2af17b54b2d9af0e02b07553ecd2`.
 
+- Approved output: `concept-art/environment/T02-species-turnaround-r01-corrected.png`
+- Approved output: `concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png`
+
 Founder artistic verdict: approved.
 
 **Agent review:** `appearance reference`. Momo and independent reviewer Selvedge inspected both exact images and determined they work as a pair. The lavender curtain and twisting trunk remain; the bare branches, folded paper lanterns, and distance views were corrected. The companion is authoritative for branch identifiers, partings, pivot, and actual palette values where raster microtype is ambiguous.

@@ -106,11 +106,26 @@ export async function buildProduction(lib) {
   }
   for (const s of reg.assignments) for (const pp of s.planPaths ?? []) if (!lib.plans.some((p) => p.markdown === pp)) issue('error', 'stale-plan', s.id, `planPaths names ${pp}, which the Studio build did not find.`, 'Correct the register pointer.');
 
-  // ---- production artwork: files named after a plan revision ----
+  // Explicit current-generation output paths supersede filename inference for that plan.
+  // This keeps a historical file with a matching stem from inheriting a replacement's verdict.
+  const explicitOutputs = new Map();
+  for (const p of lib.plans) {
+    if (!p.assignment || !links[p.assignment]) continue;
+    const md = read(p.markdown).toString('utf8');
+    const section = /^## Generation and review record\s*\n([\s\S]*?)(?=^## |$(?![\s\S]))/m.exec(md)?.[1] ?? '';
+    const paths = [...section.matchAll(/^- Approved output: `(concept-art\/[^\s`]+\.png)`\s*$/gm)].map((match) => match[1]);
+    if (paths.length) explicitOutputs.set(p.id, paths);
+    for (const path of new Set(paths)) {
+      if (!manifest.has(path)) issue('error', 'unregistered-artwork', p.id, `Approved output ${path} is not registered in the artwork manifest.`, 'Register the exact approved artwork.');
+      else if (!links[p.assignment].output.includes(path)) links[p.assignment].output.push(path);
+    }
+  }
   for (const a of lib.artwork) {
     const stem = a.path.split('/').pop().replace(/\.png$/, '');
     const plan = lib.plans.find((p) => p.id === stem);
-    if (plan?.assignment && links[plan.assignment]) links[plan.assignment].output.push(a.path);
+    if (plan?.assignment && links[plan.assignment] && !explicitOutputs.has(plan.id)) {
+      if (!links[plan.assignment].output.includes(a.path)) links[plan.assignment].output.push(a.path);
+    }
   }
   for (const s of reg.assignments) {
     const L = links[s.id];
