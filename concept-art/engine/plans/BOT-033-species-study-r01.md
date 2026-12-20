@@ -20,3 +20,10 @@ One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: ma
 - [Living Rhythm](https://github.com/sonomaserena/where-stars-hatch/blob/2ea0f8d42715e538b814cbd5e7d536fdfb699c64/design/living-rhythm.md).
 
 Use the [Studio panel guide](BOT-033-species-study-r01.guide.json). Review exact artwork full-size and reduced, including season/state completeness and attachment. No new permissions, mechanics or production measured geometry.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/BOT-033-species-study-r01.png`
+- Exact PNG: 1536 × 1024 · 2479797 bytes · SHA-256 `b13cd7c11730a565e655936961179129a5679fd42bebe08ed8f2fddecc00db67`.
+- **Agent review:** `appearance reference`. Momo and Selvedge reviewed the exact full image and reduced-width proof against its written plan and the approved collection lineup. Corrected the resident scale to a dry bank while the pink lily and pads remain floating.
+- Founder artistic verdict: approved. Serena accepted the exact reviewed sheet on December 20, 2026. Concept art only, not measured geometry, technical assets or gameplay.

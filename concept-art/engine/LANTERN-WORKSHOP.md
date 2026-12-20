@@ -121,3 +121,7 @@ Founder approved exact COL-037 and COL-038 r01 concept images and authorized ren
 ### LW-16 — final eight plant studies
 
 Founder authorized the complete remaining plant batch for rendering on December 20, 2026 after accepting both lineups. BOT-027, 029, 030, 031, 033, 034, 035 and 036 are the only focused scopes. Ivy, Moss Cushion, reeds and base pads are covered in the lineups; do not invent further focused assignments. Final exact-output artistic verdict remains separate.
+
+### LW-16 closeout — final eight focused plant studies
+
+The founder accepted the eight exact r01 concept sheets BOT-027, 029, 030, 031, 033, 034, 035 and 036 on December 20, 2026. Momo and Selvedge inspected all final PNGs; the lily and submerged plant sheets passed after localized dry-bank and below-water corrections. This closes the required botanical concept-art queue. The existing trees-and-ground-cover reference, natural materials and wildlife are unchanged. No game assets or runtime changed.

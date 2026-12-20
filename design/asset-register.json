@@ -5849,9 +5849,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-027-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-027-species-study-r01.md"
       ]
@@ -5867,9 +5870,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-029-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-029-species-study-r01.md"
       ]
@@ -5885,9 +5891,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-030-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-030-species-study-r01.md"
       ]
@@ -5903,9 +5912,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-031-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-031-species-study-r01.md"
       ]
@@ -5921,9 +5933,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-033-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-033-species-study-r01.md"
       ]
@@ -5939,9 +5954,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-034-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-034-species-study-r01.md"
       ]
@@ -5957,9 +5975,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-035-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-035-species-study-r01.md"
       ]
@@ -5975,9 +5996,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "note": "LW-16: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-036-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-036-species-study-r01.md"
       ]

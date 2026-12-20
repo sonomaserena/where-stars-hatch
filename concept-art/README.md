@@ -198,3 +198,14 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 
 - [Woodland Foliage r01](environment/COL-037-overview-r01.png) · [Plan and review](engine/plans/COL-037-overview-r01.md)
 - [Aquatic & Pond-Edge Plants r01](environment/COL-038-overview-r01.png) · [Plan and review](engine/plans/COL-038-overview-r01.md)
+
+### Focused woodland and pond plant studies
+
+- [Broad Fern r01](environment/BOT-027-species-study-r01.png) · [Plan and review](engine/plans/BOT-027-species-study-r01.md)
+- [Moonleaf Shrub r01](environment/BOT-029-species-study-r01.png) · [Plan and review](engine/plans/BOT-029-species-study-r01.md)
+- [Berry Bush r01](environment/BOT-030-species-study-r01.png) · [Plan and review](engine/plans/BOT-030-species-study-r01.md)
+- [Flowering Climbing Vine r01](environment/BOT-031-species-study-r01.png) · [Plan and review](engine/plans/BOT-031-species-study-r01.md)
+- [Flowering Water Lily r01](environment/BOT-033-species-study-r01.png) · [Plan and review](engine/plans/BOT-033-species-study-r01.md)
+- [Duckweed r01](environment/BOT-034-species-study-r01.png) · [Plan and review](engine/plans/BOT-034-species-study-r01.md)
+- [Submerged Plants r01](environment/BOT-035-species-study-r01.png) · [Plan and review](engine/plans/BOT-035-species-study-r01.md)
+- [Pond-Edge Flowers r01](environment/BOT-036-species-study-r01.png) · [Plan and review](engine/plans/BOT-036-species-study-r01.md)
