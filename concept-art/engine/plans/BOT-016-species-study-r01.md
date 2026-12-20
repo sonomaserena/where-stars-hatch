@@ -1,8 +1,9 @@
 # BOT-016 · Lavender | Focused species study r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
+- Rendering approval: “Render all three” on December 20, 2026 at 3:01 a.m. Pacific for the [exact saved r01 plan and guide](https://github.com/sonomaserena/where-stars-hatch/blob/0cb28ac6c0710446441fd2cf7ea86e602b7c3980/concept-art/engine/plans/BOT-016-species-study-r01.md). Artistic acceptance is separate.
 - Lantern Workshop LW-08 · `BOT-016-species-study` · required focused botanical study (BOT-001 / COL-BOT-04).
-- Planned art: `concept-art/environment/BOT-016-species-study-r01.png`, paired companion only if full coverage will not stay readable. No artwork generated or accepted.
+- Planned art: `concept-art/environment/BOT-016-species-study-r01.png`, paired companion only if full coverage will not stay readable. No artwork accepted.
 
 ## 1. Art and panel plan
 
