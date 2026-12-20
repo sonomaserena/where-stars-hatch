@@ -153,3 +153,12 @@ Momo and Selvedge inspected each final PNG at full and reduced scale. The arriva
 - Page 1: `concept-art/places/ARC-001-exterior-r01.png` · 1800 × 1420 · 1130412 bytes · SHA-256 `98a57c394c7d041bc549cc5f5eeeed834594baec929e3e06c53dc3f774e7fe36`.
 - Page 2: `concept-art/places/ARC-001-exterior-r01-page-2.png` · 1800 × 1420 · 1731406 bytes · SHA-256 `c0507b29829ba8b194c71bc9077cd96699235eabb7dd8cc20239955a96ca5525`.
 - Page 3: `concept-art/places/ARC-001-exterior-r01-page-3.png` · 1800 × 1420 · 1594508 bytes · SHA-256 `98a4fdd432021481970091a36a0cb38145062725dfc25ef560eb62e8fc536394`.
+
+### LW-21 closeout — Cottage interior r01
+
+Founder accepted both exact pages on December 20, 2026. The approved r02 blueprint governed the shell; the temporary game cottage and greybox were excluded.
+
+Momo and Selvedge inspected each final PNG at full and reduced scale. Corrected hearth lintel and window-type consistency in the appearance studies. Exact opening positions remain governed by the r02 drawings, not the perspective art. Approval is for concept art only, not fit, articulation, placement or game implementation.
+
+- Page 1: `concept-art/places/ARC-001-interior-r01.png` · 1900 × 1500 · 952522 bytes · SHA-256 `fbfcaeecf41180afe057a44f44ff7cbda412963493e3abc7c460335752ffc5b4`.
+- Page 2: `concept-art/places/ARC-001-interior-r01-page-2.png` · 1900 × 1500 · 1231518 bytes · SHA-256 `65de6859f5833e749f0635cb8c938526197f2fd8582687854e258895aa184b73`.

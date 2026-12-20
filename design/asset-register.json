@@ -3363,7 +3363,7 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "note": "Empty shell and cutaways after scaled blueprint; no final loose furniture.",
       "planPaths": [
