@@ -170,3 +170,6 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Buttercup r01](environment/BOT-011-species-study-r01.png) · [Plan and review](engine/plans/BOT-011-species-study-r01.md)
 - [Lavender r01](environment/BOT-016-species-study-r01.png) · [Plan and review](engine/plans/BOT-016-species-study-r01.md)
 - [Cosmos r01](environment/BOT-018-species-study-r01.png) · [Plan and review](engine/plans/BOT-018-species-study-r01.md)
+- [Forget-me-not r01](environment/BOT-012-species-study-r01.png) · [Plan and review](engine/plans/BOT-012-species-study-r01.md)
+- [Violet r01](environment/BOT-013-species-study-r01.png) · [Plan and review](engine/plans/BOT-013-species-study-r01.md)
+- [Bluebell r01](environment/BOT-014-species-study-r01.png) · [Plan and review](engine/plans/BOT-014-species-study-r01.md)
