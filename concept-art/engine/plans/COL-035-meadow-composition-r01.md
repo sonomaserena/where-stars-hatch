@@ -1,8 +1,8 @@
 # COL-035 · Meadow composition r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
 - Lantern Workshop LW-11 · `COL-035-meadow-composition` · required composition study for COL-BOT-04.
-- Planned output: `concept-art/environment/COL-035-meadow-composition-r01.png`. One landscape sheet. No artwork generated or accepted.
+- Planned output: `concept-art/environment/COL-035-meadow-composition-r01.png`. One landscape sheet. No artwork accepted.
 
 ## 1. Composition and seasonal comparison
 
@@ -33,3 +33,7 @@
 - [BOT-009-species-study-r01.png](https://github.com/sonomaserena/where-stars-hatch/blob/4ba04cb0e46660db913350b4495a5a4b500b058d/concept-art/environment/BOT-009-species-study-r01.png) · SHA-256 `6ea64d5b8d9d8f4531c1f451ab42fbb363cc6d4e3acaa300ac44c3f8b0e5c43e`. Exact yellow fringe bloom and spherical white seed-head identity.
 
 Use the [Studio panel guide](COL-035-meadow-composition-r01.guide.json), [Living Rhythm](../../../design/living-rhythm.md) and [Asset Register](../../../design/asset-register.json). At full and reduced width, verify the same route reads across all four seasons, the tall layers stand away from the path, the two seed heads differ, winter is quiet and flowerless, and the scene uses the accepted wool-felt forms. No new species, harvesting, real-world seasonal calendar, model dimensions, runtime or game implementation. Founder artistic acceptance follows rendering.
+
+## Rendering authorization
+
+- Founder approved rendering at 04:49 Pacific on December 20, 2026, for the [pinned plan](https://github.com/sonomaserena/where-stars-hatch/commit/772aab9d2e3489bf6c9769450be217de45369be3). Artistic acceptance is separate.
