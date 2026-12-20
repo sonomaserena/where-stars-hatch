@@ -1,6 +1,7 @@
 # G03 — Golden Seedgrass | Patch study r01
 
-- Status: `awaiting-approval`
+- Status: `approved` (2026-12-20)
+- Founder approval: Serena Sonoma selected “Approve both” on December 20, 2026 at 12:56 a.m. Pacific. For the grass batch, that action approves rendering from this exact [saved r01 plan](https://github.com/sonomaserena/where-stars-hatch/blob/7e8c014b0c70a1cd263cf4e7740eddbf219e7bdb/concept-art/engine/plans/G03-patch-study-r01.md) and its saved guide. The finished grass artwork is still pending a separate verdict.
 - Lantern Workshop LW-02 · `G03-patch-study` · required focused ground cover · first revision
 - Target: `concept-art/environment/G03-patch-study-r01.png`. No individual plan or art recorded in the current register and manifest. The master is a reference, not this production sheet. If newer art appears, reconcile it before rendering.
 
@@ -36,4 +37,4 @@ Make four labeled bands (or separate matching blocks for clean Studio compositio
 
 ## Handoff
 
-`concept-art/engine/plans/G03-patch-study-r01.md` is the r01 proposal with a structured brief and ground-cover panel guide. The immutable commit is supplied after read-back. Attach the inspected master at render. Await founder approval of the exact saved plan; no rendering, paid tool, model, deployment or game change is authorized by the draft. The plan was manually authored; the Studio compiler can check the companion structure, not artistic or technical acceptance.
+`concept-art/engine/plans/G03-patch-study-r01.md` is the r01 proposal with a structured brief and ground-cover panel guide. The immutable commit is supplied after read-back. Attach the inspected master at render. Render the exact approved plan only. No paid tool, model, deployment or game changes are authorized. The plan was manually authored; the Studio compiler can check the companion structure, not artistic or technical acceptance.

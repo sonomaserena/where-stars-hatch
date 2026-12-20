@@ -35,7 +35,10 @@ test('every register assignment has exactly one state, and counts add up', () =>
 test('stages come from recorded evidence only', () => {
   assert.equal(st('T02-species-turnaround').stage, 'needs-correction', 'agent review and register both say needs correction');
   assert.match(st('T02-species-turnaround').next.text, /verdict is not recorded/, 'founder verdict pending is not reported as a correction decision');
-  assert.equal(st('T01-species-turnaround').stage, 'awaiting-generation', 'approved r01 plan, no r01 output registered');
+  const cloud = st('T01-species-turnaround');
+  assert.equal(cloud.stage, 'art-approved');
+  assert.equal(cloud.review.founder, 'approved');
+  assert.deepEqual(cloud.output, ['concept-art/environment/T01-species-turnaround-r01.png'], 'only the fresh r01 is production concept art');
   const orchard = st('T03-species-turnaround');
   assert.equal(orchard.stage, 'art-approved');
   assert.equal(orchard.review.founder, 'approved');

@@ -101,3 +101,13 @@ variation: Only view, season, lighting in explicitly labeled studies, permitted 
 sourceStatus: Actual attached master visually inspected at full view and T01 crop; current founder direction makes it the identity input for this fresh sheet. Original JPEG checksum computed locally; source remains in conversation custody, repository copy not verified. CF-01, CF-06A and CF-06B are pinned supplementary references; connector image rendering failed/was not completed, so their pixels were not inspected. Written canonical season/material standards were read. Retrieve supplementary art if feasible before generation; no old individual T01 image was searched, opened or used. Approval requires this plan revision, then generation with actual master attached; no image generated yet.
 Label every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.
 ```
+
+## Generation and review record
+
+**Output.** Momo rendered the fresh r01 in ChatGPT on December 20, 2026 from the approved plan and the exact founder JPEG named in §1 (recovered by Library ID, verified SHA-256 `fa657df55c3415a0cbe54c16e3674301522bb4d9d04d55c8454d80f3d2517d00`). The prior named Library “production sheet” was checksum-identical to the registered, reference-only `T01-cloudblossom-tree.png`; it was not used as a generation input or promoted. The [new T01 r01 PNG](../../environment/T01-species-turnaround-r01.png) is 1536 × 1024, 2,857,516 bytes, SHA-256 `f26523b9da38419c496132ec42872e35dd7c234e114f17552eb316bb09b0742b`. No pixels changed after review.
+
+Founder artistic verdict: approved.
+
+Serena Sonoma selected “Approve both” in the review that offered acceptance of this specific Cloudblossom sheet and generation of the three separately saved grass plans, at 12:56 a.m. Pacific, December 20, 2026. This record covers the Cloudblossom appearance only.
+
+**Agent review:** `appearance reference`. The billowing rose-and-cream crown, bent trunk, root openings, five views, four seasons, component breakdown, dressing pairs and whole-tree Little Universe study are visible. Ignore generator-added absolute meter labels; the approved plan's relative proportions are provisional and take precedence over the raster. Exact depth, branch junctions, materials, light sockets and phone scale still belong to Asset Foundry validation. No modeling or game changes.

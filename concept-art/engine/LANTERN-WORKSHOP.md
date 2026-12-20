@@ -15,3 +15,5 @@ Serena accepted all three r01 illustrations as concept art in one decision. The 
 ## LW-02 · Ground cover
 
 The first three ground-cover plans share one patch layout: [Meadow Grass](plans/G01-patch-study-r01.md), [Tall Wild Grass](plans/G02-patch-study-r01.md) and [Golden Seedgrass](plans/G03-patch-study-r01.md). Save and obtain one exact batch plan approval before rendering. Do not replace the shared vegetation master or skip the later G04 waterline study. Cloudblossom is tracked separately: the accessible Library production sheet is byte-identical to the reference-only plate already registered; it is not promoted. T02 remains in its existing review state.
+
+December 20 approval: the three grass plans are approved for rendering, not artwork acceptance. The fresh Cloudblossom r01 is separately accepted and registered unchanged; its earlier plate remains a reference. No game or model changes.

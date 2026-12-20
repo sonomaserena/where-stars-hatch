@@ -2868,14 +2868,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/environment/T01-cloudblossom-tree.png"
+        "concept-art/environment/T01-cloudblossom-tree.png",
+        "concept-art/environment/T01-species-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/T01-species-turnaround-r01.md"
       ],
-      "note": "Existing reference/pilot only; founder clarified it is not definitive accepted production art. Fresh r01 plan approval separate."
+      "note": "Fresh r01 PNG founder-approved as concept artwork, December 20, 2026. The earlier individual plate remains reference/pilot only. Raster meter labels and geometry are not validated."
     },
     {
       "id": "T02-species-turnaround",
