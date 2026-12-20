@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-024-starpost-system-r01",
-  "planSha256": "eee88a2e8878d288f762b58496316ab913456163f92d6cbe3c802cb7cd2c57d7",
+  "planSha256": "0ea462309c812502dbddca3c7b272319f0eac5c51aea039d07ed76b50dac1145",
   "family": "system-study@1",
   "author": "Claude Code",
   "layout": {

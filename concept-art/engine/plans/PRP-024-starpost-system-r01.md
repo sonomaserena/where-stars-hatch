@@ -101,3 +101,10 @@ A warm storybook system sheet for a magical post in a round rose-shingled cottag
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. This completes the correspondence trio. No game change.
+
+## Review record
+
+Founder accepted both Starpost system pages after independent visual review. Approved as system concept art only. Only synthetic letters are pictured. The illustrations and conditions do not approve the final individual props, book interface, exact mailbox location, game behavior, privacy controls or device accessibility. No game changes.
+
+- Page 1: [PRP-024-starpost-system-r01.png](../../places/PRP-024-starpost-system-r01.png) · SHA-256 `cc763345cf43fd474f51bd00c44721576606817d4594872152076929032eca1f`.
+- Page 2: [PRP-024-starpost-system-r01-page-2.png](../../places/PRP-024-starpost-system-r01-page-2.png) · SHA-256 `933f9b68ee3c63a037545e589ad1f68617205e3fdc86344aaa907e38b221c590`.
