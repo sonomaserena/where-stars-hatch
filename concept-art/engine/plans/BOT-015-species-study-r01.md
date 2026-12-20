@@ -2,7 +2,7 @@
 
 - Status: `approved` (2026-12-20)
 - Lantern Workshop LW-10 · `BOT-015-species-study` · required focused botanical study (BOT-001 / COL-BOT-04).
-- Planned output: `concept-art/environment/BOT-015-species-study-r01.png`. No artwork accepted.
+- Planned output: `concept-art/environment/BOT-015-species-study-r01.png`. Accepted as concept artwork; see the exact output below.
 
 ## 1. Art direction and panels
 
@@ -41,3 +41,10 @@ Use the [Studio panel guide](BOT-015-species-study-r01.guide.json). Compare the 
 ## Rendering authorization
 
 - Founder approved rendering at 04:32 Pacific on December 20, 2026, for the [pinned plans](https://github.com/sonomaserena/where-stars-hatch/commit/160a06ba4334511ad2d4f125a36d6e170e9d2624). Artistic acceptance is separate.
+ 
+## Generation and review record
+
+- Approved output: `concept-art/environment/BOT-015-species-study-r01.png`
+- Exact PNG: 1536 × 1024 · 2545589 bytes · SHA-256 `ad8935e3249d216efc2e1253a2c6cec5b05c20d4e08bc68a51b73cac1ff832f2`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact PNG and reduced-width proof against the accepted lineup and plan. The upright spotted spire and leaf rosette stay distinct; all visual panels passed without edits.
+- Founder artistic verdict: approved. Serena accepted this exact sheet on December 20, 2026. Concept art only, not measured geometry, technical assets or gameplay.

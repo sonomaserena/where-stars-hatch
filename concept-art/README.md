@@ -173,3 +173,6 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Forget-me-not r01](environment/BOT-012-species-study-r01.png) · [Plan and review](engine/plans/BOT-012-species-study-r01.md)
 - [Violet r01](environment/BOT-013-species-study-r01.png) · [Plan and review](engine/plans/BOT-013-species-study-r01.md)
 - [Bluebell r01](environment/BOT-014-species-study-r01.png) · [Plan and review](engine/plans/BOT-014-species-study-r01.md)
+- [Foxglove r01](environment/BOT-015-species-study-r01.png) · [Plan and review](engine/plans/BOT-015-species-study-r01.md)
+- [Snowdrop r01](environment/BOT-019-species-study-r01.png) · [Plan and review](engine/plans/BOT-019-species-study-r01.md)
+- [Moonbell r01](environment/BOT-020-species-study-r01.png) · [Plan and review](engine/plans/BOT-020-species-study-r01.md)
