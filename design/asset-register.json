@@ -6119,12 +6119,15 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-04",
-      "note": "LW-11: single meadow composition plan saved for review; approved species studies are reused. Rendering and artwork acceptance remain separate.",
+      "note": "Founder accepted the exact r01 PNG as seasonal meadow concept art on December 20, 2026. Composition reference only; no technical layout, modeling or runtime approval.",
       "planPaths": [
         "concept-art/engine/plans/COL-035-meadow-composition-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-035-meadow-composition-r01.png"
       ]
     },
     {

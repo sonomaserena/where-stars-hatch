@@ -89,3 +89,5 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 ## LW-11 · Meadow composition
 
 [Meadow composition r01](plans/COL-035-meadow-composition-r01.md) reuses accepted flowers and ground cover in one layered scene. It holds the camera and walking route steady across four seasons and contrasts dandelion seed clocks with golden seedgrass. Plan proposed; no rendering, artistic acceptance or game changes.
+
+**LW-11 closeout · December 20, 2026.** The founder accepted the exact corrected meadow composition as concept art. The register, plan, checksum and Studio thumbnail connect to the approved PNG. The existing flower and grass approvals are unchanged. No technical layout, models or game behavior were approved.

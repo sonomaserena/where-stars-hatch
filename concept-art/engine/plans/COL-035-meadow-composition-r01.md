@@ -2,7 +2,7 @@
 
 - Status: `approved` (2026-12-20)
 - Lantern Workshop LW-11 · `COL-035-meadow-composition` · required composition study for COL-BOT-04.
-- Planned output: `concept-art/environment/COL-035-meadow-composition-r01.png`. One landscape sheet. No artwork accepted.
+- Planned output: `concept-art/environment/COL-035-meadow-composition-r01.png`. One landscape sheet. Accepted as concept artwork; see the exact output below.
 
 ## 1. Composition and seasonal comparison
 
@@ -37,3 +37,10 @@ Use the [Studio panel guide](COL-035-meadow-composition-r01.guide.json), [Living
 ## Rendering authorization
 
 - Founder approved rendering at 04:49 Pacific on December 20, 2026, for the [pinned plan](https://github.com/sonomaserena/where-stars-hatch/commit/772aab9d2e3489bf6c9769450be217de45369be3). Artistic acceptance is separate.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/COL-035-meadow-composition-r01.png`
+- Exact PNG: 1536 × 1024 · 2916902 bytes · SHA-256 `a748e2b066fd6f0d5bd8d09eb39883b1390e9fa8ed225b200215d3d94f8f3b30`.
+- **Agent review:** `appearance reference`. Momo and Selvedge checked the full sheet and reduced-width preview. One correction removed a map arrow and shortened the winter grass. The path remains open throughout. The simplified route map uses a two-stone marker in the same position as the three-stone cluster in the main studies; it is not a measured map.
+- Founder artistic verdict: approved. Serena accepted this exact sheet on December 20, 2026. Concept art only.
