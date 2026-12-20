@@ -5578,7 +5578,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+      "note": "LW-10: focused Shade & Moonlight plan saved for review; rendering and artwork acceptance are separate. COL-035 remains the identity reference.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-015-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-016-species-study",
@@ -5656,7 +5659,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+      "note": "LW-10: focused Shade & Moonlight plan saved for review; rendering and artwork acceptance are separate. COL-035 remains the identity reference.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-019-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-020-species-study",
@@ -5671,7 +5677,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Buds, blooms, foliage, dormant state, colony, scale and picking where applicable."
+      "note": "LW-10: focused Shade & Moonlight plan saved for review; rendering and artwork acceptance are separate. COL-035 remains the identity reference.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-020-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-021-species-study",

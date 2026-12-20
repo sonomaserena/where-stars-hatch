@@ -1,0 +1,247 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-020-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use two Studio pages or one legible four-band plate. Hide optional waterline and map plates. Artwork approval is separate.",
+  "consistency": "Warm parchment, ink blue, pale ochre borders and matte layered wool with embroidered details. Match relative viewpoint, soil line and light; the turns are conceptual, not measured.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "role": "Exact previous founder-accepted species identity, not unrelated flowers or new habitats.",
+      "required": true
+    },
+    {
+      "id": "study-format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band format and felt finish only. Do not copy Bluebell’s form.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "purpose": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "purpose": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "purpose": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "purpose": "Same grounded specimen at the indicated angle. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "purpose": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "One broad scalloped leaf reverse with pale embroidered branching veins and a visible stalk.",
+      "purpose": "One broad scalloped leaf reverse with pale embroidered branching veins and a visible stalk.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & BASAL CROWN",
+      "subject": "Show the two stems forking at the same soil-level crown. A small inset may show the pearl nestled inside its stitched crescent, never detached or floating.",
+      "purpose": "Show the two stems forking at the same soil-level crown. A small inset may show the pearl nestled inside its stitched crescent, never detached or floating.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "CLOSED & OPEN",
+      "subject": "CLOSED: same two stems and leaf footprint; lavender buds folded around both pearls. OPEN: same angle and scale; two crescent cups exposing ivory pearls with a tiny, localized soft light. Keep the wool matte.",
+      "purpose": "CLOSED: same two stems and leaf footprint; lavender buds folded around both pearls. OPEN: same angle and scale; two crescent cups exposing ivory pearls with a tiny, localized soft light. Keep the wool matte.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "NO GLOW",
+      "subject": "NO GLOW: identical open shape, framing and scale, with matte ivory pearls and no emissive light or halo. This is the static alternative, not a spent or dormant stage.",
+      "purpose": "NO GLOW: identical open shape, framing and scale, with matte ivory pearls and no emissive light or halo. This is the static alternative, not a spent or dormant stage.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Single dark-value outline, legible without lettering, hue or glow. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "purpose": "Single dark-value outline, legible without lettering, hue or glow. Match the fictional plant in the accepted lineup: two upward-facing lavender crescent cups at different heights, each cupping a single ivory felt pearl. Stitched rims, shallow forked stems and broad scalloped sage leaves, with a grounded crown. Preserve the asymmetry and exterior crescent; not a downturned bell, space ornament or moon floating above a stem.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "New low foliage and early closed buds.",
+      "purpose": "New low foliage and early closed buds.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Open crescent cups, shown with matte ivory pearls for shape comparison.",
+      "purpose": "Open crescent cups, shown with matte ivory pearls for shape comparison.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Muted settled closed buds or a papery spent remnant; no newly invented light state.",
+      "purpose": "Muted settled closed buds or a papery spent remnant; no newly invented light state.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Only the low crown or leaf remnant, no visible cup, pearl or light.",
+      "purpose": "Only the low crown or leaf remnant, no visible cup, pearl or light.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Small irregular groups at a shaded path edge with clearly separate crescent silhouettes and open walking space. If a dusk version shows light, limit it to the pearls; never light the scene like a lantern. No harvesting, spawn behavior, recipe or night schedule proposed here.",
+      "purpose": "Small irregular groups at a shaded path edge with clearly separate crescent silhouettes and open walking space. If a dusk version shows light, limit it to the pearls; never light the scene like a lantern. No harvesting, spawn behavior, recipe or night schedule proposed here.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Sheltered celestial garden edge, shown at dusk for atmosphere only. Show a taper and leave a distinct walking lane.",
+      "purpose": "Sheltered celestial garden edge, shown at dusk for atmosphere only. Show a taper and leave a distinct walking lane.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "CLOSED",
+      "subject": "CLOSED: same two stems and leaf footprint; lavender buds folded around both pearls.",
+      "purpose": "CLOSED: same two stems and leaf footprint; lavender buds folded around both pearls.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN",
+      "subject": "OPEN: same angle and scale; two crescent cups exposing ivory pearls with a tiny, localized soft light. Keep the wool matte.",
+      "purpose": "OPEN: same angle and scale; two crescent cups exposing ivory pearls with a tiny, localized soft light. Keep the wool matte.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NO GLOW",
+      "subject": "NO GLOW: identical open shape, framing and scale, with matte ivory pearls and no emissive light or halo. This is the static alternative, not a spent or dormant stage.",
+      "purpose": "NO GLOW: identical open shape, framing and scale, with matte ivory pearls and no emissive light or halo. This is the static alternative, not a spent or dormant stage.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

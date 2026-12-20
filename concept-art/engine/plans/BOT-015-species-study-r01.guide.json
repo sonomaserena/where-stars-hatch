@@ -1,0 +1,247 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-015-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use two Studio pages or one legible four-band plate. Hide optional waterline and map plates. Artwork approval is separate.",
+  "consistency": "Warm parchment, ink blue, pale ochre borders and matte layered wool with embroidered details. Match relative viewpoint, soil line and light; the turns are conceptual, not measured.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "role": "Exact previous founder-accepted species identity, not unrelated flowers or new habitats.",
+      "required": true
+    },
+    {
+      "id": "study-format",
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "role": "Four-band format and felt finish only. Do not copy Bluebell’s form.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "purpose": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "purpose": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "purpose": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "purpose": "Same grounded specimen at the indicated angle. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "purpose": "Neutral small resident silhouette and one plant on the same ground line. No scale dimensions.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Lift one broad tapered rosette leaf: pale reverse, raised branching veins, gently scalloped edge and readable petiole.",
+      "purpose": "Lift one broad tapered rosette leaf: pale reverse, raised branching veins, gently scalloped edge and readable petiole.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM & BASAL CROWN",
+      "subject": "Show the upright stem meeting the basal rosette at the soil line. Use a small supplemental inset to show a spotted tube attached to the spire, never in place of the grounded crown.",
+      "purpose": "Show the upright stem meeting the basal rosette at the soil line. Use a small supplemental inset to show a spotted tube attached to the spire, never in place of the grounded crown.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD & BLOOM",
+      "subject": "Compact blush buds on the vertical stem, with no spotted mouths yet. Open rose tubes step down the spire; the broadest peach speckled mouths sit lower on the stalk.",
+      "purpose": "Compact blush buds on the vertical stem, with no spotted mouths yet. Open rose tubes step down the spire; the broadest peach speckled mouths sit lower on the stalk.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "Muted, collapsed or papery closed tubes on a thinning stalk. No exposed seed pile, picking or edible cue.",
+      "purpose": "Muted, collapsed or papery closed tubes on a thinning stalk. No exposed seed pile, picking or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Single dark-value outline, legible without lettering, hue or glow. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "purpose": "Single dark-value outline, legible without lettering, hue or glow. One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "New basal rosette and upright budding tip.",
+      "purpose": "New basal rosette and upright budding tip.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Tall rose spire with open spotted mouths.",
+      "purpose": "Tall rose spire with open spotted mouths.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Quiet browning stalk and sparser green foliage; no fresh floral display.",
+      "purpose": "Quiet browning stalk and sparser green foliage; no fresh floral display.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Low flat rosette or subdued crown at the same spot, without an open spire.",
+      "purpose": "Low flat rosette or subdued crown at the same spot, without an open spire.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "A few staggered spires mark the woodland edge, with negative space between each profile and an easy open lane. Keep flowers away from the walking line; no harvesting scene.",
+      "purpose": "A few staggered spires mark the woodland edge, with negative space between each profile and an easy open lane. Keep flowers away from the walking line; no harvesting scene.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Woodland edge. Show a taper and leave a distinct walking lane.",
+      "purpose": "Woodland edge. Show a taper and leave a distinct walking lane.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup",
+        "study-format"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "Compact blush buds on the vertical stem, with no spotted mouths yet.",
+      "purpose": "Compact blush buds on the vertical stem, with no spotted mouths yet.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN",
+      "subject": "Open rose tubes step down the spire; the broadest peach speckled mouths sit lower on the stalk.",
+      "purpose": "Open rose tubes step down the spire; the broadest peach speckled mouths sit lower on the stalk.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Muted, collapsed or papery closed tubes on a thinning stalk. No exposed seed pile, picking or edible cue.",
+      "purpose": "Muted, collapsed or papery closed tubes on a thinning stalk. No exposed seed pile, picking or edible cue.",
+      "mode": "generate",
+      "from": "§1 Art direction and panels",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

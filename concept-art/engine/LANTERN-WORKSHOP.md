@@ -79,3 +79,7 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 [Forget-me-not](plans/BOT-012-species-study-r01.md), [Violet](plans/BOT-013-species-study-r01.md), [Bluebell](plans/BOT-014-species-study-r01.md) begin the focused Shade & Moonlight studies under the approved COL-035 appearance reference. Plans and Studio guides are ready for one founder rendering decision; no artwork accepted or game behavior changed.
 
 **LW-09 closeout · December 20, 2026.** The founder accepted Forget-me-not, Violet and Bluebell as concept art. The exact PNGs, manifest entries, linked plans and Studio thumbnails are registered. Nine of twelve focused flower studies are accepted; Foxglove, Snowdrop and Moonbell remain separate. No modeling or game changes.
+
+## LW-10 · Foxglove, Snowdrop and Moonbell
+
+[Foxglove](plans/BOT-015-species-study-r01.md), [Snowdrop](plans/BOT-019-species-study-r01.md) and [Moonbell](plans/BOT-020-species-study-r01.md) are the final three focused flower studies. Moonbell compares closed, open and the matched open shape without glow. Plans are proposed; rendering and art acceptance remain pending. No game changes.

@@ -1,0 +1,23 @@
+{
+  "code": "BOT-015",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Foxglove — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01-plate-b.png",
+      "commit": "6b7a12051e9cd97cef737e5ae151b3c7be970a21"
+    },
+    {
+      "path": "concept-art/environment/BOT-014-species-study-r01.png",
+      "commit": "6b7a12051e9cd97cef737e5ae151b3c7be970a21"
+    }
+  ],
+  "identity": "One tall upright tapered spire of stacked rose-pink felt tubes above a low broad oval-leaf rosette. Open mouths have pale peach interiors with fine dark rose embroidery spots. Upper buds are smaller and closed; do not bow the entire spire or arrange the bells in Bluebell’s one-sided chain. Treat Foxglove as decorative only; no picking, recipe or edible cue.",
+  "materials": "Warm parchment, ink blue, pale ochre borders and matte layered wool with embroidered details. Match relative viewpoint, soil line and light; the turns are conceptual, not measured.",
+  "scale": "Four views, neutral resident and phone-distance silhouette on shared soil without numbers.",
+  "states": "BUD: Compact blush buds on the vertical stem, with no spotted mouths yet. OPEN: Open rose tubes step down the spire; the broadest peach speckled mouths sit lower on the stalk. SPENT: Muted, collapsed or papery closed tubes on a thinning stalk. No exposed seed pile, picking or edible cue. Spring: New basal rosette and upright budding tip. Summer: Tall rose spire with open spotted mouths. Autumn: Quiet browning stalk and sparser green foliage; no fresh floral display. Dormant: Low flat rosette or subdued crown at the same spot, without an open spire.",
+  "clearances": "A few staggered spires mark the woodland edge, with negative space between each profile and an easy open lane. Keep flowers away from the walking line; no harvesting scene.",
+  "variation": "Lift one broad tapered rosette leaf: pale reverse, raised branching veins, gently scalloped edge and readable petiole. Show the upright stem meeting the basal rosette at the soil line. Use a small supplemental inset to show a spotted tube attached to the spire, never in place of the grounded crown.",
+  "sourceStatus": "Exact accepted Shade & Moonlight lineup controls identity. Awaiting render decision."
+}
