@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-018-dressing-nook-r01",
-  "planSha256": "b6db60ae873d8335ba9effd40746d864d336659dbcda4ecf85907e3b84f0c128",
+  "planSha256": "78ea3ab75714cf7ed5b761f0e3a17a2a2372f44a9365d4f456566009815253a2",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

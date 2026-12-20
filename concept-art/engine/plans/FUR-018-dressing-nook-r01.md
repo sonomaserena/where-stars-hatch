@@ -111,3 +111,10 @@ The companion's dressing corner in the round cottage, on warm parchment in soft 
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the correspondence focus sheet (FUR-012), then the correspondence displays (COL-047) and the Starpost system (PRP-024). No game change.
+
+## Review record
+
+Founder accepted both Dressing Nook pages on 2026-12-20 after independent visual review. Approved for concept art only. The cottage brief and diagrams govern placements and access, not the render perspectives; open-door views vary apparent handing and overlap with the rug. The garments are stand-ins, not acceptance of wardrobe designs. Mirror sightlines, door swing, fit, and interactions remain unverified. No game changes.
+
+- Page 1: [FUR-018-dressing-nook-r01.png](../../places/FUR-018-dressing-nook-r01.png) · SHA-256 `5f360c0909fc8e9722e0ebff04f58c747a8792c3c312ea598abac471534797f9`.
+- Page 2: [FUR-018-dressing-nook-r01-page-2.png](../../places/FUR-018-dressing-nook-r01-page-2.png) · SHA-256 `84c2645f7627a859cb4daed3d734032576013d09710558e179853827dfbfe3d1`.
