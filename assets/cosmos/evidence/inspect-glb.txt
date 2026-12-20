@@ -1,0 +1,28 @@
+assets/cosmos/cosmos.glb
+  957760 bytes, 465608 gzipped, SHA-256 89102d4c65323a2b210abedc50f9e0210f546c8c6814cbcca6e1fd604bf6de9b
+  11744 triangles
+  mesh CosmosPearls (Cosmos_Pearl) 292 verts 576 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh CosmosPlant (Cosmos_Felt) 4440 verts 8352 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh CupA (Cosmos_Felt) 720 verts 1408 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh CupB (Cosmos_Felt) 720 verts 1408 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  clip Opening 4.25s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  clip Closing 5s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  clip Sway 6s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  material Cosmos_Pearl emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  material Cosmos_Felt emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  joints 19: Root StemA1 StemA2 HeadA SepalA_0 SepalA_1 SepalA_2 SepalA_3 SepalA_4 SepalA_5 StemB1 StemB2 HeadB SepalB_0 SepalB_1 SepalB_2 SepalB_3 SepalB_4 SepalB_5
+  extensions KHR_materials_sheen,KHR_materials_specular
+assets/cosmos/cosmos-packed.glb
+  165740 bytes, 101548 gzipped, SHA-256 71c16bfb32ade2c60d55daa2fd80e277c0da5c4d6301a3a325233d8ae3ba5cd9
+  11744 triangles
+  mesh  (Cosmos_Pearl) 292 verts 576 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh  (Cosmos_Felt) 4440 verts 8352 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh  (Cosmos_Felt) 720 verts 1408 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh  (Cosmos_Felt) 720 verts 1408 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  clip Opening 4.25s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  clip Closing 5s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  clip Sway 6s {"translation":19,"rotation":19,"scale":19,"weights":2}
+  material Cosmos_Pearl emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  material Cosmos_Felt emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  joints 19: Root StemA1 StemA2 HeadA SepalA_0 SepalA_1 SepalA_2 SepalA_3 SepalA_4 SepalA_5 StemB1 StemB2 HeadB SepalB_0 SepalB_1 SepalB_2 SepalB_3 SepalB_4 SepalB_5
+  extensions EXT_meshopt_compression,KHR_materials_sheen,KHR_materials_specular,KHR_mesh_quantization

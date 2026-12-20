@@ -1,0 +1,189 @@
+{
+ "emulation": "Chromium (Playwright) with SwiftShader software WebGL; not a phone GPU",
+ "files": {
+  "raw": "assets/moonbell/moonbell.glb",
+  "packed": "assets/moonbell/moonbell-packed.glb"
+ },
+ "rawVsPacked": [
+  {
+   "clip": "Opening",
+   "time": 0,
+   "imagePixels": 230400,
+   "anyDifference": 17433,
+   "clearlyDifferent": 90,
+   "maxChannelDiff": 106
+  },
+  {
+   "clip": "Opening",
+   "time": 1.1,
+   "imagePixels": 230400,
+   "anyDifference": 17501,
+   "clearlyDifferent": 97,
+   "maxChannelDiff": 48
+  },
+  {
+   "clip": "Opening",
+   "time": 2.2,
+   "imagePixels": 230400,
+   "anyDifference": 16758,
+   "clearlyDifferent": 104,
+   "maxChannelDiff": 57
+  },
+  {
+   "clip": "Opening",
+   "time": 2.95,
+   "imagePixels": 230400,
+   "anyDifference": 15159,
+   "clearlyDifferent": 108,
+   "maxChannelDiff": 56
+  },
+  {
+   "clip": "Opening",
+   "time": 4.25,
+   "imagePixels": 230400,
+   "anyDifference": 15159,
+   "clearlyDifferent": 111,
+   "maxChannelDiff": 79
+  },
+  {
+   "clip": "Closing",
+   "time": 2.6,
+   "imagePixels": 230400,
+   "anyDifference": 16993,
+   "clearlyDifferent": 88,
+   "maxChannelDiff": 93
+  },
+  {
+   "clip": "Sway",
+   "time": 1.5,
+   "imagePixels": 230400,
+   "anyDifference": 15025,
+   "clearlyDifferent": 97,
+   "maxChannelDiff": 55
+  },
+  {
+   "clip": "Sway",
+   "time": 4.5,
+   "imagePixels": 230400,
+   "anyDifference": 15134,
+   "clearlyDifferent": 112,
+   "maxChannelDiff": 54
+  }
+ ],
+ "glow": [
+  {
+   "view": "front",
+   "plantPixels": 18438,
+   "coverageDifferentPixels": 0,
+   "colourClearlyDifferentPixels": 1011,
+   "colourChangeBox": [
+    162,
+    138,
+    281,
+    223
+   ]
+  },
+  {
+   "view": "threequarter",
+   "plantPixels": 23676,
+   "coverageDifferentPixels": 0,
+   "colourClearlyDifferentPixels": 572,
+   "colourChangeBox": [
+    170,
+    137,
+    273,
+    209
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "Moonbell_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 5,
+   "skinned": true
+  },
+  {
+   "name": "Moonbell_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 5,
+   "skinned": true
+  },
+  {
+   "name": "Moonbell_Pearl",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0.767,
+    0.679,
+    0.501
+   ],
+   "emissiveIntensity": 0.25,
+   "morphTargets": 0,
+   "skinned": true
+  },
+  {
+   "name": "Moonbell_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 0,
+   "skinned": true
+  }
+ ]
+}

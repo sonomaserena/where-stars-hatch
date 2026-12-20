@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "metrics": {
+    "bytes": 957760,
+    "meshes": 4,
+    "triangles": 11744,
+    "nodes": 24,
+    "skins": 1,
+    "animations": 3,
+    "materials": 2,
+    "images": 0
+  }
+}

@@ -1,0 +1,179 @@
+{
+ "emulation": "Chromium (Playwright) with SwiftShader software WebGL; not a phone GPU",
+ "files": {
+  "raw": "assets/cosmos/cosmos.glb",
+  "packed": "assets/cosmos/cosmos-packed.glb"
+ },
+ "rawVsPacked": [
+  {
+   "clip": "Opening",
+   "time": 0,
+   "imagePixels": 230400,
+   "anyDifference": 9037,
+   "clearlyDifferent": 130,
+   "maxChannelDiff": 54
+  },
+  {
+   "clip": "Opening",
+   "time": 1.1,
+   "imagePixels": 230400,
+   "anyDifference": 9194,
+   "clearlyDifferent": 135,
+   "maxChannelDiff": 73
+  },
+  {
+   "clip": "Opening",
+   "time": 2.2,
+   "imagePixels": 230400,
+   "anyDifference": 10559,
+   "clearlyDifferent": 147,
+   "maxChannelDiff": 58
+  },
+  {
+   "clip": "Opening",
+   "time": 2.95,
+   "imagePixels": 230400,
+   "anyDifference": 11059,
+   "clearlyDifferent": 145,
+   "maxChannelDiff": 66
+  },
+  {
+   "clip": "Opening",
+   "time": 4.25,
+   "imagePixels": 230400,
+   "anyDifference": 10957,
+   "clearlyDifferent": 141,
+   "maxChannelDiff": 59
+  },
+  {
+   "clip": "Closing",
+   "time": 2.6,
+   "imagePixels": 230400,
+   "anyDifference": 10125,
+   "clearlyDifferent": 142,
+   "maxChannelDiff": 62
+  },
+  {
+   "clip": "Sway",
+   "time": 1.5,
+   "imagePixels": 230400,
+   "anyDifference": 10876,
+   "clearlyDifferent": 148,
+   "maxChannelDiff": 59
+  },
+  {
+   "clip": "Sway",
+   "time": 4.5,
+   "imagePixels": 230400,
+   "anyDifference": 11121,
+   "clearlyDifferent": 165,
+   "maxChannelDiff": 74
+  }
+ ],
+ "glow": [
+  {
+   "view": "front",
+   "plantPixels": 15902,
+   "coverageDifferentPixels": 0,
+   "colourClearlyDifferentPixels": 0,
+   "colourChangeBox": null
+  },
+  {
+   "view": "threequarter",
+   "plantPixels": 16626,
+   "coverageDifferentPixels": 0,
+   "colourClearlyDifferentPixels": 0,
+   "colourChangeBox": null
+  }
+ ],
+ "materials": [
+  {
+   "name": "Cosmos_Pearl",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 0.25,
+   "morphTargets": 0,
+   "skinned": true
+  },
+  {
+   "name": "Cosmos_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 0,
+   "skinned": true
+  },
+  {
+   "name": "Cosmos_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 5,
+   "skinned": true
+  },
+  {
+   "name": "Cosmos_Felt",
+   "diffuseVertexColor": true,
+   "useSheen": true,
+   "sheen": [
+    0.317,
+    0.295,
+    0.274
+   ],
+   "sheenGloss": 0.649999976,
+   "sheenGlossInvert": true,
+   "gloss": 0.9,
+   "glossInvert": true,
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "morphTargets": 5,
+   "skinned": true
+  }
+ ]
+}

@@ -1,0 +1,498 @@
+{
+  "ok": true,
+  "errors": [],
+  "meshes": [
+    {
+      "object": "Trunk",
+      "vertices": 102,
+      "faces": 110,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "StemA",
+      "vertices": 210,
+      "faces": 216,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root",
+        "StemA1",
+        "StemA2"
+      ]
+    },
+    {
+      "object": "StemB",
+      "vertices": 210,
+      "faces": 216,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root",
+        "StemB1",
+        "StemB2"
+      ]
+    },
+    {
+      "object": "ReceptacleA",
+      "vertices": 114,
+      "faces": 128,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadA"
+      ]
+    },
+    {
+      "object": "PearlA",
+      "vertices": 146,
+      "faces": 160,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadA"
+      ]
+    },
+    {
+      "object": "SepalA_0",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_0"
+      ]
+    },
+    {
+      "object": "SepalA_1",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_1"
+      ]
+    },
+    {
+      "object": "SepalA_2",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_2"
+      ]
+    },
+    {
+      "object": "SepalA_3",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_3"
+      ]
+    },
+    {
+      "object": "SepalA_4",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_4"
+      ]
+    },
+    {
+      "object": "SepalA_5",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalA_5"
+      ]
+    },
+    {
+      "object": "CupA",
+      "vertices": 720,
+      "faces": 704,
+      "components": 8,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadA"
+      ]
+    },
+    {
+      "object": "ReceptacleB",
+      "vertices": 114,
+      "faces": 128,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadB"
+      ]
+    },
+    {
+      "object": "PearlB",
+      "vertices": 146,
+      "faces": 160,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadB"
+      ]
+    },
+    {
+      "object": "SepalB_0",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_0"
+      ]
+    },
+    {
+      "object": "SepalB_1",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_1"
+      ]
+    },
+    {
+      "object": "SepalB_2",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_2"
+      ]
+    },
+    {
+      "object": "SepalB_3",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_3"
+      ]
+    },
+    {
+      "object": "SepalB_4",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_4"
+      ]
+    },
+    {
+      "object": "SepalB_5",
+      "vertices": 100,
+      "faces": 98,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "SepalB_5"
+      ]
+    },
+    {
+      "object": "CupB",
+      "vertices": 720,
+      "faces": 704,
+      "components": 8,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "HeadB"
+      ]
+    },
+    {
+      "object": "Leaf0",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf1",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf2",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf3",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf4",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf5",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf6",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf7",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf8",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Leaf9",
+      "vertices": 222,
+      "faces": 244,
+      "components": 11,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Soil",
+      "vertices": 102,
+      "faces": 120,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    },
+    {
+      "object": "Pebbles",
+      "vertices": 168,
+      "faces": 200,
+      "components": 4,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "nonfinite_vertices": 0,
+      "zero_area_faces": 0,
+      "material_slots": 1,
+      "vertex_groups": [
+        "Root"
+      ]
+    }
+  ],
+  "bones": [
+    "HeadA",
+    "HeadB",
+    "Root",
+    "SepalA_0",
+    "SepalA_1",
+    "SepalA_2",
+    "SepalA_3",
+    "SepalA_4",
+    "SepalA_5",
+    "SepalB_0",
+    "SepalB_1",
+    "SepalB_2",
+    "SepalB_3",
+    "SepalB_4",
+    "SepalB_5",
+    "StemA1",
+    "StemA2",
+    "StemB1",
+    "StemB2"
+  ],
+  "blender": "4.3.2",
+  "embedded_python": "3.11.9 (main, Sep 11 2024, 06:43:20) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+  "source": "assets/cosmos/cosmos-03-materials.blend",
+  "frame": 1,
+  "limits": "Base mesh only. Component count and boundary/nonmanifold edges are diagnostics, not proof of fusion, watertightness or motion clearance."
+}

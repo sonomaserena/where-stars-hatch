@@ -1,0 +1,28 @@
+assets/moonbell/moonbell.glb
+  970864 bytes, 492797 gzipped, SHA-256 fdef470fdea235e92272aaebfbd0eec04332f84af1b2e7cc9dcdfc8e8533c036
+  12194 triangles
+  mesh CupA (Moonbell_Felt) 1180 verts 2296 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh CupB (Moonbell_Felt) 1180 verts 2296 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh MoonbellPearls (Moonbell_Pearl) 292 verts 576 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh MoonbellPlant (Moonbell_Felt) 3645 verts 7026 tris [POSITION,NORMAL,TEXCOORD_0,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  clip Opening 4.25s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  clip Closing 5s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  clip Sway 6s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  material Moonbell_Felt emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  material Moonbell_Pearl emissive 0.55,0.4183,0.2154 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  joints 13: Root StemA1 StemA2 HeadA SepalA_0 SepalA_1 SepalA_2 StemB1 StemB2 HeadB SepalB_0 SepalB_1 SepalB_2
+  extensions KHR_materials_sheen,KHR_materials_specular
+assets/moonbell/moonbell-packed.glb
+  177248 bytes, 119929 gzipped, SHA-256 2db750c282f655abd12316f9449d3ec7180ad9d23730392f37a04c1e29df2132
+  12194 triangles
+  mesh  (Moonbell_Felt) 1180 verts 2296 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh  (Moonbell_Felt) 1180 verts 2296 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 5
+  mesh  (Moonbell_Pearl) 292 verts 576 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  mesh  (Moonbell_Felt) 3645 verts 7026 tris [POSITION,NORMAL,COLOR_0,JOINTS_0,WEIGHTS_0] morphs 0
+  clip Opening 4.25s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  clip Closing 5s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  clip Sway 6s {"translation":13,"rotation":13,"scale":13,"weights":2}
+  material Moonbell_Felt emissive 0,0,0 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  material Moonbell_Pearl emissive 0.55,0.4183,0.2154 roughness 0.9 KHR_materials_sheen,KHR_materials_specular
+  joints 13: Root StemA1 StemA2 HeadA SepalA_0 SepalA_1 SepalA_2 StemB1 StemB2 HeadB SepalB_0 SepalB_1 SepalB_2
+  extensions EXT_meshopt_compression,KHR_materials_sheen,KHR_materials_specular,KHR_mesh_quantization
