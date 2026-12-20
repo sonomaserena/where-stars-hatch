@@ -5258,12 +5258,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "planPaths": [
         "concept-art/engine/plans/COL-031-overview-r01.md"
       ],
-      "collectionId": "COL-ARC-02"
+      "collectionId": "COL-ARC-02",
+      "referencePaths": [
+        "concept-art/places/COL-031-overview-r01.png",
+        "concept-art/places/COL-031-overview-r01-page-2.png"
+      ]
     },
     {
       "id": "COL-032-overview",

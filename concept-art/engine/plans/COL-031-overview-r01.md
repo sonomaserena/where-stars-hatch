@@ -107,3 +107,10 @@ The accepted rose-roofed round cottage taken apart into its pieces and laid out 
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the sleeping arrangements focus sheet (FUR-001). No game change.
+
+## Review record
+
+Founder accepted both Structural & Entry Kit pages on 2026-12-20 after independent visual review. Approved for concept art only. The approved ARC-001 r02 governs geometry and handing. The chimney cap appears rose in the accepted exterior; the written brief describes a slate-like finish. Stair headroom remains open for its focus sheet. Fit, clearance and game behavior remain untested. No game changes.
+
+- Page 1: [COL-031-overview-r01.png](../../places/COL-031-overview-r01.png) · SHA-256 `8c10ca510c759644f6fc0c9cd1b0dcfb0684c309f181ade67210f48694679982`.
+- Page 2: [COL-031-overview-r01-page-2.png](../../places/COL-031-overview-r01-page-2.png) · SHA-256 `cdc05b1bc04178e5dcf75970d6ad4f99111a5ddecc671a1e8ff189636d08f881`.
