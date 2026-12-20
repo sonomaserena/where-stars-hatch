@@ -1,0 +1,274 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-035-species-study-r01",
+  "family": "botanical-study@1",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: matte felt and stitched cloth, warm parchment, quiet ink-blue typography. Use only this identity plus neutral scale cue and established habitat cover. No extra species, game implementation or paid generation.",
+  "consistency": "Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "role": "Approved exact member identity",
+      "required": true
+    },
+    {
+      "id": "habitat",
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "role": "Existing placement/context or reused design only",
+      "required": true
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same species and state as the other angles; FRONT view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same species and state as the other angles; FRONT view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same species and state as the other angles; THREE QUARTER view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same species and state as the other angles; THREE QUARTER view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same species and state as the other angles; SIDE view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same species and state as the other angles; SIDE view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same species and state as the other angles; BACK view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same species and state as the other angles; BACK view. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "FROND UNDERSIDE",
+      "subject": "Show this exact design's frond underside clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Show this exact design's frond underside clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "SEDIMENT ROOTS",
+      "subject": "Show this exact design's sediment roots clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Show this exact design's sediment roots clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "SHOOT TO STAND",
+      "subject": "Show this exact design's shoot to stand clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Show this exact design's shoot to stand clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SUBMERGED LEAF",
+      "subject": "Show this exact design's submerged leaf clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Show this exact design's submerged leaf clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "purpose": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows SPRING only; same scale and genetics.",
+      "purpose": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows SPRING only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows SUMMER only; same scale and genetics.",
+      "purpose": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows SUMMER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows AUTUMN only; same scale and genetics.",
+      "purpose": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows AUTUMN only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows WINTER only; same scale and genetics.",
+      "purpose": "Spring low rooted shoots; summer taller branching yet fully underwater; autumn softened olive; winter sparse shorter stand still underwater. This panel shows WINTER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "COLONY: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "purpose": "COLONY: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "COLONY & PATH: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "purpose": "COLONY & PATH: ordinary repeatable module of this exact plant, Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same colony and camera in day light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same colony and camera in day light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same colony and camera in night light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Same colony and camera in night light; only ambient illumination changes. No emission. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "WATERLINE & ROOTS",
+      "subject": "Show this exact design's waterline & roots clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "purpose": "Show this exact design's waterline & roots clearly. Thin flexible golden-sage branched soft fronds entirely below a visible horizontal blue-grey waterline and rooted into sediment. No stalks pierce the surface, no flowers or floating pad shapes.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-031-species-study-r01",
+  "family": "botanical-study@1",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: matte felt and stitched cloth, warm parchment, quiet ink-blue typography. Use only this identity plus neutral scale cue and established habitat cover. No extra species, game implementation or paid generation.",
+  "consistency": "Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-037-overview-r01.png",
+      "role": "Approved exact member identity",
+      "required": true
+    },
+    {
+      "id": "habitat",
+      "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+      "role": "Existing placement/context or reused design only",
+      "required": true
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same species and state as the other angles; FRONT view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same species and state as the other angles; FRONT view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same species and state as the other angles; THREE QUARTER view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same species and state as the other angles; THREE QUARTER view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same species and state as the other angles; SIDE view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same species and state as the other angles; SIDE view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same species and state as the other angles; BACK view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same species and state as the other angles; BACK view. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "PETAL UNDERSIDE",
+      "subject": "Show this exact design's petal underside clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Show this exact design's petal underside clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "TWINING ATTACHMENT",
+      "subject": "Show this exact design's twining attachment clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Show this exact design's twining attachment clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD TO BLOOM",
+      "subject": "Show this exact design's bud to bloom clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Show this exact design's bud to bloom clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "STITCHED PETAL",
+      "subject": "Show this exact design's stitched petal clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Show this exact design's stitched petal clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows SPRING only; same scale and genetics.",
+      "purpose": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows SPRING only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows SUMMER only; same scale and genetics.",
+      "purpose": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows SUMMER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows AUTUMN only; same scale and genetics.",
+      "purpose": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows AUTUMN only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows WINTER only; same scale and genetics.",
+      "purpose": "Spring climbing shoots and buds; summer discreet dusty-rose bloom; autumn few spent flowers; winter bare twisting stem still attached to upright support. This panel shows WINTER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "COLONY: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "COLONY: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "COLONY & PATH: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "COLONY & PATH: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same colony and camera in day light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same colony and camera in day light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same colony and camera in night light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Same colony and camera in night light; only ambient illumination changes. No emission. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "BASE & SUPPORT",
+      "subject": "Show this exact design's base & support clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "purpose": "Show this exact design's base & support clearly. Light sage stem winds helically around upright rough tan twig, attached continuously, with spaced small dusty-rose five-petal felt blossoms. Not creeping ivy.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    }
+  }
+}

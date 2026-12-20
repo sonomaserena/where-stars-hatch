@@ -117,3 +117,7 @@ Prepare COL-037 Woodland Foliage and COL-038 Aquatic & Pond-Edge Plants first, t
 ### LW-15 closeout — final plant lineups
 
 Founder approved exact COL-037 and COL-038 r01 concept images and authorized rendering the eight focused studies on December 20, 2026. Their artistic acceptance remains separate. No wildlife, stones, debris, forest-floor or game scope changed.
+
+### LW-16 — final eight plant studies
+
+Founder authorized the complete remaining plant batch for rendering on December 20, 2026 after accepting both lineups. BOT-027, 029, 030, 031, 033, 034, 035 and 036 are the only focused scopes. Ivy, Moss Cushion, reeds and base pads are covered in the lineups; do not invent further focused assignments. Final exact-output artistic verdict remains separate.

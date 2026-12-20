@@ -1,0 +1,25 @@
+{
+  "code": "BOT-033",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Flowering Water Lily",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "commit": "2ea0f8d42715e538b814cbd5e7d536fdfb699c64",
+      "sha256": "202bbf80df2b5a9c126337ea95b6a16cedf3b7db6900beec0d704c72c62cf2c6"
+    },
+    {
+      "path": "concept-art/environment/G04-patch-study-r01.png",
+      "commit": "2ea0f8d42715e538b814cbd5e7d536fdfb699c64",
+      "sha256": "9162697840108995aa69014178e1889e42c3e9a442e7814846564e471b20721c"
+    }
+  ],
+  "identity": "Dusty pink felt dock-lily bloom over notched pads floating flat, one clear round bead of dew on pad, blue-grey subdued water, no text implying pickup or redesign of pads.",
+  "materials": "One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: matte felt and stitched cloth, warm parchment, quiet ink-blue typography. Use only this identity plus neutral scale cue and established habitat cover. No extra species, game implementation or paid generation.",
+  "scale": "Qualitative resident scale only; not production dimensions.",
+  "states": "Spring unopened bud and small pads; summer pink bloom and one dew bead; autumn spent or closed bud; winter no bloom and a quiet reduced presence. Keep pads floating when present.",
+  "clearances": "Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+  "variation": "PAD UNDERSIDE; FLOATING STEM; BUD TO BLOOM; DEW ON PAD; WATERLINE & ROOTS",
+  "sourceStatus": "Founder accepted lineage reference and authorized rendering on Dec 20, 2026; final artwork acceptance pending."
+}

@@ -5851,7 +5851,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-027-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-029-species-study",
@@ -5866,7 +5869,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-029-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-030-species-study",
@@ -5881,7 +5887,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-030-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-031-species-study",
@@ -5896,7 +5905,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-031-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-033-species-study",
@@ -5911,7 +5923,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-033-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-034-species-study",
@@ -5926,7 +5941,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-034-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-035-species-study",
@@ -5941,7 +5959,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-035-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-036-species-study",
@@ -5956,7 +5977,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "note": "Dedicated structural or functional coverage; share source art with collections."
+      "note": "Dedicated structural or functional coverage; share source art with collections.",
+      "planPaths": [
+        "concept-art/engine/plans/BOT-036-species-study-r01.md"
+      ]
     },
     {
       "id": "BOT-037-habitat-composition",

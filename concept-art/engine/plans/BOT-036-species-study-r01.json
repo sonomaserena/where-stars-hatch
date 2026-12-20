@@ -1,0 +1,25 @@
+{
+  "code": "BOT-036",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Pond-Edge Flowers",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "commit": "2ea0f8d42715e538b814cbd5e7d536fdfb699c64",
+      "sha256": "202bbf80df2b5a9c126337ea95b6a16cedf3b7db6900beec0d704c72c62cf2c6"
+    },
+    {
+      "path": "concept-art/environment/BOT-012-species-study-r01.png",
+      "commit": "2ea0f8d42715e538b814cbd5e7d536fdfb699c64",
+      "sha256": "1228502837b1f5434bac66374430d183f96a0f76bab9506996f63c78502ee6fb"
+    }
+  ],
+  "identity": "Reuse accepted BOT-012 silhouette: small five rounded blue-lavender petals with yellow pin-centres, lilac buds, low basal olive felt leaves. Bank roots stay in damp earth above waterline; not the floating pink lily.",
+  "materials": "One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: matte felt and stitched cloth, warm parchment, quiet ink-blue typography. Use only this identity plus neutral scale cue and established habitat cover. No extra species, game implementation or paid generation.",
+  "scale": "Qualitative resident scale only; not production dimensions.",
+  "states": "Spring buds and first blue blooms; summer modest flowering spray; autumn spent blossoms; winter low leaf rosette without flowers. Keep rooted bank, no duplicate named species.",
+  "clearances": "Show the waterline, open water and dry travel edge. Keep precisely the intended surface, submerged or bank position. No shimmering FX or blocked access.",
+  "variation": "PETAL UNDERSIDE; DAMP-BANK ROOTS; BUD TO BLOOM; FIVE-PETAL DETAIL; BANK & WATERLINE",
+  "sourceStatus": "Founder accepted lineage reference and authorized rendering on Dec 20, 2026; final artwork acceptance pending."
+}

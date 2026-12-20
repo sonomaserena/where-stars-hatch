@@ -1,0 +1,274 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-030-species-study-r01",
+  "family": "botanical-study@1",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "plan"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "One 1536 × 1024 review board for one assigned identity. Celestial Folkcraft: matte felt and stitched cloth, warm parchment, quiet ink-blue typography. Use only this identity plus neutral scale cue and established habitat cover. No extra species, game implementation or paid generation.",
+  "consistency": "Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+  "references": [
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-037-overview-r01.png",
+      "role": "Approved exact member identity",
+      "required": true
+    },
+    {
+      "id": "habitat",
+      "path": "concept-art/environment/BOT-037-habitat-composition-r01.png",
+      "role": "Existing placement/context or reused design only",
+      "required": true
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Same species and state as the other angles; FRONT view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same species and state as the other angles; FRONT view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Same species and state as the other angles; THREE QUARTER view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same species and state as the other angles; THREE QUARTER view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Same species and state as the other angles; SIDE view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same species and state as the other angles; SIDE view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Same species and state as the other angles; BACK view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same species and state as the other angles; BACK view. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "RESIDENT SCALE",
+      "subject": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Generic neutral felt resident silhouette beside a small sample at readable relative scale. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Show this exact design's leaf underside clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Show this exact design's leaf underside clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "TWIG & CROWN",
+      "subject": "Show this exact design's twig & crown clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Show this exact design's twig & crown clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "UNRIPE & RIPE",
+      "subject": "Show this exact design's unripe & ripe clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Show this exact design's unripe & ripe clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "BERRY CLUSTER",
+      "subject": "Show this exact design's berry cluster clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Show this exact design's berry cluster clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE SILHOUETTE",
+      "subject": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "PHONE SILHOUETTE: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows SPRING only; same scale and genetics.",
+      "purpose": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows SPRING only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows SUMMER only; same scale and genetics.",
+      "purpose": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows SUMMER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows AUTUMN only; same scale and genetics.",
+      "purpose": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows AUTUMN only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "WINTER",
+      "subject": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows WINTER only; same scale and genetics.",
+      "purpose": "Spring leaves and modest closed buds, no mature berries; summer ivory unripe fruit; autumn muted cranberry fruit; winter twiggy with few leaves and no large ripe display. This panel shows WINTER only; same scale and genetics.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "COLONY",
+      "subject": "COLONY: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "COLONY: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "COLONY & PATH",
+      "subject": "COLONY & PATH: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "purpose": "COLONY & PATH: ordinary repeatable module of this exact plant, Low habitat substrate and clear walkable edge, support and roots visible; no glowing leaves or animation.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "DAY",
+      "subject": "Same colony and camera in day light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same colony and camera in day light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "DUSK",
+      "subject": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same colony and camera in dusk light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "NIGHT",
+      "subject": "Same colony and camera in night light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Same colony and camera in night light; only ambient illumination changes. No emission. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    },
+    "colony.waterline.waterline": {
+      "label": "SOIL ATTACHMENT",
+      "subject": "Show this exact design's soil attachment clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "purpose": "Show this exact design's soil attachment clearly. Rounded low twiggy felt shrub with muted cranberry berries in tiny tucked clusters and a few ivory unripe berries; softly broad sage leaves, not Moonleaf.",
+      "mode": "generate",
+      "from": "§1 Identity and panel roles",
+      "references": [
+        "lineup",
+        "habitat"
+      ],
+      "required": true
+    }
+  }
+}
