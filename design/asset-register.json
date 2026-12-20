@@ -5106,6 +5106,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
+      "planPaths": [
+        "concept-art/engine/plans/FUR-001-sleeping-arrangements-r01.md"
+      ],
       "note": "Primary identity is FUR-001; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
     },
     {

@@ -1,0 +1,55 @@
+{
+  "code": "FUR-001",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Beds on the loft — sleeping arrangements focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "257e59f9e5343054410c5fa795b75efc665a03a9"
+    }
+  ],
+  "identity": "The two loft beds of The Hearth Between Two Stars, exactly as accepted on COL-014: a single honey-wood bed with rounded corner posts on a solid base, a low arched headboard with one round cut-out and a tintable painted panel, a lower footboard, thick cream mattress and pillow, the checked quilt and the small leaf-vine knit. Two identical. On the loft under the sloping roof: heads outward under the dormers, feet toward the middle, a 0.7 m walkway along the rail, the stone chimney breast rising between. FUR-013 a slim honey-wood blanket chest across the foot of each bed, rounded lid, small brass catch, a painted front panel taking the bed's tint, short turned feet; the two chests identical and meeting back to back between the beds. A crescent nightlight on each dormer sill. Tint colours are examples only; the other person's bed is never shown slept in.",
+  "materials": "Honey wood, cream wool and cotton, painted panels, checked quilt, knit, muted brass, pearl-glazed ceramic. Matte, visible grain and stitches. Neutral daylight; evening states by nightlight.",
+  "scale": "Common metre scale with the accepted COL-014 bed and a 1.7 m doll. Bed 1.9 x 0.9 m, mattress +0.45, headboard +0.75, footboard +0.55; chest 0.9 x 0.3 x 0.45 m; quilt 2.0 x 1.4; knit 0.9 x 0.7. Headroom above the deck about 2.5 m at the foot ends and 1.4 m over the pillow. Provisional.",
+  "states": "Made; turned down at night with the nightlight on; slept in at morning; chest open. The other person's bed stays made and waiting.",
+  "clearances": "Measured on plan: right bed x 0.3 to 2.2 m, left bed x -2.2 to -0.3 m, both z -1.6 to -2.5 m; chests fill the 0.6 m between the feet, about 0.25 m from the breast; right bed head 0.1 m from the stair landing; 0.7 m walkway along the rail. Head-end chests do not fit on the right. A double bed does not fit. To be checked in the greybox.",
+  "variation": "Tint examples in two colours; friends or family with their own quilts; partners with matching quilts and the knit across both chests. Colours come from the players, never baked in.",
+  "sourceStatus": "COL-014 and ARC-001 interior accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

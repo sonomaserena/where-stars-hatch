@@ -1,0 +1,428 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-001-sleeping-arrangements-r01",
+  "planSha256": "d7176abdedf607e58dadfb3ae26bf3b3c0bb5da3b9926613fead1ffceb111b5c",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 4
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The two loft beds of The Hearth Between Two Stars, exactly as accepted on COL-014: a single honey-wood bed with rounded corner posts on a solid base, a low arched headboard with one round cut-out and a tintable painted panel, a lower footboard, thick cream mattress and pillow, the checked quilt and the small leaf-vine knit. Two identical. On the loft under the sloping roof: heads outward under the dormers, feet toward the middle, a 0.7 m walkway along the rail, the stone chimney breast rising between. FUR-013 a slim honey-wood blanket chest across the foot of each bed, rounded lid, small brass catch, a painted front panel taking the bed's tint, short turned feet; the two chests identical and meeting back to back between the beds. A crescent nightlight on each dormer sill. Tint colours are examples only; the other person's bed is never shown slept in.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; COL-014 tint panel; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "bed",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted bed, quilt and knit. Show them unchanged.",
+      "required": true
+    },
+    {
+      "id": "placement",
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "role": "Accepted bed construction and loft placement: heads outward, feet toward the middle, walkway along the rail. The ghosted head-end chests are superseded by the foot-end chests in this plan.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: loft deck, knee wall, dormers, rail, chimney breast and stair landing.",
+      "required": true
+    }
+  ],
+  "text": {
+    "object.header.title": "FUR-001 — Beds on the loft · sleeping arrangements",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "object.sidebar.identity-text": "Two equal beds under the roof, heads tucked under the dormers, feet meeting over two slim personal chests.",
+    "object.sidebar.use-text": "Sit and stand at the foot under full height; lie down under the slope. Lift the chest lid; turn down the quilt.",
+    "object.sidebar.family-text": "Bed and blankets as accepted on COL-014. Chest FUR-013; nightlight from COL-033.",
+    "object.sidebar.sources-text": "FUR-001 sleeping-arrangements r01 · source 257e59f · COL-014, ARC-001 interior inspected · approved under D-066.",
+    "variations.production-notes.text": "Measured: chests at the head ends don't fit on the right; at the feet they do. No double fits. Tints are examples. The other bed is always made and waiting."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "One bed as accepted, made, seen from its foot: the low footboard, the slim chest standing across the foot with its brass catch and painted front panel, the arched headboard beyond with its round cut-out.",
+      "purpose": "Front",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bed and its chest from the front left, the checked quilt smooth, the pillow plumped.",
+      "purpose": "Three-quarter",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The bed and chest from the side, the head end lower under a line of sloping roof, the foot end and chest under full height.",
+      "purpose": "Side",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The bed from behind its headboard, showing the painted tint panel's back and the round cut-out.",
+      "purpose": "Back",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan of one bed with its chest, mattress, pillow and quilt, and the chest's lid swing.",
+      "purpose": "Top",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "placement",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Made",
+      "required": true,
+      "subject": "Both beds on the loft in daylight, made, chests closed, the knit folded on one of them, the chimney breast rising between.",
+      "purpose": "Made",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Turned down",
+      "required": true,
+      "subject": "Evening: one bed's quilt turned back and the nightlight glowing on the dormer sill above its pillow; the other bed made and waiting, its nightlight dark.",
+      "purpose": "Turned down",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Morning",
+      "required": true,
+      "subject": "The slept-in bed with the quilt thrown back and the pillow dented, dormer light falling on it; the other bed still neatly made.",
+      "purpose": "Morning",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Chest open",
+      "required": true,
+      "subject": "One chest's lid lifted at the foot of its bed, showing a folded spare blanket and a few personal things inside.",
+      "purpose": "Chest open",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "On the loft",
+      "required": true,
+      "subject": "Loft plan to scale: the two beds and chests as measured in §2, the 0.7 m walkway along the rail, the stair landing and its 0.1 m clearance, the breast and its 0.25 m gap, the dormers, and the head-end chest positions that did not fit, crossed through.",
+      "purpose": "On the loft",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "placement",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Getting into bed",
+      "required": true,
+      "subject": "Section across one bed under the roof: headroom about 2.5 m at the foot and 1.4 m over the pillow, a doll silhouette sitting on the foot end and one sitting up against the headboard, the mattress, footboard and chest heights.",
+      "purpose": "Getting into bed",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "placement",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll sitting on the foot of their bed under the full height of the roof, pulling a spare blanket from the open chest, the dormer above the pillow, the other bed made beyond the breast.",
+      "purpose": "With a resident",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, other furniture, a second person. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Headboard",
+      "required": true,
+      "subject": "Close view of the arched headboard's round cut-out and its painted tint panel.",
+      "purpose": "Headboard",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Chest lid",
+      "required": true,
+      "subject": "Close view of the chest's rounded lid edge, the small brass catch and the top of its painted front panel.",
+      "purpose": "Chest lid",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Back to back",
+      "required": true,
+      "subject": "Close view of the two chests meeting between the two footboards, the knit throw lying across both.",
+      "purpose": "Back to back",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Dormer sill",
+      "required": true,
+      "subject": "Close view of the crescent nightlight glowing on the dormer sill above a pillow.",
+      "purpose": "Dormer sill",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "Under the slope",
+      "required": true,
+      "subject": "Close view of the pillow end tucked under the low roof, the headboard clearing the rafters.",
+      "purpose": "Under the slope",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Your colour",
+      "required": true,
+      "subject": "One bed with its headboard panel, chest panel and pillow in a soft peach, as an example of one person's colour.",
+      "purpose": "Your colour",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Their colour",
+      "required": true,
+      "subject": "The other bed the same, in a soft lavender, as an example of the other person's colour.",
+      "purpose": "Their colour",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Friends or family",
+      "required": true,
+      "subject": "The two beds side by side on the loft, each in its own colour with its own quilt folded its own way, each chest closed.",
+      "purpose": "Friends or family",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Partners",
+      "required": true,
+      "subject": "The two beds with matching quilts and the knit throw lying across both chests where the beds meet foot to foot.",
+      "purpose": "Partners",
+      "from": "FUR-001 sleeping-arrangements plan §4",
+      "references": [
+        "bed",
+        "placement",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, a second person, a double bed, any redesign of the accepted bed. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Stair headroom at the top steps belongs to ARC-012-stair-clearance.",
+    "ARC-001-furnished and the greybox check this layout with the real meshes."
+  ]
+}
