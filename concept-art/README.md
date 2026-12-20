@@ -161,3 +161,9 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 ### Flower species library
 
 - [Meadow & Cottage](environment/COL-035-overview-r01.png) and [Shade & Moonlight](environment/COL-035-overview-r01-plate-b.png): the accepted pair of lineup plates. [Plan and review](engine/plans/COL-035-overview-r01.md). Individual species studies and meadow composition are separate assignments.
+
+### Focused flower studies
+
+- [Dandelion r01](environment/BOT-009-species-study-r01.png) · [Plan and review](engine/plans/BOT-009-species-study-r01.md)
+- [Daisy r01](environment/BOT-010-species-study-r01.png) · [Plan and review](engine/plans/BOT-010-species-study-r01.md)
+- [Chamomile r01](environment/BOT-017-species-study-r01.png) · [Plan and review](engine/plans/BOT-017-species-study-r01.md)

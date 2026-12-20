@@ -5450,11 +5450,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-07: focused concept plan saved; rendering not yet approved. Existing accepted COL-035 lineup remains the identity reference.",
+      "note": "Founder accepted the exact r01 PNG as focused concept art on December 20, 2026. Appearance only; no Foundry, modeling or runtime approval.",
       "planPaths": [
         "concept-art/engine/plans/BOT-009-species-study-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/BOT-009-species-study-r01.png"
       ]
     },
     {
@@ -5468,11 +5471,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-07: focused concept plan saved; rendering not yet approved. Existing accepted COL-035 lineup remains the identity reference.",
+      "note": "Founder accepted the exact r01 PNG as focused concept art on December 20, 2026. Appearance only; no Foundry, modeling or runtime approval.",
       "planPaths": [
         "concept-art/engine/plans/BOT-010-species-study-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/BOT-010-species-study-r01.png"
       ]
     },
     {
@@ -5576,11 +5582,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-07: focused concept plan saved; rendering not yet approved. Existing accepted COL-035 lineup remains the identity reference.",
+      "note": "Founder accepted the exact r01 PNG as focused concept art on December 20, 2026. Appearance only; no Foundry, modeling or runtime approval.",
       "planPaths": [
         "concept-art/engine/plans/BOT-017-species-study-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/BOT-017-species-study-r01.png"
       ]
     },
     {
