@@ -34,6 +34,10 @@ export function createRenderer(canvas) {
       if (kind !== 'lit') m.cull = CULLFACE_NONE;
       // felt: the same soft sheen as the hatchlings' coats
       if (kind === 'felt') { m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; }
+    } else if (kind === 'ghost') {
+      // the greybox overlay (D-061): lit, see-through by vertex alpha, never hiding what is behind it
+      m.gloss = 0.1; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
+      m.opacityVertexColor = true; m.opacityVertexColorChannel = 'a'; m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE;
     } else if (kind === 'water') {
       m.gloss = 0.55; m.diffuse = new Color(1, 1, 1); m.diffuseVertexColor = true; m.vertexColorGamma = false;
     } else if (kind === 'glow' || kind === 'firefly') {
@@ -78,6 +82,20 @@ export function createRenderer(canvas) {
   stageKey.enabled = stageFill.enabled = false;
   app.root.addChild(stageKey); app.root.addChild(stageFill);
   const onStage = e => { for (const r of e.findComponents('render')) if (!r.layers.includes(stageLayer.id)) r.layers = [...r.layers, stageLayer.id]; };
+
+  // The cottage greybox (D-061): the inside is its own layer too, lit by a warm key, a soft fill and the
+  // hearth. While you are indoors the camera draws only this layer; the planet waits, unseen.
+  const roomLayer = new Layer({ name: 'Room' });
+  app.scene.layers.push(roomLayer);
+  const roomKey = new Entity('roomKey'), roomFill = new Entity('roomFill'), roomFire = new Entity('roomFire');
+  roomKey.addComponent('light', { type: 'directional', color: new Color(1, 0.95, 0.88), intensity: 0.9, castShadows: true, shadowResolution: 1024,
+    shadowDistance: 14, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [roomLayer.id] });
+  roomFill.addComponent('light', { type: 'directional', color: new Color(0.86, 0.88, 1), intensity: 0.4, castShadows: false, layers: [roomLayer.id] });
+  roomFire.addComponent('light', { type: 'omni', color: new Color(1, 0.7, 0.42), intensity: 0.7, range: 4, castShadows: false, layers: [roomLayer.id] });
+  roomKey.setEulerAngles(-62, 35, 0); roomFill.setEulerAngles(-25, 215, 0);
+  roomKey.enabled = roomFill.enabled = roomFire.enabled = false;
+  app.root.addChild(roomKey); app.root.addChild(roomFill); app.root.addChild(roomFire);
+  let base = worldLayers;   // what the camera draws when Look Closer's stage is down
 
   app.start();
   let dolls = [];
@@ -181,6 +199,7 @@ export function createRenderer(canvas) {
           shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
           // a resident out of sight is switched off, which also stops its skinning and animation
           show(on) { if (holder.enabled !== on) holder.enabled = on; },
+          entity: holder,
         };
       });
       return dolls;
@@ -234,8 +253,22 @@ export function createRenderer(canvas) {
       add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
       include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
       show(on, ambient = [0.62, 0.58, 0.66]) {
-        camera.camera.layers = on ? [stageLayer.id] : worldLayers;
-        stageKey.enabled = stageFill.enabled = on; sun.enabled = !on;
+        camera.camera.layers = on ? [stageLayer.id] : base;
+        stageKey.enabled = stageFill.enabled = on; sun.enabled = !on && base === worldLayers;
+        roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;
+        if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
+      },
+    },
+    // the cottage greybox's layer: add(handle) puts a node on it alone, include(entity) on it as well as
+    // in the world (the player's doll), show(on, hearth) switches the camera between room and world
+    room: {
+      add(node) { for (const r of node.entity.findComponents('render')) r.layers = [roomLayer.id]; },
+      include(entity) { for (const r of entity.findComponents('render')) if (!r.layers.includes(roomLayer.id)) r.layers = [...r.layers, roomLayer.id]; },
+      show(on, hearth = [0, 0, 0], ambient = [0.5, 0.47, 0.46]) {
+        base = on ? [roomLayer.id] : worldLayers;
+        camera.camera.layers = base;
+        roomKey.enabled = roomFill.enabled = roomFire.enabled = on; sun.enabled = !on;
+        roomFire.setPosition(hearth[0], hearth[1], hearth[2]);
         if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
       },
     },

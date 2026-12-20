@@ -18,6 +18,7 @@ import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
 import { clockText, season, moonTonight } from '../core/sky.js';
 import { createRenderer } from '../render/playcanvas.js';
+import { createCottage, buildCottage, LABELS, project, toWorld } from '../core/cottage.js';
 import { createAudio } from '../platform/audio.js';
 import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
 import { accountBackend } from '../platform/account.js';
@@ -476,6 +477,7 @@ function step(dt) {
   const inp = { x: ix, y: iy };
   if (test) test.tick(dt, inp);
   if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
+  if (indoors) { drawRoom(cottage.update(dt, inp)); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits outside (D-061)
   const f = game.update(dt, inp);
   lastFrame = f;
   draw(f, dt);
@@ -845,11 +847,65 @@ function showEnd(e) {
   speech?.remove();
   audio.ambience('hearth', true);   // inside by the fire: the first recorded sound in the game (D-058)
   audio.ambience('clock', true);    // and Saturn's clock ticking beside it (AUD-013), until the cottage has a mantel
-  const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-stay>Stay out a little longer</button></div>`);
+  const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-in>Look around inside</button><button data-stay>Stay out a little longer</button></div>`);
   el.onclick = ev => {
+    if (ev.target.closest('[data-in]')) { el.remove(); enterCottage(); return; }
     if (ev.target.closest('[data-title]')) { audio.ambience('hearth', false); audio.ambience('clock', false); reopen(); }
     else if (ev.target.closest('[data-stay]')) { audio.ambience('hearth', false); audio.ambience('clock', false); $('fade').classList.remove('on'); el.remove(); }
   };
+}
+
+// ---------- the cottage greybox (ARC-001 blockout, D-061) ----------
+// From the evening's end card, Look around inside: plain walls at true size, the loft, the stair and a
+// see-through overlay of where everything will go. The evening waits outside until you go back out.
+const cottage = createCottage();
+let indoors = false, roomParts = null, zonesOn = true;
+function buildRoom() {
+  const g = buildCottage(), node = (d, kind = 'prop') => { const n = R.node(d, kind); R.room.add(n); return n; };
+  roomParts = {
+    shell: g.shell.map(s => node(s.mesh)), floor: node(g.floor), stair: node(g.stair), loft: node(g.loft), edge: node(g.edge),
+    fire: node(g.fire), glow: node(g.glow, 'firefly'), ground: node(g.overlay.ground, 'ghost'), upper: node(g.overlay.upper, 'ghost'), hearth: g.hearth,
+    labels: LABELS.map(l => { const el = document.createElement('span'); el.textContent = l.text; $('room-labels').append(el); return { ...l, el }; }),
+  };
+  R.room.include(parts.player.entity);
+}
+function enterCottage() {
+  if (!roomParts) buildRoom();
+  cottage.enter(); indoors = true;
+  R.room.show(true, roomParts.hearth);
+  $('game').classList.add('indoors'); $('fade').classList.remove('on');
+  $('room-labels').hidden = false; $('zones-btn').hidden = false;
+  $('home-btn').querySelector('span').textContent = 'Go outside';
+  speech?.remove(); hintCard?.remove();
+  audio.ambience('hearth', true); audio.ambience('clock', true);
+  showCaption('The cottage greybox: plain shapes at true size. The coloured shapes show where each room’s things will go. Tap the stairs to climb.');
+  drawRoom(cottage.frame());
+}
+function leaveCottage() {
+  indoors = false;
+  R.room.show(false);
+  $('game').classList.remove('indoors');
+  $('room-labels').hidden = true; $('zones-btn').hidden = true;
+  $('home-btn').querySelector('span').textContent = 'Go inside';
+  audio.ambience('hearth', false); audio.ambience('clock', false);
+}
+function roomAct(id) { if (cottage.act(id)) leaveCottage(); }
+function drawRoom(f) {
+  const P = parts, Q = roomParts;
+  P.player.set(f.player.pos, f.player.quat);
+  P.player.play(f.player.clip, f.player.rate);
+  Q.shell.forEach((n, i) => n.show(f.show[i]));
+  Q.loft.show(f.loft); Q.edge.show(f.loft); Q.upper.show(f.loft && zonesOn); Q.ground.show(zonesOn);
+  const c = window.__wsh.debugCam || f.camera;
+  R.setCamera(c.pos, c.target, c.up);
+  const aspect = R.aspect;
+  for (const l of Q.labels) {
+    const p = zonesOn && l.loft === (f.player.level === 'loft') ? project(c, R.fov, aspect, toWorld(...l.at)) : null;
+    const on = !!p && p[0] > -0.05 && p[0] < 1.05 && p[1] > 0.02 && p[1] < 0.98;
+    if (l.el.hidden !== !on) l.el.hidden = !on;
+    if (on) l.el.style.transform = `translate(${(p[0] * 100).toFixed(2)}vw, ${(p[1] * 100).toFixed(2)}vh) translate(-50%, -50%)`;
+  }
+  actionButton(f.action);
 }
 
 // ---------- the telescope's eyepiece: the real sky tonight, drawn as a round view ----------
@@ -970,12 +1026,12 @@ function bindInput() {
     const px = t.x, py = t.y; t.x = e.clientX; t.y = e.clientY;
     if (touches.size === 1) {
       if (!t.live) { if (Math.hypot(t.x - t.sx, t.y - t.sy) < DEAD) return; t.live = true; t.tap = false; return; }
-      game.turnCamera((t.x - px) * TURN, (t.y - py) * TILT);
+      (indoors ? cottage : game).turnCamera((t.x - px) * TURN, (t.y - py) * TILT);
     } else if (touches.size === 2) {
       const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
       if (!pinch) { pinch = { start: d, last: d, live: false }; return; }
       if (!pinch.live) { if (Math.abs(d / pinch.start - 1) < 0.08) return; pinch.live = true; pinch.last = d; return; }
-      game.zoom((pinch.last / d) ** 0.75); pinch.last = d;
+      (indoors ? cottage : game).zoom((pinch.last / d) ** 0.75); pinch.last = d;
     }
   });
   const end = e => {
@@ -985,19 +1041,20 @@ function bindInput() {
     if (t?.tap && e.type === 'pointerup' && performance.now() - t.t < 450) tapAt(e.clientX, e.clientY);
   };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-  canvas.addEventListener('wheel', e => { game.zoom(Math.exp(e.deltaY * 0.001)); e.preventDefault(); }, { passive: false });
+  canvas.addEventListener('wheel', e => { (indoors ? cottage : game).zoom(Math.exp(e.deltaY * 0.001)); e.preventDefault(); }, { passive: false });
   addEventListener('keydown', e => { if (e.target.tagName !== 'TEXTAREA') keys.add(e.key.toLowerCase()); });
   addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
   addEventListener('blur', () => keys.clear());
 
-  $('action').onclick = () => { const id = $('action').dataset.id; if (id) game.act(id); };
+  $('action').onclick = () => { const id = $('action').dataset.id; if (id) { if (indoors) roomAct(id); else game.act(id); } };
   for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => {
     const view = game.setView(b.dataset.view);
     for (const o of document.querySelectorAll('[data-view]')) o.classList.toggle('on', o.dataset.view === view);
   };
   $('journal-btn').onclick = openJournal;
   $('bond-btn').onclick = openBond;
-  $('home-btn').onclick = () => game.act('home');
+  $('home-btn').onclick = () => { if (indoors) leaveCottage(); else game.act('home'); };
+  $('zones-btn').onclick = () => { zonesOn = !zonesOn; $('zones-btn').classList.toggle('on', zonesOn); };
   $('bond').addEventListener('click', e => { const b = e.target.closest('[data-aspect]'); if (b && garden.charts && garden.birth) openChart(garden, { aspect: +b.dataset.aspect }); });
   pocketState();
   $('chart-btn').onclick = () => openChart(garden);
@@ -1053,11 +1110,11 @@ function bindInput() {
   addEventListener('pagehide', () => writeSave());
 }
 function pickAt(x, y) {
-  const c = $('scene').getBoundingClientRect(), pose = game.frame.camera;
+  const c = $('scene').getBoundingClientRect(), pose = indoors ? cottage.frame().camera : game.frame.camera;
   const ray = screenRay(pose, R.fov, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height);
-  return pick(ray, game.targets());
+  return pick(ray, indoors ? cottage.targets() : game.targets());
 }
-function tapAt(x, y) { const hit = pickAt(x, y); if (hit) game.tap(hit.id); }
+function tapAt(x, y) { const hit = pickAt(x, y); if (!hit) return; if (indoors) roomAct(hit.id); else game.tap(hit.id); }
 function openMenu() {
   writeSave();
   $('save-status').textContent = lastSaveNote + ' ' + summary(garden).text + '.';
@@ -1164,4 +1221,4 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { get parts() { return parts; }, audio, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };

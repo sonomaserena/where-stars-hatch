@@ -604,3 +604,22 @@ Questions for the founder:
 
 Serena, after going in for the night on her phone: “The clock is actually pretty loud could be softer and more ambient. It does feel like a clock by a fire tho I think.” The character is right. The level steps back about 7 dB, from gain 1.1 to 0.5, so the clock sits roughly 15 dB under the fire by file RMS. A sparse tick sounds louder than its average level suggests, which is why the RMS balance from the code-built studies came out too loud. The new level waits for her next listen.
 
+
+## Published, December 20, 2026: the cottage greybox (D-061)
+
+- The goodnight card has a new button, **Look around inside**. It takes you into a plain, true-size blockout of the round cottage: walls, floor, a loft over the back third, a curved stair up the right wall, the door and round windows. The fire and the clock play inside. Plans and measures: [the greybox record](../design/cottage-greybox.md).
+- Walk with the stick, drag to turn the view, pinch to come closer. Tap the stairs, or the action button at their foot or on the landing, to climb or come down; you can also walk them. The toolbar's door button reads **Go outside** while you're in.
+- Coloured see-through shapes show where each room's things will go, with labels, a second person by the fire and the largest companion in its nook. **Zones** at the top hides them.
+- The wall pieces nearest the camera hide so you can see in, and the loft lifts away while you stand under it.
+
+Checks:
+
+- `test/cottage.test.js`: 5 pass. Measures against the brief, where you can and can't stand, tap-to-travel up to the loft and back down, walking to the fire with the stick, and the meshes and labels.
+- Headless Chromium, single-page build, 390 × 844: entered from the game, climbed to the loft and back by tap-to-travel, walked to the fire with the on-screen stick, turned the view, went back outside. No page errors. Screenshots were checked for legibility; one hint card that followed the player in and two colliding labels were fixed.
+- Not checked: a real phone, landscape, or the hosted build in a browser.
+
+Questions for the founder:
+
+1. Does the room feel like the right size for the two of you and the little one?
+2. The fire sits in a low nook under the loft. Snug, or should it stand in the tall open part of the room?
+3. Is the stair easy to use, both walking and tapping?

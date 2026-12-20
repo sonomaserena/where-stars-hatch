@@ -411,3 +411,9 @@ A clock can't be crossfaded like a fire, because a blend across a tick doubles i
 
 Later the same day Serena said she couldn't hear a difference between the two versions and chose Version 2 without caring which. It stays, as the nearer to the T1 study. From now on, when two edits of a chosen recording differ only in tone, Claude picks one and Serena judges it in the game, without a second listening room. A second room is kept for differences she can plainly hear. On her phone the clock felt right but too loud (“could be softer and more ambient”), so its gain drops from 1.1 to 0.5, about 15 dB under the hearth.
 
+## D-061 · The cottage greybox, a walkable blockout inside
+
+**December 20, 2026 · Founder go-ahead, Claude implementation.** Serena: “Version 2 and yes start the greybox after.” This is step 1 of the cottage's production sequence (D-027): a true-scale blockout to test sizes before any blueprint or concept sheet. It is reached from the goodnight card's new **Look around inside** button, and the evening waits outside while you're in. The room is a separate flat space on its own render layer, like Look Closer's stage, because a 6 m floor can't lie flat on a 7 m planet. That makes the inside larger than the stand-in shell, the stylized enlargement the brief allows.
+
+Choices, all provisional ([record](cottage-greybox.md)): a 6.0 m room, the top of the 5–6 m range, because 5.5 m couldn't hold every zone's furniture without overlap. The loft sits over the back third (9.4 m², 33%), and a 41° stair climbs the right wall from beside the door to a landing at the loft. A see-through overlay marks every zone, furniture envelope, a second person and the largest companion. The main open question is the loft's place: over the back it puts the fire in a low nook rather than the double-height space. The exterior, furniture, the companion's indoor bed and the full cutaway camera wait for Serena's walk-through.
+
