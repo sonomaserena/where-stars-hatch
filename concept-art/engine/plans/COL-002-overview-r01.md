@@ -1,6 +1,7 @@
 # COL-002 — Garden Plants | Collection overview r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
+- Founder approval: “Render all three” on December 20, 2026 at 1:56 a.m. Pacific approved the exact [saved r01 plan and accompanying guide](https://github.com/sonomaserena/where-stars-hatch/blob/c18c42da9346dd031815c16ed74ccea748b80460/concept-art/engine/plans/COL-002-overview-r01.md) for rendering. Artistic acceptance is separate.
 - Lantern Workshop LW-04 · `COL-002-overview` · `COL-BOT-01` · required group overview
 - Target: `concept-art/environment/COL-002-overview-r01.png`. Companion plate if needed only for legible full approved coverage. Await founder approval before rendering. The old COL-002 pilot package contains placeholders only and is not a saved plan or artwork.
 
