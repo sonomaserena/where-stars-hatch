@@ -143,3 +143,13 @@ Founder accepted both exact r02 pages on December 20, 2026, as provisional conce
 - Page 2: `concept-art/places/ARC-001-blueprint-r02-page-2.png` · 1800 × 1440 · 843278 bytes · SHA-256 `013451ff61c96423e41819cdef9405751641c194ebc9e2bbab0c2299ef007b55`.
 
 The approved plan and its guide, editable Studio drafts, and the existing game/greybox remain unchanged.
+
+### LW-20 closeout — Cottage exterior r01
+
+Founder accepted all three exact pages on December 20, 2026. The approved r02 blueprint governed the shell; the temporary game cottage and greybox were excluded.
+
+Momo and Selvedge inspected each final PNG at full and reduced scale. The arrival view was corrected to show the right-hinged door opening inward before final review. Approval is for concept art only, not fit, articulation, placement or game implementation.
+
+- Page 1: `concept-art/places/ARC-001-exterior-r01.png` · 1800 × 1420 · 1130412 bytes · SHA-256 `98a57c394c7d041bc549cc5f5eeeed834594baec929e3e06c53dc3f774e7fe36`.
+- Page 2: `concept-art/places/ARC-001-exterior-r01-page-2.png` · 1800 × 1420 · 1731406 bytes · SHA-256 `c0507b29829ba8b194c71bc9077cd96699235eabb7dd8cc20239955a96ca5525`.
+- Page 3: `concept-art/places/ARC-001-exterior-r01-page-3.png` · 1800 × 1420 · 1594508 bytes · SHA-256 `98a4fdd432021481970091a36a0cb38145062725dfc25ef560eb62e8fc536394`.

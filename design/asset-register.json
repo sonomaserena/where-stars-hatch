@@ -3340,11 +3340,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "note": "Match approved scaled blueprint, all exterior states.",
       "planPaths": [
         "concept-art/engine/plans/ARC-001-exterior-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-001-exterior-r01.png",
+        "concept-art/places/ARC-001-exterior-r01-page-2.png",
+        "concept-art/places/ARC-001-exterior-r01-page-3.png"
       ]
     },
     {

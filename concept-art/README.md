@@ -222,3 +222,5 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 ### The Hearth Between Two Stars
 
 - ARC-001 blueprint r02: [Form, plans and sections](places/ARC-001-blueprint-r02.png) · [Construction, openings and placement](places/ARC-001-blueprint-r02-page-2.png) · [Approved brief](engine/plans/ARC-001-blueprint-r02.md). Provisional concept art, not a fit or runtime approval.
+
+- ARC-001 exterior r01: [Exterior and elevations](places/ARC-001-exterior-r01.png) · [Construction details](places/ARC-001-exterior-r01-page-2.png) · [Seasons and settings](places/ARC-001-exterior-r01-page-3.png). Approved concept art; game fit and implementation not tested.

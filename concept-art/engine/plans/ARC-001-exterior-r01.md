@@ -1,6 +1,6 @@
 # ARC-001 — The Hearth Between Two Stars | Exterior r01
 
-- Status: `awaiting-approval` (2026-12-20). Render and final artistic acceptance are separate from any game implementation or fit approval.
+- Status: `approved` (2026-12-20). Render and final artistic acceptance are separate from any game implementation or fit approval.
 - Assignment: `ARC-001-exterior`, required focused architecture sheet; subject ARC-001. Studio family `architecture-documentation@1`.
 - Intended output: one three-page studio concept (shell, construction, seasonal and decorative states); reviewed PNG pages after visual QA.
 - Previous revision: none for exterior. [Approved blueprint r02](ARC-001-blueprint-r02.md) is the upstream layout, not a previous exterior sheet.
@@ -74,3 +74,7 @@ Use r02 and approved visual references for a handcrafted miniature exterior. Com
 ## Handoff
 
 The brief, Studio panel guide and register link are prepared together. The next authorized step is rendering the cottage exterior for review. No game model or live placement change.
+
+## Acceptance record
+
+The founder authorized rendering from the brief at `674f2381d8eaa87aa6b2e603253ee3ad882edfc3` and accepted all three reviewed pages on December 20, 2026. See [LW-20](../LANTERN-WORKSHOP.md#lw-20-closeout--cottage-exterior-r01) for the exact files and checksums. The next concept is the empty interior; no game implementation was approved.
