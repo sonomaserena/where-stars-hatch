@@ -5244,6 +5244,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
+      "planPaths": [
+        "concept-art/engine/plans/COL-031-overview-r01.md"
+      ],
       "collectionId": "COL-ARC-02"
     },
     {

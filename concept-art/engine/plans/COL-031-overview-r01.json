@@ -1,0 +1,55 @@
+{
+  "code": "COL-031",
+  "revision": 1,
+  "category": "architecture",
+  "title": "Structural and entry kit — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r02.md",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-exterior-r01.md",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "a2519b81664e5df6d243e6001690bae8df2519fb"
+    }
+  ],
+  "identity": "The structural and entry kit of The Hearth Between Two Stars, exactly as in the accepted blueprint r02, exterior and interior, laid out piece by piece at one scale in the same handworked style: cream felt-like walls, rose felt-like shingles with cut scalloped edges, mauve fieldstone, honey wood, lavender door, muted brass. Nothing redesigned. ARC-004 the arched lavender plank door, 1.0 m clear, crown 2.2 m, in a fieldstone surround with two hand-cut gold stars, one slightly larger; iron latch and brass ring inside. ARC-005 six windows in 0.25 m reveals with honey sills and oak frames: round four-pane, small arched, round stained glass, kitchen, high washroom, rear dormer. ARC-011 a pair of arched honey plank shutters on iron strap hinges. ARC-013 fieldstone plinth, two low stone steps, porch landing, a small rose-shingled hood on curved brackets and a lantern bracket. ARC-012 the curved stair with closed honey treads, 13 risers, handrail and turned balusters, cupboard under its low end. ARC-014 the loft deck on joists, edge beam on curved wall brackets with no posts, 1.0 m rail, ring beam, radial rafters and boarding, curved washroom partition. ARC-002 a bell-flared roof segment with finial. ARC-003 the rose shingle with starter and cap variants. ARC-006 the fieldstone chimney stack with brass flashing and a slate-like cap.",
+  "materials": "Cream felt-like plaster, rose felt-like shingles, mauve fieldstone, slate-like cap, honey wood, oak frames, lavender painted planks, iron, muted brass and gold leaf. Matte, cut edges and visible lap courses. Neutral daylight.",
+  "scale": "Common metre scale with a 1.7 m doll. Door 1.0 x 2.2 m; plinth 0.4 m; steps 0.2 m; porch landing 1.4 x 1.8 m; stair 0.8 m wide, 13 risers of about 0.19 m, handrail 0.9 m; loft deck +2.5 m, rail 1.0 m; ring beam +5.0 m; apex +7.25 m; eave overhang 0.45 m; shingle about 0.3 x 0.2 m exposed. Provisional where r02 says so.",
+  "states": "Door open and closed; one shutter open, one closed.",
+  "clearances": "Assembles into the accepted r02 cottage only: door 0 degrees, windows at r02 angles and heights, stair 55 to 111 degrees with landing to 124, loft edge 0.93 m behind centre, chimney breast 172. The stair's top steps sit under the roof slope (about 1.4 m clearance on the walking line), marked for ARC-012-stair-clearance.",
+  "variation": "None: every piece as accepted. Refinement of shingle size, stone pattern and beam spacing stays within r02's allowance.",
+  "sourceStatus": "ARC-001 blueprint r02, exterior and interior accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

@@ -1,0 +1,453 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-031-overview-r01",
+  "planSha256": "960e6f061e9374ca4d77bb46b5b54bdd3eb98dd2bf6770d0f6dae1a64d030dc3",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 9,
+      "details": 4,
+      "materials": 6,
+      "members": 7
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The structural and entry kit of The Hearth Between Two Stars, exactly as in the accepted blueprint r02, exterior and interior, laid out piece by piece at one scale in the same handworked style: cream felt-like walls, rose felt-like shingles with cut scalloped edges, mauve fieldstone, honey wood, lavender door, muted brass. Nothing redesigned. ARC-004 the arched lavender plank door, 1.0 m clear, crown 2.2 m, in a fieldstone surround with two hand-cut gold stars, one slightly larger; iron latch and brass ring inside. ARC-005 six windows in 0.25 m reveals with honey sills and oak frames: round four-pane, small arched, round stained glass, kitchen, high washroom, rear dormer. ARC-011 a pair of arched honey plank shutters on iron strap hinges. ARC-013 fieldstone plinth, two low stone steps, porch landing, a small rose-shingled hood on curved brackets and a lantern bracket. ARC-012 the curved stair with closed honey treads, 13 risers, handrail and turned balusters, cupboard under its low end. ARC-014 the loft deck on joists, edge beam on curved wall brackets with no posts, 1.0 m rail, ring beam, radial rafters and boarding, curved washroom partition. ARC-002 a bell-flared roof segment with finial. ARC-003 the rose shingle with starter and cap variants. ARC-006 the fieldstone chimney stack with brass flashing and a slate-like cap.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream wall",
+      "hex": "#F9D9B3",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Rose shingle",
+      "hex": "#C96872",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Door lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 exterior accepted value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "exterior",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Accepted exterior shell: silhouette, bell-flared roof, door, windows, porch and chimney. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "construction",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Accepted exterior construction: door and emblem, windows, shutters and dormers, bell eave, chimney flashing, entry fittings. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: stair, loft deck, edge beam brackets, rail, rafters, partition and the door from inside. Match exactly.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-031 — Structural and entry kit",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE ARCHITECTURE",
+    "lineup.sidebar.collection-text": "Door, windows, shutters, porch and steps, stair and rail, loft frame, roof segment, shingle and chimney.",
+    "lineup.sidebar.shared-text": "Every piece exactly as on the accepted blueprint r02, exterior and interior. Nothing redesigned.",
+    "lineup.sidebar.differences-text": "Stone, plaster and shingle outside; honey wood, oak and iron inside; the lavender door between.",
+    "lineup.sidebar.sources-text": "COL-031 r01 · source a2519b8 · ARC-001 blueprint r02, exterior and interior inspected · approved under D-066.",
+    "lineup.lineup.note": "One scale · each piece as accepted",
+    "members.production-notes.text": "Stair headroom under the roof slope is marked for ARC-012-stair-clearance. Supersedes the older COL-013 draft for the cottage."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Door",
+      "required": true,
+      "subject": "ARC-004 as accepted: the arched lavender plank door in its fieldstone surround, two hand-cut gold stars at the upper centre, one slightly larger, small brass handle, closed, seen straight on.",
+      "purpose": "Door",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Windows",
+      "required": true,
+      "subject": "ARC-005 as accepted: the six openings side by side at one scale in cream wall sections with their reveals and honey sills: round four-pane, small arched, round stained glass, kitchen, high washroom and a rear dormer.",
+      "purpose": "Windows",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Shutters",
+      "required": true,
+      "subject": "ARC-011: the pair of arched honey plank shutters on iron strap hinges, one open, one closed over the arched window.",
+      "purpose": "Shutters",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Porch and steps",
+      "required": true,
+      "subject": "ARC-013: the fieldstone plinth, two low stone steps and the porch landing, the small rose-shingled hood on curved brackets and an empty lantern bracket. No door, no fittings beyond the bracket.",
+      "purpose": "Porch and steps",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Stair and rail",
+      "required": true,
+      "subject": "ARC-012 as accepted, lifted out of the room: the curved stair with closed honey treads, handrail and turned balusters, the cupboard doors under its low end.",
+      "purpose": "Stair and rail",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Loft frame",
+      "required": true,
+      "subject": "ARC-014: one bay of the loft deck on its joists, the edge beam on its curved wall bracket, a length of rail with turned balusters, and above it a ring-beam segment with rafters.",
+      "purpose": "Loft frame",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Roof segment",
+      "required": true,
+      "subject": "ARC-002: one segment of the bell-flared roof, rafter and boarding showing at its cut edge, rose shingle courses curving out at the eave, the finial at its tip.",
+      "purpose": "Roof segment",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Shingles",
+      "required": true,
+      "subject": "ARC-003: one rose felt-like shingle with its softly scalloped cut edge, flanked by a flared starter shingle and a small cap shingle.",
+      "purpose": "Shingles",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "Chimney",
+      "required": true,
+      "subject": "ARC-006 as accepted: the fieldstone stack with its muted brass flashing and slate-like cap, shown standing on a few courses of rose shingle.",
+      "purpose": "Chimney",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The nine pieces in value only on one ground line in metres, with a 1.7 m doll.",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted cottage from the outdoor Wander camera, small as on a phone, assembled from these pieces: door, windows, porch, roof, chimney. The question is whether each piece still reads at that size.",
+      "purpose": "From the game camera",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, people, seasonal overlays, garden props beyond the accepted exterior. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1",
+        "lineup.lineup.member-4"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll on the porch landing beside the open door, one hand on the brass ring, the hood above them, the door's crown about 1.3 times the doll's height.",
+      "purpose": "With a resident",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, a second person, furniture, seasonal overlays. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1",
+        "lineup.lineup.member-4"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Latch and hinge",
+      "required": true,
+      "subject": "Close view of the door's inner face: iron latch, brass ring and an iron strap hinge on lavender planks.",
+      "purpose": "Latch and hinge",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Newel and baluster",
+      "required": true,
+      "subject": "Close view of the stair's foot: the newel post, a turned baluster and the handrail's rounded end over a honey tread.",
+      "purpose": "Newel and baluster",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-5"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Bell eave",
+      "required": true,
+      "subject": "Close view of the shingle courses curving out at the eave, the starter course and the cut edges.",
+      "purpose": "Bell eave",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-7"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Window reveal",
+      "required": true,
+      "subject": "Close view of the round four-pane window's oak frame in its deep plaster reveal, the honey sill below.",
+      "purpose": "Window reveal",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, furniture, decor, seasonal overlays, extra people, any redesign of the accepted pieces. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Door and surround",
+      "required": true,
+      "subject": "Outside and inside elevations of ARC-004 with the stone arch, 1.0 m clear and 2.2 m crown, the stars' position, and its plan swing inward 90° to rest along 8°–24°.",
+      "purpose": "Door and surround",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "Window schedule",
+      "required": true,
+      "subject": "The six openings as small elevations with sill and head heights from r02, the 0.25 m reveal and the curtain rod position.",
+      "purpose": "Window schedule",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Porch and steps",
+      "required": true,
+      "subject": "Plan and section of ARC-013: plinth 0.4, two 0.2 risers, landing 1.4 × 1.8, the hood and lantern bracket, the Starpost mailbox post's position at the entry.",
+      "purpose": "Porch and steps",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Stair and rail",
+      "required": true,
+      "subject": "Plan and unrolled section of ARC-012, 55°–124°: 13 risers, 0.8 m width, handrail 0.9, the cupboard under its low end, the landing at the loft's corner, and the roof's slope drawn over the top steps with the headroom line marked for the clearance sheet.",
+      "purpose": "Stair and rail",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Loft structure",
+      "required": true,
+      "subject": "Plan and section of ARC-014: deck +2.5 on joists, the edge beam and its brackets at about 105° and 255°, the stairwell opening, the breast's collar, the 1.0 m rail, the 0.9 m knee wall, and the washroom partition's frame.",
+      "purpose": "Loft structure",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Roof and shingles",
+      "required": true,
+      "subject": "Section of one ARC-002 segment from eave to apex with rafter, boarding, the bell flare, the 0.45 m overhang, the ring beam at +5.0 and the finial at +7.25; ARC-003's size, lap and the starter and cap courses.",
+      "purpose": "Roof and shingles",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    },
+    "members.members.close-7": {
+      "mode": "supplied",
+      "label": "Chimney",
+      "required": true,
+      "subject": "Section of ARC-006 through the roof with the flashing and cap, and its position on the roof plan between the two dormers.",
+      "purpose": "Chimney",
+      "from": "COL-031 plan §4",
+      "references": [
+        "exterior",
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "The stair's top steps sit under the roof slope (about 1.4 m clearance on the walking line); ARC-012-stair-clearance fixes it.",
+    "Retire the older COL-013 building kit draft for the cottage once this sheet is accepted."
+  ]
+}
