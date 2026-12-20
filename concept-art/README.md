@@ -189,3 +189,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Shelf Fungus r01](environment/BOT-024-species-study-r01.png) · [Plan and review](engine/plans/BOT-024-species-study-r01.md)
 - [Tiny Clustered Mushroom r01](environment/BOT-025-species-study-r01.png) · [Plan and review](engine/plans/BOT-025-species-study-r01.md)
 - [Mooncap r01](environment/BOT-026-species-study-r01.png) · [Plan and review](engine/plans/BOT-026-species-study-r01.md)
+
+### Mushroom Hollow
+
+- [Fairy-ring composition r01](environment/BOT-037-habitat-composition-r01.png) · [Plan and review](engine/plans/BOT-037-habitat-composition-r01.md). One clearing, a consistently open path, and ordinary versus quiet encounter states.

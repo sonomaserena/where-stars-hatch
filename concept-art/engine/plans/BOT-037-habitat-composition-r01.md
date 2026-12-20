@@ -34,3 +34,11 @@ Only the accepted Mooncap may emit; use a soft local crescent-like rim, never a 
 - [BOT-026](https://github.com/sonomaserena/where-stars-hatch/blob/5f2f2802e41cebf4d093abfea4caf07429f3ce9b/concept-art/environment/BOT-026-species-study-r01.png) · Small subdued patch; only this species can glow and only when shown on. SHA-256 `b33a5d43f905249ab28bc2b91a671f34978de2810c46241d5848aa7a76b7395e`.
 
 Use the [Studio panel guide](BOT-037-habitat-composition-r01.guide.json). At full size and phone width, check that the two night panels use the same camera/exposure, the route is open, all silhouettes are small and off the route, and only the approved Mooncap may emit. A visit with no special encounter should still feel worth drawing. Momo and Selvedge inspect the exact render before separate founder acceptance.
+
+## Generation and review record
+
+- Rendering authorized December 20, 2026 at 05:31 Pacific against the [saved plan](https://github.com/sonomaserena/where-stars-hatch/blob/a9453f05b220ccc5a5f036bfaae667b708eb2c21/concept-art/engine/plans/BOT-037-habitat-composition-r01.md).
+- Approved output: `concept-art/environment/BOT-037-habitat-composition-r01.png`
+- Exact PNG: 1536 × 1024 · 3105677 bytes · SHA-256 `4781207257d1f6504fb612fc08b203be7c6e5a6343bece61dda1c4ffa7b662db`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the full image and reduced preview. The same outer route stays open; the single localized Mooncap glow appears only in the quiet encounter, with figures off the route. The panel comparison is illustrative, not exact mesh placement.
+- Founder artistic verdict: approved. Serena accepted the exact reviewed sheet on December 20, 2026. Concept only; no game, encounter or technical approval.

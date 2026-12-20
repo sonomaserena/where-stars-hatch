@@ -105,3 +105,7 @@ Founder authorized rendering of both batches after accepting the lineup. First: 
 ### LW-13 closeout — focused mushroom studies
 
 The founder accepted all six exact reviewed r01 sheets (BOT-021–026) as concept art on December 20, 2026. Momo and Selvedge both inspected the final PNGs. Cream Button and Shelf Fungus passed after localized corrections. The manifest records exact files and hashes. The earlier Cream Button editable pilot remains unchanged. This acceptance does not change the fairy-ring composition, game assets or runtime.
+
+### LW-14 closeout — Mushroom Hollow
+
+Founder accepted the exact BOT-037 composition after Momo and Selvedge checked the full render and a phone-width proof. The sheet reuses the accepted fungi and distinguishes ordinary visits from the quiet encounter without closing the route. No new species or runtime changes.

@@ -5961,9 +5961,12 @@
       "approach": "system",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "Day/night, ordinary and special encounter states, ring layout, access, modular spacing, Fern/moth/companion scale.",
+      "note": "LW-14: Founder approved the exact r01 habitat concept. Appearance reference only; no game, encounter or technical approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-037-habitat-composition-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-037-habitat-composition-r01.md"
       ]
