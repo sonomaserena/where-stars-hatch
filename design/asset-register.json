@@ -3800,7 +3800,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-10-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-01-identity-turnaround",

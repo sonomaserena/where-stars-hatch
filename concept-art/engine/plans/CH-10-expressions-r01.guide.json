@@ -1,0 +1,232 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-10-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Keep the approved CH-10 face and figure in every cell: round head, yarn buns and short curls, tiny stitched mouth, fixed dark oval eyes with small highlights, neutral blush, lavender knit, mauve trousers and thumbed felt mittens. Head size, framing, light, face anatomy and chosen Warm tan base remain fixed through the semantic grid. Follow MAT-015 dense matte fine felt. Only brow, lid, gaze and mouth line change. No redesign, no hair swap, no photoreal skin, extra foley, motion effects, actual animation/rigging, new face geometry or technical tests.",
+  "references": [
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Fixed player identity: proportions, eyes, smile, brows, yarn buns, knit and eight approved tone identities.",
+      "required": true
+    },
+    {
+      "id": "skin-front",
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "role": "Shared fine matte skin across all eight tones; deep skin stays warm. Illustrative material diagrams are not input textures.",
+      "required": true
+    },
+    {
+      "id": "skin-joins",
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01-page-2.png",
+      "role": "Approved scale cues and hand, collar, hairline and stitched face details.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-10 — Playable character expressions",
+    "expressions.sidebar.character-text": "Existing CH-10 doll, MAT-015 fine felt.",
+    "expressions.sidebar.reading-text": "Meaning in brows, lids, gaze and mouth.",
+    "expressions.sidebar.controls-text": "Fixed camera, scale, Warm tan and quiet light.",
+    "expressions.sidebar.sources-text": "Concept only. No in-game rig or animation."
+  },
+  "panels": {
+    "expressions.neutral.neutral": {
+      "label": "NEUTRAL",
+      "subject": "Relaxed symmetrical brows, oval stitched eyes fully open, the existing tiny closed smile; this is the fixed return baseline.",
+      "purpose": "Relaxed symmetrical brows, oval stitched eyes fully open, the existing tiny closed smile; this is the fixed return baseline.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 1,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-1": {
+      "label": "CURIOUS",
+      "subject": "Lift just one brow slightly, shift gaze a little to one side within the same eye geometry, soften smile into an attentive short curve. No head tilt in the main grid.",
+      "purpose": "Lift just one brow slightly, shift gaze a little to one side within the same eye geometry, soften smile into an attentive short curve. No head tilt in the main grid.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 2,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-2": {
+      "label": "DELIGHTED",
+      "subject": "Both brows lift gently, soft crescented lower eyelids and a slightly widened upturned embroidered smile. No teeth, open mouth cavity or huge eyes.",
+      "purpose": "Both brows lift gently, soft crescented lower eyelids and a slightly widened upturned embroidered smile. No teeth, open mouth cavity or huge eyes.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 3,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-3": {
+      "label": "WORRIED",
+      "subject": "Inner brows rise together, outer brows settle, steady oval gaze and a small hesitant downturn. Not panic or crying.",
+      "purpose": "Inner brows rise together, outer brows settle, steady oval gaze and a small hesitant downturn. Not panic or crying.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 4,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-4": {
+      "label": "SLEEPY",
+      "subject": "Both upper lids droop gently at the same height, brows rest, centered short relaxed mouth. Eyes still readable; not asleep.",
+      "purpose": "Both upper lids droop gently at the same height, brows rest, centered short relaxed mouth. Eyes still readable; not asleep.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 5,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-5": {
+      "label": "SURPRISED",
+      "subject": "Both brows high, lids a little wider within existing eye boundaries, short rounded stitched mouth, no cheeks stretched or face deformation. Warm surprise, not fear.",
+      "purpose": "Both brows high, lids a little wider within existing eye boundaries, short rounded stitched mouth, no cheeks stretched or face deformation. Warm surprise, not fear.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 6,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.expressions.expression-6": {
+      "label": "CONTENT",
+      "subject": "Quiet half-soft lids and a small balanced curved smile with relaxed eyebrows, distinct from the eager lift in delight and heaviness in sleepy.",
+      "purpose": "Quiet half-soft lids and a small balanced curved smile with relaxed eyebrows, distinct from the eager lift in delight and heaviness in sleepy.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 7,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.body.body-1": {
+      "label": "LOOK CLOSER",
+      "subject": "Full figure leans slightly forward from hips with arms loose at sides. Existing thumbed mitten hands and yarn buns, no contact or fictional rig claims.",
+      "purpose": "Full figure leans slightly forward from hips with arms loose at sides. Existing thumbed mitten hands and yarn buns, no contact or fictional rig claims.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 8,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.body.body-2": {
+      "label": "SMALL CELEBRATION",
+      "subject": "Small shoulder lift and both felt mitten hands raised a little; neutral stance remains balanced, with no giant jump, finger anatomy or props.",
+      "purpose": "Small shoulder lift and both felt mitten hands raised a little; neutral stance remains balanced, with no giant jump, finger anatomy or props.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 9,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.body.body-3": {
+      "label": "WORRIED PAUSE",
+      "subject": "Small held posture with shoulders slightly lifted and both mittens near torso but visibly separate; no implied forced action.",
+      "purpose": "Small held posture with shoulders slightly lifted and both mittens near torso but visibly separate; no implied forced action.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 10,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.body.body-4": {
+      "label": "SLEEPY SETTLE",
+      "subject": "Relaxed shoulders, slightly lowered head, knees relaxed, sturdy shoes planted. Same silhouette and garment openings.",
+      "purpose": "Relaxed shoulders, slightly lowered head, knees relaxed, sturdy shoes planted. Same silhouette and garment openings.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 11,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.mute.muted": {
+      "label": "PHONE / MUTE",
+      "subject": "Tiny side-by-side Curious, Delighted, Worried and Sleepy faces in the same tone and camera. Faces carry meaning without sound, color flashes, symbols or labels inside illustrations.",
+      "purpose": "Tiny side-by-side Curious, Delighted, Worried and Sleepy faces in the same tone and camera. Faces carry meaning without sound, color flashes, symbols or labels inside illustrations.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 12,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    },
+    "expressions.mute.reduced": {
+      "label": "STILL READ",
+      "subject": "Small comparison of the same Worried face on Very light, Warm tan and Deep; CH-10 dye differences only, no anatomy change. Tuned thread contrast on each rather than a pale outline or lavender wash. No motion needed.",
+      "purpose": "Small comparison of the same Worried face on Very light, Warm tan and Deep; CH-10 dye differences only, no anatomy change. Tuned thread contrast on each rather than a pale outline or lavender wash. No motion needed.",
+      "mode": "generate",
+      "from": "§2 Studio panel guide",
+      "order": 13,
+      "references": [
+        "player",
+        "skin-front",
+        "skin-joins"
+      ],
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "code": "CH-10",
+  "revision": 1,
+  "category": "expression",
+  "title": "Playable character expressions",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "d7c5be1df27e3f0ed221b81a81ebc97f32d42077",
+      "sha256": "e92e73909552a4b3e1475121cea2e47b73137c7d97a2ab9ad9a9df93c70b7452"
+    },
+    {
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "commit": "d7c5be1df27e3f0ed221b81a81ebc97f32d42077",
+      "sha256": "4bf5fefdea8bd183a7b11978496d933a44437f679ec45b0a5944b6a0aac4aba5"
+    },
+    {
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01-page-2.png",
+      "commit": "d7c5be1df27e3f0ed221b81a81ebc97f32d42077",
+      "sha256": "d0c1e6c9be7e20e3599802b73f6ebb686b0912a403afee2cb9b6c0fd421724a6"
+    }
+  ],
+  "identity": "Keep the approved CH-10 face and figure in every cell: round head, yarn buns and short curls, tiny stitched mouth, fixed dark oval eyes with small highlights, neutral blush, lavender knit, mauve trousers and thumbed felt mittens. Head size, framing, light, face anatomy and chosen Warm tan base remain fixed through the semantic grid. Follow MAT-015 dense matte fine felt. Only brow, lid, gaze and mouth line change. No redesign, no hair swap, no photoreal skin, extra foley, motion effects, actual animation/rigging, new face geometry or technical tests.",
+  "materials": "MAT-015 fine matte felt; existing lavender knit and yarn hair.",
+  "scale": "One fixed face scale; phone-width static read and separate qualitative body cues.",
+  "states": "NEUTRAL, CURIOUS, DELIGHTED, WORRIED, SLEEPY, SURPRISED, CONTENT",
+  "clearances": "Mitten paws do not fuse into torso; no changes to clothing openings or body geometry.",
+  "variation": "Four posture cues and static phone comparison across selected existing skin tones.",
+  "sourceStatus": "Existing approved identity and material references; rendering requires express approval."
+}
