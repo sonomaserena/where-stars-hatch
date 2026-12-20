@@ -5064,7 +5064,12 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "12 domestic anchors, both chart perspectives, planetary objects, contextual encounters, selected threads and Inhabitable Chart."
+      "note": "12 domestic anchors, both chart perspectives, planetary objects, contextual encounters, selected threads and Inhabitable Chart.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-001-synastry-r01.md",
+        "concept-art/engine/plans/ARC-001-synastry-r01.json",
+        "concept-art/engine/plans/ARC-001-synastry-r01.guide.json"
+      ]
     },
     {
       "id": "ARC-001-atmosphere",

@@ -1,0 +1,71 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — synastry",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-furnished-r01.md",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-010-working-orrery-r01.md",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-013-clock-motion-r01.md",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-014-aquatic-bowl-r01.md",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    },
+    {
+      "path": "concept-art/studio/templates/system-study.layout.json",
+      "commit": "f3ad2a70744d45fee683bdb49bcf6ab91f57bada"
+    }
+  ],
+  "identity": "The Hearth Between Two Stars as the pair's chart made into a home, drawn by the same hand as the accepted cottage sheets on parchment: the round cottage furnished exactly as ARC-001-furnished, honey wood, cream plaster and wool, lavender, dusty rose, moss sage and muted brass. Twelve ordinary anchors stand for the twelve houses (stair-cupboard mirror, bed chests, writing desk, hearth, craft basket, kitchen counter, round table, keepsake chest, bookcase, keepsake shelf, armchairs and poufs, loft nightlights). Ten accepted planetary objects live among them (lamp, nightlights, quill and letters, painted vase, stove, armchair with book and mug, carved clock, radio, fishbowl, round hatch). Aspects show only as soft muted-brass threads in the overhead Inhabitable Chart view. The accepted bear Budling and Mrs. Birdsong appear unchanged. Every chart is invented; no glyphs, text or real data.",
+  "materials": "As the accepted interior and furniture. Threads in softened muted brass that glow faintly and cast no light. Dusk for the overhead; neutral daylight for the cases; moonlight for the night case.",
+  "scale": "Common metre scale with the furnished cottage; positions from ARC-001-furnished §2.",
+  "states": "Everyday room with no threads; Inhabitable Chart with selected threads; either person's perspective; known and unknown birth time.",
+  "clearances": "Threads never appear in everyday play and never block a target or route. Placements are bounded details at existing anchors, never duplicate furniture.",
+  "variation": "Two invented pairs produce different derived accents and details on the same twelve anchors.",
+  "sourceStatus": "Cottage spec §4–§6 approved direction; interior, COL-014, COL-033, FUR-001, FUR-018, CH-02 and CH-30 accepted; furnished, Orrery, clock and bowl plans approved. Plan approved under D-066 (founder pre-approval). No game change."
+}

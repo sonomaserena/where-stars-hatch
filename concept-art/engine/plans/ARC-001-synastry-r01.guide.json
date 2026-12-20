@@ -1,0 +1,369 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-001-synastry-r01",
+  "planSha256": "1e03a3171614789e759252d4d7ca09d20f1860f278d74f7b985a7282b8e921a6",
+  "family": "system-study@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "cases": 6,
+      "comparison": 4,
+      "materials": 7,
+      "conditions": 7
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The Hearth Between Two Stars as the pair's chart made into a home, drawn by the same hand as the accepted cottage sheets on parchment: the round cottage furnished exactly as ARC-001-furnished, honey wood, cream plaster and wool, lavender, dusty rose, moss sage and muted brass. Twelve ordinary anchors stand for the twelve houses (stair-cupboard mirror, bed chests, writing desk, hearth, craft basket, kitchen counter, round table, keepsake chest, bookcase, keepsake shelf, armchairs and poufs, loft nightlights). Ten accepted planetary objects live among them (lamp, nightlights, quill and letters, painted vase, stove, armchair with book and mug, carved clock, radio, fishbowl, round hatch). Aspects show only as soft muted-brass threads in the overhead Inhabitable Chart view. The accepted bear Budling and Mrs. Birdsong appear unchanged. Every chart is invented; no glyphs, text or real data.",
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "system.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "system.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; not final."
+    },
+    "system.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "system.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "system.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; threads and Orrery; not final."
+    },
+    "system.materials.swatch-7": {
+      "name": "Sea glass",
+      "hex": "#A9C9C2",
+      "valueSource": "COL-033 accepted; bowl and moonlight; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: shell, stained glass, rug and ceiling medallion. Furnish as ARC-001-furnished.",
+      "required": true
+    },
+    {
+      "id": "planets",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Accepted planetary furnishings: lamp, nightlights, writing set, vase, clock, radio, fishbowl, hatch.",
+      "required": true
+    },
+    {
+      "id": "planets2",
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "role": "Accepted planetary furnishings, page 2.",
+      "required": true
+    },
+    {
+      "id": "sleep",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted nest, blankets and armchairs.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling. Shown unchanged.",
+      "required": true
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Accepted Mrs. Birdsong, for her knitted scarf's style.",
+      "required": false
+    }
+  ],
+  "text": {
+    "system.header.title": "ARC-001 — Synastry",
+    "system.header.kicker": "CELESTIAL FOLKCRAFT · SYSTEMS",
+    "system.sidebar.system-text": "Twelve houses, twelve ordinary places. The chart lives in the home and shows itself only when asked.",
+    "system.sidebar.rules-text": "Same anchors for both people. Many placements, one anchor. Threads only in the Inhabitable Chart. No invented houses.",
+    "system.sidebar.read-text": "Inspect an anchor to see what lands there. Small moments reveal pieces; See the connection opens the real chart entry.",
+    "system.sidebar.sources-text": "ARC-001 synastry r01 · source f3ad2a7 · cottage spec §4–§6, ARC-001-furnished, COL-033 · invented charts only · approved under D-066.",
+    "conditions.production-notes.text": "Every chart here is invented. Positions follow ARC-001-furnished. Saturn and Neptune moments are on PRP-013 and PRP-014. The trigger table is written at implementation against real saved data."
+  },
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "The Inhabitable Chart",
+      "required": true,
+      "subject": "The furnished cottage seen from straight above through the cutaway roof at dusk, the loft floor cut back to show the ground floor beneath. The embroidered round rug at the centre, the armchairs and poufs round it, the stove glowing at the hearth, the round table, the kitchen run, the desk under the stained glass, the bookcase, the keepsake chest by the door, the nest under the round window with the bear Budling asleep in it. Four soft gold threads arc gently between anchors: desk to hearth, table to keepsake chest, bookcase to armchair, kitchen counter to the nightlight on the loft sill. The threads glow faintly and cast no light. Everything else is as calm as an ordinary evening.",
+      "purpose": "The Inhabitable Chart",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior",
+        "sleep",
+        "planets",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio."
+    },
+    "system.diagram.diagram": {
+      "mode": "supplied",
+      "label": "Twelve anchors on one plan",
+      "required": true,
+      "subject": "The furnished ground and loft plans side by side, each of the twelve anchors circled and numbered 1 to 12 with its house name, positions exactly as in §2. A small selector beside them reads Pair A, Person 1 and Person 2. A note: one anchor can hold many placements.",
+      "purpose": "Twelve anchors on one plan",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "The planetary objects",
+      "required": true,
+      "subject": "A quiet still life of the ten planetary objects of §3, drawn as they stand in the house and grouped on a long honey shelf against cream plaster: the warm lamp, a crescent nightlight, the quill and sealed letters, the painted vase, a small model of the iron stove, a mug on a book, the carved clock, the radio, the fishbowl and the round hatch's brass ring set upright. Each in its own material, none labelled.",
+      "purpose": "The planetary objects",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "planets",
+        "planets2"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "Aligning the Orrery",
+      "required": true,
+      "subject": "The brass Orrery on its honey stand near the writing desk, seen close. A hand turns the outer ring while the inner ring rests; two small found pieces, a tiny painted star and a tiny brass star, are just meeting under the pointer. The bear Budling watches from the arm of the chair.",
+      "purpose": "Aligning the Orrery",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "A Mercury letter",
+      "required": true,
+      "subject": "Three moments in a row. The bear Budling noses a folded cream letter from under the right armchair. The letter in the player's hand on the way across the room. The letter laid on the writing desk under the stained glass, its rose wax seal unbroken, the desk lamp lit.",
+      "purpose": "A Mercury letter",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior",
+        "planets",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "A little tangle",
+      "required": true,
+      "subject": "Three moments. The Budling batting a ball of lavender yarn by the hearth, loops everywhere. The loops gently straightened across the rug. Mrs. Birdsong's knitted scarf hanging from the loft bed's post.",
+      "purpose": "A little tangle",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior",
+        "budling",
+        "birdsong",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-5": {
+      "mode": "generate",
+      "label": "A pressed flower",
+      "required": true,
+      "subject": "A book from the arched bookcase lying open on the table, a pressed dusty-rose flower between its pages, and the hand-painted vase beside it with the same flower fresh.",
+      "purpose": "A pressed flower",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior",
+        "planets"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-6": {
+      "mode": "generate",
+      "label": "Moonlit window",
+      "required": true,
+      "subject": "The Budling resting in its nest under the round front window at night, moonlight laying a pale circle across the blanket, the fishbowl dark and still on the sill above.",
+      "purpose": "Moonlit window",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "sleep",
+        "budling",
+        "planets2"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels or lines (except the soft threads where asked), real names, dates or places, sparkle or quest glows, furniture not in the furnished plan, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "supplied",
+      "label": "Two perspectives",
+      "required": true,
+      "subject": "The same ground plan twice. Left: Person 1's houses, with three invented placements as small icons at anchors 3, 7 and 10. Right: Person 2's houses, the same anchors, different invented placements at 4, 5 and 11. One selector between them.",
+      "purpose": "Two perspectives",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "system.comparison.compare-2": {
+      "mode": "supplied",
+      "label": "Threads off and on",
+      "required": true,
+      "subject": "Left: the everyday room from the default camera, no lines anywhere. Right: the Inhabitable Chart with two selected threads only, and a note that they fade on exit.",
+      "purpose": "Threads off and on",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "system.comparison.compare-3": {
+      "mode": "supplied",
+      "label": "Known and unknown birth time",
+      "required": true,
+      "subject": "Left: a Mercury letter going to anchor 3 because the house is known. Right: the same encounter with the birth time unknown: the letter is delivered to the writing set itself, the card reads \"house not known\" and the aspect is shown between the two planetary objects. No house is invented.",
+      "purpose": "Known and unknown birth time",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "system.comparison.compare-4": {
+      "mode": "supplied",
+      "label": "Two pairs, two homes",
+      "required": true,
+      "subject": "The same overhead plan for Pair A and Pair B, both invented. Different derived accent colours on the same furniture, different bounded details at different anchors, the same twelve anchors underneath.",
+      "purpose": "Two pairs, two homes",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-1": {
+      "mode": "supplied",
+      "label": "Invented charts only",
+      "required": true,
+      "subject": "A card stating that every chart, placement and contact on the sheet belongs to the invented Pairs A and B. No real birth data, names or places in the art, Git, fixtures or packages.",
+      "purpose": "Invented charts only",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-2": {
+      "mode": "supplied",
+      "label": "Many placements, one anchor",
+      "required": true,
+      "subject": "The round table with eight invented Venus placements: one vase and two small details on it, and the inspection card listing all eight. Crossed out beside it: eight vases.",
+      "purpose": "Many placements, one anchor",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-3": {
+      "mode": "supplied",
+      "label": "Found, not swept",
+      "required": true,
+      "subject": "The discovery path drawn as five steps: notice, gently touch or look, reveal an object, memory, Bond Book page or Orrery piece, optional See the connection, keep or display. Crossed out beside it: glowing quest markers, sparkle on every object, a tap-every-piece sweep, timers and streaks.",
+      "purpose": "Found, not swept",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-4": {
+      "mode": "supplied",
+      "label": "Open from the start",
+      "required": true,
+      "subject": "Our Chart, the full wheel and list, open on the first visit; the Orrery free and in the house; the premium Observatory kept separate and outside the cottage.",
+      "purpose": "Open from the start",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-5": {
+      "mode": "supplied",
+      "label": "Alone or together",
+      "required": true,
+      "subject": "Every encounter completed by one player alone, at any hour; the other person can add to the Orrery later. Nothing waits on a real-world time or on the second person.",
+      "purpose": "Alone or together",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-6": {
+      "mode": "supplied",
+      "label": "Still and calm",
+      "required": true,
+      "subject": "Reduced motion beside full motion: threads appear at once with no drawing-in, the camera cuts rather than rises, encounters play as still storyboard cards, and a spoken description stands in for each.",
+      "purpose": "Still and calm",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    },
+    "conditions.conditions.condition-7": {
+      "mode": "supplied",
+      "label": "Private by default",
+      "required": true,
+      "subject": "The sharing preview of the Inhabitable Chart, off until chosen, showing only the selected threads and the chosen perspective, with no names, dates or places.",
+      "purpose": "Private by default",
+      "from": "ARC-001 synastry plan §6",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart data, names, dates or places. Labels come from Studio."
+    }
+  },
+  "open": [
+    "The encounter trigger table is written at implementation.",
+    "Placement icons on the diagrams are placeholders.",
+    "Inhabitable Chart camera height and fade timing are tuned in the greybox."
+  ]
+}
