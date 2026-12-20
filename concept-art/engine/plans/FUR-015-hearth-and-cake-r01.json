@@ -1,0 +1,63 @@
+{
+  "code": "FUR-015",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Woodstove and hearth, with the Bloom Day cake — focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-016-overview-r01.md",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "bafc20fb56d808eb01639fd64f8b78efb0075b69"
+    }
+  ],
+  "identity": "The woodstove and hearth of The Hearth Between Two Stars, by the same hand as the accepted COL-014 and COL-015 furniture: rounded, warm and crafted, never industrial. FUR-015 a small round-shouldered cast-iron cookstove, 0.9 m wide, on four short curved legs, in the accepted stone inglenook on its stone hearth slab: a round firebox door with a little mica window on the left, a square ember-red enamelled oven door with a cast relief of curling flames on the right, door handles ending in small ram's-horn curls, two round hotplates, a slim brass towel rail, a warm dark iron flue pipe rising into a brass collar; a willow log basket and a little poker and brush on a hook. Mars is carried by the iron, the ember enamel and the flames, never a glyph. PRP-006 a round-bellied brass kettle with a honey-wood grip, a deep cream ceramic bowl with hand-painted flowers, a honey-wood spoon, a plain round cake tin. FOD-003 a small round two-layer cake with cream icing on a cream plate, scattered petals and two slim twisted candles in tiny brass stars. Firelight soft and warm, never a blaze.",
+  "materials": "Warm dark cast iron, ember-red enamel, fieldstone, muted brass, cream glazed ceramic with hand-painted flowers, honey wood, willow. Matte, visible grain and brushwork. Neutral daylight for the turnaround; soft firelight in the lit states.",
+  "scale": "Common metre scale with the accepted COL-014 and COL-015 pieces, the 1.7 m doll and the Budling. Stove 0.9 x 0.55 m, cooktop +0.80, oven door 0.35 square with sill +0.25; hearth slab 1.2 x 1.0 m; bowl 0.26 across; tin 0.2; kettle 0.22 tall; cake 0.2 across. All provisional.",
+  "states": "Cold with doors shut; lit with the kettle steaming; oven door open with the cake tin going in; the finished cake on the counter beside the stove.",
+  "clearances": "Inglenook opening 1.6 m wide under a timber lintel at +2.3, breast centred 172 degrees; stove back 0.15 m from the fireback, 0.45 m of slab in front; flue inside the masonry; counter's hearth end about 205 degrees; armchairs about 1.5 m in front. Not a fit test.",
+  "variation": "Cake petal colours by Venus element: peach, sage, butter, lavender, and two mixed. Candle colours come from each person and are never baked in. Refine the cast relief, enamel and painted motifs.",
+  "sourceStatus": "ARC-001 interior, COL-014 and COL-015 accepted; COL-016 approved, art pending. This plan awaits founder approval; no render authorized. No game change."
+}

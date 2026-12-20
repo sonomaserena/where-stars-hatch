@@ -1,0 +1,452 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-015-hearth-and-cake-r01",
+  "planSha256": "7053f334b5928bb524990424af17a2a52c57e904d1da6268b2e3fbfaa53f9352",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 5
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The woodstove and hearth of The Hearth Between Two Stars, by the same hand as the accepted COL-014 and COL-015 furniture: rounded, warm and crafted, never industrial. FUR-015 a small round-shouldered cast-iron cookstove, 0.9 m wide, on four short curved legs, in the accepted stone inglenook on its stone hearth slab: a round firebox door with a little mica window on the left, a square ember-red enamelled oven door with a cast relief of curling flames on the right, door handles ending in small ram's-horn curls, two round hotplates, a slim brass towel rail, a warm dark iron flue pipe rising into a brass collar; a willow log basket and a little poker and brush on a hook. Mars is carried by the iron, the ember enamel and the flames, never a glyph. PRP-006 a round-bellied brass kettle with a honey-wood grip, a deep cream ceramic bowl with hand-painted flowers, a honey-wood spoon, a plain round cake tin. FOD-003 a small round two-layer cake with cream icing on a cream plate, scattered petals and two slim twisted candles in tiny brass stars. Firelight soft and warm, never a blaze.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Warm cast iron",
+      "hex": "#4A3F3C",
+      "valueSource": "Proposed in this plan: warm dark iron, never pure black; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Ember enamel",
+      "hex": "#B5533C",
+      "valueSource": "Proposed in this plan: the oven door, Mars colour; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Cream ceramic",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted cream; here the bowl, plate and icing; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the stone inglenook, lintel, fireback, hearth slab and brass flue collar the stove stands in.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted Living & storage furniture: the family's honey wood, turned details and painted panels. Match the hand.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Hand-painted ceramic flowers for the bowl; wood grain and paint. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "The Budling for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "object.header.title": "FUR-015 — Woodstove and hearth · Bloom Day cake",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "object.sidebar.identity-text": "The Mars woodstove in the stone inglenook: warmth every day, and where the Bloom Day cake is baked.",
+    "object.sidebar.use-text": "Kettle on the hotplate; oven door swings down. Pour, stir, bake, decorate, candles: each by gesture, tap or assist.",
+    "object.sidebar.family-text": "Same hand as the beds, armchairs and table. Counter from COL-016; cookware PRP-006; cake FOD-003.",
+    "object.sidebar.sources-text": "FUR-015 hearth-and-cake r01 · source bafc20f · ARC-001 interior, COL-015, CF-06A, CH-30 inspected · awaiting approval.",
+    "variations.production-notes.text": "Sizes provisional. Flue stays in the masonry. Every gesture has a tap and an assisted path; no failure state. Petal and candle colours come from the two charts and are never baked in."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The woodstove straight on, cold, on its hearth slab: round firebox door with its little window on the left, ember-red oven door with cast flames on the right, ram's-horn handles, brass towel rail, two hotplates, flue pipe rising. Nothing on it.",
+      "purpose": "Front",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same cold stove from the front left, showing its rounded shoulders, curved legs and the flue pipe leaving the back of the top. Log basket beside it on the slab.",
+      "purpose": "Three-quarter",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The stove from its left side: the depth, the legs, the flue pipe's rise and bend, the towel rail standing proud of the front.",
+      "purpose": "Side",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The stove from behind, out of its recess: the plain iron back, the flue spigot and the legs.",
+      "purpose": "Back",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan of the stove on its slab: the two hotplates, the flue, the door swings, the slab outline with 0.45 m in front, the log basket and the tool hook.",
+      "purpose": "Top",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Cold",
+      "required": true,
+      "subject": "The stove in its inglenook on an ordinary morning, fire out, doors shut, kettle sitting cold on a hotplate.",
+      "purpose": "Cold",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Lit, kettle going",
+      "required": true,
+      "subject": "The fire lit, a warm glow through the firebox window and across the hearth slab, the kettle steaming on the left hotplate.",
+      "purpose": "Lit, kettle going",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Oven open",
+      "required": true,
+      "subject": "The fire lit, the oven door swung down, the round cake tin going in on the oven shelf.",
+      "purpose": "Oven open",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Cake ready",
+      "required": true,
+      "subject": "The finished cake on its plate on the counter's hearth end beside the stove, decorated with petals, two candles unlit, the kettle still going.",
+      "purpose": "Cake ready",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "In the inglenook",
+      "required": true,
+      "subject": "Section and plan of the stove in the recess: legs on the slab, 0.15 m to the fireback, the flue into the brass collar and up the breast, the timber lintel at +2.3, the loft deck above, the counter's end and the armchairs' distance.",
+      "purpose": "In the inglenook",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Hands and paws",
+      "required": true,
+      "subject": "The heights where hands and paws meet things: oven handle at about +0.45, cooktop +0.80, bowl on the 0.90 worktop, a Budling on the stool reaching the bowl's rim. The cake's five steps drawn as small numbered targets on the counter and stove, each with its gesture and tap equivalent noted as text in the diagram.",
+      "purpose": "Hands and paws",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll crouching at the open oven sliding the cake tin in, the fire glowing. Behind them at the counter, a bear Budling standing on the kitchen stool beside the painted bowl, flour on its nose and a paw in the bowl. The kettle steaming on the stove.",
+      "purpose": "With a resident",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, other furniture beyond the counter and stool, a second person, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "The firebox",
+      "required": true,
+      "subject": "Close view of the round firebox door with its little mica window and a flame behind it.",
+      "purpose": "The firebox",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Mars in the iron",
+      "required": true,
+      "subject": "Close view of the ember-red oven door's cast flame relief and the ram's-horn curl of its handle.",
+      "purpose": "Mars in the iron",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Kettle on the hotplate",
+      "required": true,
+      "subject": "The round-bellied brass kettle with its honey-wood grip on a hotplate, a curl of steam.",
+      "purpose": "Kettle on the hotplate",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Bowl and spoon",
+      "required": true,
+      "subject": "The cream mixing bowl with its painted flowers on the honey worktop, the wooden spoon resting in it, batter and a dusting of flour.",
+      "purpose": "Bowl and spoon",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "The cake",
+      "required": true,
+      "subject": "The finished cake close: cream icing, scattered petals, the two twisted candles standing in their tiny brass stars.",
+      "purpose": "The cake",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Peach petals",
+      "required": true,
+      "subject": "The finished cake decorated with peach petals, for a fire-sign Venus.",
+      "purpose": "Peach petals",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.details.detail-5"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Sage petals",
+      "required": true,
+      "subject": "The same cake with sage petals, for an earth-sign Venus.",
+      "purpose": "Sage petals",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.details.detail-5"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Butter petals",
+      "required": true,
+      "subject": "The same cake with butter-yellow petals, for an air-sign Venus.",
+      "purpose": "Butter petals",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.details.detail-5"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Lavender petals",
+      "required": true,
+      "subject": "The same cake with lavender petals, for a water-sign Venus.",
+      "purpose": "Lavender petals",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.details.detail-5"
+      ]
+    },
+    "variations.variations.variant-5": {
+      "mode": "generate",
+      "label": "Two Venuses",
+      "required": true,
+      "subject": "The same cake with peach and lavender petals mixed, as one example of two people's Venuses together, and its two candles in a soft peach and a soft lavender.",
+      "purpose": "Two Venuses",
+      "from": "FUR-015 hearth-and-cake plan §4",
+      "references": [
+        "interior",
+        "family",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or zodiac symbols, other furniture (armchairs, rug, table, shelves), extra people, ingredient containers, a roaring blaze. Labels come from Studio.",
+      "match": [
+        "object.details.detail-5"
+      ]
+    }
+  },
+  "open": [
+    "Candle-lighting and the transformation belong to a motion sheet.",
+    "Ingredient containers are designed with their finds."
+  ]
+}

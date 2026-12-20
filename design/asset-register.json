@@ -5136,6 +5136,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
+      "planPaths": [
+        "concept-art/engine/plans/FUR-015-hearth-and-cake-r01.md"
+      ],
       "note": "Primary identity is FUR-015; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
     },
     {
