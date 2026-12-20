@@ -5082,9 +5082,7 @@
       "specification": "design/cottage-spec.md",
       "note": "Fixed views day/season/weather, Cottage Window, rest, decor layers and accessibility.",
       "planPaths": [
-        "concept-art/engine/plans/ARC-001-atmosphere-r01.md",
-        "concept-art/engine/plans/ARC-001-atmosphere-r01.json",
-        "concept-art/engine/plans/ARC-001-atmosphere-r01.guide.json"
+        "concept-art/engine/plans/ARC-001-atmosphere-r01.md"
       ]
     },
     {
