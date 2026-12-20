@@ -1,0 +1,23 @@
+{
+  "code": "T06",
+  "revision": 1,
+  "category": "tree",
+  "title": "Moonleaf Tree — species turnaround",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    }
+  ],
+  "identity": "The pale one: a warm slender twisting trunk splits into an airy open fork beneath a rounded crown of broad silver-blue, pale sage leaves. Several underside leaves face the viewer like small pearl sails; the trunk remains legible through the crown. Keep the quiet, almost moonlit color without copying the drooping willow or making a solid luminous sphere.",
+  "materials": "Painted warm-grey wood, short-nap matte felt leaves with pearly pale undersides, restrained cool reflectance without emissive leaves. Pale sage and moon pearl; move any amber pin lights to a separately switchable overlay.",
+  "scale": "Proposed width 0.96H; principal visible fork around 0.38H; neutral doll at 0.35H as visual context only.",
+  "states": "Soft cool sage and silver buds with sparse expanding leaves, no artificial light. Broad blue-grey leaves with moon-pearl underside patches, restrained open airy crown. Cool muted sage with pale straw edges and a little desaturation; no fruit, no red orchard tones. Bare twisting fork and a fine pearl frost resting on branches, neutral readable light and no glow.",
+  "clearances": "Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy. Lights, foliage and frost attach as separate layers.",
+  "variation": "Change only view, seasonal dressing and optional light overlay. Keep the rooted trunk and main forks unchanged.",
+  "sourceStatus": "Founder-approved collection sheet inspected; no individual sheet found in accessible holdings. Plan awaits exact-revision approval."
+}

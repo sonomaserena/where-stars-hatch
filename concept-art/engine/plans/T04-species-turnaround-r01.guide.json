@@ -1,0 +1,333 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "T04-species-turnaround-r01",
+  "family": "environment-tree@1",
+  "layout": {
+    "counts": {
+      "look-closer": 1,
+      "modules": 4,
+      "materials": 7
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "The tall, steady one: a mostly upright warm-brown trunk, a compact root flare, and three staggered layers of dark forest-green foliage. The crown broadens around the middle with a distinct lower shelf on one side and a smaller upper cap. Keep visible trunk below the shelf; do not round it into T03’s umbrella or bend it into T05. Locked trunk/root positions and consistent camera for seasonal and paired dressing views.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Use only the T04 panel, left of the second row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "identity.turnaround.front": {
+      "label": "FRONT",
+      "subject": "FRONT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "FRONT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 1,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.turnaround.left": {
+      "label": "LEFT",
+      "subject": "LEFT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "LEFT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 2,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "label": "REAR",
+      "subject": "REAR view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "REAR view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 3,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.right": {
+      "label": "RIGHT",
+      "subject": "RIGHT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "RIGHT view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 4,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.three-quarter": {
+      "label": "3/4",
+      "subject": "3/4 view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "3/4 view of Woodland Tree. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 5,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.seasons.spring": {
+      "label": "SPRING",
+      "subject": "New powder-green tip leaves open on an airy tiered skeleton; no spectacle of blossoms.",
+      "purpose": "New powder-green tip leaves open on an airy tiered skeleton; no spectacle of blossoms.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 6,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Dense forest-green layers with sage top lights and readable gaps between tiers.",
+      "purpose": "Dense forest-green layers with sage top lights and readable gaps between tiers.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 7,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Remaining deep olive under a soft ochre crown; a few exposed lower branch tips.",
+      "purpose": "Remaining deep olive under a soft ochre crown; a few exposed lower branch tips.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 8,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Leafless tiers over the same straight leader, light moon-pearl frost on upper faces.",
+      "purpose": "Leafless tiers over the same straight leader, light moon-pearl frost on upper faces.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 9,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.overlays.cozy-off": {
+      "label": "OVERLAY OFF",
+      "subject": "Unadorned summer tree so the layer can be compared.",
+      "purpose": "Unadorned summer tree so the layer can be compared.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 10,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.summer"
+      ]
+    },
+    "identity.overlays.cozy-on": {
+      "label": "COZY ON",
+      "subject": "A single small warm paper lantern on a cord under the offset low bough, away from leaves and trunk.",
+      "purpose": "A single small warm paper lantern on a cord under the offset low bough, away from leaves and trunk.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 11,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.cozy-off"
+      ]
+    },
+    "identity.overlays.festive-off": {
+      "label": "WINTER OFF",
+      "subject": "Unadorned winter tree, frost allowed.",
+      "purpose": "Unadorned winter tree, frost allowed.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 12,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.winter"
+      ]
+    },
+    "identity.overlays.festive-on": {
+      "label": "FESTIVE ON",
+      "subject": "A sparse removable line of warm lights along one outer branch, low glow and no flashing.",
+      "purpose": "A sparse removable line of warm lights along one outer branch, low glow and no flashing.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 13,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.festive-off"
+      ]
+    },
+    "construction.structure.bare-front": {
+      "label": "BARE · FRONT",
+      "subject": "Bare front skeleton. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "Bare front skeleton. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 14,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.bare-side": {
+      "label": "BARE · SIDE",
+      "subject": "Bare side skeleton; reveal the branch depth. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "Bare side skeleton; reveal the branch depth. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 15,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.root-plan": {
+      "label": "ROOT & BRANCH PLAN",
+      "subject": "Top-down root pivot and primary fork directions; no canopy. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "purpose": "Top-down root pivot and primary fork directions; no canopy. Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 16,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.with-resident": {
+      "label": "SCALE",
+      "subject": "Proposed crown width 0.88H; lowest main foliage about 0.38H; neutral 1.7 m doll shown at 0.35H as relative guidance, not a final tree height.",
+      "purpose": "Proposed crown width 0.88H; lowest main foliage about 0.38H; neutral 1.7 m doll shown at 0.35H as relative guidance, not a final tree height.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 17,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.camera": {
+      "label": "WANDER",
+      "subject": "Reduced entire silhouette at normal approach distance.",
+      "purpose": "Reduced entire silhouette at normal approach distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 18,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.silhouette": {
+      "label": "LOOK CLOSER",
+      "subject": "Bark and foliage attachment close detail.",
+      "purpose": "Bark and foliage attachment close detail.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 19,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.grove": {
+      "label": "LITTLE UNIVERSE",
+      "subject": "Whole-tree silhouette at thumbnail distance.",
+      "purpose": "Whole-tree silhouette at thumbnail distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 20,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.modules.piece-1": {
+      "label": "STRUCTURE / FOLIAGE",
+      "subject": "Show a forked twig, two staggered felt leaf sprays and an unobstructed join; bark edge and leaf nap close-ups.",
+      "purpose": "Show a forked twig, two staggered felt leaf sprays and an unobstructed join; bark edge and leaf nap close-ups.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 21,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-2": {
+      "label": "BARK / FELT",
+      "subject": "Painted carved wood and small matte felt leaf sprays, deepest green inside, sage tips at the upper lit edge. No apples, long hanging leaves, or built-in illumination.",
+      "purpose": "Painted carved wood and small matte felt leaf sprays, deepest green inside, sage tips at the upper lit edge. No apples, long hanging leaves, or built-in illumination.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 22,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-3": {
+      "label": "FROST CAP",
+      "subject": "One removable cap on a bare branch.",
+      "purpose": "One removable cap on a bare branch.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 23,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-4": {
+      "label": "DECOR MOUNT",
+      "subject": "Show the detachable ornament tie and the unobstructed clearance.",
+      "purpose": "Show the detachable ornament tie and the unobstructed clearance.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 24,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.look-closer.detail-1": {
+      "label": "DECOR MOUNT",
+      "subject": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "purpose": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 25,
+      "references": [
+        "master"
+      ]
+    }
+  }
+}

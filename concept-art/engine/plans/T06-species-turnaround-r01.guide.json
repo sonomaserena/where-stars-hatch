@@ -1,0 +1,333 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "T06-species-turnaround-r01",
+  "family": "environment-tree@1",
+  "layout": {
+    "counts": {
+      "look-closer": 1,
+      "modules": 4,
+      "materials": 7
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "The pale one: a warm slender twisting trunk splits into an airy open fork beneath a rounded crown of broad silver-blue, pale sage leaves. Several underside leaves face the viewer like small pearl sails; the trunk remains legible through the crown. Keep the quiet, almost moonlit color without copying the drooping willow or making a solid luminous sphere. Locked trunk/root positions and consistent camera for seasonal and paired dressing views.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Use only the T06 panel, right of the second row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "identity.turnaround.front": {
+      "label": "FRONT",
+      "subject": "FRONT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "FRONT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 1,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.turnaround.left": {
+      "label": "LEFT",
+      "subject": "LEFT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "LEFT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 2,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "label": "REAR",
+      "subject": "REAR view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "REAR view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 3,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.right": {
+      "label": "RIGHT",
+      "subject": "RIGHT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "RIGHT view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 4,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.three-quarter": {
+      "label": "3/4",
+      "subject": "3/4 view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "3/4 view of Moonleaf Tree. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 5,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Soft cool sage and silver buds with sparse expanding leaves, no artificial light.",
+      "purpose": "Soft cool sage and silver buds with sparse expanding leaves, no artificial light.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 6,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Broad blue-grey leaves with moon-pearl underside patches, restrained open airy crown.",
+      "purpose": "Broad blue-grey leaves with moon-pearl underside patches, restrained open airy crown.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 7,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Cool muted sage with pale straw edges and a little desaturation; no fruit, no red orchard tones.",
+      "purpose": "Cool muted sage with pale straw edges and a little desaturation; no fruit, no red orchard tones.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 8,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Bare twisting fork and a fine pearl frost resting on branches, neutral readable light and no glow.",
+      "purpose": "Bare twisting fork and a fine pearl frost resting on branches, neutral readable light and no glow.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 9,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.overlays.cozy-off": {
+      "label": "OVERLAY OFF",
+      "subject": "Unadorned summer tree so the layer can be compared.",
+      "purpose": "Unadorned summer tree so the layer can be compared.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 10,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.summer"
+      ]
+    },
+    "identity.overlays.cozy-on": {
+      "label": "COZY ON",
+      "subject": "A few tiny warm amber bead lanterns like the master, on short removable strings at visible stems.",
+      "purpose": "A few tiny warm amber bead lanterns like the master, on short removable strings at visible stems.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 11,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.cozy-off"
+      ]
+    },
+    "identity.overlays.festive-off": {
+      "label": "WINTER OFF",
+      "subject": "Unadorned winter tree, frost allowed.",
+      "purpose": "Unadorned winter tree, frost allowed.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 12,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.winter"
+      ]
+    },
+    "identity.overlays.festive-on": {
+      "label": "FESTIVE ON",
+      "subject": "A separate sparse string of soft warm bulbs on bare branches; no baked glow on leaves, no flash.",
+      "purpose": "A separate sparse string of soft warm bulbs on bare branches; no baked glow on leaves, no flash.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 13,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.festive-off"
+      ]
+    },
+    "construction.structure.bare-front": {
+      "label": "BARE · FRONT",
+      "subject": "Bare front skeleton. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "Bare front skeleton. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 14,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.bare-side": {
+      "label": "BARE · SIDE",
+      "subject": "Bare side skeleton; reveal the branch depth. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "Bare side skeleton; reveal the branch depth. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 15,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.root-plan": {
+      "label": "ROOT & BRANCH PLAN",
+      "subject": "Top-down root pivot and primary fork directions; no canopy. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "purpose": "Top-down root pivot and primary fork directions; no canopy. Preserve the slim root pivot, S-curve and open upper fork with separated leafy sprays. Front shows broad leaf faces, side thins and reveals satin pale undersides, rear reorders sprays slightly by depth. Keep all forks on the same tree and at least two unobstructed vertical gaps. The tiny hanging lights visible in the master are references for optional dressing, not botanical anatomy.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 16,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.with-resident": {
+      "label": "SCALE",
+      "subject": "Proposed width 0.96H; principal visible fork around 0.38H; neutral doll at 0.35H as visual context only.",
+      "purpose": "Proposed width 0.96H; principal visible fork around 0.38H; neutral doll at 0.35H as visual context only.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 17,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.camera": {
+      "label": "WANDER",
+      "subject": "Reduced entire silhouette at normal approach distance.",
+      "purpose": "Reduced entire silhouette at normal approach distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 18,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.silhouette": {
+      "label": "LOOK CLOSER",
+      "subject": "Bark and foliage attachment close detail.",
+      "purpose": "Bark and foliage attachment close detail.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 19,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.grove": {
+      "label": "LITTLE UNIVERSE",
+      "subject": "Whole-tree silhouette at thumbnail distance.",
+      "purpose": "Whole-tree silhouette at thumbnail distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 20,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.modules.piece-1": {
+      "label": "STRUCTURE / FOLIAGE",
+      "subject": "Show an open Y-shaped twig, leaf attachment and a broad leaf face, profile and pale underside; distinguish leaf and tip-light components.",
+      "purpose": "Show an open Y-shaped twig, leaf attachment and a broad leaf face, profile and pale underside; distinguish leaf and tip-light components.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 21,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-2": {
+      "label": "BARK / FELT",
+      "subject": "Painted warm-grey wood, short-nap matte felt leaves with pearly pale undersides, restrained cool reflectance without emissive leaves. Pale sage and moon pearl; move any amber pin lights to a separately switchable overlay.",
+      "purpose": "Painted warm-grey wood, short-nap matte felt leaves with pearly pale undersides, restrained cool reflectance without emissive leaves. Pale sage and moon pearl; move any amber pin lights to a separately switchable overlay.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 22,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-3": {
+      "label": "FROST CAP",
+      "subject": "One removable cap on a bare branch.",
+      "purpose": "One removable cap on a bare branch.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 23,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-4": {
+      "label": "DECOR MOUNT",
+      "subject": "Show the detachable ornament tie and the unobstructed clearance.",
+      "purpose": "Show the detachable ornament tie and the unobstructed clearance.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 24,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.look-closer.detail-1": {
+      "label": "DECOR MOUNT",
+      "subject": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "purpose": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 25,
+      "references": [
+        "master"
+      ]
+    }
+  }
+}

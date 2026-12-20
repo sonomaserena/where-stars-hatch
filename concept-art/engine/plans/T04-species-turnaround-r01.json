@@ -1,0 +1,23 @@
+{
+  "code": "T04",
+  "revision": 1,
+  "category": "tree",
+  "title": "Woodland Tree — species turnaround",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    }
+  ],
+  "identity": "The tall, steady one: a mostly upright warm-brown trunk, a compact root flare, and three staggered layers of dark forest-green foliage. The crown broadens around the middle with a distinct lower shelf on one side and a smaller upper cap. Keep visible trunk below the shelf; do not round it into T03’s umbrella or bend it into T05.",
+  "materials": "Painted carved wood and small matte felt leaf sprays, deepest green inside, sage tips at the upper lit edge. No apples, long hanging leaves, or built-in illumination.",
+  "scale": "Proposed crown width 0.88H; lowest main foliage about 0.38H; neutral 1.7 m doll shown at 0.35H as relative guidance, not a final tree height.",
+  "states": "New powder-green tip leaves open on an airy tiered skeleton; no spectacle of blossoms. Dense forest-green layers with sage top lights and readable gaps between tiers. Remaining deep olive under a soft ochre crown; a few exposed lower branch tips. Leafless tiers over the same straight leader, light moon-pearl frost on upper faces.",
+  "clearances": "Keep one rising central leader and two stepped lateral tiers. Leave small openings under the middle and low clusters so the tiers read as branches rather than a solid cone. Rear should expose the offset cluster seam; one side should foreshorten the lower shelf while the other makes the higher fork legible. Lights, foliage and frost attach as separate layers.",
+  "variation": "Change only view, seasonal dressing and optional light overlay. Keep the rooted trunk and main forks unchanged.",
+  "sourceStatus": "Founder-approved collection sheet inspected; no individual sheet found in accessible holdings. Plan awaits exact-revision approval."
+}

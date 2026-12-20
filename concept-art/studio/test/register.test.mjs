@@ -59,7 +59,14 @@ test('the released title-screen hold preserves all six approved plans awaiting a
 test('recommendation explains itself and respects dependencies', () => {
   const rec = R.recommend(prod, ix, states);
   assert.ok(rec.pick && rec.reasons.length >= 2);
-  assert.equal(rec.nextPlanning.id, 'T04-species-turnaround', 'first unstarted required assignment without registered art, in roadmap order');
+  const eligible = states.filter((s) => s.stage === 'not-started' && s.next.action !== 'verify-reference' &&
+    s.blockedBy.length === 0 && s.assignment.requirement === 'required');
+  assert.equal(rec.nextPlanning?.id, eligible[0]?.id, 'first actionable unstarted required assignment in register order');
+  for (const code of ['T04','T05','T06']) {
+    const s = st(code + '-species-turnaround');
+    assert.ok(s.plans.some((p) => p.id === code + '-species-turnaround-r01'));
+    assert.notEqual(rec.nextPlanning?.id, s.id, 'a saved plan stays out of the unstarted queue');
+  }
   assert.ok(st('ARC-001-furnished').blockedBy.includes('ARC-001-blueprint'));
   assert.ok(!rec.alternatives.some((s) => s.blockedBy.length));
 });

@@ -1,0 +1,333 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "T05-species-turnaround-r01",
+  "family": "environment-tree@1",
+  "layout": {
+    "counts": {
+      "look-closer": 1,
+      "modules": 4,
+      "materials": 7
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "The old, leaning one: a long curved trunk lifts diagonally toward light, held by a broad, uneven fan of roots. Irregular flattened sage-and-olive crowns sit in separated islands with a clear arch beneath the high limb. Preserve the asymmetry and open sky; don’t straighten the trunk or replace it with bushy tiers. Locked trunk/root positions and consistent camera for seasonal and paired dressing views.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Use only the T05 panel, center of the second row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "identity.turnaround.front": {
+      "label": "FRONT",
+      "subject": "FRONT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "FRONT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 1,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.turnaround.left": {
+      "label": "LEFT",
+      "subject": "LEFT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "LEFT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 2,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "label": "REAR",
+      "subject": "REAR view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "REAR view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 3,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.right": {
+      "label": "RIGHT",
+      "subject": "RIGHT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "RIGHT view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 4,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.three-quarter": {
+      "label": "3/4",
+      "subject": "3/4 view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "3/4 view of Whispering Tree. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Turnaround",
+      "order": 5,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Open islands of soft sage tip leaves, leaving the signature arch intact.",
+      "purpose": "Open islands of soft sage tip leaves, leaving the signature arch intact.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 6,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Separated broad olive pads and sage tips; empty sky stays visible between pads.",
+      "purpose": "Separated broad olive pads and sage tips; empty sky stays visible between pads.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 7,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Dry honey-olive and aged russet patches, a few thinned islands, same torsion and lean.",
+      "purpose": "Dry honey-olive and aged russet patches, a few thinned islands, same torsion and lean.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 8,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Bare diagonal and root fan, light frost along the top of the high limb; no built-in decorations.",
+      "purpose": "Bare diagonal and root fan, light frost along the top of the high limb; no built-in decorations.",
+      "from": "§1 Sheet layout / Seasonal",
+      "order": 9,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.three-quarter"
+      ]
+    },
+    "identity.overlays.cozy-off": {
+      "label": "OVERLAY OFF",
+      "subject": "Unadorned summer tree so the layer can be compared.",
+      "purpose": "Unadorned summer tree so the layer can be compared.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 10,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.summer"
+      ]
+    },
+    "identity.overlays.cozy-on": {
+      "label": "COZY ON",
+      "subject": "A small matte paper lantern under the highest stable arch on a removable tie; preserve the passage and crown gap.",
+      "purpose": "A small matte paper lantern under the highest stable arch on a removable tie; preserve the passage and crown gap.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 11,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.cozy-off"
+      ]
+    },
+    "identity.overlays.festive-off": {
+      "label": "WINTER OFF",
+      "subject": "Unadorned winter tree, frost allowed.",
+      "purpose": "Unadorned winter tree, frost allowed.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 12,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.seasons.winter"
+      ]
+    },
+    "identity.overlays.festive-on": {
+      "label": "FESTIVE ON",
+      "subject": "A few low-intensity lights on a removable cord along the upper bough, not across the open arch.",
+      "purpose": "A few low-intensity lights on a removable cord along the upper bough, not across the open arch.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 13,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.overlays.festive-off"
+      ]
+    },
+    "construction.structure.bare-front": {
+      "label": "BARE · FRONT",
+      "subject": "Bare front skeleton. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "Bare front skeleton. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 14,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.bare-side": {
+      "label": "BARE · SIDE",
+      "subject": "Bare side skeleton; reveal the branch depth. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "Bare side skeleton; reveal the branch depth. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 15,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.structure.root-plan": {
+      "label": "ROOT & BRANCH PLAN",
+      "subject": "Top-down root pivot and primary fork directions; no canopy. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "purpose": "Top-down root pivot and primary fork directions; no canopy. Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes.",
+      "from": "§1 Sheet layout / Skeleton",
+      "order": 16,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.with-resident": {
+      "label": "SCALE",
+      "subject": "Proposed width 1.20H across roots and crown; main arch underside near 0.44H; neutral doll at 0.35H as a relative scale marker only.",
+      "purpose": "Proposed width 1.20H across roots and crown; main arch underside near 0.44H; neutral doll at 0.35H as a relative scale marker only.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 17,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.camera": {
+      "label": "WANDER",
+      "subject": "Reduced entire silhouette at normal approach distance.",
+      "purpose": "Reduced entire silhouette at normal approach distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 18,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.silhouette": {
+      "label": "LOOK CLOSER",
+      "subject": "Bark and foliage attachment close detail.",
+      "purpose": "Bark and foliage attachment close detail.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 19,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.scale.grove": {
+      "label": "LITTLE UNIVERSE",
+      "subject": "Whole-tree silhouette at thumbnail distance.",
+      "purpose": "Whole-tree silhouette at thumbnail distance.",
+      "from": "§1 Sheet layout / Scale",
+      "order": 20,
+      "references": [
+        "master"
+      ],
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "construction.modules.piece-1": {
+      "label": "STRUCTURE / FOLIAGE",
+      "subject": "Show the join from curved limb to short bracket twig and one flattened overlapping leaf pad; expose grain direction and moss as separate dressing.",
+      "purpose": "Show the join from curved limb to short bracket twig and one flattened overlapping leaf pad; expose grain direction and moss as separate dressing.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 21,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-2": {
+      "label": "BARK / FELT",
+      "subject": "Carved wood with grain following the bend, restrained moss where the roots meet the ground, flatter sage/olive felt clusters with some lifted honey-green tips. No fruit, pendants or integral glow.",
+      "purpose": "Carved wood with grain following the bend, restrained moss where the roots meet the ground, flatter sage/olive felt clusters with some lifted honey-green tips. No fruit, pendants or integral glow.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 22,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-3": {
+      "label": "FROST CAP",
+      "subject": "One removable cap on a bare branch.",
+      "purpose": "One removable cap on a bare branch.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 23,
+      "references": [
+        "master"
+      ]
+    },
+    "construction.modules.piece-4": {
+      "label": "DECOR MOUNT",
+      "subject": "Show the detachable ornament tie and the unobstructed clearance.",
+      "purpose": "Show the detachable ornament tie and the unobstructed clearance.",
+      "from": "§1 Sheet layout / Components & swatches and Dressings",
+      "order": 24,
+      "references": [
+        "master"
+      ]
+    },
+    "identity.look-closer.detail-1": {
+      "label": "DECOR MOUNT",
+      "subject": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "purpose": "Close-up of the removable cord and bearing branch. No intersecting leaves.",
+      "from": "§1 Sheet layout / Dressings",
+      "order": 25,
+      "references": [
+        "master"
+      ]
+    }
+  }
+}

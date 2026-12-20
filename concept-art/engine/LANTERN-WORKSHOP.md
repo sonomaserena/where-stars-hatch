@@ -1,0 +1,9 @@
+# The Lantern Workshop
+
+Serena approved this small concept-art operation on December 20, 2026. It works inside the existing Where Stars Hatch Concept Art Studio; it is not a new service or a new approval system.
+
+**One queue, one coordinator.** Momo checks active assignments and existing art, then saves each batch's full plans and Studio guides to GitHub. Request one founder decision on the exact saved revisions, not a decision per panel. After plan approval, generate the batch in priority order, check the full contact sheet and return one review of the actual artwork. Only the founder's artistic verdict advances an output to accepted art. Registration includes exact pixels and checksum; model readiness remains Asset Foundry's separate job. Keep a human-readable next action and reuse the existing register and Studio status, not a parallel list.
+
+**Pilot LW-01.** Start with [T04 Woodland](plans/T04-species-turnaround-r01.md), then [T05 Whispering](plans/T05-species-turnaround-r01.md) and [T06 Moonleaf](plans/T06-species-turnaround-r01.md). T03 r01 remains accepted; T02's separate artistic review remains untouched. Test whether the three silhouettes stay distinct at thumbnail size, whether the same wood survives across seasons and turntable views, and whether any repair can be confined to a panel. Produce no new game assets on the strength of concept acceptance alone.
+
+Momo coordinates and can bring in a bounded reviewer if useful. No permanent staffing, new tools, schedules, paid providers or game changes are part of this pilot.

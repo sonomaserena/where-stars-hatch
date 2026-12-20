@@ -2929,7 +2929,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "note": "Verify external holdings before planning."
+      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "planPaths": [
+        "concept-art/engine/plans/T04-species-turnaround-r01.md"
+      ]
     },
     {
       "id": "T05-species-turnaround",
@@ -2943,7 +2946,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "note": "Verify external holdings before planning."
+      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "planPaths": [
+        "concept-art/engine/plans/T05-species-turnaround-r01.md"
+      ]
     },
     {
       "id": "T06-species-turnaround",
@@ -2957,7 +2963,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "note": "Verify external holdings before planning."
+      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "planPaths": [
+        "concept-art/engine/plans/T06-species-turnaround-r01.md"
+      ]
     },
     {
       "id": "G01-patch-study",

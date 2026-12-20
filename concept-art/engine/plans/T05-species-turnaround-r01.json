@@ -1,0 +1,23 @@
+{
+  "code": "T05",
+  "revision": 1,
+  "category": "tree",
+  "title": "Whispering Tree — species turnaround",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "175af9c36a5dc2aff48ca5bcf2ee349fc04c8a5e"
+    }
+  ],
+  "identity": "The old, leaning one: a long curved trunk lifts diagonally toward light, held by a broad, uneven fan of roots. Irregular flattened sage-and-olive crowns sit in separated islands with a clear arch beneath the high limb. Preserve the asymmetry and open sky; don’t straighten the trunk or replace it with bushy tiers.",
+  "materials": "Carved wood with grain following the bend, restrained moss where the roots meet the ground, flatter sage/olive felt clusters with some lifted honey-green tips. No fruit, pendants or integral glow.",
+  "scale": "Proposed width 1.20H across roots and crown; main arch underside near 0.44H; neutral doll at 0.35H as a relative scale marker only.",
+  "states": "Open islands of soft sage tip leaves, leaving the signature arch intact. Separated broad olive pads and sage tips; empty sky stays visible between pads. Dry honey-olive and aged russet patches, a few thinned islands, same torsion and lean. Bare diagonal and root fan, light frost along the top of the high limb; no built-in decorations.",
+  "clearances": "Fix the base/ground pivot, the bend above it, the rising diagonal beam and a short opposing limb. Front should clearly show the lean, the foreshortened side should visibly shorten it, and the rear should reverse the screen-space lean without cloning front surface details. Root plan shows the spread opposite the lean and the wide mossy root toes. Lights, foliage and frost attach as separate layers.",
+  "variation": "Change only view, seasonal dressing and optional light overlay. Keep the rooted trunk and main forks unchanged.",
+  "sourceStatus": "Founder-approved collection sheet inspected; no individual sheet found in accessible holdings. Plan awaits exact-revision approval."
+}
