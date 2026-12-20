@@ -57,4 +57,4 @@ Decision (Claude, under the founder's standing direction on routine reversible c
 
 ## Next
 
-The packed doll was accepted on Serena's phone (“He looks great”). The hatchlings and budlings stay unpacked: the game paints and pins them from their raw data at load (D-063). Texture compression is tested and on hold (above). Texture compression needs the native gltfpack or KTX-Software tools, which this session couldn't build.
+The packed doll was accepted on Serena's phone (“He looks great”). The hatchlings and budlings stay unpacked: the game paints and pins them from their raw data at load (D-063). Texture compression is tested and on hold (above).
