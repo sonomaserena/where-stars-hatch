@@ -1,0 +1,422 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-010-working-orrery-r01",
+  "planSha256": "4b6f9b2d94423f0ee97acb525019cbffd65624df4fade6ad716d66c2e5eb4af4",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 4
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The Garden Orrery of The Hearth Between Two Stars, exactly as accepted on COL-033: a round honey-wood base 0.4 m across on four bun feet, its rim cut with a groove where small carved found pieces wait (a star, an acorn, a flower, a leaf), a brass post rising to a small gold sun, and two brass rings at different tilts turning independently round it. Each ring has twelve small notches with no signs and one tiny star marking its start, and a thin enamel band in its person's colour (examples lavender and dusty rose); a small brass pointer at the front of the rim. Pieces sit on the rings by little pegs. It stands on a small round honey-wood stand, top 0.45 m at +0.7, one turned pedestal on three curved feet, from the same hand as the accepted table. No glyphs, signs or readable writing.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; rings, post, pointer; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; pale carved pieces; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Example ring band; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "Example ring band; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch; leaf pieces; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "orrery",
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "role": "Accepted Garden Orrery as an object. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted table and furniture hand for the stand.",
+      "required": true
+    },
+    {
+      "id": "desk",
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "role": "Accepted writing desk under the stained glass, beside the Orrery's corner.",
+      "required": false
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the reading corner and stained glass.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling watching.",
+      "required": false
+    }
+  ],
+  "text": {
+    "object.header.title": "PRP-010 — The Garden Orrery",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE KEEPSAKE",
+    "object.sidebar.identity-text": "Two brass rings for two people's skies. Set the pieces you find, turn the rings home, and a memory plays.",
+    "object.sidebar.use-text": "Find a piece, place it, turn both rings until their stars meet the pointer, remember. Drag, tap or keyboard; still in reduced motion.",
+    "object.sidebar.family-text": "As accepted on COL-033; stand from the same hand as the accepted table. Equal rings, either view.",
+    "object.sidebar.sources-text": "PRP-010 working Orrery r01 · source ec7d066 · COL-033, FUR-012, game design and cottage spec §5 · approved under D-066.",
+    "variations.production-notes.text": "No signs, glyphs or readable writing. No real chart data in art. Ring colours are examples. Timing is tuned in prototype."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The Orrery on its stand straight on, as accepted: honey base on bun feet with pieces in the groove, brass post and gold sun, the two brass rings at their tilts, the brass pointer at the front of the rim.",
+      "purpose": "Front",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same from the front left, the stand's turned pedestal and three curved feet below.",
+      "purpose": "Three-quarter",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "From the side: the rings' tilts, the post, the base and the stand's height.",
+      "purpose": "Side",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "From behind: the back of the base, the rings' far curves, the pointer seen beyond the sun.",
+      "purpose": "Back",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan: base, groove, pointer, both rings with their twelve notches and start stars, a placed pair shown at a sample angle, sizes.",
+      "purpose": "Top",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Waiting",
+      "required": true,
+      "subject": "Rings bare, a few found pieces resting in the groove, the sun quiet, daylight from the stained glass.",
+      "purpose": "Waiting",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Placing",
+      "required": true,
+      "subject": "A doll's hand setting a small carved acorn onto the inner ring, a pressed-flower piece already waiting on the outer ring.",
+      "purpose": "Placing",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Turning",
+      "required": true,
+      "subject": "Both rings turned so their little stars meet the brass pointer, the acorn and the flower now standing side by side, a soft chime-like glow from the sun.",
+      "purpose": "Turning",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Working",
+      "required": true,
+      "subject": "Many pairs set on the rings, the sun warm, the rings drifting, the Orrery a lived-in keepsake in evening lamplight.",
+      "purpose": "Working",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "The mechanism",
+      "required": true,
+      "subject": "Section through base and post: the two ring bearings, each ring's turning collar, the notches, the pointer, the groove, the pegs that seat a piece, and how the stand holds the base.",
+      "purpose": "The mechanism",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Turning a ring",
+      "required": true,
+      "subject": "The three ways to turn: dragging a ring, tapping its two arrow pegs, and the keyboard, with the reduced-motion setting that places the rings directly, and the sequence find → place → turn → remember.",
+      "purpose": "Turning a ring",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery"
+      ],
+      "exclude": "Shading, illustration inside the drawing, zodiac signs or real chart data. Labels come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll standing at the Orrery turning the outer ring with one finger, a bear Budling on tiptoe at the stand's foot, chin up, watching the sun glow.",
+      "purpose": "With a resident",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Sun",
+      "required": true,
+      "subject": "Close view of the gold sun on its brass post, warm.",
+      "purpose": "Sun",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Notches and star",
+      "required": true,
+      "subject": "Close view of a ring's small notches and the tiny star that marks its start meeting the brass pointer.",
+      "purpose": "Notches and star",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "A piece",
+      "required": true,
+      "subject": "Close view of a carved acorn piece with its little peg, seated on a ring.",
+      "purpose": "A piece",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "The groove",
+      "required": true,
+      "subject": "Close view of the base's rim groove with a fallen star, a leaf and a shell waiting.",
+      "purpose": "The groove",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "Two colours",
+      "required": true,
+      "subject": "Close view of the two rings' thin enamel bands, one lavender and one dusty rose as example colours, the same width and finish.",
+      "purpose": "Two colours",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "First pair",
+      "required": true,
+      "subject": "Just one pair set, side by side, and the rest of the rings bare. The Orrery has just begun working.",
+      "purpose": "First pair",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Across the sky",
+      "required": true,
+      "subject": "A pair standing straight across from each other on the two rings, an opposition, the sun between them.",
+      "purpose": "Across the sky",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Waiting for a partner",
+      "required": true,
+      "subject": "One piece set on its ring and its partner's place still empty, as when the other person has not added theirs yet.",
+      "purpose": "Waiting for a partner",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "In the corner",
+      "required": true,
+      "subject": "The Orrery on its stand in the reading corner in front of the wall shelf, the desk and stained glass beside it, the rug's edge in front.",
+      "purpose": "In the corner",
+      "from": "PRP-010 working Orrery plan §4",
+      "references": [
+        "orrery",
+        "desk",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, zodiac signs, glyphs or symbols, chart lines, other furniture beyond what the panel names, people unless asked, redesign of the accepted Orrery. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Turning feel, chime and drift are tuned in prototype.",
+    "ARC-001-furnished places the stand.",
+    "Which encounters give which pieces belongs to Little Moments of Discovery."
+  ]
+}

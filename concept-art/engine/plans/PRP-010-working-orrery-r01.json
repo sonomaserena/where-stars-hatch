@@ -1,0 +1,55 @@
+{
+  "code": "PRP-010",
+  "revision": 1,
+  "category": "prop",
+  "title": "The Garden Orrery — working Orrery focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "ec7d0668cebedc6e8ee63dd8856ff6b30922bcaa"
+    }
+  ],
+  "identity": "The Garden Orrery of The Hearth Between Two Stars, exactly as accepted on COL-033: a round honey-wood base 0.4 m across on four bun feet, its rim cut with a groove where small carved found pieces wait (a star, an acorn, a flower, a leaf), a brass post rising to a small gold sun, and two brass rings at different tilts turning independently round it. Each ring has twelve small notches with no signs and one tiny star marking its start, and a thin enamel band in its person's colour (examples lavender and dusty rose); a small brass pointer at the front of the rim. Pieces sit on the rings by little pegs. It stands on a small round honey-wood stand, top 0.45 m at +0.7, one turned pedestal on three curved feet, from the same hand as the accepted table. No glyphs, signs or readable writing.",
+  "materials": "Honey wood, muted brass, gold-leaf sun, thin enamel ring bands, small carved and painted pieces. Matte wood, softly polished brass. Daylight through stained glass; one evening lamplight state.",
+  "scale": "Base 0.4 m across; rings 0.24 and 0.34; pieces about 0.03; stand top 0.45 at +0.7. Common scale with a 1.7 m doll and the accepted furniture. Provisional.",
+  "states": "Waiting with pieces in the groove; placing a piece; turning both rings home so a pair stands at its true angle; working with many pairs, rings drifting.",
+  "clearances": "Proposed at about 305 degrees, 2.4 m from the centre, in front of the wall shelf, about 0.35 m clear of the desk chair pulled out. ARC-001-furnished places it exactly.",
+  "variation": "First pair; an opposition; a piece waiting for its partner; in the reading corner.",
+  "sourceStatus": "COL-033 accepted (the object); FUR-012 accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

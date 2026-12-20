@@ -5226,7 +5226,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Primary identity is PRP-010; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+      "note": "Primary identity is PRP-010; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-010-working-orrery-r01.md"
+      ]
     },
     {
       "id": "PRP-013-clock-motion",
