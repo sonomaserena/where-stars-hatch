@@ -1,8 +1,9 @@
 # BOT-010 · Daisy | Focused species study r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
+- Rendering approval: “Render all three” on December 20, 2026 at 2:49 a.m. Pacific covers the exact [saved r01 plan and guide](https://github.com/sonomaserena/where-stars-hatch/blob/50a9f01d5174b2cef9af68307d0e883f2540d977/concept-art/engine/plans/BOT-010-species-study-r01.md). Artistic acceptance is separate.
 - Lantern Workshop LW-07 · `BOT-010-species-study` · required focused botanical study, under BOT-001 and COL-BOT-04.
-- Planned concept artwork: `concept-art/environment/BOT-010-species-study-r01.png`. A companion plate is acceptable only if the full approved coverage will not fit legibly. No artwork generated or accepted.
+- Planned concept artwork: `concept-art/environment/BOT-010-species-study-r01.png`. A companion plate is acceptable only if the full approved coverage will not fit legibly. No artwork accepted.
 
 ## 1. Art direction and panels
 
