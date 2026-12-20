@@ -105,3 +105,10 @@ The places a cottage keeps its letters, from the same hand as the accepted honey
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the Starpost system (PRP-024). No game change.
+
+## Review record
+
+Founder accepted both Correspondence Displays pages on 2026-12-20 after independent visual review. Approved for concept art only. Personal letters stay folded and sealed unless both people agree to display the words. The furnished plan governs physical placement; the cutaway and schematics do not verify fit, door or lid swing, or behavior. No final stationery approval and no game changes.
+
+- Page 1: [COL-047-overview-r01.png](../../places/COL-047-overview-r01.png) · SHA-256 `75fc4193c9de5d36ace06d16a4d187dd763257df6b571162edd06a949ea75e3c`.
+- Page 2: [COL-047-overview-r01-page-2.png](../../places/COL-047-overview-r01-page-2.png) · SHA-256 `9f818db832e2d34ac380e5732c5ed6f5307238f7f9802d08f0ba8aa6fd848898`.

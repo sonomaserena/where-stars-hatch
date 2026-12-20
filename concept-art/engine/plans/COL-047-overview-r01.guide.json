@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-047-overview-r01",
-  "planSha256": "814552199eb99166b46db0329f2e31c70765402541e12de6e23df3a2b7dbe6b1",
+  "planSha256": "409db8932fc5479e46943dcaec3e5bd4dcd2d9c774e4e4de68608f9d2b190267",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
