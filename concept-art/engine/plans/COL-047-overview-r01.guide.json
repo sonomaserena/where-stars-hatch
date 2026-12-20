@@ -1,0 +1,386 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-047-overview-r01",
+  "planSha256": "814552199eb99166b46db0329f2e31c70765402541e12de6e23df3a2b7dbe6b1",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "details": 4,
+      "materials": 6,
+      "members": 6
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The correspondence displays of The Hearth Between Two Stars, by the same hand as the accepted honey-wood furniture and textiles: honey wood, cream linen and paper, dusty-rose and lavender ribbon, painted small flowers, muted brass. Curated and bounded, private by default. DEC-019 a 0.8 x 0.6 m honey-framed cream linen board with a lattice of rose and lavender ribbons on brass studs, holding about eight things. PRP-017 the Certificate of Hatching on decorated parchment in a honey frame (portrait, two star marks, tiny footprint, lettering only as soft unreadable lines), small cord-hung honey frames on the picture rail, and pencil height marks on the honey door casing with two faint dotted lines and a soft winged silhouette above. FUR-014 a honey keepsake chest with a gently domed painted lid, brass hasp and corner caps, on bun feet. FUR-012 the small writing desk as planned. PRP-025 envelopes in cream, peach, sage and lavender with deckled edges, string, ribbon and rose wax. PRP-028 illustrated postcards: botanical, pond, landscape, fungi, celestial. No readable writing, numbers or dates; a real-person letter is shown only folded with its seal.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here linen and paper; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; ribbon and wax; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted Living & storage furniture: honey wood, turned details, painted panels. Match the hand.",
+      "required": true
+    },
+    {
+      "id": "textiles",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Accepted textiles and decor: ribbon, embroidery, brass. Surface language.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: picture rail, the door and the keepsakes corner, the reading wall.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-047 — Correspondence displays",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE DECOR",
+    "lineup.sidebar.collection-text": "Letter board, certificate and framed memories, keepsake chest, writing desk, envelopes and resident postcards.",
+    "lineup.sidebar.shared-text": "Same hand as the furniture and textiles. Curated and bounded; private by default.",
+    "lineup.sidebar.differences-text": "Ribbon board, parchment and frames, a painted chest, paper in four colours, five postcard styles.",
+    "lineup.sidebar.sources-text": "COL-047 r01 · source a4a0ae2 · COL-015, COL-034, ARC-001 interior, FUR-012 and COL-033 plans inspected · approved under D-066.",
+    "lineup.lineup.note": "One scale with the accepted furniture · no readable writing",
+    "members.production-notes.text": "Board holds about eight things. A real-person letter is pinned folded with its seal unless both agreed. Everything shown can be previewed and taken down."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Letter board",
+      "required": true,
+      "subject": "DEC-019: a honey-framed cream linen board crossed by a lattice of dusty-rose and lavender ribbons with small brass studs, three postcards and a folded letter tucked under the ribbons.",
+      "purpose": "Letter board",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Certificate and frames",
+      "required": true,
+      "subject": "PRP-017: the Certificate of Hatching in a honey frame (decorated parchment, a small companion portrait, two star marks, a tiny footprint, its lettering only soft unreadable lines), and two small honey frames hanging from a picture rail on cord.",
+      "purpose": "Certificate and frames",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Keepsake chest",
+      "required": true,
+      "subject": "FUR-014: a honey-wood chest with a gently domed lid, painted bands of small flowers, a brass hasp and corner caps, on low bun feet, closed.",
+      "purpose": "Keepsake chest",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Writing desk",
+      "required": true,
+      "subject": "FUR-012 as planned: the small honey desk on turned legs with its arched gallery of pigeonholes, letters in two of them.",
+      "purpose": "Writing desk",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Envelopes",
+      "required": true,
+      "subject": "PRP-025: a small fan of envelopes in cream, peach, sage and lavender with deckled edges, one string-tied, one closed with rose wax.",
+      "purpose": "Envelopes",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Postcards",
+      "required": true,
+      "subject": "PRP-028: five illustrated postcards side by side: a botanical, a pond scene, a little landscape, a fungi sketch and a celestial motif.",
+      "purpose": "Postcards",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The members in value only on one ground line in metres, the board and certificate at their hanging heights, with a 1.7 m doll and a Hatchling.",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, with the letter board above the wall shelf by the desk, the certificate by the door, two frames on the picture rail and the keepsake chest in the keepsakes corner. The question is whether each reads at that size.",
+      "purpose": "From the game camera",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, any furniture other than the accepted and approved cottage pieces, people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll tucking a postcard under a ribbon on the letter board, a bear Budling beside them holding up a folded letter to be pinned next.",
+      "purpose": "With a resident",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior",
+        "budling"
+      ],
+      "exclude": "Readable writing, text, numbers, other furniture beyond the wall shelf and desk, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Ribbon and stud",
+      "required": true,
+      "subject": "Close view of a postcard's corner held under a crossing of rose and lavender ribbon at a brass stud on the linen.",
+      "purpose": "Ribbon and stud",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Star marks and footprint",
+      "required": true,
+      "subject": "Close view of the certificate's corner: two small star marks and a tiny footprint signature on decorated parchment.",
+      "purpose": "Star marks and footprint",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Height marks",
+      "required": true,
+      "subject": "Close view of the honey door casing with short pencil ticks at three heights, two faint dotted lines above, and the soft shadow of a winged future shape at the top. No numbers or dates drawn.",
+      "purpose": "Height marks",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Hasp",
+      "required": true,
+      "subject": "Close view of the keepsake chest's brass hasp and a painted band of small flowers on its domed lid.",
+      "purpose": "Hasp",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "textiles",
+        "interior"
+      ],
+      "exclude": "Readable writing, text, numbers, dates, glyphs, zodiac symbols or chart lines, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Letter board",
+      "required": true,
+      "subject": "Front and section of DEC-019: frame, linen, the ribbon lattice and studs, and its bounded capacity of about eight items.",
+      "purpose": "Letter board",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "By the door",
+      "required": true,
+      "subject": "Elevation of the wall and door casing just left of the door: the certificate at about +1.3, the height marks with Hatchling, Budling and Bloom estimates, the dotted future lines and the silhouette's place.",
+      "purpose": "By the door",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Frames on the rail",
+      "required": true,
+      "subject": "The picture rail at +2.1 with cord-hung frames in three sizes and their spacing, and the bounded number of frame spots.",
+      "purpose": "Frames on the rail",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Keepsake chest",
+      "required": true,
+      "subject": "Front, side and top of FUR-014 with sizes and the lid's swing.",
+      "purpose": "Keepsake chest",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Private by default",
+      "required": true,
+      "subject": "A simple sequence of four small drawings: a letter in the book; a preview; the same letter pinned, framed or put in the chest; and taken down. Beside it, a real-person letter pinned folded with its seal showing.",
+      "purpose": "Private by default",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Where they go",
+      "required": true,
+      "subject": "Ground plan of the reading corner and the keepsakes and entry zone with the board, desk, certificate, height marks, picture-rail frame spots, keepsake chest and the floor hatch, furniture as outlines.",
+      "purpose": "Where they go",
+      "from": "COL-047 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Full stationery, seals, stamps and postcards are COL-043, COL-044 and COL-046.",
+    "ARC-001-furnished fixes frame spots and places the chest beside the floor hatch."
+  ]
+}

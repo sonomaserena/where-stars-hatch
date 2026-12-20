@@ -1,0 +1,63 @@
+{
+  "code": "COL-047",
+  "revision": 1,
+  "category": "decor",
+  "title": "Correspondence displays — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01-page-2.png",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "design/starpost.md",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-012-correspondence-r01.md",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "a4a0ae2d09f65f55041ace7d299b2422c7128ec5"
+    }
+  ],
+  "identity": "The correspondence displays of The Hearth Between Two Stars, by the same hand as the accepted honey-wood furniture and textiles: honey wood, cream linen and paper, dusty-rose and lavender ribbon, painted small flowers, muted brass. Curated and bounded, private by default. DEC-019 a 0.8 x 0.6 m honey-framed cream linen board with a lattice of rose and lavender ribbons on brass studs, holding about eight things. PRP-017 the Certificate of Hatching on decorated parchment in a honey frame (portrait, two star marks, tiny footprint, lettering only as soft unreadable lines), small cord-hung honey frames on the picture rail, and pencil height marks on the honey door casing with two faint dotted lines and a soft winged silhouette above. FUR-014 a honey keepsake chest with a gently domed painted lid, brass hasp and corner caps, on bun feet. FUR-012 the small writing desk as planned. PRP-025 envelopes in cream, peach, sage and lavender with deckled edges, string, ribbon and rose wax. PRP-028 illustrated postcards: botanical, pond, landscape, fungi, celestial. No readable writing, numbers or dates; a real-person letter is shown only folded with its seal.",
+  "materials": "Honey wood, cream linen, parchment and paper, dusty-rose and lavender ribbon, pencil, wax, painted flowers, muted brass. Matte, visible grain and weave. Neutral daylight.",
+  "scale": "Common metre scale with the accepted furniture, a 1.7 m doll and a Hatchling. Board 0.8 x 0.6 m; certificate 0.3 x 0.4 m at about +1.3; frames 0.15 to 0.25 m on the +2.1 picture rail; chest 0.7 x 0.4 x 0.45 m; envelopes about 0.16 x 0.11 m; postcards about 0.15 x 0.1 m. Provisional.",
+  "states": "Board with a few items; chest closed; a real-person letter pinned folded with its seal; items previewed, pinned, framed, stored and taken down.",
+  "clearances": "Board above the wall shelf near 307 degrees beside the desk; certificate left of the door at about 345; height marks on the door casing; chest in the keepsakes corner at about 335 beside the floor hatch, clear of the door swing; frames at bounded picture-rail spots. ARC-001-furnished fixes them.",
+  "variation": "Refine ribbon, painting and frame detail. Stationery, seals and postcards get full designs on COL-043, COL-044 and COL-046.",
+  "sourceStatus": "COL-015, COL-034 and ARC-001 interior accepted; FUR-012 and COL-033 approved. Plan approved under D-066 (founder pre-approval). No game change."
+}
