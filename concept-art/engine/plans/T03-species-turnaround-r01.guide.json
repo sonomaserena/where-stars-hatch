@@ -1,0 +1,165 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "T03-species-turnaround-r01",
+  "family": "environment-tree@1",
+  "author": "Momo, 2026-12-20",
+  "notes": "Retrospective appearance plate guide. It does not approve this plan for generation or certify mandatory technical slots.",
+  "consistency": "Retain the same low fork, stocky roots and broad crown; foliage, flowers, fruit and frost are dressing.",
+  "references": [
+    {
+      "id": "trees",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "role": "T03 upper-right species identity",
+      "required": true
+    }
+  ],
+  "panels": {
+    "identity.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Match the broad crown and low branch fork.",
+      "purpose": "Match the broad crown and low branch fork.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.turnaround.left": {
+      "label": "LEFT",
+      "subject": "Show the left side; verify it separately for geometry.",
+      "purpose": "Show the left side; verify it separately for geometry.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.turnaround.back": {
+      "label": "REAR",
+      "subject": "Keep the same underlying branch structure.",
+      "purpose": "Keep the same underlying branch structure.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.turnaround.right": {
+      "label": "RIGHT",
+      "subject": "Show the right side; verify it separately for geometry.",
+      "purpose": "Show the right side; verify it separately for geometry.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.turnaround.three-quarter": {
+      "label": "3/4",
+      "subject": "Use the summer view as the three-quarter appearance reference.",
+      "purpose": "Use the summer view as the three-quarter appearance reference.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Fresh foliage and pale blossoms, no ripe fruit.",
+      "purpose": "Fresh foliage and pale blossoms, no ripe fruit.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Full green canopy and small developing fruit.",
+      "purpose": "Full green canopy and small developing fruit.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Russet leaves and ripe red apples.",
+      "purpose": "Russet leaves and ripe red apples.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "identity.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Bare branches with restrained frost, no fruit.",
+      "purpose": "Bare branches with restrained frost, no fruit.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "construction.structure.bare-front": {
+      "label": "BARE BRANCHING",
+      "subject": "Show the main fork and open sky gaps without frost.",
+      "purpose": "Show the main fork and open sky gaps without frost.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "construction.modules.piece-1": {
+      "label": "BRANCHLET",
+      "subject": "Show the foliage attachment.",
+      "purpose": "Show the foliage attachment.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "construction.modules.piece-2": {
+      "label": "FELT LEAF CLUSTER",
+      "subject": "Show the layered reusable foliage.",
+      "purpose": "Show the layered reusable foliage.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "construction.modules.piece-3": {
+      "label": "BLOSSOM",
+      "subject": "Show the spring accent separately.",
+      "purpose": "Show the spring accent separately.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    },
+    "construction.modules.piece-4": {
+      "label": "APPLE",
+      "subject": "Show the autumn fruit separately.",
+      "purpose": "Show the autumn fruit separately.",
+      "from": "Production specification, Panel layout and review",
+      "mode": "supplied",
+      "references": [
+        "trees"
+      ]
+    }
+  },
+  "open": [
+    {
+      "text": "This approved appearance sheet does not provide measured side geometry, a root plan, or technical scale. Do not treat template gaps as accepted production views.",
+      "blocking": true
+    }
+  ]
+}

@@ -2908,8 +2908,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "Verify external holdings before planning."
+      "status": "art-approved",
+      "note": "Founder accepted the exact r01 PNG as concept artwork on December 20, 2026. Side depth and technical geometry are not validated.",
+      "referencePaths": [
+        "concept-art/environment/T03-species-turnaround-r01.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/T03-species-turnaround-r01.md"
+      ]
     },
     {
       "id": "T04-species-turnaround",

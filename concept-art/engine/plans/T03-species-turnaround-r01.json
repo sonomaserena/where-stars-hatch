@@ -1,0 +1,23 @@
+{
+  "code": "T03",
+  "revision": 1,
+  "category": "tree",
+  "title": "Orchard Apple Tree — species turnaround",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "511bffff76dfd68cb9f5b9a79e2c0ddbbde9d7b8"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "511bffff76dfd68cb9f5b9a79e2c0ddbbde9d7b8"
+    }
+  ],
+  "identity": "Short carved chestnut trunk splitting low beneath a wide, irregular, sage-green crown. Rosy apples and open gaps beneath the fork. Use the T03 upper-right tree from the master.",
+  "materials": "Painted warm wood; clustered felt leaves; individual blossoms, fruit and removable pale frost.",
+  "scale": "Use a common ground line and consistent full-tree scale. Preserve the trunk lean, crown footprint and root flare.",
+  "states": "One shared skeleton across spring blossom, summer leaf, autumn ripe fruit and leaf fall, and winter bare branches. Show frost off and on.",
+  "clearances": "Keep the low trunk open and fruit visibly attached. Side depth and root/branch geometry require separate blockout evidence.",
+  "variation": "Change view or season only, not the underlying tree. The accepted image is an appearance target, not measured geometry.",
+  "sourceStatus": "Exact rendered sheet founder-approved on 2026-12-20 for artwork only. Retrospective plan; not approved for new generation."
+}
