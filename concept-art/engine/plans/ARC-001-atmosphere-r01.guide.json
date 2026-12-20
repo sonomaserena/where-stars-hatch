@@ -1,0 +1,395 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-001-atmosphere-r01",
+  "planSha256": "e55a1170faee8a02b6bdd352a616103f4186ca99c8262daa3f18311fe3881c80",
+  "family": "atmosphere-phases@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "phases": 6,
+      "crops": 4,
+      "materials": 7,
+      "profiles": 2,
+      "accents": 4
+    },
+    "hiddenSections": [
+      "modes"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "The Hearth Between Two Stars furnished, from the same hand as the accepted cottage sheets on parchment: the round cottage exactly as ARC-001-furnished, seen from one fixed master view (high in front of the door, about 35° down, front wall cut down, front quarter of the roof removed). Only light, weather, season and decor change: pale gold morning through the round and arched windows, warm afternoon with colour from the round stained glass, peach and lavender dusk with lamp and woodstove lit, blue snowy night lit by fire, lamp, candle and a pale moonlit circle. Warm local pools of light, no heavy bloom, nothing flashing. The accepted bear Budling unchanged. The Cottage Window: the round front window glowing behind a half-drawn curtain, rain or snow on the glass.",
+  "swatches": {
+    "phases.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "phases.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "phases.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; dusk and winter shadow; not final."
+    },
+    "phases.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "phases.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "phases.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; lamplight and fireglow; not final."
+    },
+    "phases.materials.swatch-7": {
+      "name": "Sea glass",
+      "hex": "#A9C9C2",
+      "valueSource": "COL-033 accepted; moonlight and snow light; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior and master camera. Furnish as ARC-001-furnished.",
+      "required": true
+    },
+    {
+      "id": "exterior",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Accepted exterior: the round front window, shutters, rose shingles and chimney.",
+      "required": true
+    },
+    {
+      "id": "outside",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-3.png",
+      "role": "Accepted seasonal and decorative exterior states.",
+      "required": true
+    },
+    {
+      "id": "decor",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Accepted rugs, curtains, candle and lights.",
+      "required": true
+    },
+    {
+      "id": "decor2",
+      "path": "concept-art/places/COL-034-overview-r01-page-2.png",
+      "role": "Accepted decor, page 2.",
+      "required": true
+    },
+    {
+      "id": "hearth",
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "role": "Accepted woodstove and its glow.",
+      "required": true
+    },
+    {
+      "id": "sleep",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted nest, blankets, quilts and armchairs.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling. Shown unchanged.",
+      "required": false
+    }
+  ],
+  "text": {
+    "phases.header.title": "ARC-001 — Atmosphere",
+    "phases.header.kicker": "CELESTIAL FOLKCRAFT · LIGHT & SKY",
+    "profiles.production-notes.text": "Season, time of day, weather and each decor layer vary independently; the sheet shows one of each. Pair accents are invented. Nothing flashes. Paths and faces stay readable in every phase."
+  },
+  "groups": {},
+  "panels": {
+    "phases.phases.phase-1": {
+      "mode": "generate",
+      "label": "Spring morning",
+      "required": true,
+      "subject": "The furnished cottage from the master view on a clear spring morning. Pale gold light through the round and arched windows lays two long shapes across the honey floor. Spring flowers in the vase on the table, the curtains open, the stove banked low. The bear Budling stretching in its nest. No decor layers.",
+      "purpose": "Spring morning",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "sleep",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio."
+    },
+    "phases.phases.phase-2": {
+      "mode": "generate",
+      "label": "Summer afternoon",
+      "required": true,
+      "subject": "The same view on a warm summer afternoon. The round window stands open, a little breeze in the curtain. The stained glass lays soft lavender and honey colour across the desk and the floor in front of it. The stove is out. The room is at its brightest.",
+      "purpose": "Summer afternoon",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "decor"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.phases.phase-3": {
+      "mode": "generate",
+      "label": "Autumn dusk, rain",
+      "required": true,
+      "subject": "The same view at autumn dusk in rain. Peach and lavender sky in the windows, rain running down the glass, a russet blanket over the right armchair. The lamp and the stove are lit, two warm pools on the rug and the hearth stones. The rest of the room falls into soft shadow.",
+      "purpose": "Autumn dusk, rain",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "hearth",
+        "decor"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.phases.phase-4": {
+      "mode": "generate",
+      "label": "Winter night, snow",
+      "required": true,
+      "subject": "The same view on a snowy winter night. Snow banked on the outside sills, the windows deep blue. The stove glowing, the lamp lit, a pale circle of moonlight under the round window. Thicker quilts on the loft beds. The Budling asleep in its nest. No decor layers: winter on its own.",
+      "purpose": "Winter night, snow",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "hearth",
+        "sleep",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.phases.phase-5": {
+      "mode": "generate",
+      "label": "Winter night, cozy",
+      "required": true,
+      "subject": "Phase 4 exactly, with the cozy layer on: small warm lights along the picture rail, a candle lit on the table, a ribbon tied on the stair rail. Nothing else changes.",
+      "purpose": "Winter night, cozy",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "decor",
+        "decor2"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.phases.phase-6": {
+      "mode": "generate",
+      "label": "Winter night, festive",
+      "required": true,
+      "subject": "Phase 5 exactly, with the festive layer added: an evergreen garland across the mantel, a wreath on the inside of the door, a few ornaments hanging from the loft rail, a festive cloth on the table. Warm and restrained, nothing flashing.",
+      "purpose": "Winter night, festive",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "decor",
+        "decor2",
+        "outside"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.crops.crop-1": {
+      "mode": "generate",
+      "label": "The Cottage Window, outside",
+      "required": true,
+      "subject": "From the garden path on a snowy evening, close on the round front window under the rose shingles. Snow on the sill and the shutters. Warm gold light behind a half-drawn curtain, and the bear Budling's small dark silhouette passing behind the glass. Chimney smoke drifting in the blue air.",
+      "purpose": "The Cottage Window, outside",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "exterior",
+        "outside",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.crops.crop-2": {
+      "mode": "generate",
+      "label": "The Cottage Window, inside",
+      "required": true,
+      "subject": "From inside, close on the same round window on a rainy night. Rain running down the glass, the dark garden beyond, the fishbowl on the sill catching the lamp. The Budling curled in the nest below, watching the rain.",
+      "purpose": "The Cottage Window, inside",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "sleep",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.crops.crop-3": {
+      "mode": "generate",
+      "label": "Rest by the fire",
+      "required": true,
+      "subject": "Close on the hearth and the armchairs on a quiet evening. The stove glowing, a mug on the arm of a chair, a book face down, the knitting basket at the hearth, the Budling asleep on the rug before the fire. Nothing to do, and nothing missing.",
+      "purpose": "Rest by the fire",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "hearth",
+        "sleep",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.crops.crop-4": {
+      "mode": "generate",
+      "label": "The loft at night",
+      "required": true,
+      "subject": "Close on the loft from the stair landing at night: the two quilted beds either side of the breast, a crescent nightlight glowing on each dormer sill, moonlight on the quilts, the warm glow of the stove rising from below the rail.",
+      "purpose": "The loft at night",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "phases.values.path": {
+      "mode": "supplied",
+      "label": "Path value",
+      "required": true,
+      "subject": "The ground and loft plans with the routes from the furnished sheet, each phase's darkest floor value plotted along them. Every route, the stair and its curtail step stay at or above the readable line, phase 4 included.",
+      "purpose": "Path value",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    },
+    "phases.values.face": {
+      "mode": "supplied",
+      "label": "Face value",
+      "required": true,
+      "subject": "A doll's face and the Budling's face as small value studies in each phase, the darkest shown beside the readable line. Every face stays readable.",
+      "purpose": "Face value",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    },
+    "profiles.profiles.profile-1": {
+      "mode": "generate",
+      "label": "Pair A at night",
+      "required": true,
+      "subject": "Phase 5 with the accents an invented pair's chart would derive: lavender-and-honey quilts on the loft, a sage ribbon on the stair rail, the cozy lights warm white. Same room, same furniture.",
+      "purpose": "Pair A at night",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "decor",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "profiles.profiles.profile-2": {
+      "mode": "generate",
+      "label": "Pair B at night",
+      "required": true,
+      "subject": "Phase 5 with a second invented pair's accents: rose-and-cream quilts, a brass-coloured ribbon, the cozy lights a little warmer. Same room, same furniture, plainly a different couple's home.",
+      "purpose": "Pair B at night",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior",
+        "decor",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, symbols, flashing or heavy bloom, furniture or decor not in the plan, clutter on routes or the stair, people, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "phases.phases.phase-1"
+      ]
+    },
+    "profiles.accents.accent-1": {
+      "mode": "supplied",
+      "label": "Decor layers",
+      "required": true,
+      "subject": "Four stacked strips of the same winter-night view: core season alone, plus cozy, plus festive, and festive without cozy. A switch beside each layer, all independent. A note: winter is complete without either.",
+      "purpose": "Decor layers",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    },
+    "profiles.accents.accent-2": {
+      "mode": "supplied",
+      "label": "Light sources",
+      "required": true,
+      "subject": "The ground plan with each light drawn as a warm pool: stove, lamp, candle, cozy lights, nightlights on the loft, the moonlit circle, daylight from the three windows. Each pool's colour and rough reach, with no bloom past the pool.",
+      "purpose": "Light sources",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    },
+    "profiles.accents.accent-3": {
+      "mode": "supplied",
+      "label": "Quiet and still",
+      "required": true,
+      "subject": "The reduced-motion and muted version side by side with the full version: rain and snow shown as still marks on the glass, no flicker in the stove or candles, the companion's silhouette held still in the window, phases changed by a soft cross-fade, sound replaced by short spoken descriptions where needed.",
+      "purpose": "Quiet and still",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    },
+    "profiles.accents.accent-4": {
+      "mode": "supplied",
+      "label": "Whose weather",
+      "required": true,
+      "subject": "Three small cards that must never be confused: the game's gentle weather (rain, snow, mist, labelled as the game's own), the real sky (sun and moon, accurate), and the pair's saved chart. The window shows only the first, and says so when asked.",
+      "purpose": "Whose weather",
+      "from": "ARC-001 atmosphere plan §4",
+      "references": [
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, real chart or weather data. Labels come from Studio."
+    }
+  },
+  "open": [
+    "Light colours, reaches and the readable value line are measured in the greybox and on a real phone.",
+    "Rain and snow effects have their own sheet.",
+    "Festive pieces may get their own small set."
+  ]
+}

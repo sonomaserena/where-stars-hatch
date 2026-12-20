@@ -1,0 +1,63 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — atmosphere",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-3.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01-page-2.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-furnished-r01.md",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    },
+    {
+      "path": "concept-art/studio/templates/atmosphere-phases.layout.json",
+      "commit": "0c3c64dac3eedb145c76f66d866363fe00b13011"
+    }
+  ],
+  "identity": "The Hearth Between Two Stars furnished, from the same hand as the accepted cottage sheets on parchment: the round cottage exactly as ARC-001-furnished, seen from one fixed master view (high in front of the door, about 35° down, front wall cut down, front quarter of the roof removed). Only light, weather, season and decor change: pale gold morning through the round and arched windows, warm afternoon with colour from the round stained glass, peach and lavender dusk with lamp and woodstove lit, blue snowy night lit by fire, lamp, candle and a pale moonlit circle. Warm local pools of light, no heavy bloom, nothing flashing. The accepted bear Budling unchanged. The Cottage Window: the round front window glowing behind a half-drawn curtain, rain or snow on the glass.",
+  "materials": "As the accepted interior and furniture. Light: daylight from the round, arched and stained-glass windows; stove, lamp, candle, cozy lights, loft nightlights and moonlight as warm local pools.",
+  "scale": "The furnished cottage at common metre scale; camera the furnished master view.",
+  "states": "Spring morning; summer afternoon; autumn dusk in rain; winter night in snow; winter night with cozy layer; with festive layer added. Cottage Window outside and inside; rest by the fire; the loft at night.",
+  "clearances": "Decor never blocks a route, target, the stair or the Cottage Window. Paths and faces stay above the readable value in every phase.",
+  "variation": "Season, time of day, weather and each decor layer vary independently; the sheet shows one of each. Two invented pairs' derived accents.",
+  "sourceStatus": "Cottage spec and visual spec approved direction; interior, exterior, COL-014, COL-034, FUR-015 and CH-30 accepted; furnished plan approved. Plan approved under D-066 (founder pre-approval). No game change."
+}
