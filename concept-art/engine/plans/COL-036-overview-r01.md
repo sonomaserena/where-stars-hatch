@@ -1,8 +1,8 @@
 # COL-036 · Mushroom & fungi lineup r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
 - Lantern Workshop LW-12 · `COL-036-overview` · COL-BOT-05 · required group overview.
-- Planned output: `concept-art/environment/COL-036-overview-r01.png`. One landscape comparison sheet. No artwork generated or accepted.
+- Planned output: `concept-art/environment/COL-036-overview-r01.png`. One landscape comparison sheet. No artwork accepted.
 
 ## 1. Mushroom lineup and comparisons
 
@@ -40,3 +40,7 @@ Below the grid, add the six one-color silhouettes, a small woodland phone-distan
 - [Approved Cream Button plan](https://github.com/sonomaserena/where-stars-hatch/blob/406f6f63421df24aba194441d71bd1463bf1a024/concept-art/engine/plans/BOT-023-species-study-r01.md). Preserve the squat cream-and-taupe form, radial gills and non-luminous behavior from the written approval. The existing Studio pilot is not the collection plate and is not being replaced or promoted.
 
 Use the [Studio panel guide](COL-036-overview-r01.guide.json), [Living Rhythm](../../../design/living-rhythm.md) and [Asset Register](../../../design/asset-register.json). Review at full and small widths: six distinct silhouettes, grounded stems, bark attachment without a stem, clean path, and Mooncap independently legible with light off. The founder's verdict applies only to the exact collection artwork. No individual plan approval, modeling, runtime changes or fairy-ring implementation.
+
+## Rendering authorization
+
+- Founder approved rendering at 05:06 Pacific on December 20, 2026, for the [pinned plan](https://github.com/sonomaserena/where-stars-hatch/commit/487821ce8c94d5632241efe28cf6f3c5c2b282ea). Artistic acceptance is separate.
