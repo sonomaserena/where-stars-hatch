@@ -12,6 +12,8 @@ Founder-approved internal toolkit (D-020). It exists to remove repetitive work d
 6. Pack the runtime GLB for the phone with `game/tools/pack-model.mjs` (D-063), baking in any edit the game would otherwise make to its raw data at load. Keep the unpacked GLB, validate the packed one and render both in the same poses before the build takes it ([method](../research/asset-delivery/README.md)).
 7. Record hashes for the editable master, runtime GLB and packed GLB, run acceptance checks, and use the normal handoff. Do not accept affected assets with failed/unverified applicable gates. Report gaps or retain clearly marked unfinished fixtures only. Founder visual/functional acceptance remains governed by AGENTS.md.
 
+For an approved botanical species study, the [Botanical Foundry](botanical-foundry/SKILL.md) is the proven fast path: copy the Moonbell/Cosmos pipeline, change only the plant, gate it, pack it, preview it (D-067).
+
 ## Runnable starter tools
 
 From repository root, with the already available Node.js runtime (no npm install required):
