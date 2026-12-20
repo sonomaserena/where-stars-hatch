@@ -1,0 +1,67 @@
+{
+  "code": "COL-016",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Kitchen — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-015-overview-r01.md",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "13d3a9fbbfc7d57bf9ac84030dccc96b0bc07b64"
+    }
+  ],
+  "identity": "The kitchen of The Hearth Between Two Stars, by the same hand as the accepted COL-014 beds and armchairs: honey wood with softly rounded edges and turned details, moss-sage painted panels with small hand-painted flowers in rose, cream and lavender, a little muted brass. FUR-009 a counter of three base modules set at slight angles to follow a curved wall (two-door, drawer, and basin module with a cream ceramic basin and small brass tap), moss-sage painted doors and drawers with brass knobs, a thick honey-wood worktop with a rounded front edge, a band of cream tiles behind with a few hand-painted ones. FUR-010 a small round honey-wood stool, 0.45 m, with a carved hand-hole through the seat, three splayed turned legs and a low rung; a small companion stands on it to reach the worktop. FUR-011 identical honey-wood plate racks (two shelves, plate rail, brass cup hooks below) and a honey-wood rail with brass hooks. Shown nearly empty: two or three plain cream plates per rack; no other dishes, pots or food.",
+  "materials": "Honey wood, moss-sage paint with small hand-painted flowers in rose, cream and lavender, cream glazed tiles and ceramic, a little muted brass. Matte, visible grain and brushwork. Neutral daylight.",
+  "scale": "Common metre scale with the accepted COL-014 pieces, the 1.7 m doll, a Hatchling and the largest companion (Bloom about 0.93 m, estimate). Counter modules 0.9 m across the front, 0.6 deep, worktop +0.90, run about 2.7 m; stool seat 0.32 m across at +0.45; racks 0.8 x 0.25 x 0.7 m hung +1.45 to +2.15. All provisional.",
+  "states": "Cabinet doors and drawers open and closed. Stool tucked under the overhang and drawn out with a companion standing on it. Nearly empty apart from a few plain plates in the racks.",
+  "clearances": "Counter along the back-left wall about 205 to 258 degrees under the loft (2.3 m underside), worktop below the 1.0 m sill of the kitchen window at 230 degrees, right end about 0.6 m from the chimney breast. About 0.9 m between worktop and the COL-015 table. Not a fit test.",
+  "variation": "Refine the painted motifs, tiles, turning and brackets. Keep the two racks identical. No stove, kettle, bowl, cookware, food or other furniture.",
+  "sourceStatus": "ARC-001 interior and COL-014 accepted; COL-015 approved, art pending. This plan awaits founder approval; no render authorized. No game change."
+}

@@ -1,0 +1,322 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-016-overview-r01",
+  "planSha256": "53a9d5a19691c138405c1b8ff3ffb0f5c8614b4458d280de81eb9e8b3b1a85fe",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6,
+      "members": 5
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The kitchen of The Hearth Between Two Stars, by the same hand as the accepted COL-014 beds and armchairs: honey wood with softly rounded edges and turned details, moss-sage painted panels with small hand-painted flowers in rose, cream and lavender, a little muted brass. FUR-009 a counter of three base modules set at slight angles to follow a curved wall (two-door, drawer, and basin module with a cream ceramic basin and small brass tap), moss-sage painted doors and drawers with brass knobs, a thick honey-wood worktop with a rounded front edge, a band of cream tiles behind with a few hand-painted ones. FUR-010 a small round honey-wood stool, 0.45 m, with a carved hand-hole through the seat, three splayed turned legs and a low rung; a small companion stands on it to reach the worktop. FUR-011 identical honey-wood plate racks (two shelves, plate rail, brass cup hooks below) and a honey-wood rail with brass hooks. Shown nearly empty: two or three plain cream plates per rack; no other dishes, pots or food.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here also the tiles and basin; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender paint",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; here the cabinet paint; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted Bedroom & comfort pieces: the furniture family's honey wood, turned feet, rounded posts and round cut-out. Match them.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the kitchen wall under the loft, the kitchen window at 230 degrees, the counter line and splashback band.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Painted planks in sage, wood grain, hand-painted ceramic flowers for the tiles. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "hatchling",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Hatchling size for the stool and the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-016 — Kitchen",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "lineup.sidebar.collection-text": "FUR-009 Counter, FUR-010 Kitchen seat, FUR-011 Kitchen storage: the kitchen run under the loft.",
+    "lineup.sidebar.shared-text": "Same hand as the beds and armchairs: honey wood, turned details, sage painted panels with small flowers.",
+    "lineup.sidebar.differences-text": "Three angled counter modules with a basin; a stool a companion can stand on; plate racks and hooks.",
+    "lineup.sidebar.sources-text": "COL-016 r01 · source 13d3a9f · COL-014, ARC-001 interior, CF-06A, CH-05 inspected · awaiting approval.",
+    "lineup.lineup.note": "One scale with COL-014 · the racks are an identical pair",
+    "members.production-notes.text": "Stove, kettle, bowl and cookware belong to the hearth-and-cake sheet and the props. ARC-001-furnished places everything exactly."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Counter",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-009: the three base modules in a gentle curve, thick honey-wood worktop with a rounded front edge, moss-sage painted doors and drawers with small hand-painted flowers and brass knobs, the cream ceramic basin with its small brass tap in the middle module, a band of cream tiles behind with a few painted ones. Empty worktop.",
+      "purpose": "Counter",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Kitchen stool",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-010: small round honey-wood stool with a carved hand-hole through the seat, three splayed turned legs and a low rung.",
+      "purpose": "Kitchen stool",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Kitchen storage",
+      "required": true,
+      "subject": "FUR-011 as it hangs on a cream plaster wall: one honey-wood plate rack with two shelves, a plate rail, two or three plain cream plates standing in it and small brass cup hooks below, and beside it a short honey-wood rail with brass hooks, empty.",
+      "purpose": "Kitchen storage",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The members in value only on one ground line in metres, with the accepted armchair from COL-014, a 1.7 m doll, a Hatchling standing on the stool and the largest companion (a Bloom, about 0.93 m, estimate).",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone: the kitchen run along the back-left wall under the loft with its racks either side of the window, the stool tucked at the basin end, and the accepted armchairs at the fire and beds on the loft. Nothing else added.",
+      "purpose": "From the game camera",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, any furniture other than these members and the accepted COL-014 armchairs and beds, the stove, dishes, food, ornaments, people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll standing at the counter, and beside them a bear Hatchling standing on the stool with its paws on the worktop, both looking at the empty worktop as if about to start. The low loft ceiling above, the kitchen window's light. No bowl or food.",
+      "purpose": "With a resident",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "hatchling"
+      ],
+      "exclude": "Text, letters, numbers, other furniture, bowl, kettle, cookware, food, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1",
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Worktop and basin",
+      "required": true,
+      "subject": "Close view of the thick honey-wood worktop's rounded edge, the cream ceramic basin set into it and the small brass tap.",
+      "purpose": "Worktop and basin",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Painted door and tiles",
+      "required": true,
+      "subject": "Close view of a moss-sage painted cabinet door with its hand-painted flowers and brass knob, and the cream tile band above the worktop with one hand-painted leaf tile.",
+      "purpose": "Painted door and tiles",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Stool at the counter",
+      "required": true,
+      "subject": "The stool tucked half under the worktop's overhang, seen low, showing the hand-hole, the splayed legs and the rung.",
+      "purpose": "Stool at the counter",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Rack and hooks",
+      "required": true,
+      "subject": "Close view of the plate rack's rail holding a plain cream plate, and a small brass cup hook below it.",
+      "purpose": "Rack and hooks",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, table, chairs, shelves, rug, lantern), kettle, bowl, cookware, food, dishes beyond a few plain plates in the racks, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Counter",
+      "required": true,
+      "subject": "Plan, front and section of the three modules: their angles to follow the 3.5 m wall, the worktop overhang, the basin, the door swings and drawer pull-outs, and the tile band's height up to the sill and beside the window.",
+      "purpose": "Counter",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "Kitchen stool",
+      "required": true,
+      "subject": "Front, side and top of FUR-010, with a Hatchling's and a Budling's standing envelope on it (estimates) reaching the 0.90 m worktop.",
+      "purpose": "Kitchen stool",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Kitchen storage",
+      "required": true,
+      "subject": "Front and side of a plate rack and the hook rail, with the heights they hang at under the loft's 2.3 m underside.",
+      "purpose": "Kitchen storage",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Kitchen plan",
+      "required": true,
+      "subject": "Plan of the kitchen and dining corner, 195°–265°: the counter modules, the table and chairs (COL-015) in front, the 0.9 m working space between, the stool's parking spot, the stove's envelope at the hearth (outline only) and the loft edge overhead.",
+      "purpose": "Kitchen plan",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Kitchen wall",
+      "required": true,
+      "subject": "Unrolled wall 200°–262° from the interior sheet: the counter at +0.90, the tile band, the window at 230°, the two racks and the hook rail, and the loft's underside at +2.3.",
+      "purpose": "Kitchen wall",
+      "from": "COL-016 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "The round floor hatch for the cake's recipe card (Pluto motif) has no place yet; COL-033 and ARC-001-furnished decide.",
+    "The stove's exact relation to the counter is the FUR-015 hearth-and-cake sheet's job."
+  ]
+}
