@@ -640,3 +640,7 @@ Questions for the founder:
 
 1. Does the game open at least as quickly as before?
 2. Does the boy look and move exactly as he did, walking, jogging, sitting and waving?
+
+### Founder test, December 20, 2026: the packed doll accepted
+
+Serena, on her phone: “He looks great.” D-063 is accepted for how the boy looks and moves. Load time wasn't reported and isn't a remaining obligation.
