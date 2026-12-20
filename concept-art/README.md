@@ -157,3 +157,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Garden Plants r01](environment/COL-002-overview-r01.png) · [Plan and review](engine/plans/COL-002-overview-r01.md)
 - [Woodland Plants r01](environment/COL-003-overview-r01.png) · [Plan and review](engine/plans/COL-003-overview-r01.md)
 - [Aquatic Plants r01](environment/COL-004-overview-r01.png) · [Plan and review](engine/plans/COL-004-overview-r01.md)
+
+### Flower species library
+
+- [Meadow & Cottage](environment/COL-035-overview-r01.png) and [Shade & Moonlight](environment/COL-035-overview-r01-plate-b.png): the accepted pair of lineup plates. [Plan and review](engine/plans/COL-035-overview-r01.md). Individual species studies and meadow composition are separate assignments.

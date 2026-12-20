@@ -5296,13 +5296,17 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-04",
       "planPaths": [
         "concept-art/engine/plans/COL-035-overview-r01.md"
       ],
-      "note": "LW-06: two-plate lineup plan saved for review. No artwork rendered or accepted; individual species and meadow composition remain separate."
+      "note": "Founder accepted Meadow & Cottage and Shade & Moonlight as a paired collection overview, December 20, 2026. No individual-species, meadow composition, Foundry, modeling or runtime approval.",
+      "referencePaths": [
+        "concept-art/environment/COL-035-overview-r01.png",
+        "concept-art/environment/COL-035-overview-r01-plate-b.png"
+      ]
     },
     {
       "id": "COL-036-overview",

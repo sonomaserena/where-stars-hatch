@@ -3,7 +3,7 @@
 - Status: `approved` (2026-12-20)
 - Founder approval: “Render both” on December 20, 2026 at 2:37 a.m. Pacific, for the exact [saved r01 plan and its two guides](https://github.com/sonomaserena/where-stars-hatch/blob/787a06dccd6f581e608667dad26ba6c5691f0bcc/concept-art/engine/plans/COL-035-overview-r01.md). This approves rendering only.
 - Lantern Workshop LW-06 · `COL-035-overview` · `COL-BOT-04`. One required overview, two companion plates, one rendering decision.
-- Planned outputs: `concept-art/environment/COL-035-overview-r01.png` and `concept-art/environment/COL-035-overview-r01-plate-b.png`. No artwork accepted; keep existing mechanics and focused studies separate.
+- Planned outputs: `concept-art/environment/COL-035-overview-r01.png` and `concept-art/environment/COL-035-overview-r01-plate-b.png`. Both exact plates are accepted as collection concept art; keep existing mechanics and focused studies separate.
 
 ## 1. Plate and species grid
 
@@ -58,3 +58,15 @@ Authority: [Asset Register](../../../design/asset-register.json), [Living Rhythm
 ## 3. Generation and review handoff (not an approval record)
 
 Render A then B from the same approved pin and reference set; use A as a page-style reference only after its visual check, never as a source for B's anatomy. Inspect exact images at full resolution and at phone width. Require six unmistakably distinct silhouettes per plate, correct named species-to-cell mapping, aligned scale, textile fidelity, and readable exceptions; add typeset labels if needed. Preserve successful regions during up to two focused corrections; hold unresolved work and record the exact approved pair. Keep peach, sage, butter and lavender as the Venus palette family; do not add new color logic or imply real-life plant edibility. Moonbell states stay on BOT-020; dandelion bloom, seed head and sugar stay on BOT-009. Pink dock lily dew, orchard fruit and core Moon Garden mechanics unchanged. Individual facing views, underside, dormancy, seasonal states, repeatable colonies, harvest details, and meadow composition remain their own work. No model, gameplay, release, or technical acceptance.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/COL-035-overview-r01.png`
+- Approved output: `concept-art/environment/COL-035-overview-r01-plate-b.png`
+
+- **Meadow & Cottage**: [COL-035-overview-r01.png](../../environment/COL-035-overview-r01.png), 1536 × 1024 PNG, 2,238,733 bytes. SHA-256: `3b878fb8ee42e95ee9161a3b7a3f69bc8edea52ca3e4b7d25b61d3f8355770c8`. Targeted inset edit adds distinct closed post-bloom head without material drift. Four stages; drifting seeds optional and absent.
+- **Shade & Moonlight**: [COL-035-overview-r01-plate-b.png](../../environment/COL-035-overview-r01-plate-b.png), 1536 × 1024 PNG, 2,494,620 bytes. SHA-256: `b40ef2eb8ce5c92f66a4dfd98337aced3540e1571e03fa424e434c445cba6dc2`. Independent pass: six distinct forms; two-crescent Moonbell closed/open/no-glow; no revision needed.
+
+Founder artistic verdict: approved.
+
+**Agent review:** `appearance reference`. Momo and independent reviewer Selvedge inspected the exact final pair; six distinct species per plate, matched styling, legibility at reduced raster size and Moonbell compared with and without glow. Serena accepted both exact sheets together on December 20, 2026. This covers the lineup, not the individual studies, meadow composition, geometry, model, gameplay, or runtime. Plan palette values are authoritative; printed visual chips are illustrative.

@@ -59,3 +59,5 @@ Serena accepted the corrected Lantern Willow sheet and its branch and palette ke
 ## LW-06 · Flower Species Library
 
 [COL-035 r01](plans/COL-035-overview-r01.md) proposes one overview with two six-specimen plates to keep all twelve silhouettes readable. One verdict for rendering; artwork acceptance stays separate. Individual flower studies and meadow composition remain unapproved.
+
+**LW-06 closeout · December 20, 2026.** Serena accepted both six-specimen plates. The exact artwork, visual review and register links are preserved in the [COL-035 plan](plans/COL-035-overview-r01.md). The focused Dandelion revision added the closed post-bloom head. Shade & Moonlight passed unchanged. No individual species, model or game work is accepted by this verdict.
