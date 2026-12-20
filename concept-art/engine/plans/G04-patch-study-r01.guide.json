@@ -1,0 +1,195 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "G04-patch-study-r01",
+  "family": "ground-cover@1",
+  "layout": {
+    "hiddenSections": [],
+    "counts": {
+      "edges": 4,
+      "materials": 6
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "Same footprints and rooted placements, visible separated geometry and removable accents. Slender, upright teal and sage reeds with two slim dark-tobacco heads above a quiet blue waterline. No broad leaf fans or round turf island; read as a bank, not a tabletop ornament.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Only G04, fourth study from left in the bottom row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "patch.patch-views.top": {
+      "label": "TOP VIEW",
+      "subject": "Square repeat footprint with all four edges. Slender, upright teal and sage reeds with two slim dark-tobacco heads above a quiet blue waterline. No broad leaf fans or round turf island; read as a bank, not a tabletop ornament.",
+      "purpose": "Square repeat footprint with all four edges. Slender, upright teal and sage reeds with two slim dark-tobacco heads above a quiet blue waterline. No broad leaf fans or round turf island; read as a bank, not a tabletop ornament.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.grazing": {
+      "label": "GRAZING VIEW",
+      "subject": "Low angle of the same cell; preserve clear blade profiles.",
+      "purpose": "Low angle of the same cell; preserve clear blade profiles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.patch-views.tuft-section": {
+      "label": "TUFT SECTION",
+      "subject": "Show actual visible root and soil cutaway. Isolate the narrow blade front and edge and a simple stem with cylindrical head. Show a thin soil datum and separate roots with visible negative space; stems emerge from mud in mixed-height clumps.",
+      "purpose": "Show actual visible root and soil cutaway. Isolate the narrow blade front and edge and a simple stem with cylindrical head. Show a thin soil datum and separate roots with visible negative space; stems emerge from mud in mixed-height clumps.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.blade": {
+      "label": "BLADE & LEAF",
+      "subject": "Face and edge views of isolated detached elements. Isolate the narrow blade front and edge and a simple stem with cylindrical head. Show a thin soil datum and separate roots with visible negative space; stems emerge from mud in mixed-height clumps.",
+      "purpose": "Face and edge views of isolated detached elements. Isolate the narrow blade front and edge and a simple stem with cylindrical head. Show a thin soil datum and separate roots with visible negative space; stems emerge from mud in mixed-height clumps.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Young pale teal shoots, heads not yet formed. Keep identical base positions and framing.",
+      "purpose": "Young pale teal shoots, heads not yet formed. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Taller deep teal blades with two warm tobacco heads. Keep identical base positions and framing.",
+      "purpose": "Taller deep teal blades with two warm tobacco heads. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Ochre tips over held teal bases; narrow seedheads go dry. Keep identical base positions and framing.",
+      "purpose": "Ochre tips over held teal bases; narrow seedheads go dry. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Sparse cool slate stems above the same wet soil; tiny removable frost at the dry margin. Keep identical base positions and framing.",
+      "purpose": "Sparse cool slate stems above the same wet soil; tiny removable frost at the dry margin. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.density.seam-sparse": {
+      "label": "SEAM · SPARSE",
+      "subject": "Two cells in contact with lightly marked join and no gap. Sparse. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "purpose": "Two cells in contact with lightly marked join and no gap. Sparse. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.density.seam-dense": {
+      "label": "SEAM · DENSE",
+      "subject": "Same touching join, now dense, no straight hedge. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "purpose": "Same touching join, now dense, no straight hedge. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.density.seam-sparse"
+      ]
+    },
+    "patch.density.path": {
+      "label": "PATH CLEARANCE",
+      "subject": "Clear continuous path and taper. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "purpose": "Clear continuous path and taper. Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-1": {
+      "label": "WANDER",
+      "subject": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "purpose": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-2": {
+      "label": "MOSS EDGE",
+      "subject": "Show moss as neighboring surface at the patch border.",
+      "purpose": "Show moss as neighboring surface at the patch border.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-3": {
+      "label": "LITTER EDGE",
+      "subject": "Show a separately placed litter strip that does not obscure the plant base.",
+      "purpose": "Show a separately placed litter strip that does not obscure the plant base.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-4": {
+      "label": "SNOWY EDGE",
+      "subject": "Show patch edge under small removable snow piles.",
+      "purpose": "Show patch edge under small removable snow piles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.waterline.waterline": {
+      "label": "AT THE WATER",
+      "required": true,
+      "subject": "Show a single straight-to-gently curved shoreline cross-section: continuous narrow blue water band, exposed damp silt datum, roots in the bank, reed clusters above. Keep reflection and stones separate; no isolated ring, pool inside turf rim, or ambiguous floating plants.",
+      "purpose": "Show a single straight-to-gently curved shoreline cross-section: continuous narrow blue water band, exposed damp silt datum, roots in the bank, reed clusters above. Keep reflection and stones separate; no isolated ring, pool inside turf rim, or ambiguous floating plants.",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.tuft-section"
+      ],
+      "from": "§1 Required composition"
+    }
+  }
+}

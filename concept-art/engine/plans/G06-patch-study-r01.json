@@ -1,0 +1,27 @@
+{
+  "code": "G06",
+  "revision": 1,
+  "category": "ground",
+  "title": "Moonlit Grass — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    }
+  ],
+  "identity": "Muted blue-sage sprays with slender curved blades and pale silver tips, soft and cool in quiet clearings. Silver is pigment and side-light, never emitted glow; white accents from the master stay removable.",
+  "materials": "Isolate a fine curved blade face and edge, a pale tip and an optional separate pale accent. Keep a shared low pivot with the tuft section; no fused silver cap or hard metallic edge.",
+  "scale": "Use the same repeat cell, pivot and footprint in top, grazing, season and Wander views. Illustration only.",
+  "states": "Short soft sage blades with small pearl tips. Fuller slate-sage blades with curved silver tips at the same base positions. Quieter smoke-sage blades, some straw near the base, silver tips still distinct. Thin cool tufts with separate pale frost; maintain gaps and distinguish tips from frost.",
+  "clearances": "Use small airy drifts with a quiet clear lane through the clearing; make the tips readable without brightness or uniform ornamentation.",
+  "variation": "Hide the waterline panel; no water module belongs to this species. Keep all materials and dressings separable.",
+  "sourceStatus": "Registered master inspected; await founder plan approval before rendering."
+}

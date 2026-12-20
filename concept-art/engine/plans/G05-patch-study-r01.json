@@ -1,0 +1,27 @@
+{
+  "code": "G05",
+  "revision": 1,
+  "category": "ground",
+  "title": "Clover Ground Cover — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    }
+  ],
+  "identity": "A low rounded clover colony with legible three-leaf fans and tiny pale flower heads that can be omitted. Broad soft leaflets, the low cushion, and little openings between colonies keep it distinct from Meadow Grass.",
+  "materials": "Isolate one rounded three-leaf fan and its short stem; show a shallow root mat and separate flower stem with cream clustered head. Keep gaps visible between overlapping fans.",
+  "scale": "Use the same repeat cell, pivot and footprint in top, grazing, season and Wander views. Illustration only.",
+  "states": "Small spring-green fans and a few pale buds. Plump layered green leaflets; isolated ivory flower heads only where shown. Deeper olive fans and a few ochre margins; flowers optional and sparse. Pressed olive leaflets with separate frost in gaps; no flower heads.",
+  "clearances": "Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+  "variation": "Hide the waterline panel; no water module belongs to this species. Keep all materials and dressings separable.",
+  "sourceStatus": "Registered master inspected; await founder plan approval before rendering."
+}

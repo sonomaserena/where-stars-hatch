@@ -1,0 +1,27 @@
+{
+  "code": "G04",
+  "revision": 1,
+  "category": "ground",
+  "title": "Pondside Reeds — repeatable patch study",
+  "references": [
+    {
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "commit": "dc01e1295959cafffed287b3e23082d47599368d"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "26feb661756b297cb3b4f2616aec0089f29946b1"
+    }
+  ],
+  "identity": "Slender, upright teal and sage reeds with two slim dark-tobacco heads above a quiet blue waterline. No broad leaf fans or round turf island; read as a bank, not a tabletop ornament.",
+  "materials": "Isolate the narrow blade front and edge and a simple stem with cylindrical head. Show a thin soil datum and separate roots with visible negative space; stems emerge from mud in mixed-height clumps.",
+  "scale": "Use the same repeat cell, pivot and footprint in top, grazing, season and Wander views. Illustration only.",
+  "states": "Young pale teal shoots, heads not yet formed. Taller deep teal blades with two warm tobacco heads. Ochre tips over held teal bases; narrow seedheads go dry. Sparse cool slate stems above the same wet soil; tiny removable frost at the dry margin.",
+  "clearances": "Reeds group along the bank in offset clusters with gaps to see the still pond. Keep the dry-side path legible and leave the water edge open.",
+  "variation": "Show the wet transition separately as **AT THE WATER**. Show a single straight-to-gently curved shoreline cross-section: continuous narrow blue water band, exposed damp silt datum, roots in the bank, reed clusters above. Keep reflection and stones separate; no isolated ring, pool inside turf rim, or ambiguous floating plants. Keep all materials and dressings separable.",
+  "sourceStatus": "Registered master inspected; await founder plan approval before rendering."
+}

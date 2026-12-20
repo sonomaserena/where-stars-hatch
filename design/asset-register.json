@@ -3049,7 +3049,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G04-patch-study-r01.md"
+      ],
+      "note": "LW-03 r01 plan prepared for one batch founder review. Master is reference only; no production art rendered."
     },
     {
       "id": "G05-patch-study",
@@ -3062,7 +3066,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G05-patch-study-r01.md"
+      ],
+      "note": "LW-03 r01 plan prepared for one batch founder review. Master is reference only; no production art rendered."
     },
     {
       "id": "G06-patch-study",
@@ -3075,7 +3083,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/G06-patch-study-r01.md"
+      ],
+      "note": "LW-03 r01 plan prepared for one batch founder review. Master is reference only; no production art rendered."
     },
     {
       "id": "COL-002-overview",

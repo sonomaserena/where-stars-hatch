@@ -1,0 +1,184 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "G05-patch-study-r01",
+  "family": "ground-cover@1",
+  "layout": {
+    "hiddenSections": [
+      "waterline"
+    ],
+    "counts": {
+      "edges": 4,
+      "materials": 6
+    }
+  },
+  "author": "The Lantern Workshop / Momo",
+  "consistency": "Same footprints and rooted placements, visible separated geometry and removable accents. A low rounded clover colony with legible three-leaf fans and tiny pale flower heads that can be omitted. Broad soft leaflets, the low cushion, and little openings between colonies keep it distinct from Meadow Grass.",
+  "references": [
+    {
+      "id": "master",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "required": true,
+      "role": "Only G05, fifth study from left in the bottom row."
+    }
+  ],
+  "swatches": "plan",
+  "panels": {
+    "patch.patch-views.top": {
+      "label": "TOP VIEW",
+      "subject": "Square repeat footprint with all four edges. A low rounded clover colony with legible three-leaf fans and tiny pale flower heads that can be omitted. Broad soft leaflets, the low cushion, and little openings between colonies keep it distinct from Meadow Grass.",
+      "purpose": "Square repeat footprint with all four edges. A low rounded clover colony with legible three-leaf fans and tiny pale flower heads that can be omitted. Broad soft leaflets, the low cushion, and little openings between colonies keep it distinct from Meadow Grass.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.grazing": {
+      "label": "GRAZING VIEW",
+      "subject": "Low angle of the same cell; preserve clear blade profiles.",
+      "purpose": "Low angle of the same cell; preserve clear blade profiles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.patch-views.tuft-section": {
+      "label": "TUFT SECTION",
+      "subject": "Show actual visible root and soil cutaway. Isolate one rounded three-leaf fan and its short stem; show a shallow root mat and separate flower stem with cream clustered head. Keep gaps visible between overlapping fans.",
+      "purpose": "Show actual visible root and soil cutaway. Isolate one rounded three-leaf fan and its short stem; show a shallow root mat and separate flower stem with cream clustered head. Keep gaps visible between overlapping fans.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.patch-views.blade": {
+      "label": "BLADE & LEAF",
+      "subject": "Face and edge views of isolated detached elements. Isolate one rounded three-leaf fan and its short stem; show a shallow root mat and separate flower stem with cream clustered head. Keep gaps visible between overlapping fans.",
+      "purpose": "Face and edge views of isolated detached elements. Isolate one rounded three-leaf fan and its short stem; show a shallow root mat and separate flower stem with cream clustered head. Keep gaps visible between overlapping fans.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "patch.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Small spring-green fans and a few pale buds. Keep identical base positions and framing.",
+      "purpose": "Small spring-green fans and a few pale buds. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Plump layered green leaflets; isolated ivory flower heads only where shown. Keep identical base positions and framing.",
+      "purpose": "Plump layered green leaflets; isolated ivory flower heads only where shown. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Deeper olive fans and a few ochre margins; flowers optional and sparse. Keep identical base positions and framing.",
+      "purpose": "Deeper olive fans and a few ochre margins; flowers optional and sparse. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.seasons.winter": {
+      "label": "WINTER",
+      "subject": "Pressed olive leaflets with separate frost in gaps; no flower heads. Keep identical base positions and framing.",
+      "purpose": "Pressed olive leaflets with separate frost in gaps; no flower heads. Keep identical base positions and framing.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.grazing"
+      ]
+    },
+    "patch.density.seam-sparse": {
+      "label": "SEAM · SPARSE",
+      "subject": "Two cells in contact with lightly marked join and no gap. Sparse. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "purpose": "Two cells in contact with lightly marked join and no gap. Sparse. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.patch-views.top"
+      ]
+    },
+    "patch.density.seam-dense": {
+      "label": "SEAM · DENSE",
+      "subject": "Same touching join, now dense, no straight hedge. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "purpose": "Same touching join, now dense, no straight hedge. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ],
+      "match": [
+        "patch.density.seam-sparse"
+      ]
+    },
+    "patch.density.path": {
+      "label": "PATH CLEARANCE",
+      "subject": "Clear continuous path and taper. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "purpose": "Clear continuous path and taper. Show colonies nested in clumps, not a high border or uniform lawn. Taper fans at a clearly open path; keep moss, leaf litter and frost separable.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-1": {
+      "label": "WANDER",
+      "subject": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "purpose": "Whole species silhouette from ordinary gameplay distance, no cropping.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-2": {
+      "label": "MOSS EDGE",
+      "subject": "Show moss as neighboring surface at the patch border.",
+      "purpose": "Show moss as neighboring surface at the patch border.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-3": {
+      "label": "LITTER EDGE",
+      "subject": "Show a separately placed litter strip that does not obscure the plant base.",
+      "purpose": "Show a separately placed litter strip that does not obscure the plant base.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    },
+    "studies.edges.study-4": {
+      "label": "SNOWY EDGE",
+      "subject": "Show patch edge under small removable snow piles.",
+      "purpose": "Show patch edge under small removable snow piles.",
+      "from": "§1 Required composition",
+      "references": [
+        "master"
+      ]
+    }
+  }
+}
