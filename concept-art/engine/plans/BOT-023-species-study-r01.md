@@ -117,3 +117,10 @@ Saved path: `concept-art/engine/plans/BOT-023-species-study-r01.md`, with struct
 ## Lantern Workshop rendering authorization
 
 Founder authorized rendering the six individual studies on December 20, 2026 at 05:10 Pacific, after accepting the lineup. Artistic acceptance follows review of the exact output. Reuse the existing BOT-023 written plan and available existing reference fragments. Deliver a separate concept review image without replacing the original editable Studio pilot. [Approved mushroom lineup](https://github.com/sonomaserena/where-stars-hatch/blob/bd5d5fd6ba2d3206b67c559082b4e095417057c1/concept-art/environment/COL-036-overview-r01.png) is the approved collection reference.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/BOT-023-species-study-r01.png`
+- Exact PNG: 1536 × 1024 · 2629436 bytes · SHA-256 `892c14aa8024d2ad98c7a6a20decddc92e2417cf00c75faa57e7c3a0b5b900f3`.
+- **Agent review:** `appearance reference`. Momo and Selvedge reviewed the exact full image and reduced-width proof against its written plan and the approved collection lineup. The corrected image uses ankle height and a low winter button; the editable Studio pilot is unchanged.
+- Founder artistic verdict: approved. Serena accepted the exact reviewed sheet on December 20, 2026. Concept art only, not measured geometry, technical assets or gameplay.

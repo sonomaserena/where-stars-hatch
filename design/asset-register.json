@@ -5709,9 +5709,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-021-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-021-species-study-r01.md"
       ]
@@ -5727,9 +5730,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-022-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-022-species-study-r01.md"
       ]
@@ -5745,9 +5751,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: existing founder-approved written Cream Button r01 and Studio pilot preserved. Rendering authorized; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-023-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-023-species-study-r01.md"
       ]
@@ -5763,9 +5772,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-024-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-024-species-study-r01.md"
       ]
@@ -5781,9 +5793,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-025-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-025-species-study-r01.md"
       ]
@@ -5799,9 +5814,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
-      "note": "LW-13: focused plan uses accepted COL-036 identities. Founder authorized rendering; artistic verdict pending.",
+      "note": "LW-13: Founder approved the exact r01 concept artwork. Appearance reference only; no technical or gameplay approval.",
+      "referencePaths": [
+        "concept-art/environment/BOT-026-species-study-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/BOT-026-species-study-r01.md"
       ]

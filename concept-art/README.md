@@ -180,3 +180,12 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 ### Mushroom and fungi library
 
 - [Six-member lineup r01](environment/COL-036-overview-r01.png) · [Plan and review](engine/plans/COL-036-overview-r01.md). Group appearance approval only; focused studies are separate.
+
+### Focused mushroom studies
+
+- [Red-capped Toadstool r01](environment/BOT-021-species-study-r01.png) · [Plan and review](engine/plans/BOT-021-species-study-r01.md)
+- [Chanterelle-inspired Mushroom r01](environment/BOT-022-species-study-r01.png) · [Plan and review](engine/plans/BOT-022-species-study-r01.md)
+- [Cream Button Mushroom r01](environment/BOT-023-species-study-r01.png) · [Plan and review](engine/plans/BOT-023-species-study-r01.md)
+- [Shelf Fungus r01](environment/BOT-024-species-study-r01.png) · [Plan and review](engine/plans/BOT-024-species-study-r01.md)
+- [Tiny Clustered Mushroom r01](environment/BOT-025-species-study-r01.png) · [Plan and review](engine/plans/BOT-025-species-study-r01.md)
+- [Mooncap r01](environment/BOT-026-species-study-r01.png) · [Plan and review](engine/plans/BOT-026-species-study-r01.md)

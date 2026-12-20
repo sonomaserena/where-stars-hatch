@@ -30,3 +30,10 @@
 ## 2. Review
 
 [Approved mushroom lineup](https://github.com/sonomaserena/where-stars-hatch/blob/bd5d5fd6ba2d3206b67c559082b4e095417057c1/concept-art/environment/COL-036-overview-r01.png) · SHA-256 `b3d6f54fff13af63440a897c11514c2f4043178460c63b703247c09b5c424b2d`. Use the [Studio guide](BOT-024-species-study-r01.guide.json). Compare exact rendering at full resolution and 380 px, lower cap surface, stem/base or bark join, coverage, substrates and route readability, with glow restricted to the fictional Mooncap. No foraging, picking, fairy-ring, modeling or game changes.
+
+## Generation and review record
+
+- Approved output: `concept-art/environment/BOT-024-species-study-r01.png`
+- Exact PNG: 1536 × 1024 · 2612485 bytes · SHA-256 `35d1d02bbc15edf3df8d50fee16eac7831d9f894e9e7c97a41c17afd4bd20024`.
+- **Agent review:** `appearance reference`. Momo and Selvedge reviewed the exact full image and reduced-width proof against its written plan and the approved collection lineup. The corrected winter panel has one weathered, snow-topped shelf; ordinary panels show two.
+- Founder artistic verdict: approved. Serena accepted the exact reviewed sheet on December 20, 2026. Concept art only, not measured geometry, technical assets or gameplay.
