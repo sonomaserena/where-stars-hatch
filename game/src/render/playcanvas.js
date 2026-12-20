@@ -4,8 +4,12 @@
 import {
   Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version, meshoptInitialize,
 } from 'playcanvas';
+import { MeshoptDecoder } from 'meshoptimizer/decoder';
+
+// packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
+meshoptInitialize({ decoder: MeshoptDecoder });
 
 export const FOV = 50;
 

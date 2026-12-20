@@ -13,11 +13,13 @@ export async function readDoll(id) {
 }
 
 // The Walk clip carries the doll forward by itself; the game moves the doll in code, so the clip's
-// forward travel is zeroed in this working copy (as in the planet test).
+// forward travel is zeroed in this working copy (as in the planet test). A packed doll (D-063) has it
+// baked out before packing, and its compressed data can't be edited in place, so it is left alone.
 export function walkInPlace(bytes) {
   const dv = new DataView(bytes.buffer, bytes.byteOffset);
   const jsonLen = dv.getUint32(12, true);
   const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLen)));
+  if (json.extensionsUsed?.includes('EXT_meshopt_compression')) return 0;
   const bin = 20 + jsonLen + 8, rootNode = json.nodes.findIndex(n => n.name === 'Root');
   const anim = json.animations.find(a => a.name === 'Walk');
   let zeroed = 0;

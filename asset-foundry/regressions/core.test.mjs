@@ -9,7 +9,9 @@ function runTests(inspectGlb, checkRecord) {
   check(!inspectGlb(good.slice(0,-1),decode).ok,"truncation");const bad=good.slice();bad[0]=0;check(!inspectGlb(bad,decode).ok,"magic");
   check(!inspectGlb(fixture({...doc,bufferViews:[{buffer:0,byteLength:999}]}),decode).ok,"buffer bounds");
   check(!inspectGlb(fixture({...doc,images:[{uri:"outside.png"}]}),decode).ok,"external image");
-  check(!inspectGlb(fixture({...doc,skins:[{joints:[99]}]}),decode).ok,"bad skin");
+  const meshopt={EXT_meshopt_compression:{fallback:true}};
+  check(inspectGlb(fixture({...doc,buffers:[{byteLength:36},{byteLength:64,extensions:meshopt}]}),decode).ok,"packed model's fallback buffer (D-063)");
+  check(!inspectGlb(fixture({...doc,buffers:[{byteLength:36},{byteLength:64}]}),decode).ok,"second buffer without data");  check(!inspectGlb(fixture({...doc,skins:[{joints:[99]}]}),decode).ok,"bad skin");
   check(!inspectGlb(fixture({...doc,meshes:[]}),decode).ok,"empty mesh");
   const pass={status:"pass",note:"reviewed",evidence:["e.json"]},hash="a".repeat(64);
   const record={assetId:"fixture",sourceRevision:"rev",route:"blender",gates:{preflight:pass,geometry:pass,articulation:{status:"not-applicable",note:"static"},runtime:pass},artifacts:{master:{path:"master.blend",sha256:hash},runtime:{path:"out.glb",sha256:hash}}};

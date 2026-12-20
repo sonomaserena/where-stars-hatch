@@ -23,7 +23,7 @@ export function inspectGlb(bytes, decode) {
   const {buffers,bufferViews,accessors,meshes,nodes,skins,animations,materials,images}=arrays;
   const index=(x,a)=>Number.isInteger(x)&&x>=0&&x<a.length;
   const nat=x=>Number.isSafeInteger(x)&&x>=0;
-  buffers.forEach((b,i)=>{if(!nat(b.byteLength))errors.push("Invalid buffer length "+i);if(b.uri!==undefined)errors.push("External or data-URI buffer not permitted in self-contained GLB "+i);else if(i!==0||bin===null||b.byteLength>bin||bin-b.byteLength>3)errors.push("Missing or inconsistent BIN buffer "+i)});
+  buffers.forEach((b,i)=>{if(!nat(b.byteLength))errors.push("Invalid buffer length "+i);const fallback=(b.extensions?.EXT_meshopt_compression??b.extensions?.KHR_meshopt_compression)?.fallback===true;/* a packed model's placeholder for decompressed data (D-063): no bytes of its own */if(fallback&&i>0&&b.uri===undefined)return;if(b.uri!==undefined)errors.push("External or data-URI buffer not permitted in self-contained GLB "+i);else if(i!==0||bin===null||b.byteLength>bin||bin-b.byteLength>3)errors.push("Missing or inconsistent BIN buffer "+i)});
   bufferViews.forEach((b,i)=>{if(!index(b.buffer,buffers)||!nat(b.byteOffset??0)||!nat(b.byteLength)||(b.byteOffset??0)+b.byteLength>(buffers[b.buffer]?.byteLength??-1))errors.push("Out-of-bounds bufferView "+i)});
   accessors.forEach((a,i)=>{if(!Number.isSafeInteger(a.count)||a.count<=0)errors.push("Invalid accessor count "+i);if(a.bufferView!==undefined&&!index(a.bufferView,bufferViews))errors.push("Invalid accessor bufferView "+i)});
   images.forEach((im,i)=>{if(im.uri!==undefined)errors.push("External or data-URI image not permitted in self-contained GLB "+i);if(!index(im.bufferView,bufferViews))errors.push("Missing image bufferView "+i)});

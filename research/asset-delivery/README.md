@@ -1,6 +1,6 @@
 # Asset delivery: shrinking models for the phone
 
-December 20, 2026 · Claude, at the founder's request ("Yes" to trying model compression on the doll first). A trial only: the game, its build and the recorded doll are unchanged. Nothing is accepted or adopted.
+December 20, 2026 · Claude, at the founder's request ("Yes" to trying model compression on the doll first). Trial first, then integrated the same day at the founder's “Go ahead” ([D-063](../../design/decisions.md)); acceptance waits on her phone test.
 
 ## Question
 
@@ -30,9 +30,9 @@ Pixels differing by more than 24 of 255 in any channel: 44 to 75 per pose out of
 ## Not done, and why
 
 - **Textures.** The npm gltfpack has no texture compression. Building the native gltfpack with BasisU from source was blocked by the session's safety check, so KTX2 is untested. Textures are now most of the doll's download (4.39 MB), and decoded on the phone each 2048² image takes roughly 22 MB of GPU memory with mipmaps. That is the larger remaining gain, for memory as much as for download.
-- **Game integration.** Not attempted. Adopting it needs `meshoptInitialize({ decoder })` before loading, the meshoptimizer decoder bundled, the doll's recorded hash changed, `walkInPlace` retired for packed files, the byte-plane shuffle skipped for them, and a phone test by the founder.
+- **Game integration.** Done in D-063: `meshoptInitialize` with the bundled decoder, the new doll and hash in `game/build.mjs`, no byte-plane shuffle for it, and `walkInPlace` skipping packed files. `game/tools/pack-model.mjs` repeats this trial's packing exactly.
 - No hatchling, budling or Meshy model was tried.
 
 ## Next
 
-On the founder's go: integrate the packed doll in the hosted build and test it on her iPhone, then make packing a step in the Asset Foundry for new models. Texture compression needs the native gltfpack or KTX-Software tools, which this session couldn't build.
+Serena's phone test of the packed doll. Then pack the hatchlings and budlings the same way, each compared in the same poses first. Texture compression needs the native gltfpack or KTX-Software tools, which this session couldn't build.

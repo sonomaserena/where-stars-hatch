@@ -34,7 +34,7 @@ npm test        # saves, the whole evening played through, and the no-PlayCanvas
 npm run build   # dist/index.html, with its build ID
 ```
 
-The build refuses a doll that doesn't match the recorded file, `assets/doll/h-doll-slim-half-light.glb` (SHA-256 `f5411ee191bc6116589cf7b2eac1c015d2c85fb57e4c94e2b8b8f88effac6af2`). Add `#fps` to the page address for a frame-rate pill. The results card (Garden menu) times free play and a 30-second scripted run.
+The build refuses a doll that doesn't match the recorded file, `assets/doll/h-doll-slim-half-light-packed.glb` (SHA-256 `b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9`), the light doll packed for phones (D-063). Pack a new model with `node tools/pack-model.mjs IN.glb OUT.glb` before the build takes it. Add `#fps` to the page address for a frame-rate pill. The results card (Garden menu) times free play and a 30-second scripted run.
 
 ## Stand-ins
 
@@ -623,3 +623,20 @@ Questions for the founder:
 1. Does the room feel like the right size for the two of you and the little one?
 2. The fire sits in a low nook under the loft. Snug, or should it stand in the tall open part of the room?
 3. Is the stair easy to use, both walking and tapping?
+
+## Published, December 20, 2026: the packed doll (D-063)
+
+- The doll is the same doll, packed smaller: its download drops from about 6.8 MB to 4.9 MB, so the game should open a little sooner. Nothing about how it looks or moves is meant to change.
+- `tools/pack-model.mjs` packs any model the same way, and `test/doll.test.js` checks the walk fix for both kinds of doll. [Trial record](../research/asset-delivery/README.md).
+
+Checks:
+
+- `npm test`: 130 pass, including `test/doll.test.js` (3). `pack-model.mjs` reproduces the recorded packed doll byte for byte.
+- The Asset Foundry's starter GLB check now accepts the empty placeholder buffer a packed model carries (regression added, 18 assertions pass), and passes both dolls.
+- Headless Chromium, hosted build `game-04f7781ea6`, 390 × 844: a fresh garden opened, the doll loaded with all seven clips, the player, angler and hatchling drew, and the doll's Root stayed at z = 0 through the Walk clip. No page errors.
+- Not checked: a real phone, the single-page build in a browser, or every animation played through in the game.
+
+Questions for the founder:
+
+1. Does the game open at least as quickly as before?
+2. Does the boy look and move exactly as he did, walking, jogging, sitting and waving?

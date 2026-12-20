@@ -12,7 +12,9 @@ import { gzipSync } from 'node:zlib';
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-slim-half-light.glb', sha: 'f5411ee191bc6116589cf7b2eac1c015d2c85fb57e4c94e2b8b8f88effac6af2' };
+// The packed doll (D-063): h-doll-slim-half-light.glb with the Walk clip's forward travel baked out, packed by
+// tools/pack-model.mjs. Its geometry is already compressed, so it skips the byte-plane shuffle.
+const DOLL = { dir: new URL('../assets/doll/', import.meta.url).pathname, file: 'h-doll-slim-half-light-packed.glb', sha: 'b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9', shuffle: false };
 // the sculpted hatchling (D-016), kept byte for byte as it arrived; the game paints its felt in code
 // the birthplace list (tools/build-places.mjs, GeoNames CC BY 4.0), searched on the device
 const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, file: 'places.bin' };
@@ -85,7 +87,7 @@ if (HOSTED) {
 }
 const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
-asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, true);
+asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, DOLL.shuffle);
 for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
   const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
