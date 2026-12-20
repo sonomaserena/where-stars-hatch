@@ -5089,7 +5089,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Primary identity is ARC-012; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+      "note": "Primary identity is ARC-012; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-012-stair-clearance-r01.md"
+      ]
     },
     {
       "id": "FUR-001-sleeping-arrangements",

@@ -1,0 +1,406 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-012-stair-clearance-r01",
+  "planSha256": "1c44840d244288042f77addbaf0e1cee6e3854109c259002882f166a97d09b42",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "joins": 3,
+      "modules": 3
+    },
+    "hiddenPages": [
+      "states"
+    ]
+  },
+  "consistency": "The loft stair of The Hearth Between Two Stars, in the accepted interior's honey wood, cream plaster walls and warm light, from the same hand as the accepted structural kit. ARC-012: closed honey treads, 0.8 m wide, 13 risers of 0.19 m, turned balusters matching the loft rail, a honey handrail at 0.9 m. Steps 1 to 7 curve up along the right-hand wall from 55 to about 88 degrees over the accepted cupboard with its low round flower-rimmed mirror door, unchanged. Step 8 is a winder turning about 45 degrees inward; steps 9 to 12 are a short straight flight on a honey stringer, clear of the wall, rails and balusters on both sides, arriving at the loft deck's front edge about 0.4 m in from the old corner, where the roof is high. The old corner stairwell is closed over and the loft rail runs straight across it.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here the wall plaster; not final."
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; not final."
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the room, the right-hand wall, loft edge and rail, light and finish. The stair's upper steps change as this plan describes.",
+      "required": true
+    },
+    {
+      "id": "construction",
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "role": "Accepted interior construction: stair, rail, edge beam and joins.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/places/COL-031-overview-r01.png",
+      "role": "Accepted structural kit: the stair's treads, turned balusters, handrail and newel. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "beds",
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "role": "Accepted loft beds beside the new landing.",
+      "required": false
+    },
+    {
+      "id": "nook",
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "role": "Accepted cupboard under the stair's low end with its low round mirror door. Unchanged.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling hopping up the steps.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "ARC-012 — The loft stair",
+    "elevations.header.kicker": "STAIR CLEARANCE · R01",
+    "elevations.footer.status": "ARC-012 stair clearance r01 · approved under D-066 · all dimensions provisional until the greybox measures them.",
+    "elevations.sidebar.identity-text": "The same honey stair, curving up the right wall, now turning inward for its last five steps so nobody meets the roof.",
+    "elevations.sidebar.basis-text": "Accepted interior and COL-031 govern everything except steps 8 to 13. Lower run, cupboard and mirror door unchanged.",
+    "elevations.sidebar.scale-text": "Metres, 1.7 m doll. Risers 0.19, width 0.8, deck +2.5. Headroom at least 2.35 on the walking line; old top steps had 1.46.",
+    "elevations.sidebar.sources-text": "ARC-012 stair clearance r01 · source 39786a2 · ARC-001 interior, r02, COL-031, FUR-001, FUR-018 inspected · approved under D-066.",
+    "elevations.elevations.note": "Old stair dashed, new solid · 2.0 m headroom line",
+    "construction.modules.note": "Lower run as accepted; upper flight and corner new"
+  },
+  "groups": {},
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "The right wall",
+      "required": true,
+      "subject": "The wall unrolled from 50° to 125°, seen from inside: the roof's underside sloping down to the eave, the old stair dashed, the new stair solid with its lower run along the wall and its upper flight drawn where it leaves the wall, the cupboard and mirror door, and a dashed 2.0 m headroom line above every tread.",
+      "purpose": "The right wall",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Old walking line",
+      "required": true,
+      "subject": "Section along the old stair's walking line with a 1.7 m doll on steps 10, 11 and 12, its head reaching the roof boards, and the headroom figures from §2.",
+      "purpose": "Old walking line",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "New walking line",
+      "required": true,
+      "subject": "The same section along the new walking line, the doll standing upright on steps 10, 11 and 12 and on the landing, with the §2 figures.",
+      "purpose": "New walking line",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "In the room",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, with the new stair: the curved lower run along the right wall over its cupboard, then the short straight flight turning in toward the loft's front edge, turned balusters on both sides, the loft rail open where it arrives.",
+      "purpose": "In the room",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Plans",
+      "required": true,
+      "subject": "Ground and loft plans, old stair dashed and new stair solid, steps numbered 1 to 13, the walking line, the 2.5 m standing-headroom circle on the loft, the landing in the walkway, the right-hand bed with its 0.1 m clearance, the closed old stairwell, the washroom door below.",
+      "purpose": "Plans",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Through the flight",
+      "required": true,
+      "subject": "Section across the upper flight and the loft edge: stringer, treads, both handrails, the edge beam, the roof slope above and the open floor below with the washroom door.",
+      "purpose": "Through the flight",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "Climbing",
+      "required": true,
+      "subject": "Eye height, climbing the upper flight: honey treads rising ahead, turned balusters each side, the roof's rafters well overhead to the right, the loft's front edge and its open rail just ahead, the foot of a quilted bed beyond.",
+      "purpose": "Climbing",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit",
+        "beds"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll climbing near the top, upright and unhurried, a hand on the rail, and a bear Budling hopping up the steps behind.",
+      "purpose": "With a resident",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "Headroom, step by step",
+      "required": true,
+      "subject": "Bars for steps 6 to 13, old and new side by side against a 2.0 m line, with a 1.7 m doll for scale.",
+      "purpose": "Headroom, step by step",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "supplied",
+      "label": "Parts",
+      "required": true,
+      "subject": "The stair taken apart: the lower curved run with its cupboard and mirror door as accepted, the winder, the upper flight on its stringer, the two handrails with newels, the loft rail with its new opening, and the deck infill that closes the old stairwell.",
+      "purpose": "Parts",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "generate",
+      "label": "The turn",
+      "required": true,
+      "subject": "Close view of the winder step where the curved run meets the straight flight, the newel post and the handrail's turn.",
+      "purpose": "The turn",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-2": {
+      "mode": "generate",
+      "label": "Arriving",
+      "required": true,
+      "subject": "Close view of the top tread meeting the loft deck's front edge, the honey nosing flush with the deck boards.",
+      "purpose": "Arriving",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-3": {
+      "mode": "generate",
+      "label": "Rail to rail",
+      "required": true,
+      "subject": "Close view of the stair handrail turning into the loft rail at the new opening, a turned newel at the corner.",
+      "purpose": "Rail to rail",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-1": {
+      "mode": "generate",
+      "label": "Lower run",
+      "required": true,
+      "subject": "The curved lower run along the wall as accepted, its cupboard and low round mirror door beneath.",
+      "purpose": "Lower run",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "kit",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-2": {
+      "mode": "generate",
+      "label": "Upper flight",
+      "required": true,
+      "subject": "The straight upper flight lifted out: five honey treads on a stringer, turned balusters and a handrail on each side.",
+      "purpose": "Upper flight",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "kit"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-3": {
+      "mode": "generate",
+      "label": "The old corner",
+      "required": true,
+      "subject": "The loft's right-hand corner with the deck closed over the old stairwell, the rail running straight across, and the low eaves space under the roof left clear.",
+      "purpose": "The old corner",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "beds"
+      ],
+      "exclude": "Text, letters, numbers, loose furniture beyond what the panel names, decoration, extra people or creatures, redesign of the accepted cupboard or mirror door. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Doors below",
+      "required": true,
+      "subject": "The cupboard doors under the lower run, unchanged, and the washroom door's swing beneath the top of the flight with its 2.1 m clear.",
+      "purpose": "Doors below",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Rail openings",
+      "required": true,
+      "subject": "The loft rail before and after: the old corner gap closed, the new 0.8 m opening at the landing.",
+      "purpose": "Rail openings",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Fixings",
+      "required": true,
+      "subject": "Where the stair is held: the lower run fixed to the wall on its stringer, the upper flight's stringer bearing on the lower run and on the loft's edge beam, newel posts, handrails at 0.9 m and the loft rail at 1.0 m.",
+      "purpose": "Fixings",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "Getting up",
+      "required": true,
+      "subject": "The routes: walking up, tap-to-travel between floors, a companion's path hopping the steps, the camera's loft cutaway leaving the whole stair visible, and the cupboard door's swing.",
+      "purpose": "Getting up",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.furniture.placement": {
+      "mode": "supplied",
+      "label": "Loft and floor",
+      "required": true,
+      "subject": "Loft plan with both beds, their chests, the walkway and the new landing; ground plan with the open floor under the flight and the washroom approach. Furniture as outlines.",
+      "purpose": "Loft and floor",
+      "from": "ARC-012 stair clearance plan §4",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Once accepted, the new upper steps replace the old ones on ARC-001-furnished and in the greybox.",
+    "Headroom figures assume 0.15 m of rafter and boarding; the greybox confirms them."
+  ]
+}

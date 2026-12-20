@@ -1,0 +1,63 @@
+{
+  "code": "ARC-012",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The loft stair — stair clearance focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/COL-031-overview-r01.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/COL-031-overview-r01-page-2.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-031-overview-r01.md",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "39786a2ffc6741be68f35ada45f93f87905b9b8a"
+    }
+  ],
+  "identity": "The loft stair of The Hearth Between Two Stars, in the accepted interior's honey wood, cream plaster walls and warm light, from the same hand as the accepted structural kit. ARC-012: closed honey treads, 0.8 m wide, 13 risers of 0.19 m, turned balusters matching the loft rail, a honey handrail at 0.9 m. Steps 1 to 7 curve up along the right-hand wall from 55 to about 88 degrees over the accepted cupboard with its low round flower-rimmed mirror door, unchanged. Step 8 is a winder turning about 45 degrees inward; steps 9 to 12 are a short straight flight on a honey stringer, clear of the wall, rails and balusters on both sides, arriving at the loft deck's front edge about 0.4 m in from the old corner, where the roof is high. The old corner stairwell is closed over and the loft rail runs straight across it.",
+  "materials": "Honey wood treads, stringers, balusters and rails; cream plaster wall; muted brass on the cupboard knob. Matte, visible grain. The accepted interior's warm daylight.",
+  "scale": "Metres against a 1.7 m doll. Risers 0.19, width 0.8, handrail 0.9, loft rail 1.0, deck +2.5. Upper flight going about 0.30. Headroom at least 2.35 m on the walking line at every step, 2.0 to 2.25 on the landing. Provisional until the greybox.",
+  "states": "One state: the stair as revised.",
+  "clearances": "Every tread at least 2.0 m on the walking line (old steps 11 and 12 had 1.66 and 1.46). Landing in the loft walkway 0.1 m clear of the right-hand bed. Washroom door near 125 degrees reachable beneath the top of the flight, about 2.1 m clear. Cupboard and mirror door unchanged.",
+  "variation": "None.",
+  "sourceStatus": "ARC-001 interior, blueprint r02, COL-031, FUR-001 and FUR-018 accepted. Revises steps 8 to 13 only. Plan approved under D-066 (founder pre-approval). No game change."
+}
