@@ -2989,11 +2989,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/G01-patch-study-r01.md"
       ],
-      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
+      "note": "LW-02: founder accepted exact r01 PNG as concept art on 2026-12-20. Tiling, scale and runtime validation remain pending.",
+      "referencePaths": [
+        "concept-art/environment/G01-patch-study-r01.png"
+      ]
     },
     {
       "id": "G02-patch-study",
@@ -3006,11 +3009,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/G02-patch-study-r01.md"
       ],
-      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
+      "note": "LW-02: founder accepted exact r01 PNG as concept art on 2026-12-20. Tiling, scale and runtime validation remain pending.",
+      "referencePaths": [
+        "concept-art/environment/G02-patch-study-r01.png"
+      ]
     },
     {
       "id": "G03-patch-study",
@@ -3023,11 +3029,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/G03-patch-study-r01.md"
       ],
-      "note": "LW-02 individual r01 plan prepared for founder approval. Master is reference only; no plate rendered."
+      "note": "LW-02: founder accepted exact r01 PNG as concept art on 2026-12-20. Tiling, scale and runtime validation remain pending.",
+      "referencePaths": [
+        "concept-art/environment/G03-patch-study-r01.png"
+      ]
     },
     {
       "id": "G04-patch-study",

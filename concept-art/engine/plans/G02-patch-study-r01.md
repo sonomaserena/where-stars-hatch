@@ -38,3 +38,10 @@ Make four labeled bands (or separate matching blocks for clean Studio compositio
 ## Handoff
 
 `concept-art/engine/plans/G02-patch-study-r01.md` is the r01 proposal with a structured brief and ground-cover panel guide. The immutable commit is supplied after read-back. Attach the inspected master at render. Render the exact approved plan only. No paid tool, model, deployment or game changes are authorized. The plan was manually authored; the Studio compiler can check the companion structure, not artistic or technical acceptance.
+
+## Generation and review record
+
+- **Artwork:** [`G02-patch-study-r01.png`](../../environment/G02-patch-study-r01.png), unchanged 1536 × 1024 PNG, 3,167,287 bytes. SHA-256: `dca36c4b7a1881e8434c6a0e8f753aafe905bd51bb466d76ea2bb39e2857a93b`.
+- **Inputs:** Approved r01 plan at `cdc5a462fcc6355cdd57325eb4043f4890f437e5`; shared [Trees & Ground Cover master](../../environment/trees-and-ground-cover.png), bottom row study 2, at `dc01e1295959cafffed287b3e23082d47599368d`.
+- Founder artistic verdict: approved.
+- **Scope:** Serena approved the exact rendered sheet as concept art on December 20, 2026. **Agent review:** `appearance reference`. The illustrated seams and palette swatches are visual guides, not proof of seamless tiling, exact color, runtime behavior or model readiness. No game or modeling work is implied.

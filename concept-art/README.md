@@ -142,3 +142,9 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [CF-05A-the-lantern-dock](scenes/CF-05A-the-lantern-dock.png)
 - [CF-06A-the-material-language](scenes/CF-06A-the-material-language.png)
 - [CF-06B-the-four-seasons](scenes/CF-06B-the-four-seasons.png)
+
+## Ground-cover patch studies
+
+- [Meadow Grass r01](environment/G01-patch-study-r01.png) · [Plan and review](engine/plans/G01-patch-study-r01.md)
+- [Tall Wild Grass r01](environment/G02-patch-study-r01.png) · [Plan and review](engine/plans/G02-patch-study-r01.md)
+- [Golden Seedgrass r01](environment/G03-patch-study-r01.png) · [Plan and review](engine/plans/G03-patch-study-r01.md)
