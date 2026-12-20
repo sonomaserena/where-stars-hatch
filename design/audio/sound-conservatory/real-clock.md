@@ -13,7 +13,7 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 | 1. Name the sound, find and clear sources | Claude | Done December 19: SRC-061–063, all CC0 |
 | 2. Room 1: unedited clocks, sealed predictions | Claude, then Serena | Done December 19: Clock A, SRC-061, “I pick Clock A”; Bridge prediction matched |
 | 3. Download the chosen original | Serena | Done December 20: uploaded and verified, SHA-256 `cd70d80a…` |
-| 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | Done December 20: Version 2, a little warmer; Bridge prediction missed |
+| 4. Edit through a recipe, at most two versions; room 2 | Claude, then Serena | Done December 20: Version 2, a little warmer, though she heard no difference |
 | 5. Game integration and phone test | Serena's yes, Claude, then Serena | In the game December 20 ([D-060](../../decisions.md#d-060--the-cottage-clock-the-second-recorded-sound)); waiting for her phone test |
 | 6. Records | Claude | At acceptance |
 
@@ -21,6 +21,6 @@ The second sound brought into the game under [D-057](../../decisions.md#d-057--a
 
 **Room 2, December 20.** Two loops cut from the original by a reproducible recipe: Version 1, as it ticks, and Version 2, a little warmer, with the treble softened. A clock can't be crossfaded like a fire without doubling a tick, so each loop is cut in the quiet between ticks to exactly 58 of the clock's own beats, plus the 0.4 s the game's loop helper overlaps. The beat across the seam measures inside the clock's natural range. Claude's prediction was sealed first (conservatory `5e5094d`).
 
-**Room 2 result and the game, December 20.** Serena: “Version 2 and yes start the greybox after.” Version 2, a little warmer (`2260d1d6…`), is the creatively accepted clock. Claude's sealed prediction had picked Version 1, a miss that reverses the hearth's lesson: she wants each sound at the tone of the thing itself in a small room, not simply the least-edited file. Her yes to starting the greybox after the clock was taken as her yes to putting the clock in. It ticks beside the fire under the goodnight card at gain 1.1, 8 dB under the hearth.
+**Room 2 result and the game, December 20.** Serena: “Version 2 and yes start the greybox after.” Version 2, a little warmer (`2260d1d6…`), is the creatively accepted clock. She later said: “I chose version 2 lazily actually I couldn't tell the difference and was too lazy to care.” So the room was inconclusive, not a preference, and the reading Claude first drew from it is withdrawn. Version 2 stays, as the nearer to T1. From now on, edits that differ only in tone are Claude's call and are judged in the game, without a second room. Her yes to starting the greybox after the clock was taken as her yes to putting the clock in. It ticks beside the fire under the goodnight card at gain 1.1, 8 dB under the hearth.
 
 No spending or agents.
