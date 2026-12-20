@@ -209,3 +209,8 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Duckweed r01](environment/BOT-034-species-study-r01.png) · [Plan and review](engine/plans/BOT-034-species-study-r01.md)
 - [Submerged Plants r01](environment/BOT-035-species-study-r01.png) · [Plan and review](engine/plans/BOT-035-species-study-r01.md)
 - [Pond-Edge Flowers r01](environment/BOT-036-species-study-r01.png) · [Plan and review](engine/plans/BOT-036-species-study-r01.md)
+
+### Soft Textiles and Doll Skin
+
+- Soft Textiles r01: [Page 1](wardrobe/COL-008-overview-r01.png) · [Page 2](wardrobe/COL-008-overview-r01-page-2.png) · [Plan and review](engine/plans/COL-008-overview-r01.md).
+- Doll Skin r01: [Page 1](wardrobe/MAT-015-surface-study-r01.png) · [Page 2](wardrobe/MAT-015-surface-study-r01-page-2.png) · [Plan and review](engine/plans/MAT-015-surface-study-r01.md).

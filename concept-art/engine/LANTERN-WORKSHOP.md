@@ -125,3 +125,7 @@ Founder authorized the complete remaining plant batch for rendering on December 
 ### LW-16 closeout — final eight focused plant studies
 
 The founder accepted the eight exact r01 concept sheets BOT-027, 029, 030, 031, 033, 034, 035 and 036 on December 20, 2026. Momo and Selvedge inspected all final PNGs; the lily and submerged plant sheets passed after localized dry-bank and below-water corrections. This closes the required botanical concept-art queue. The existing trees-and-ground-cover reference, natural materials and wildlife are unchanged. No game assets or runtime changed.
+
+### LW-17 closeout — Soft Textiles and Doll Skin
+
+Founder approved the four reviewed appearance pages for COL-008 and MAT-015 on December 20, 2026. CF-06A and CH-10 were opened and checked; the earlier flat-repeat draft informed composition, not final skin colors. Local revisions corrected emissive diagrams, fine nap and tone consistency, knit-to-felt joins and face details. Existing editable Studio drafts and production texture/runtime are unchanged.

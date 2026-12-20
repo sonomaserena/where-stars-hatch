@@ -82,3 +82,13 @@ Attach: CH-10 (identity and tones) and CF-06A (material language).
 - Plan: `concept-art/engine/plans/MAT-015-surface-study-r01.md`, r01; the immutable plan commit is given in the handoff message.
 - Approval: founder approved this exact saved revision on 2026-12-11. Panel guide saved alongside the plan. Next action when artwork generation is separately requested: prepare the guided sheet, attach CH-10 and CF-06A, generate the required panels and review against section 6.
 - Blockers: none.
+
+## Generation and review record
+
+- Rendering authorized on December 20, 2026 at 06:11 Pacific. Recovered textile swatches were used as a draft starting point; verified CF-06A and CH-10 images governed the final comparison.
+- Approved output: `concept-art/wardrobe/MAT-015-surface-study-r01.png`
+- Companion page: `concept-art/wardrobe/MAT-015-surface-study-r01-page-2.png`
+- Page 1: 1536 × 1024 · 2673272 bytes · SHA-256 `4bf5fefdea8bd183a7b11978496d933a44437f679ec45b0a5944b6a0aac4aba5`.
+- Page 2: 1536 × 1024 · 2498579 bytes · SHA-256 `d0c1e6c9be7e20e3599802b73f6ebb686b0912a403afee2cb9b6c0fd421724a6`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact revised pages. The corrected pages preserve the eight CH-10 tone identities, finer uniform felt, warm Deep illustrations, a face-only tint diagram and restrained stitched details.
+- Founder artistic verdict: approved. Serena accepted both exact pages on December 20, 2026. Appearance references only; not editable project replacements, production maps, measured palette or gameplay.

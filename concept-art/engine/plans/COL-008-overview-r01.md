@@ -107,3 +107,13 @@ Optional reference attachments for initial drafting: CF-06A (material language) 
 - Approval: founder-approved r01, 2026-12-10. No existing accepted art or MAT-015 focused plan modified.
 - Qualification (nonblocking for initial artwork): CF-06A/CH-10 were not visually inspected. Compare during review where available; do not invent inspection evidence. Material changes require a new revision according to the Engine.
 - Next: create the Studio sheet from approved r01 and generate initial panel artwork through the founder's chosen authorized workflow, then review. No generation, external transfer, spending, asset construction or manual deployment performed by this approval update.
+
+## Generation and review record
+
+- Rendering authorized on December 20, 2026 at 06:11 Pacific. Recovered textile swatches were used as a draft starting point; verified CF-06A and CH-10 images governed the final comparison.
+- Approved output: `concept-art/wardrobe/COL-008-overview-r01.png`
+- Companion page: `concept-art/wardrobe/COL-008-overview-r01-page-2.png`
+- Page 1: 1536 × 1024 · 2680048 bytes · SHA-256 `e955be740fb972ab11ae3ea0077cb0cbb81f7346dfef95ab06737147865ce1cb`.
+- Page 2: 1536 × 1024 · 2703041 bytes · SHA-256 `e24678afb71a6f299f15d248d9a7d1cac029a529c892371346b866a0b0d980d0`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact revised pages. The corrected pages distinguish all seven materials, depict no emission, separate bare felt mitten from knit cuff, and keep the darker doll’s hands matched to her face.
+- Founder artistic verdict: approved. Serena accepted both exact pages on December 20, 2026. Appearance references only; not editable project replacements, production maps, measured palette or gameplay.

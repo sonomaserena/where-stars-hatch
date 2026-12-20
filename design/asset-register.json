@@ -3231,8 +3231,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "collectionId": "COL-MAT-01"
+      "status": "art-approved",
+      "collectionId": "COL-MAT-01",
+      "referencePaths": [
+        "concept-art/wardrobe/COL-008-overview-r01.png",
+        "concept-art/wardrobe/COL-008-overview-r01-page-2.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/COL-008-overview-r01.md"
+      ]
     },
     {
       "id": "COL-009-overview",
@@ -3279,12 +3286,16 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/MAT-015-surface-study-r01.md"
       ],
       "specification": "design/doll-skin.md",
-      "note": "D-042: the one skin material for the player and every human resident, all eight CH-10 tones. Also a subject of the COL-008 soft-textiles overview."
+      "note": "D-042: the one skin material for the player and every human resident, all eight CH-10 tones. Also a subject of the COL-008 soft-textiles overview.",
+      "referencePaths": [
+        "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+        "concept-art/wardrobe/MAT-015-surface-study-r01-page-2.png"
+      ]
     },
     {
       "id": "COL-011-overview",
