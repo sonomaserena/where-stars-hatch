@@ -452,3 +452,7 @@ Two places are behind the chapter and need rewriting rather than fixing: the hat
 The voice check's last exception is gone, and it now also catches an exclamation mark after an inserted name.
 
 Known gap, for engineering, not the founder: the hatchling's chosen pronouns (Look Closer) are saved but no line uses them yet. Every line says “it”, which 4A.13 allows only until pronouns are chosen. Fixing it means writing the hatchling's lines with pronoun slots rather than replacing “it” automatically, since “it” also means other things.
+
+## D-066 · Cottage concept plans are pre-approved
+
+**December 20, 2026. Founder direction.** For the cottage concept sheets (ARC-001 and its furniture, prop and focus sheets), the founder pre-approves each plan: “the plans are pre approved you don't have to wait for my approval just write them and push.” A contributor writes the plan, validates its guide, records it as approved under this decision with the immutable commit it was saved at, and pushes to main. Momo draws from the repository. Artwork acceptance stays with the founder, as does any spending.
