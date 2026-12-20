@@ -36,3 +36,11 @@ Use [the Studio guide](CH-10-expressions-r01.guide.json). The additional express
 - [Doll skin material](https://github.com/sonomaserena/where-stars-hatch/blob/d7c5be1df27e3f0ed221b81a81ebc97f32d42077/design/doll-skin.md) · [Celestial Folkcraft](https://github.com/sonomaserena/where-stars-hatch/blob/d7c5be1df27e3f0ed221b81a81ebc97f32d42077/design/celestial-folkcraft.md).
 
 Momo and Selvedge inspect the exact rendering at full and reduced width before founder artistic acceptance. Compare the first row against the fixed neutral; check sleepy versus content, curious versus surprised, and worried versus distressed. Check pose continuity, clean thread contrast on Deep, rounded mitten anatomy and no new styling. Reduced raster preview is not a handset or runtime test.
+
+## Generation and review record
+
+- Rendering authorized December 20, 2026 at 06:32 Pacific. The sheet preserves the approved CH-10 doll proportions, yarn hairstyle and neutral sweater, and uses the accepted MAT-015 felt treatment.
+- Approved output: `concept-art/wardrobe/CH-10-expressions-r01.png`
+- 1536 × 1024 · 2586689 bytes · SHA-256 `834b9dd652c0469232538115c04e826d2040acc98e76b7fb56f65d29587ca467`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact revised image at full and reduced scale. Worried comparison matched across tones; content distinguished from neutral and sleepy with lifted smile and softly lowered lids; surprised shows embroidered O, not open mouth cavity.
+- Founder artistic verdict: approved. Serena accepted this exact sheet on December 20, 2026. This does not alter the eight canonical skin tone identities or qualify phone performance, animation, rigging, or game implementation.

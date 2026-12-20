@@ -129,3 +129,7 @@ The founder accepted the eight exact r01 concept sheets BOT-027, 029, 030, 031, 
 ### LW-17 closeout — Soft Textiles and Doll Skin
 
 Founder approved the four reviewed appearance pages for COL-008 and MAT-015 on December 20, 2026. CF-06A and CH-10 were opened and checked; the earlier flat-repeat draft informed composition, not final skin colors. Local revisions corrected emissive diagrams, fine nap and tone consistency, knit-to-felt joins and face details. Existing editable Studio drafts and production texture/runtime are unchanged.
+
+### LW-18 closeout — Playable Character Expressions
+
+The founder accepted the corrected CH-10 expression sheet on December 20, 2026. The independent visual review confirmed the same worried expression across three sample tones and that Content and Sleepy read differently. Approved as an appearance reference only. Existing Studio drafts, the CH-10 turnaround, MAT-015 and the game are unchanged.

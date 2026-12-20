@@ -214,3 +214,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 
 - Soft Textiles r01: [Page 1](wardrobe/COL-008-overview-r01.png) · [Page 2](wardrobe/COL-008-overview-r01-page-2.png) · [Plan and review](engine/plans/COL-008-overview-r01.md).
 - Doll Skin r01: [Page 1](wardrobe/MAT-015-surface-study-r01.png) · [Page 2](wardrobe/MAT-015-surface-study-r01-page-2.png) · [Plan and review](engine/plans/MAT-015-surface-study-r01.md).
+
+### Playable Character Expressions
+
+- CH-10 r01: [Expression sheet](wardrobe/CH-10-expressions-r01.png) · [Plan and review](engine/plans/CH-10-expressions-r01.md).
