@@ -3342,7 +3342,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Match approved scaled blueprint, all exterior states."
+      "note": "Match approved scaled blueprint, all exterior states.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-001-exterior-r01.md"
+      ]
     },
     {
       "id": "ARC-001-interior",

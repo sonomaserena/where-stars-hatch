@@ -1,0 +1,484 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-001-exterior-r01",
+  "planSha256": "a7e5835fa1916c71cc5528d97cad1dbbe5008ac1824335ca332d976e2e1f7e70",
+  "family": "architecture-documentation@1",
+  "author": "Lantern Workshop",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "joins": 3,
+      "modules": 4,
+      "seasons": 4,
+      "states": 3,
+      "settings": 2
+    },
+    "hiddenSections": [
+      "furniture"
+    ]
+  },
+  "consistency": "One broad round r02 cottage. 7.0 m inside and 7.5 m outside are provisional blueprint geometry, not a planet-size or game placement decision. Bell-flared rose shingle roof; cream felt-like walls, low mauve fieldstone plinth, two low steps, little porch, lavender arched right-hinged inward door with two gold stars, one subtly larger. Round right window opens onto the companion nook; small arched shuttered front-left window. Keep rear kitchen and washroom openings, left stained glass and two rear dormers fixed to r02. Chimney reads right of apex from front and left from rear. Keep all overlays and fittings separate. Never copy or rescale the temporary game cottage.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Cream wall",
+      "hex": "#F9D9B3",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Rose shingles",
+      "hex": "#C96872",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Door lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "Approved r02 concept reference; not final material color."
+    }
+  },
+  "references": [
+    {
+      "id": "blueprint",
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "role": "Governs r02 silhouette, exterior appearance and opening relationships; use drawings for the provisional blueprint geometry.",
+      "required": true
+    },
+    {
+      "id": "build",
+      "path": "concept-art/places/ARC-001-blueprint-r02-page-2.png",
+      "role": "Door swing and exterior parts; geometry and fit are not proven.",
+      "required": true
+    },
+    {
+      "id": "cf03",
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "role": "Tactile roof, handcrafted porch and warm welcome only; dusk lighting is not a base palette and the single prototype star is not the new emblem.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "role": "Look reference for felt plaster, stone joints, overlapping shingles and timber; not cottage scale.",
+      "required": true
+    }
+  ],
+  "text": {
+    "elevations.header.title": "The Hearth Between Two Stars",
+    "elevations.header.kicker": "ARC-001 · EXTERIOR r01",
+    "elevations.footer.status": "Provisional concept; fit and implementation not tested."
+  },
+  "groups": {},
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Front",
+      "required": true,
+      "subject": "Supply orthographic wall and roof silhouette traced from the r02 drawing only. Mark paired-star emblem, arched door, porch steps, shuttered left and round right windows.",
+      "purpose": "Front",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Left and right",
+      "required": true,
+      "subject": "Put both orthographic sides in one paired panel, same scale and datum. On the left show stained glass; on the right keep the high washroom opening toward the rear. No mirrored duplication.",
+      "purpose": "Left and right",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "Rear",
+      "required": true,
+      "subject": "Rear orthographic on same datum: both dormers stay behind the ridge, chimney left of apex as viewed from rear, one kitchen opening and one small high washroom opening in their r02 positions.",
+      "purpose": "Rear",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "Neutral three-quarter",
+      "required": true,
+      "subject": "Eye-height front-right iconic exterior, broad cream round house on a low stone plinth. Rose bell-flared eaves, lavender paired-star panel, round right window, workmanlike small step and porch, light hand-stitched accents. Neutral daylight. Base fittings only; no yard, planting carpet, or added windows.",
+      "purpose": "Neutral three-quarter",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Roof and entry footprint",
+      "required": true,
+      "subject": "Reuse r02 roof and floor/entry drawings, trimmed to show exterior wall, door approach, eave outline, rear dormers and opening directions. Include clear path and Starpost attachment target without sizing the placement for the planet.",
+      "purpose": "Roof and entry footprint",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Eave and threshold section",
+      "required": true,
+      "subject": "Use the corresponding r02 cut only; identify sill, porch threshold, wall-top/eave join, and drained overhang. No furniture or newly invented dimensions.",
+      "purpose": "Eave and threshold section",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "Shell separation",
+      "required": true,
+      "subject": "Partial exterior assembly peel-back, roof with shingles lifts off exposed roof frame and front arc wall separates from floor; show exterior joins, do not show furniture or redesign the interior.",
+      "purpose": "Shell separation",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "Wander distance",
+      "required": true,
+      "subject": "Same exterior at nearby Wander distance, one small 1.7 m doll for approximate read, path clear. Match focal door/window, not the placeholder's footprint.",
+      "purpose": "Wander distance",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "Little Universe silhouette",
+      "required": true,
+      "subject": "Downsample the same approved-view candidate to a tiny silhouette beside a simplified 1.7 m doll cue. Compare recognition only; no forced changes to the planet radius or game size.",
+      "purpose": "Little Universe silhouette",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "generate",
+      "label": "Exterior parts",
+      "required": true,
+      "subject": "Assemble familiar exploded layers: fieldstone plinth and porch, cream shell, trim, separated front arc, roof ribs and rose shingles, chimney, and detachable door, shutters, window boxes, vine trellis, lantern and Starpost mounting pieces. No new build dimensions.",
+      "purpose": "Exterior parts",
+      "from": "Exterior plan §2",
+      "references": [
+        "build",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "generate",
+      "label": "Plinth and steps",
+      "required": true,
+      "subject": "Stone plinth, two low step risers, clear small porch and honey-wood threshold.",
+      "purpose": "Plinth and steps",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.joins.join-2": {
+      "mode": "generate",
+      "label": "Bell eave",
+      "required": true,
+      "subject": "Roof plate, gentle bell flare and overlapping textile shingles shown as separately readable parts.",
+      "purpose": "Bell eave",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.joins.join-3": {
+      "mode": "generate",
+      "label": "Chimney flashing",
+      "required": true,
+      "subject": "Muted brass flashing and stone stack pass the rose shingles; slate-like cap and separate subtle smoke source.",
+      "purpose": "Chimney flashing",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.modules.module-1": {
+      "mode": "generate",
+      "label": "Door and emblem",
+      "required": true,
+      "subject": "Close arched lavender plank door in stone surround, two hand-cut gold stars at the upper center, one slightly larger, small brass handle, right hinge.",
+      "purpose": "Door and emblem",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.modules.module-2": {
+      "mode": "generate",
+      "label": "Companion window",
+      "required": true,
+      "subject": "Round four-pane oak frame with curtain layer and quiet window-box mount; deep enough reveal for warm backlighting. A silhouette goes in the nighttime state only.",
+      "purpose": "Companion window",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.modules.module-3": {
+      "mode": "generate",
+      "label": "Shutters and dormers",
+      "required": true,
+      "subject": "Small arched shuttered window and one of two matching small rear dormer modules; no ornamental new opening.",
+      "purpose": "Shutters and dormers",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.modules.module-4": {
+      "mode": "generate",
+      "label": "Entry fittings",
+      "required": true,
+      "subject": "Detached hanging lantern, mat, Starpost flag and door, and one planted pot; scale against porch threshold and preserve the clear approach.",
+      "purpose": "Entry fittings",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "kit"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Door and approach",
+      "required": true,
+      "subject": "Reuse r02 right-hand inward swing and outward-facing elevation; keep exterior step approach uncluttered and mailbox flag/door clearance illustrated separately.",
+      "purpose": "Door and approach",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Openings schedule",
+      "required": true,
+      "subject": "Reuse r02 sill/head and opening identities; annotate the front round window as the companion nook and two dormers as rear. Do not infer fit.",
+      "purpose": "Openings schedule",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "Attachment map",
+      "required": true,
+      "subject": "Call out separate chimney, roof, front arc, porch, pots, vine trellis, window boxes, lantern, shutters and Starpost on the same r02 exterior drawing.",
+      "purpose": "Attachment map",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "Moving and removable",
+      "required": true,
+      "subject": "Call out inward door/shutters, curtains, mailbox flag and door, chimney smoke and roof/wall cutaway. Retain reduced-motion alternative.",
+      "purpose": "Moving and removable",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "build"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.seasons.season-1": {
+      "mode": "generate",
+      "label": "Spring · small climbing blooms",
+      "required": true,
+      "subject": "Locked front-right camera and base shell. Spring · small climbing blooms. Show one seasonal layer only. Keep shingles rose under different light, preserve all windows and step access.",
+      "purpose": "Spring · small climbing blooms",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.seasons.season-2": {
+      "mode": "generate",
+      "label": "Summer · full leaves",
+      "required": true,
+      "subject": "Locked front-right camera and base shell. Summer · full leaves. Show one seasonal layer only. Keep shingles rose under different light, preserve all windows and step access.",
+      "purpose": "Summer · full leaves",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.seasons.season-3": {
+      "mode": "generate",
+      "label": "Autumn · warm foliage",
+      "required": true,
+      "subject": "Locked front-right camera and base shell. Autumn · warm foliage. Show one seasonal layer only. Keep shingles rose under different light, preserve all windows and step access.",
+      "purpose": "Autumn · warm foliage",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.seasons.season-4": {
+      "mode": "generate",
+      "label": "Winter · snow on ledges",
+      "required": true,
+      "subject": "Locked front-right camera and base shell. Winter · snow on ledges. Show one seasonal layer only. Keep shingles rose under different light, preserve all windows and step access.",
+      "purpose": "Winter · snow on ledges",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.states.state-1": {
+      "mode": "generate",
+      "label": "Neutral daylight · core fittings",
+      "required": true,
+      "subject": "Same locked view and same shell. Neutral daylight · core fittings. Unobscured steps, no extra clutter.",
+      "purpose": "Neutral daylight · core fittings",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.states.state-2": {
+      "mode": "generate",
+      "label": "Twilight · Cottage Window",
+      "required": true,
+      "subject": "Same locked view and same shell. Twilight · Cottage Window. Warm contained light and a barely visible companion silhouette in the round right window. No bloom spill.",
+      "purpose": "Twilight · Cottage Window",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.states.state-3": {
+      "mode": "generate",
+      "label": "Arrival · open door",
+      "required": true,
+      "subject": "Same locked view and same shell. Arrival · open door. Right-hinged leaf swings inward; small porch light and clear threshold.",
+      "purpose": "Arrival · open door",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.settings.setting-1": {
+      "mode": "generate",
+      "label": "Cozy layer",
+      "required": true,
+      "subject": "Same view, same core season. One extra textile welcome mat and restrained potted greenery; preserve access. Independent decoration layer, never a new façade.",
+      "purpose": "Cozy layer",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    },
+    "states.settings.setting-2": {
+      "mode": "generate",
+      "label": "Festive layer",
+      "required": true,
+      "subject": "Same view, same core season. Small removable garland or two paper stars; nothing covers the door or windows. Independent decoration layer, never a new façade.",
+      "purpose": "Festive layer",
+      "from": "Exterior plan §2",
+      "references": [
+        "blueprint",
+        "cf03"
+      ],
+      "exclude": "Letters, numbers, duplicate openings, exposed furniture, scene dressing that blocks the porch. Labels come from Studio."
+    }
+  },
+  "open": [
+    "Use r02 and confirm opening placement before render.",
+    "Final apparent size on the globe requires a separate test."
+  ]
+}

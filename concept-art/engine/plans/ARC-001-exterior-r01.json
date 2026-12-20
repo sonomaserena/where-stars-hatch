@@ -1,0 +1,51 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — exterior",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02-page-2.png",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "concept-art/scenes/CF-03-the-cottage-at-twilight.png",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r02.md",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "22ae3db62841c672c114f8c5952a95fff24113a3"
+    }
+  ],
+  "identity": "One broad round r02 cottage. 7.0 m inside and 7.5 m outside are provisional blueprint geometry, not a planet-size or game placement decision. Bell-flared rose shingle roof; cream felt-like walls, low mauve fieldstone plinth, two low steps, little porch, lavender arched right-hinged inward door with two gold stars, one subtly larger. Round right window opens onto the companion nook; small arched shuttered front-left window. Keep rear kitchen and washroom openings, left stained glass and two rear dormers fixed to r02. Chimney reads right of apex from front and left from rear. Keep all overlays and fittings separate. Never copy or rescale the temporary game cottage.",
+  "materials": "Cream felt-plaster, rose overlapping shingles, mauve stone, lavender plank door, honey timber and muted brass. Daylight sets material intent; only the window and lantern are local practical glows.",
+  "scale": "Use r02 diagram scale and common datum. 7.0 m inside and 7.5 m outside are provisional; both camera distance plates are visual, not fit evidence.",
+  "states": "Same view for spring/summer/autumn/winter, daylight, twilight Cottage Window, arrival, cozy and festive. Core seasonal and decoration layers detachable.",
+  "clearances": "Keep steps, approach, thresholds, window opening and mailbox clear. Door swings right-hinged inward; detachable pieces and exact fit require separate testing.",
+  "variation": "Refine paired star ornament, shingle overlaps, textile and stone texture; do not change structure or opening locations. No temporary game references.",
+  "sourceStatus": "r02 art approved; exterior awaiting founder render decision. No game build, new models or measurements."
+}
