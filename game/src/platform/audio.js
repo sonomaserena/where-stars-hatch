@@ -4,7 +4,7 @@
 // middle registers, room between phrases, no words. Music, sounds and voices each switch off alone.
 // Recorded ambience (D-058): real field recordings, looped seamlessly; the first is the hearth, a real fire
 // (SRC-036, CC0, from the Sound Conservatory), heard once you go in for the night. It counts as a sound.
-import { soundedRange, fadeCurves } from '../core/loop.js';
+import { soundedRange, loopSpan, fadeCurves } from '../core/loop.js';
 
 const PENT = [0, 2, 4, 7, 9];                       // major pentatonic steps
 const CHORDS = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 55, 59], [45, 52, 57, 61]]; // D, Bm, G, A (MIDI)
@@ -16,7 +16,10 @@ const LULLABY = [[[66, 1], [69, 1], [74, 1]], [[73, 2], [71, 1]], [[71, 1], [67,
 const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 // each recorded ambience: its playback gain (the file is mastered at -35 LUFS) and its fades in seconds
 // hearth: measured in Chromium (Dec 17, 2026) about 9 dB under the night garden music at gain 1; 1.6 puts it about 5 dB under
-const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 } };
+// clock: 8 dB under the hearth by file RMS, the balance of the accepted Round 5A studies (T1 at -43 dBFS against H1 at -35).
+// Its file is 58 of the clock's own beats plus the 0.4 s overlap, cut in the quiet between ticks, so `length`
+// fixes the loop to exactly that and the beat stays even across the seam whatever padding the decoder adds.
+const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 1.1, fadeIn: 3, fadeOut: 2.5, length: 58.3976 } };
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
@@ -89,8 +92,8 @@ export function createAudio() {
     return a.loading || (a.loading = (async () => {
       const { bytes } = await window.__asset(name);
       const buf = await ctx.decodeAudioData(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
-      const [s, e] = soundedRange([...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)));
-      Object.assign(a, { buf, from: s / buf.sampleRate, len: (e - s) / buf.sampleRate });
+      const range = soundedRange([...Array(buf.numberOfChannels)].map((_, i) => buf.getChannelData(i)));
+      Object.assign(a, { buf, ...loopSpan(range, buf.sampleRate, AMBIENCE[name].length) });
     })().catch(err => { a.failed = String(err?.message || err); }));
   }
   function copyAt(a, when) {
@@ -208,7 +211,7 @@ export function createAudio() {
       };
       opts.delay ? setTimeout(go, opts.delay * 1000) : go();
     },
-    // a recorded ambience on or off ('hearth'); it fades, loops without a seam and follows the Sounds switch.
+    // a recorded ambience on or off ('hearth', 'clock'); it fades, loops without a seam and follows the Sounds switch.
     // A build without the recording (the single-page test build) simply stays quiet.
     ambience(name, want) {
       if (!AMBIENCE[name]) return;

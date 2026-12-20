@@ -583,3 +583,20 @@ Questions for the founder:
 ### Founder test, December 17, 2026: the hearth accepted
 
 Serena, after going in for the night on her phone: “It feels like sitting by the fire, the level is right.” The fire stays at gain 1.6 under the goodnight card until the cottage has an interior.
+
+## Published, December 20, 2026: the cottage clock (D-060)
+
+- When you tap "Go in for the night", a real small clock now ticks beside the fire under the goodnight card: an edited field recording (SRC-061, CC0, Yuval) that Serena chose in two listening rooms. It fades in with the fire, loops at exactly 58 of its own beats so the tick stays even across the loop point, and fades when you leave the card. The Sounds switch turns it off.
+- It sits 8 dB under the fire, the balance of the cottage studies Serena accepted in Round 5A. Both move inside when the cottage has an interior.
+- The recording is in the hosted (Cloudflare) build only.
+
+Checks:
+
+- `test/loop.test.js`: 5 pass, including the new fixed-length loop span.
+- Headless Chromium, hosted build: fire and clock play together at gains 1.6 and 1.1, the clock crosses its 58 s loop point, and both stop when turned off. No page errors. The clock's level was set from file RMS, not measured in the browser. Its seam timing was checked offline from the decoded file.
+
+Questions for the founder:
+
+1. On your phone, go in for the night and listen for a minute. Does the clock sound like it's ticking on a shelf by the fire?
+2. Is it the right loudness against the fire, or should it come closer or step back?
+

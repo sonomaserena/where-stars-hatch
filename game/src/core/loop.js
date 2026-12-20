@@ -11,6 +11,14 @@ export function soundedRange(channels, floor = 1e-5) {
   return [a, b];
 }
 
+// the stretch of a decoded buffer to loop, in seconds: from its first sounded sample, for `length` seconds
+// when the recording sets its own exact length (a clock, whose beat must stay even across the seam,
+// so padding a decoder leaves at the end is never counted), otherwise to its last sounded sample
+export function loopSpan([first, end], rate, length = 0) {
+  const have = (end - first) / rate;
+  return { from: first / rate, len: length > 0 ? Math.min(length, have) : have };
+}
+
 // when each copy of a loop of `length` seconds starts, so that neighbours overlap by `overlap` seconds
 // (each fades in and out across that overlap): starts from `from` up to `until`
 export function loopStarts(from, until, length, overlap) {

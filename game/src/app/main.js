@@ -844,10 +844,11 @@ function showEnd(e) {
   $('fade').classList.add('on');
   speech?.remove();
   audio.ambience('hearth', true);   // inside by the fire: the first recorded sound in the game (D-058)
+  audio.ambience('clock', true);    // and Saturn's clock ticking beside it (AUD-013), until the cottage has a mantel
   const el = card('end', `<div class="who name">${esc(e.title)}</div>${e.lines.map(l => `<p>${esc(l)}</p>`).join('')}<div class="row"><button class="primary" data-title>Back to the title</button><button data-stay>Stay out a little longer</button></div>`);
   el.onclick = ev => {
-    if (ev.target.closest('[data-title]')) { audio.ambience('hearth', false); reopen(); }
-    else if (ev.target.closest('[data-stay]')) { audio.ambience('hearth', false); $('fade').classList.remove('on'); el.remove(); }
+    if (ev.target.closest('[data-title]')) { audio.ambience('hearth', false); audio.ambience('clock', false); reopen(); }
+    else if (ev.target.closest('[data-stay]')) { audio.ambience('hearth', false); audio.ambience('clock', false); $('fade').classList.remove('on'); el.remove(); }
   };
 }
 

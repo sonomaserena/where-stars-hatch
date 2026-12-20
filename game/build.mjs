@@ -26,7 +26,8 @@ const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname
 // recorded ambience (D-057, D-058): real field recordings prepared in the Sound Conservatory. Hosted build only:
 // the private single page has no room left under its 16 MiB limit, and the game stays quiet without them.
 const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, files: {
-  hearth: ['hearth-src036-v1.m4a', '0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017'] } };
+  hearth: ['hearth-src036-v1.m4a', '0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017'],
+  clock: ['clock-src061-v2.m4a', '276bf07fd88746127b361831accc85d194b2dc02c0e609a4f236017f300e19c2'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
