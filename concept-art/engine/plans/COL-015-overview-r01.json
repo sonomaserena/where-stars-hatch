@@ -1,0 +1,55 @@
+{
+  "code": "COL-015",
+  "revision": 1,
+  "category": "furniture",
+  "title": "Living & storage — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "be71dba017139e2cc856d32ce9abf73afd605c3e"
+    }
+  ],
+  "identity": "The everyday ground-floor wood furniture of The Hearth Between Two Stars, by the same hand as the accepted COL-014 beds and armchairs: honey wood with softly rounded edges and turned details, lavender and moss-sage painted panels with small hand-painted flowers. FUR-005 a sturdy chair with turned front legs, a spindle back with a rounded top rail and one round cut-out, a rush seat and a lavender tie-on cushion (two identical at the table). FUR-006 a round table for two, 0.8 m across, one turned pedestal on three curved feet, a thin painted band of sage leaves round the rim. FUR-007 a low two-door cupboard, 0.85 m high, lavender doors with hand-painted flowers, brass knobs, one drawer. FUR-008 one shelf type: an arched freestanding bookshelf with moss-sage sides, and a single wall shelf on two carved brackets. Pieces shown empty; no other furniture designed here.",
+  "materials": "Honey wood, woven rush, lavender and moss-sage paint with small hand-painted flowers and leaves in rose, cream and sage, a little muted brass. Matte, visible grain and brushwork. Neutral daylight.",
+  "scale": "Common metre scale with the accepted COL-014 pieces, the 1.7 m doll and the largest companion (Bloom about 0.93 m, estimate). Chair seat +0.45, back +0.9; table 0.8 m across at +0.74; cabinet 0.9 x 0.45 x 0.85 m; bookshelf 1.0 x 0.35 x 1.8 m; wall shelf 0.8 x 0.22 m. All provisional.",
+  "states": "Cabinet doors and drawer open and closed. Chairs tucked in and drawn out. Pieces empty apart from a few plain books on the bookshelf.",
+  "clearances": "Table for two at about 231 degrees under the loft (2.3 m ceiling) with about 0.9 m clear around it. Cabinet under the arched window at about 322 degrees, below its 0.9 m sill. Bookshelf on the reading wall beside the stained glass. Not a fit test.",
+  "variation": "Refine turning, carving and the painted motifs. Keep the two chairs identical and the two loft shelves identical. No other furniture, dishes or ornaments.",
+  "sourceStatus": "ARC-001 interior and COL-014 accepted. This plan awaits founder approval; no render authorized. No game change."
+}

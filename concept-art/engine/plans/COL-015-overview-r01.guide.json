@@ -1,0 +1,348 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-015-overview-r01",
+  "planSha256": "5f983b79977266bb7fbd7f255f31a2ccfb7d1b08d2da6fe9a7885b3a5afef268",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 4,
+      "details": 4,
+      "materials": 6,
+      "members": 6
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The everyday ground-floor wood furniture of The Hearth Between Two Stars, by the same hand as the accepted COL-014 beds and armchairs: honey wood with softly rounded edges and turned details, lavender and moss-sage painted panels with small hand-painted flowers. FUR-005 a sturdy chair with turned front legs, a spindle back with a rounded top rail and one round cut-out, a rush seat and a lavender tie-on cushion (two identical at the table). FUR-006 a round table for two, 0.8 m across, one turned pedestal on three curved feet, a thin painted band of sage leaves round the rim. FUR-007 a low two-door cupboard, 0.85 m high, lavender doors with hand-painted flowers, brass knobs, one drawer. FUR-008 one shelf type: an arched freestanding bookshelf with moss-sage sides, and a single wall shelf on two carved brackets. Pieces shown empty; no other furniture designed here.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender paint",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted Bedroom & comfort pieces: the furniture family's honey wood, turned feet, rounded posts and round cut-out. Match them.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the dining corner under the loft, the reading wall and stained glass, the arched window, shelf battens.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Painted planks in lavender and sage, wood grain, hand-painted ceramic flowers. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Budling size for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-015 — Living & storage",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "lineup.sidebar.collection-text": "FUR-005 Chair, FUR-006 Table, FUR-007 Cabinet, FUR-008 Shelf: the everyday wood furniture of the ground floor.",
+    "lineup.sidebar.shared-text": "Same hand as the beds and armchairs: honey wood, turned details, lavender and sage painted panels.",
+    "lineup.sidebar.differences-text": "Spindle-back chair; one-pedestal round table; low painted cupboard; arched bookshelf and bracket shelf.",
+    "lineup.sidebar.sources-text": "COL-015 r01 · source be71dba · COL-014, ARC-001 interior, CF-06A inspected · awaiting approval.",
+    "lineup.lineup.note": "One scale with COL-014 · chairs are an identical pair",
+    "members.production-notes.text": "Positions by zone only; ARC-001-furnished places them exactly. House-anchor variations (shared table, bookshelf, display shelf) belong to ARC-001-synastry."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Chair",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-005: honey-wood chair with turned front legs, a spindle back rising to a rounded top rail with one small round cut-out, a woven rush seat and a tie-on lavender cushion.",
+      "purpose": "Chair",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Table",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-006: round honey-wood table 0.8 m across with a softly rounded edge and a thin painted band of tiny sage leaves round the rim, on one turned pedestal with three curved feet. Bare top.",
+      "purpose": "Table",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Cabinet",
+      "required": true,
+      "subject": "Three-quarter view, neutral daylight, FUR-007: low honey-wood cupboard with a softly rounded top edge, two lavender-painted doors with small hand-painted flowers in rose, cream and sage, brass knobs and hinges, one drawer above the doors. One door slightly open to show an empty shelf.",
+      "purpose": "Cabinet",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Shelf",
+      "required": true,
+      "subject": "FUR-008 in both forms side by side: the freestanding arched bookshelf with moss-sage sides and three shelves holding one or two plain closed books each, and the single honey-wood wall shelf on two carved brackets.",
+      "purpose": "Shelf",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The members in value only on one ground line in metres, with the accepted armchair and bed from COL-014, a 1.7 m doll and the largest companion (a Bloom, about 0.93 m, estimate).",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone. The round table and its two chairs at the back left under the loft, the bookshelf on the left wall beside the stained glass, the low cabinet under the arched window to the left of the door, the accepted armchairs at the fire and beds on the loft as they were drawn. Nothing else added.",
+      "purpose": "From the game camera",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, any furniture other than these members and the accepted COL-014 armchairs and beds, dishes, ornaments, people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll sitting at the round table on one chair, a Budling companion kneeling up on the other chair across from them, the low loft ceiling above. Warm neutral daylight, nothing on the table.",
+      "purpose": "With a resident",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, other furniture, dishes or food, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Spindle back and rush seat",
+      "required": true,
+      "subject": "Close view of the chair: the turned spindles meeting the rounded top rail and its round cut-out, the woven rush seat, the cushion ties.",
+      "purpose": "Spindle back and rush seat",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Pedestal and feet",
+      "required": true,
+      "subject": "Close view under the table: the turned pedestal, the three curved feet, and the painted leaf band on the rim's edge.",
+      "purpose": "Pedestal and feet",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-2"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Painted door",
+      "required": true,
+      "subject": "Close view of a cabinet door: the lavender panel, the hand-painted flowers, the small brass knob and the hinge.",
+      "purpose": "Painted door",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Bracket on the batten",
+      "required": true,
+      "subject": "Close view of the wall shelf's carved bracket hooked over a shelf batten on the cream plaster wall, the board resting on it.",
+      "purpose": "Bracket on the batten",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, other furniture (stove, counter, desk, rug, lantern, chests), dishes, ornaments, extra people, chart lines or glyphs. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-4"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "supplied",
+      "label": "Chair",
+      "required": true,
+      "subject": "Front, side and top of FUR-005 with seat, back and cushion heights, and the separate cushion.",
+      "purpose": "Chair",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-2": {
+      "mode": "supplied",
+      "label": "Table",
+      "required": true,
+      "subject": "Top and side of FUR-006: top, pedestal and feet, height, and the leg-free zone round the pedestal for knees and chair legs.",
+      "purpose": "Table",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-3": {
+      "mode": "supplied",
+      "label": "Cabinet",
+      "required": true,
+      "subject": "Front, side and top of FUR-007 with the doors' swing arcs, the drawer's pull-out, the shelves inside, and the small gap behind it against the curved wall.",
+      "purpose": "Cabinet",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-4": {
+      "mode": "supplied",
+      "label": "Shelf",
+      "required": true,
+      "subject": "Front and side of both forms: the bookshelf with shelf heights, and the wall shelf with its brackets and the batten it hangs on.",
+      "purpose": "Shelf",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-5": {
+      "mode": "supplied",
+      "label": "Table for two",
+      "required": true,
+      "subject": "Plan of the dining corner: the table at about 231°, two chairs drawn out and tucked in, the 0.9 m clearance ring, the loft edge overhead, the kitchen counter line (envelope only) and the walkway past it.",
+      "purpose": "Table for two",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-6": {
+      "mode": "supplied",
+      "label": "Reading wall",
+      "required": true,
+      "subject": "Unrolled wall 268°–330° from the interior sheet with the bookshelf, a wall shelf on its batten and the writing desk's envelope (FUR-012, outline only) under the round stained glass, and the low cabinet under the arched window at 322°.",
+      "purpose": "Reading wall",
+      "from": "COL-015 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Lettering inside the art, shading, other furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "Exact positions are ARC-001-furnished's decision; the plan places by zone only.",
+    "Chart-driven variations of the shared table, bookshelf and display shelf belong to ARC-001-synastry."
+  ]
+}
