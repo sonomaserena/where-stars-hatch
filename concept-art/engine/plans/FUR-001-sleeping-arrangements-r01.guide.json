@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-001-sleeping-arrangements-r01",
-  "planSha256": "d7176abdedf607e58dadfb3ae26bf3b3c0bb5da3b9926613fead1ffceb111b5c",
+  "planSha256": "14abf3f9a3c53d48f807a70bfae463d07513ce8ea0312d8cc5ab01c65ff2424f",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

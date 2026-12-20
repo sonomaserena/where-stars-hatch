@@ -107,3 +107,10 @@ The two honey-wood beds from the accepted bedroom sheet, on the loft under the s
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the growth bed focus sheet (FUR-002). No game change.
+
+## Review record
+
+Founder accepted both Beds on the Loft pages on 2026-12-20 after independent visual review. Approved for concept art only. The dimensioned plan controls the arrangement; the illustrative scenes simplify dormers, masonry and chest orientation, not new architecture or joinery. ARC-001 r02 governs the cottage shell; the temporary game layout was not used. Mesh fit, headroom, clearance and chest operation remain unverified. No game changes.
+
+- Page 1: [FUR-001-sleeping-arrangements-r01.png](../../places/FUR-001-sleeping-arrangements-r01.png) · SHA-256 `0798ad99a934a4881a5963d160dabf2eed5fc413c7b9d3cec2545300e54fb056`.
+- Page 2: [FUR-001-sleeping-arrangements-r01-page-2.png](../../places/FUR-001-sleeping-arrangements-r01-page-2.png) · SHA-256 `d4ba469a7fb0784f262fc3ebc3f0cb6f5457a1fa91fcfc6e7ed064829a45e57d`.
