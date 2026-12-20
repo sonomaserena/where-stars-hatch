@@ -1,0 +1,51 @@
+{
+  "code": "PRP-013",
+  "revision": 1,
+  "category": "prop",
+  "title": "The Saturn clock — clock motion focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-033-overview-r01.md",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "3888c151bb862079b617f5904566e3d6063dd50b"
+    }
+  ],
+  "identity": "The Saturn clock of The Hearth Between Two Stars, exactly as accepted on COL-033: a carved honey-wood wall clock 0.3 x 0.75 m with a softly arched top and a crest of carved wheat ears, a round brass face marked only by twelve notches with two slim brass hands and no numbers, a brass pendulum with a round bob engraved with a sprig of wheat swinging behind a narrow pane of glass, a small carved base. Added here: the glass front opens on two small brass hinges with a turn-button catch, and a tiny engraved ringed planet hides among the wheat on the bob. It hangs on the back wall beside the stone hearth, under the loft. No numbers, signs or readable writing.",
+  "materials": "Carved honey wood, muted brass face, hands, pendulum and hinges, clear glass. Matte wood, softly polished brass. Daylight, firelight and moonlight states.",
+  "scale": "Case 0.3 x 0.75 x 0.12 m; face 0.2 across; bob 0.07; hung +1.3 to +2.05. Common scale with a 1.7 m doll. Provisional.",
+  "states": "Ticking; watched by the companion from the hearth; glass door opened and bob turned; the found piece in a palm.",
+  "clearances": "Proposed on the back wall at about 200 degrees between the hearth (to 195) and the first plate rack (from about 208), under the loft's +2.3 underside. ARC-001-furnished places it.",
+  "variation": "By the hearth in daylight; firelight; night with the pendulum still; seen from the rug.",
+  "sourceStatus": "COL-033, FUR-015, COL-016 and ARC-001 interior accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}

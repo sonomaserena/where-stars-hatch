@@ -5244,7 +5244,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Primary identity is PRP-013; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
+      "note": "Primary identity is PRP-013; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-013-clock-motion-r01.md"
+      ]
     },
     {
       "id": "PRP-014-aquatic-bowl",
