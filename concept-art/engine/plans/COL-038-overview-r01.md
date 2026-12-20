@@ -29,3 +29,11 @@ Celestial Folkcraft: tactile needle-felt wool, matte cloth and wool stitching, c
 - [BOT-012-species-study-r01.png](https://github.com/sonomaserena/where-stars-hatch/blob/77cc7b27e848ebd3842bc7393acaaa0fb69f8339/concept-art/environment/BOT-012-species-study-r01.png) · Accepted Forget-me-not silhouette and petal structure if reused on bank; not a new named species. SHA-256 `1228502837b1f5434bac66374430d183f96a0f76bab9506996f63c78502ee6fb`.
 
 Use the [Studio panel guide](COL-038-overview-r01.guide.json). Inspect the exact render at full size and phone width. Keep order, identity, material finish, complete panels and clean typography. Reuse approved identities; no new foliage outside this collection. This does not authorize paid generation, game implementation or final artistic acceptance.
+
+## Generation and review record
+
+- Rendering authorized at 05:45 Pacific on December 20, 2026.
+- Approved output: `concept-art/environment/COL-038-overview-r01.png`
+- Exact PNG: 1536 × 1024 · 2974686 bytes · SHA-256 `202bbf80df2b5a9c126337ea95b6a16cedf3b7db6900beec0d704c72c62cf2c6`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact artwork and reduced preview. Reviewed anchored/bank, surface and submerged layers, including the existing reeds and Forget-me-not identities.
+- Founder artistic verdict: approved. Serena accepted the exact lineup on December 20, 2026. This does not approve the eight focused artwork outputs, technical assets or gameplay.

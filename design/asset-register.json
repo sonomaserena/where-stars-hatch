@@ -5351,12 +5351,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-06",
       "planPaths": [
         "concept-art/engine/plans/COL-037-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-037-overview-r01.png"
+      ],
+      "note": "LW-15: Founder approved exact r01 lineup as a concept-art reference only; focused studies require a separate verdict."
     },
     {
       "id": "COL-038-overview",
@@ -5374,12 +5378,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-07",
       "planPaths": [
         "concept-art/engine/plans/COL-038-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-038-overview-r01.png"
+      ],
+      "note": "LW-15: Founder approved exact r01 lineup as a concept-art reference only; focused studies require a separate verdict."
     },
     {
       "id": "COL-039-overview",

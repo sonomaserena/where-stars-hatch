@@ -113,3 +113,7 @@ Founder accepted the exact BOT-037 composition after Momo and Selvedge checked t
 ### LW-15 — Finish the plant queue
 
 Prepare COL-037 Woodland Foliage and COL-038 Aquatic & Pond-Edge Plants first, then use the accepted lineups for the eight separately required focused studies. Preserve current artwork and keep stones, debris, forest floor and wildlife outside this batch. Present only reviewed art for the founder’s verdict. Soft textiles and doll skin are next after the plant batch.
+
+### LW-15 closeout — final plant lineups
+
+Founder approved exact COL-037 and COL-038 r01 concept images and authorized rendering the eight focused studies on December 20, 2026. Their artistic acceptance remains separate. No wildlife, stones, debris, forest-floor or game scope changed.

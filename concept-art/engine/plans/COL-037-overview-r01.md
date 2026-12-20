@@ -29,3 +29,11 @@ Celestial Folkcraft: tactile needle-felt wool, matte cloth and wool stitching, c
 - [BOT-013-species-study-r01.png](https://github.com/sonomaserena/where-stars-hatch/blob/77cc7b27e848ebd3842bc7393acaaa0fb69f8339/concept-art/environment/BOT-013-species-study-r01.png) · Shade-floor wool texture and leaf finish; not a new violet. SHA-256 `6d693daf4b418bd02dd06ff6a98ef2b62712686673a22336ed86c3cb77f135af`.
 
 Use the [Studio panel guide](COL-037-overview-r01.guide.json). Inspect the exact render at full size and phone width. Keep order, identity, material finish, complete panels and clean typography. Reuse approved identities; no new foliage outside this collection. This does not authorize paid generation, game implementation or final artistic acceptance.
+
+## Generation and review record
+
+- Rendering authorized at 05:45 Pacific on December 20, 2026.
+- Approved output: `concept-art/environment/COL-037-overview-r01.png`
+- Exact PNG: 1536 × 1024 · 2891701 bytes · SHA-256 `974e2aa6539f57690402ed921d52c8137716964e75f7de0c7289b43a5372c526`.
+- **Agent review:** `appearance reference`. Momo and Selvedge inspected the exact artwork and reduced preview. Ivy hugs bark, the vine twines, and Moonleaf’s pale undersides do not emit.
+- Founder artistic verdict: approved. Serena accepted the exact lineup on December 20, 2026. This does not approve the eight focused artwork outputs, technical assets or gameplay.

@@ -193,3 +193,8 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 ### Mushroom Hollow
 
 - [Fairy-ring composition r01](environment/BOT-037-habitat-composition-r01.png) · [Plan and review](engine/plans/BOT-037-habitat-composition-r01.md). One clearing, a consistently open path, and ordinary versus quiet encounter states.
+
+### Woodland and pond plant lineups
+
+- [Woodland Foliage r01](environment/COL-037-overview-r01.png) · [Plan and review](engine/plans/COL-037-overview-r01.md)
+- [Aquatic & Pond-Edge Plants r01](environment/COL-038-overview-r01.png) · [Plan and review](engine/plans/COL-038-overview-r01.md)
