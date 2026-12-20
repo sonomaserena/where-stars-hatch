@@ -5326,12 +5326,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "planPaths": [
         "concept-art/engine/plans/COL-033-overview-r01.md"
       ],
-      "collectionId": "COL-PRP-04"
+      "collectionId": "COL-PRP-04",
+      "referencePaths": [
+        "concept-art/places/COL-033-overview-r01.png",
+        "concept-art/places/COL-033-overview-r01-page-2.png"
+      ]
     },
     {
       "id": "COL-034-overview",

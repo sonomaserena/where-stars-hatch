@@ -133,3 +133,10 @@ Ten ordinary things for a cottage, each quietly carrying a planet, from the same
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: the structural and entry kit (COL-031). No game change.
+
+## Review record
+
+Founder accepted both Planetary Furnishings & Keepsakes pages on 2026-12-20 after independent visual review. Approved for concept art only. The Mars woodstove and Jupiter armchair use crops of their accepted art, unchanged. The cottage vignettes illustrate atmosphere; page 2 records provisional zoning and the shallow recipe-card hatch. Exact placement, clearance, mechanisms and game behavior remain untested. No game changes.
+
+- Page 1: [COL-033-overview-r01.png](../../places/COL-033-overview-r01.png) · SHA-256 `ef4980a202cef639af60ce11624c754fd6c398a7be9869fdf30340de0a185242`.
+- Page 2: [COL-033-overview-r01-page-2.png](../../places/COL-033-overview-r01-page-2.png) · SHA-256 `2132b37882795e91262ee1c3115ccaa8f1c3d4d81594a972cafef5ab8ec89a29`.
