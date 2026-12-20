@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-015-overview-r01",
-  "planSha256": "5f983b79977266bb7fbd7f255f31a2ccfb7d1b08d2da6fe9a7885b3a5afef268",
+  "planSha256": "34955d16cd7646f1f81b272e3e1254d6fa7caa2ec4b2d46fbe6cdee0829dcf5b",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -79,7 +79,7 @@
     "lineup.sidebar.collection-text": "FUR-005 Chair, FUR-006 Table, FUR-007 Cabinet, FUR-008 Shelf: the everyday wood furniture of the ground floor.",
     "lineup.sidebar.shared-text": "Same hand as the beds and armchairs: honey wood, turned details, lavender and sage painted panels.",
     "lineup.sidebar.differences-text": "Spindle-back chair; one-pedestal round table; low painted cupboard; arched bookshelf and bracket shelf.",
-    "lineup.sidebar.sources-text": "COL-015 r01 · source be71dba · COL-014, ARC-001 interior, CF-06A inspected · awaiting approval.",
+    "lineup.sidebar.sources-text": "COL-015 r01 · source be71dba · COL-014, ARC-001 interior, CF-06A inspected · plan approved 2026-12-20.",
     "lineup.lineup.note": "One scale with COL-014 · chairs are an identical pair",
     "members.production-notes.text": "Positions by zone only; ARC-001-furnished places them exactly. House-anchor variations (shared table, bookshelf, display shelf) belong to ARC-001-synastry."
   },

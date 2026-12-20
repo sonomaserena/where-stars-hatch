@@ -1,6 +1,6 @@
 # COL-015 — Living & storage | Collection overview r01
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the Living & storage plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r01 on 2026-12-20 in conversation with Claude Code: “yes approve it and send to Momo.” Immutable approval target: 7afe006fd5c39dce1a436677b0d99944639d1f60. The same message sent it to Momo (dots) to draw. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the Living & storage plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
 - Assignment: `COL-015-overview`, group sheet, required; category furniture; Studio family `collection-lineup@1`. Collection COL-FUR-02: FUR-005 Chair, FUR-006 Table, FUR-007 Cabinet, FUR-008 Shelf. Step 4 of the [cottage specification §9](../../../design/cottage-spec.md#9-mandatory-concept-production-sequence) sequence.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/places/COL-015-overview-r01.png` and `-page-2.png`.
 - Previous revision: none. Follows the accepted [COL-014 Bedroom & comfort](COL-014-overview-r01.md), whose pieces set the furniture family's look.
@@ -104,4 +104,4 @@ Four everyday pieces from the same hand as the accepted beds and armchairs, in h
 
 ## Handoff
 
-Saved with its brief and guide. Next: the founder approves this plan and sends it to Momo to draw. After this comes Kitchen (COL-016). No game change.
+Saved with its brief and guide. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After this comes Kitchen (COL-016). No game change.
