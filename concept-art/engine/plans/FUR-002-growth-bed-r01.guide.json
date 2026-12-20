@@ -1,0 +1,498 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "FUR-002-growth-bed-r01",
+  "planSha256": "80abe60e31e7f833945599471c44addacdeb120e72baa0bc97d1950a346f147a",
+  "family": "object-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6,
+      "variations": 7
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The companion's growth bed in The Hearth Between Two Stars, exactly as accepted on COL-014: a round, low, woven-willow base ring, a deep cream felt cushion with a removable insert, a separate stuffed dusty-rose rim; inner ring fitted for a Hatchling, out for a Budling, rim lowered on one side for a Bloom's folded wings; the small leaf-vine knit with its soft fringe. In the companion nook under the round four-pane window. Companions exactly as on their accepted concept sheets: fox (apricot, sweeping white-tipped tail; Bloom with dusky ember-moth wings and a softly glowing tail tip), bear (honey tan, round ears; Bloom with pressed-leaf wings and a clover crown), bunny (pearl white, long ears; Bloom with dandelion-fluff wings), axolotl (soft rose, hot-pink frills; Bloom with petal-veil gills and folded fin-wings). Every companion lies inside the cushion; tails, ears, frills and wings rest on or over the rim, never through it.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; here the willow; not final."
+    },
+    "object.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; COL-014 tint panel; not final."
+    },
+    "object.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "object.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "object.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "nest",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted nest and knit, and the nest at three stages. Show them unchanged.",
+      "required": true
+    },
+    {
+      "id": "construction",
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "role": "Accepted nest construction, stage settings and nook sector plan.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: the companion nook under the round four-pane window.",
+      "required": true
+    },
+    {
+      "id": "bear",
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "role": "Accepted bear Bloom; with CH-05 and CH-30 for the bear line's Hatchling and Budling.",
+      "required": true
+    },
+    {
+      "id": "fox",
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "role": "Accepted fox Bloom; with CH-04 for the fox Hatchling.",
+      "required": true
+    },
+    {
+      "id": "bunny",
+      "path": "concept-art/companions/CH-29-bunny-bloom.png",
+      "role": "Accepted bunny Bloom; with CH-06 for the bunny Hatchling.",
+      "required": true
+    },
+    {
+      "id": "axolotl",
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "role": "Accepted axolotl Bloom; with CH-07 for the axolotl Hatchling.",
+      "required": true
+    }
+  ],
+  "text": {
+    "object.header.title": "FUR-002 — The growth bed",
+    "object.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE FURNITURE",
+    "object.sidebar.identity-text": "The companion's round willow nest in the nook under the round window, where every night ends.",
+    "object.sidebar.use-text": "Climb in over the low front rim, curl, be tucked in by drag or tap. Inner ring for a Hatchling; rim lowers for a Bloom.",
+    "object.sidebar.family-text": "Nest and knit as accepted on COL-014. One bed for fox, bear, bunny and axolotl at every stage.",
+    "object.sidebar.sources-text": "FUR-002 growth-bed r01 · source be2593f · COL-014, ARC-001 interior, CH-04 to CH-07 and CH-28 to CH-35 inspected · approved under D-066.",
+    "variations.production-notes.text": "Companion sizes are estimates from the bear Bloom (about 0.93 m). Keep 0.9 m kneeling space. The garden copy is a resting spot only, never the growth bed."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The nest as accepted, empty, at its Budling setting, seen from the room side: woven willow base ring, deep cream felt cushion, stuffed dusty-rose rim, the knit folded on one side.",
+      "purpose": "Front",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same empty nest from the front left, the weave of the base and the soft rise of the rim.",
+      "purpose": "Three-quarter",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The nest from the side at its Bloom setting, the rim lowered on one side.",
+      "purpose": "Side",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The nest from behind, its rim at full height on the window side.",
+      "purpose": "Back",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "supplied",
+      "label": "Top",
+      "required": true,
+      "subject": "Plan of the nest: base ring, cushion, the removable inner ring, the rim and its lowered arc, with sizes.",
+      "purpose": "Top",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Hatchling",
+      "required": true,
+      "subject": "A bear Hatchling asleep in the snug hollow of the inner ring, the knit drawn up to its chin.",
+      "purpose": "Hatchling",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Budling",
+      "required": true,
+      "subject": "The inner ring out, a bear Budling curled in the whole cushion, the knit over its back.",
+      "purpose": "Budling",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Bloom",
+      "required": true,
+      "subject": "The rim lowered, the bear Bloom asleep under its own folded leaf wings, which drape over the lowered side, its clover crown on the rim.",
+      "purpose": "Bloom",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Climbing in",
+      "required": true,
+      "subject": "A sleepy bear Budling stepping in over the low front of the rim, one paw on the cushion, ready to turn and curl.",
+      "purpose": "Climbing in",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "supplied",
+      "label": "In the nook",
+      "required": true,
+      "subject": "Plan of the nook 25°–52° to scale: the nest at 38° under the round window, the lowered side toward the room, the knitted rug, the 0.9 m kneeling space, the Dressing Nook's envelope to one side, and the path from the door.",
+      "purpose": "In the nook",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.contact.grip": {
+      "mode": "supplied",
+      "label": "Every family, every stage",
+      "required": true,
+      "subject": "Section through the nest with twelve envelope silhouettes, fox, bear, bunny and axolotl at Hatchling, Budling and Bloom, each lying curled with its tail, ears, frills or folded wings, marked against the rim heights and the lowered side. Estimates.",
+      "purpose": "Every family, every stage",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "construction",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll kneeling at the nest, drawing the knit over a sleeping bear Hatchling, moonlight through the round window above.",
+      "purpose": "With a resident",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, other furniture, a second person, extra creatures. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Inner ring",
+      "required": true,
+      "subject": "Close view of the removable inner ring lifted halfway out of the cushion.",
+      "purpose": "Inner ring",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Lowered rim",
+      "required": true,
+      "subject": "Close view of the rim's lowered side with a Bloom's wing tip resting over it.",
+      "purpose": "Lowered rim",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "A tail over the edge",
+      "required": true,
+      "subject": "Close view of a fox Budling's sweeping tail draped over the rim, its white tip on the knitted rug.",
+      "purpose": "A tail over the edge",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Frills on the rim",
+      "required": true,
+      "subject": "Close view of an axolotl Hatchling's hot-pink frills resting on the soft rim as on a pillow.",
+      "purpose": "Frills on the rim",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "axolotl"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "The tuck",
+      "required": true,
+      "subject": "Close view of the knit's fringe being drawn up over a small sleeping shoulder.",
+      "purpose": "The tuck",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Fox Hatchling",
+      "required": true,
+      "subject": "A fox Hatchling asleep in the inner-ring hollow, tail curled round its nose.",
+      "purpose": "Fox Hatchling",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Fox Bloom",
+      "required": true,
+      "subject": "A fox Bloom asleep under its folded dusky ember-moth wings, the tail tip glowing softly like a lit wick, over the lowered side.",
+      "purpose": "Fox Bloom",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "fox"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-3": {
+      "mode": "generate",
+      "label": "Bunny Hatchling",
+      "required": true,
+      "subject": "A bunny Hatchling asleep in the hollow, ears folded back on the rim.",
+      "purpose": "Bunny Hatchling",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bunny"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-4": {
+      "mode": "generate",
+      "label": "Bunny Bloom",
+      "required": true,
+      "subject": "A bunny Bloom asleep under folded dandelion-fluff wings over the lowered side, a seed or two drifted onto the cushion.",
+      "purpose": "Bunny Bloom",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bunny"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-5": {
+      "mode": "generate",
+      "label": "Axolotl Hatchling",
+      "required": true,
+      "subject": "An axolotl Hatchling asleep in the hollow, tail curled, frills resting on the rim.",
+      "purpose": "Axolotl Hatchling",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "axolotl"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-6": {
+      "mode": "generate",
+      "label": "Axolotl Bloom",
+      "required": true,
+      "subject": "An axolotl Bloom asleep with its petal-veil gills on the rim and its folded fin-wings over the lowered side.",
+      "purpose": "Axolotl Bloom",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "axolotl"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    },
+    "variations.variations.variant-7": {
+      "mode": "generate",
+      "label": "Garden rest",
+      "required": true,
+      "subject": "The outdoor copy of the nest on a low woven mat in the garden grass in daylight, a bear Budling dozing in it under a tree.",
+      "purpose": "Garden rest",
+      "from": "FUR-002 growth-bed plan §4",
+      "references": [
+        "nest",
+        "interior",
+        "bear"
+      ],
+      "exclude": "Text, letters, numbers, glyphs or symbols, other furniture, extra creatures, any redesign of the accepted nest or companions. Labels come from Studio.",
+      "match": [
+        "object.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Companion sizes are estimates until the Blooms are modelled; the greybox checks the nest with real meshes.",
+    "The Dressing Nook beside the bed is FUR-018's sheet."
+  ]
+}

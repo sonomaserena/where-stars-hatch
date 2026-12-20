@@ -5125,6 +5125,9 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
+      "planPaths": [
+        "concept-art/engine/plans/FUR-002-growth-bed-r01.md"
+      ],
       "note": "Primary identity is FUR-002; accompanying subjects supply context; preserve independent IDs and clearance/state evidence."
     },
     {

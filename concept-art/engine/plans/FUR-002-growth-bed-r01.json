@@ -1,0 +1,95 @@
+{
+  "code": "FUR-002",
+  "revision": 1,
+  "category": "furniture",
+  "title": "The growth bed — focus sheet",
+  "references": [
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01-page-2.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-29-bunny-bloom.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "be2593f2bba4a237f58ccbfb01f315b208bb0778"
+    }
+  ],
+  "identity": "The companion's growth bed in The Hearth Between Two Stars, exactly as accepted on COL-014: a round, low, woven-willow base ring, a deep cream felt cushion with a removable insert, a separate stuffed dusty-rose rim; inner ring fitted for a Hatchling, out for a Budling, rim lowered on one side for a Bloom's folded wings; the small leaf-vine knit with its soft fringe. In the companion nook under the round four-pane window. Companions exactly as on their accepted concept sheets: fox (apricot, sweeping white-tipped tail; Bloom with dusky ember-moth wings and a softly glowing tail tip), bear (honey tan, round ears; Bloom with pressed-leaf wings and a clover crown), bunny (pearl white, long ears; Bloom with dandelion-fluff wings), axolotl (soft rose, hot-pink frills; Bloom with petal-veil gills and folded fin-wings). Every companion lies inside the cushion; tails, ears, frills and wings rest on or over the rim, never through it.",
+  "materials": "Woven willow, cream felt, dusty-rose stuffed cloth, leaf-vine knit with fringe. Matte, visible weave and stitches. Neutral daylight; night states by moonlight.",
+  "scale": "Common metre scale with the accepted COL-014 nest and a 1.7 m doll. Nest 1.2 m across, base +0.18, rim up to +0.32; knit 0.9 x 0.7 m. Companions estimated from the bear Bloom at about 0.93 m: Hatchling about 0.62 m, Budling about 0.78 m; axolotl by nose-to-rump length. Provisional.",
+  "states": "Hatchling setting with inner ring; Budling setting with ring out; Bloom setting with rim lowered; a Budling climbing in.",
+  "clearances": "Nest at about 38 degrees under the round window, lowered side toward the room, knitted rug under its front edge, 0.9 m kneeling space in front, Dressing Nook envelope to one side. All twelve family-stage envelopes inside the cushion. Estimates; the greybox checks real meshes.",
+  "variation": "Fox, bunny and axolotl at Hatchling and Bloom; the garden resting copy outdoors.",
+  "sourceStatus": "COL-014, ARC-001 interior and the companion concept sheets accepted. Plan approved under D-066 (founder pre-approval). No game change."
+}
