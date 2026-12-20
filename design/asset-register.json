@@ -3368,6 +3368,10 @@
       "note": "Empty shell and cutaways after scaled blueprint; no final loose furniture.",
       "planPaths": [
         "concept-art/engine/plans/ARC-001-interior-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/ARC-001-interior-r01.png",
+        "concept-art/places/ARC-001-interior-r01-page-2.png"
       ]
     },
     {

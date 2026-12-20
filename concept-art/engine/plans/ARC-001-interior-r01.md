@@ -114,3 +114,7 @@ Make the master view first: the empty round room from the high front camera, hon
 ## Handoff
 
 The brief, the Studio panel guide and this plan are saved together. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After that come the furniture collection plans, starting with the pieces that set the layout (the beds, the companion's bed, the stove, the armchairs, the table and the kitchen run). No game model or live change.
+
+## Review record
+
+Momo (dots) drew both pages from this plan, and the founder supplied them in conversation on 2026-12-20. They are filed as `concept-art/places/ARC-001-interior-r01.png` (SHA-256 `fbfcaeecf41180afe057a44f44ff7cbda412963493e3abc7c460335752ffc5b4`) and `-page-2.png` (`65de6859f5833e749f0635cb8c938526197f2fd8582687854e258895aa184b73`), both 1900 × 1500. Claude Code reviewed them once against §2–§5 and found nothing structural wrong. The stair is on the right as you enter. The room is empty and the inglenook is bare. The loft sits over the back with the breast rising through it. The rose washroom door stands between the hearth and the stair. Openings and heights match r02, and the inside door carries no stars. Every panel is present. Recommended for acceptance. Small differences are carried to later sheets rather than sent back: the plan diagrams draw the washroom partition straight rather than curved, and the stained glass is hard to pick out in the master view. Founder acceptance is pending.

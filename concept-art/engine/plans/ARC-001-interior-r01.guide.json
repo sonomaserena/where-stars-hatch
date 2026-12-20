@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "ARC-001-interior-r01",
-  "planSha256": "e47103248752424faf5f153e4178b48106723951f4a9e9e661fa982a31e49514",
+  "planSha256": "bb4b4fe1e8c5afa3546009b60017130aa9565479f0e5a65afc68785d70b5035b",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {
