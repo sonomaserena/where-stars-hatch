@@ -1,0 +1,23 @@
+{
+  "code": "BOT-011",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Buttercup — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    }
+  ],
+  "identity": "Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+  "materials": "Handmade Celestial Folkcraft as in the accepted lineup: matte wool felt, selective stitched veins and contact shadows on soft cream parchment. Match the accepted Dandelion, Daisy and Chamomile format and visual hierarchy without reusing their silhouettes. Front, three-quarter, side and back must read as the same plant on one planting line; apparent angles and scale are not model validation.",
+  "scale": "Four matching illustrative views on one grounded line, with a neutral resident and thumbnail silhouette.",
+  "states": "Close green bud held above the same lobed foliage. Open broad yellow cup held above the same lobed foliage; show the raised inner rim from profile. Spent gently rounded withered head; no white seed puff, floating seeds or picking cue. Small lobed leaves and one compact bud. A few shallow open yellow cups. One spare fading or spent head and softer greens, same base. A low, muted leaf crown at the soil; no open cups.",
+  "clearances": "Use loose repetitions of the small branching plant along sunny meadow openings, with visible gaps and a walkable path; keep clumps distinct from Dandelion.",
+  "variation": "Show a visibly lobed sage blade from beneath, with a lighter main vein, irregular rounded lobes and a readable felt edge. Show where the thin flower stems branch and the lobed leaves join at the basal crown, with visible soil contact. A separate side/back detail may show the cup attachment.",
+  "sourceStatus": "Accepted COL-035 lineup opened and verified. Rendering awaits founder approval of saved r01."
+}

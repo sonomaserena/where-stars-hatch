@@ -1,0 +1,248 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-011-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical study to compose two Studio pages. The reviewed illustration can combine them into a single legible sheet. Hide optional waterline and planting-map panels: these are land plants.",
+  "consistency": "Handmade Celestial Folkcraft as in the accepted lineup: matte wool felt, selective stitched veins and contact shadows on soft cream parchment. Match the accepted Dandelion, Daisy and Chamomile format and visual hierarchy without reusing their silhouettes. Front, three-quarter, side and back must read as the same plant on one planting line; apparent angles and scale are not model validation.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Exact accepted silhouette, foliage, texture and flower-head identity. Use this specimen's cell and relevant comparison, not the other flowers.",
+      "required": true
+    },
+    {
+      "id": "material-anchor",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Felt treatment and scale vocabulary, not a new garden layout or growth rule.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Front, flower silhouette and rooted crown visible. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "purpose": "Front, flower silhouette and rooted crown visible. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Three-quarter, stem and depth readable. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "purpose": "Three-quarter, stem and depth readable. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Side profile with correct petal attachment. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "purpose": "Side profile with correct petal attachment. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Back, flower collar and actual root-side silhouette readable. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "purpose": "Back, flower collar and actual root-side silhouette readable. Build from the accepted lineup’s compact group of three small, upward-facing butter-yellow cups on a thin branching stem, with blunt felt petals and visibly lobed green leaves. Light must stay soft and matte, never a metallic cup. Distinguish its few cupped blooms from Dandelion’s one dense fringe disc and Daisy’s flat wheel.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Same mature specimen beside a plain resident silhouette, one shared ground line without numerical dimensions.",
+      "purpose": "Same mature specimen beside a plain resident silhouette, one shared ground line without numerical dimensions.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Show a visibly lobed sage blade from beneath, with a lighter main vein, irregular rounded lobes and a readable felt edge.",
+      "purpose": "Show a visibly lobed sage blade from beneath, with a lighter main vein, irregular rounded lobes and a readable felt edge.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM AND BASAL CROWN",
+      "subject": "Show where the thin flower stems branch and the lobed leaves join at the basal crown, with visible soil contact. A separate side/back detail may show the cup attachment.",
+      "purpose": "Show where the thin flower stems branch and the lobed leaves join at the basal crown, with visible soil contact. A separate side/back detail may show the cup attachment.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD AND BLOOM",
+      "subject": "Close green bud held above the same lobed foliage. Open broad yellow cup held above the same lobed foliage; show the raised inner rim from profile.",
+      "purpose": "Close green bud held above the same lobed foliage. Open broad yellow cup held above the same lobed foliage; show the raised inner rim from profile.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "Spent gently rounded withered head; no white seed puff, floating seeds or picking cue.",
+      "purpose": "Spent gently rounded withered head; no white seed puff, floating seeds or picking cue.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Reduced outline must keep low or tall body, flower-head type and foliage distinct in one dark value.",
+      "purpose": "Reduced outline must keep low or tall body, flower-head type and foliage distinct in one dark value.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Small lobed leaves and one compact bud.",
+      "purpose": "Small lobed leaves and one compact bud.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "A few shallow open yellow cups.",
+      "purpose": "A few shallow open yellow cups.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "One spare fading or spent head and softer greens, same base.",
+      "purpose": "One spare fading or spent head and softer greens, same base.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "A low, muted leaf crown at the soil; no open cups.",
+      "purpose": "A low, muted leaf crown at the soil; no open cups.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Use loose repetitions of the small branching plant along sunny meadow openings, with visible gaps and a walkable path; keep clumps distinct from Dandelion.",
+      "purpose": "Use loose repetitions of the small branching plant along sunny meadow openings, with visible gaps and a walkable path; keep clumps distinct from Dandelion.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Sunny meadow. A grounded colony tapers away from the clearly unplanted route.",
+      "purpose": "Sunny meadow. A grounded colony tapers away from the clearly unplanted route.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "Close green bud held above the same lobed foliage.",
+      "purpose": "Close green bud held above the same lobed foliage.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN BLOOM",
+      "subject": "Open broad yellow cup held above the same lobed foliage; show the raised inner rim from profile.",
+      "purpose": "Open broad yellow cup held above the same lobed foliage; show the raised inner rim from profile.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Spent gently rounded withered head; no white seed puff, floating seeds or picking cue.",
+      "purpose": "Spent gently rounded withered head; no white seed puff, floating seeds or picking cue.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

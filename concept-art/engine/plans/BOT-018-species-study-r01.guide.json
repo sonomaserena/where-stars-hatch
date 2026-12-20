@@ -1,0 +1,248 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "BOT-018-species-study-r01",
+  "family": "botanical-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "states": 3
+    },
+    "hiddenSections": [
+      "waterline",
+      "plan"
+    ]
+  },
+  "notes": "Use the existing botanical study to compose two Studio pages. The reviewed illustration can combine them into a single legible sheet. Hide optional waterline and planting-map panels: these are land plants.",
+  "consistency": "Handmade Celestial Folkcraft as in the accepted lineup: matte wool felt, selective stitched veins and contact shadows on soft cream parchment. Match the accepted Dandelion, Daisy and Chamomile format and visual hierarchy without reusing their silhouettes. Front, three-quarter, side and back must read as the same plant on one planting line; apparent angles and scale are not model validation.",
+  "references": [
+    {
+      "id": "accepted-lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Exact accepted silhouette, foliage, texture and flower-head identity. Use this specimen's cell and relevant comparison, not the other flowers.",
+      "required": true
+    },
+    {
+      "id": "material-anchor",
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "role": "Felt treatment and scale vocabulary, not a new garden layout or growth rule.",
+      "required": false
+    }
+  ],
+  "panels": {
+    "species.turnaround.front": {
+      "label": "FRONT",
+      "subject": "Front, flower silhouette and rooted crown visible. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "purpose": "Front, flower silhouette and rooted crown visible. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.three-quarter": {
+      "label": "THREE QUARTER",
+      "subject": "Three-quarter, stem and depth readable. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "purpose": "Three-quarter, stem and depth readable. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.side": {
+      "label": "SIDE",
+      "subject": "Side profile with correct petal attachment. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "purpose": "Side profile with correct petal attachment. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.turnaround.back": {
+      "label": "BACK",
+      "subject": "Back, flower collar and actual root-side silhouette readable. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "purpose": "Back, flower collar and actual root-side silhouette readable. Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.scale.with-resident": {
+      "label": "WITH A RESIDENT",
+      "subject": "Same mature specimen beside a plain resident silhouette, one shared ground line without numerical dimensions.",
+      "purpose": "Same mature specimen beside a plain resident silhouette, one shared ground line without numerical dimensions.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "species.anatomy.underside": {
+      "label": "LEAF UNDERSIDE",
+      "subject": "Show one underside of finely divided felt foliage like branching green threads with air gaps; avoid a broad spoon leaf or a single fern blade.",
+      "purpose": "Show one underside of finely divided felt foliage like branching green threads with air gaps; avoid a broad spoon leaf or a single fern blade.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.attachment": {
+      "label": "STEM AND BASAL CROWN",
+      "subject": "Show slender stems branching from the small soil-contact base; one side/rear view clearly joins flower collar to stem below the shallow petal wheel.",
+      "purpose": "Show slender stems branching from the small soil-contact base; one side/rear view clearly joins flower collar to stem below the shallow petal wheel.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.bloom": {
+      "label": "BUD AND BLOOM",
+      "subject": "A small closed green bud on an open thin branch. Wide, shallow peach-pink felt rays and a low warm center.",
+      "purpose": "A small closed green bud on an open thin branch. Wide, shallow peach-pink felt rays and a low warm center.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.anatomy.seed": {
+      "label": "SPENT HEAD",
+      "subject": "Petals thinning around a dried head on the same thin stem; no dandelion-like puff or harvest action.",
+      "purpose": "Petals thinning around a dried head on the same thin stem; no dandelion-like puff or harvest action.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.distance.phone-read": {
+      "label": "PHONE READ",
+      "subject": "Reduced outline must keep low or tall body, flower-head type and foliage distinct in one dark value.",
+      "purpose": "Reduced outline must keep low or tall body, flower-head type and foliage distinct in one dark value.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.spring": {
+      "label": "SPRING",
+      "subject": "Sparse fine foliage and a small green bud.",
+      "purpose": "Sparse fine foliage and a small green bud.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.summer": {
+      "label": "SUMMER",
+      "subject": "Broad shallow peach blooms over open threads of foliage.",
+      "purpose": "Broad shallow peach blooms over open threads of foliage.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.autumn": {
+      "label": "AUTUMN",
+      "subject": "Thinning petals or one spent head, preserving the narrow profile.",
+      "purpose": "Thinning petals or one spent head, preserving the narrow profile.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "species.seasons.dormant": {
+      "label": "DORMANT",
+      "subject": "Sparse low resting ground footprint or muted stems without open flowers.",
+      "purpose": "Sparse low resting ground footprint or muted stems without open flowers.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.colony.colony": {
+      "label": "REPEATABLE COLONY",
+      "subject": "Separate a few airy taller varieties of the same plant with light height variation, not added species, near an open field path. Preserve room to see each stem.",
+      "purpose": "Separate a few airy taller varieties of the same plant with light height variation, not added species, near an open field path. Preserve room to see each stem.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.colony.edge": {
+      "label": "CLEAR PATH EDGE",
+      "subject": "Open field. A grounded colony tapers away from the clearly unplanted route.",
+      "purpose": "Open field. A grounded colony tapers away from the clearly unplanted route.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup",
+        "material-anchor"
+      ],
+      "required": true
+    },
+    "colony.states.state-1": {
+      "label": "BUD",
+      "subject": "A small closed green bud on an open thin branch.",
+      "purpose": "A small closed green bud on an open thin branch.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-2": {
+      "label": "OPEN BLOOM",
+      "subject": "Wide, shallow peach-pink felt rays and a low warm center.",
+      "purpose": "Wide, shallow peach-pink felt rays and a low warm center.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    },
+    "colony.states.state-3": {
+      "label": "SPENT",
+      "subject": "Petals thinning around a dried head on the same thin stem; no dandelion-like puff or harvest action.",
+      "purpose": "Petals thinning around a dried head on the same thin stem; no dandelion-like puff or harvest action.",
+      "from": "§1 Art and panel plan",
+      "mode": "generate",
+      "references": [
+        "accepted-lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}

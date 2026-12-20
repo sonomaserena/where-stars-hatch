@@ -67,3 +67,7 @@ Serena accepted the corrected Lantern Willow sheet and its branch and palette ke
 The first focused flower batch follows the accepted Meadow & Cottage plate: [Dandelion](plans/BOT-009-species-study-r01.md), [Daisy](plans/BOT-010-species-study-r01.md) and [Chamomile](plans/BOT-017-species-study-r01.md). One shared plan decision; exact rendered art will be evaluated separately. Existing dandelion sugar remains game-only. No project or gameplay implementation is authorized.
 
 **LW-07 closeout · December 20, 2026.** Serena accepted Dandelion, Daisy and Chamomile. The exact PNGs, hashes and result of visual review are recorded in their plans. The accepted comparison plates are unchanged; no other flower, meadow system, model or game work was approved.
+
+## LW-08 · Buttercup, Lavender and Cosmos
+
+[Buttercup](plans/BOT-011-species-study-r01.md), [Lavender](plans/BOT-016-species-study-r01.md), [Cosmos](plans/BOT-018-species-study-r01.md) complete the proposed individual studies for the Meadow & Cottage half of COL-035 once the exact artwork is accepted. One rendering decision for the batch; no artwork or game implementation is approved by this planning record.

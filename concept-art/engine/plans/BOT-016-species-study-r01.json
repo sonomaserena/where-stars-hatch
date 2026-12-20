@@ -1,0 +1,23 @@
+{
+  "code": "BOT-016",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Lavender — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    }
+  ],
+  "identity": "Build from the accepted lineup’s narrow upright stalks, short stacked dusty-lavender bud clusters and grey-sage strap leaves. Several measured-looking heights without numbers give this plant a quiet, upright rhythm. Keep flower clusters tighter and smaller than Foxglove’s broad hanging tubes; do not turn them into bluebells or feathery catkins.",
+  "materials": "Handmade Celestial Folkcraft as in the accepted lineup: matte wool felt, selective stitched veins and contact shadows on soft cream parchment. Match the accepted Dandelion, Daisy and Chamomile format and visual hierarchy without reusing their silhouettes. Front, three-quarter, side and back must read as the same plant on one planting line; apparent angles and scale are not model validation.",
+  "scale": "Four matching illustrative views on one grounded line, with a neutral resident and thumbnail silhouette.",
+  "states": "Closed short compact spikes, early buds tightly together. Tiny staggered lavender blossoms open along the same upright segmented spikes; preserve the original stance. Sparse dry spike tips above the same narrow tuft; no basket, bundle, collecting or fragrance icon. Short grey-sage leafy shoots with little or no flower color. Upright dusty-purple flower spikes above the same leaves. Muted drier spike tips, fewer open buds. Compact low grey-green mound, no open lavender spikes.",
+  "clearances": "Keep small upright clumps in a staggered cottage border with clear stepping stones; their slender tops and soft grey low leaves should read separately.",
+  "variation": "Show the pale grey-sage reverse of a single slim lance-like felt leaf, with its clear central seam and a restrained rolled edge. Show a tight basal clump at soil, long narrow leaves and independent stems that each carry segmented bud clusters. Keep leaf and flower stem attachment legible.",
+  "sourceStatus": "Accepted COL-035 lineup opened and verified. Rendering awaits founder approval of saved r01."
+}

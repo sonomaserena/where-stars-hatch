@@ -1,0 +1,23 @@
+{
+  "code": "BOT-018",
+  "category": "botanical",
+  "revision": 1,
+  "title": "Cosmos — focused species study",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    },
+    {
+      "path": "concept-art/places/LM-01-moon-garden.png",
+      "commit": "c2dd30a5448a3c88e59597dd6b3986354173c4cf"
+    }
+  ],
+  "identity": "Build from the accepted lineup’s broad, shallow peach-pink flower spokes, thin open branching stems and finely cut threadlike foliage. Flowers sit higher and more openly than Daisy’s compact rosette; the peach ray edges may be subtly notched. Keep the silhouette open, the visible felt light and stems attached; do not make a single dense rosette or copy Chamomile’s raised domes.",
+  "materials": "Handmade Celestial Folkcraft as in the accepted lineup: matte wool felt, selective stitched veins and contact shadows on soft cream parchment. Match the accepted Dandelion, Daisy and Chamomile format and visual hierarchy without reusing their silhouettes. Front, three-quarter, side and back must read as the same plant on one planting line; apparent angles and scale are not model validation.",
+  "scale": "Four matching illustrative views on one grounded line, with a neutral resident and thumbnail silhouette.",
+  "states": "A small closed green bud on an open thin branch. Wide, shallow peach-pink felt rays and a low warm center. Petals thinning around a dried head on the same thin stem; no dandelion-like puff or harvest action. Sparse fine foliage and a small green bud. Broad shallow peach blooms over open threads of foliage. Thinning petals or one spent head, preserving the narrow profile. Sparse low resting ground footprint or muted stems without open flowers.",
+  "clearances": "Separate a few airy taller varieties of the same plant with light height variation, not added species, near an open field path. Preserve room to see each stem.",
+  "variation": "Show one underside of finely divided felt foliage like branching green threads with air gaps; avoid a broad spoon leaf or a single fern blade. Show slender stems branching from the small soil-contact base; one side/rear view clearly joins flower collar to stem below the shallow petal wheel.",
+  "sourceStatus": "Accepted COL-035 lineup opened and verified. Rendering awaits founder approval of saved r01."
+}
