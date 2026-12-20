@@ -600,3 +600,7 @@ Questions for the founder:
 1. On your phone, go in for the night and listen for a minute. Does the clock sound like it's ticking on a shelf by the fire?
 2. Is it the right loudness against the fire, or should it come closer or step back?
 
+### Founder test, December 20, 2026: the clock, too loud
+
+Serena, after going in for the night on her phone: “The clock is actually pretty loud could be softer and more ambient. It does feel like a clock by a fire tho I think.” The character is right. The level steps back about 7 dB, from gain 1.1 to 0.5, so the clock sits roughly 15 dB under the fire by file RMS. A sparse tick sounds louder than its average level suggests, which is why the RMS balance from the code-built studies came out too loud. The new level waits for her next listen.
+

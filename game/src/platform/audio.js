@@ -16,10 +16,11 @@ const LULLABY = [[[66, 1], [69, 1], [74, 1]], [[73, 2], [71, 1]], [[71, 1], [67,
 const LULLABY_BASS = [38, 35, 43, 45, 38, 35, 43, 38], BEAT = 0.72;
 // each recorded ambience: its playback gain (the file is mastered at -35 LUFS) and its fades in seconds
 // hearth: measured in Chromium (Dec 17, 2026) about 9 dB under the night garden music at gain 1; 1.6 puts it about 5 dB under
-// clock: 8 dB under the hearth by file RMS, the balance of the accepted Round 5A studies (T1 at -43 dBFS against H1 at -35).
+// clock: first set 8 dB under the hearth by file RMS (the Round 5A balance, gain 1.1); Serena found that "pretty loud,
+// could be softer and more ambient" on her phone (Dec 20, 2026), so it steps back about 7 dB, to 0.5.
 // Its file is 58 of the clock's own beats plus the 0.4 s overlap, cut in the quiet between ticks, so `length`
 // fixes the loop to exactly that and the beat stays even across the seam whatever padding the decoder adds.
-const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 1.1, fadeIn: 3, fadeOut: 2.5, length: 58.3976 } };
+const AMBIENCE = { hearth: { level: 1.6, fadeIn: 3, fadeOut: 2.5 }, clock: { level: 0.5, fadeIn: 3, fadeOut: 2.5, length: 58.3976 } };
 const OVERLAP = 0.4;   // seconds each copy of a loop blends into the next
 
 export function createAudio() {
