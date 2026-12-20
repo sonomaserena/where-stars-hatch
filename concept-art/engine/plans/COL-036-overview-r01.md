@@ -2,7 +2,7 @@
 
 - Status: `approved` (2026-12-20)
 - Lantern Workshop LW-12 · `COL-036-overview` · COL-BOT-05 · required group overview.
-- Planned output: `concept-art/environment/COL-036-overview-r01.png`. One landscape comparison sheet. No artwork accepted.
+- Planned output: `concept-art/environment/COL-036-overview-r01.png`. One landscape comparison sheet. Accepted as group concept artwork; see the exact output below.
 
 ## 1. Mushroom lineup and comparisons
 
@@ -44,3 +44,10 @@ Use the [Studio panel guide](COL-036-overview-r01.guide.json), [Living Rhythm](.
 ## Rendering authorization
 
 - Founder approved rendering at 05:06 Pacific on December 20, 2026, for the [pinned plan](https://github.com/sonomaserena/where-stars-hatch/commit/487821ce8c94d5632241efe28cf6f3c5c2b282ea). Artistic acceptance is separate.
+ 
+## Generation and review record
+
+- Approved output: `concept-art/environment/COL-036-overview-r01.png`
+- Exact PNG: 1536 × 1024 · 2688140 bytes · SHA-256 `b3d6f54fff13af63440a897c11514c2f4043178460c63b703247c09b5c424b2d`.
+- **Agent review:** `appearance reference`. Momo and Selvedge independently examined the full PNG and reduced-width view. Six recognizable silhouettes, grounded stems and shelf-to-bark join, differentiated lower surfaces and a matched Mooncap on/off pair. No revision was needed.
+- Founder artistic verdict: approved. Serena accepted the exact group plate on December 20, 2026. No individual-sheet or technical acceptance is implied.

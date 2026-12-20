@@ -176,3 +176,7 @@ The founder supplied these two sheets on 10 December 2026. Neither had been comm
 - [Foxglove r01](environment/BOT-015-species-study-r01.png) · [Plan and review](engine/plans/BOT-015-species-study-r01.md)
 - [Snowdrop r01](environment/BOT-019-species-study-r01.png) · [Plan and review](engine/plans/BOT-019-species-study-r01.md)
 - [Moonbell r01](environment/BOT-020-species-study-r01.png) · [Plan and review](engine/plans/BOT-020-species-study-r01.md)
+
+### Mushroom and fungi library
+
+- [Six-member lineup r01](environment/COL-036-overview-r01.png) · [Plan and review](engine/plans/COL-036-overview-r01.md). Group appearance approval only; focused studies are separate.
