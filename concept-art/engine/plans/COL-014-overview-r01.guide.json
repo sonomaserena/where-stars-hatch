@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-014-overview-r01",
-  "planSha256": "1d03300e97a011d93f7e67f8dacb88bd0fdc393f91a08fdddf269383ccd41b3e",
+  "planSha256": "a42a5cecc7f8eaee29d43f78ee9e5bce8a9bf7b33d66242cac41335e6149fce4",
   "family": "collection-lineup@1",
   "author": "Claude Code",
   "layout": {
@@ -79,7 +79,7 @@
     "lineup.sidebar.collection-text": "FUR-001 Bed, FUR-002 Companion cushion, FUR-003 Blanket, FUR-004 Soft seat: where the household sleeps and rests.",
     "lineup.sidebar.shared-text": "Honey wood with rounded edges; cream wool, lavender felt and dusty rose; a few embroidered stars.",
     "lineup.sidebar.differences-text": "Low bed with arched headboard; round nest; patch quilt and small knit; deep rose armchair.",
-    "lineup.sidebar.sources-text": "COL-014 r01 · source ee5ca56 · ARC-001 interior, CF-06A, CH-31, CH-05 inspected · awaiting approval.",
+    "lineup.sidebar.sources-text": "COL-014 r01 · source ee5ca56 · ARC-001 interior, CF-06A, CH-31, CH-05 inspected · plan approved 2026-12-20.",
     "lineup.lineup.note": "One scale · beds and chairs are identical pairs",
     "members.production-notes.text": "Loft beds lie parallel to the rail, heads under the slope (plan §3). Companion sizes are estimates until the Blooms are modelled. The focused sleeping-arrangements and growth-bed sheets refine these."
   },

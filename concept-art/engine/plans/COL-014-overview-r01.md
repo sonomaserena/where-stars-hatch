@@ -1,6 +1,6 @@
 # COL-014 — Bedroom & comfort | Collection overview r01
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's request (go-ahead "Yes" to writing the Bedroom & comfort plan). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r01 on 2026-12-20 in conversation with Claude Code: “yes approve it and send to Momo.” Immutable approval target: 9a211f24c39d75279c52b571f0890fb4caee5b18. The same message sent it to Momo (dots) to draw. Drafted by Claude Code on 2026-12-20 at the founder's request (go-ahead "Yes" to writing the Bedroom & comfort plan). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
 - Assignment: `COL-014-overview`, group sheet, required; category furniture; Studio family `collection-lineup@1`. Collection COL-FUR-01: FUR-001 Bed, FUR-002 Companion cushion, FUR-003 Blanket, FUR-004 Soft seat. Step 4 of the [cottage specification §9](../../../design/cottage-spec.md#9-mandatory-concept-production-sequence) sequence.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/places/COL-014-overview-r01.png` and `-page-2.png`.
 - Previous revision: none. Follows the accepted [ARC-001 interior r01](ARC-001-interior-r01.md). The focused sheets `FUR-001-sleeping-arrangements` and `FUR-002-growth-bed` come after this one and refine what it sets.
@@ -98,4 +98,4 @@ Four handmade pieces in the same honey wood, cream wool, lavender and dusty rose
 
 ## Handoff
 
-Saved with its brief and guide. Next: the founder approves this plan and sends it to Momo to draw. After this come the focused sheets for the sleeping arrangements and the growth bed, then Living & storage and Kitchen. No game change.
+Saved with its brief and guide. Approved and sent to Momo (dots) on crosswalk on 2026-12-20 at the founder's direction. Next: the founder reviews the pages Momo draws. After this come the focused sheets for the sleeping arrangements and the growth bed, then Living & storage and Kitchen. No game change.
