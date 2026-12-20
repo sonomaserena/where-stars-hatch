@@ -5046,9 +5046,7 @@
       "specification": "design/cottage-spec.md",
       "note": "Ground and loft, starting and lived-in variants; reference registered furniture.",
       "planPaths": [
-        "concept-art/engine/plans/ARC-001-furnished-r01.md",
-        "concept-art/engine/plans/ARC-001-furnished-r01.json",
-        "concept-art/engine/plans/ARC-001-furnished-r01.guide.json"
+        "concept-art/engine/plans/ARC-001-furnished-r01.md"
       ]
     },
     {
@@ -5066,9 +5064,7 @@
       "specification": "design/cottage-spec.md",
       "note": "12 domestic anchors, both chart perspectives, planetary objects, contextual encounters, selected threads and Inhabitable Chart.",
       "planPaths": [
-        "concept-art/engine/plans/ARC-001-synastry-r01.md",
-        "concept-art/engine/plans/ARC-001-synastry-r01.json",
-        "concept-art/engine/plans/ARC-001-synastry-r01.guide.json"
+        "concept-art/engine/plans/ARC-001-synastry-r01.md"
       ]
     },
     {
