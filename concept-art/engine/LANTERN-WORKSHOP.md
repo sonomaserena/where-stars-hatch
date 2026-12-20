@@ -7,3 +7,7 @@ Serena approved this small concept-art operation on December 20, 2026. It works 
 **Pilot LW-01.** Start with [T04 Woodland](plans/T04-species-turnaround-r01.md), then [T05 Whispering](plans/T05-species-turnaround-r01.md) and [T06 Moonleaf](plans/T06-species-turnaround-r01.md). T03 r01 remains accepted; T02's separate artistic review remains untouched. Test whether the three silhouettes stay distinct at thumbnail size, whether the same wood survives across seasons and turntable views, and whether any repair can be confined to a panel. Produce no new game assets on the strength of concept acceptance alone.
 
 Momo coordinates and can bring in a bounded reviewer if useful. No permanent staffing, new tools, schedules, paid providers or game changes are part of this pilot.
+
+## LW-01 closeout · December 20, 2026
+
+Serena accepted all three r01 illustrations as concept art in one decision. The exact PNGs are registered in the inventory and Asset Register with checksums and individual review notes. The three species read distinctly side by side. No timed workload comparison or measured geometry claim: the distant-camera reads, physical side depth and Moonleaf's plain-tree decoration removal remain technical-derivative work. No generation, replacement or commitment of a model is authorized by this receipt. T02 remains untouched.

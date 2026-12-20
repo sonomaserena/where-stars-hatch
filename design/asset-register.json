@@ -2928,10 +2928,13 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "status": "art-approved",
+      "note": "Founder accepted exact r01 PNG as concept art on December 20, 2026. Model-facing caveats are recorded in the plan; no technical or runtime acceptance.",
       "planPaths": [
         "concept-art/engine/plans/T04-species-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/T04-species-turnaround-r01.png"
       ]
     },
     {
@@ -2945,10 +2948,13 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "status": "art-approved",
+      "note": "Founder accepted exact r01 PNG as concept art on December 20, 2026. Model-facing caveats are recorded in the plan; no technical or runtime acceptance.",
       "planPaths": [
         "concept-art/engine/plans/T05-species-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/T05-species-turnaround-r01.png"
       ]
     },
     {
@@ -2962,10 +2968,13 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "note": "LW-01 r01 plan saved for founder review; no individual artwork or new generation approval recorded.",
+      "status": "art-approved",
+      "note": "Founder accepted exact r01 PNG as concept art on December 20, 2026. Model-facing caveats are recorded in the plan; no technical or runtime acceptance.",
       "planPaths": [
         "concept-art/engine/plans/T06-species-turnaround-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/environment/T06-species-turnaround-r01.png"
       ]
     },
     {
