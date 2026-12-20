@@ -450,7 +450,7 @@ function showMeet(e) {
   const b = garden.birth, k = game.kin, el = x => x[0].toUpperCase() + x.slice(1);
   const from = b ? `${esc(b.a.name)}’s ${esc(k.elements.a)} and ${esc(b.b.name)}’s ${esc(k.elements.b)}` : '';
   setTimeout(() => {
-    const c = card('meet', `<div class="who name">Meet ${esc(e.name)}!</div><p>Hatched from two stars${from ? ': ' + from : ''}. ${el(k.element)} runs strongest through you both.</p><div class="row"><button class="primary">Hello, ${esc(e.name)}</button></div>`);
+    const c = card('meet', `<div class="who name">${esc(e.name)}</div><p>In the middle of the flower, someone new. Overhead, the stars have spelled out a name.</p><p>Hatched from two stars${from ? ': ' + from : ''}. ${el(k.element)} runs strongest through you both.</p><div class="row"><button class="primary">Hello, ${esc(e.name)}</button></div>`);
     c.onclick = ev => {
       if (!ev.target.closest('button')) return;
       c.remove(); sky.classList.remove('on'); setTimeout(() => { sky.hidden = true; sky.innerHTML = ''; }, 1200);
@@ -721,8 +721,11 @@ function bondNames() { return garden.birth ? { a: garden.birth.a.name, b: garden
 function bondPages() {
   const H = garden.hatched, fam = parts.creatureFamily || H.family;
   // pages found, in the order they were found, then the blank ones still to find
-  return (H.quirks || []).map(q => ({ q, found: garden.bond?.pages?.[q.kind], page: quirkPage(q, bondNames(), garden.charts, H.name, fam) }))
+  const list = (H.quirks || []).map(q => ({ q, found: garden.bond?.pages?.[q.kind] }))
     .sort((x, y) => (x.found ? 0 : 1) - (y.found ? 0 : 1) || (x.found && y.found ? x.found.foundAt.localeCompare(y.found.foundAt) : 0));
+  // the tale's framing line goes on the first real page found (Celestial Storybook English 4A.06)
+  const first = list.find(x => x.found && !x.q.symbolic);
+  return list.map(x => ({ ...x, page: quirkPage(x.q, bondNames(), garden.charts, H.name, fam, x === first) }));
 }
 const seeButton = i => (i >= 0 && garden.birth ? `<button class="see" data-aspect="${i}">See the connection</button>` : '');
 function quirkNotes() {

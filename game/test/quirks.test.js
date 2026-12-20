@@ -45,15 +45,20 @@ test('a pair with no squares or oppositions gets honest stand-ins, never an inve
   }
 });
 
-test('the page names both people, the two planets and the kind of contact, in their own words', () => {
-  const C = charts();
-  for (const q of quirksOf(C)) {
-    const p = quirkPage(q, names, C, 'Pip', 'axolotl');
-    assert.ok(p.why.startsWith(`From Wren’s ${NAME[q.planets[0]]} ${q.type === 'square' ? 'square' : 'opposite'} Rowan’s ${NAME[q.planets[1]]}.`), p.why);
-    assert.match(p.why, new RegExp(BOND.kinds[q.kind][q.type].slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+test('the page tells the Almanac Tale: temperaments, whose planet is whose, the habit, then the real term', () => {
+  const C = charts(), T = BOND.tale, label = p => T.label[p] || NAME[p];
+  quirksOf(C).forEach((q, i) => {
+    const p = quirkPage(q, names, C, 'Pip', 'axolotl', i === 0);
+    assert.equal(p.why.startsWith(T.frame), i === 0, 'only the first page found carries the framing line');
+    assert.ok(p.why.includes(T.opening), p.why);
+    for (const pl of q.planets) if (T.temperament[pl]) assert.ok(p.why.includes(T.temperament[pl]), pl + ': ' + p.why);
+    assert.ok(p.why.includes(`With Wren’s ${label(q.planets[0])} ${T.away[q.type]} Rowan’s ${label(q.planets[1])}, `), p.why);
+    assert.ok(p.why.endsWith(T.term[q.type]) || p.why.includes(T.term[q.type] + ' ' + BOND.loose), p.why);
+    assert.ok(p.why.includes(BOND.kinds[q.kind][q.type].replace(/\{n\}/g, 'Pip').replace(/\bears\b/g, 'frills').slice(0, 20)), p.why);
+    assert.doesNotMatch(p.why, /\bwill\b|\{n\}/, 'no prediction, no unfilled name');
     assert.doesNotMatch(p.title + p.does, /\bears?\b|\{n\}/, 'an axolotl has frills');
     assert.ok(quirkArt('axolotl', q.kind).startsWith('<svg'));
-  }
+  });
   // a contact with a Moon that needs a birth time is held loosely
   const C2 = { a: { timeKnown: false, lon: { moon: 10 } }, b: flat(100) };
   const moonQ = quirksOf(C2)[0];

@@ -47,13 +47,20 @@ export function quirkAspect(q, charts) {
   return synastry(charts.a, charts.b).findIndex(x => x.a === q.planets[0] && x.b === q.planets[1] && x.type === q.type);
 }
 
-// The Bond Book page: what it does and the real contact behind it, in the pair's own names
+// The Bond Book page: what it does, and the real contact behind it told as the Almanac Tale (Celestial
+// Storybook English 4A.06): the temperaments, whose planet sits where, the habit that grows out of it, then
+// the real term. The first page found also carries the tale's framing line.
 const poss = n => n + (/s$/i.test(n) ? '’' : '’s');
-export function quirkPage(q, names, charts, hatchName = 'your hatchling', family = 'bunny') {
+export function talePage(q, names, hatchName) {
+  const T = BOND.tale, [pa, pb] = q.planets, label = p => T.label[p] || NAME[p];
+  const temps = [...new Set([pa, pb])].map(p => T.temperament[p]).filter(Boolean);
+  const told = temps.length ? T.opening + temps.join(', and ') + '. ' : '';
+  return told + `With ${poss(names.a)} ${label(pa)} ${T.away[q.type]} ${poss(names.b)} ${label(pb)}, ${BOND.kinds[q.kind][q.type].replace(/\{n\}/g, hatchName)} ${T.term[q.type]}`;
+}
+export function quirkPage(q, names, charts, hatchName = 'your hatchling', family = 'bunny', first = false) {
   const K = BOND.kinds[q.kind], frills = family === 'axolotl';
   const own = t => (frills ? t.replace(/\bears\b/g, 'frills').replace(/\bear\b/g, 'frill') : t).replace(/\{n\}/g, hatchName);
   const i = quirkAspect(q, charts), x = i >= 0 ? synastry(charts.a, charts.b)[i] : null;
-  const contact = q.symbolic ? null : `${poss(names.a)} ${NAME[q.planets[0]]} ${q.type === 'square' ? 'square' : 'opposite'} ${poss(names.b)} ${NAME[q.planets[1]]}`;
-  const why = q.symbolic ? BOND.symbolic : `From ${contact}. ${K.planet} ${K[q.type]}${x?.timeDependent ? ' ' + BOND.loose : ''}`;
+  const why = q.symbolic ? BOND.symbolic : (first ? BOND.tale.frame + ' ' : '') + own(talePage(q, names, hatchName)) + (x?.timeDependent ? ' ' + BOND.loose : '');
   return { kind: q.kind, title: own(K.title), does: own(K.does), why, aspect: i, symbolic: !!q.symbolic };
 }

@@ -653,3 +653,12 @@ Serena, on her phone: “He looks great.” D-063 is accepted for how the boy lo
 Checks:
 
 - `npm test`: 136 pass, including the six voice checks. No browser pass, since only text changed.
+
+## Published, December 20, 2026: the hatching and the Bond Book (D-065)
+
+- The hatching now speaks in the Storyteller's lyrical voice: two stars let go of the sky, braiding their light, and come down as one egg, warm as a held hand. The meeting card shows the name, then “In the middle of the flower, someone new.”
+- Each Bond Book page now explains its habit as an old tale about the planets, with both people's planets named and the real astrology term at the end.
+
+Checks:
+
+- `npm test`: 136 pass, including the rewritten page test and the voice check with no exceptions left for the hatching. Build `game-3c2c2385b2`. No browser pass of the hatching itself.

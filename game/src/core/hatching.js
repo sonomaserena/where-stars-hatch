@@ -32,7 +32,14 @@ export function hatchlingFamily(garden) {
   return garden.hatched?.family || (garden.charts?.a && garden.charts?.b ? inherit(garden.charts).family : 'bunny');
 }
 export const TIMES = { fall: 3.6, land: 0.7, leak: 0.9, open: 1.8, hold: 0.5, away: 0.8 };
-export const WARM_LINES = ['', 'It wiggled! Keep it warm…', 'Almost… one more.'];
+// Kept for Best (Celestial Storybook English 4A.05): the hatching is one of the few moments the Storyteller
+// says more. Each line arrives with its beat, never waits on a timer, and keeps the plain instruction.
+export const OPENING = {
+  fall: 'Two stars have let go of the sky, one for each of you. They fall slowly, braiding their light, the way old friends fall into step.',
+  land: 'Where they come down there is one egg, warm as a held hand. Tap the egg to keep it warm.',
+  still: 'Two stars have come down by the door as one egg, warm as a held hand. Tap the egg to keep it warm.',
+};
+export const WARM_LINES = ['', 'A glow wakes inside, faint as a lantern in fog. Warm it again.', 'A seam of starlight opens along the stitches. Once more.'];
 
 // spot: where the egg lands (a unit point); facing: the way the egg's front looks (toward the player)
 export function createOpening({ spot, facing, eggHeight, seamToward, emit, reducedMotion = false }) {
@@ -41,7 +48,7 @@ export function createOpening({ spot, facing, eggHeight, seamToward, emit, reduc
     open: new Array(8).fill(0), seam: new Array(8).fill(0), goal: { glow: 0, open: new Array(8).fill(0), seam: new Array(8).fill(0) },
     sparks: [], sparkT: 0, scale: reducedMotion ? 1 : 0, creature: 0, done: false, time: 0 };
   const at = (h, x = 0, z = 0) => v.add(v.mul(up, RADIUS + h), v.add(v.mul(r0, x), v.mul(f0, z)));
-  emit('caption', { text: reducedMotion ? 'Something is inside. Tap the egg to keep it warm.' : 'Two stars are falling towards the garden.' });
+  emit('caption', { text: reducedMotion ? OPENING.still : OPENING.fall });
   if (!reducedMotion) emit('sound', { name: 'starfall' });
 
   function warm(cameraLocal) {
@@ -84,7 +91,7 @@ export function createOpening({ spot, facing, eggHeight, seamToward, emit, reduc
       const k = Math.min(1, st.t / TIMES.land), c = 1.7, p = Math.min(1, st.t / 0.6);
       st.scale = Math.max(0.001, 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2));
       out.flash = { pos: at(eggHeight * 0.5), size: 0.3 + k * 2.4, alpha: 1 - k };
-      if (k >= 1) { st.phase = 'egg'; st.t = 0; emit('caption', { text: 'The stars became an egg. Something is inside. Tap the egg to keep it warm.' }); emit('egg'); }
+      if (k >= 1) { st.phase = 'egg'; st.t = 0; emit('caption', { text: OPENING.land }); emit('egg'); }
     } else if (st.phase === 'egg') {
       st.wobble = Math.max(0, st.wobble - dt * 1.6);
       ease(dt);

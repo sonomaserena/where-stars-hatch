@@ -440,3 +440,15 @@ Checked against 715 lines of the game's text, the chapter held up and was not re
 `game/test/voice.test.js` checks every line of player-facing text on every push against the rules a test can check: words kept out, exclamation marks, semicolons, British spelling and the Pocket Moon's missing contractions. Its first run found 18 lines, all fixed the same day without changing their meaning, plus a settings label renamed from “Cozy garden decorations” to “Lantern strings.” Two known exceptions are listed in the test with their reasons. Whether a line sounds like the game is still a writer's judgement, guided by the chapter's review tests (4A.18).
 
 Two places are behind the chapter and need rewriting rather than fixing: the hatching, which should be Kept for Best (4A.05), and the Bond Book pages, which should be the Almanac Tale (4A.06), naming whose planet is whose. Drafts go to Serena first. Nothing else is authorized.
+
+## D-065 · The hatching and the Bond Book in the house voice
+
+**December 20, 2026 · Founder direction, Claude implementation.** Serena: build it now instead of passing the rewrites back as drafts. The two places D-064 found behind the chapter are rewritten and shipped.
+
+**The hatching** is Kept for Best (4A.05), taken from the chapter's own sample: “Two stars have let go of the sky, one for each of you. They fall slowly, braiding their light, the way old friends fall into step.” The egg is “warm as a held hand”, the first warming wakes “a glow… faint as a lantern in fog”, the second opens “a seam of starlight… along the stitches”. Each line keeps its plain instruction. The meeting card loses “Meet Rimi!” for the name alone and “In the middle of the flower, someone new. Overhead, the stars have spelled out a name.” Lines live in `OPENING` and `WARM_LINES` in `game/src/core/hatching.js`.
+
+**Bond Book pages** tell the Almanac Tale (4A.06) for each habit: the two temperaments from the cast sheet (4A.11), whose planet sits where, the habit that grows out of it, then the real term. The first real page found opens with the framing line. The Midheaven has no temperament in the chapter, so it is named and not described. The pieces are `BOND.tale` and each habit's `square` and `opposition` in `content.js`, put together by `talePage` in `quirks.js`, and tested in `test/quirks.test.js`.
+
+The voice check's last exception is gone, and it now also catches an exclamation mark after an inserted name.
+
+Known gap, for engineering, not the founder: the hatchling's chosen pronouns (Look Closer) are saved but no line uses them yet. Every line says “it”, which 4A.13 allows only until pronouns are chosen. Fixing it means writing the hatchling's lines with pronoun slots rather than replacing “it” automatically, since “it” also means other things.

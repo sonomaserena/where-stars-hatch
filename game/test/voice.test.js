@@ -13,7 +13,6 @@ const sources = [...['core', 'app', 'platform'].flatMap(d => readdirSync(new URL
 
 // Known exceptions, each with its reason. Remove an entry when its reason goes away.
 const ALLOWED = [
-  { file: 'src/core/hatching.js', text: 'It wiggled! Keep it warm…', why: 'the hatching is being rewritten as Kept for Best (4A.05); drafts go to the founder' },
   { file: 'src/app/main.js', text: 'strongest across both charts; star colours', why: 'the founder results card, a diagnostic' },
 ];
 
@@ -57,7 +56,7 @@ test('words kept out (4A.12)', () => {
 
 test('no exclamation marks outside resident dialogue (4A.13)', () => {
   // the residents in the game so far, the Angler and Mrs. Birdsong, use none either
-  assert.deepEqual(offenders(/[A-Za-z’'.…]!(?=\s|$|[’”'])/), []);
+  assert.deepEqual(offenders(/!(?!=)/), []);
 });
 
 test('no semicolons in player-facing text (4A.13)', () => {
