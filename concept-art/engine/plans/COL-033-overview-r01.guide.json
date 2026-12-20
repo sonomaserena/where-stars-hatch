@@ -1,0 +1,515 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-033-overview-r01",
+  "planSha256": "78bfab76da1184f1ad5b9087b898d5203b08c1d19337a6d5e61dc08d6672a28c",
+  "family": "collection-lineup@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 7,
+      "members": 8
+    },
+    "hiddenPages": []
+  },
+  "consistency": "The planetary family and keepsakes of The Hearth Between Two Stars, by the same hand as the accepted COL-014, COL-015 and COL-016 furniture: honey wood, cream ceramic with hand-painted flowers, muted brass, lavender and rose accents. One ordinary, useful object for each planet, its planet carried only by material, colour and use; never a glyph, chart line, planet symbol or label. Sun PRP-020 a standing lamp with a turned honey stem and a deep pleated butter-cream shade lined in warm gold. Moon PRP-019 a small pearl-glazed ceramic crescent nightlight. Mercury PRP-011 ribbon-tied letters, rose wax seal, quill, brass-lidded ink pot and seal on a tray. Venus PRP-012 a hand-painted round cream vase with a first flower, trinket dish and pressed flower in a book. Mars FUR-015 the woodstove from the approved hearth plan, unchanged. Jupiter FUR-004 the accepted dusty-rose armchair, unchanged, with a big book and a big honey-glazed mug. Saturn PRP-013 a carved honey-wood wall clock, notched brass face, no numbers, brass pendulum, carved wheat band. Uranus PRP-021 a small round-topped wooden radio, woven cream grille, brass knobs, lavender-glass dial without numbers. Neptune PRP-014 a faintly sea-glass fishbowl on a turned stand with pondweed, a stone and one gentle fish. Pluto PRP-022 a round wooden hatch flush in ring-laid floorboards with an iron ring and a warm glow at the seam; a shallow box, never a cellar. Keepsakes: PRP-010 Orrery of two brass rings on a honey base; PRP-015 wish jar of folded paper stars; PRP-016 willow knitting basket; PRP-017 honey-framed certificate and small frames with no readable text; PRP-018 painted naturalist wall plate; FOD-007 a dish of small finds.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; here also ceramic and paper; not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender, approved concept value; not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Sea glass",
+      "hex": "#A9C9C2",
+      "valueSource": "Proposed in this plan: the fishbowl tint; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted Living & storage furniture: honey wood, turned details, painted panels. Match the hand.",
+      "required": true
+    },
+    {
+      "id": "armchair",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted armchair (Jupiter's seat). Show it unchanged.",
+      "required": true
+    },
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior: zones, sills, picture rail and floorboards.",
+      "required": true
+    },
+    {
+      "id": "surfaces",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Hand-painted ceramics and flowers. Surface language only.",
+      "required": true
+    },
+    {
+      "id": "hatchling",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Hatchling size for the with-a-resident panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "lineup.header.title": "COL-033 — Planetary furnishings and keepsakes",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COTTAGE OBJECTS",
+    "lineup.sidebar.collection-text": "One ordinary object for each planet, Sun to Pluto, and the keepsakes that fill the house through play.",
+    "lineup.sidebar.shared-text": "Same hand as the furniture: honey wood, painted ceramic, brass. Planets show in material and use, never symbols.",
+    "lineup.sidebar.differences-text": "Lamp, nightlight, letters, vase, stove, reading chair, clock, radio, fishbowl, round hatch.",
+    "lineup.sidebar.sources-text": "COL-033 r01 · source 344dbc3 · COL-014, COL-015, ARC-001 interior, CF-06A, FUR-015 plan inspected · approved under D-066.",
+    "lineup.lineup.note": "One scale with the accepted furniture · Mars and Jupiter unchanged",
+    "members.production-notes.text": "Positions by zone; ARC-001-furnished places them. Orrery, clock and fishbowl have focus sheets. The hatch is a shallow box, never a cellar. No readable text on frames."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Sun · lamp",
+      "required": true,
+      "subject": "PRP-020: standing lamp with a turned honey-wood stem, round foot, deep pleated butter-cream shade lined in warm gold and a brass pull chain, lit.",
+      "purpose": "Sun · lamp",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Moon · nightlight",
+      "required": true,
+      "subject": "PRP-019: small pearl-glazed ceramic crescent on a round foot, cupping a tiny soft glow.",
+      "purpose": "Moon · nightlight",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Mercury · letters",
+      "required": true,
+      "subject": "PRP-011: a bundle of letters tied with ribbon, one sealed with rose wax, a quill in a brass-lidded ink pot and a little brass seal, on a honey-wood tray.",
+      "purpose": "Mercury · letters",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Venus · vase",
+      "required": true,
+      "subject": "PRP-012: round-bellied cream ceramic vase with hand-painted flowers holding a single first flower, a small painted trinket dish beside it, a pressed flower in a closed book.",
+      "purpose": "Venus · vase",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Mars · woodstove",
+      "required": true,
+      "subject": "FUR-015 as designed on the approved hearth sheet: the small round-shouldered iron stove with its round firebox window, ember-red oven door and brass towel rail. Unchanged.",
+      "purpose": "Mars · woodstove",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Jupiter · reading chair",
+      "required": true,
+      "subject": "The accepted dusty-rose armchair, unchanged, with a thick book open on its arm and a big round honey-glazed mug on a coaster beside it.",
+      "purpose": "Jupiter · reading chair",
+      "from": "COL-033 plan §4",
+      "references": [
+        "armchair",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Saturn · clock",
+      "required": true,
+      "subject": "PRP-013: carved honey-wood wall clock, round brass face with notches and no numbers, brass pendulum in a narrow glazed case, a carved band of wheat ears.",
+      "purpose": "Saturn · clock",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Uranus · radio",
+      "required": true,
+      "subject": "PRP-021: small round-topped wooden radio with a woven cream cloth grille, two brass knobs and a curved lavender-glass dial with a sweep needle, no numbers.",
+      "purpose": "Uranus · radio",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "Neptune · fishbowl",
+      "required": true,
+      "subject": "PRP-014: round glass bowl with a faint sea-glass tint on a little turned stand, pondweed, a smooth stone and one small gentle fish.",
+      "purpose": "Neptune · fishbowl",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "Pluto · round hatch",
+      "required": true,
+      "subject": "PRP-022: round wooden hatch flush in honey floorboards laid in rings round it, an iron ring pull lying flat, a thin warm glow at the seam.",
+      "purpose": "Pluto · round hatch",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Silhouettes at one scale",
+      "required": true,
+      "subject": "The ten in value only on one ground line in metres, the wall pieces at their hanging height, with a 1.7 m doll and a Hatchling.",
+      "purpose": "Silhouettes at one scale",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "From the game camera",
+      "required": true,
+      "subject": "The accepted interior from the default high front camera, small as on a phone, with the accepted furniture and these objects in their zones: lamp in the reading corner, radio on the low cabinet, clock and plate by the door, fishbowl on the nook sill, the round hatch in the floor. The question is whether each reads at that size.",
+      "purpose": "From the game camera",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, symbols, any furniture other than the accepted and approved cottage pieces, people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "A 1.7 m player doll curled in the armchair reading the big book under the lit pleated lamp, mug beside them, and a bear Hatchling sitting on the nook's sill nose to the fishbowl, watching the fish.",
+      "purpose": "With a resident",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "armchair",
+        "interior",
+        "hatchling"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, symbols, other furniture beyond the armchair, lamp and nook sill, a second person. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Wax seal",
+      "required": true,
+      "subject": "Close view of a letter's rose wax seal pressed with a simple flower, and the brass seal beside it.",
+      "purpose": "Wax seal",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-3"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "The pendulum",
+      "required": true,
+      "subject": "Close view of the clock's brass pendulum bob with a small engraved sprig of wheat, catching the light.",
+      "purpose": "The pendulum",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-7"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "The seam",
+      "required": true,
+      "subject": "Close view of the round hatch's edge in the floorboards, the iron ring and the thin warm glow escaping the seam.",
+      "purpose": "The seam",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-10"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "The dial",
+      "required": true,
+      "subject": "Close view of the radio's lavender-glass dial with its sweep needle and the woven grille beside it.",
+      "purpose": "The dial",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-8"
+      ]
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Garden Orrery",
+      "required": true,
+      "subject": "PRP-010: two brass rings on a honey-wood base, each set to turn on its own, small carved pieces resting in a groove round the base. The object only; its mechanism is its own sheet.",
+      "purpose": "Garden Orrery",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Wish jar",
+      "required": true,
+      "subject": "PRP-015: glass jar with a cork stopper tied with twine, full of folded paper stars in cream, rose and lavender.",
+      "purpose": "Wish jar",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Knitting basket",
+      "required": true,
+      "subject": "PRP-016: willow basket with balls of cream, rose and sage yarn, two wooden needles and a half-knitted square, one loop of yarn trailing.",
+      "purpose": "Knitting basket",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Certificate and frames",
+      "required": true,
+      "subject": "PRP-017: a honey frame holding a cream certificate with a painted border and a small wax seal, its lettering shown only as soft unreadable lines, and three small honey frames hanging from a picture rail on cord, their pictures soft and blank.",
+      "purpose": "Certificate and frames",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-5": {
+      "mode": "generate",
+      "label": "Naturalist plate",
+      "required": true,
+      "subject": "PRP-018: hand-painted ceramic wall plate with a pond lily and a dragonfly, thin rose rim, on a wall hanger.",
+      "purpose": "Naturalist plate",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-6": {
+      "mode": "generate",
+      "label": "Small discoveries",
+      "required": true,
+      "subject": "FOD-007: a shallow painted dish holding a shiny stone, a feather, an acorn cup and a pressed flower.",
+      "purpose": "Small discoveries",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior",
+        "surfaces"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, planet or zodiac symbols, chart lines, labels, other furniture, extra people. Labels come from Studio.",
+      "match": [
+        "lineup.lineup.member-1"
+      ]
+    },
+    "members.members.close-7": {
+      "mode": "supplied",
+      "label": "The round hatch",
+      "required": true,
+      "subject": "Plan and section of PRP-022: the hatch in the ring-laid boards, the ring pull, the shallow lined box beneath (0.2 m, no cellar), the recipe card inside, the hatch open and closed, and its distance from the door's swing.",
+      "purpose": "The round hatch",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    },
+    "members.members.close-8": {
+      "mode": "supplied",
+      "label": "Where the family lives",
+      "required": true,
+      "subject": "Ground and loft plans with each of the ten planetary objects and the keepsakes marked in its zone, furniture as outlines.",
+      "purpose": "Where the family lives",
+      "from": "COL-033 plan §4",
+      "references": [
+        "family",
+        "interior"
+      ],
+      "exclude": "Shading, illustration inside the drawing, furniture beyond outline envelopes. Labels and dimensions come from Studio."
+    }
+  },
+  "open": [
+    "The Orrery mechanism, clock motion and fishbowl life have their own focus sheets.",
+    "House-anchor and chart-driven variations belong to ARC-001-synastry."
+  ]
+}

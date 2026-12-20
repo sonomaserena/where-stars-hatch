@@ -1,0 +1,59 @@
+{
+  "code": "COL-033",
+  "revision": 1,
+  "category": "prop",
+  "title": "Planetary furnishings and keepsakes — collection overview",
+  "references": [
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/engine/plans/FUR-015-hearth-and-cake-r01.md",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-014-overview-r01.md",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-interior-r01.md",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "344dbc3180d2ca5b83415979c38b8755d726a79d"
+    }
+  ],
+  "identity": "The planetary family and keepsakes of The Hearth Between Two Stars, by the same hand as the accepted COL-014, COL-015 and COL-016 furniture: honey wood, cream ceramic with hand-painted flowers, muted brass, lavender and rose accents. One ordinary, useful object for each planet, its planet carried only by material, colour and use; never a glyph, chart line, planet symbol or label. Sun PRP-020 a standing lamp with a turned honey stem and a deep pleated butter-cream shade lined in warm gold. Moon PRP-019 a small pearl-glazed ceramic crescent nightlight. Mercury PRP-011 ribbon-tied letters, rose wax seal, quill, brass-lidded ink pot and seal on a tray. Venus PRP-012 a hand-painted round cream vase with a first flower, trinket dish and pressed flower in a book. Mars FUR-015 the woodstove from the approved hearth plan, unchanged. Jupiter FUR-004 the accepted dusty-rose armchair, unchanged, with a big book and a big honey-glazed mug. Saturn PRP-013 a carved honey-wood wall clock, notched brass face, no numbers, brass pendulum, carved wheat band. Uranus PRP-021 a small round-topped wooden radio, woven cream grille, brass knobs, lavender-glass dial without numbers. Neptune PRP-014 a faintly sea-glass fishbowl on a turned stand with pondweed, a stone and one gentle fish. Pluto PRP-022 a round wooden hatch flush in ring-laid floorboards with an iron ring and a warm glow at the seam; a shallow box, never a cellar. Keepsakes: PRP-010 Orrery of two brass rings on a honey base; PRP-015 wish jar of folded paper stars; PRP-016 willow knitting basket; PRP-017 honey-framed certificate and small frames with no readable text; PRP-018 painted naturalist wall plate; FOD-007 a dish of small finds.",
+  "materials": "Honey wood, cream glazed ceramic with hand-painted flowers, pearl glaze, muted brass, iron, pleated cloth, woven grille cloth, glass with a faint sea-glass tint, paper, wax, willow and yarn. Matte, visible grain and brushwork. Neutral daylight; lamp and nightlight shown lit.",
+  "scale": "Common metre scale with the accepted furniture, the 1.7 m doll and a Hatchling. Lamp 1.45 m; nightlight 0.15 m; vase 0.22 m; clock 0.3 x 0.75 m; radio 0.35 x 0.2 x 0.28 m; fishbowl 0.25 m; hatch 0.6 m with a 0.2 m box; Orrery 0.4 m; plate 0.28 m. All provisional.",
+  "states": "Lamp and nightlight lit; hatch closed with a glowing seam and open over its shallow box; keepsake frames and jar shown partly filled.",
+  "clearances": "Zones only: reading corner 268 to 318 degrees, radio on the low cabinet at 322, keepsakes and entry 325 to 350 with the hatch clear of the door swing, fishbowl on the nook sill at 38, a nightlight at each loft bedside. ARC-001-furnished places them. Not a fit test.",
+  "variation": "Refine carving, painting and glaze. Mars and Jupiter unchanged. No glyphs, symbols or readable text. House-anchor variations belong to ARC-001-synastry.",
+  "sourceStatus": "COL-014, COL-015 and ARC-001 interior accepted; FUR-015 approved. Plan approved under D-066 (founder pre-approval). No game change."
+}
