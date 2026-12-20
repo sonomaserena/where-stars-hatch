@@ -1,8 +1,8 @@
 # BOT-012 · Forget-me-not | Focused species study r01
 
-- Status: `proposed` (2026-12-20)
+- Status: `approved` (2026-12-20)
 - Lantern Workshop LW-09 · `BOT-012-species-study` · required focused botanical study (BOT-001 / COL-BOT-04).
-- Planned output: `concept-art/environment/BOT-012-species-study-r01.png`. Keep a separate continuation only if needed for legible coverage. No artwork generated or accepted.
+- Planned output: `concept-art/environment/BOT-012-species-study-r01.png`. Keep a separate continuation only if needed for legible coverage. No artwork accepted.
 
 ## 1. Art direction and panels
 
@@ -37,3 +37,7 @@ Authoritative [Asset Register](../../../design/asset-register.json), [Living Rhy
 - [concept-art/environment/BOT-016-species-study-r01.png](https://github.com/sonomaserena/where-stars-hatch/blob/5f0ef583d5c33e9978ab1ead25a71593439d7b69/concept-art/environment/BOT-016-species-study-r01.png) · SHA-256 `7680a4b4e2da18b6774148e4dec831d930e7e6b1026e5fa4d783c199b81970cd`. Matching four-band study format and tactile finish only. Never copy Lavender’s form.
 
 Use the [Studio panel guide](BOT-012-species-study-r01.guide.json). Compare exact rendered artwork to the approved lineup and the focused-study family, at full resolution and reduced width. Check attachment, species identity, dormant-versus-bloom distinction, tactile finish, complete panels, and a legible open path. No picking or recipe claim for this species. No new gameplay or spawn rules, 3D modeling, paid tools, public deployment, or technical acceptance. The founder's final artistic verdict follows rendering.
+
+## Rendering authorization
+
+- Founder approved rendering at 03:34 Pacific on December 20, 2026, for the [pinned plans](https://github.com/sonomaserena/where-stars-hatch/commit/e8ca270debbf52355711956c4c4edc45baffae0c). Artistic acceptance is separate.
