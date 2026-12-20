@@ -1,0 +1,560 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "ARC-001-furnished-r01",
+  "planSha256": "c81436a7b92048391082547d73cabf91983788558178ae68085826b54c9f43df",
+  "family": "architecture-documentation@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "materials": 6,
+      "joins": 3,
+      "modules": 5,
+      "seasons": 1,
+      "states": 2
+    },
+    "hiddenSections": [
+      "settings"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "The Hearth Between Two Stars furnished: the accepted round cottage interior (cream curved walls, honey plank floor, picture rail, loft over the back, stone chimney breast with the iron stove in its inglenook, stair on the right) with every accepted piece in its measured place, all from one maker's hand in honey wood, cream wool, lavender, dusty rose, moss sage and muted brass. Embroidered round rug with two rose armchairs facing the fire and two knitted poufs at its near edge; sage kitchen run round the back-left wall with plate racks and a round table for two; writing desk under the round stained glass, arched bookcase, brass Orrery on its stand, wall shelf with a linen letter board; low lavender cabinet with the radio under the arched window; domed keepsake chest with the keepsake shelf above and the certificate by the door; round woven nest under the round front window with a fishbowl on the sill; honey stair with its cupboard and low round mirror door, a rounded curtail bottom step, turning in to land at the loft's edge; washroom behind a rose door; two identical quilted beds on the loft. No text.",
+  "swatches": {
+    "elevations.materials.swatch-1": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "ARC-001 approved concept value; not final."
+    },
+    "elevations.materials.swatch-2": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "elevations.materials.swatch-3": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "ARC-001 door lavender; not final."
+    },
+    "elevations.materials.swatch-4": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-014 accepted swatch; not final."
+    },
+    "elevations.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "LM-04 swatch as used in COL-013 and COL-014; not final."
+    },
+    "elevations.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "ARC-001 approved concept value; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "interior",
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "role": "Accepted interior shell and default camera view. Match exactly.",
+      "required": true
+    },
+    {
+      "id": "construction",
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "role": "Accepted interior construction: stair, washroom door, rail.",
+      "required": true
+    },
+    {
+      "id": "blueprint",
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "role": "Approved blueprint plans and sections.",
+      "required": true
+    },
+    {
+      "id": "sleep",
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "role": "Accepted beds, nest, blankets and armchairs.",
+      "required": true
+    },
+    {
+      "id": "living",
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "role": "Accepted chairs, table, cabinet, bookcase and wall shelf.",
+      "required": true
+    },
+    {
+      "id": "kitchen",
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "role": "Accepted kitchen counter, stool and plate racks.",
+      "required": true
+    },
+    {
+      "id": "hearth",
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "role": "Accepted woodstove and hearth.",
+      "required": true
+    },
+    {
+      "id": "beds",
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "role": "Accepted loft beds and chests.",
+      "required": true
+    },
+    {
+      "id": "nest",
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "role": "Accepted growth bed.",
+      "required": true
+    },
+    {
+      "id": "keepsakes",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Accepted planetary furnishings: lamp, nightlights, writing set, vase, clock, radio, fishbowl, hatch.",
+      "required": true
+    },
+    {
+      "id": "decor",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Accepted rugs, doormat, curtains, candle and lights.",
+      "required": true
+    },
+    {
+      "id": "displays",
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "role": "Accepted letter board, certificate, frames and keepsake chest.",
+      "required": true
+    },
+    {
+      "id": "desk",
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "role": "Accepted writing desk.",
+      "required": false
+    },
+    {
+      "id": "nook",
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "role": "Accepted stair cupboard with its mirror door and the peg rail.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear companion, drawn at Bloom size for the scale panel.",
+      "required": false
+    }
+  ],
+  "text": {
+    "elevations.header.title": "ARC-001 — The Hearth Between Two Stars",
+    "elevations.header.kicker": "FURNISHED · R01",
+    "elevations.footer.status": "ARC-001 furnished r01 · approved under D-066 · positions measured on plan, provisional until the greybox.",
+    "elevations.sidebar.identity-text": "The round house on its first day, every accepted piece in its place: fire, kitchen, reading corner, nook, loft.",
+    "elevations.sidebar.basis-text": "Positions proposed and measured on plan against the accepted shell and the greybox. Each piece's look is governed by its own accepted sheet. Nothing here is CAD.",
+    "elevations.sidebar.scale-text": "Metres, 1.7 m dolls and a Bloom. Ø 7.0 m inside, deck +2.5, picture rail +2.1. Routes 0.45 m wide; kitchen gap 0.45 m.",
+    "elevations.sidebar.sources-text": "ARC-001 furnished r01 · source a4d7a2b · interior, r02, greybox and the step 4 sheets · approved under D-066.",
+    "elevations.elevations.note": "Furnished as accepted · positions provisional",
+    "construction.modules.note": "Room vignettes from the same house",
+    "states.production-notes.text": "Positions provisional until the greybox. Accepted art governs each piece. Displays only in bounded places. Test first: the kitchen gap and the curtail step."
+  },
+  "groups": {},
+  "panels": {
+    "elevations.elevations.front": {
+      "mode": "supplied",
+      "label": "Ground walls, right half",
+      "required": true,
+      "subject": "The wall unrolled from 0° to 180°, furnished: door and casing, nook with nest, rug, bowl and peg rail, the stair with its cupboard and mirror door, the free wall with two frame spots, the washroom partition and door, the stove in its nook.",
+      "purpose": "Ground walls, right half",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.side": {
+      "mode": "supplied",
+      "label": "Ground walls, left half",
+      "required": true,
+      "subject": "The wall unrolled from 180° to 360°, furnished: basket and clock, the kitchen run with racks and window, the table, the bookcase, desk under the stained glass, wall shelf and letter board, cabinet and radio under the arched window, keepsake chest and shelf, certificate.",
+      "purpose": "Ground walls, left half",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.rear": {
+      "mode": "supplied",
+      "label": "Loft walls",
+      "required": true,
+      "subject": "The loft's knee wall unrolled with both beds, chests, the breast, the dormers with their nightlights, the rail and the new landing.",
+      "purpose": "Loft walls",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.elevations.three-quarter": {
+      "mode": "generate",
+      "label": "The furnished house",
+      "required": true,
+      "subject": "The master view from the game's default dollhouse camera, high in front of the door at about 35°, front wall cut to its stub, front roof removed. Everything in its place, daylight, the stove gently lit, the starting home.",
+      "purpose": "The furnished house",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "sleep",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio."
+    },
+    "elevations.plan.floor-plan": {
+      "mode": "supplied",
+      "label": "Plans",
+      "required": true,
+      "subject": "Ground and loft plans with every piece as an outline keyed by its ID, the eight picture-rail spots, the door swing and the routes.",
+      "purpose": "Plans",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.section.section": {
+      "mode": "supplied",
+      "label": "Door to hearth",
+      "required": true,
+      "subject": "Longitudinal section on the door–hearth axis, furnished: doormat, poufs, rug, armchairs, the stove under the loft, the loft beds above, with heights.",
+      "purpose": "Door to hearth",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "elevations.section.cutaway": {
+      "mode": "generate",
+      "label": "By the fire",
+      "required": true,
+      "subject": "Eye height from the poufs looking at the fire: the two rose armchairs facing the iron stove in its stone nook, the knitting basket beside it, the clock on the wall to the left, the kitchen's edge beyond.",
+      "purpose": "By the fire",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "sleep",
+        "hearth"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.with-resident": {
+      "mode": "generate",
+      "label": "Two people and a Bloom",
+      "required": true,
+      "subject": "Two 1.7 m player dolls, one in each armchair, and a Bloom-sized companion with folded wings sitting on the rug between them.",
+      "purpose": "Two people and a Bloom",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "sleep",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "elevations.scale.comparison": {
+      "mode": "supplied",
+      "label": "Routes and clearances",
+      "required": true,
+      "subject": "Ground plan with the 0.45 m walker's routes from the door to every place, the narrowest gaps written on, the kitchen's 0.45 m marked as the tight spot, and the curtail step.",
+      "purpose": "Routes and clearances",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.exploded.exploded": {
+      "mode": "supplied",
+      "label": "Layers",
+      "required": true,
+      "subject": "The house lifted apart in layers: the accepted shell, the fixed fittings (stair, counter, inglenook, washroom), the furniture, the soft things, and last the bounded keepsake places.",
+      "purpose": "Layers",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.joins.join-1": {
+      "mode": "generate",
+      "label": "Kitchen and table",
+      "required": true,
+      "subject": "The kitchen run with the table for two in front, two chairs, the stool under the worktop, a kettle on the stove's edge just in view.",
+      "purpose": "Kitchen and table",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "kitchen",
+        "living"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-2": {
+      "mode": "generate",
+      "label": "Reading corner",
+      "required": true,
+      "subject": "The desk under the stained glass, the bookcase to its left, the Orrery on its stand, the wall shelf with the letter board above.",
+      "purpose": "Reading corner",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "living",
+        "desk",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.joins.join-3": {
+      "mode": "generate",
+      "label": "The nook",
+      "required": true,
+      "subject": "The nest under the round window, the knitted rug, the fishbowl on the sill, the stair's foot with its curtail step and the cupboard's mirror door.",
+      "purpose": "The nook",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "nest",
+        "nook",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-1": {
+      "mode": "generate",
+      "label": "Keepsakes corner",
+      "required": true,
+      "subject": "The cabinet and radio under the arched window, the domed chest, the keepsake shelf above it, the certificate by the door, the round hatch in the floor.",
+      "purpose": "Keepsakes corner",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "living",
+        "displays",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-2": {
+      "mode": "generate",
+      "label": "Washroom",
+      "required": true,
+      "subject": "Through the rose door: the washstand under the high window, the copper tub, the towels.",
+      "purpose": "Washroom",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "construction"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-3": {
+      "mode": "generate",
+      "label": "Loft",
+      "required": true,
+      "subject": "The two beds either side of the breast under the dormers, chests back to back, nightlights on the sills.",
+      "purpose": "Loft",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "beds"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-4": {
+      "mode": "generate",
+      "label": "The stair",
+      "required": true,
+      "subject": "The revised stair from the room: the curtail step, the curved lower run, the turn and the upper flight arriving at the loft's edge.",
+      "purpose": "The stair",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "construction",
+        "nook"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.modules.module-5": {
+      "mode": "generate",
+      "label": "The door",
+      "required": true,
+      "subject": "Looking back at the door from the rug: doormat, keepsakes to one side, the nook to the other.",
+      "purpose": "The door",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "decor",
+        "displays"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "construction.openings.door-swing": {
+      "mode": "supplied",
+      "label": "Doors and swings",
+      "required": true,
+      "subject": "The front door's swing with its gaps to the nest and the chest, the washroom door, the cupboard doors, the chest and keepsake-chest lids.",
+      "purpose": "Doors and swings",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.openings.openings": {
+      "mode": "supplied",
+      "label": "Windows dressed",
+      "required": true,
+      "subject": "Each window with what sits at it: curtains, the fishbowl on the round window's sill, the cabinet under the arched window, the desk under the stained glass, the counter under the kitchen window, the washstand under the washroom window.",
+      "purpose": "Windows dressed",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.attachment": {
+      "mode": "supplied",
+      "label": "On the walls",
+      "required": true,
+      "subject": "Every wall-hung piece with its height: plate racks, clock, letter board, wall shelf, keepsake shelf, certificate, peg rail, towel pegs, the eight picture-rail spots.",
+      "purpose": "On the walls",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.attachment.moving": {
+      "mode": "supplied",
+      "label": "What moves",
+      "required": true,
+      "subject": "Pieces a player can move or open (poufs, chairs, lids, cupboard and washroom doors, curtains) and the camera's cutaways, showing that no interaction target is hidden behind a wall the camera removes.",
+      "purpose": "What moves",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "construction.furniture.placement": {
+      "mode": "supplied",
+      "label": "Schedule",
+      "required": true,
+      "subject": "The §2 tables drawn as a keyed schedule with each piece's ID, angle or coordinates, and the plan that governs it.",
+      "purpose": "Schedule",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "blueprint"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels and dimensions come from Studio."
+    },
+    "states.seasons.season-1": {
+      "mode": "generate",
+      "label": "Starting home, spring",
+      "required": true,
+      "subject": "The master view again, the first visit on a spring morning: everything in place, keepsake places nearly empty, the vase with one flower, the certificate by the door.",
+      "purpose": "Starting home, spring",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "sleep",
+        "living",
+        "kitchen"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-1": {
+      "mode": "generate",
+      "label": "Lived-in home",
+      "required": true,
+      "subject": "The same view much later: frames in some picture-rail spots, postcards on the letter board, stars in the wish jar, scarves on the peg rail, pairs on the Orrery, knitting in the basket. No clutter on the floor.",
+      "purpose": "Lived-in home",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "displays",
+        "decor",
+        "keepsakes"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    },
+    "states.states.state-2": {
+      "mode": "generate",
+      "label": "Evening",
+      "required": true,
+      "subject": "The lived-in home at evening, curtains drawn and glowing, the stove and lamp lit, the companion asleep in the nest.",
+      "purpose": "Evening",
+      "from": "ARC-001 furnished plan §5",
+      "references": [
+        "interior",
+        "decor",
+        "sleep"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, chart lines, furniture or objects not in the plan, clutter on the floor, extra people or creatures, redesign of any accepted piece. Labels come from Studio.",
+      "match": [
+        "elevations.elevations.three-quarter"
+      ]
+    }
+  },
+  "open": [
+    "The 0.45 m kitchen working gap is the tight spot; the greybox decides.",
+    "The curtail bottom step is a small change to ARC-012.",
+    "Update the greybox overlay once accepted."
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "code": "ARC-001",
+  "revision": 1,
+  "category": "architecture",
+  "title": "The Hearth Between Two Stars — furnished",
+  "references": [
+    {
+      "path": "concept-art/places/ARC-001-interior-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/ARC-001-interior-r01-page-2.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/ARC-001-blueprint-r02.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-014-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-015-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/FUR-001-sleeping-arrangements-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/FUR-002-growth-bed-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/places/FUR-018-dressing-nook-r01.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "game/src/core/cottage.js",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-032-overview-r01.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-012-stair-clearance-r01.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-010-working-orrery-r01.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-013-clock-motion-r01.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/engine/plans/PRP-014-aquatic-bowl-r01.md",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    },
+    {
+      "path": "concept-art/studio/templates/architecture-documentation.layout.json",
+      "commit": "a4d7a2b2ce490ac2e553f350cab55c9a0fb4919f"
+    }
+  ],
+  "identity": "The Hearth Between Two Stars furnished: the accepted round cottage interior (cream curved walls, honey plank floor, picture rail, loft over the back, stone chimney breast with the iron stove in its inglenook, stair on the right) with every accepted piece in its measured place, all from one maker's hand in honey wood, cream wool, lavender, dusty rose, moss sage and muted brass. Embroidered round rug with two rose armchairs facing the fire and two knitted poufs at its near edge; sage kitchen run round the back-left wall with plate racks and a round table for two; writing desk under the round stained glass, arched bookcase, brass Orrery on its stand, wall shelf with a linen letter board; low lavender cabinet with the radio under the arched window; domed keepsake chest with the keepsake shelf above and the certificate by the door; round woven nest under the round front window with a fishbowl on the sill; honey stair with its cupboard and low round mirror door, a rounded curtail bottom step, turning in to land at the loft's edge; washroom behind a rose door; two identical quilted beds on the loft. No text.",
+  "materials": "As the accepted interior and furniture: honey wood, cream plaster and wool, lavender and dusty-rose paint and upholstery, moss sage, muted brass, fieldstone, iron, glass. Warm daylight; one evening state.",
+  "scale": "Room 7.0 m across inside, deck +2.5, picture rail +2.1. Every piece at its accepted size with 1.7 m dolls and a Bloom-sized companion. Positions measured on plan, provisional until the greybox.",
+  "states": "Starting home on a spring morning; lived-in home with bounded displays filled; evening.",
+  "clearances": "No overlaps; every place reachable from the door by a 0.45 m walker; door swing clears the nest by 0.14 m and the chest by 0.41 m; kitchen working gap 0.45 m (the tight spot); curtail bottom step lets the stair be entered past the nest.",
+  "variation": "Starting and lived-in; evening. Eight bounded picture-rail spots; nothing on the floor beyond the furniture.",
+  "sourceStatus": "Shell and step 4 furniture accepted or plan-approved as listed in §1. Plan approved under D-066 (founder pre-approval). No game change."
+}

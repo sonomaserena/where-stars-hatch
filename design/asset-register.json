@@ -5044,7 +5044,12 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/cottage-spec.md",
-      "note": "Ground and loft, starting and lived-in variants; reference registered furniture."
+      "note": "Ground and loft, starting and lived-in variants; reference registered furniture.",
+      "planPaths": [
+        "concept-art/engine/plans/ARC-001-furnished-r01.md",
+        "concept-art/engine/plans/ARC-001-furnished-r01.json",
+        "concept-art/engine/plans/ARC-001-furnished-r01.guide.json"
+      ]
     },
     {
       "id": "ARC-001-synastry",
