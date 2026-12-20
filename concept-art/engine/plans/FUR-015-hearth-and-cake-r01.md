@@ -1,6 +1,6 @@
 # FUR-015 — Woodstove and hearth, with the Bloom Day cake | Focus sheet r01
 
-- Status: `awaiting-approval`. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the hearth and cake plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
+- Status: `approved` (2026-12-20). Founder approved this exact saved r01 on 2026-12-20 in conversation with Claude Code: “Approved.” Immutable approval target: d68ed0ea76550a2065c054c43a39ecc3280cad36. Momo picks it up from the repository; no crosswalk message sent. Drafted by Claude Code on 2026-12-20 at the founder's request ("start the hearth and cake plan"). Plan approval is not artwork acceptance, fit validation or authorization to generate or spend.
 - Assignment: `FUR-015-hearth-and-cake`, focus sheet, required; category furniture; Studio family `object-turnaround@1`. Primary subject FUR-015 Woodstove and hearth. Context subjects, keeping their own IDs: FUR-009 Counter (designed in [COL-016](COL-016-overview-r01.md)), PRP-006 Cookware, FOD-003 Cake. Step 4 of the [cottage specification §9](../../../design/cottage-spec.md#9-mandatory-concept-production-sequence) sequence, which names the woodstove and cake station as a separate sheet.
 - Intended output: one two-page Studio concept; proposed destination `concept-art/places/FUR-015-hearth-and-cake-r01.png` and `-page-2.png`.
 - Previous revision: none. Same furniture family as the accepted [COL-014](COL-014-overview-r01.md) and [COL-015](COL-015-overview-r01.md) and the approved Kitchen plan.
@@ -106,4 +106,4 @@ A small round-shouldered cast-iron cookstove in a stone inglenook, from the same
 
 ## Handoff
 
-Saved with its brief and guide. Next: the founder approves this plan, and Momo picks it up from the repository. After this: textiles (COL-034). No game change.
+Saved with its brief and guide. Approved 2026-12-20; Momo picks it up from the repository. Next: the founder reviews the pages Momo draws. After this: textiles (COL-034). No game change.

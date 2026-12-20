@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "FUR-015-hearth-and-cake-r01",
-  "planSha256": "7053f334b5928bb524990424af17a2a52c57e904d1da6268b2e3fbfaa53f9352",
+  "planSha256": "5597ce23fb58528167537bed70ef611fe46fd9cc7454c87ffcd6047b42106f7d",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {
@@ -79,7 +79,7 @@
     "object.sidebar.identity-text": "The Mars woodstove in the stone inglenook: warmth every day, and where the Bloom Day cake is baked.",
     "object.sidebar.use-text": "Kettle on the hotplate; oven door swings down. Pour, stir, bake, decorate, candles: each by gesture, tap or assist.",
     "object.sidebar.family-text": "Same hand as the beds, armchairs and table. Counter from COL-016; cookware PRP-006; cake FOD-003.",
-    "object.sidebar.sources-text": "FUR-015 hearth-and-cake r01 · source bafc20f · ARC-001 interior, COL-015, CF-06A, CH-30 inspected · awaiting approval.",
+    "object.sidebar.sources-text": "FUR-015 hearth-and-cake r01 · source bafc20f · ARC-001 interior, COL-015, CF-06A, CH-30 inspected · approved 2026-12-20.",
     "variations.production-notes.text": "Sizes provisional. Flue stays in the masonry. Every gesture has a tap and an assisted path; no failure state. Petal and candle colours come from the two charts and are never baked in."
   },
   "groups": {},
