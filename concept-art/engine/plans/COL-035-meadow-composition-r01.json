@@ -1,0 +1,45 @@
+{
+  "code": "COL-035",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Meadow composition",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "3b878fb8ee42e95ee9161a3b7a3f69bc8edea52ca3e4b7d25b61d3f8355770c8"
+    },
+    {
+      "path": "concept-art/environment/G01-patch-study-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "8b603898c2feb245b37d42fb5af55e3ff046dcfb3ef1232101419632633df43e"
+    },
+    {
+      "path": "concept-art/environment/G02-patch-study-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "dca36c4b7a1881e8434c6a0e8f753aafe905bd51bb466d76ea2bb39e2857a93b"
+    },
+    {
+      "path": "concept-art/environment/G03-patch-study-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "8f6e238acba2803ac121ccd168326c6457eefd7f01b7ef4f0c45c5675649a926"
+    },
+    {
+      "path": "concept-art/environment/G05-patch-study-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "430cb9618e9620f45d3fb5fb5c2d3d4fb4e60a44a8d68e8c2e7a7547e70fc9bc"
+    },
+    {
+      "path": "concept-art/environment/BOT-009-species-study-r01.png",
+      "commit": "4ba04cb0e46660db913350b4495a5a4b500b058d",
+      "sha256": "6ea64d5b8d9d8f4531c1f451ab42fbb363cc6d4e3acaa300ac44c3f8b0e5c43e"
+    }
+  ],
+  "identity": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Keep foreground low: G01 meadow-grass mat, G05 clover islands and scattered low flowers. Midground: broken colonies of BOT-009 dandelion, BOT-010 daisy, BOT-011 buttercup and BOT-017 chamomile. Reserve BOT-018 Cosmos for a sunny outer patch. Far edge: spaced G02 tall wild grass and G03 golden seedgrass. Keep an unplanted buffer on both path edges, no hard ring around the scene and no new species. The full flower catalog is contextual, not a plant-everything brief.",
+  "materials": "Hand-cut layered wool, matte fibers, gently hand-stitched seams, warm parchment, ink-blue labels. Think quiet handmade storybook meadow, not a flower display bed. One broad hero plus a route diagram, a four-panel locked-camera seasonal strip, two small comparisons and a restrained swatch key.",
+  "scale": "Qualitative low-to-tall profile, no measured geometry.",
+  "states": "SPRING: Same camera: damp sage ground, open pale path, low clover, scattered yellow dandelions and white daisies; tall growth is still sparse. SUMMER: Same camera: densest but airy green layers with a few taller chamomile and a small pink Cosmos cluster in the sunny outer field; grassy gaps still visible. AUTUMN: Same camera: subdued russet ground, upright golden seedgrass accents in back and one small cluster of intact dandelion seed clocks near the edge; few flowers, no carpet. WINTER: Same camera: reduced vegetation, flattened straw and low dull sage patches; no open flowers or tall gold seed display; same path remains plainly connected. Optional faint frost does not obscure footing.",
+  "clearances": "Unbroken path with legible margins in all panels; no tall tuft crosses it.",
+  "variation": "Two exact seed-head identities. Five swatches: parchment, sage green, straw gold, earth and muted petal pink.",
+  "sourceStatus": "Approved visual references; proposal awaiting rendering authorization."
+}

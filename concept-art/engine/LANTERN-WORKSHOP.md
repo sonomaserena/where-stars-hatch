@@ -85,3 +85,7 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 [Foxglove](plans/BOT-015-species-study-r01.md), [Snowdrop](plans/BOT-019-species-study-r01.md) and [Moonbell](plans/BOT-020-species-study-r01.md) are the final three focused flower studies. Moonbell compares closed, open and the matched open shape without glow. Plans are proposed; rendering and art acceptance remain pending. No game changes.
 
 **LW-10 closeout · December 20, 2026.** The founder accepted Foxglove, Snowdrop and Moonbell as concept art. The exact PNGs, manifest entries, linked plans and Studio thumbnails are registered. All twelve focused flower studies and both COL-035 comparison plates now have artistic approval. Meadow composition, technical assets and gameplay are separate.
+
+## LW-11 · Meadow composition
+
+[Meadow composition r01](plans/COL-035-meadow-composition-r01.md) reuses accepted flowers and ground cover in one layered scene. It holds the camera and walking route steady across four seasons and contrasts dandelion seed clocks with golden seedgrass. Plan proposed; no rendering, artistic acceptance or game changes.

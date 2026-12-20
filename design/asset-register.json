@@ -6122,7 +6122,10 @@
       "status": "unverified",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-BOT-04",
-      "note": "Layered mixed colonies, seed heads and clear paths; compare meadow seasons without duplicating species art."
+      "note": "LW-11: single meadow composition plan saved for review; approved species studies are reused. Rendering and artwork acceptance remain separate.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-035-meadow-composition-r01.md"
+      ]
     },
     {
       "id": "PRP-023-mailbox-function",

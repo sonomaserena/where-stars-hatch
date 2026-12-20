@@ -1,0 +1,175 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-035-meadow-composition-r01",
+  "family": "system-study@1",
+  "author": "The Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "cases": 4,
+      "comparison": 2,
+      "materials": 5
+    },
+    "hiddenPages": [
+      "conditions"
+    ]
+  },
+  "notes": "One readable landscape plate. Overview and route map above a locked-camera four-season strip and two compact height/seed details. No extra variants or new assets.",
+  "consistency": "Hand-cut layered wool, matte fibers, gently hand-stitched seams, warm parchment, ink-blue labels. Think quiet handmade storybook meadow, not a flower display bed. One broad hero plus a route diagram, a four-panel locked-camera seasonal strip, two small comparisons and a restrained swatch key.",
+  "references": [
+    {
+      "id": "flowers",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Meadow & Cottage identities; use only the selected species, not the lineup's layout.",
+      "required": true
+    },
+    {
+      "id": "meadow-grass",
+      "path": "concept-art/environment/G01-patch-study-r01.png",
+      "role": "Low curved meadow mat, visible roots and felt texture.",
+      "required": true
+    },
+    {
+      "id": "wild-grass",
+      "path": "concept-art/environment/G02-patch-study-r01.png",
+      "role": "Separated taller framing tufts; keep them back from the path.",
+      "required": true
+    },
+    {
+      "id": "seedgrass",
+      "path": "concept-art/environment/G03-patch-study-r01.png",
+      "role": "Upright gold seed heads; distinct from white dandelion seed clocks.",
+      "required": true
+    },
+    {
+      "id": "clover",
+      "path": "concept-art/environment/G05-patch-study-r01.png",
+      "role": "Low rounded three-leaf islands beside, not on, the dry path.",
+      "required": true
+    },
+    {
+      "id": "dandelion",
+      "path": "concept-art/environment/BOT-009-species-study-r01.png",
+      "role": "Exact yellow fringe bloom and spherical white seed-head identity.",
+      "required": true
+    }
+  ],
+  "panels": {
+    "system.overview.overview": {
+      "label": "MEADOW COMPOSITION",
+      "subject": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Keep foreground low: G01 meadow-grass mat, G05 clover islands and scattered low flowers. Midground: broken colonies of BOT-009 dandelion, BOT-010 daisy, BOT-011 buttercup and BOT-017 chamomile. Reserve BOT-018 Cosmos for a sunny outer patch. Far edge: spaced G02 tall wild grass and G03 golden seedgrass. Keep an unplanted buffer on both path edges, no hard ring around the scene and no new species. The full flower catalog is contextual, not a plant-everything brief.",
+      "purpose": "Show one path from the foreground past a three-stone cluster into an open field. Low meadow grass, clover and flowers near the path, loose mid-height colonies beyond, and tall grass and gold seed heads back from the route. Keep open margins and never cram the whole flower catalog into the scene.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "flowers",
+        "meadow-grass",
+        "wild-grass",
+        "seedgrass",
+        "clover"
+      ],
+      "required": true
+    },
+    "system.diagram.diagram": {
+      "label": "OPEN ROUTE",
+      "subject": "Simplified overhead wool-paper diagram of the same S-path, stone cluster and planting masses. Clear empty lane between low, mid and tall islands. No game grid, measurements, movement arrow or signpost.",
+      "purpose": "Simplified overhead wool-paper diagram of the same S-path, stone cluster and planting masses. Clear empty lane between low, mid and tall islands. No game grid, measurements, movement arrow or signpost.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "meadow-grass",
+        "clover",
+        "wild-grass"
+      ],
+      "required": true
+    },
+    "system.cases.case-1": {
+      "label": "SPRING",
+      "subject": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: damp sage ground, open pale path, low clover, scattered yellow dandelions and white daisies; tall growth is still sparse.",
+      "purpose": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: damp sage ground, open pale path, low clover, scattered yellow dandelions and white daisies; tall growth is still sparse.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "flowers",
+        "meadow-grass",
+        "seedgrass",
+        "dandelion"
+      ],
+      "required": true
+    },
+    "system.cases.case-2": {
+      "label": "SUMMER",
+      "subject": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: densest but airy green layers with a few taller chamomile and a small pink Cosmos cluster in the sunny outer field; grassy gaps still visible.",
+      "purpose": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: densest but airy green layers with a few taller chamomile and a small pink Cosmos cluster in the sunny outer field; grassy gaps still visible.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "flowers",
+        "meadow-grass",
+        "seedgrass",
+        "dandelion"
+      ],
+      "required": true
+    },
+    "system.cases.case-3": {
+      "label": "AUTUMN",
+      "subject": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: subdued russet ground, upright golden seedgrass accents in back and one small cluster of intact dandelion seed clocks near the edge; few flowers, no carpet.",
+      "purpose": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: subdued russet ground, upright golden seedgrass accents in back and one small cluster of intact dandelion seed clocks near the edge; few flowers, no carpet.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "flowers",
+        "meadow-grass",
+        "seedgrass",
+        "dandelion"
+      ],
+      "required": true
+    },
+    "system.cases.case-4": {
+      "label": "WINTER",
+      "subject": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: reduced vegetation, flattened straw and low dull sage patches; no open flowers or tall gold seed display; same path remains plainly connected. Optional faint frost does not obscure footing.",
+      "purpose": "One pale earthen S-path enters bottom center, bends left at a low three-stone cluster, and leaves upper right toward an open field. A quiet rise behind the route and the same stone cluster ground every panel. Same camera: reduced vegetation, flattened straw and low dull sage patches; no open flowers or tall gold seed display; same path remains plainly connected. Optional faint frost does not obscure footing.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "flowers",
+        "meadow-grass",
+        "seedgrass",
+        "dandelion"
+      ],
+      "required": true
+    },
+    "system.comparison.compare-1": {
+      "label": "LOW TO TALL",
+      "subject": "Path-edge profile: unobstructed empty lane, low clover and meadow-grass foreground, flowers in separated medium pockets, taller grass at the far edge. No numeric scale.",
+      "purpose": "Path-edge profile: unobstructed empty lane, low clover and meadow-grass foreground, flowers in separated medium pockets, taller grass at the far edge. No numeric scale.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "meadow-grass",
+        "clover",
+        "flowers",
+        "wild-grass"
+      ],
+      "required": true
+    },
+    "system.comparison.compare-2": {
+      "label": "TWO SEED HEADS",
+      "subject": "Two contrasting small details from the same meadow: dandelion's white spherical seed clock on a low rosette stalk versus upright golden seedgrass's clustered straw head. No new species sheet, forage prompt or harvesting mechanic.",
+      "purpose": "Two contrasting small details from the same meadow: dandelion's white spherical seed clock on a low rosette stalk versus upright golden seedgrass's clustered straw head. No new species sheet, forage prompt or harvesting mechanic.",
+      "mode": "generate",
+      "from": "§1 Composition and seasonal comparison",
+      "references": [
+        "dandelion",
+        "seedgrass"
+      ],
+      "required": true
+    }
+  },
+  "text": {
+    "system.sidebar.system-text": "One planted meadow, one clear walking path, four seasons.",
+    "system.sidebar.rules-text": "Keep the same route and stone cluster. No new art identities or gameplay rules.",
+    "system.sidebar.read-text": "Low at the path edge, taller toward the back. Leave room to breathe.",
+    "system.sidebar.sources-text": "Approved flower and grass references. Concept plan only."
+  }
+}
