@@ -91,3 +91,7 @@ The first focused flower batch follows the accepted Meadow & Cottage plate: [Dan
 [Meadow composition r01](plans/COL-035-meadow-composition-r01.md) reuses accepted flowers and ground cover in one layered scene. It holds the camera and walking route steady across four seasons and contrasts dandelion seed clocks with golden seedgrass. Plan proposed; no rendering, artistic acceptance or game changes.
 
 **LW-11 closeout · December 20, 2026.** The founder accepted the exact corrected meadow composition as concept art. The register, plan, checksum and Studio thumbnail connect to the approved PNG. The existing flower and grass approvals are unchanged. No technical layout, models or game behavior were approved.
+
+## LW-12 · Mushroom & fungi lineup
+
+[COL-036 r01](plans/COL-036-overview-r01.md) compares all six required forms on one sheet. Reuses accepted woodland craft references and the existing written Cream Button design. Does not replace the Cream Button pilot, close individual studies, or start the fairy ring. Plan proposed; no artwork or game changes.

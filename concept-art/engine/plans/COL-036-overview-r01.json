@@ -1,0 +1,25 @@
+{
+  "code": "COL-036",
+  "revision": 1,
+  "category": "botanical",
+  "title": "Mushroom & fungi lineup",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-003-overview-r01.png",
+      "commit": "406f6f63421df24aba194441d71bd1463bf1a024",
+      "sha256": "23c7cf6b40949b8c08baa8a17d50cdc5c4f27bd585ac7df03ebaeb7aa1d16427"
+    },
+    {
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "commit": "406f6f63421df24aba194441d71bd1463bf1a024",
+      "sha256": "3b878fb8ee42e95ee9161a3b7a3f69bc8edea52ca3e4b7d25b61d3f8355770c8"
+    }
+  ],
+  "identity": "BOT-021 Red-capped toadstool: Broad brick-red round cap, a few big pale felt stitches or raised flecks, ivory stem and a skirtlike edge. One dominant tall grounded specimen; no face or icon. BOT-022 Chanterelle-inspired mushroom: Honey-ochre fluted funnel with irregular wavy rim and rounded raised folds running down the stem, not a domed cap or fine blade gills. Two uneven stems in dark leaf litter. BOT-023 Cream button mushroom: Follow the existing approved written r01: squat unspotted cream dome, rolled rim, short stout ivory stem and recessed warm taupe radial gills. Show one closed button and one larger mushroom on mossy soil. No glow. BOT-024 Shelf fungus: Two or three ochre-and-cream half shelves hugging a visible vertical bark fragment, fine dull pore texture underneath, no central stalk and no roots emerging from soil. BOT-025 Tiny clustered mushroom: Several small tawny caps on thin spaced stems in a very low grouping on damp leaf litter; keep separate stems and several cap heights, not one fused moss blob. BOT-026 Mooncap: Fictional blue-lavender cap with a thin stitched crescent hem over shallow radial fabric pleats and a narrow stem anchored in moss. Make the cap readable without light. Only this species may show faint cap-edge glow in the comparison; no hovering particles.",
+  "materials": "Make one warm parchment Celestial Folkcraft sheet, large 3×2 member grid at common apparent scale, ink-blue or muted plum lettering, matte needle-felt caps, tactile bark and leaf litter, knit or embroidered ridges, simple dark value shapes. Keep substrates small and contact visible. No gloss or photorealism.",
+  "scale": "Compare all six silhouettes at consistent relative scale, with simple resident cue; no measurements.",
+  "states": "Matched Mooncap low glow and matte no-glow; other fungi stay non-emissive.",
+  "clearances": "Path remains clear and stem/base or shelf-to-bark contact is visible; no ring or encounter design.",
+  "variation": "Use the existing Cream Button written concept direction unchanged. Group sheet does not close the individual studies.",
+  "sourceStatus": "Current accepted woodland and lineup supply material/format only. Individual decisions and artwork remain separate. No pilot footage or draft asset promoted."
+}

@@ -5326,7 +5326,11 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-BOT-05"
+      "collectionId": "COL-BOT-05",
+      "note": "LW-12: six-member mushroom and fungi overview plan ready for review. The Cream Button plan and Studio pilot are unchanged. Rendering and acceptance are separate.",
+      "planPaths": [
+        "concept-art/engine/plans/COL-036-overview-r01.md"
+      ]
     },
     {
       "id": "COL-037-overview",

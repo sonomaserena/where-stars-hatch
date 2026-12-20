@@ -1,0 +1,168 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-036-overview-r01",
+  "family": "collection-lineup@1",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "details": 2,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "author": "The Lantern Workshop / Momo",
+  "notes": "One 3×2 comparison plate. Do not duplicate focused studies. BOT-023 has its own approved plan and existing pilot; neither is replaced or approved as art here.",
+  "consistency": "Make one warm parchment Celestial Folkcraft sheet, large 3×2 member grid at common apparent scale, ink-blue or muted plum lettering, matte needle-felt caps, tactile bark and leaf litter, knit or embroidered ridges, simple dark value shapes. Keep substrates small and contact visible. No gloss or photorealism.",
+  "references": [
+    {
+      "id": "woodland",
+      "path": "concept-art/environment/COL-003-overview-r01.png",
+      "role": "Accepted moss, bark, soil and woodland felt treatment only; it does not canonize individual fungi.",
+      "required": true
+    },
+    {
+      "id": "lineup",
+      "path": "concept-art/environment/COL-035-overview-r01.png",
+      "role": "Accepted six-across-two-rows visual hierarchy, same-scale comparison and quiet type; no flower anatomy.",
+      "required": true
+    }
+  ],
+  "panels": {
+    "lineup.lineup.member-1": {
+      "label": "Red-capped toadstool",
+      "subject": "BOT-021. Broad brick-red round cap, a few big pale felt stitches or raised flecks, ivory stem and a skirtlike edge. One dominant tall grounded specimen; no face or icon.",
+      "purpose": "BOT-021. Broad brick-red round cap, a few big pale felt stitches or raised flecks, ivory stem and a skirtlike edge. One dominant tall grounded specimen; no face or icon.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-2": {
+      "label": "Chanterelle-inspired mushroom",
+      "subject": "BOT-022. Honey-ochre fluted funnel with irregular wavy rim and rounded raised folds running down the stem, not a domed cap or fine blade gills. Two uneven stems in dark leaf litter.",
+      "purpose": "BOT-022. Honey-ochre fluted funnel with irregular wavy rim and rounded raised folds running down the stem, not a domed cap or fine blade gills. Two uneven stems in dark leaf litter.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-3": {
+      "label": "Cream button mushroom",
+      "subject": "BOT-023. Follow the existing approved written r01: squat unspotted cream dome, rolled rim, short stout ivory stem and recessed warm taupe radial gills. Show one closed button and one larger mushroom on mossy soil. No glow.",
+      "purpose": "BOT-023. Follow the existing approved written r01: squat unspotted cream dome, rolled rim, short stout ivory stem and recessed warm taupe radial gills. Show one closed button and one larger mushroom on mossy soil. No glow.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-4": {
+      "label": "Shelf fungus",
+      "subject": "BOT-024. Two or three ochre-and-cream half shelves hugging a visible vertical bark fragment, fine dull pore texture underneath, no central stalk and no roots emerging from soil.",
+      "purpose": "BOT-024. Two or three ochre-and-cream half shelves hugging a visible vertical bark fragment, fine dull pore texture underneath, no central stalk and no roots emerging from soil.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-5": {
+      "label": "Tiny clustered mushroom",
+      "subject": "BOT-025. Several small tawny caps on thin spaced stems in a very low grouping on damp leaf litter; keep separate stems and several cap heights, not one fused moss blob.",
+      "purpose": "BOT-025. Several small tawny caps on thin spaced stems in a very low grouping on damp leaf litter; keep separate stems and several cap heights, not one fused moss blob.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.lineup.member-6": {
+      "label": "Mooncap",
+      "subject": "BOT-026. Fictional blue-lavender cap with a thin stitched crescent hem over shallow radial fabric pleats and a narrow stem anchored in moss. Make the cap readable without light. Only this species may show faint cap-edge glow in the comparison; no hovering particles.",
+      "purpose": "BOT-026. Fictional blue-lavender cap with a thin stitched crescent hem over shallow radial fabric pleats and a narrow stem anchored in moss. Make the cap readable without light. Only this species may show faint cap-edge glow in the comparison; no hovering particles.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.silhouettes.silhouettes": {
+      "label": "Silhouette comparison",
+      "subject": "Six dark one-color silhouettes in the same order at common relative scale. Preserve dome, funnel rim, squat cream button, horizontal wood shelf, tiny many-stem cluster and crescent cap shapes; Mooncap must read without light.",
+      "purpose": "Six dark one-color silhouettes in the same order at common relative scale. Preserve dome, funnel rim, squat cream button, horizontal wood shelf, tiny many-stem cluster and crescent cap shapes; Mooncap must read without light.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.distance.distance": {
+      "label": "Phone read",
+      "subject": "One miniature path-edge woodland vignette based on the same material language, giving the frog-scale ground fungi small air gaps and the shelf visible bark contact. Keep a clear walking strip and limit the vignette to two or three representative forms rather than a fairy ring.",
+      "purpose": "One miniature path-edge woodland vignette based on the same material language, giving the frog-scale ground fungi small air gaps and the shelf visible bark contact. Keep a clear walking strip and limit the vignette to two or three representative forms rather than a fairy ring.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.scale.with-resident": {
+      "label": "With a resident",
+      "subject": "Reference-size neutral fabric resident silhouette beside a sample of the fungi at common apparent scale. Keep tiny cluster notably lower than the toadstool. Wood shelf is attached to a bark sample. No measurements.",
+      "purpose": "Reference-size neutral fabric resident silhouette beside a sample of the fungi at common apparent scale. Keep tiny cluster notably lower than the toadstool. Wood shelf is attached to a bark sample. No measurements.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-1": {
+      "label": "Undersides & attachment",
+      "subject": "Three small contrasting close-ups: Cream Button's recessed radial gills and short stem at soil; chanterelle-inspired raised folds down the side of the stalk; Shelf Fungus's porous lower face visibly joined to bark. These are concept details, not complete anatomy plates.",
+      "purpose": "Three small contrasting close-ups: Cream Button's recessed radial gills and short stem at soil; chanterelle-inspired raised folds down the side of the stalk; Shelf Fungus's porous lower face visibly joined to bark. These are concept details, not complete anatomy plates.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    },
+    "lineup.details.detail-2": {
+      "label": "Mooncap: glow / no glow",
+      "subject": "Two close views with exactly the same moss-grounded form, size, pose and dim lavender background. Left has faint local cap-edge light; right retains the same material but matte and unlit. No illumination on other fungi, and no particle effects.",
+      "purpose": "Two close views with exactly the same moss-grounded form, size, pose and dim lavender background. Left has faint local cap-edge light; right retains the same material but matte and unlit. No illumination on other fungi, and no particle effects.",
+      "mode": "generate",
+      "from": "§1 Mushroom lineup and comparisons",
+      "references": [
+        "woodland",
+        "lineup"
+      ],
+      "required": true
+    }
+  },
+  "swatches": "plan"
+}
