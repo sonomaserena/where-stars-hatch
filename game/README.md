@@ -654,6 +654,16 @@ Checks:
 
 - `npm test`: 136 pass, including the six voice checks. No browser pass, since only text changed.
 
+## Published, December 21, 2026: the axolotl's frills trail its turns
+
+- When the axolotl hatchling turns, its frills swing back against the turn and their tips lean further. When it stops, they spring back, overshoot a little and settle, roots first and tips last. It works both in the evening and in Look Closer (drag it round, or tap Back and Full). Reduced motion keeps the frills still. The motion comes from the Muse paddle study and Muse's rig sheet ([design/animation-references](../design/animation-references/README.md)). The settings are in `TRAIL` in `src/core/creatures.js`.
+- The lowest frill on each side trails as one piece, because its end bone carries no felt.
+
+Checks:
+
+- `test/creatures.test.js`: 13 pass, including three new tests: the frill chains in the rig, the spring (it trails, settles roots first, ignores jumps, stays still under reduced motion), and the pose. GitHub's deploy run: 144 pass, build `game-b040dfaf91`, and the address answers 404 without the key.
+- Browser: the axolotl turned to its back and front again, filmed through the game's own renderer and creature code (a test page, not a full evening). The frills trail and settle, and none clip into the face. The built page loads to the title with no errors. No phone test yet.
+
 ## Published, December 20, 2026: the hatching and the Bond Book (D-065)
 
 - The hatching now speaks in the Storyteller's lyrical voice: two stars let go of the sky, braiding their light, and come down as one egg, warm as a held hand. The meeting card shows the name, then “In the middle of the flower, someone new.”
