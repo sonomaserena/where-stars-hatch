@@ -4148,10 +4148,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-21-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/characters/CH-21-expressions-r01.png"
+      ],
+      "note": "2026-12-21: r01 governs expressions and supersedes incidental legacy mood studies only in that scope. The accepted turnaround and original standalone tool references are unchanged."
     },
     {
       "id": "CH-22-identity-turnaround",

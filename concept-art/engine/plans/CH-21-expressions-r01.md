@@ -55,3 +55,7 @@ Celestial Folkcraft wool and felt, warm parchment, ink-blue captions, even light
 ## Handoff
 
 After acceptance update the expression assignment only; preserve approved turnaround and legacy standalone tools. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted the exact r01 PNG as concept art. Independent review confirmed seven portraits, four poses and 3+2 miniatures, matching the accepted character and retaining plausible wood, mug and stool contact. Quiet pride is close to neutral, and the missing-chisel hand rests on the empty bench rather than hovering. The new sheet governs expressions only. Turnaround and original standalone tool references remain unchanged. No game, animation or device validation.
