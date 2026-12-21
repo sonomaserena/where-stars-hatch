@@ -55,3 +55,7 @@ Handmade Celestial Folkcraft expression sheet matching approved Cartographer. Se
 ## Handoff
 
 The accepted CH-18 turnaround stays active for turnaround. On acceptance this sheet alone is active for the separate expression assignment; historic mood sketches remain in the original plate with its tool studies.
+
+## Review record
+
+- 2026-12-21: Serena accepted this sheet as concept art. Momo and Selvedge opened the same PNG and verified seven busts, four body studies and both still-read groups. This is the sole active expression sheet; it replaces the original identity plate's incidental mood sketches for expression work only. The approved turnaround remains active for its separate assignment, and the legacy plate remains authoritative for its original tool studies. The folding and lunch poses imply rather than literally perform those actions. No fit, timing, phone readability, animation or game behavior was validated.
