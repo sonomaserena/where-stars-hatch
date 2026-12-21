@@ -1,0 +1,119 @@
+{
+  "plan": "CH-19-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-19 turnaround supplement §4",
+  "consistency": "Same approved Mothkeeper: deep warm-brown matte felt, sleepy dark stitched ovals and quiet tiny smile, center-part dark-brown yarn twists and several long beaded strands tied low with a wide plum velvet bow. Indigo wing-sleeved cloak with muted lilac floral/moth lining and restrained gold stitches, dusty plum ribbed knit, broad gray wool trousers and small plum shoes. True rear shows the low bow with two tails and split cloak hem. No literal wings, redesign, or props held in the top four views.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-19-the-mothkeeper.png",
+      "role": "Governing CH-19 character art and established lantern reference.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Indigo felt",
+      "hex": "#414665",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Lilac lining",
+      "hex": "#91809B",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Dusty plum knit",
+      "hex": "#805E6B",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Velvet bow",
+      "hex": "#56313F",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Deep warm felt",
+      "hex": "#644130",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Gray wool",
+      "hex": "#746B64",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Amber embroidery",
+      "hex": "#BC9859",
+      "valueSource": "Illustrative approximation, not material calibration."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Pewter trim",
+      "hex": "#79736D",
+      "valueSource": "Illustrative approximation, not material calibration."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-19 — The Mothkeeper",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-19",
+    "revision": 1,
+    "category": "people",
+    "title": "The Mothkeeper — Turnaround Supplement",
+    "sourceCommit": "ebf45efd9f21b193fa9770de142beb45871b8e7c",
+    "references": [
+      "concept-art/characters/CH-19-the-mothkeeper.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Fine rich matte felt, dark yarn, embroidered indigo cloak, plum wool, velvet ribbon and muted beads.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four matching views, three tailor views and three gestures.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No new outfit, moth species or tool design.",
+    "sourceStatus": "Established CH-19 and Resident Bible II govern. Concept only."
+  }
+}

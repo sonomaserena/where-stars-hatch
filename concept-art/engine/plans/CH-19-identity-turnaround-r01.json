@@ -1,0 +1,35 @@
+{
+  "code": "CH-19",
+  "revision": 1,
+  "category": "people",
+  "title": "The Mothkeeper — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-19-the-mothkeeper.png",
+      "commit": "ebf45efd9f21b193fa9770de142beb45871b8e7c"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "ebf45efd9f21b193fa9770de142beb45871b8e7c"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "ebf45efd9f21b193fa9770de142beb45871b8e7c"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "ebf45efd9f21b193fa9770de142beb45871b8e7c"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "ebf45efd9f21b193fa9770de142beb45871b8e7c"
+    }
+  ],
+  "identity": "Same approved Mothkeeper: deep warm-brown matte felt, sleepy dark stitched ovals and quiet tiny smile, center-part dark-brown yarn twists and several long beaded strands tied low with a wide plum velvet bow. Indigo wing-sleeved cloak with muted lilac floral/moth lining and restrained gold stitches, dusty plum ribbed knit, broad gray wool trousers and small plum shoes. True rear shows the low bow with two tails and split cloak hem. No literal wings, redesign, or props held in the top four views.",
+  "materials": "Fine rich matte felt, dark yarn, embroidered indigo cloak, plum wool, velvet ribbon and muted beads.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four matching views, three tailor views and three gestures.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No new outfit, moth species or tool design.",
+  "sourceStatus": "Established CH-19 and Resident Bible II govern. Concept only."
+}

@@ -4052,6 +4052,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-19-the-mothkeeper.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-19-identity-turnaround-r01.md"
       ]
     },
     {
