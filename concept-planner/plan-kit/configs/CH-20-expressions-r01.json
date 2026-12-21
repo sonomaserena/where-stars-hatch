@@ -1,0 +1,72 @@
+{
+  "plan": "CH-20-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-20 expression plan §4",
+  "consistency": "Match the adult Juniper felt doll: warm freckles, copper yarn curls gathered high, yellow pencil on their right and sage leaf opposite, honey-cream striped knit and russet two-button bib with apple pockets. Anatomical right olive boot with sage cuff and patch; left ochre boot with russet cuff and ochre patch.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "role": "Approved identity and outfit sides.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "role": "Original props and mood notes only.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-20 — Juniper expressions",
+    "expressions.sidebar.character-text": "Approved Juniper; no redesign.",
+    "expressions.sidebar.reading-text": "Quick warmth and quiet orchard expertise.",
+    "expressions.sidebar.controls-text": "Same face and framing.",
+    "expressions.sidebar.sources-text": "Concept only; no animation or game validation."
+  },
+  "brief": {
+    "code": "CH-20",
+    "revision": 1,
+    "category": "expression",
+    "title": "Juniper — expressions",
+    "sourceCommit": "ec6a1dc3acd715541e3b599e89aeced8da1006fd",
+    "references": [
+      "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "concept-art/characters/CH-20-juniper.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Matte freckled felt, copper yarn, striped knit, russet felt, muted brass.",
+    "scale": "Matched head framing with four full-body moments and two still-read examples.",
+    "states": "Orchard Neutral; Whole-Hearted Hello; Twenty-Four; Where Was I?; Was It Button?; The Pencil!; You Remembered?",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or costume variation, no seasonal recolor.",
+    "sourceStatus": "Next concept art requested; accepted turnaround remains separate."
+  },
+  "panels": {}
+}

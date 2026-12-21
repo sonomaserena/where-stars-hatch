@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-20-expressions-r01",
+  "planSha256": "eeca9776d5e40877a9f538415e7f8de849a554937371f84b6e21d86022338f08",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Match the adult Juniper felt doll: warm freckles, copper yarn curls gathered high, yellow pencil on their right and sage leaf opposite, honey-cream striped knit and russet two-button bib with apple pockets. Anatomical right olive boot with sage cuff and patch; left ochre boot with russet cuff and ochre patch.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "role": "Approved identity and outfit sides.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "role": "Original props and mood notes only.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-20 — Juniper expressions",
+    "expressions.sidebar.character-text": "Approved Juniper; no redesign.",
+    "expressions.sidebar.reading-text": "Quick warmth and quiet orchard expertise.",
+    "expressions.sidebar.controls-text": "Same face and framing.",
+    "expressions.sidebar.sources-text": "Concept only; no animation or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Orchard Neutral",
+      "required": true,
+      "subject": "Relaxed eyes and even stitched smile.",
+      "purpose": "Orchard Neutral",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Whole-Hearted Hello",
+      "required": true,
+      "subject": "Eyebrows up, eyes open, bright open smile.",
+      "purpose": "Whole-Hearted Hello",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Twenty-Four",
+      "required": true,
+      "subject": "Gaze down, brows draw together, pursed lips.",
+      "purpose": "Twenty-Four",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Where Was I?",
+      "required": true,
+      "subject": "Gaze to one side, single raised brow and little O mouth.",
+      "purpose": "Where Was I?",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Was It Button?",
+      "required": true,
+      "subject": "Side glance and sly one-sided smile, never mean.",
+      "purpose": "Was It Button?",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "The Pencil!",
+      "required": true,
+      "subject": "Sheepish smile and raised inner brows; leave pencil in hair.",
+      "purpose": "The Pencil!",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "You Remembered?",
+      "required": true,
+      "subject": "Softly lifted brows and touched parted smile, distinct from hello.",
+      "purpose": "You Remembered?",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Whole-Arm Wave",
+      "required": true,
+      "subject": "One great whole-arm wave, feet grounded.",
+      "purpose": "Whole-Arm Wave",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Interrupted Count",
+      "required": true,
+      "subject": "Crouch by woven basket, glance up mid-count while holding their place with a finger.",
+      "purpose": "Interrupted Count",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Pocket Check",
+      "required": true,
+      "subject": "Both hands pat bib pockets; pencil visible in curls.",
+      "purpose": "Pocket Check",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Reading the Branches",
+      "required": true,
+      "subject": "Look up the length of a small bare twig, quietly absorbed.",
+      "purpose": "Reading the Branches",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small and Silent",
+      "required": true,
+      "subject": "Three minis: neutral, mock suspicion and touched delight.",
+      "purpose": "Small and Silent",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: absorbed counting and delighted recognition.",
+      "purpose": "Still Reads",
+      "from": "CH-20 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No recolor, change of face or outfit, realistic teeth, new wearable or changed anatomical sides.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "animation and mobile readability await technical validation."
+  ]
+}

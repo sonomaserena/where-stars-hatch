@@ -1,0 +1,31 @@
+{
+  "code": "CH-20",
+  "revision": 1,
+  "category": "expression",
+  "title": "Juniper — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-20-identity-turnaround-r01.png",
+      "commit": "ec6a1dc3acd715541e3b599e89aeced8da1006fd"
+    },
+    {
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "commit": "ec6a1dc3acd715541e3b599e89aeced8da1006fd"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "ec6a1dc3acd715541e3b599e89aeced8da1006fd"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "ec6a1dc3acd715541e3b599e89aeced8da1006fd"
+    }
+  ],
+  "identity": "Match the adult Juniper felt doll: warm freckles, copper yarn curls gathered high, yellow pencil on their right and sage leaf opposite, honey-cream striped knit and russet two-button bib with apple pockets. Anatomical right olive boot with sage cuff and patch; left ochre boot with russet cuff and ochre patch.",
+  "materials": "Matte freckled felt, copper yarn, striped knit, russet felt, muted brass.",
+  "scale": "Matched head framing with four full-body moments and two still-read examples.",
+  "states": "Orchard Neutral; Whole-Hearted Hello; Twenty-Four; Where Was I?; Was It Button?; The Pencil!; You Remembered?",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or costume variation, no seasonal recolor.",
+  "sourceStatus": "Next concept art requested; accepted turnaround remains separate."
+}
