@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-20-identity-turnaround-r01",
+  "planSha256": "5b98833b8f3dd5557ac6813132df2cddb7576897d4c273b6c9af4e32c4476502",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Preserve the existing Juniper felt doll: light warm freckled face, clustered copper yarn high curls, single tucked yellow pencil at their right and leaf opposite, honey-and-cream striped knit, two brass buttons and two apple pockets on russet red overalls, one olive and one ochre patch, mismatched boots. The original front governs asymmetry: Juniper’s RIGHT leg has the olive boot and sage rolled cuff; LEFT leg has ochre boot and russet cuff. Their right is viewer-left at front and viewer-right at back. This clarifies the legacy rear view’s contradictory screen positions. No hand props in neutral renders.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Copper yarn",
+      "hex": "#B96339",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm felt",
+      "hex": "#E5AE7D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Mustard knit",
+      "hex": "#C88F39",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream knit",
+      "hex": "#E4CA9D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Russet felt",
+      "hex": "#A8574D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Sage repair",
+      "hex": "#7F8257",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Ochre boot",
+      "hex": "#B37836",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted brass",
+      "hex": "#B8894F",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "role": "Governing Juniper identity and front-view handedness.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-20 — Juniper",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Exact front, olive boot and sage cuff at viewer-left.",
+      "purpose": "Front",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same figure turned right; near leg is olive boot.",
+      "purpose": "Three-quarter",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Nose-right profile, their right olive boot and sage roll in clear view.",
+      "purpose": "Side",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back, physically consistent opposite screen positions: viewer-right olive boot with sage cuff; viewer-left ochre boot and russet cuff; single pencil viewer-right.",
+      "purpose": "Back",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Standing next to accepted player with one illustrative baseline and no dimensions.",
+      "purpose": "Relative scale",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Open-arm line art showing sleeve-to-bib relationship.",
+      "purpose": "Open front",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Bent side",
+      "required": true,
+      "subject": "Crouched line-art clothing silhouette with visible cuff and knee shapes; not a fit claim.",
+      "purpose": "Bent side",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing joins",
+      "required": true,
+      "subject": "Separate back straps, two button joins, stitch patch and rolled cuff silhouettes.",
+      "purpose": "Clothing joins",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Curls and pencil",
+      "required": true,
+      "subject": "One tucked yellow pencil and loose copper coils, opposite leaf.",
+      "purpose": "Curls and pencil",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Apple pocket",
+      "required": true,
+      "subject": "An original apple pocket edge and brass bib button with stitches.",
+      "purpose": "Apple pocket",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Knee repairs",
+      "required": true,
+      "subject": "Olive and ochre repair patches; no new pattern.",
+      "purpose": "Knee repairs",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Mismatched boots",
+      "required": true,
+      "subject": "Two mismatched felt boots olive and ochre, displayed separately.",
+      "purpose": "Mismatched boots",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Whole-arm hello",
+      "required": true,
+      "subject": "A large friendly whole-arm wave.",
+      "purpose": "Whole-arm hello",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Checking pockets",
+      "required": true,
+      "subject": "Patting both apron pockets; pencil still in hair.",
+      "purpose": "Checking pockets",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Rolling apple",
+      "required": true,
+      "subject": "Moving after one rolling apple, no extra props.",
+      "purpose": "Rolling apple",
+      "from": "CH-20 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "real fit, calibration and pose validation would require an actual asset."
+  ]
+}

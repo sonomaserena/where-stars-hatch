@@ -4091,6 +4091,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-20-juniper.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-20-identity-turnaround-r01.md"
       ]
     },
     {

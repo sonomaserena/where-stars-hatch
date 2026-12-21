@@ -1,0 +1,119 @@
+{
+  "plan": "CH-20-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-20 turnaround supplement §4",
+  "consistency": "Preserve the existing Juniper felt doll: light warm freckled face, clustered copper yarn high curls, single tucked yellow pencil at their right and leaf opposite, honey-and-cream striped knit, two brass buttons and two apple pockets on russet red overalls, one olive and one ochre patch, mismatched boots. The original front governs asymmetry: Juniper’s RIGHT leg has the olive boot and sage rolled cuff; LEFT leg has ochre boot and russet cuff. Their right is viewer-left at front and viewer-right at back. This clarifies the legacy rear view’s contradictory screen positions. No hand props in neutral renders.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "role": "Governing Juniper identity and front-view handedness.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Copper yarn",
+      "hex": "#B96339",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm felt",
+      "hex": "#E5AE7D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Mustard knit",
+      "hex": "#C88F39",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream knit",
+      "hex": "#E4CA9D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Russet felt",
+      "hex": "#A8574D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Sage repair",
+      "hex": "#7F8257",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Ochre boot",
+      "hex": "#B37836",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted brass",
+      "hex": "#B8894F",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-20 — Juniper",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-20",
+    "revision": 1,
+    "category": "people",
+    "title": "Juniper — Turnaround Supplement",
+    "sourceCommit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1",
+    "references": [
+      "concept-art/characters/CH-20-juniper.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Fine felt, copper yarn, striped knit, patched felt overalls and mismatched boots.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views and three gestures.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "Do not change the original front appearance; preserve physical boot sides through the rear.",
+    "sourceStatus": "Established CH-19 and Resident Bible II govern. Concept only."
+  }
+}

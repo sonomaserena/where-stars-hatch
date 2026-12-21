@@ -1,0 +1,35 @@
+{
+  "code": "CH-20",
+  "revision": 1,
+  "category": "people",
+  "title": "Juniper — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-20-juniper.png",
+      "commit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "0b43b39c4d44e7f61c3ead85f4dfd0d114c314f1"
+    }
+  ],
+  "identity": "Preserve the existing Juniper felt doll: light warm freckled face, clustered copper yarn high curls, single tucked yellow pencil at their right and leaf opposite, honey-and-cream striped knit, two brass buttons and two apple pockets on russet red overalls, one olive and one ochre patch, mismatched boots. The original front governs asymmetry: Juniper’s RIGHT leg has the olive boot and sage rolled cuff; LEFT leg has ochre boot and russet cuff. Their right is viewer-left at front and viewer-right at back. This clarifies the legacy rear view’s contradictory screen positions. No hand props in neutral renders.",
+  "materials": "Fine felt, copper yarn, striped knit, patched felt overalls and mismatched boots.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four neutral views and three gestures.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "Do not change the original front appearance; preserve physical boot sides through the rear.",
+  "sourceStatus": "Established CH-19 and Resident Bible II govern. Concept only."
+}
