@@ -97,3 +97,7 @@ A warm storybook character turnaround of a tiny sitting plush axolotl of soft ro
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The family sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted the reviewed Axolotl Hatchling turnaround r01 as concept art. Momo and Selvedge checked the exact final PNG: six gill frills, sided wave and scallop embroidery, lavender cheek freckles, wingless silhouette and low trailing fin. Small study motifs and swatches are illustrative; exact embroidery, fit, color matching and gameplay are not validated. The original family sheet is unchanged.
