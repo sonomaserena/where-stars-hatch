@@ -15,3 +15,5 @@ Borrow: small paddles, a tail sweep that initiates the turn, gills that follow a
 
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
+
+A proposal for making this a standing step, with a mostly free pilot, is in [the Animation Workshop](../../research/animation-workshop.md). It is not adopted.

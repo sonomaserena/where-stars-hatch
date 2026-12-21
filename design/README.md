@@ -17,6 +17,7 @@ The current creative and product design for Where Stars Hatch.
 - [Doll skin — MAT-015](doll-skin.md): the one felt skin for the player and every human resident, across all eight tones (D-042).
 - [Canonical visual specification](visual-spec.md): required seasonal, decorative, expressive, celestial and concept-production systems; [rollout](visual-rollout.md).
 - [Character motion references](animation-references/README.md): original Bramble and Axolotl studies, with animation handoff notes; reference only.
+- [Animation Workshop proposal](../research/animation-workshop.md): using Muse clips of approved sheets to find what must move before rigging; proposed, not adopted.
 - [Resident Character Bible](narrative/README.md): the three canonical volumes about the residents and their community.
 - [Commercial sustainability](commercial-sustainability.md): the monetization principles, player protections, planned premium offerings and business-model research plan.
 - [Master Asset Register](asset-register.md): stable asset identities, collection codes and concept sheet assignments; [machine-readable register](asset-register.json).

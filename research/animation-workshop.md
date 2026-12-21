@@ -1,0 +1,81 @@
+# The Animation Workshop: a proposal
+
+**Status:** Proposed, December 21, 2026. Written by Claude Code at the founder's request, from her idea. Nothing here is adopted. It authorizes no Muse generation, spending, code change or asset work. Each step below that costs credits or changes the game waits for her go-ahead.
+
+## The idea
+
+Serena ran two approved character sheets through Muse and got eight-second clips back: [Bramble listening to wood](../design/animation-references/bramble-listens-to-wood.mp4) and [the axolotl hatchling paddling](../design/animation-references/axolotl-paddle.mp4). Her idea is to make that a standing step. Before anyone models or animates a character, Muse animates the sheet. From that, we learn what has to move, where it bends and how it should feel. Later, rough test animations go back to Muse, which shows them in the character's own felt and plaid.
+
+The idea is sound because motion is the expensive thing to discover late. A rigger who learns halfway through that the apron must swing has to cut the mesh and redo the weights. A Muse clip shows the apron swinging before anything has been built. Muse also holds the fabric. Through both clips, the stitching, plaid and felt stay recognizable. Nothing else this project can afford shows cloth in motion at that quality.
+
+## What the clips show, and what they hide
+
+Observed from frames sampled once a second. Both clips are 910 × 512 at 30 frames a second.
+
+- **Both clips push the camera in.** The character grows in the frame over the eight seconds. Any movement we measure is mixed up with the camera's own.
+- **Both hide the legs.** Bramble stands behind a bench and the axolotl sits in water, so neither clip says anything about feet, paddling legs or weight.
+- **The axolotl** turns from profile to facing us, and its three frill stalks a side stay separate and readable throughout. At one frame a second I can't measure how far the frills lag the head. That needs frame-by-frame reading.
+- **Bramble** lifts the wood to the ear within about two seconds and holds it there. Cap, beard and apron stay intact. The smile widens toward the end, which [the reference notes](../design/animation-references/README.md) already say to tone down.
+
+So these clips are good for the order of movements and for feeling. They're poor for measurement. The workshop should fix that at the source, in how clips are requested (see "Shoot clips to be read" below).
+
+## What the game already does
+
+Checked in the code on `main`, December 21:
+
+- **Hatchlings move by code, not by keyed clips.** `creaturePose()` in [game/src/core/creatures.js](../game/src/core/creatures.js) turns named bones every frame with gentle waves. The axolotl's five tail bones ripple in a travelling wave. Its frills already sway on three bones a side (`head_03`, `head_09`, `ear.L_01` on the left; `head_06`, `head_12`, `ear.R_01` on the right). Its legs swing while it walks.
+- **Residents play keyed clips** stored in their model files, the way the test doll does ([game/src/render/playcanvas.js](../game/src/render/playcanvas.js)).
+
+The frills and tail move on a clock. They don't respond to the body. When the hatchling turns, the frills carry on swaying exactly as before, and nothing settles, because the motion code keeps no memory of the last frame. The Muse clip's main lesson is the opposite. The tail leads the turn, and the frills follow it and come to rest. The missing piece is motion that follows the body, not missing bones.
+
+(A correction: in conversation I guessed that the axolotl had only two gill bones a side. It has three, and the game already moves them.)
+
+## How the idea gets stronger
+
+**Two kinds of character, two kinds of result.** A clip of a companion should end as numbers: what moves first, how far, how late and how quickly it settles. Those go straight into the companion motion code. A clip of a resident should end as a list of rig requirements and a timing reference for the animator. Hatchlings already have rigs, so a rig diagram for them would be the wrong result.
+
+**Shoot clips to be read.** Each request carries a short motion brief:
+
+- the approved turnaround as input
+- a locked camera
+- the whole body, feet included
+- plain ground in the sheet's own colours
+- a side or three-quarter view
+- one action, four to six seconds, starting and ending in idle so the return to rest is visible
+
+A cinematic version can be a separate, optional take when it's worth the credits.
+
+**Muse previews, Blender builds.** A rig is a hierarchy of bones plus weights painted on a 3D mesh, and the [Asset Foundry](../asset-foundry/README.md) already builds those by script. Muse is best at showing what should move and how it should feel, and at the dress rehearsal described below. If Muse turns out to be able to drive Blender, revisit this.
+
+**Every sheet gets checked against the real rig.** From each clip, Muse drafts an articulation sheet: the parts that move, where each one bends, how far it travels and what it follows. Each line is marked "seen in the clip" or "inferred". A small script then lists the model's bones and which of them the game already moves, which is how the frill bones above were found. A part the sheet needs that no bone can move is a rig gap, and it's caught before rigging. That makes Muse's reading testable instead of something we take on trust.
+
+**One follow-through, shared by every companion.** The biggest saving is a single small piece of code. Frills, ear tips, tail tips and the bunny's buds trail behind the body when it turns, then spring back and settle. The clip sets how much they trail and how fast they settle, judged by eye. It's tuned once, every companion with those bones gets it, and nobody hand-keys it again. Residents could get the same treatment later for aprons, beards and hat brims.
+
+**A dress rehearsal, once we know Muse can do it.** Record the rough in-game motion from the private test page and ask Muse to render that same motion in felt. Then Serena can judge whether it has heart before anyone polishes it. Whether Muse can take a video in and keep its motion is unverified. If Muse rewrites the motion, the rehearsal still tells us about feel, but nothing about timing.
+
+**No new approval layer.** The clip and its articulation sheet become the evidence that [Gate 1 of the negative-space and articulation protocol](hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol) already asks for: moving parts, attachment roots and the expected range of motion. The workshop feeds the existing gates and doesn't add one.
+
+**Serena judges the heart, on a phone.** Emotional attachment comes first in this game. So every round ends with the old and new motion side by side, at game zoom, on her phone.
+
+## A pilot, mostly free
+
+1. **The axolotl turn (no credits).** The Look Closer view already turns the hatchling when the player drags it or asks to see its back (`spot.yaw` in [game/src/app/main.js](../game/src/app/main.js)). Add the follow-through to the tail and frills, driven by how fast it's turning, and tune it against the existing clip. Serena compares before and after on her phone. This is a small code change with one focused test, and it needs her go-ahead to build.
+2. **Bramble's articulation sheet (no credits).** Write the list of moving parts from the existing clip now, so it's waiting in Bramble's Gate 1 record when the model is scheduled.
+3. **One clip each to the new brief (credits, needs approval).** Two clips, one retry each at most. This tests whether the brief makes clips measurable.
+4. **The dress rehearsal (only once Muse's video-to-video is confirmed).**
+
+## How we'll know it earns its keep
+
+After three characters, compare these with the work before the workshop:
+
+- the rounds of notes Serena needed before accepting each motion
+- whether the articulation sheets predicted what rigging later found
+- the minutes and credits each clip took
+
+Stop, or narrow the workshop, if the sheets keep missing what rigging finds, or if clips stay unreadable even with the brief.
+
+## Open questions
+
+- **Muse.** What can it do with repository access, can it take video in, and can it work in Blender? The founder says it has repository access. Nothing else on this list is verified yet.
+- **Credits.** The cost of a clip, and a cap per round, set with the founder.
+- **Rights.** The clips are used only as reference, which keeps the risk low, but record Muse's terms for generated motion anyway.
