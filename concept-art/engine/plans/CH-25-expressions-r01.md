@@ -57,3 +57,7 @@ Soft felt and tactile knit, warm parchment, navy captions and thin gold rules, c
 ## Handoff
 
 After acceptance, r01 governs expression and gesture scope only. Preserve the accepted turnaround and original standalone cap, basket, magnifier and brush. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted this exact r01 PNG as concept art. Independent review confirmed seven expression busts, four gestures and both miniature studies. The cap remains clearly wearable, and all scene mushrooms remain rooted and untouched. Recoil is slightly more exaggerated than the original and cap appliqué placement varies illustratively; the original cap and accepted turnaround govern construction. No scale, rigging, interaction or gameplay validation.
