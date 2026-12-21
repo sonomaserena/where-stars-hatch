@@ -1,0 +1,118 @@
+{
+  "plan": "CH-21-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-21 turnaround supplement §4",
+  "consistency": "Keep Bramble’s compact, broad, older felt-doll silhouette, warm brown complexion, gray-white knitted hair/brows/beard, brown flat cap, subdued plum-and-olive plaid flannel, ochre apron, crossed rear leather straps with round brass join, olive patched trousers and brown felt boots. From front retain the two brass apron fasteners and original small chest pocket plus two larger tool pockets; narrative’s missing coat button does not remove an apron fastener. No tool in neutral hands.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "role": "Authoritative Bramble identity and standalone prop studies.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Illustrative scale comparison only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Cap Brown",
+      "hex": "#62402C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Felt",
+      "hex": "#A36845",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Wool White",
+      "hex": "#D7C7B0",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Muted Plum",
+      "hex": "#634049",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Workwear Olive",
+      "hex": "#68634C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Apron Ochre",
+      "hex": "#AD7946",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Boot Brown",
+      "hex": "#765033",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted Brass",
+      "hex": "#B68A46",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-21 — Bramble",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-21",
+    "revision": 1,
+    "category": "people",
+    "title": "Bramble — Turnaround Supplement",
+    "sourceCommit": "b8a13d1d22c161d3770508c321361d15486d6517",
+    "references": [
+      "concept-art/characters/CH-21-bramble.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Fine felt, white wool, plum-olive flannel, ochre felt, leather and muted brass.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views and three gestures.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No change in design, costume or physical age.",
+    "sourceStatus": "Established CH-21 and Resident Bible II govern. Concept only."
+  }
+}

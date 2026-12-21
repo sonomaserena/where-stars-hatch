@@ -4131,6 +4131,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-21-bramble.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-21-identity-turnaround-r01.md"
       ]
     },
     {

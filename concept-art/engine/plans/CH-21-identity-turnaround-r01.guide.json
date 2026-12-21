@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-21-identity-turnaround-r01",
+  "planSha256": "4d215fb248a779eb9d8b3929e851f3855836d2a6f00592e8055a423b1bcbda74",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Keep Bramble’s compact, broad, older felt-doll silhouette, warm brown complexion, gray-white knitted hair/brows/beard, brown flat cap, subdued plum-and-olive plaid flannel, ochre apron, crossed rear leather straps with round brass join, olive patched trousers and brown felt boots. From front retain the two brass apron fasteners and original small chest pocket plus two larger tool pockets; narrative’s missing coat button does not remove an apron fastener. No tool in neutral hands.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Cap Brown",
+      "hex": "#62402C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Felt",
+      "hex": "#A36845",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Wool White",
+      "hex": "#D7C7B0",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Muted Plum",
+      "hex": "#634049",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Workwear Olive",
+      "hex": "#68634C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Apron Ochre",
+      "hex": "#AD7946",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Boot Brown",
+      "hex": "#765033",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted Brass",
+      "hex": "#B68A46",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "role": "Authoritative Bramble identity and standalone prop studies.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Illustrative scale comparison only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-21 — Bramble",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Straight front; establish face, cap brim and pocket layout.",
+      "purpose": "Front",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Match height and rotate without changing face or pockets.",
+      "purpose": "Three-quarter",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Nose-right profile, rounded cap brim and apron thickness.",
+      "purpose": "Side",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "Crossed straps and round brass join; visible white nape, patched workwear; no apron front at rear.",
+      "purpose": "Back",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative Scale",
+      "required": true,
+      "subject": "Bramble beside the approved lilac-knit player doll, single ground line, no dimensions.",
+      "purpose": "Relative Scale",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open Front",
+      "required": true,
+      "subject": "Line sketch with arms slightly open and apron patch pockets.",
+      "purpose": "Open Front",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Working Bend",
+      "required": true,
+      "subject": "Side line sketch of knees flexed at small workbench; no measured clearance.",
+      "purpose": "Working Bend",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing Joins",
+      "required": true,
+      "subject": "Front bib brass studs and rear crossing shown as construction details, not a new variant.",
+      "purpose": "Clothing Joins",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Cap & Wool",
+      "required": true,
+      "subject": "Close-up of cap weave, white eyebrows and beard.",
+      "purpose": "Cap & Wool",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Apron & Pockets",
+      "required": true,
+      "subject": "Show ochre felt stitching, chest pocket and two lower pockets.",
+      "purpose": "Apron & Pockets",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Back Strap Join",
+      "required": true,
+      "subject": "Crossed leather straps and round brass keeper.",
+      "purpose": "Back Strap Join",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Patch & Sole",
+      "required": true,
+      "subject": "Olive mending and soft brown welted boot.",
+      "purpose": "Patch & Sole",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Listening to Wood",
+      "required": true,
+      "subject": "One small piece of timber near ear, listening with closed eyes.",
+      "purpose": "Listening to Wood",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Checking Pockets",
+      "required": true,
+      "subject": "Hands touch the two lower pockets, mildly put out, no extra props.",
+      "purpose": "Checking Pockets",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Something Worth Keeping",
+      "required": true,
+      "subject": "Holds simple wood birdhouse with one round hole; restrained pride.",
+      "purpose": "Something Worth Keeping",
+      "from": "CH-21 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "exact scale, fabric tolerances and articulation await production."
+  ]
+}

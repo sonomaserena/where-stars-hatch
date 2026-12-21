@@ -1,0 +1,31 @@
+{
+  "code": "CH-21",
+  "revision": 1,
+  "category": "people",
+  "title": "Bramble — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "commit": "b8a13d1d22c161d3770508c321361d15486d6517"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "b8a13d1d22c161d3770508c321361d15486d6517"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "b8a13d1d22c161d3770508c321361d15486d6517"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "b8a13d1d22c161d3770508c321361d15486d6517"
+    }
+  ],
+  "identity": "Keep Bramble’s compact, broad, older felt-doll silhouette, warm brown complexion, gray-white knitted hair/brows/beard, brown flat cap, subdued plum-and-olive plaid flannel, ochre apron, crossed rear leather straps with round brass join, olive patched trousers and brown felt boots. From front retain the two brass apron fasteners and original small chest pocket plus two larger tool pockets; narrative’s missing coat button does not remove an apron fastener. No tool in neutral hands.",
+  "materials": "Fine felt, white wool, plum-olive flannel, ochre felt, leather and muted brass.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four neutral views and three gestures.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No change in design, costume or physical age.",
+  "sourceStatus": "Established CH-21 and Resident Bible II govern. Concept only."
+}
