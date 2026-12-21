@@ -1,0 +1,51 @@
+{
+  "code": "CH-05",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bear Hatchling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-bear.glb",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-30-turnaround-r01.md",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    }
+  ],
+  "identity": "The accepted bear Hatchling, shaped as the founder-accepted in-game model (see the model views) and coloured as the CH-05 family sheet: a tiny, compact, very round sitting bear cub, the big round head about as wide as the body, full cheeks, round ears set high with stitched rims, short thick front legs with broad soft paws, round back feet; honey-tan nubbly felt with stitched seams down the face, crown and back; rose ear linings, a cream oval muzzle, a small cream belly patch, cream pads; large dark oval eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-30 couple: the ear on its right lined with tiny rounded botanical leaves, the ear on its left with tiny soft scallops; a small gold crescent embroidered on the forehead (air Moon); a short round cream pom-pom tail, not the model's bushy tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Honey-tan nubbly wool felt with hand stitching; cream muzzle, belly patch, pads and pom-pom; rose ear linings; tiny embroidered thread ornaments; a gold embroidered crescent. Matte, visible fibre.",
+  "scale": "The Hatchling is the 100% base for the bear line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+  "states": "Sitting turnaround; broad-paw pat; slow wobbly step; curled asleep; beside its opened egg.",
+  "clearances": "Ears separate from the crown; front paws off the belly; tail root clear; a tiny sweater with the tail free and the ears outside.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.",
+  "sourceStatus": "Shape from the founder-accepted hatchling-bear.glb (D-016), except its bushy tail; look from the CH-05 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
