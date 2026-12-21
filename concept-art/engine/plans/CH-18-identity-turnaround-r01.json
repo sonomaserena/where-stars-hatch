@@ -1,0 +1,35 @@
+{
+  "code": "CH-18",
+  "revision": 1,
+  "category": "people",
+  "title": "The Cartographer — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "commit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346"
+    }
+  ],
+  "identity": "Preserve the registered Cartographer: warm medium-brown matte felt, dark stitched oval eyes, small quiet smile, side-swept ink-charcoal yarn and one thick braid with a band, rolled ivory sleeves, teal multi-pocket felt vest with ochre topstitching, dark indigo rolled trousers and brown boots. Cream woven scarf with fine blue cartographic rays and tasseled ends, one brown leather diagonal strap and one closed map tube on the back with two pencils as shown in the original. Hands empty in all neutral views. Do not mirror the braid, strap, or tube between views.",
+  "materials": "Fine matte wool felt, embroidered scarf, yarn braid, topstitched teal vest, brown leather and restrained brass.",
+  "scale": "Illustrative player comparison on a shared baseline.",
+  "states": "Four matching neutral views and three character gestures.",
+  "clearances": "Illustrative open and seated studies; not measured.",
+  "variation": "One costume, no new map or equipment.",
+  "sourceStatus": "Approved CH-18 master and Resident Bible II govern. Concept only."
+}

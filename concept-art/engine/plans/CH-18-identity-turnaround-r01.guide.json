@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-18-identity-turnaround-r01",
+  "planSha256": "e0126d907de876cccb2bb0fe350b38fd76756d05193b1dcce210b998d31f189f",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Preserve the registered Cartographer: warm medium-brown matte felt, dark stitched oval eyes, small quiet smile, side-swept ink-charcoal yarn and one thick braid with a band, rolled ivory sleeves, teal multi-pocket felt vest with ochre topstitching, dark indigo rolled trousers and brown boots. Cream woven scarf with fine blue cartographic rays and tasseled ends, one brown leather diagonal strap and one closed map tube on the back with two pencils as shown in the original. Hands empty in all neutral views. Do not mirror the braid, strap, or tube between views.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ink yarn",
+      "hex": "#343744",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm felt",
+      "hex": "#BF7E49",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Teal wool",
+      "hex": "#476F77",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Ivory weave",
+      "hex": "#DED0AD",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Blue embroidery",
+      "hex": "#557779",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Indigo cloth",
+      "hex": "#394353",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Leather brown",
+      "hex": "#89562E",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted brass",
+      "hex": "#B48441",
+      "valueSource": "Illustrative approximation, not production calibration."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "role": "Governing CH-18 master.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-18 — The Cartographer",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral full figure, braid on viewer's left, strap descending diagonally to viewer's right.",
+      "purpose": "Front",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same figure rotated right, tube partly visible behind, no hand props.",
+      "purpose": "Three-quarter",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True right-facing profile; show sleeve roll, tube offset, scarf fall and boot silhouette.",
+      "purpose": "Side",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True rear, one braid, one diagonal closed tube and two pencils, woven tails and cuff geometry.",
+      "purpose": "Back",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "The Cartographer alongside accepted CH-10 player on one unnumbered line.",
+      "purpose": "Relative scale",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Illustrative arm opening; preserve vest and scarf; no measurements.",
+      "purpose": "Open front",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Folded side",
+      "required": true,
+      "subject": "Seated silhouette showing illustrative boot, knee and satchel clearance; no collision claim.",
+      "purpose": "Folded side",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Strap and scarf",
+      "required": true,
+      "subject": "Three isolated line cues: scarf at neck, crossbody strap, closed tube attachment; do not prescribe hardware.",
+      "purpose": "Strap and scarf",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Yarn and braid",
+      "required": true,
+      "subject": "Dark yarn part and braid, warm matte felt near the temple.",
+      "purpose": "Yarn and braid",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Vest and cuff",
+      "required": true,
+      "subject": "Rolled ivory knit cuff and teal front pocket, yellow stitching.",
+      "purpose": "Vest and cuff",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Scarf end",
+      "required": true,
+      "subject": "Blue stitched radiating lines, short tassels, cream woven face.",
+      "purpose": "Scarf end",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Tube and boot",
+      "required": true,
+      "subject": "Leather tube closure with restrained brass and stitched brown boot heel.",
+      "purpose": "Tube and boot",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Fold the map",
+      "required": true,
+      "subject": "Carefully folding existing map, no legible writing or real geographic data.",
+      "purpose": "Fold the map",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Let them lead",
+      "required": true,
+      "subject": "Lowering a half-raised direction-giving hand; open stance leaving room ahead.",
+      "purpose": "Let them lead",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "An unhurried lunch",
+      "required": true,
+      "subject": "Quiet seated rest without visible food or new prop, compact posture.",
+      "purpose": "An unhurried lunch",
+      "from": "CH-18 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "true seated fit, attachment rig, cloth movement, height and handset readability await asset production."
+  ]
+}

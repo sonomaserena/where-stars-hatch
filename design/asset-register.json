@@ -4015,6 +4015,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-18-the-cartographer.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-18-identity-turnaround-r01.md"
       ]
     },
     {

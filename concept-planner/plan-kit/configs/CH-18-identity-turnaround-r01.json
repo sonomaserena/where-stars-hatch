@@ -1,0 +1,119 @@
+{
+  "plan": "CH-18-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-18 turnaround supplement §4",
+  "consistency": "Preserve the registered Cartographer: warm medium-brown matte felt, dark stitched oval eyes, small quiet smile, side-swept ink-charcoal yarn and one thick braid with a band, rolled ivory sleeves, teal multi-pocket felt vest with ochre topstitching, dark indigo rolled trousers and brown boots. Cream woven scarf with fine blue cartographic rays and tasseled ends, one brown leather diagonal strap and one closed map tube on the back with two pencils as shown in the original. Hands empty in all neutral views. Do not mirror the braid, strap, or tube between views.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "role": "Governing CH-18 master.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ink yarn",
+      "hex": "#343744",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm felt",
+      "hex": "#BF7E49",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Teal wool",
+      "hex": "#476F77",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Ivory weave",
+      "hex": "#DED0AD",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Blue embroidery",
+      "hex": "#557779",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Indigo cloth",
+      "hex": "#394353",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Leather brown",
+      "hex": "#89562E",
+      "valueSource": "Illustrative approximation, not production calibration."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Muted brass",
+      "hex": "#B48441",
+      "valueSource": "Illustrative approximation, not production calibration."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-18 — The Cartographer",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-18",
+    "revision": 1,
+    "category": "people",
+    "title": "The Cartographer — Turnaround Supplement",
+    "sourceCommit": "60d1f69c9d4b4dfddb1f34e42ec2ca81f0226346",
+    "references": [
+      "concept-art/characters/CH-18-the-cartographer.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Fine matte wool felt, embroidered scarf, yarn braid, topstitched teal vest, brown leather and restrained brass.",
+    "scale": "Illustrative player comparison on a shared baseline.",
+    "states": "Four matching neutral views and three character gestures.",
+    "clearances": "Illustrative open and seated studies; not measured.",
+    "variation": "One costume, no new map or equipment.",
+    "sourceStatus": "Approved CH-18 master and Resident Bible II govern. Concept only."
+  }
+}
