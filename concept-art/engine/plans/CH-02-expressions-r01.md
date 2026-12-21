@@ -50,3 +50,7 @@ A warm, textile-rich parchment studio sheet, keeping the exact approved resident
 ## Handoff
 
 Keep the original art and turnaround intact. No runtime change. Final review covers exact art only.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Mrs. Birdsong expression sheet r01 as concept art. Momo and Selvedge verified the brass glasses, honey-silver yarn buns, lavender knit, seven moods, four body readings and both still checks. Her welcome intentionally stays close to neutral. The garden reading and mending scenes add no household clues. This does not validate fit, a rig, handset readability, sound, animation or runtime behavior. The original art, turnaround and game remain unchanged.

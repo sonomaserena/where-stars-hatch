@@ -50,3 +50,7 @@ A warm, textile-rich parchment studio sheet, keeping the exact approved resident
 ## Handoff
 
 Keep the original art and turnaround intact. No runtime change. Final review covers exact art only.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Button expression sheet r01 as concept art. Momo and Selvedge verified the russet and ivory felt, lavender wing seams, painted-wood beak and all expression and body studies. The tuft overlaps in tucked poses, and making room reads primarily through posture. No human mouth or gift is depicted. This does not validate fit, a rig, handset readability, sound, animation or runtime behavior. The original art, turnaround and game remain unchanged.
