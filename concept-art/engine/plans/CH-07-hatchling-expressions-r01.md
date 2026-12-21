@@ -202,3 +202,10 @@ Use the runtime study (identity), CH-07 (axolotl family) and CH-08 (the original
 - Blockers resolved: the earlier author could not open the reference images or reconcile the model with the Hatchling's identity. Both were done for this plan, in the repository (§1, §2).
 - Approval boundary: approved under D-066 on 2026-12-21, with the couple added. Modelling, spending and deployment of artwork are not authorized.
 - Next action: Momo picks it up from the repository and builds the Studio sheet, NEUTRAL first, matched against the runtime study and the turnaround.
+
+## Review record
+
+Founder accepted both Axolotl Hatchling expression pages in the Lantern Workshop, after independent review of the exact PNGs. The Axolotl Hatchling runtime study governs likeness, supported by the family sheet and the axolotl expression row in CH-08. The sheets show fourteen expressions, four full-body poses, muted happy and held stretch alternatives, and two five-step returns ending on the same pixel-identical neutral portrait. Six frills with scallop and wave stitches on their own sides, lavender freckles, and low swept tail. No wings, wing buds, veils, fins or forehead marking. Wink, open mouth and puffed cheeks are artistic targets. So are the splash hop and separate frill fans. No game or rig validation was performed. No model, animation, audio, or game changes.
+
+- [Page 1 — The Axolotl Hatchling](../../companions/CH-07-hatchling-expressions-r01.png)
+- [Page 2 — From Peak to Quiet](../../companions/CH-07-hatchling-expressions-r01-page-2.png)

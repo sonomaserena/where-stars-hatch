@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-07-hatchling-expressions-r01",
-  "planSha256": "f38e7e5d3f902f234268f4db7671da27be1118dc342539328f625b1cb4910ae2",
+  "planSha256": "e9b5543b39884924769bb0ca39a52e342c624f3da9a45db3162953f4f155f19c",
   "family": "expression-sheet@1",
   "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content. Updated December 21, 2026 with the turnaround's couple.",
   "layout": {
