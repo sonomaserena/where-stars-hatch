@@ -203,3 +203,10 @@ Use the runtime study (identity), CH-04 (fox family) and CH-08 (hatchling expres
 - Saved together: `concept-art/engine/plans/CH-04-hatchling-expressions-r02.md`, `CH-04-hatchling-expressions-r02.json` and `CH-04-hatchling-expressions-r02.guide.json`, with the identity reference `asset-foundry/integration/fox-hatchling-runtime-study.png`. r01 is marked superseded, and its assignment is withdrawn from pilot batch PB-20261211-01.
 - Approval boundary: approved as above. Generation needs the founder's separate instruction. Modelling, spending and deployment of artwork are not authorized.
 - Next action: when generation is authorized, build the Studio sheet from the guide and generate the panels, NEUTRAL first, matched against the runtime study.
+
+## Review record
+
+Founder accepted both Fox Hatchling expression pages on December 20, 2026 Pacific, after independent review of the exact PNGs. The existing Fox Hatchling model's runtime study governs the likeness. The sheets show fourteen expressions, four full-body poses, muted happy and held stretch alternatives, and two five-step returns ending on the same pixel-identical neutral portrait. The ears stay plain for the chart ornament; no wings, ruff or tail glow. Wink, open mouth, puffed cheeks and paw poses are artistic targets, not verified current rig behavior. No model, animation, audio, or game changes.
+
+- [Page 1 — The Fox Hatchling](../../companions/CH-04-hatchling-expressions-r02.png)
+- [Page 2 — From Peak to Quiet](../../companions/CH-04-hatchling-expressions-r02-page-2.png)
