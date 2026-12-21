@@ -1,2 +1,3 @@
 ff0afdc9f784bfe40285abe130c41a4caca249012fd9bffc1568423da8ba3fc1  felt-character-rig-sheets.pdf
 a2f7038afa964d3376a54f6956c832e7e755110f2fd50c7fb72177e8e429472b  felt-rig-blender-kit.zip
+33735233f1b6b97023cfb9b7cac07ec7d8f4c3c292b29f77154510b03fdfdc38  bramble-mesh-prep-checklist.md
