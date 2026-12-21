@@ -68,3 +68,7 @@ Handmade felt and wool, soft neutral lighting, warm parchment and navy captions.
 ## Handoff
 
 If accepted, r01 governs the turnaround and garment-construction scope only. The original remains authoritative for standalone cap, basket, magnifier and brush and the legacy expressions until a separate sheet supersedes them.
+
+## Review — 2026-12-21
+
+Founder accepted this exact r01 PNG as concept art. Independent review confirmed all four views, scale pair, three poses, three construction groups, four details and eight chips. The ribbed textile underside and brim-adjustment gesture establish a wearable cap. Cap spots and boot shading vary slightly across views; retain the original standalone cap for exact prop details. The original kit and legacy expression studies remain separately scoped. No measured scale, fit, rigging or gameplay validation.

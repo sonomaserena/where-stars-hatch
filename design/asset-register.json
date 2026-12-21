@@ -4288,13 +4288,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-25-fern.png"
+        "concept-art/characters/CH-25-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-25-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 is the sole turnaround and garment-construction reference. Original retains standalone cap, moss-lined basket, magnifier and brush studies and legacy expressions until their separate sheet is accepted."
     },
     {
       "id": "CH-25-expressions",
