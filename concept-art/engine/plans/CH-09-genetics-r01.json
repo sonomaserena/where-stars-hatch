@@ -1,0 +1,63 @@
+{
+  "code": "CH-09",
+  "revision": 1,
+  "category": "companion",
+  "title": "What the Charts Change — genetics",
+  "references": [
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/companions/CH-09-what-the-charts-change.png",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-30-turnaround-r01.md",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-31-turnaround-r01.md",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    },
+    {
+      "path": "concept-art/studio/templates/system-study.layout.json",
+      "commit": "54c6ca50bf9f928a79f657cbaac144b2670b1d14"
+    }
+  ],
+  "identity": "A tiny plush bear of honey-tan nubbly felt, the accepted bear line (CH-05 Hatchling, CH-30 Budling, CH-31 Bloom) drawn as the accepted sheets do: very round, round rose-lined ears, cream muzzle and belly, large dark oval eyes, broad soft paws, a small round cream pom-pom tail, never bushy. It shows how two people's charts set its look: felt leaning a third toward each person's element colour (fire peach, earth sage, air butter, water lavender); each person's Venus shape in the ear on their side (tapered teardrops, rounded leaves, soft scallops, flowing waves); a Moon mark (rosier cheeks, cheek freckles, crown spots, a gold forehead crescent); a Mars tail (short, curled up, long sweep); one wing bud and one wing per person; and the strongest contact's wing pattern (half spots, threaded paired stars, interlocking rounded diamonds, three-point triangle, facing crescents). Every chart invented; no glyphs, text or real data.",
+  "materials": "Honey-tan nubbly wool felt with hand stitching; cream felt muzzle, belly and pom-pom; rose ear linings; embroidered thread ornaments and marks; gold crescent; leaf-shaped felt buds and wings with embroidered patterns. Matte, visible fibre.",
+  "scale": "Hatchling 100%, Budling 125%, Bloom 150% on one ground line (D-026); cases at one scale each.",
+  "states": "Three stages of one couple's bear; felt, Venus, Moon, Mars, bud and wing-pattern cases; conditions for shared elements, matching Moons, unknown birth time, planet motifs and growth without rerolling.",
+  "clearances": "Ornaments ride on the ears; marks never move with expression; motifs never cover the aspect pattern.",
+  "variation": "Every combination of the four elements, five aspect patterns and three tails; the bear stands in for all four families.",
+  "sourceStatus": "Rules from D-025 (founder-accepted on iPhone, December 9) and D-026 with game design §4 and §6; CH-05, CH-30 and CH-31 accepted. The old CH-09 sheet preserved as history. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

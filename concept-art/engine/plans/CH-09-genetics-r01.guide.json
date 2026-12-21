@@ -1,0 +1,335 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-09-genetics-r01",
+  "planSha256": "2ff8f3750b3538cb53c542e15e9a42cbd5ee08dbe638967f73c9d84a5c75eb7f",
+  "family": "system-study@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "cases": 6,
+      "comparison": 4,
+      "materials": 8,
+      "conditions": 5
+    },
+    "hiddenPages": []
+  },
+  "consistency": "A tiny plush bear of honey-tan nubbly felt, the accepted bear line (CH-05 Hatchling, CH-30 Budling, CH-31 Bloom) drawn as the accepted sheets do: very round, round rose-lined ears, cream muzzle and belly, large dark oval eyes, broad soft paws, a small round cream pom-pom tail, never bushy. It shows how two people's charts set its look: felt leaning a third toward each person's element colour (fire peach, earth sage, air butter, water lavender); each person's Venus shape in the ear on their side (tapered teardrops, rounded leaves, soft scallops, flowing waves); a Moon mark (rosier cheeks, cheek freckles, crown spots, a gold forehead crescent); a Mars tail (short, curled up, long sweep); one wing bud and one wing per person; and the strongest contact's wing pattern (half spots, threaded paired stars, interlocking rounded diamonds, three-point triangle, facing crescents). Every chart invented; no glyphs, text or real data.",
+  "swatches": {
+    "system.materials.swatch-1": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "system.materials.swatch-2": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth."
+    },
+    "system.materials.swatch-3": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air."
+    },
+    "system.materials.swatch-4": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water."
+    },
+    "system.materials.swatch-5": {
+      "name": "Honey wool",
+      "hex": "#C99B68",
+      "valueSource": "The accepted CH-30 sheet's own; not final."
+    },
+    "system.materials.swatch-6": {
+      "name": "Oatmeal cream",
+      "hex": "#F1DFC4",
+      "valueSource": "The accepted CH-30 sheet's own; not final."
+    },
+    "system.materials.swatch-7": {
+      "name": "Moon gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Starlight Gold, accepted CH-29 sheet; the air-Moon crescent; not final."
+    },
+    "system.materials.swatch-8": {
+      "name": "Thread",
+      "hex": "#8A6A4A",
+      "valueSource": "Embroidery and stitching thread; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "hatchling",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Bear family sheet; the top row is the Hatchling. Use for face, felt and colour, with a round pom-pom tail, not the bushy one.",
+      "required": true
+    },
+    {
+      "id": "model",
+      "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+      "role": "Clay views of the accepted bear Hatchling model, for shape.",
+      "required": false
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "role": "Accepted bear Bloom; its leaf wings carry the patterns.",
+      "required": true
+    },
+    {
+      "id": "old",
+      "path": "concept-art/companions/CH-09-what-the-charts-change.png",
+      "role": "The old CH-09 sheet, history only: for layout ideas, not for its traits.",
+      "required": false
+    }
+  ],
+  "text": {
+    "system.header.title": "CH-09 — What the Charts Change",
+    "system.header.kicker": "CELESTIAL FOLKCRAFT · SYSTEMS",
+    "system.sidebar.system-text": "Two charts, one creature. Each trait comes from one placement or contact, and each can be traced back to it.",
+    "system.sidebar.rules-text": "Set once at hatching, grown, never rerolled. Felt leans a third. Each Venus on its own side. All aspects equally desirable.",
+    "system.sidebar.read-text": "Look Closer names where each trait came from; See the connection opens Our chart on that Moon, Mars contact or aspect.",
+    "system.sidebar.sources-text": "CH-09 genetics r01 · D-025, D-026, game design §4 and §6 · CH-05, CH-30, CH-31 · invented charts only · approved under D-066.",
+    "conditions.production-notes.text": "Every chart is invented. The bear stands in for all four families; the fox, bunny and axolotl turnarounds show the same rules on their own anatomy. Felt, Moon marks and tails are in the game (D-025); Venus ornaments, buds and wing patterns are designed, not all built."
+  },
+  "groups": {},
+  "panels": {
+    "system.overview.overview": {
+      "mode": "generate",
+      "label": "ONE BEAR, THREE STAGES",
+      "required": true,
+      "subject": "The couple's bear as §3 at Hatchling, Budling and Bloom side by side on one ground line, 100%, 125% and 150% tall: the same leaf and scallop ears, gold crescent and round pom-pom at each stage; the two buds at Budling; the two wings open at Bloom with interlocking rounded diamonds and leaf- and scallop-edged rims. Honey felt throughout.",
+      "purpose": "One bear, three stages",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "hatchling",
+        "budling",
+        "bloom"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio."
+    },
+    "system.diagram.diagram": {
+      "mode": "supplied",
+      "label": "WHERE EACH TRAIT COMES FROM",
+      "required": true,
+      "subject": "Two small unlabelled chart circles, one per person, feeding a central bear outline; lines run from the combined strongest element to the family, from each person's strongest element to the main felt and belly, from each Venus to its own ear, from each Moon to the face, from the Mars contact to the tail, from each person to one bud, and from the strongest contact to the wings. Studio labels each line.",
+      "purpose": "Where each trait comes from",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "system.cases.case-1": {
+      "mode": "generate",
+      "label": "FELT",
+      "required": true,
+      "subject": "Four bear Hatchlings in a row, the same bear each time, felted toward four couples, leaning only about a third: sage with a butter belly; peach with a lavender belly; lavender with a sage belly; butter with peach. Every one plainly a honey bear underneath.",
+      "purpose": "Felt",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "hatchling",
+        "model"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-2": {
+      "mode": "generate",
+      "label": "VENUS ORNAMENTS",
+      "required": true,
+      "subject": "Four close views of the bear's round rose-lined ear, each embroidered with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+      "purpose": "Venus ornaments",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "hatchling",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-3": {
+      "mode": "generate",
+      "label": "MOON MARKS",
+      "required": true,
+      "subject": "Four bear Hatchling faces from the front, the same face each time: deeper rosy cheeks; freckles across the top of each cheek; soft spots on the crown; a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "hatchling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-4": {
+      "mode": "generate",
+      "label": "MARS TAILS",
+      "required": true,
+      "subject": "Three back views of the bear Hatchling, each with its cream pom-pom: short and round, low; lifted on a short upward curl; a longer pom-pom that sweeps out to one side. Never bushy.",
+      "purpose": "Mars tails",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "hatchling",
+        "model"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-5": {
+      "mode": "generate",
+      "label": "WING BUDS",
+      "required": true,
+      "subject": "Two bear Budlings from behind, each with two folded leaf buds, one per person: sage and lavender; peach and butter.",
+      "purpose": "Wing buds",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.cases.case-6": {
+      "mode": "generate",
+      "label": "WING PATTERNS",
+      "required": true,
+      "subject": "Five small pairs of open bear Bloom leaf wings in a row, one pattern each, embroidered: half a spot on each wing; paired stars joined by thread; interlocking rounded diamonds; three points in a triangle; mirrored crescents facing each other.",
+      "purpose": "Wing patterns",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs or symbols, chart wheels, real names, dates or places, a bushy tail, a belly star, grey or moss coats, claws. Labels come from Studio.",
+      "match": [
+        "system.overview.overview"
+      ]
+    },
+    "system.comparison.compare-1": {
+      "mode": "supplied",
+      "label": "ELEMENT COLOURS",
+      "required": true,
+      "subject": "Four colour chips for the elements, each beside a honey felt swatch leaning a third toward it, to show how far the lean goes.",
+      "purpose": "Element colours",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "system.comparison.compare-2": {
+      "mode": "supplied",
+      "label": "VENUS SHAPES",
+      "required": true,
+      "subject": "The four Venus shapes as flat line drawings, then one shape at hatching (a few small marks), at Budling (a fuller row) and on a Bloom wing edge (a border).",
+      "purpose": "Venus shapes",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "system.comparison.compare-3": {
+      "mode": "supplied",
+      "label": "ASPECT SHAPES",
+      "required": true,
+      "subject": "The five wing-pattern shapes as flat line drawings on a plain wing outline, with the conjunction drawn open and folded to show the halves joining.",
+      "purpose": "Aspect shapes",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "system.comparison.compare-4": {
+      "mode": "supplied",
+      "label": "TAIL RULE",
+      "required": true,
+      "subject": "Three tail outlines side by side, short, curled and sweeping, under three groups: no Mars contact; an easy contact; a contact with push. Studio labels them.",
+      "purpose": "Tail rule",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "conditions.conditions.condition-1": {
+      "mode": "supplied",
+      "label": "ONE SHARED ELEMENT",
+      "required": true,
+      "subject": "Two matching colour chips merging into one bear outline felted all through in that one colour.",
+      "purpose": "One shared element",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "conditions.conditions.condition-2": {
+      "mode": "supplied",
+      "label": "TWO MOONS ALIKE",
+      "required": true,
+      "subject": "Two Moon marks of one element combining into one larger, deeper mark on a face outline.",
+      "purpose": "Two Moons alike",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "conditions.conditions.condition-3": {
+      "mode": "supplied",
+      "label": "BIRTH TIME UNKNOWN",
+      "required": true,
+      "subject": "A Moon mark drawn with a soft dotted outline beside the plain one, for a Moon that could change element; Studio labels it \"hold this one loosely\".",
+      "purpose": "Birth time unknown",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "conditions.conditions.condition-4": {
+      "mode": "supplied",
+      "label": "MOTIFS DECORATE",
+      "required": true,
+      "subject": "One wing outline with its aspect pattern, and small planet motifs tucked at the edges, never covering the pattern.",
+      "purpose": "Motifs decorate",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    },
+    "conditions.conditions.condition-5": {
+      "mode": "supplied",
+      "label": "SET ONCE, GROWN",
+      "required": true,
+      "subject": "The same ear, face and tail outlines at Hatchling, Budling and Bloom, unchanged in kind, only larger and fuller.",
+      "purpose": "Set once, grown",
+      "from": "CH-09 genetics plan §4",
+      "references": [
+        "old"
+      ],
+      "exclude": "Shading, illustration inside the drawing, glyphs, real chart data, names or dates. Labels come from Studio."
+    }
+  },
+  "open": [
+    "Planet motifs are named in game design §6 but not yet designed.",
+    "Venus ornaments, buds and wing patterns are not all in the game yet."
+  ]
+}

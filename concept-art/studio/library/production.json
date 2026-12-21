@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "7286e280ce7ba758ea9a7cf7e7a4e46834452cc59dcad20685479844da738a2c",
+   "sha256": "db399222cebbfd06abddac5bd24170ccc6ba71948291d19e58804a14bfc8727b",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 103,
-   "sha256": "44b052191e7f5dea3d433c021a4e56c79640aa7fef6cfcbcef30898483d73982"
+   "count": 104,
+   "sha256": "8167116cee74d2bd5cc4f524e6c5da8b6ef066f489fb50ad6105d3f060a0e47f"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1599,7 +1599,16 @@
    "layout": "character-turnaround@1"
   },
   "CH-09-genetics": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-09-genetics-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-09-genetics-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -3390,7 +3399,7 @@
  ],
  "validation": {
   "counts": {
-   "error": 16,
+   "error": 18,
    "warning": 12,
    "info": 33
   },
@@ -3505,6 +3514,20 @@
     "code": "stale-plan",
     "subject": "CH-07-hatchling-turnaround",
     "text": "planPaths names concept-art/engine/plans/CH-07-hatchling-turnaround-r01.guide.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-09-genetics",
+    "text": "planPaths names concept-art/engine/plans/CH-09-genetics-r01.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-09-genetics",
+    "text": "planPaths names concept-art/engine/plans/CH-09-genetics-r01.guide.json, which the Studio build did not find.",
     "action": "Correct the register pointer."
    },
    {
