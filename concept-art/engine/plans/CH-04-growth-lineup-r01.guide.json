@@ -1,0 +1,227 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-04-growth-lineup-r01",
+  "planSha256": "2098650414f6478dfb133c3b3cc69594d47745e44888e0228bd7cf0bdfdd1b65",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "One invented couple, one fox in three stages. Front viewer-left is the fox’s right: butter bud and open wing later, wave ear embroidery at all stages; viewer-right is fox’s left: peach bud and open wing, teardrop ear embroidery. Gold forehead crescent throughout. Nubbly apricot felt with dark ember ear rims, cream mask/chest, cocoa paws. Tail curls at all stages with a cream tip; glow on Bloom only. Follow the three accepted turnarounds for appearance over the historical green wings shown on the family master. Keep main three on one aligned sitting baseline, visually approximate 1 : 1.25 : 1.5; no dimension or technical claim.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Apricot",
+      "hex": "#C96B34",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Ember",
+      "hex": "#873B20",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Candlelight Cream",
+      "hex": "#FFF0CE",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Cocoa",
+      "hex": "#5D3021",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Fire Peach",
+      "hex": "#FF9F86",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Air Butter",
+      "hex": "#FFD866",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "Historical lineup and staging only; old green wing not authority.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "Accepted exact Hatchling face/silhouette.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-34-turnaround-r01.png",
+      "role": "Accepted Emberheart stage, coloration and buds.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-35-turnaround-r01.png",
+      "role": "Accepted Cinderveil stage, ornaments, trim and glow.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-04 — Fox family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Hatchling",
+      "required": true,
+      "subject": "At 1× the base height, same front sitting posture, round large head, cream chest bib and muzzle, cocoa little paws, tall tufted ears, one softly curled cream-tipped brush, no wing, no wing buds and no light.",
+      "purpose": "Hatchling",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Emberheart",
+      "required": true,
+      "subject": "At approximately 1.25× Hatchling height, seated front, longer legs, smaller layered ruff, exactly two closed buds behind shoulders (butter on viewer-left and peach on right), one plush curling brush with matte cream tip.",
+      "purpose": "Emberheart",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "The Cinderveil",
+      "required": true,
+      "subject": "At approximately 1.50× Hatchling height, seated front, deep layered cream mane, exactly two wing lobes on each side, butter left of image and peach right of image. Two linked gold stars on each upper lobe, lower lobes no stars, one subtly warm candlewick cream tail tip.",
+      "purpose": "The Cinderveil",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Growth silhouettes",
+      "required": true,
+      "subject": "Three matte brown front silhouettes on one ground line. Wingless, two petal buds, open moth wings. Sizes are visual design targets.",
+      "purpose": "Growth silhouettes",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At garden distance",
+      "required": true,
+      "subject": "One small cozy scene: each stage revisits the same moonlit meadow edge as three small separate vignettes at identical camera and scale; no suggestion three versions coexist in gameplay.",
+      "purpose": "At garden distance",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Three small aligned fox stages with a cloth player shoe at the edge as size cue. Not exact fit or posed-height validation.",
+      "purpose": "Relative scale",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear stitches",
+      "required": true,
+      "subject": "Fixed anatomical right wave stitch and left tapered drops, shown at matching front view; no switch across stages.",
+      "purpose": "Ear stitches",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing development",
+      "required": true,
+      "subject": "A paired bud close-up and the Bloom’s two split moth lobes per side, as seen from behind: peach on picture-left, butter on right; no pattern in Budling closed buds, linked stars on only the upper lobes in Bloom.",
+      "purpose": "Wing development",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Tail finishes",
+      "required": true,
+      "subject": "Three cream-tipped curling fox brush tails: matte Hatchling and Budling, soft candlewick warmth only on the Bloom. No flame or sparks.",
+      "purpose": "Tail finishes",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Felt and ruff",
+      "required": true,
+      "subject": "Same soft apricot wool with cocoa paws; from small cream chest bib to layered ruff to fuller stitched cream mane.",
+      "purpose": "Felt and ruff",
+      "from": "CH-04 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    }
+  },
+  "open": [
+    "fit, full wingspan, relative height in a rig and emissive strength have not been measured."
+  ]
+}

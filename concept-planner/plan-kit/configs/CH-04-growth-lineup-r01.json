@@ -1,0 +1,118 @@
+{
+  "plan": "CH-04-growth-lineup-r01",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "from": "CH-04 growth lineup plan §4",
+  "consistency": "One invented couple, one fox in three stages. Front viewer-left is the fox’s right: butter bud and open wing later, wave ear embroidery at all stages; viewer-right is fox’s left: peach bud and open wing, teardrop ear embroidery. Gold forehead crescent throughout. Nubbly apricot felt with dark ember ear rims, cream mask/chest, cocoa paws. Tail curls at all stages with a cream tip; glow on Bloom only. Follow the three accepted turnarounds for appearance over the historical green wings shown on the family master. Keep main three on one aligned sitting baseline, visually approximate 1 : 1.25 : 1.5; no dimension or technical claim.",
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "Historical lineup and staging only; old green wing not authority.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "role": "Accepted exact Hatchling face/silhouette.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-34-turnaround-r01.png",
+      "role": "Accepted Emberheart stage, coloration and buds.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-35-turnaround-r01.png",
+      "role": "Accepted Cinderveil stage, ornaments, trim and glow.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes; green or lavender wings on this example; flames; duplicated legs or tails; new stars on body; text or glyphs inside drawings."
+    },
+    "supplied": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    }
+  },
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Apricot",
+      "hex": "#C96B34",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Ember",
+      "hex": "#873B20",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Candlelight Cream",
+      "hex": "#FFF0CE",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Cocoa",
+      "hex": "#5D3021",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Fire Peach",
+      "hex": "#FF9F86",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Air Butter",
+      "hex": "#FFD866",
+      "valueSource": "Illustrative inherited palette; approximate felt values, not final."
+    }
+  },
+  "text": {
+    "lineup.header.title": "CH-04 — Fox family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "brief": {
+    "code": "CH-04",
+    "revision": 1,
+    "title": "Fox family growth lineup",
+    "category": "companion",
+    "sourceCommit": "083c9563ec40d25752ca8d2de5a4bd7ddd243df1",
+    "references": [
+      "concept-art/companions/CH-04-fox-family.png",
+      "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "concept-art/companions/CH-34-turnaround-r01.png",
+      "concept-art/companions/CH-35-turnaround-r01.png",
+      "design/game-design.md",
+      "concept-art/studio/templates/collection-lineup.layout.json"
+    ],
+    "materials": "Nubbly apricot felt, cream ruff and tail, cocoa paws, peach and butter wing felt with embroidery.",
+    "scale": "Aligned baseline; approximate 1 : 1.25 : 1.5 height (body including ears, excluding tails and wings).",
+    "states": "Hatchling, Emberheart Budling, Cinderveil Bloom; quiet and garden-distance views.",
+    "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+    "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+    "sourceStatus": "Existing CH-04 growth-lineup assignment. Serena directed work on a lineup 2026-12-21. Accepted individual turnarounds stay untouched."
+  }
+}
