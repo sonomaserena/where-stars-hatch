@@ -1,0 +1,31 @@
+{
+  "code": "CH-25",
+  "revision": 1,
+  "category": "expression",
+  "title": "Fern — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "commit": "bc1066b4fb93e69855db492755b1ac89b8c6ada3"
+    },
+    {
+      "path": "concept-art/characters/CH-25-fern.png",
+      "commit": "bc1066b4fb93e69855db492755b1ac89b8c6ada3"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "bc1066b4fb93e69855db492755b1ac89b8c6ada3"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "bc1066b4fb93e69855db492755b1ac89b8c6ada3"
+    }
+  ],
+  "identity": "Exact Fern: warm tan matte felt, rosy cheeks and russet button nose, dark oval eyes, ash-brown yarn curls, separate russet felt mushroom hat with cream appliqué spots and radial textile underside, mustard knit poncho with cream scallops, olive trousers and stitched forest teal boots.",
+  "materials": "Warm felt, ash-brown yarn, russet and cream hat textiles, mustard knit, olive felt and wicker.",
+  "scale": "Matched bust crops, four full-body illustrations and two miniature studies.",
+  "states": "Hollow Neutral; How Distinguished; Oh. Dear.; My Apologies; Let’s Have a Look; You Noticed!; Between Us",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or wardrobe variation.",
+  "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+}

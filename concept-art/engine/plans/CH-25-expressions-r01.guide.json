@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-25-expressions-r01",
+  "planSha256": "34ce8b577be3706a79a62029750176031ed565648a8932b6f058d328d7c2e0df",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact Fern: warm tan matte felt, rosy cheeks and russet button nose, dark oval eyes, ash-brown yarn curls, separate russet felt mushroom hat with cream appliqué spots and radial textile underside, mustard knit poncho with cream scallops, olive trousers and stitched forest teal boots.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "role": "Approved turnaround governs identity and garments.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-25-fern.png",
+      "role": "Original acting and standalone cap and field kit.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-25 — Fern expressions",
+    "expressions.sidebar.character-text": "Approved Fern; no redesign.",
+    "expressions.sidebar.reading-text": "Rapture, theatrical disgust, solemn apology and mischievous delight.",
+    "expressions.sidebar.controls-text": "Same removable hat, felt face, curls and poncho.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Hollow Neutral",
+      "required": true,
+      "subject": "Relaxed lids, polite closed smile.",
+      "purpose": "Hollow Neutral",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "How Distinguished",
+      "required": true,
+      "subject": "Wide soft eyes and small breathy opening, hushed rapture.",
+      "purpose": "How Distinguished",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Oh. Dear.",
+      "required": true,
+      "subject": "Theatrical scrunched nose, eyes squeezed and little frown at a smell.",
+      "purpose": "Oh. Dear.",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "My Apologies",
+      "required": true,
+      "subject": "Downcast eyes, raised inner brow and a sincere downturned mouth.",
+      "purpose": "My Apologies",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Let’s Have a Look",
+      "required": true,
+      "subject": "Focus lowered with pursed lips, a curious examination rather than anger.",
+      "purpose": "Let’s Have a Look",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "You Noticed!",
+      "required": true,
+      "subject": "Delighted open grin on finding someone has noticed the same thing.",
+      "purpose": "You Noticed!",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Between Us",
+      "required": true,
+      "subject": "Side-eye, one lifted brow and mischievous corner smile.",
+      "purpose": "Between Us",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Good Afternoon",
+      "required": true,
+      "subject": "Kneel to greet a rooted mushroom by a stump, hands on knees.",
+      "purpose": "Good Afternoon",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "The Dramatic Recoil",
+      "required": true,
+      "subject": "Lean back from a rooted mushroom with fingers near own nose and other hand at own chest, no effects.",
+      "purpose": "The Dramatic Recoil",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "A Solemn Apology",
+      "required": true,
+      "subject": "Small solemn bow, both hands together on chest, keep the mushroom in place.",
+      "purpose": "A Solemn Apology",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Keep Your Voice Down",
+      "required": true,
+      "subject": "Index finger to lips and other hand grounding an empty original moss-rimmed wicker basket by the handle.",
+      "purpose": "Keep Your Voice Down",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three mini busts: neutral, rapture and apology.",
+      "purpose": "Small & Silent",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: theatrical disgust and mischievous delight.",
+      "purpose": "Still Reads",
+      "from": "CH-25 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "Preview at game scale, rigging and timing are not validated."
+  ]
+}

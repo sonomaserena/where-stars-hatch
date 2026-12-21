@@ -1,0 +1,72 @@
+{
+  "plan": "CH-25-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-25 expression plan §4",
+  "consistency": "Exact Fern: warm tan matte felt, rosy cheeks and russet button nose, dark oval eyes, ash-brown yarn curls, separate russet felt mushroom hat with cream appliqué spots and radial textile underside, mustard knit poncho with cream scallops, olive trousers and stitched forest teal boots.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "role": "Approved turnaround governs identity and garments.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-25-fern.png",
+      "role": "Original acting and standalone cap and field kit.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, no anatomy change, spore effect, ingestion, picking or real-world identification cues."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-25 — Fern expressions",
+    "expressions.sidebar.character-text": "Approved Fern; no redesign.",
+    "expressions.sidebar.reading-text": "Rapture, theatrical disgust, solemn apology and mischievous delight.",
+    "expressions.sidebar.controls-text": "Same removable hat, felt face, curls and poncho.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "brief": {
+    "code": "CH-25",
+    "revision": 1,
+    "category": "expression",
+    "title": "Fern — expressions",
+    "sourceCommit": "bc1066b4fb93e69855db492755b1ac89b8c6ada3",
+    "references": [
+      "concept-art/characters/CH-25-identity-turnaround-r01.png",
+      "concept-art/characters/CH-25-fern.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Warm felt, ash-brown yarn, russet and cream hat textiles, mustard knit, olive felt and wicker.",
+    "scale": "Matched bust crops, four full-body illustrations and two miniature studies.",
+    "states": "Hollow Neutral; How Distinguished; Oh. Dear.; My Apologies; Let’s Have a Look; You Noticed!; Between Us",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or wardrobe variation.",
+    "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+  },
+  "panels": {}
+}
