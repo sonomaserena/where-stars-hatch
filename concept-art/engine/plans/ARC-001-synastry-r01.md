@@ -145,3 +145,10 @@ A warm storybook system sheet for a round rose-shingled cottage whose rooms quie
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. No game change.
+
+## Review record
+
+Founder accepted both synastry pages on December 20, 2026 Pacific, after independent review of the exact images. Concept art only. The twelve anchors and two perspectives follow the furnished plan. Only selected connections appear in Chart view; the everyday cottage has no lines. All examples are invented. Unknown birth time means no house assignment; sharing is private by default. Storyboard details are illustrative and do not supersede accepted prop sheets. Gameplay, contact rules, camera and privacy controls are not verified by these images. No game changes.
+
+- [Page 1 — The Chart in the House](../../places/ARC-001-synastry-r01.png)
+- [Page 2 — What the House Keeps Quiet](../../places/ARC-001-synastry-r01-page-2.png)
