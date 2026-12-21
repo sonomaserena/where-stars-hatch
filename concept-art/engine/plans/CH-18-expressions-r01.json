@@ -1,0 +1,35 @@
+{
+  "code": "CH-18",
+  "revision": 1,
+  "category": "expression",
+  "title": "The Cartographer — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "commit": "9f1108d895861ee4462c41ab7a4312679f9be0ec"
+    },
+    {
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "commit": "9f1108d895861ee4462c41ab7a4312679f9be0ec"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "9f1108d895861ee4462c41ab7a4312679f9be0ec"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "9f1108d895861ee4462c41ab7a4312679f9be0ec"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "9f1108d895861ee4462c41ab7a4312679f9be0ec"
+    }
+  ],
+  "identity": "Same Cartographer as accepted CH-18: warm medium-brown matte felt, dark oval embroidered eyes, one thick side-swept charcoal yarn braid with gold tie on viewer-left in front, cream tasseled scarf with stitched blue map rays, ivory rolled cuffs, ochre-topstitched teal felt vest, dark cuffed trousers, brown boots, and one diagonal strap and map tube with two pencils in applicable views. Same face and costume in every cell.",
+  "materials": "Matte wool felt, dark yarn, teal felt, cream scarf and tan leather.",
+  "scale": "Matched head framing with four full-body moments and two still-read examples.",
+  "states": "Easy Neutral; Good to See You; Checking the Fold; Best of Three?; There I Go Again; Fancy That; I’ll Come Along",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or costume variation, no seasonal recolor.",
+  "sourceStatus": "Serena authorized next sheet. New expression assignment, not a replacement of the accepted turnaround."
+}

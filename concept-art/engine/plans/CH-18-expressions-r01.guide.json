@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-18-expressions-r01",
+  "planSha256": "7780f21f13774e8a017f9597be7d0f8ecc4366106d0e53c765fd099c55acdbad",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Same Cartographer as accepted CH-18: warm medium-brown matte felt, dark oval embroidered eyes, one thick side-swept charcoal yarn braid with gold tie on viewer-left in front, cream tasseled scarf with stitched blue map rays, ivory rolled cuffs, ochre-topstitched teal felt vest, dark cuffed trousers, brown boots, and one diagonal strap and map tube with two pencils in applicable views. Same face and costume in every cell.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "role": "Current accepted character turnaround.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "role": "Original source for tool details and existing expression range only.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-18 — The Cartographer expressions",
+    "expressions.sidebar.character-text": "Accepted character identity; no redesign.",
+    "expressions.sidebar.reading-text": "Competence, quiet surprise, and pleasure in following.",
+    "expressions.sidebar.controls-text": "Same face, cloth and hair throughout.",
+    "expressions.sidebar.sources-text": "Concept only; no rig, timing or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Easy Neutral",
+      "required": true,
+      "subject": "Resting brows and conversational stitched smile.",
+      "purpose": "Easy Neutral",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Good to See You",
+      "required": true,
+      "subject": "Eyes soften and both eyebrows lift just a little, small friendly smile.",
+      "purpose": "Good to See You",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Checking the Fold",
+      "required": true,
+      "subject": "Eyes down, one brow pinched briefly, small concentrated mouth.",
+      "purpose": "Checking the Fold",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Best of Three?",
+      "required": true,
+      "subject": "One brow up, a gently competitive crooked grin, not a glare.",
+      "purpose": "Best of Three?",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "There I Go Again",
+      "required": true,
+      "subject": "Eyes down and aside, brow arcs upward in apology, shy smile.",
+      "purpose": "There I Go Again",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Fancy That",
+      "required": true,
+      "subject": "Gaze upward, eyebrows rise in surprise, tiny curve opens into a small stitched O.",
+      "purpose": "Fancy That",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "I’ll Come Along",
+      "required": true,
+      "subject": "Soft shoulders and a visibly warm closed smile, not surprise.",
+      "purpose": "I’ll Come Along",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Folding the Map",
+      "required": true,
+      "subject": "One full body study with both hands bringing the original blank folded map in toward a crease; no graphic data.",
+      "purpose": "Folding the Map",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Letting Them Lead",
+      "required": true,
+      "subject": "Open stance, one hand lowered from a tiny pointing gesture, leave space ahead; no second person required.",
+      "purpose": "Letting Them Lead",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "A New View",
+      "required": true,
+      "subject": "Long easy stride shifting gaze toward a familiar view; no tool raised.",
+      "purpose": "A New View",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "An Unhurried Lunch",
+      "required": true,
+      "subject": "Quiet seated rest at plain trail edge, hands free, no new furniture or inventory.",
+      "purpose": "An Unhurried Lunch",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small and Silent",
+      "required": true,
+      "subject": "Three minis of concentration, surprise and warm invitation read without sound.",
+      "purpose": "Small and Silent",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: competitive one-brow grin and sheepish self-correction; no motion lines.",
+      "purpose": "Still Reads",
+      "from": "CH-18 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "rigging, timing and mobile review are future production tests."
+  ]
+}

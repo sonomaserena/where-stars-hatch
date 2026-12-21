@@ -1,0 +1,73 @@
+{
+  "plan": "CH-18-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-18 expression plan §4",
+  "consistency": "Same Cartographer as accepted CH-18: warm medium-brown matte felt, dark oval embroidered eyes, one thick side-swept charcoal yarn braid with gold tie on viewer-left in front, cream tasseled scarf with stitched blue map rays, ivory rolled cuffs, ochre-topstitched teal felt vest, dark cuffed trousers, brown boots, and one diagonal strap and map tube with two pencils in applicable views. Same face and costume in every cell.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "role": "Current accepted character turnaround.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-18-the-cartographer.png",
+      "role": "Original source for tool details and existing expression range only.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No new outfit, mirror-flipped braid, changed face, added equipment or human teeth."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-18 — The Cartographer expressions",
+    "expressions.sidebar.character-text": "Accepted character identity; no redesign.",
+    "expressions.sidebar.reading-text": "Competence, quiet surprise, and pleasure in following.",
+    "expressions.sidebar.controls-text": "Same face, cloth and hair throughout.",
+    "expressions.sidebar.sources-text": "Concept only; no rig, timing or phone validation."
+  },
+  "brief": {
+    "code": "CH-18",
+    "revision": 1,
+    "category": "expression",
+    "title": "The Cartographer — expressions",
+    "sourceCommit": "9f1108d895861ee4462c41ab7a4312679f9be0ec",
+    "references": [
+      "concept-art/characters/CH-18-identity-turnaround-r01.png",
+      "concept-art/characters/CH-18-the-cartographer.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Matte wool felt, dark yarn, teal felt, cream scarf and tan leather.",
+    "scale": "Matched head framing with four full-body moments and two still-read examples.",
+    "states": "Easy Neutral; Good to See You; Checking the Fold; Best of Three?; There I Go Again; Fancy That; I’ll Come Along",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or costume variation, no seasonal recolor.",
+    "sourceStatus": "Serena authorized next sheet. New expression assignment, not a replacement of the accepted turnaround."
+  },
+  "panels": {}
+}
