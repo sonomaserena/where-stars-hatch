@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-01-expressions-r01",
+  "planSha256": "0c023184a3c5a080343c274444b43d37f0f24a7cda08487749da39ddedcdd725",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exactly the approved rod-free Angler face: round little handmade doll with medium-deep warm brown fine felt skin, short chestnut yarn curls under a cream woven straw hat with dark muted teal ribbon, two tiny black oval eyes, little closed stitched mouth, natural short brows, olive felt two-button cardigan over sage rib knit, cocoa trousers and honey felt shoes. No new hairstyle, face anatomy, age cues or garments. Same camera, crop, size, exposure and skin tone across all seven portrait controls. Change only brow, eyelid, gaze and mouth stitching with sensitivity to the existing low-key characterization.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "role": "Exact accepted identity and outfit.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "role": "Historical story poses and rod; not a redesign.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-01 — The Angler’s expressions",
+    "expressions.sidebar.character-text": "The Angler; approved CH-01 face and outfit.",
+    "expressions.sidebar.reading-text": "Quiet expressions read in the brows, eyes and stitched mouth.",
+    "expressions.sidebar.controls-text": "Fixed camera, scale, light and skin tone.",
+    "expressions.sidebar.sources-text": "Concept art. No rig, motion or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Quiet neutral",
+      "required": true,
+      "subject": "Front-facing chest-up standard: gently open oval eyes, even brows, tiny closed smile and both warm felt cheeks, same pose and light as all six faces.",
+      "purpose": "Quiet neutral",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Making room",
+      "required": true,
+      "subject": "Brows relaxed and welcoming, eyes soften and the tiny stitched smile warms; no broad grin.",
+      "purpose": "Making room",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Snagged line",
+      "required": true,
+      "subject": "Eyes glance down, one brow tucks inward and the mouth forms a small level line of concentration; no anger, no prop in the face.",
+      "purpose": "Snagged line",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "A ripple",
+      "required": true,
+      "subject": "Eyes look sharply to one side, both brows lift and a tiny stitched O signals brief surprise; never fear.",
+      "purpose": "A ripple",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Caught humming",
+      "required": true,
+      "subject": "Eyes slip down toward the shoes, one brow hitches and the tiny closed smile pulls a touch off center; fond embarrassment, no exaggerated blush.",
+      "purpose": "Caught humming",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Glancing sideways",
+      "required": true,
+      "subject": "Uneven brow and side gaze with a small level closed mouth; dry amusement, not suspicion or wink.",
+      "purpose": "Glancing sideways",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "At ease",
+      "required": true,
+      "subject": "Both lids lower gently, eyebrows level, small content curve, distinct from neutral through the lowered lids; not asleep.",
+      "purpose": "At ease",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Scooting over",
+      "required": true,
+      "subject": "Full Angler seated at one end of the little bench, bracing with one mitten, empty seat easy to read from Wander distance.",
+      "purpose": "Scooting over",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Working the snag",
+      "required": true,
+      "subject": "Upper body inclines, two felt hands near the cardigan button working a single slack thread; shoulders do the acting.",
+      "purpose": "Working the snag",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Looking to the water",
+      "required": true,
+      "subject": "Seated silhouette turns head with body still, short rod kept out of the readable face and torso, a simple ripple cue.",
+      "purpose": "Looking to the water",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Brim touch",
+      "required": true,
+      "subject": "A small glancing brim touch when caught humming, free hand relaxed, no dialogue or music glyph.",
+      "purpose": "Brim touch",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small, no sound",
+      "required": true,
+      "subject": "Four stationary mini portraits of Making room, Snagged line, A ripple, Caught humming, in that order; no color-only codes or music notes.",
+      "purpose": "Small, no sound",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still reads",
+      "required": true,
+      "subject": "One stationary neutral and one stationary caught-humming head at matched small scale; stitch and gaze cue, no animated arrows, sound or timing claim.",
+      "purpose": "Still reads",
+      "from": "CH-01 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Text or glyphs inside the illustrations, anatomy or wardrobe drift, hyperreal skin, teeth, open-mouth cavities, strong emotion, false animation claims.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "reduced-size illustrations are art checks only. Timing and movement implementation belong to later production."
+  ]
+}

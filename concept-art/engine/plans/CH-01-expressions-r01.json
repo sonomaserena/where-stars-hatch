@@ -1,0 +1,31 @@
+{
+  "code": "CH-01",
+  "revision": 1,
+  "category": "expression",
+  "title": "The Angler — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "commit": "f5b31e8d3d5f99a0c30ac78d0b953919a763ff11"
+    },
+    {
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "commit": "f5b31e8d3d5f99a0c30ac78d0b953919a763ff11"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "f5b31e8d3d5f99a0c30ac78d0b953919a763ff11"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "f5b31e8d3d5f99a0c30ac78d0b953919a763ff11"
+    }
+  ],
+  "identity": "Exactly the approved rod-free Angler face: round little handmade doll with medium-deep warm brown fine felt skin, short chestnut yarn curls under a cream woven straw hat with dark muted teal ribbon, two tiny black oval eyes, little closed stitched mouth, natural short brows, olive felt two-button cardigan over sage rib knit, cocoa trousers and honey felt shoes. No new hairstyle, face anatomy, age cues or garments. Same camera, crop, size, exposure and skin tone across all seven portrait controls. Change only brow, eyelid, gaze and mouth stitching with sensitivity to the existing low-key characterization.",
+  "materials": "Matte felt, chestnut yarn, woven straw and teal cloth. Keep stable across poses.",
+  "scale": "Matched neutral and six portraits; four seated body cues and two small still checks. Rendered sizes are illustrative.",
+  "states": "Quiet neutral; Making room; Snagged line; A ripple; Caught humming; Glancing sideways; At ease.",
+  "clearances": "No fit, rig, timing or runtime claims.",
+  "variation": "Facial thread and look direction only in the main grid; body acting below.",
+  "sourceStatus": "Founder pre-approved concept planning; Serena said Continue to this named expression-sheet assignment on 2026-12-21. Final art acceptance is separate."
+}
