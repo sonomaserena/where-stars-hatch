@@ -68,3 +68,7 @@ Celestial Folkcraft felt, fiber, wool and cord against warm parchment with ink-b
 ## Handoff
 
 If accepted, this is the sole turnaround and garment-construction reference. The original keeps standalone satchel, magnifier, notebook and pencil, pressed leaves, twig and leaf studies, plus legacy expressions until a dedicated expression sheet is accepted. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted the exact r01 PNG as concept art. Independent review confirmed all four neutral views, scale pair, three poses, three drawings, four details and eight material swatches. Corrections aligned the rear strap and left-hip satchel with the front, then hid the far-side satchel from the right profile. Use the neutral views for accessory sidedness and the crouch or bent poses for silhouette and gesture only. The original standalone kit and legacy expressions remain in their separate scopes. No scale measurement, fitting, rigging or gameplay validation.

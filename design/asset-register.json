@@ -4208,13 +4208,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-23-clover.png"
+        "concept-art/characters/CH-23-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-23-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 supersedes the original only for turnaround and garment construction. The original remains authoritative for standalone satchel, magnifier, notebook and pencil, pressed-leaf bundle, twig and leaf studies, and legacy expressions pending their separate sheet."
     },
     {
       "id": "CH-23-expressions",
