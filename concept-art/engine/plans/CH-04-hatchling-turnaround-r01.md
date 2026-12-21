@@ -100,3 +100,7 @@ A warm storybook character turnaround of a tiny, round-headed sitting plush fox 
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The family sheet is preserved. No game change.
+
+## Review record
+
+Founder accepted the [Fox Hatchling turnaround](../../companions/CH-04-hatchling-turnaround-r01.png) on December 21, 2026 Pacific after Momo and Selvedge visually reviewed the corrected sheet. The four Moon motifs read separately; the hero views retain the wingless silhouette, asymmetric ear embroidery and upturned brush. The Fire detail uses one teardrop as shorthand for the fan; lavender tint is subtle. Clearance sketches are illustrative, not fit validation. The older family sheet remains unchanged. No game assets or gameplay changed.

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-04-hatchling-turnaround-r01",
-  "planSha256": "befb5752340c1d25986397dd7e70c7c5b19a078cba7c0477a57b9e871b291a4a",
+  "planSha256": "1ec4d4bc0cd82f46a181e3d8e9a3a3c5c8f7178418a668fbd798b0ba6e6e074d",
   "family": "character-turnaround@1",
   "author": "Claude Code",
   "layout": {
