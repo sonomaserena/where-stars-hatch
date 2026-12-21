@@ -1,0 +1,323 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-33-turnaround-r01",
+  "planSha256": "7312bd999e61df3cd1a01ed87189e9df33004f35e73ba1bed115d06a5aaffcb1",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-33 axolotl Bloom, The Moonveil Dragon, kept in look: a small plush celestial water-dragon axolotl of soft rose velvety felt with pearlescent accents and rich embroidery, nose to rump about 165% of the Hatchling, the broad low-set smiling face with large dark oval eyes and soft blush (no long snout, no horns), a longer deeper gently curved body with a raised soft chest and fuller haunches, four substantial rounded webbed paws, a halo of six layered flowing translucent petal-veil gills rooted at the sides of the head, a low soft rounded dorsal fin flowing into a long multilayered silk-like tail veil, two separate fin-wings on the upper back, pearly speckles on the back as family shading. Corrected per D-029 and the genetics: a smooth pearl-cream belly with soft quilted stitching and nothing that reads as scales; rounded webbed toes with no claws; broad rounded flowing pearl-organza fin-wings with soft scalloped edges and radial threads, no pointed tips; the wing on its left sage with a wave-stitched edge, on its right lavender with a scallop-stitched edge, each with a gold crescent facing the other; gill veils on its left edged in waves, on its right in scallops; lavender freckles across the top of each cheek, no forehead star; long sweeping tail veil. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Marshmallow pink",
+      "hex": "#F5D7DE",
+      "valueSource": "The accepted CH-33 sheet's own; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Lotus rose",
+      "hex": "#E7A8C7",
+      "valueSource": "The accepted CH-33 sheet's own; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Pearl cream",
+      "hex": "#FFF2EB",
+      "valueSource": "The accepted CH-33 sheet's own; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Opalescent silk",
+      "hex": "#E4DDF1",
+      "valueSource": "The accepted CH-33 sheet's own; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth; replaces Moonwater Teal."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "role": "Accepted axolotl Bloom. Keep face, gill halo, curved body, chest, tail veil and plush; apply the plan's corrections to colour, wings, paws, belly and Moon mark.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "role": "Accepted axolotl Budling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the scarf fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-33 — Axolotl Bloom",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The Moonveil Dragon sitting up, facing straight on, as §2 with §3: no forehead star, lavender freckles across the top of each cheek, the gill veils on its left edged in waves and on its right in scallops, a smooth pearl-cream belly with soft quilted stitching, rounded webbed paws with no claws, the two rounded fin-wings spread behind its shoulders, sage on its left and lavender on its right, each with a gold crescent facing the other.",
+      "purpose": "Front",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same creature turned three-quarters to its right so its left side faces us: the sage fin-wing with its wave edge and crescent, the curved body, the low dorsal fin and the long tail veil sweeping round.",
+      "purpose": "Three-quarter",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same creature in profile facing right, standing on all four paws: the long curved body, raised chest, fuller haunches, the dorsal fin running into the long tail veil, the fin-wing on the upper back clearly separate from the gill veils.",
+      "purpose": "Side",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same creature from behind: both fin-wings spread, sage on its left and lavender on its right, the two crescents facing each other across the back, the soft dorsal fin, the tail veil fanned wide.",
+      "purpose": "Back",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The axolotl Budling and the Moonveil Dragon side by side on one floor line, the Bloom about 165% of the Hatchling nose to rump against the Budling's 135%, plainly longer and deeper, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: the gill veils fanned clear of the fin-wings, the fin-wings spread, front paws away from the chest, each gap marked.",
+      "purpose": "Open front",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the fin-wing roots on the upper back marked as the attachment, kept apart from the gill roots at the head; the folded-wing envelope over the back; the clearance between wings, veils, dorsal fin and tail veil marked.",
+      "purpose": "Open side",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted scarf, loose and low on the chest, clear of the gill roots and the fin-wing roots, with the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Fin-wings",
+      "required": true,
+      "subject": "The two fin-wings flat and open, close up: rounded, layered pearl-organza, embroidered radial threads, soft undulating scalloped edges; the left sage with a wave-stitched edge, the right lavender with a scallop-stitched edge; a gold crescent on each, facing the other.",
+      "purpose": "Fin-wings",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Five patterns",
+      "required": true,
+      "subject": "Five small pairs of the same rounded pearl fin-wings in plain cream, each with one pattern: half a spot on each wing that meets when folded, paired stars joined by thread, interlocking rounded diamonds, three points in a triangle, mirrored crescents facing each other.",
+      "purpose": "Five patterns",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Veils and marks",
+      "required": true,
+      "subject": "Top row, four single gill veils each edged in one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves. Bottom row, four small Moonveil faces in their halo of veils: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Veils and marks",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three side views of the rump with the silk tail veil: short and rounded, held close; carried in a graceful upward curl; long and sweeping out far behind.",
+      "purpose": "Mars tails",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Pond flight",
+      "required": true,
+      "subject": "Drifting low over the pond more than flying, fin-wings spread, veils streaming, tail veil trailing on the air, seen at the distance the player usually sees it.",
+      "purpose": "Pond flight",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Lotus slumber",
+      "required": true,
+      "subject": "Asleep curled among lotus pads, the tail veil wrapped round, the fin-wings folded over its back like a shelter.",
+      "purpose": "Lotus slumber",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "The water guardian",
+      "required": true,
+      "subject": "Sitting tall on a smooth stone at the water's edge, chest raised, veils fanned, wings half open, calm and watchful.",
+      "purpose": "The water guardian",
+      "from": "CH-33 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, a forehead star, claws, scales, banded belly, beaded ridge, pointed bat-like wing tips or spines, horns, a long snout, wet or rubbery surfaces, the same ornament on both sides, redesign of the accepted face, veils, body or tail veil. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Wingspan target and glow strength are checked when modelled and in the renderer.",
+    "Lengths are estimates until modelled."
+  ]
+}

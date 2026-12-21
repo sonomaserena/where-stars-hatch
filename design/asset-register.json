@@ -4708,6 +4708,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-33-axolotl-bloom.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-33-turnaround-r01.md",
+        "concept-art/engine/plans/CH-33-turnaround-r01.json",
+        "concept-art/engine/plans/CH-33-turnaround-r01.guide.json"
       ]
     },
     {

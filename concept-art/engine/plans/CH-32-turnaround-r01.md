@@ -32,7 +32,7 @@ The old sheet's couple, with its impossible teal replaced:
 | Trait | Rule | On the turnaround |
 | --- | --- | --- |
 | Felt | One colour from each person, leaning about a third | The family's own rose and pearl, untinted, as the base |
-| Wing buds | One per person, in that person's element colour | Bud on its left lavender (a water person), bud on its right sage (an earth person, replacing the teal). The old sheet's sides vary between views; this follows its back view |
+| Wing buds | One per person, in that person's element colour | Bud on its left sage (an earth person, replacing the teal), bud on its right lavender (a water person), matching the Bloom sheet's stated anatomical sides |
 | Bud pattern | The buds hint at the strongest contact the Bloom will wear, or stay plain | Opposition: each bud plain pearlescent felt with one faint embroidered crescent, the two crescents facing each other across the back. No diamonds |
 | Frill ornaments | Each person's Venus shape along the frill edges on their side | Left frills edged in flowing waves (water Venus), right frills in soft scallops (air Venus) |
 | Moon mark | Fire rosier cheeks, water freckles, earth crown spots, air a gold forehead crescent | Water Moon: lavender freckles across the top of each cheek. The forehead star is removed |
@@ -46,10 +46,10 @@ One page, with counts `details` 4 and `materials` 8; the growth page hidden. Art
 
 **Page 1 — Identity, turnaround and clearance**
 
-- **Front** (generate; `identity.turnaround.front`): The axolotl Budling sitting, facing straight on, as §2 with the couple of §3: no forehead star, lavender freckles across the top of each cheek, the frills on its left edged in waves and on its right in scallops, the two water-lily buds just showing over the shoulders, lavender on its left and sage on its right.
-- **Three-quarter** (generate; `identity.turnaround.three-quarter`): The same axolotl turned three-quarters to its right so its left side faces us: the wave-edged frills, the lavender bud with its faint crescent, the long sweeping tail fin curving round.
+- **Front** (generate; `identity.turnaround.front`): The axolotl Budling sitting, facing straight on, as §2 with the couple of §3: no forehead star, lavender freckles across the top of each cheek, the frills on its left edged in waves and on its right in scallops, the two water-lily buds just showing over the shoulders, sage on its left and lavender on its right.
+- **Three-quarter** (generate; `identity.turnaround.three-quarter`): The same axolotl turned three-quarters to its right so its left side faces us: the wave-edged frills, the sage bud with its faint crescent, the long sweeping tail fin curving round.
 - **Side** (generate; `identity.turnaround.side`): The same axolotl in profile facing right: the teardrop body, the webbed paws, the bud on the upper back, the tail fin sweeping long behind.
-- **Back** (generate; `identity.turnaround.back`): The same axolotl from behind: the stitched back seam, the pearly speckles, the frills fanning on both sides, the two buds side by side (lavender on its left, sage on its right) each with one faint crescent facing the other, the tail fin spread wide.
+- **Back** (generate; `identity.turnaround.back`): The same axolotl from behind: the stitched back seam, the pearly speckles, the frills fanning on both sides, the two buds side by side (sage on its left, lavender on its right) each with one faint crescent facing the other, the tail fin spread wide.
 - **Scale** (generate; `identity.scale.lineup`): The axolotl Hatchling and the axolotl Budling side by side on one floor line, the Budling about 135% of the Hatchling nose to rump and visibly fuller, with the toe of a player doll's shoe at the edge for size.
 - **Open front** (supplied; `identity.clearance.open-front`): Front outline in an open pose: the three frills on each side fanned out clear of the cheeks and shoulders, front paws held away from the belly, each gap marked.
 - **Open side** (supplied; `identity.clearance.open-side`): Side outline with the bud bases on the upper back marked as attachment points, the tail fin's root, and the clearance between the buds, the frills and the fin marked.

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-32-turnaround-r01",
-  "planSha256": "a27b2733cdd0f2c24e40d283e791bea7a543f18e6bcb2d5554c6e37e8bd03d26",
+  "planSha256": "6fe9ccd1d0b4a70fa09f5baae48c6972eb0a4996e2ef0cde6941e1b697c4f5c7",
   "family": "character-turnaround@1",
   "author": "Claude Code",
   "layout": {
@@ -14,7 +14,7 @@
       "growth"
     ]
   },
-  "consistency": "The accepted CH-32 axolotl Budling, The Pond Blossom, unchanged in look: a small sitting plush axolotl of soft rose velvety short-pile felt with a pale pearl-cream underside and hand stitching down the back, nose to rump about 135% of the Hatchling, a broad low-set smiling face with large dark oval eyes and soft blush, a full rounded teardrop torso, four webbed mitten paws with rounded toes and embroidered pads, three layered flower-petal gill frills on each side in deeper rose with embroidered veins, a broad flowing layered scalloped tail fin, two compact folded water-lily wing buds on the upper back, pale pearly speckles on the back as family shading. No scales, nothing wet or rubbery. Inherited traits for one example couple: no forehead star; lavender freckles across the top of each cheek (water Moon); frills on its left edged in flowing waves, on its right in soft scallops; bud on its left lavender, on its right sage, each plain pearlescent felt with one faint crescent facing the other; long sweeping tail fin. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "consistency": "The accepted CH-32 axolotl Budling, The Pond Blossom, unchanged in look: a small sitting plush axolotl of soft rose velvety short-pile felt with a pale pearl-cream underside and hand stitching down the back, nose to rump about 135% of the Hatchling, a broad low-set smiling face with large dark oval eyes and soft blush, a full rounded teardrop torso, four webbed mitten paws with rounded toes and embroidered pads, three layered flower-petal gill frills on each side in deeper rose with embroidered veins, a broad flowing layered scalloped tail fin, two compact folded water-lily wing buds on the upper back, pale pearly speckles on the back as family shading. No scales, nothing wet or rubbery. Inherited traits for one example couple: no forehead star; lavender freckles across the top of each cheek (water Moon); frills on its left edged in flowing waves, on its right in soft scallops; bud on its left sage, on its right lavender, each plain pearlescent felt with one faint crescent facing the other; long sweeping tail fin. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
   "swatches": {
     "identity.materials.swatch-1": {
       "name": "Marshmallow pink",
@@ -99,7 +99,7 @@
       "mode": "generate",
       "label": "Front",
       "required": true,
-      "subject": "The axolotl Budling sitting, facing straight on, as §2 with the couple of §3: no forehead star, lavender freckles across the top of each cheek, the frills on its left edged in waves and on its right in scallops, the two water-lily buds just showing over the shoulders, lavender on its left and sage on its right.",
+      "subject": "The axolotl Budling sitting, facing straight on, as §2 with the couple of §3: no forehead star, lavender freckles across the top of each cheek, the frills on its left edged in waves and on its right in scallops, the two water-lily buds just showing over the shoulders, sage on its left and lavender on its right.",
       "purpose": "Front",
       "from": "CH-32 turnaround plan §4",
       "references": [
@@ -112,7 +112,7 @@
       "mode": "generate",
       "label": "Three-quarter",
       "required": true,
-      "subject": "The same axolotl turned three-quarters to its right so its left side faces us: the wave-edged frills, the lavender bud with its faint crescent, the long sweeping tail fin curving round.",
+      "subject": "The same axolotl turned three-quarters to its right so its left side faces us: the wave-edged frills, the sage bud with its faint crescent, the long sweeping tail fin curving round.",
       "purpose": "Three-quarter",
       "from": "CH-32 turnaround plan §4",
       "references": [
@@ -144,7 +144,7 @@
       "mode": "generate",
       "label": "Back",
       "required": true,
-      "subject": "The same axolotl from behind: the stitched back seam, the pearly speckles, the frills fanning on both sides, the two buds side by side (lavender on its left, sage on its right) each with one faint crescent facing the other, the tail fin spread wide.",
+      "subject": "The same axolotl from behind: the stitched back seam, the pearly speckles, the frills fanning on both sides, the two buds side by side (sage on its left, lavender on its right) each with one faint crescent facing the other, the tail fin spread wide.",
       "purpose": "Back",
       "from": "CH-32 turnaround plan §4",
       "references": [

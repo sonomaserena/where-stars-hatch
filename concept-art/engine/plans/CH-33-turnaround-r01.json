@@ -1,0 +1,51 @@
+{
+  "code": "CH-33",
+  "revision": 1,
+  "category": "companion",
+  "title": "Axolotl Bloom — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-32-turnaround-r01.md",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "c2e97d64f7dc62781eb2aacca09e10d3d851bc2f"
+    }
+  ],
+  "identity": "The accepted CH-33 axolotl Bloom, The Moonveil Dragon, kept in look: a small plush celestial water-dragon axolotl of soft rose velvety felt with pearlescent accents and rich embroidery, nose to rump about 165% of the Hatchling, the broad low-set smiling face with large dark oval eyes and soft blush (no long snout, no horns), a longer deeper gently curved body with a raised soft chest and fuller haunches, four substantial rounded webbed paws, a halo of six layered flowing translucent petal-veil gills rooted at the sides of the head, a low soft rounded dorsal fin flowing into a long multilayered silk-like tail veil, two separate fin-wings on the upper back, pearly speckles on the back as family shading. Corrected per D-029 and the genetics: a smooth pearl-cream belly with soft quilted stitching and nothing that reads as scales; rounded webbed toes with no claws; broad rounded flowing pearl-organza fin-wings with soft scalloped edges and radial threads, no pointed tips; the wing on its left sage with a wave-stitched edge, on its right lavender with a scallop-stitched edge, each with a gold crescent facing the other; gill veils on its left edged in waves, on its right in scallops; lavender freckles across the top of each cheek, no forehead star; long sweeping tail veil. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "materials": "Soft rose velvety plush with satin and pearlescent finishes; smooth pearl-cream belly with quilted stitching; translucent layered petal-veil gills and silk tail veil with gold-embroidered edges; pearl-organza fin-wings with embroidered radial threads and gold crescents. Pearl sheen and restrained rim light; no wet, rubbery or scaly surfaces.",
+  "scale": "Nose-to-rump length about 165% of the axolotl Hatchling (D-029); wingspan about 160% of that length. Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround with fin-wings spread; drifting over the pond; asleep among lotus pads under folded wings; watching from a stone.",
+  "clearances": "Gill veils clear of the fin-wings; fin-wing roots on the upper back as attachments, separate from the gill roots; folded-wing envelope over the back; scarf low and loose, clear of gill and wing roots.",
+  "variation": "Five wing patterns by strongest contact; four Venus veil and wing-edge ornaments; four Moon marks; three Mars tail forms; fin-wings in any two element colours.",
+  "sourceStatus": "CH-33 accepted December 11 (D-046) under D-029; this redraw keeps its look and removes the teal, the forehead star, the claws and the scale-like belly and ridge, rounds the fin-wings as D-029 describes, and adds the three Mars tails per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
