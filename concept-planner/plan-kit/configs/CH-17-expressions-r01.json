@@ -1,0 +1,73 @@
+{
+  "plan": "CH-17-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-17 expression plan §4",
+  "consistency": "The same mature short round Gardener from CH-17, rich warm brown matte wool felt, dark stitched oval eyes, charcoal curls with the same front silver streak, ink-blue speckled wrap and crown knot, rust knit, cream cuffs, ochre scalloped two-pocket moon-stitch apron, brown trousers, moss shoes. Keep the same base palettes, size and facial construction. No new outfit or props in facial grid.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "required": true,
+      "role": "Approved expression identity and clothing anchor."
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "required": true,
+      "role": "Original Gardener and gesture vocabulary."
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-17 — The Gardener expressions",
+    "expressions.sidebar.character-text": "Approved Gardener identity; no redesign.",
+    "expressions.sidebar.reading-text": "Quiet conviction, a change of mind, then delight.",
+    "expressions.sidebar.controls-text": "Same felt face, camera, and clothing.",
+    "expressions.sidebar.sources-text": "Concept art only. No animation or phone validation."
+  },
+  "brief": {
+    "code": "CH-17",
+    "revision": 1,
+    "category": "expression",
+    "title": "The Gardener — Expressions",
+    "sourceCommit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9",
+    "references": [
+      "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "concept-art/characters/CH-17-the-gardener.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Fine matte felt, indigo cloth, gray-streaked yarn, rust knit and ochre canvas.",
+    "scale": "Matched head framing with four full-body moments and two still-read examples.",
+    "states": "Quiet neutral; Pleased to see you; That shouldn’t work; I rather like it; A little embarrassed; A good colour; Come and look",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or costume variation, no seasonal recolor.",
+    "sourceStatus": "Continue authorized by founder on Dec 21; final artistic approval separate."
+  },
+  "panels": {}
+}

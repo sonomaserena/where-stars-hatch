@@ -1,0 +1,35 @@
+{
+  "code": "CH-17",
+  "revision": 1,
+  "category": "expression",
+  "title": "The Gardener — Expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "commit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9"
+    },
+    {
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "commit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "a28e1bf0a9b48552264ab3e72f32589bff63d7e9"
+    }
+  ],
+  "identity": "The same mature short round Gardener from CH-17, rich warm brown matte wool felt, dark stitched oval eyes, charcoal curls with the same front silver streak, ink-blue speckled wrap and crown knot, rust knit, cream cuffs, ochre scalloped two-pocket moon-stitch apron, brown trousers, moss shoes. Keep the same base palettes, size and facial construction. No new outfit or props in facial grid.",
+  "materials": "Fine matte felt, indigo cloth, gray-streaked yarn, rust knit and ochre canvas.",
+  "scale": "Matched head framing with four full-body moments and two still-read examples.",
+  "states": "Quiet neutral; Pleased to see you; That shouldn’t work; I rather like it; A little embarrassed; A good colour; Come and look",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or costume variation, no seasonal recolor.",
+  "sourceStatus": "Continue authorized by founder on Dec 21; final artistic approval separate."
+}

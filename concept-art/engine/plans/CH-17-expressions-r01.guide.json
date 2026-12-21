@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-17-expressions-r01",
+  "planSha256": "3b061c0f583ce19e15c28246708f27dc9776c7589c683da6546ff388c30facd5",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "The same mature short round Gardener from CH-17, rich warm brown matte wool felt, dark stitched oval eyes, charcoal curls with the same front silver streak, ink-blue speckled wrap and crown knot, rust knit, cream cuffs, ochre scalloped two-pocket moon-stitch apron, brown trousers, moss shoes. Keep the same base palettes, size and facial construction. No new outfit or props in facial grid.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+      "required": true,
+      "role": "Approved expression identity and clothing anchor."
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "required": true,
+      "role": "Original Gardener and gesture vocabulary."
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-17 — The Gardener expressions",
+    "expressions.sidebar.character-text": "Approved Gardener identity; no redesign.",
+    "expressions.sidebar.reading-text": "Quiet conviction, a change of mind, then delight.",
+    "expressions.sidebar.controls-text": "Same felt face, camera, and clothing.",
+    "expressions.sidebar.sources-text": "Concept art only. No animation or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Quiet neutral",
+      "required": true,
+      "subject": "Front view, resting brows and calm tiny smile.",
+      "purpose": "Quiet neutral",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Pleased to see you",
+      "required": true,
+      "subject": "Soft eyes and slightly upturned mouth, both brows relaxed.",
+      "purpose": "Pleased to see you",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "That shouldn’t work",
+      "required": true,
+      "subject": "One brow raised, glance across, small doubtful mouth.",
+      "purpose": "That shouldn’t work",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "I rather like it",
+      "required": true,
+      "subject": "The skeptical brow settles; one corner lifts in an involuntary smile.",
+      "purpose": "I rather like it",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "A little embarrassed",
+      "required": true,
+      "subject": "Gaze dips to one side, smile tight and small, shoulders stay relaxed.",
+      "purpose": "A little embarrassed",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "A good colour",
+      "required": true,
+      "subject": "Eyes brighten and lips form a contained, pleased smile.",
+      "purpose": "A good colour",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Come and look",
+      "required": true,
+      "subject": "Eyebrows lift, smile broadens visibly; curious excitement, not a shout.",
+      "purpose": "Come and look",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Considering a pair",
+      "required": true,
+      "subject": "Mittens folded low, looking carefully between two unpicked blooms.",
+      "purpose": "Considering a pair",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "A better angle",
+      "required": true,
+      "subject": "Small sideways lean that changes their sightline, one foot stepping to the side.",
+      "purpose": "A better angle",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Fixing a cuff",
+      "required": true,
+      "subject": "Glance at one sleeve while gently turning its cuff, no new outfit.",
+      "purpose": "Fixing a cuff",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "A quiet rest",
+      "required": true,
+      "subject": "Seated on a low simple garden edge, boots grounded, hands resting.",
+      "purpose": "A quiet rest",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small and silent",
+      "required": true,
+      "subject": "Repeat three tiny face crops: doubt, reconsidering, come and look; readable without sound or color alone.",
+      "purpose": "Small and silent",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still reads",
+      "required": true,
+      "subject": "Two frozen busts: pleased to see you and a little embarrassed; no animation cues.",
+      "purpose": "Still reads",
+      "from": "CH-17 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "Different scarf wrap or skin tone, new costume, teeth, captions inside illustrations, oversized anime expression.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "handheld legibility, animation and rigging are future production tests."
+  ]
+}
