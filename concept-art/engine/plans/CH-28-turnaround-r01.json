@@ -1,0 +1,47 @@
+{
+  "code": "CH-28",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bunny Budling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "concept-art/companions/CH-29-bunny-bloom.png",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "2f66667d6ac2b38d2425d7a340244f9614e0f20f"
+    }
+  ],
+  "identity": "The accepted CH-28 bunny Budling, unchanged in look: a small sitting plush bunny of pearl-white felt with visible hand stitching down the centre seam, a round head about 45% of its height, large dark oval eyes set wide, a tiny pink nose, a small w-shaped mouth, soft rosy cheeks, long floppy pink-lined ears hanging past the cheeks to the shoulders, a plump belly, developed paws with stitched toes, a fluffy pom-pom tail, and two closed flower-petal wing buds side by side high on the back, embroidered with fine vine lines. 1.25× the Hatchling. Inherited traits for one invented couple: left bud peach, right bud lavender; left inner ear embroidered with three tapered teardrops, right inner ear with soft scallops; cheeks a little rosier (both Moons fire); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Pearl-white wool felt with hand stitching; pink felt ear linings; embroidered thread ornaments; soft fluffy pom-pom; petal-shaped felt wing buds with vine embroidery. Matte, visible fibre.",
+  "scale": "1.25× the bunny Hatchling (game design §5). Real height an estimate until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround; hop; hugging its tail; practising with its wing buds.",
+  "clearances": "Ears separate from cheeks and shoulders; paws separate from belly; bud bases are attachment points clear of the ears and tail; sweater with bud holes, tail free, ears outside the collar.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; wing buds in any two element colours.",
+  "sourceStatus": "CH-28 accepted December 8 (D-028); this redraw keeps its look and corrects the genetics per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

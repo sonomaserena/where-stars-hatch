@@ -1,0 +1,325 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-28-turnaround-r01",
+  "planSha256": "280a7a71dffffe715820d45cba5a66d29948991b57afed8e348208823d3ac950",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 7
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-28 bunny Budling, unchanged in look: a small sitting plush bunny of pearl-white felt with visible hand stitching down the centre seam, a round head about 45% of its height, large dark oval eyes set wide, a tiny pink nose, a small w-shaped mouth, soft rosy cheeks, long floppy pink-lined ears hanging past the cheeks to the shoulders, a plump belly, developed paws with stitched toes, a fluffy pom-pom tail, and two closed flower-petal wing buds side by side high on the back, embroidered with fine vine lines. 1.25× the Hatchling. Inherited traits for one invented couple: left bud peach, right bud lavender; left inner ear embroidered with three tapered teardrops, right inner ear with soft scallops; cheeks a little rosier (both Moons fire); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Pearl felt",
+      "hex": "#F8DCC2",
+      "valueSource": "Sampled from the accepted CH-28 lit felt; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Ear pink",
+      "hex": "#EEB39F",
+      "valueSource": "Sampled from the accepted CH-28 inner ear; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Eye brown",
+      "hex": "#583D29",
+      "valueSource": "Sampled from the accepted CH-28 eye; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "role": "Accepted bunny Budling. Keep face, eyes, ears, build, felt, stitching and bud shape exactly; replace only the ear embroidery and match the genetics in the plan.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Accepted bunny Hatchling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-29-bunny-bloom.png",
+      "role": "Accepted bunny Bloom, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-28 — Bunny Budling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The bunny Budling sitting, facing straight on, as §2 with the invented couple of §3: left ear lined with three embroidered tapered teardrops, right ear with a short run of soft scallops, cheeks a little rosier, both wing buds just visible over the shoulders, left peach and right lavender.",
+      "purpose": "Front",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bunny turned three-quarters to its left, so the left ear's teardrops, the peach bud and the round pom-pom tail all show.",
+      "purpose": "Three-quarter",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same bunny in profile facing right: the long ear hanging past the cheek to the shoulder, the two buds on the upper back, the pom-pom tail, the plump belly and the stitched paws.",
+      "purpose": "Side",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same bunny from behind: the centre seam, both ears hanging, the two buds side by side between the shoulders (peach on its left, lavender on its right), the pom-pom tail low.",
+      "purpose": "Back",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The bunny Hatchling and the bunny Budling sitting side by side on the same floor line, the Budling 1.25× the Hatchling, both facing three-quarters, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in a rig-friendly open pose: ears lifted clear of the cheeks and shoulders, front paws away from the belly, the gap at each ear root and armpit marked. The real pose lets the ears rest on the body; the model must still keep them separate.",
+      "purpose": "Open front",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the ears lifted back, the buds' bases on the upper back marked as attachment points, and the clearance between the buds, the ears and the tail marked.",
+      "purpose": "Open side",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted sweater: the neck opening, the two holes for the wing buds, the tail left free and the ears outside the collar, with the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear ornaments",
+      "required": true,
+      "subject": "Four inner ears side by side, each lined in pink and embroidered with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves. Then one bunny head from the front with two different ears, to show they differ by side.",
+      "purpose": "Ear ornaments",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small bunny faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views of the rump, each with a pom-pom: short and round tucked close; a pom-pom carried on a short upward curl; a longer plumed pom-pom that sweeps out and down.",
+      "purpose": "Mars tails",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Wing buds",
+      "required": true,
+      "subject": "The two closed petal buds close up from behind, embroidered vine lines and soft felt, one peach and one lavender, then the same pair in sage and butter yellow to show they take each person's colour.",
+      "purpose": "Wing buds",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Hop",
+      "required": true,
+      "subject": "A gentle hop seen at the distance the player usually sees it in the garden: ears lifting and trailing, paws tucked, tail bobbing.",
+      "purpose": "Hop",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Hugging its tail",
+      "required": true,
+      "subject": "The Budling curled round, hugging its own pom-pom tail with both front paws, eyes closed and happy.",
+      "purpose": "Hugging its tail",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Practising",
+      "required": true,
+      "subject": "Standing a little tall with its chest out, the two wing buds twitching and parting just slightly as it tries to flutter them, ears perked as high as floppy ears go.",
+      "purpose": "Practising",
+      "from": "CH-28 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, glyphs, star-on-a-stem ear embroidery, the same ornament in both ears, open or unfolded wings, scales, claws, redesign of the accepted face, build or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Felt tint is shown in the game's renderer, not drawn here.",
+    "Real heights are estimates until modelled."
+  ]
+}
