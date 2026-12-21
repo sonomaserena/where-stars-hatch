@@ -105,3 +105,10 @@ Face panels, front-facing head and shoulders with the ear tips in frame, eyes on
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. CH-08 is preserved. No game change.
+
+## Review record
+
+Founder accepted both Bunny Hatchling expression pages in the Lantern Workshop, after independent review of the exact PNGs. The accepted model’s clay views inform shape, supported by the family sheet and the bunny expression row in CH-08. The sheets show fourteen expressions, four full-body poses, muted happy and held stretch alternatives, and two five-step returns ending on the same pixel-identical neutral portrait. Tiny scallops and teardrops stay on their own ear linings where visible; ear tips bend at the middle. No wings or wing buds. Wink, open mouth and puffed cheeks are artistic targets. Hop and stretch are not play-tested. No model, animation, audio, or game changes.
+
+- [Page 1 — The Bunny Hatchling](../../companions/CH-06-hatchling-expressions-r01.png)
+- [Page 2 — From Peak to Quiet](../../companions/CH-06-hatchling-expressions-r01-page-2.png)
