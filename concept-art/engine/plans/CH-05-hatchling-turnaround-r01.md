@@ -101,3 +101,7 @@ A warm storybook character turnaround of a tiny, very round sitting plush bear c
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The family sheet is preserved. No game change.
+
+## Review record
+
+Founder accepted the [Bear Hatchling turnaround](../../companions/CH-05-hatchling-turnaround-r01.png) on December 21, 2026 Pacific after independent visual review. The wingless cub retains leaf and scallop embroidery, the gold crescent and the short cream pom-pom. All four Moon and three Mars studies read distinctly. Color and clearance studies are illustrative, not production materials or fit validation. The family art and in-game model are unchanged.
