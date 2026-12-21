@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "f155af26ad8a045956eaf8b04870174c78cef9d065c49063767dcc567fbe360f",
+   "sha256": "e9be0e80948e867329ffa22f01a54460ae627a52ec8909779d3957652a48a662",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,8 +13,8 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 102,
-   "sha256": "4ec2d19d73794b122e057bfb4fe3ea2280cc7b398c6992fb31d810cbe507e14e"
+   "count": 103,
+   "sha256": "7b2b3ee2b8e39e26db4749b6cba6b80f05d14bb3c060caeb720a0535e1c598fc"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1340,7 +1340,16 @@
    "layout": "character-turnaround@1"
   },
   "CH-05-hatchling-expressions": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-05-hatchling-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-05-hatchling-expressions-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -3381,9 +3390,9 @@
  ],
  "validation": {
   "counts": {
-   "error": 12,
+   "error": 14,
    "warning": 12,
-   "info": 32
+   "info": 33
   },
   "issues": [
    {
@@ -3412,6 +3421,20 @@
     "code": "stale-plan",
     "subject": "CH-04-hatchling-turnaround",
     "text": "planPaths names concept-art/engine/plans/CH-04-hatchling-turnaround-r01.guide.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-05-hatchling-expressions",
+    "text": "planPaths names concept-art/engine/plans/CH-05-hatchling-expressions-r01.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-05-hatchling-expressions",
+    "text": "planPaths names concept-art/engine/plans/CH-05-hatchling-expressions-r01.guide.json, which the Studio build did not find.",
     "action": "Correct the register pointer."
    },
    {
@@ -3699,6 +3722,13 @@
     "code": "register-pointer",
     "subject": "CH-04-hatchling-expressions",
     "text": "Plan CH-04-hatchling-expressions-r02 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
+   },
+   {
+    "level": "info",
+    "code": "register-pointer",
+    "subject": "CH-05-hatchling-expressions",
+    "text": "Plan CH-05-hatchling-expressions-r01 is approved; register status is still unverified (expected until artwork is registered).",
     "action": "No action unless artwork exists."
    },
    {

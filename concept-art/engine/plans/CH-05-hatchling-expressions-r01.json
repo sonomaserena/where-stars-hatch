@@ -1,0 +1,71 @@
+{
+  "code": "CH-05",
+  "revision": 1,
+  "category": "expression",
+  "title": "Bear Hatchling — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-bear.glb",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "5840c8fa7fdc79739a6bc6adfbec274003274b56"
+    }
+  ],
+  "identity": "The bear Hatchling as the accepted game model assets/hatchlings/hatchling-bear.glb (SHA-256 d8904835…) is shaped, per its clay model views, except its bushy tail, with CH-05 and CH-08 behind it, wearing the CH-30 couple: tiny, compact, very round sitting plush bear cub of honey-tan nubbly felt with stitched seams, the big round head about as wide as the body, full cheeks, round rose-lined ears set high (the one on its right embroidered with tiny rounded leaves, the one on its left with tiny scallops), a small gold crescent embroidered on the forehead, cream oval muzzle and belly patch, large dark oval eyes with one white highlight, small dark nose, gentle smile, soft blush, broad soft paws, a small round cream pom-pom tail, never bushy. The round ears barely move. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty.",
+  "materials": "Matte honey nubbly felt, no fur shine; glossy dark eyes only. Game reference colours: base #C6955B, belly #F3DFBB, muzzle #F4DBB7, inner ear #96623E, nose #604038, blush #E58D8D, eyes #3b2f4a. Coat, ear ornaments, forehead crescent and pom-pom are chart-driven and never change with expression.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line; full-body panels at one figure scale on one ground line. Head about 50% of body height excluding ears.",
+  "states": "Neutral reference; 6 + 7 expression panels; four body poses (big stretch, paw pat, deliberate step, belly sit); a muted happy still and a reduced-motion held stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+  "clearances": "Character reference, not a physical asset. The model exists with hind-foot steps and still ears; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail, a step and a reduced-motion hold. Mouth shapes, wink, gaze, cheek puff and front-paw poses are targets beyond the rig.",
+  "variation": "Lid and mouth curves, smile size, head tilt and blush strength may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, anatomy or colours needs a new revision.",
+  "sourceStatus": "Model views, CH-05, CH-08 and game code inspected firsthand by Claude Code at 5840c8f. Pattern from the founder-approved CH-04-hatchling-expressions r02. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

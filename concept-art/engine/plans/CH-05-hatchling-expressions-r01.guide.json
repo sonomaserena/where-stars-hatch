@@ -1,0 +1,513 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-05-hatchling-expressions-r01",
+  "planSha256": "f7dc6dfa1ca5700643c626ba88539bb5f883e859c4a3002ca4ea78aad34f5bbf",
+  "family": "expression-sheet@1",
+  "author": "Claude Code, December 21, 2026, with the r01 plan. Organizes the plan per panel; adds no new content.",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 4,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "The same bear Hatchling in every picture, matching the accepted game model's shape in the model views: tiny, compact, very round sitting plush bear cub of honey-tan nubbly felt with stitched seams, the big round head about as wide as the body, full cheeks, round rose-lined ears set high (the one on its right embroidered with tiny rounded leaves, the one on its left with tiny scallops), a small gold crescent embroidered on the forehead, cream oval muzzle and belly patch, large dark oval eyes with one white highlight, small dark nose, gentle smile, soft blush, broad soft paws, a small round cream pom-pom tail, never bushy. The round ears barely move. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+  "references": [
+    {
+      "id": "model",
+      "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+      "role": "shape: clay renders of the accepted game model hatchling-bear.glb, four sides; replace its bushy tail with the round pom-pom",
+      "required": true
+    },
+    {
+      "id": "ch05",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "the bear's face, felt, colour and movements; the sheet the model was made from",
+      "required": true
+    },
+    {
+      "id": "ch08",
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "role": "the original eight hatchling states and sleepy stretch, bear row",
+      "required": false
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-05 — Bear Hatchling",
+    "expressions.header.kicker": "EXPRESSION SHEET · R01",
+    "expressions.footer.status": "CH-05 hatchling-expressions · r01 · Plan approved · Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "The bear Hatchling as the game's model shows it: the roundest, slowest and steadiest. Honey felt, cream muzzle, gold crescent. No wing buds yet.",
+    "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08; happy, bashful, confused, proud and pouty are new. The face and big head carry it; the ears barely move.",
+    "expressions.sidebar.controls-text": "Game today: lids, head roll, ear lift, mouth width, hind-foot step. Mouth shapes, wink, gaze, cheek puff and front-paw poses are targets beyond the rig.",
+    "expressions.sidebar.sources-text": "CH-05 hatchling-expressions r01 · source 5840c8f · model views, CH-05, CH-08 and game code inspected.",
+    "expressions.expressions.note": "Original states from CH-08 · happy new",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls with bear-specific deformation: eyelids, mouth, blush, cheeks and head carry the feeling; the round ears barely move. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds. Coat, ear ornaments, forehead crescent and pom-pom never change with expression. Muted and reduced-motion reads require no sound or motion."
+  },
+  "swatches": "plan",
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "label": "NEUTRAL",
+      "sublabel": "Fixed reference · return pose",
+      "required": true,
+      "order": 1,
+      "purpose": "The fixed reference every other panel matches and every state returns to.",
+      "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+      "subject": "Front-facing head and shoulders, front paws just visible: eyes open and round, small closed smile, ears round and upright, gold crescent on the forehead. Matches the model views' front.",
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ],
+      "exclude": "Wing buds, a bushy tail, text."
+    },
+    "expressions.expressions.expression-1": {
+      "label": "HAPPY",
+      "required": true,
+      "purpose": "The happy state.",
+      "from": "Plan §4: Happy (new, proposed)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Bright round open eyes, small open smile, cheeks lifted.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "label": "DELIGHTED",
+      "required": true,
+      "purpose": "The delighted state.",
+      "from": "Plan §4: Delighted (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in upward arcs, wide open smile, cheeks round.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "label": "CURIOUS",
+      "required": true,
+      "purpose": "The curious state.",
+      "from": "Plan §4: Curious (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small smile, the big head tilted, ears turned a little forward.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "label": "SLEEPY",
+      "required": true,
+      "purpose": "The sleepy state.",
+      "from": "Plan §4: Sleepy (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in downward arcs, the heavy head lowered and nodding, mouth small.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "label": "SURPRISED",
+      "required": true,
+      "purpose": "The surprised state.",
+      "from": "Plan §4: Startled / surprised (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes wide, small round open mouth, head drawn back, ears pricked; the milder intensity.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "label": "CONTENT",
+      "required": true,
+      "purpose": "The content state.",
+      "from": "Plan §4: Content (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes closed in soft upward arcs, small closed smile, head settled.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-1": {
+      "label": "AFFECTIONATE",
+      "required": true,
+      "purpose": "The affectionate state.",
+      "from": "Plan §4: Affectionate (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Soft round eyes, gentle smile, deeper blush, head leaning in.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-2": {
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "purpose": "The mischievous state.",
+      "from": "Plan §4: Mischievous (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. One eye winking, sly half-smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-3": {
+      "label": "DETERMINED",
+      "required": true,
+      "purpose": "The determined state.",
+      "from": "Plan §4: Determined (CH-08)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Upper lids angled down toward the nose, eyes round, small firm mouth, chin down, both paws planted.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-4": {
+      "label": "BASHFUL",
+      "required": true,
+      "purpose": "The bashful state.",
+      "from": "Plan §4: Bashful (new, proposed)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Eyes glancing down and aside, deeper blush, one broad paw near the cheek.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-5": {
+      "label": "CONFUSED",
+      "required": true,
+      "purpose": "The confused state.",
+      "from": "Plan §4: Confused (new, proposed)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Head tilted the other way, one ear turned out, eyes round, small wavering mouth.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-6": {
+      "label": "PROUD",
+      "required": true,
+      "purpose": "The proud state.",
+      "from": "Plan §4: Proud (new, proposed)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Chin up, eyes half-lidded and pleased, round belly out, small smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.more.more-7": {
+      "label": "UPSET / POUTY",
+      "required": true,
+      "purpose": "The upset / pouty state.",
+      "from": "Plan §4: Upset / pouty (new, proposed)",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Lids lowered, eyes downcast, cheeks puffed, small downturned mouth, head low; a gentle sulk, never distress.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "expressions.body.body-1": {
+      "label": "BIG STRETCH",
+      "required": true,
+      "purpose": "The bear's big sleepy stretch, kept from CH-08.",
+      "from": "Plan §5 page 1: BODY (1); game design: family-specific sleepy stretch",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. Big sleepy stretch: both front paws raised high, eyes closed, mouth open in a wide yawn-smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "expressions.body.body-2": {
+      "label": "PAW PAT",
+      "required": true,
+      "purpose": "The bear's broad soft paws.",
+      "from": "Plan §5 page 1: BODY (2); game design bear movements",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. Patting the ground with one broad paw, head down to look, curious eyes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "expressions.body.body-3": {
+      "label": "DELIBERATE STEP",
+      "required": true,
+      "purpose": "The bear's slow deliberate step.",
+      "from": "Plan §5 page 1: BODY (3); game design bear movements",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. A slow deliberate step, one back foot forward, head up, calm face.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "expressions.body.body-4": {
+      "label": "BELLY SIT",
+      "required": true,
+      "purpose": "The bear's roundness, sitting back.",
+      "from": "Plan §5 page 1: BODY (4); the roundest family",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. Sitting back on its rump, both paws resting on its round belly, eyes softly closed, content.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "expressions.mute.muted": {
+      "label": "MUTED",
+      "required": true,
+      "purpose": "Happy reads with sound off: ears, eyes and posture carry it.",
+      "from": "Plan §5 page 1: MUTED",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. One still happy pose: bright eyes, lifted cheeks, chest open, paws relaxed. No sound marks or motion lines.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "label": "REDUCED MOTION",
+      "required": true,
+      "purpose": "The held key pose that replaces the animated sleepy stretch.",
+      "from": "Plan §5 page 1: REDUCED MOTION",
+      "subject": "Full body, feet on the ground line, same figure scale in every body panel. The big stretch held as a single key pose, paws raised, eyes closed. No motion lines.",
+      "match": [
+        "expressions.body.body-1"
+      ],
+      "references": [
+        "model",
+        "ch05",
+        "ch08"
+      ]
+    },
+    "strip.strip.step-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted at its peak: eyes squeezed shut, mouth wide open, cheeks round.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip.step-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Delighted easing: mouth less open, eyes still closed in arcs.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip.step-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes opening, broad closed smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip.step-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: eyes open, faint smile.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip.step-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Delighted easing evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP A",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip-b.step-b-1": {
+      "label": "STEP 1",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startled at its strongest: eyes widest, head drawn back, ears pricked, mouth a small round O, pom-pom puffed.",
+      "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip-b.step-b-2": {
+      "label": "STEP 2",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Startle easing: head settling forward, mouth smaller.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip-b.step-b-3": {
+      "label": "STEP 3",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Halfway: eyes less wide, mouth closing.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip-b.step-b-4": {
+      "label": "STEP 4",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Nearly neutral: head settled, face soft.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    },
+    "strip.strip-b.step-b-5": {
+      "label": "STEP 5",
+      "required": true,
+      "purpose": "Startled settling evenly back to neutral.",
+      "from": "Plan §5 page 2: STRIP B",
+      "subject": "Front-facing head and shoulders, front paws just visible, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+      "match": [
+        "expressions.neutral.neutral"
+      ],
+      "references": [
+        "model",
+        "ch08",
+        "ch05"
+      ]
+    }
+  },
+  "open": [
+    "No runtime study of the bear exists; colour comes from the game's code values, shape from the clay model views.",
+    "Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest and front-paw poses go beyond the current rig; extending the model is separate work."
+  ]
+}
