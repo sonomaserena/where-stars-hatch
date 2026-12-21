@@ -68,3 +68,7 @@ Celestial Folkcraft cloth doll, four matching views and illustrative scale, diag
 ## Handoff
 
 Upon artistic acceptance, make the new sheet the only active turnaround. Preserve the original for its standalone basket, apple and pencil studies. Expressions and the game are unchanged.
+
+## Review — 2026-12-21
+
+Founder accepted r01 as concept art. It is the sole active turnaround; the original remains authoritative for the standalone basket, apple/stem and pencil studies. The main views govern apple pocket placement; one close-up groups two apples. The rear view preserves the anatomical boot, cuff and patch sides established by the front. No fit, color calibration, rigging or gameplay validation.
