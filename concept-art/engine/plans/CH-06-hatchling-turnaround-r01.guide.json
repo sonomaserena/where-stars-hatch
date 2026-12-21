@@ -1,0 +1,323 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-06-hatchling-turnaround-r01",
+  "planSha256": "326cf1e24f4afd31a1ad3606b408738e5a2f461952acb72c56452bee0fe0e1f6",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 7
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted bunny Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-06 family sheet: a tiny, compact, plump sitting bunny, the very round head nearly as wide as the body, very full cheeks, tiny front paws held together, round back feet, tall upright ears set close, a small round pom-pom tail; pearl-white felt with stitched seams down the face, crown, back and ear rims; pink ear linings and blush; large dark oval eyes, tiny pink nose, small w-shaped mouth. No wing buds. Inherited traits for the CH-28 couple: left ear lined with tiny embroidered tapered teardrops, right ear with tiny soft scallops; deeper rosy cheeks (both Moons fire); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Pearl felt",
+      "hex": "#F8DCC2",
+      "valueSource": "Sampled from the accepted CH-28 sheet; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Ear pink",
+      "hex": "#EEB39F",
+      "valueSource": "Sampled from the accepted CH-28 inner ear; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Eye brown",
+      "hex": "#583D29",
+      "valueSource": "Sampled from the accepted CH-28 eye; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "model",
+      "path": "concept-art/companions/model-views/CH-06-hatchling-model-views.png",
+      "role": "Clay renders of the founder-accepted in-game bunny Hatchling model, front, three-quarter, side and back. Match this shape exactly.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Founder-supplied bunny family sheet; the top row is the Hatchling. Use for face, felt and colour.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "role": "Accepted bunny Budling, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-06 — Bunny Hatchling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The bunny Hatchling sitting, facing straight on, as §2 with the couple of §3, its shape matching the model's front view: upright ears, the left lined with tiny embroidered teardrops and the right with tiny scallops, very full rosy cheeks, tiny paws together.",
+      "purpose": "Front",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bunny turned three-quarters to its right so its left side faces us, matching the model's three-quarter view: the teardrop ear, the round body, the pom-pom tail just showing.",
+      "purpose": "Three-quarter",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same bunny in profile facing right, matching the model's side view: the tall ear, the round cheek, the tiny front paw, the back foot and the pom-pom tail.",
+      "purpose": "Side",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same bunny from behind, matching the model's back view: the seam down the crown and back, both ears, the round pom-pom tail low.",
+      "purpose": "Back",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The bunny Hatchling sitting beside the felt egg it came from, opened like petals, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "family",
+        "model",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline of the model in an open pose: ears apart, front paws held off the belly, the gaps at the ear roots and armpits marked.",
+      "purpose": "Open front",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the ears' roots and the tail root marked, and the clearance between the ears and the back marked for the moment they lie flat.",
+      "purpose": "Open side",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing a very small knitted sweater from Mrs. Birdsong: the neck opening, the tail left free, the ears outside, the fit points marked. No bud holes yet.",
+      "purpose": "Clothing",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear ornaments",
+      "required": true,
+      "subject": "Four small upright pink-lined ears side by side, each embroidered with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+      "purpose": "Ear ornaments",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small Hatchling faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views of the tiny rump, each with a pom-pom: short and round; a pom-pom on a short upward curl; a longer plumed pom-pom that sweeps out.",
+      "purpose": "Mars tails",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Two colours",
+      "required": true,
+      "subject": "Three small front views of the same Hatchling, each felted with a different couple's two colours, leaning only about a third so each is still plainly a pearl bunny: peach with a lavender belly and ear linings; sage with butter; lavender with peach.",
+      "purpose": "Two colours",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Ear twitch",
+      "required": true,
+      "subject": "Sitting, one ear twitching, eyes wide, seen at the distance the player usually sees it.",
+      "purpose": "Ear twitch",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Tiny hop",
+      "required": true,
+      "subject": "A small, slightly stumbling hop, ears flopping back, paws tucked.",
+      "purpose": "Tiny hop",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Curled up",
+      "required": true,
+      "subject": "Curled into a ball asleep, ears laid back along its body, the pom-pom tail tucked round.",
+      "purpose": "Curled up",
+      "from": "CH-06 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, floppy ears, wing buds or wings, the same ornament in both ears, a shape that departs from the model views, claws. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "The model views are untextured clay renders for shape only."
+  ]
+}

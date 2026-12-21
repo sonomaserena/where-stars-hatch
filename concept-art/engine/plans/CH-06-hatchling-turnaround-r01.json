@@ -1,0 +1,51 @@
+{
+  "code": "CH-06",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bunny Hatchling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/model-views/CH-06-hatchling-model-views.png",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-bunny.glb",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-28-turnaround-r01.md",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "8ef40545fd404da2ccc8c17e23489f3f449b5359"
+    }
+  ],
+  "identity": "The accepted bunny Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-06 family sheet: a tiny, compact, plump sitting bunny, the very round head nearly as wide as the body, very full cheeks, tiny front paws held together, round back feet, tall upright ears set close, a small round pom-pom tail; pearl-white felt with stitched seams down the face, crown, back and ear rims; pink ear linings and blush; large dark oval eyes, tiny pink nose, small w-shaped mouth. No wing buds. Inherited traits for the CH-28 couple: left ear lined with tiny embroidered tapered teardrops, right ear with tiny soft scallops; deeper rosy cheeks (both Moons fire); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Pearl-white wool felt with hand stitching; pink felt ear linings; tiny embroidered thread ornaments; a soft fluffy pom-pom. Matte, visible fibre.",
+  "scale": "The Hatchling is the 100% base for the bunny line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+  "states": "Sitting turnaround; ear twitch; tiny hop; curled up asleep; beside its opened egg.",
+  "clearances": "Ears separate at the roots; paws off the belly; tail root clear; a tiny sweater with the tail free and the ears outside.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.",
+  "sourceStatus": "Shape from the founder-accepted hatchling-bunny.glb (D-016, accepted on iPhone November 28); look from the CH-06 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
