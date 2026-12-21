@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-010-working-orrery-r01",
-  "planSha256": "4b6f9b2d94423f0ee97acb525019cbffd65624df4fade6ad716d66c2e5eb4af4",
+  "planSha256": "a3fe8e01b7139a495afea0bf71abeae3c4af1b6e46f012c9ea1c54da6825a445",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

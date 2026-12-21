@@ -5237,11 +5237,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "note": "Primary identity is PRP-010; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
       "planPaths": [
         "concept-art/engine/plans/PRP-010-working-orrery-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-010-working-orrery-r01.png",
+        "concept-art/places/PRP-010-working-orrery-r01-page-2.png"
       ]
     },
     {

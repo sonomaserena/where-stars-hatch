@@ -109,3 +109,10 @@ The accepted Garden Orrery from the same hand as the honey-wood furniture, on wa
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: PRP-013 clock, PRP-014 bowl, then the three whole-house ARC-001 sheets. No game change.
+
+## Review record
+
+Founder accepted both Garden Orrery pages on December 20, 2026 Pacific, after independent visual review of the exact images. Concept art only. The accepted COL-033 reference and turnaround govern the finish. The pair, opposition, and waiting examples are invented; no individual chart data appears. Solo access and reduced-motion alternatives are design intent. In-game fit, dimensions, timing, sound and interaction are unverified. No game implementation or deployment is implied.
+
+- [Page 1 — The Working Garden Orrery](../../places/PRP-010-working-orrery-r01.png)
+- [Page 2 — When the Sky Lines Up](../../places/PRP-010-working-orrery-r01-page-2.png)
