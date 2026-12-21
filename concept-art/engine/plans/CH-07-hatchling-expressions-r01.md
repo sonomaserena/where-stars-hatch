@@ -1,6 +1,6 @@
 # CH-07 — Axolotl Hatchling | Expression sheet r01
 
-- Status: `awaiting-approval` (2026-12-11). Drafted by Claude Code in batch PB-20261211-02, after the earlier author's reported blockers were resolved by inspecting the reference artwork and production records in the repository (see Handoff). Not approved. Plan approval would not be artwork acceptance, production validation or authorization to spend, model or deploy; generation needs its own instruction.
+- Status: `approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and the founder's direction of 2026-12-21 to redraw the companion sheets with the same pre-approval, after one change on 2026-12-21: the Hatchling now wears the couple from its [turnaround](CH-07-hatchling-turnaround-r01.md), as the bunny and bear expression sheets do (§3). Drafted by Claude Code in batch PB-20261211-02. Plan approval is not artwork acceptance, production validation or authorization to generate, model or spend.
 - Assignment: CH-07-hatchling-expressions, focus sheet, required; category expression; subject CH-07:Hatchling, the Hatchling of the axolotl family (working title Little Droplet, D-029); Studio family expression-sheet@1. One of the visual specification's required sheets, one per family and growth stage.
 - Intended output: `CH-07-hatchling-expressions-r01.png` composite for review, from one two-page editable Studio project (page PNG/SVG and all-pages PDF as supported). Proposed destination: `concept-art/companions/CH-07-hatchling-expressions-r01.png`, as character reference for expression and animation work. Actual files, hashes and review are recorded only on delivery.
 - Previous revision: none. No `CH-07-hatchling-expressions-r*` file is in `concept-art/engine/plans/` at the source revision, and the planner's reconciliation lists the assignment as new plan eligible with no related plan.
@@ -64,13 +64,13 @@ The Axolotl Hatchling is the production model as the game draws it. The runtime 
 - a broad, round head with very full cheeks;
 - three feathery frill branches on each side of the head, in a deeper rose;
 - a small upright body with four short limbs and small rounded hands and feet;
-- a small tapered tail.
+- a tapered tail, which this couple's Mars draws long, trailing low behind.
 
 The eyes are wide-set, round, very dark and glossy, each with one white highlight. There is a tiny raised nose bump, a stitched "w" mouth and soft pink blush low on the cheeks. There are no wing buds, gill veils, fins or fin-wings, because those belong to the Budling and the Bloom.
 
 Where CH-07 and the model differ, the model wins for proportion, face placement and colour zones. CH-07's rose is softer and peachier than the game's, and its felt shows stitched seams; the sheet draws the model's shape and colours in CH-07's soft felt and stitching, proposed below.
 
-The coat colours, Moon markings (a water Moon's freckles, for example), Mars tail type and Venus frill ornaments are chart-driven. This sheet shows the untinted reference: the game's base colours with no markings or ornaments. Expressions change eyes, lids, mouth, blush, frills, head, posture and tail, never the genetic traits.
+The coat colours, Moon markings, Mars tail type and Venus frill ornaments are chart-driven. The coat stays the game's untinted base colours, but the Hatchling wears the CH-32 couple from its [turnaround](CH-07-hatchling-turnaround-r01.md) in every panel, small and unchanged by any expression: a few lavender freckles across the top of each cheek (water Moon), the frills on its left edged in tiny flowing waves and those on its right in tiny soft scallops, and its tail as the couple's long sweep, trailing low behind. The edging rides on the frills and stays visible however they move. No forehead star. Expressions change eyes, lids, mouth, blush, frills, head, posture and tail, never the genetic traits.
 
 ### 4. Expression set
 
@@ -126,7 +126,7 @@ This sheet is a character reference, not a physical asset. The Negative Space an
 
 ### 8. Production notes
 
-For the sheet: "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Chart-set coat, markings, tail type and frill ornaments never change with expression. Muted and reduced-motion reads require no sound or motion."
+For the sheet: "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Coat, freckles, tail and frill edging never change with expression. Muted and reduced-motion reads require no sound or motion."
 
 ### 9. Permitted variation
 
@@ -147,7 +147,7 @@ Within approval: the exact curve of a lid or mouth, the size of a smile, how far
 Inherited rather than proposed: the fourteen-state list, the six-and-seven grid, the four body panels, both strips and the MUTED and REDUCED MOTION treatment (the sleepy stretch held), all approved for CH-04-hatchling-expressions-r02; the original eight states and the stretch as CH-08 draws them on this Hatchling; and the identity, which is the founder-accepted model. Proposed by this plan:
 
 - how the frills move in the states CH-08 does not show (§4): lifted in happiness, curved forward in affection, uneven in confusion, fanned up in pride, folded back when bashful and drooped in a sulk;
-- the body poses: the stretch from CH-08 and the happy wiggle from CH-07, with CH-07's splash and frills-fanned motions carried from the Budling and Bloom to the Hatchling, without buds, veils or markings;
+- the body poses: the stretch from CH-08 and the happy wiggle from CH-07, with CH-07's splash and frills-fanned motions carried from the Budling and Bloom to the Hatchling, without buds or veils;
 - a small stylised felt-and-thread splash in the splash hop, rather than water effects;
 - MUTED shown with the happy state;
 - the model's shape and colour zones drawn in CH-07's soft felt and stitching.
@@ -165,7 +165,7 @@ Generated panels only; the Studio supplies captions.
 
 Create original character expression illustrations for Where Stars Hatch in the Celestial Folkcraft style: a handmade plush baby axolotl of velvety short-pile felt with soft stitching. Warm parchment background (#FFF3DF), soft even light, matte felt texture, no photorealism, nothing wet, rubbery or scaly. No text, labels or numbers in the picture.
 
-The axolotl hatchling must match the attached runtime study of the game's own model, drawn in the soft felt of the attached CH-07 sheet. It is small, compact and plump, its head about half its body height. Its felt is soft rose (#e98ea6) with a paler pearl-pink belly (#f4bfcb). Its head is broad and round with very full cheeks, and three feathery frill branches stand out on each side in a deeper rose (#d65b7e). Its body is small and upright, with four short limbs, small rounded hands and feet, and a small tapered tail. The eyes are wide-set, round, very dark navy (#3b2f4a) and glossy, each with one white highlight. It has a tiny raised nose bump, a stitched "w" mouth and soft pink blush low on the cheeks (#ff6f94). No wing buds, veils, fins or markings. It must look like the same character in every panel, and like the game's model.
+The axolotl hatchling must match the attached runtime study of the game's own model, drawn in the soft felt of the attached CH-07 sheet. It is small, compact and plump, its head about half its body height. Its felt is soft rose (#e98ea6) with a paler pearl-pink belly (#f4bfcb). Its head is broad and round with very full cheeks, and three feathery frill branches stand out on each side in a deeper rose (#d65b7e). Its body is small and upright, with four short limbs, small rounded hands and feet, and a tapered tail trailing long and low behind. The eyes are wide-set, round, very dark navy (#3b2f4a) and glossy, each with one white highlight. It has a tiny raised nose bump, a stitched "w" mouth and soft pink blush low on the cheeks (#ff6f94). A few lavender freckles across the top of each cheek; the frills on its left edged in tiny waves, on its right in tiny scallops; the tail trailing long and low behind. No forehead star, wing buds, veils or fins. It must look like the same character in every panel, and like the game's model.
 
 Face panels: Front-facing head and shoulders, all six frills in frame, forepaws just visible, same head size and eye line in every face panel. NEUTRAL: Eyes open and round, mouth a small closed "w", the three frills a side standing out evenly, as the runtime study's neutral. This sets the look. Then one panel each:
 
@@ -200,5 +200,5 @@ Use the runtime study (identity), CH-07 (axolotl family) and CH-08 (the original
 
 - Saved together: `concept-art/engine/plans/CH-07-hatchling-expressions-r01.md`, `CH-07-hatchling-expressions-r01.json` and `CH-07-hatchling-expressions-r01.guide.json`, with the identity reference `asset-foundry/integration/axolotl-hatchling-runtime-study.png`, in batch PB-20261211-02.
 - Blockers resolved: the earlier author could not open the reference images or reconcile the model with the Hatchling's identity. Both were done for this plan, in the repository (§1, §2).
-- Approval boundary: awaiting the founder's approval of this exact revision. Generation needs the founder's separate instruction. Modelling, spending and deployment of artwork are not authorized.
-- Next action: the founder's decision in the batch's consolidated review packet. If approved and generation is authorized, build the Studio sheet from the guide and generate the panels, NEUTRAL first, matched against the runtime study.
+- Approval boundary: approved under D-066 on 2026-12-21, with the couple added. Modelling, spending and deployment of artwork are not authorized.
+- Next action: Momo picks it up from the repository and builds the Studio sheet, NEUTRAL first, matched against the runtime study and the turnaround.

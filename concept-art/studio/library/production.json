@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "e9be0e80948e867329ffa22f01a54460ae627a52ec8909779d3957652a48a662",
+   "sha256": "7286e280ce7ba758ea9a7cf7e7a4e46834452cc59dcad20685479844da738a2c",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,7 +14,7 @@
   },
   "plans": {
    "count": 103,
-   "sha256": "7b2b3ee2b8e39e26db4749b6cba6b80f05d14bb3c060caeb720a0535e1c598fc"
+   "sha256": "44b052191e7f5dea3d433c021a4e56c79640aa7fef6cfcbcef30898483d73982"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
@@ -1528,8 +1528,8 @@
     {
      "id": "CH-07-hatchling-expressions-r01",
      "revision": 1,
-     "status": "awaiting-approval",
-     "statusDate": "2026-12-11",
+     "status": "approved",
+     "statusDate": null,
      "path": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
      "review": null
     }
@@ -3390,7 +3390,7 @@
  ],
  "validation": {
   "counts": {
-   "error": 14,
+   "error": 16,
    "warning": 12,
    "info": 33
   },
@@ -3477,6 +3477,20 @@
     "code": "stale-plan",
     "subject": "CH-06-hatchling-turnaround",
     "text": "planPaths names concept-art/engine/plans/CH-06-hatchling-turnaround-r01.guide.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-07-hatchling-expressions",
+    "text": "planPaths names concept-art/engine/plans/CH-07-hatchling-expressions-r01.json, which the Studio build did not find.",
+    "action": "Correct the register pointer."
+   },
+   {
+    "level": "error",
+    "code": "stale-plan",
+    "subject": "CH-07-hatchling-expressions",
+    "text": "planPaths names concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json, which the Studio build did not find.",
     "action": "Correct the register pointer."
    },
    {
@@ -3742,8 +3756,8 @@
     "level": "info",
     "code": "register-pointer",
     "subject": "CH-07-hatchling-expressions",
-    "text": "Plan CH-07-hatchling-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
-    "action": "Update the register pointer when convenient; the plan file remains the approval record."
+    "text": "Plan CH-07-hatchling-expressions-r01 is approved; register status is still unverified (expected until artwork is registered).",
+    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

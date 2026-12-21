@@ -4691,7 +4691,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
+        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json"
+      ]
     },
     {
       "id": "CH-32-turnaround",

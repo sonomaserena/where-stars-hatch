@@ -2,9 +2,9 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-07-hatchling-expressions-r01",
-  "planSha256": "828d4fcb01eb78cc0fd48603ab621498d8e0fa30a86c7c450fd2b79b6d9616bf",
+  "planSha256": "f38e7e5d3f902f234268f4db7671da27be1118dc342539328f625b1cb4910ae2",
   "family": "expression-sheet@1",
-  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content.",
+  "author": "Claude Code, December 11, 2026, with the r01 plan in batch PB-20261211-02. Organizes the plan per panel; adds no new content. Updated December 21, 2026 with the turnaround's couple.",
   "layout": {
     "counts": {
       "expressions": 6,
@@ -16,7 +16,7 @@
     "hiddenSections": [],
     "hiddenPages": []
   },
-  "consistency": "The same Axolotl Hatchling in every picture, matching the game's own model in the runtime study, drawn in CH-07's soft felt: small, compact and plump, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body, four short limbs, small rounded hands and feet, a small tapered tail. Wide-set round very dark glossy eyes with one white highlight; tiny raised nose bump; stitched w mouth; soft pink blush low on the cheeks. No wing buds, veils, fins or markings. Face panels: front-facing head and shoulders at one scale with eyes on one line, all six frills in frame. Body panels: one figure scale on one ground line. Matte velvety felt, parchment ground, soft even light.",
+  "consistency": "The same Axolotl Hatchling in every picture, matching the game's own model in the runtime study, drawn in CH-07's soft felt: small, compact and plump, head about half its body height; soft rose felt with a paler pearl-pink belly; a broad round head with very full cheeks and three feathery deeper-rose frills a side; a small upright body, four short limbs, small rounded hands and feet, a tail trailing long and low behind (the couple's long sweep). Wide-set round very dark glossy eyes with one white highlight; tiny raised nose bump; stitched w mouth; soft pink blush low on the cheeks. Wearing the CH-32 couple: a few lavender freckles across the top of each cheek, the frills on its left edged in tiny waves and on its right in tiny scallops. No forehead star, wing buds, veils or fins. Face panels: front-facing head and shoulders at one scale with eyes on one line, all six frills in frame. Body panels: one figure scale on one ground line. Matte velvety felt, parchment ground, soft even light.",
   "references": [
     {
       "id": "runtime",
@@ -40,15 +40,15 @@
   "text": {
     "expressions.header.title": "CH-07 — Axolotl Hatchling",
     "expressions.header.kicker": "LITTLE DROPLET · EXPRESSION SHEET · R01",
-    "expressions.footer.status": "CH-07 hatchling expressions · r01 · Awaiting approval · Concept target, not gameplay.",
-    "expressions.sidebar.character-text": "The Axolotl Hatchling as the game's model shows it, in CH-07's felt: soft rose, a pale belly and three feathery frills a side.",
+    "expressions.footer.status": "CH-07 hatchling expressions · r01 · Plan approved · Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "The Axolotl Hatchling as the game's model shows it, in CH-07's felt: soft rose, three feathery frills a side, lavender freckles.",
     "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08's axolotl row; the rest follow the approved CH-04 sheet. The frills are its ears.",
     "expressions.sidebar.controls-text": "Game today: lids, head roll, frill lift and sway, mouth width, tail, four-leg paddle. Mouth shapes, wink, gaze and raised arms are targets beyond the rig.",
     "expressions.sidebar.sources-text": "CH-07 hatchling expressions r01 · source f9051e7 · model, runtime study, CH-07 and CH-08 inspected.",
     "expressions.expressions.note": "Original states from CH-08 · happy as approved for CH-04",
     "strip.strip.note": "Delighted → neutral",
     "strip.strip-b.title": "STARTLED TO NEUTRAL",
-    "strip.production-notes.text": "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Chart-set coat, markings, tail type and frill ornaments never change with expression. Muted and reduced-motion reads require no sound or motion."
+    "strip.production-notes.text": "Shared semantic controls with axolotl-specific deformation: eyelids, mouth, blush, the frills on each side and the tail move independently. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds, veils, fins or fin-wings. Frills never pass into each other or the head. Coat, freckles, tail and frill edging never change with expression. Muted and reduced-motion reads require no sound or motion."
   },
   "swatches": "plan",
   "groups": {},
