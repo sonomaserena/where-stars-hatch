@@ -95,7 +95,7 @@ test('duplicates: identical bytes and identical crops are found; nothing is merg
 test('artwork status and usage reflect only the recorded approval for each file', () => {
   const t01 = lib.artwork.find((a) => a.code === 'T01');
   assert.deepEqual(t01.usedBy.sort(), ['projects/T01-cloudblossom-pilot.json', 'projects/T01-cloudblossom-reference-sheet.json', 'projects/T01-production-pilot.json']);
-  assert.ok(t01.registerRefs.some((r) => r.id === 'T01-species-turnaround'));
+  assert.ok(!t01.registerRefs.some((r) => r.kind === 'assignment'), 'the superseded T01 plate is no longer an active assignment reference');
   assert.equal(t01.origin.manifest, 'concept-art/manifest.tsv');
   const t02 = lib.artwork.find((a) => a.path.endsWith('T02-species-turnaround-r01.png'));
   assert.match(artworkStatus(t02, lib).verdict, /no approval record/, 'the original did not inherit its replacement’s verdict');
@@ -107,7 +107,10 @@ test('artwork status and usage reflect only the recorded approval for each file'
   }
   const plain = artworkStatus({ path: 'x.png', plans: [], registerRefs: [] }, lib);
   assert.match(plain.verdict, /no approval record/);
-  assert.match(artworkStatus(t01, lib).verdict, /planning pointer, not an approval/);
+  assert.match(artworkStatus(t01, lib).verdict, /no approval record/, 'the superseded plate claims no approval');
+  const ch10 = lib.artwork.find((a) => a.path === 'concept-art/wardrobe/CH-10-player-base-and-skin-tones.png');
+  assert.deepEqual(ch10.registerRefs, [{ kind: 'asset', id: 'CH-10' }], 'the original CH-10 plate stays the identity reference only');
+  assert.match(artworkStatus(ch10, lib).verdict, /planning pointer, not an approval/);
 });
 
 test('batch package names follow the sheet assignment and stay file-safe', () => {
