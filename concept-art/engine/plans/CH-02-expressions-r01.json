@@ -1,0 +1,31 @@
+{
+  "code": "CH-02",
+  "revision": 1,
+  "category": "expression",
+  "title": "Mrs. Birdsong — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "commit": "4ed79bab42f3705f5737244633032b152102bc44"
+    },
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "4ed79bab42f3705f5737244633032b152102bc44"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "4ed79bab42f3705f5737244633032b152102bc44"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "4ed79bab42f3705f5737244633032b152102bc44"
+    }
+  ],
+  "identity": "A round, grandmotherly warm-peach felt doll, round fine brass spectacles, grey brows, two high honey yarn buns with silver sweep, tiny black oval eyes, gentle smile, oversized lavender cable knit and soft mitten hands, sage trousers and brown boots. Bareheaded for the sheet. Keep her thoughtful, gently brisk personality; no new age markers or costume.",
+  "materials": "Matte felt, lavender cable wool, brass rims, honey-silver yarn.",
+  "scale": "Seven equal face/pose cells, four little body moments and two still checks, no measured fit.",
+  "states": "Quiet neutral; Glad you came; A doubtful alibi; About to interrupt; Letting you finish; A good mend; Private laugh",
+  "clearances": "Illustrative only; no fit, rig, timing or runtime claim.",
+  "variation": "Same resident and craft throughout; no palette or costume variation.",
+  "sourceStatus": "Serena authorized this pair with Continue on Dec 21. The existing approved turnaround governs; final art acceptance separate."
+}

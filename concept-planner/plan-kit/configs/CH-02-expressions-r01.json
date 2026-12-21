@@ -1,0 +1,71 @@
+{
+  "plan": "CH-02-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-02 expressions plan §4",
+  "consistency": "A round, grandmotherly warm-peach felt doll, round fine brass spectacles, grey brows, two high honey yarn buns with silver sweep, tiny black oval eyes, gentle smile, oversized lavender cable knit and soft mitten hands, sage trousers and brown boots. Bareheaded for the sheet. Keep her thoughtful, gently brisk personality; no new age markers or costume.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "role": "Accepted identity and silhouette.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Original poses and material source.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-02 — Mrs. Birdsong expressions",
+    "expressions.sidebar.character-text": "Approved resident identity; no redesign.",
+    "expressions.sidebar.reading-text": "Read the mood in the pose and gaze.",
+    "expressions.sidebar.controls-text": "Stable scale, materials and palette.",
+    "expressions.sidebar.sources-text": "Concept only. No rig, motion or phone validation."
+  },
+  "brief": {
+    "code": "CH-02",
+    "revision": 1,
+    "title": "Mrs. Birdsong — expressions",
+    "category": "expression",
+    "sourceCommit": "4ed79bab42f3705f5737244633032b152102bc44",
+    "references": [
+      "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "concept-art/characters/CH-02-mrs-birdsong.png",
+      "design/narrative/Volume-I-Founding-Residents.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Matte felt, lavender cable wool, brass rims, honey-silver yarn.",
+    "scale": "Seven equal face/pose cells, four little body moments and two still checks, no measured fit.",
+    "states": "Quiet neutral; Glad you came; A doubtful alibi; About to interrupt; Letting you finish; A good mend; Private laugh",
+    "clearances": "Illustrative only; no fit, rig, timing or runtime claim.",
+    "variation": "Same resident and craft throughout; no palette or costume variation.",
+    "sourceStatus": "Serena authorized this pair with Continue on Dec 21. The existing approved turnaround governs; final art acceptance separate."
+  }
+}

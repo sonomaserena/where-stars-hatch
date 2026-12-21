@@ -1,0 +1,71 @@
+{
+  "plan": "CH-03-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-03 expressions plan §4",
+  "consistency": "A tiny, very round russet felt bird with ivory fluffy wool face and breast, tiny painted ochre wood beak, dark round bead eyes, three-feather russet tuft, short fanned tail, russet wings edged with lavender blanket stitch, ochre feet with three toes. No lips, human brows, human eyes or loose feather changes. Bird expression comes from eyes, tuft, wing and weight distribution, not a human mask.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "role": "Accepted identity and silhouette.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Original poses and material source.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-03 — Button expressions",
+    "expressions.sidebar.character-text": "Approved resident identity; no redesign.",
+    "expressions.sidebar.reading-text": "Read the mood in the pose and gaze.",
+    "expressions.sidebar.controls-text": "Stable scale, materials and palette.",
+    "expressions.sidebar.sources-text": "Concept only. No rig, motion or phone validation."
+  },
+  "brief": {
+    "code": "CH-03",
+    "revision": 1,
+    "title": "Button — expressions",
+    "category": "expression",
+    "sourceCommit": "4ed79bab42f3705f5737244633032b152102bc44",
+    "references": [
+      "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "concept-art/characters/CH-03-button.png",
+      "design/narrative/Volume-I-Founding-Residents.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Russet felt, cream wool, pale ochre painted wood, lavender stitching.",
+    "scale": "Seven equal face/pose cells, four little body moments and two still checks, no measured fit.",
+    "states": "Quiet perch; What was that?; Did you see?; One sharp scold; Where did it go?; I’ll make room; Settled",
+    "clearances": "Illustrative only; no fit, rig, timing or runtime claim.",
+    "variation": "Same resident and craft throughout; no palette or costume variation.",
+    "sourceStatus": "Serena authorized this pair with Continue on Dec 21. The existing approved turnaround governs; final art acceptance separate."
+  }
+}

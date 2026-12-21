@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-02-expressions-r01",
+  "planSha256": "fef7893763744a41b7ab26f3e141fa9d9a12a61124327dc6e9a74eb734174785",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "A round, grandmotherly warm-peach felt doll, round fine brass spectacles, grey brows, two high honey yarn buns with silver sweep, tiny black oval eyes, gentle smile, oversized lavender cable knit and soft mitten hands, sage trousers and brown boots. Bareheaded for the sheet. Keep her thoughtful, gently brisk personality; no new age markers or costume.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "role": "Accepted identity and silhouette.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Original poses and material source.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-02 — Mrs. Birdsong expressions",
+    "expressions.sidebar.character-text": "Approved resident identity; no redesign.",
+    "expressions.sidebar.reading-text": "Read the mood in the pose and gaze.",
+    "expressions.sidebar.controls-text": "Stable scale, materials and palette.",
+    "expressions.sidebar.sources-text": "Concept only. No rig, motion or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Quiet neutral",
+      "required": true,
+      "subject": "Relaxed brow, open eyes through spectacles, slight stitched smile.",
+      "purpose": "Quiet neutral",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Glad you came",
+      "required": true,
+      "subject": "Soft attentive eyes and a subtly lifted closed smile warmly directed at visitor.",
+      "purpose": "Glad you came",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "A doubtful alibi",
+      "required": true,
+      "subject": "One grey brow raised, tiny skeptical side-eye over upper rim and a level stitched mouth.",
+      "purpose": "A doubtful alibi",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "About to interrupt",
+      "required": true,
+      "subject": "Lift both brows just a little, lips parted in a tiny preparatory stitch; she has a point but hasn’t yet made it.",
+      "purpose": "About to interrupt",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Letting you finish",
+      "required": true,
+      "subject": "Brows settle and the lower lid softens; mouth closes, attentive rather than chastened.",
+      "purpose": "Letting you finish",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "A good mend",
+      "required": true,
+      "subject": "Gaze lowered, private pleased half smile, no character or material drift.",
+      "purpose": "A good mend",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Private laugh",
+      "required": true,
+      "subject": "Eyebrows lifted with soft closed smiling lids and an upturned mouth, no big cartoon grin.",
+      "purpose": "Private laugh",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Reading aloud",
+      "required": true,
+      "subject": "Seated reading the mystery in her lap, finger keeping place, no readable text.",
+      "purpose": "Reading aloud",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "A thought, then a pause",
+      "required": true,
+      "subject": "A single index-finger hint in a mitten hand, then a restrained suspended posture rather than scolding.",
+      "purpose": "A thought, then a pause",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Listening over the lenses",
+      "required": true,
+      "subject": "Lower head a fraction, eyes raised over her round lenses, hands and shoulders settled.",
+      "purpose": "Listening over the lenses",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "The neat mend",
+      "required": true,
+      "subject": "Turn the lavender cuff up slightly to look at the stitch on its reverse, pleased.",
+      "purpose": "The neat mend",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small, no sound",
+      "required": true,
+      "subject": "Four matched still reads: Glad you came, A doubtful alibi, Letting you finish, Private laugh. No motion, sound cues or text inside the art.",
+      "purpose": "Small, no sound",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still reads",
+      "required": true,
+      "subject": "Show the pair Quiet neutral and Letting you finish as still small portraits.",
+      "purpose": "Still reads",
+      "from": "CH-02 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No sign of Mr. Birdsong and no props hinting at the household mystery. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "these are static examples, not fit, runtime, animation, sound or device validation."
+  ]
+}

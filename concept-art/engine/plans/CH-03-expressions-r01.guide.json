@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-03-expressions-r01",
+  "planSha256": "ad0c6f81550b6c14541a658c20782a06d05102aa2cb8d6dde010e68b581dad8c",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "A tiny, very round russet felt bird with ivory fluffy wool face and breast, tiny painted ochre wood beak, dark round bead eyes, three-feather russet tuft, short fanned tail, russet wings edged with lavender blanket stitch, ochre feet with three toes. No lips, human brows, human eyes or loose feather changes. Bird expression comes from eyes, tuft, wing and weight distribution, not a human mask.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "role": "Accepted identity and silhouette.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Original poses and material source.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-03 — Button expressions",
+    "expressions.sidebar.character-text": "Approved resident identity; no redesign.",
+    "expressions.sidebar.reading-text": "Read the mood in the pose and gaze.",
+    "expressions.sidebar.controls-text": "Stable scale, materials and palette.",
+    "expressions.sidebar.sources-text": "Concept only. No rig, motion or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Quiet perch",
+      "required": true,
+      "subject": "Steady little bead eyes, relaxed three-feather tuft, beak closed, wings tucked.",
+      "purpose": "Quiet perch",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "What was that?",
+      "required": true,
+      "subject": "Small head cock and one attentive eye; body and perch stable.",
+      "purpose": "What was that?",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Did you see?",
+      "required": true,
+      "subject": "Happy forward lean, crest perked and glance returning to viewer; no broad human grin.",
+      "purpose": "Did you see?",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "One sharp scold",
+      "required": true,
+      "subject": "Round body puffs and tuft lifts, tiny wooden beak parts a sliver; not angry human eyebrows.",
+      "purpose": "One sharp scold",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Where did it go?",
+      "required": true,
+      "subject": "Gaze down past breast, neck retracts slightly, folded wing remains stitched.",
+      "purpose": "Where did it go?",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "I’ll make room",
+      "required": true,
+      "subject": "Quiet sideways glance and weight shifting to far foot, not a dialogue cue.",
+      "purpose": "I’ll make room",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Settled",
+      "required": true,
+      "subject": "Tuft a little down, eyes rest half-closed or closed, one foot tucked; profile retains same curves.",
+      "purpose": "Settled",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Watching the drip",
+      "required": true,
+      "subject": "Balanced on a low rail, watching one drop or small wet spot with head cocked.",
+      "purpose": "Watching the drip",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "One hop over",
+      "required": true,
+      "subject": "Small lateral hop away from the drip with two tiny feet only, don’t imply animation timing.",
+      "purpose": "One hop over",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Did you see it too?",
+      "required": true,
+      "subject": "He looks back, feet still planted, near wing stays softly folded.",
+      "purpose": "Did you see it too?",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "One foot tucked",
+      "required": true,
+      "subject": "Calm perch, one visible three-toed planted foot and other tucked into cream wool.",
+      "purpose": "One foot tucked",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small, no sound",
+      "required": true,
+      "subject": "Four matched still reads: What was that?, Did you see?, One sharp scold, Settled. No motion, sound cues or text inside the art.",
+      "purpose": "Small, no sound",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still reads",
+      "required": true,
+      "subject": "Show the pair Quiet perch and What was that? as still small portraits.",
+      "purpose": "Still reads",
+      "from": "CH-03 expressions plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No human brows, teeth or lips; three crown feathers, two wings/feet; no parcel or portrayal of a player gift being taken. No captions inside art.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "these are static examples, not fit, runtime, animation, sound or device validation."
+  ]
+}
