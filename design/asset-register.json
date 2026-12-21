@@ -4168,13 +4168,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-22-mallow.png"
+        "concept-art/characters/CH-22-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-22-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 supersedes the original for turnaround and garment construction only. CH-22-mallow.png remains the source for standalone bandana, quilted oven mitts, pastry tray, recipe book and rolling pin studies; earlier sketches are preserved."
     },
     {
       "id": "CH-22-expressions",

@@ -66,3 +66,7 @@ Celestial Folkcraft, softly tactile cloth, neutral four-view lighting, warm parc
 ## Handoff
 
 If accepted, r01 alone governs turnaround and garment construction. Original standalone bandana, oven mitts, pastry tray, recipe book and rolling-pin studies remain governing in those scopes; original sketches remain historical. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted the exact r01 PNG as concept art. Independent visual review confirmed the four-angle design, rear straps and gathered apron, and all supporting studies. Flour reads as a soft localized dab in some views, and the tray poses simplify individual pastries. Use the original standalone prop studies for their detailed designs. The new revision alone governs turnaround and garment construction. No measured scale, fit, rig or gameplay validation.
