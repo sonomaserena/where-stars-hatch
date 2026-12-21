@@ -1,0 +1,118 @@
+{
+  "plan": "CH-23-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-23 turnaround supplement §4",
+  "consistency": "Exact young Clover felt doll: warm caramel freckled felt, rose cheeks, dark oval eyes, dark brown center-parted yarn in two high rounded puffs, crossed twigs at anatomical right and olive leaf at anatomical left. Sand multi-pocket canvas vest, teal and cream striped knit, rolled cinnamon corduroy shorts, cream socks, mud-scuffed coral boots and a single olive satchel at left hip with strap over right shoulder. Empty hands for neutral turn.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-23-clover.png",
+      "role": "Approved Clover appearance and standalone naturalist props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Deep Brown Yarn",
+      "hex": "#503020",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Caramel Felt",
+      "hex": "#B87945",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Sand Canvas",
+      "hex": "#B9986C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Wool",
+      "hex": "#E4CDA6",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Muted Teal Wool",
+      "hex": "#60958C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Cinnamon Corduroy",
+      "hex": "#955626",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Olive Strap Cloth",
+      "hex": "#70633F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Coral Boot Finish",
+      "hex": "#BE7566",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-23 — Clover",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-23",
+    "revision": 1,
+    "category": "people",
+    "title": "Clover — Turnaround Supplement",
+    "sourceCommit": "2514af4c2a67ef5b4f459586dcdb402be0fd145e",
+    "references": [
+      "concept-art/characters/CH-23-clover.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Deep Brown Yarn, Caramel Felt, Sand Canvas, Cream Wool, Muted Teal Wool, Cinnamon Corduroy, Olive Strap Cloth, Coral Boot Finish.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four standing views, three field poses, and attachment details.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No redesign or new wardrobe.",
+    "sourceStatus": "Established CH-23 and Resident Bible II §6 govern. Concept only."
+  }
+}

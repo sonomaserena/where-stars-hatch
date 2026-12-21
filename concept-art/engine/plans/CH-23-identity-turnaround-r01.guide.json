@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-23-identity-turnaround-r01",
+  "planSha256": "b21df3b472688d94019ab9a396732d4f7746f6a60ab1c53a402c49feadf9b617",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact young Clover felt doll: warm caramel freckled felt, rose cheeks, dark oval eyes, dark brown center-parted yarn in two high rounded puffs, crossed twigs at anatomical right and olive leaf at anatomical left. Sand multi-pocket canvas vest, teal and cream striped knit, rolled cinnamon corduroy shorts, cream socks, mud-scuffed coral boots and a single olive satchel at left hip with strap over right shoulder. Empty hands for neutral turn.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Deep Brown Yarn",
+      "hex": "#503020",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Caramel Felt",
+      "hex": "#B87945",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Sand Canvas",
+      "hex": "#B9986C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Wool",
+      "hex": "#E4CDA6",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Muted Teal Wool",
+      "hex": "#60958C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Cinnamon Corduroy",
+      "hex": "#955626",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Olive Strap Cloth",
+      "hex": "#70633F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Coral Boot Finish",
+      "hex": "#BE7566",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-23-clover.png",
+      "role": "Approved Clover appearance and standalone naturalist props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-23 — Clover",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral front with open vest, empty hands and original costume. Twigs page left, leaf and bag page right.",
+      "purpose": "Front",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Turn without changing puff sides, seams, boot height, or bag attachment.",
+      "purpose": "Three-quarter",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Nose-right view with right-puff twigs nearest. Same right shoulder strap and far-side bag, no visible prop in hands.",
+      "purpose": "Side",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back with leaf and bag on page left, twigs and strap shoulder on page right; rear vest shown.",
+      "purpose": "Back",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative Scale",
+      "required": true,
+      "subject": "Clover beside accepted adult player on the same baseline, smaller. Illustrative only.",
+      "purpose": "Relative Scale",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open Front",
+      "required": true,
+      "subject": "Arms-open drawing reveals vest and sleeves without changing proportions.",
+      "purpose": "Open Front",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Working Crouch",
+      "required": true,
+      "subject": "Profile crouch drawing shows boots and leg fabric folds; not measured.",
+      "purpose": "Working Crouch",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing Joins",
+      "required": true,
+      "subject": "Rear construction shows vest seams, correct strap path and rolled hem.",
+      "purpose": "Clothing Joins",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Yarn Puff & Twigs",
+      "required": true,
+      "subject": "Dark yarn coils and crossed twigs, tied simply.",
+      "purpose": "Yarn Puff & Twigs",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Vest & Knit",
+      "required": true,
+      "subject": "Khaki canvas against original cream and muted teal knit.",
+      "purpose": "Vest & Knit",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Satchel Buckle",
+      "required": true,
+      "subject": "Muted olive weave, stitching and single brass fastening.",
+      "purpose": "Satchel Buckle",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Cord & Boot",
+      "required": true,
+      "subject": "Rolled rusty cord, cream sock, scuffed dusty coral boot.",
+      "purpose": "Cord & Boot",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Counting Rings",
+      "required": true,
+      "subject": "Crouch to trace stump rings with one hand, notebook in the other.",
+      "purpose": "Counting Rings",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "I Found It!",
+      "required": true,
+      "subject": "Proud little stance holding a leaf above their head, keeping the distinct hair leaf.",
+      "purpose": "I Found It!",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Look Closer",
+      "required": true,
+      "subject": "Crouch to inspect a footprint with the original brass magnifier; observe, do not catch wildlife.",
+      "purpose": "Look Closer",
+      "from": "CH-23 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Exact scale, deformation and real gameplay readability remain unverified."
+  ]
+}

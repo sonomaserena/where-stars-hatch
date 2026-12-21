@@ -1,0 +1,31 @@
+{
+  "code": "CH-23",
+  "revision": 1,
+  "category": "people",
+  "title": "Clover — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-23-clover.png",
+      "commit": "2514af4c2a67ef5b4f459586dcdb402be0fd145e"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "2514af4c2a67ef5b4f459586dcdb402be0fd145e"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "2514af4c2a67ef5b4f459586dcdb402be0fd145e"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "2514af4c2a67ef5b4f459586dcdb402be0fd145e"
+    }
+  ],
+  "identity": "Exact young Clover felt doll: warm caramel freckled felt, rose cheeks, dark oval eyes, dark brown center-parted yarn in two high rounded puffs, crossed twigs at anatomical right and olive leaf at anatomical left. Sand multi-pocket canvas vest, teal and cream striped knit, rolled cinnamon corduroy shorts, cream socks, mud-scuffed coral boots and a single olive satchel at left hip with strap over right shoulder. Empty hands for neutral turn.",
+  "materials": "Deep Brown Yarn, Caramel Felt, Sand Canvas, Cream Wool, Muted Teal Wool, Cinnamon Corduroy, Olive Strap Cloth, Coral Boot Finish.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four standing views, three field poses, and attachment details.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No redesign or new wardrobe.",
+  "sourceStatus": "Established CH-23 and Resident Bible II §6 govern. Concept only."
+}

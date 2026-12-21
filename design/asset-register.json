@@ -4211,6 +4211,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-23-clover.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-23-identity-turnaround-r01.md"
       ]
     },
     {
