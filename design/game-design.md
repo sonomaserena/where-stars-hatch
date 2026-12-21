@@ -294,7 +294,7 @@ A working tabletop model in the cottage reading nook, with two independently rot
 
 ### Book endings
 
-- **Field journal.** Completing it earns a naturalist's wall plate, with favourite discoveries chosen for display.
+- **Field journal.** Completing it earns a naturalist's wall plate, with favourite discoveries chosen for display. Its plant section, the Herbal, keeps pressed specimens, tree rings and each plant's planet from the old herbals, tied to the pair's real contacts ([D-068](living-rhythm.md#6b-the-herbal-plants-in-the-field-journal-d-068)).
 - **Bond book.** Completing it lets the player bind an illustrated edition, choose its cover contact and write a dedication.
 - **Bedtime.** At bedtime, choose one field discovery and one chart contact to weave into a story for the hatchling, and replay it with other combinations.
 

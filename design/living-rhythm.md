@@ -108,6 +108,56 @@ Soundscape: gentle intermittent dove coos in daytime, soft owl calls on eligible
 
 [The Sound of Little Stars](audio-spec.md) extends the shared scheduler to sparse habitat/season/day-phase ambience, separate Ambience gain, dove coos, frogs, crickets and occasional eligible owl calls. Quiet gaps and bounded overlap required. [The Midnight Railway](midnight-railway.md) introduces a rare visible train and distant whistle on roughly one or two nights per week; stable event identity, concealed passages, no reroll, no forced observation or new destination. Resident departures/returns can sometimes coincide with it, without depending on it. Actual route, cadence and sound mix require tests.
 
+## 6B. The Herbal: plants in the Field Journal (D-068)
+
+**Founder-approved December 21, 2026.** The Field Journal gains a plant section, the Herbal. It isn't a new book, and the rule against additional collection books stands. Flowers, fungi, woodland plants and trees from §2 each get a page in the naturalist's manner of the Fireside Voice: what, where, when and one observed detail.
+
+**Pressing.** A plant's page is filled by pressing a specimen into the journal. The page keeps the actual pressing: the colour it was picked in, its state (bud, bloom, seed head, fiddlehead) and the season. In a shared garden each person presses their own, and a finished page shows the two pressings side by side, each held by a thread in its presser's colour. A solo page is complete with one pressing and shows no empty slot. A later pressing in another season adds a seasonal variant to the page. Variants are a pleasure, never a requirement. Pressing never removes a plant from the world. Seasonal plants such as the snowdrop follow §6: one pressing in any season completes the page, and missed seasons have a revisit route.
+
+**The planet note.** Seventeenth-century herbals gave plants ruling planets, the garden half of the almanac tradition the Almanac Tale already speaks (4A.06). Each page with a planet carries one margin note in that register: *"In the old herbals, the violet belonged to Venus."* If the pair has a real synastry contact involving that planet, either person's, the note adds one line naming the tightest such contact by owner and distance in the house manner, and **See the connection** opens it in Our Chart. Time-dependent placements follow the existing unknown-birth-time rules. With no qualifying contact the note simply stays a note. It's a garnish, not a gate, so it needs no symbolic fallback and never gets one. Only planets are borrowed. Remedies, edibility and medicinal claims never appear, which matters most for foxglove.
+
+**The planets.** Checked against Nicholas Culpeper, *The Complete Herbal* (1653), Project Gutenberg eBook #49513, plain text (SHA-256 `1f9eb3eab5885fe69c5b31a3935e0f3c922ba64200bbd832924ce4ea769a9057`), each entry's *Government and virtues* paragraph. The source column keeps documented attribution, reported tradition and house invention apart, and the game's wording does the same.
+
+| Plant | ID | Planet | Source |
+| --- | --- | --- | --- |
+| Violet | BOT-013 | Venus | Culpeper, VIOLETS: “a fine pleasing plant of Venus” |
+| Daisy | BOT-010 | Venus | Culpeper, DAISIES: “under the dominion of Venus” (he adds Cancer; the game uses the planet only) |
+| Foxglove | BOT-015 | Venus | Culpeper, FOX-GLOVE: “under the dominion of Venus” |
+| Orchard apple | T03 | Venus | Culpeper, THE PEAR TREE: “The Tree belongs to Venus, and so doth the Apple tree” |
+| Lavender | BOT-016 | Mercury | Culpeper, LAVENDER: “Mercury owns the herb” |
+| Broad fern | BOT-027 | Mercury | Culpeper, FERN: “under the dominion of Mercury” |
+| Dandelion | BOT-009 | Jupiter | Culpeper, DANDELION: “under the dominion of Jupiter” |
+| Buttercup | BOT-011 | Mars | Culpeper, CROWFOOT, whose many names include Gold Cups and Butterflowers: “This fiery and hot-spirited herb of Mars” |
+| Ivy | BOT-028 | Saturn | Culpeper, IVY: “under the dominion of Saturn” |
+| Moss cushion | BOT-032 | Saturn | Culpeper, MOSSES: “All sorts of Mosses are under the dominion of Saturn” |
+| Lantern willow | T02 | Moon | Borrowed from Culpeper's THE WILLOW TREE: “The Moon owns it.” The lantern willow is fictional; the note says it's the willow's planet |
+| Chamomile | BOT-017 | Sun, as reported | Culpeper names no ruler. He reports that the Egyptians dedicated it to the Sun, and scoffs at them. The note says exactly that |
+| Whispering tree | T05 | Sun | House invention: it leans toward the light |
+| Cloudblossom | T01 | Jupiter | House invention: it likes plenty of room |
+| Moonleaf tree | T06 | Moon | House invention |
+| Moonbell | BOT-020 | Moon | House invention |
+| Mooncap | BOT-026 | Moon | House invention |
+
+No planet: forget-me-not, bluebell, snowdrop and the ordinary fungi (no matching Culpeper entry found under those names), cosmos (a Mexican flower that reached European gardens long after Culpeper) and the woodland tree. Not every plant needs a planet. Uranus, Neptune and Pluto have no plants because the herbals are older than their discovery. A page may say so once, gently, and nobody invents plants for them.
+
+House inventions are written as the garden's own lore, never as herbal tradition. Their notes don't start with “In the old herbals.”
+
+**Trees.** A tree's page keeps its rings: one ring for each year since the garden's hatching, with the current year as a pale partial ring that fills through the seasons. Rings come from dates, not visits, so time away never shows as a gap.
+
+**Residents.** Where they have been met, residents may leave a margin note on a page that suits them: Juniper on the orchard apple, Fern on fungi, the Mothkeeper on the Moonbell and Mooncap, the Gardener on Moon Garden plants. Clover's drawings may turn up in the margins, lopsided and labelled at full volume. These are optional and never needed to finish a page.
+
+**Completion.** Herbal pages count toward the Field Journal's existing ending. The naturalist's wall plate can display a favourite pressing. No new reward or currency.
+
+Illustrative, in the house voice:
+
+> Violet. In the shade under the whispering tree, in March. It kept its face turned down, as if it were listening.
+>
+> *In the old herbals, the violet belonged to Venus. Ada’s Venus and Rio’s Moon sit a third of the way round.* See the connection
+
+> *Chamomile. An old herbalist wrote that the Egyptians gave it to the Sun. He didn't believe a word of it.*
+
+Scope: design specification only. No art, mesh, generation or game code is authorized here. Player-facing lines are drafted at implementation under D-064 and checked by `game/test/voice.test.js`.
+
 ## 7. Production and verification
 
 Use the canonical register and Concept Engine coverage. New required collection and focused sheets may reuse approved art; no automatic regeneration or redundant mesh IDs. Flower and fungus individual sheets, woodland/pond functional studies, meadow composition, fairy ring system, birds/insects/mammals/magical comparisons, individual wildlife and one availability comparison are required. Resident routines are gameplay specification, not a new art sheet per schedule. Compare a fixed route in spring morning, summer evening, autumn dusk and winter night; compare eligible and ineligible owl nights, daytime dove, wet/dry frog/snail and resident departure/return. Show habitat, season, day phase, presence/absence, game scale and quiet accessibility. Use synthetic data. Preserve source checksums, save-before-plan approval and separate artistic/technical acceptance. 
