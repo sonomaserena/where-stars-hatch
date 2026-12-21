@@ -1,0 +1,31 @@
+{
+  "code": "CH-22",
+  "revision": 1,
+  "category": "expression",
+  "title": "Mallow — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "commit": "c4adba7d4f9bf46029e0afa7b333199f3ea4658e"
+    },
+    {
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "commit": "c4adba7d4f9bf46029e0afa7b333199f3ea4658e"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "c4adba7d4f9bf46029e0afa7b333199f3ea4658e"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "c4adba7d4f9bf46029e0afa7b333199f3ea4658e"
+    }
+  ],
+  "identity": "Warm peach-brown felt, chestnut side-swept yarn bob, rosy cheeks with stable localized flour, scalloped peach daisy bandana, honey knit top, cream apron with two wood buttons and one floral pocket, rose shorts and tan felt shoes.",
+  "materials": "Peach-brown felt, chestnut yarn, daisy-embroidered peach cotton, honey knit, cream apron, rose cloth and tan felt.",
+  "scale": "Stable bust framing, four action vignettes and 3+2 mini studies.",
+  "states": "Bakery Neutral; A Little Surprise; Just a Little Longer; A Tiny Taste; Oh! It Worked; A Little More Pepper; Flour Again",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body, outfit or seasonal change.",
+  "sourceStatus": "Founder continued after accepting the turnaround."
+}

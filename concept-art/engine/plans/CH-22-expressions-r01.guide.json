@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-22-expressions-r01",
+  "planSha256": "02bf290168533b1172102a204d8e5c66617fd2fe7b49aa5255a3f16d679471c5",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Warm peach-brown felt, chestnut side-swept yarn bob, rosy cheeks with stable localized flour, scalloped peach daisy bandana, honey knit top, cream apron with two wood buttons and one floral pocket, rose shorts and tan felt shoes.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "role": "Accepted turnaround; governs identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "role": "Original acting and baking props.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-22 — Mallow expressions",
+    "expressions.sidebar.character-text": "Approved Mallow; no redesign.",
+    "expressions.sidebar.reading-text": "Shy hope, scrunched focus, delight and a private grin.",
+    "expressions.sidebar.controls-text": "Same face, flour, bandana and costume.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Bakery Neutral",
+      "required": true,
+      "subject": "Soft attentive eyes and resting closed mouth.",
+      "purpose": "Bakery Neutral",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "A Little Surprise",
+      "required": true,
+      "subject": "Averted eyes, a shy peek and gently raised brows.",
+      "purpose": "A Little Surprise",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Just a Little Longer",
+      "required": true,
+      "subject": "Look down with scrunched brows; concentrate, not anger.",
+      "purpose": "Just a Little Longer",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "A Tiny Taste",
+      "required": true,
+      "subject": "Slight head tilt with a thoughtful pursed mouth.",
+      "purpose": "A Tiny Taste",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Oh! It Worked",
+      "required": true,
+      "subject": "Wide eyes, small toothless open smile.",
+      "purpose": "Oh! It Worked",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "A Little More Pepper",
+      "required": true,
+      "subject": "Private corner grin and lowered lids at a bold change.",
+      "purpose": "A Little More Pepper",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Flour Again",
+      "required": true,
+      "subject": "Rueful raised brows and small frown at cheek flour.",
+      "purpose": "Flour Again",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "The Quiet Offer",
+      "required": true,
+      "subject": "Extend the pastry tray with both hands while looking shyly aside.",
+      "purpose": "The Quiet Offer",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "The Second Nibble",
+      "required": true,
+      "subject": "Cradle one pastry in both hands for a thoughtful second taste.",
+      "purpose": "The Second Nibble",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Made It Worse",
+      "required": true,
+      "subject": "Rub the same cheek, leaving more flour.",
+      "purpose": "Made It Worse",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "One More Pinch",
+      "required": true,
+      "subject": "Pinch seasoning into the bowl while steadying the open recipe book.",
+      "purpose": "One More Pinch",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three minis: neutral, shy peek and delight.",
+      "purpose": "Small & Silent",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: scrunched focus and sly grin.",
+      "purpose": "Still Reads",
+      "from": "CH-22 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "Readability at game scale, rigging and animation are unverified."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "plan": "CH-22-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-22 expression plan §4",
+  "consistency": "Warm peach-brown felt, chestnut side-swept yarn bob, rosy cheeks with stable localized flour, scalloped peach daisy bandana, honey knit top, cream apron with two wood buttons and one floral pocket, rose shorts and tan felt shoes.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "role": "Accepted turnaround; governs identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "role": "Original acting and baking props.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, mirrored flour mark, teeth, costume variations or added characters."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-22 — Mallow expressions",
+    "expressions.sidebar.character-text": "Approved Mallow; no redesign.",
+    "expressions.sidebar.reading-text": "Shy hope, scrunched focus, delight and a private grin.",
+    "expressions.sidebar.controls-text": "Same face, flour, bandana and costume.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "brief": {
+    "code": "CH-22",
+    "revision": 1,
+    "category": "expression",
+    "title": "Mallow — expressions",
+    "sourceCommit": "c4adba7d4f9bf46029e0afa7b333199f3ea4658e",
+    "references": [
+      "concept-art/characters/CH-22-identity-turnaround-r01.png",
+      "concept-art/characters/CH-22-mallow.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Peach-brown felt, chestnut yarn, daisy-embroidered peach cotton, honey knit, cream apron, rose cloth and tan felt.",
+    "scale": "Stable bust framing, four action vignettes and 3+2 mini studies.",
+    "states": "Bakery Neutral; A Little Surprise; Just a Little Longer; A Tiny Taste; Oh! It Worked; A Little More Pepper; Flour Again",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body, outfit or seasonal change.",
+    "sourceStatus": "Founder continued after accepting the turnaround."
+  },
+  "panels": {}
+}
