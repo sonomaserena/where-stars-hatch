@@ -4128,13 +4128,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-21-bramble.png"
+        "concept-art/characters/CH-21-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-21-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 supersedes the original for identity turnaround and garment construction only. CH-21-bramble.png remains the reference for standalone flat cap, tool roll, chisel, hammer, sheathed whittling knife and pencil studies, and preserves the earlier pose and mood studies."
     },
     {
       "id": "CH-21-expressions",
