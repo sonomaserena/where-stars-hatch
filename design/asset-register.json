@@ -4312,9 +4312,7 @@
         "concept-art/companions/CH-04-fox-family.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md",
-        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.json",
-        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md"
       ]
     },
     {
@@ -4330,9 +4328,7 @@
       "revision": 1,
       "status": "unverified",
       "planPaths": [
-        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
-        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.json",
-        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.guide.json"
+        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md"
       ]
     },
     {
@@ -4433,9 +4429,7 @@
         "concept-art/companions/CH-05-bear-family.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md",
-        "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.json",
-        "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md"
       ]
     },
     {
@@ -4451,9 +4445,7 @@
       "revision": 1,
       "status": "unverified",
       "planPaths": [
-        "concept-art/engine/plans/CH-05-hatchling-expressions-r01.md",
-        "concept-art/engine/plans/CH-05-hatchling-expressions-r01.json",
-        "concept-art/engine/plans/CH-05-hatchling-expressions-r01.guide.json"
+        "concept-art/engine/plans/CH-05-hatchling-expressions-r01.md"
       ]
     },
     {
@@ -4554,9 +4546,7 @@
         "concept-art/companions/CH-06-bunny-family.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.md",
-        "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.json",
-        "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.md"
       ]
     },
     {
@@ -4572,9 +4562,7 @@
       "revision": 1,
       "status": "unverified",
       "planPaths": [
-        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md",
-        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.json",
-        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.guide.json"
+        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md"
       ]
     },
     {
@@ -4675,9 +4663,7 @@
         "concept-art/companions/CH-07-axolotl-family.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.md",
-        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.json",
-        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.md"
       ]
     },
     {
@@ -4693,9 +4679,7 @@
       "revision": 1,
       "status": "unverified",
       "planPaths": [
-        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
-        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.json",
-        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.guide.json"
+        "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md"
       ]
     },
     {
@@ -4794,9 +4778,7 @@
         "concept-art/companions/CH-09-what-the-charts-change.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-09-genetics-r01.md",
-        "concept-art/engine/plans/CH-09-genetics-r01.json",
-        "concept-art/engine/plans/CH-09-genetics-r01.guide.json"
+        "concept-art/engine/plans/CH-09-genetics-r01.md"
       ]
     },
     {
