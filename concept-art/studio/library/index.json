@@ -627,7 +627,8 @@
    },
    "plans": [
     "CH-04-hatchling-expressions-r01",
-    "CH-04-hatchling-expressions-r02"
+    "CH-04-hatchling-expressions-r02",
+    "CH-04-hatchling-turnaround-r01"
    ],
    "registerRefs": [
     {
@@ -666,7 +667,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "EC158CC6-92FF-4534-8047-34AAB7621DCF.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-05-hatchling-turnaround-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -705,6 +708,7 @@
     "originalName": "IMG_9856.PNG"
    },
    "plans": [
+    "CH-06-hatchling-expressions-r01",
     "CH-06-hatchling-turnaround-r01"
    ],
    "registerRefs": [
@@ -745,7 +749,8 @@
     "originalName": "IMG_9855.PNG"
    },
    "plans": [
-    "CH-07-hatchling-expressions-r01"
+    "CH-07-hatchling-expressions-r01",
+    "CH-07-hatchling-turnaround-r01"
    ],
    "registerRefs": [
     {
@@ -4485,7 +4490,8 @@
    },
    "plans": [
     "CH-04-hatchling-expressions-r01",
-    "CH-04-hatchling-expressions-r02"
+    "CH-04-hatchling-expressions-r02",
+    "CH-04-hatchling-turnaround-r01"
    ],
    "registerRefs": [],
    "usedBy": [],
@@ -4507,7 +4513,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "CH-05-hatchling-model-views.png"
    },
-   "plans": [],
+   "plans": [
+    "CH-05-hatchling-turnaround-r01"
+   ],
    "registerRefs": [],
    "usedBy": [],
    "duplicates": [],
@@ -4529,6 +4537,7 @@
     "originalName": "CH-06-hatchling-model-views.png"
    },
    "plans": [
+    "CH-06-hatchling-expressions-r01",
     "CH-06-hatchling-turnaround-r01"
    ],
    "registerRefs": [],
@@ -4552,7 +4561,8 @@
     "originalName": "CH-07-hatchling-model-views.png"
    },
    "plans": [
-    "CH-07-hatchling-expressions-r01"
+    "CH-07-hatchling-expressions-r01",
+    "CH-07-hatchling-turnaround-r01"
    ],
    "registerRefs": [],
    "usedBy": [],
@@ -19177,6 +19187,1531 @@
    }
   },
   {
+   "id": "CH-04-hatchling-turnaround-r01",
+   "code": "CH-04",
+   "revision": 1,
+   "category": "companion",
+   "title": "Fox Hatchling — turnaround",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md",
+   "json": "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.json",
+   "references": [
+    {
+     "path": "concept-art/companions/model-views/CH-04-hatchling-model-views.png",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-fox.glb",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "concept-art/companions/CH-04-fox-family.png",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "concept-art/companions/CH-34-fox-budling.png",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-34-turnaround-r01.md",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "game/src/core/hatching.js",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+     "path": "concept-art/studio/templates/character-turnaround.layout.json",
+     "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    }
+   ],
+   "brief": "CH-04-r01 · Fox Hatchling — turnaround\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/companions/model-views/CH-04-hatchling-model-views.png@ee8949cec0de081d02ca939ddfb130a6917fc52f\nassets/hatchlings/hatchling-fox.glb@ee8949cec0de081d02ca939ddfb130a6917fc52f\nconcept-art/companions/CH-04-fox-family.png@ee8949cec0de081d02ca939ddfb130a6917fc52f\nconcept-art/companions/CH-34-fox-budling.png@ee8949cec0de081d02ca939ddfb130a6917fc52f\nconcept-art/engine/plans/CH-34-turnaround-r01.md@ee8949cec0de081d02ca939ddfb130a6917fc52f\ndesign/game-design.md@ee8949cec0de081d02ca939ddfb130a6917fc52f\ndesign/playable-slice-decisions.md@ee8949cec0de081d02ca939ddfb130a6917fc52f\ngame/src/core/hatching.js@ee8949cec0de081d02ca939ddfb130a6917fc52f\nconcept-art/studio/templates/character-turnaround.layout.json@ee8949cec0de081d02ca939ddfb130a6917fc52f\nMatched turnarounds and three-quarter per stage; growth lineup, open joints/ears/frills and independent wings/buds, genetic channels and sleepy stretch.\nidentity: The accepted fox Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-04 family sheet: a tiny, compact sitting fox, the big round head wider than the body, full cheeks, large upright pointed ears with tufted inner fur, short front legs together, small round feet, a big soft brush tail; warm apricot nubbly felt with ember shading and stitched seams down the face, crown and back; a cream face mask, cream ear tufts, a small cream chest bib, cocoa socks and a cream tail tip; large dark eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-34 couple: left ear tuft embroidered with tiny tapered teardrops, right with tiny flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up behind it. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.\nmaterials: Apricot nubbly wool felt with ember shading and hand stitching; cream mask, ear tufts, bib and tail tip; cocoa socks; tiny embroidered thread ornaments; a small gold felt crescent. Matte, visible fibre.\nscale: The Hatchling is the 100% base for the fox line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.\nstates: Sitting turnaround; curious head tilt; tiny pounce; curled asleep in its tail; beside its opened egg.\nclearances: Ears separate at the roots; front legs off the bib; tail root clear of the haunch; a tiny sweater with the tail free and the ears outside.\nvariation: Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.\nsourceStatus: Shape from the founder-accepted hatchling-fox.glb (D-016); look from the CH-04 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-turnaround",
+   "assignment": "CH-04-hatchling-turnaround",
+   "sha256": {
+    "json": "39c86c6abaa505f48e064a563951323cc2e24f1b89f2e83637ee468c8df66f0a",
+    "markdown": "befb5752340c1d25986397dd7e70c7c5b19a078cba7c0477a57b9e871b291a4a"
+   },
+   "spec": {
+    "identity": "The accepted fox Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-04 family sheet: a tiny, compact sitting fox, the big round head wider than the body, full cheeks, large upright pointed ears with tufted inner fur, short front legs together, small round feet, a big soft brush tail; warm apricot nubbly felt with ember shading and stitched seams down the face, crown and back; a cream face mask, cream ear tufts, a small cream chest bib, cocoa socks and a cream tail tip; large dark eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-34 couple: left ear tuft embroidered with tiny tapered teardrops, right with tiny flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up behind it. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+    "materials": "Apricot nubbly wool felt with ember shading and hand stitching; cream mask, ear tufts, bib and tail tip; cocoa socks; tiny embroidered thread ornaments; a small gold felt crescent. Matte, visible fibre.",
+    "scale": "The Hatchling is the 100% base for the fox line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+    "states": "Sitting turnaround; curious head tilt; tiny pounce; curled asleep in its tail; beside its opened egg.",
+    "clearances": "Ears separate at the roots; front legs off the bib; tail root clear of the haunch; a tiny sweater with the tail free and the ears outside.",
+    "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.",
+    "sourceStatus": "Shape from the founder-accepted hatchling-fox.glb (D-016); look from the CH-04 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+   },
+   "palette": [
+    {
+     "name": "Apricot felt",
+     "hex": "#D99156",
+     "basis": "Sampled from the accepted CH-34 sheet, the same family felt"
+    },
+    {
+     "name": "Ember shade",
+     "hex": "#B86B39",
+     "basis": "Sampled from the accepted CH-34 sheet"
+    },
+    {
+     "name": "Cream",
+     "hex": "#F4DFC0",
+     "basis": "Sampled from the accepted CH-34 mask and tufts"
+    },
+    {
+     "name": "Cocoa",
+     "hex": "#79513C",
+     "basis": "Sampled from the accepted CH-34 socks"
+    },
+    {
+     "name": "Fire peach",
+     "hex": "#FF9F86",
+     "basis": "`STAR_COLOURS.fire`, game/src/core/hatching.js"
+    },
+    {
+     "name": "Earth sage",
+     "hex": "#98CC86",
+     "basis": "`STAR_COLOURS.earth`"
+    },
+    {
+     "name": "Air butter",
+     "hex": "#FFD866",
+     "basis": "`STAR_COLOURS.air`"
+    },
+    {
+     "name": "Water lavender",
+     "hex": "#AD94EA",
+     "basis": "`STAR_COLOURS.water`"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.guide.json",
+    "sha256": "15daaaa7af2e1f0fcbe2bad789a2384b524aab7a454232ea399b79f0936cd14b",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-04-hatchling-turnaround-r01",
+     "planSha256": "befb5752340c1d25986397dd7e70c7c5b19a078cba7c0477a57b9e871b291a4a",
+     "family": "character-turnaround@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "details": 4,
+       "materials": 8
+      },
+      "hiddenPages": [
+       "growth"
+      ]
+     },
+     "consistency": "The accepted fox Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-04 family sheet: a tiny, compact sitting fox, the big round head wider than the body, full cheeks, large upright pointed ears with tufted inner fur, short front legs together, small round feet, a big soft brush tail; warm apricot nubbly felt with ember shading and stitched seams down the face, crown and back; a cream face mask, cream ear tufts, a small cream chest bib, cocoa socks and a cream tail tip; large dark eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-34 couple: left ear tuft embroidered with tiny tapered teardrops, right with tiny flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up behind it. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+     "swatches": {
+      "identity.materials.swatch-1": {
+       "name": "Apricot felt",
+       "hex": "#D99156",
+       "valueSource": "Sampled from the accepted CH-34 sheet; not final."
+      },
+      "identity.materials.swatch-2": {
+       "name": "Ember shade",
+       "hex": "#B86B39",
+       "valueSource": "Sampled from the accepted CH-34 sheet; not final."
+      },
+      "identity.materials.swatch-3": {
+       "name": "Cream",
+       "hex": "#F4DFC0",
+       "valueSource": "Sampled from the accepted CH-34 mask and tufts; not final."
+      },
+      "identity.materials.swatch-4": {
+       "name": "Cocoa",
+       "hex": "#79513C",
+       "valueSource": "Sampled from the accepted CH-34 socks; not final."
+      },
+      "identity.materials.swatch-5": {
+       "name": "Fire peach",
+       "hex": "#FF9F86",
+       "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-6": {
+       "name": "Earth sage",
+       "hex": "#98CC86",
+       "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-7": {
+       "name": "Air butter",
+       "hex": "#FFD866",
+       "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-8": {
+       "name": "Water lavender",
+       "hex": "#AD94EA",
+       "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+      }
+     },
+     "references": [
+      {
+       "id": "model",
+       "path": "concept-art/companions/model-views/CH-04-hatchling-model-views.png",
+       "role": "Clay renders of the founder-accepted in-game fox Hatchling model, front, three-quarter, side and back. Match this shape exactly; only the tail is curled up, per the couple's Mars.",
+       "required": true
+      },
+      {
+       "id": "family",
+       "path": "concept-art/companions/CH-04-fox-family.png",
+       "role": "Founder-supplied fox family sheet; the top row is the Hatchling. Use for face, felt and colour.",
+       "required": true
+      },
+      {
+       "id": "budling",
+       "path": "concept-art/companions/CH-34-fox-budling.png",
+       "role": "Accepted fox Budling, for lineage continuity only.",
+       "required": false
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+       "role": "Player base, for the shoe at the edge of the scale panel.",
+       "required": false
+      },
+      {
+       "id": "birdsong",
+       "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+       "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "CH-04 — Fox Hatchling",
+      "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+     },
+     "groups": {},
+     "panels": {
+      "identity.turnaround.front": {
+       "mode": "generate",
+       "label": "Front",
+       "required": true,
+       "subject": "The fox Hatchling sitting, facing straight on, as §2 with the couple of §3, its shape matching the model's front view: big upright ears, the left tuft embroidered with tiny teardrops and the right with tiny waves, a small gold crescent on the forehead, front legs together.",
+       "purpose": "Front",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio."
+      },
+      "identity.turnaround.three-quarter": {
+       "mode": "generate",
+       "label": "Three-quarter",
+       "required": true,
+       "subject": "The same fox turned three-quarters to its right so its left side faces us, matching the model's three-quarter view: the teardrop ear, the round body, the curled brush rising behind.",
+       "purpose": "Three-quarter",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.side": {
+       "mode": "generate",
+       "label": "Side",
+       "required": true,
+       "subject": "The same fox in profile facing right, matching the model's side view: the tall ear, the round cheek and short muzzle, the front leg, the back foot, and the brush curled up over its back with the cream tip on top.",
+       "purpose": "Side",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.back": {
+       "mode": "generate",
+       "label": "Back",
+       "required": true,
+       "subject": "The same fox from behind, matching the model's back view: the seam down the crown and back, both ears, the brush curled up the middle of the back.",
+       "purpose": "Back",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.scale.lineup": {
+       "mode": "generate",
+       "label": "Scale",
+       "required": true,
+       "subject": "The fox Hatchling sitting beside the felt egg it came from, opened like petals, with the toe of a player doll's shoe at the edge for size.",
+       "purpose": "Scale",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "family",
+        "model",
+        "player"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.clearance.open-front": {
+       "mode": "supplied",
+       "label": "Open front",
+       "required": true,
+       "subject": "Front outline of the model in an open pose: ears apart, front legs held off the bib, the gaps at the ear roots and armpits marked.",
+       "purpose": "Open front",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.open-side": {
+       "mode": "supplied",
+       "label": "Open side",
+       "required": true,
+       "subject": "Side outline with the ear roots and the tail root marked, and the clearance between the curled brush and the back marked.",
+       "purpose": "Open side",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.clothing": {
+       "mode": "supplied",
+       "label": "Clothing",
+       "required": true,
+       "subject": "Outline wearing a very small knitted sweater from Mrs. Birdsong: the neck opening, the tail left free, the ears outside, the fit points marked. No bud holes yet.",
+       "purpose": "Clothing",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "birdsong"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.details.detail-1": {
+       "mode": "generate",
+       "label": "Ear ornaments",
+       "required": true,
+       "subject": "Four small upright fox ears with cream tufts side by side, each tuft embroidered with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+       "purpose": "Ear ornaments",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-2": {
+       "mode": "generate",
+       "label": "Moon marks",
+       "required": true,
+       "subject": "Four small Hatchling faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+       "purpose": "Moon marks",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-3": {
+       "mode": "generate",
+       "label": "Mars tails",
+       "required": true,
+       "subject": "Three back views of the tiny rump, each with a cream-tipped brush: short and stubby; curled up over the back; a long brush that sweeps out and down along the ground.",
+       "purpose": "Mars tails",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-4": {
+       "mode": "generate",
+       "label": "Two colours",
+       "required": true,
+       "subject": "Three small front views of the same Hatchling, each felted with a different couple's two colours, leaning only about a third so each is still plainly an apricot fox: peach with a butter bib and tufts; sage with lavender; lavender with peach.",
+       "purpose": "Two colours",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-1": {
+       "mode": "generate",
+       "label": "Head tilt",
+       "required": true,
+       "subject": "Sitting, head tilted, one ear cocked, eyes wide, seen at the distance the player usually sees it.",
+       "purpose": "Head tilt",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-2": {
+       "mode": "generate",
+       "label": "Tiny pounce",
+       "required": true,
+       "subject": "A small, slightly clumsy pounce, front paws down, rump up, curled tail high.",
+       "purpose": "Tiny pounce",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-3": {
+       "mode": "generate",
+       "label": "Curled up",
+       "required": true,
+       "subject": "Curled into a ball asleep, nose tucked into its brush, ears laid back.",
+       "purpose": "Curled up",
+       "from": "CH-04 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a shape that departs from the model views apart from the curled tail, claws, a pointed adult muzzle. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      "The model views are untextured clay renders for shape only.",
+      "The model's tail sweeps down beside it; the curled-up tail is this couple's Mars, so the model's tail stands for one of the three forms."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-05-hatchling-turnaround-r01",
+   "code": "CH-05",
+   "revision": 1,
+   "category": "companion",
+   "title": "Bear Hatchling — turnaround",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md",
+   "json": "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.json",
+   "references": [
+    {
+     "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-bear.glb",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "concept-art/companions/CH-05-bear-family.png",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "concept-art/companions/CH-30-bear-budling.png",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-30-turnaround-r01.md",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "game/src/core/hatching.js",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    },
+    {
+     "path": "concept-art/studio/templates/character-turnaround.layout.json",
+     "commit": "5fc3260ad54829e62a6f45294d7dff354df8392b"
+    }
+   ],
+   "brief": "CH-05-r01 · Bear Hatchling — turnaround\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/companions/model-views/CH-05-hatchling-model-views.png@5fc3260ad54829e62a6f45294d7dff354df8392b\nassets/hatchlings/hatchling-bear.glb@5fc3260ad54829e62a6f45294d7dff354df8392b\nconcept-art/companions/CH-05-bear-family.png@5fc3260ad54829e62a6f45294d7dff354df8392b\nconcept-art/companions/CH-30-bear-budling.png@5fc3260ad54829e62a6f45294d7dff354df8392b\nconcept-art/engine/plans/CH-30-turnaround-r01.md@5fc3260ad54829e62a6f45294d7dff354df8392b\ndesign/game-design.md@5fc3260ad54829e62a6f45294d7dff354df8392b\ndesign/playable-slice-decisions.md@5fc3260ad54829e62a6f45294d7dff354df8392b\ngame/src/core/hatching.js@5fc3260ad54829e62a6f45294d7dff354df8392b\nconcept-art/studio/templates/character-turnaround.layout.json@5fc3260ad54829e62a6f45294d7dff354df8392b\nMatched turnarounds and three-quarter per stage; growth lineup, open joints/ears/frills and independent wings/buds, genetic channels and sleepy stretch.\nidentity: The accepted bear Hatchling, shaped as the founder-accepted in-game model (see the model views) and coloured as the CH-05 family sheet: a tiny, compact, very round sitting bear cub, the big round head about as wide as the body, full cheeks, round ears set high with stitched rims, short thick front legs with broad soft paws, round back feet; honey-tan nubbly felt with stitched seams down the face, crown and back; rose ear linings, a cream oval muzzle, a small cream belly patch, cream pads; large dark oval eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-30 couple: the ear on its right lined with tiny rounded botanical leaves, the ear on its left with tiny soft scallops; a small gold crescent embroidered on the forehead (air Moon); a short round cream pom-pom tail, not the model's bushy tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.\nmaterials: Honey-tan nubbly wool felt with hand stitching; cream muzzle, belly patch, pads and pom-pom; rose ear linings; tiny embroidered thread ornaments; a gold embroidered crescent. Matte, visible fibre.\nscale: The Hatchling is the 100% base for the bear line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.\nstates: Sitting turnaround; broad-paw pat; slow wobbly step; curled asleep; beside its opened egg.\nclearances: Ears separate from the crown; front paws off the belly; tail root clear; a tiny sweater with the tail free and the ears outside.\nvariation: Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.\nsourceStatus: Shape from the founder-accepted hatchling-bear.glb (D-016), except its bushy tail; look from the CH-05 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-turnaround",
+   "assignment": "CH-05-hatchling-turnaround",
+   "sha256": {
+    "json": "47ccf68afcb4acf24e6eda54f9a7242fd29f89e5d4fb83f66dcdb10bfa57a516",
+    "markdown": "6b2178472b64d0a2f6fe48a4d1ba44fadab5ce746ab622cd01516e78bd79c081"
+   },
+   "spec": {
+    "identity": "The accepted bear Hatchling, shaped as the founder-accepted in-game model (see the model views) and coloured as the CH-05 family sheet: a tiny, compact, very round sitting bear cub, the big round head about as wide as the body, full cheeks, round ears set high with stitched rims, short thick front legs with broad soft paws, round back feet; honey-tan nubbly felt with stitched seams down the face, crown and back; rose ear linings, a cream oval muzzle, a small cream belly patch, cream pads; large dark oval eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-30 couple: the ear on its right lined with tiny rounded botanical leaves, the ear on its left with tiny soft scallops; a small gold crescent embroidered on the forehead (air Moon); a short round cream pom-pom tail, not the model's bushy tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+    "materials": "Honey-tan nubbly wool felt with hand stitching; cream muzzle, belly patch, pads and pom-pom; rose ear linings; tiny embroidered thread ornaments; a gold embroidered crescent. Matte, visible fibre.",
+    "scale": "The Hatchling is the 100% base for the bear line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+    "states": "Sitting turnaround; broad-paw pat; slow wobbly step; curled asleep; beside its opened egg.",
+    "clearances": "Ears separate from the crown; front paws off the belly; tail root clear; a tiny sweater with the tail free and the ears outside.",
+    "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.",
+    "sourceStatus": "Shape from the founder-accepted hatchling-bear.glb (D-016), except its bushy tail; look from the CH-05 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+   },
+   "palette": [
+    {
+     "name": "Honey wool",
+     "hex": "#C99B68",
+     "basis": "The accepted CH-30 sheet's own Honey Wool"
+    },
+    {
+     "name": "Oatmeal cream",
+     "hex": "#F1DFC4",
+     "basis": "The accepted CH-30 sheet's own Oatmeal Cream"
+    },
+    {
+     "name": "Moon gold",
+     "hex": "#EBD6A4",
+     "basis": "Starlight Gold from the accepted CH-29 sheet; the air-Moon crescent"
+    },
+    {
+     "name": "Eye brown",
+     "hex": "#231309",
+     "basis": "Sampled from the accepted CH-30 eye"
+    },
+    {
+     "name": "Fire peach",
+     "hex": "#FF9F86",
+     "basis": "`STAR_COLOURS.fire`, game/src/core/hatching.js"
+    },
+    {
+     "name": "Earth sage",
+     "hex": "#98CC86",
+     "basis": "`STAR_COLOURS.earth`"
+    },
+    {
+     "name": "Air butter",
+     "hex": "#FFD866",
+     "basis": "`STAR_COLOURS.air`"
+    },
+    {
+     "name": "Water lavender",
+     "hex": "#AD94EA",
+     "basis": "`STAR_COLOURS.water`"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.guide.json",
+    "sha256": "b692407b536298eb3e0b399f077cdd08389ce41132bb432d73e057d7c3ce9131",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-05-hatchling-turnaround-r01",
+     "planSha256": "6b2178472b64d0a2f6fe48a4d1ba44fadab5ce746ab622cd01516e78bd79c081",
+     "family": "character-turnaround@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "details": 4,
+       "materials": 8
+      },
+      "hiddenPages": [
+       "growth"
+      ]
+     },
+     "consistency": "The accepted bear Hatchling, shaped as the founder-accepted in-game model (see the model views) and coloured as the CH-05 family sheet: a tiny, compact, very round sitting bear cub, the big round head about as wide as the body, full cheeks, round ears set high with stitched rims, short thick front legs with broad soft paws, round back feet; honey-tan nubbly felt with stitched seams down the face, crown and back; rose ear linings, a cream oval muzzle, a small cream belly patch, cream pads; large dark oval eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-30 couple: the ear on its right lined with tiny rounded botanical leaves, the ear on its left with tiny soft scallops; a small gold crescent embroidered on the forehead (air Moon); a short round cream pom-pom tail, not the model's bushy tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+     "swatches": {
+      "identity.materials.swatch-1": {
+       "name": "Honey wool",
+       "hex": "#C99B68",
+       "valueSource": "The accepted CH-30 sheet's own Honey Wool; not final."
+      },
+      "identity.materials.swatch-2": {
+       "name": "Oatmeal cream",
+       "hex": "#F1DFC4",
+       "valueSource": "The accepted CH-30 sheet's own Oatmeal Cream; not final."
+      },
+      "identity.materials.swatch-3": {
+       "name": "Moon gold",
+       "hex": "#EBD6A4",
+       "valueSource": "Starlight Gold from the accepted CH-29 sheet; the air-Moon crescent; not final."
+      },
+      "identity.materials.swatch-4": {
+       "name": "Eye brown",
+       "hex": "#231309",
+       "valueSource": "Sampled from the accepted CH-30 eye; not final."
+      },
+      "identity.materials.swatch-5": {
+       "name": "Fire peach",
+       "hex": "#FF9F86",
+       "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-6": {
+       "name": "Earth sage",
+       "hex": "#98CC86",
+       "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-7": {
+       "name": "Air butter",
+       "hex": "#FFD866",
+       "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-8": {
+       "name": "Water lavender",
+       "hex": "#AD94EA",
+       "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+      }
+     },
+     "references": [
+      {
+       "id": "model",
+       "path": "concept-art/companions/model-views/CH-05-hatchling-model-views.png",
+       "role": "Clay renders of the founder-accepted in-game bear Hatchling model, front, three-quarter, side and back. Match this shape, but replace its bushy tail with a short round pom-pom.",
+       "required": true
+      },
+      {
+       "id": "family",
+       "path": "concept-art/companions/CH-05-bear-family.png",
+       "role": "Founder-supplied bear family sheet; the top row is the Hatchling. Use for face, felt and colour.",
+       "required": true
+      },
+      {
+       "id": "budling",
+       "path": "concept-art/companions/CH-30-bear-budling.png",
+       "role": "Accepted bear Budling: its round cream pom-pom is the bear's tail.",
+       "required": false
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+       "role": "Player base, for the shoe at the edge of the scale panel.",
+       "required": false
+      },
+      {
+       "id": "birdsong",
+       "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+       "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "CH-05 — Bear Hatchling",
+      "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+     },
+     "groups": {},
+     "panels": {
+      "identity.turnaround.front": {
+       "mode": "generate",
+       "label": "Front",
+       "required": true,
+       "subject": "The bear Hatchling sitting, facing straight on, as §2 with the couple of §3, its shape matching the model's front view: round ears, the one on its right lined with tiny leaves and the one on its left with tiny scallops, a small gold crescent on the forehead, broad paws together.",
+       "purpose": "Front",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio."
+      },
+      "identity.turnaround.three-quarter": {
+       "mode": "generate",
+       "label": "Three-quarter",
+       "required": true,
+       "subject": "The same cub turned three-quarters to its right so its left side faces us, matching the model's three-quarter view: the scallop ear, the round body, the small pom-pom just showing.",
+       "purpose": "Three-quarter",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.side": {
+       "mode": "generate",
+       "label": "Side",
+       "required": true,
+       "subject": "The same cub in profile facing right, matching the model's side view in head, body and legs, with a small round cream pom-pom low on the rump in place of the model's bushy tail.",
+       "purpose": "Side",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.back": {
+       "mode": "generate",
+       "label": "Back",
+       "required": true,
+       "subject": "The same cub from behind, matching the model's back view: the seam down the crown and back, both round ears, the cream pom-pom low and centred.",
+       "purpose": "Back",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.scale.lineup": {
+       "mode": "generate",
+       "label": "Scale",
+       "required": true,
+       "subject": "The bear Hatchling sitting beside the felt egg it came from, opened like petals, with the toe of a player doll's shoe at the edge for size.",
+       "purpose": "Scale",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "family",
+        "model",
+        "player"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.clearance.open-front": {
+       "mode": "supplied",
+       "label": "Open front",
+       "required": true,
+       "subject": "Front outline of the model in an open pose: ears clear of the crown, front paws held off the belly, the gaps at the armpits and between the legs marked.",
+       "purpose": "Open front",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.open-side": {
+       "mode": "supplied",
+       "label": "Open side",
+       "required": true,
+       "subject": "Side outline with the ear roots and the pom-pom root marked, and the clearance between the back paws and the belly marked.",
+       "purpose": "Open side",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.clothing": {
+       "mode": "supplied",
+       "label": "Clothing",
+       "required": true,
+       "subject": "Outline wearing a very small knitted sweater from Mrs. Birdsong: the neck opening, the pom-pom left free, the ears outside, the fit points marked. No bud holes yet.",
+       "purpose": "Clothing",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "birdsong"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.details.detail-1": {
+       "mode": "generate",
+       "label": "Ear ornaments",
+       "required": true,
+       "subject": "Four small round rose-lined bear ears side by side, each embroidered with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+       "purpose": "Ear ornaments",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-2": {
+       "mode": "generate",
+       "label": "Moon marks",
+       "required": true,
+       "subject": "Four small Hatchling faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+       "purpose": "Moon marks",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-3": {
+       "mode": "generate",
+       "label": "Mars tails",
+       "required": true,
+       "subject": "Three back views of the tiny rump, each with the cream pom-pom: small and round, sitting low; a pom-pom on a short upward curl; a longer pom-pom that sweeps out behind. None of them bushy.",
+       "purpose": "Mars tails",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "budling",
+        "model"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-4": {
+       "mode": "generate",
+       "label": "Two colours",
+       "required": true,
+       "subject": "Three small front views of the same Hatchling, each felted with a different couple's two colours, leaning only about a third so each is still plainly a honey bear: sage with a lavender muzzle and ear linings; peach with butter; lavender with sage.",
+       "purpose": "Two colours",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-1": {
+       "mode": "generate",
+       "label": "Broad paws",
+       "required": true,
+       "subject": "Sitting, patting the ground with one broad paw, head down to look, seen at the distance the player usually sees it.",
+       "purpose": "Broad paws",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-2": {
+       "mode": "generate",
+       "label": "Wobbly step",
+       "required": true,
+       "subject": "A slow, wobbly first step forward on all fours, head up.",
+       "purpose": "Wobbly step",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-3": {
+       "mode": "generate",
+       "label": "Curled up",
+       "required": true,
+       "subject": "Curled into a round ball asleep, paws over its nose, the pom-pom tucked.",
+       "purpose": "Curled up",
+       "from": "CH-05 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, the same ornament in both ears, a bushy or brush tail, a shape that departs from the model views apart from the tail, claws. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      "The model views are untextured clay renders for shape only.",
+      "The in-game model and the family sheet's top row give the Hatchling a bushy tail; the sheet draws the bear's round pom-pom. The model's tail is a separate fix."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-06-hatchling-expressions-r01",
+   "code": "CH-06",
+   "revision": 1,
+   "category": "expression",
+   "title": "Bunny Hatchling — expression sheet",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md",
+   "json": "concept-art/engine/plans/CH-06-hatchling-expressions-r01.json",
+   "references": [
+    {
+     "path": "AGENTS.md",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "design/visual-spec.md",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "design/asset-register.json",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/engine/brief.mjs",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/studio/templates/expression-sheet.layout.json",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/companions/model-views/CH-06-hatchling-model-views.png",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-bunny.glb",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/companions/CH-06-bunny-family.png",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.md",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "game/src/core/creatures.js",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+     "path": "game/src/core/expressions.mjs",
+     "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    }
+   ],
+   "brief": "CH-06-r01 · Bunny Hatchling — expression sheet\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nAGENTS.md@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\ndesign/visual-spec.md@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\ndesign/game-design.md@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\ndesign/asset-register.json@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/engine/brief.mjs@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/studio/templates/expression-sheet.layout.json@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/companions/model-views/CH-06-hatchling-model-views.png@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nassets/hatchlings/hatchling-bunny.glb@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/companions/CH-06-bunny-family.png@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/companions/CH-08-hatchling-expressions.png@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/engine/plans/CH-06-hatchling-turnaround-r01.md@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nconcept-art/engine/plans/CH-04-hatchling-expressions-r02.md@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\ngame/src/core/creatures.js@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\ngame/src/core/expressions.mjs@cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914\nFixed neutral, labelled semantic grid, body thumbnails, extreme-to-neutral strip and mute/reduced-motion read. Use the Stage 04 controls.\nidentity: The bunny Hatchling as the accepted game model assets/hatchlings/hatchling-bunny.glb (SHA-256 808dada7…) is shaped, per its clay model views, with CH-06 and CH-08 behind it, wearing the CH-28 couple: tiny compact plump sitting plush bunny of pearl-white felt with stitched seams, the very round head nearly as wide as the body, very full rosy cheeks, tall upright pink-lined ears (left embroidered with tiny teardrops, right with tiny scallops), large dark oval eyes with one white highlight, tiny pink nose, small w mouth, tiny paws together, round back feet, small round pom-pom tail. Ears bend at the middle, never at the roots. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line and the ear tips in frame. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty.\nmaterials: Matte pearl felt, no fur shine; glossy dark eyes only. Game reference colours: base #F2E7D5, belly #FFF5E7, inner ear #E9AAA9, tip #FFF8EE, nose #C77F85, blush #ED9BA2, eyes #3b2f4a. Coat, cheeks, pom-pom and ear ornaments are chart-driven and never change with expression.\nscale: Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, ear tips in frame; full-body panels at one figure scale on one ground line. Head about 50% of body height excluding ears.\nstates: Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, ear twitch, gentle hop, loaf); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.\nclearances: Character reference, not a physical asset. The model exists with four leg chains and ears that sway at the middle joints, never the roots; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail, ear sway and a reduced-motion hold. Mouth shapes, wink, gaze, cheek puff and pom-pom puff are targets beyond the rig.\nvariation: Lid and mouth curves, smile size, ear bend and blush strength may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, anatomy or colours needs a new revision.\nsourceStatus: Model views, CH-06, CH-08 and game code inspected firsthand by Claude Code at cd1beae. Pattern from the founder-approved CH-04-hatchling-expressions r02. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-expressions",
+   "assignment": "CH-06-hatchling-expressions",
+   "sha256": {
+    "json": "4c5dfee920d9bdaecdc9ad97ed06fa8f004b48c28c35777a1d714223dda048bd",
+    "markdown": "1002f82f974f20e586647cbd6b318d02227ad4ea628691916a6de23c66b073fc"
+   },
+   "spec": {
+    "identity": "The bunny Hatchling as the accepted game model assets/hatchlings/hatchling-bunny.glb (SHA-256 808dada7…) is shaped, per its clay model views, with CH-06 and CH-08 behind it, wearing the CH-28 couple: tiny compact plump sitting plush bunny of pearl-white felt with stitched seams, the very round head nearly as wide as the body, very full rosy cheeks, tall upright pink-lined ears (left embroidered with tiny teardrops, right with tiny scallops), large dark oval eyes with one white highlight, tiny pink nose, small w mouth, tiny paws together, round back feet, small round pom-pom tail. Ears bend at the middle, never at the roots. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line and the ear tips in frame. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty.",
+    "materials": "Matte pearl felt, no fur shine; glossy dark eyes only. Game reference colours: base #F2E7D5, belly #FFF5E7, inner ear #E9AAA9, tip #FFF8EE, nose #C77F85, blush #ED9BA2, eyes #3b2f4a. Coat, cheeks, pom-pom and ear ornaments are chart-driven and never change with expression.",
+    "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, ear tips in frame; full-body panels at one figure scale on one ground line. Head about 50% of body height excluding ears.",
+    "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, ear twitch, gentle hop, loaf); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+    "clearances": "Character reference, not a physical asset. The model exists with four leg chains and ears that sway at the middle joints, never the roots; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail, ear sway and a reduced-motion hold. Mouth shapes, wink, gaze, cheek puff and pom-pom puff are targets beyond the rig.",
+    "variation": "Lid and mouth curves, smile size, ear bend and blush strength may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, anatomy or colours needs a new revision.",
+    "sourceStatus": "Model views, CH-06, CH-08 and game code inspected firsthand by Claude Code at cd1beae. Pattern from the founder-approved CH-04-hatchling-expressions r02. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+   },
+   "palette": [
+    {
+     "name": "base",
+     "hex": "#F2E7D5",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "belly",
+     "hex": "#FFF5E7",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "inner ear",
+     "hex": "#E9AAA9",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "tip",
+     "hex": "#FFF8EE",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "nose",
+     "hex": "#C77F85",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "blush",
+     "hex": "#ED9BA2",
+     "basis": "plan text, proposed"
+    },
+    {
+     "name": "eyes",
+     "hex": "#3B2F4A",
+     "basis": "plan text, proposed"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-06-hatchling-expressions-r01.guide.json",
+    "sha256": "2153a44eab4268042bdaa4d067f9f7b66533054f736242e09ea59609331b9e03",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-06-hatchling-expressions-r01",
+     "planSha256": "1002f82f974f20e586647cbd6b318d02227ad4ea628691916a6de23c66b073fc",
+     "family": "expression-sheet@1",
+     "author": "Claude Code, December 21, 2026, with the r01 plan. Organizes the plan per panel; adds no new content.",
+     "layout": {
+      "counts": {
+       "expressions": 6,
+       "more": 7,
+       "body": 4,
+       "strip": 5,
+       "strip-b": 5
+      },
+      "hiddenSections": [],
+      "hiddenPages": []
+     },
+     "consistency": "The same bunny Hatchling in every picture, matching the accepted game model's shape in the model views: tiny compact plump sitting plush bunny of pearl-white felt with stitched seams, the very round head nearly as wide as the body, very full rosy cheeks, tall upright pink-lined ears (left embroidered with tiny teardrops, right with tiny scallops), large dark oval eyes with one white highlight, tiny pink nose, small w mouth, tiny paws together, round back feet, small round pom-pom tail. Ears bend at the middle, never at the roots. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line and the ear tips in frame. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light.",
+     "references": [
+      {
+       "id": "model",
+       "path": "concept-art/companions/model-views/CH-06-hatchling-model-views.png",
+       "role": "shape: clay renders of the accepted game model hatchling-bunny.glb, four sides",
+       "required": true
+      },
+      {
+       "id": "ch06",
+       "path": "concept-art/companions/CH-06-bunny-family.png",
+       "role": "the bunny's face, felt and colour; the sheet the model was made from",
+       "required": true
+      },
+      {
+       "id": "ch08",
+       "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+       "role": "the original eight hatchling states and sleepy stretch, bunny row",
+       "required": false
+      }
+     ],
+     "text": {
+      "expressions.header.title": "CH-06 — Bunny Hatchling",
+      "expressions.header.kicker": "EXPRESSION SHEET · R01",
+      "expressions.footer.status": "CH-06 hatchling-expressions · r01 · Plan approved · Concept target, not gameplay.",
+      "expressions.sidebar.character-text": "The bunny Hatchling as the game's model shows it: tiny, round, all ears. Pearl felt, pink ears, rosy cheeks. No wing buds yet.",
+      "expressions.sidebar.reading-text": "Fourteen canonical states. The original eight follow CH-08; happy, bashful, confused, proud and pouty are new. The ears carry much of it.",
+      "expressions.sidebar.controls-text": "Game today: lids, head roll, ear lift and sway, mouth width, legs. Mouth shapes, wink, gaze and cheek puff are targets beyond the rig.",
+      "expressions.sidebar.sources-text": "CH-06 hatchling-expressions r01 · source cd1beae · model views, CH-06, CH-08 and game code inspected.",
+      "expressions.expressions.note": "Original states from CH-08 · happy new",
+      "strip.strip.note": "Delighted → neutral",
+      "strip.strip-b.title": "STARTLED TO NEUTRAL",
+      "strip.production-notes.text": "Shared semantic controls with bunny-specific deformation: eyelids, mouth, blush and ears move independently; the ears bend at the middle, never at the roots. Neutral is the return pose for every state. Hatchling anatomy only: no wing buds. Coat, cheeks, ear ornaments and pom-pom never change with expression. Muted and reduced-motion reads require no sound or motion."
+     },
+     "swatches": "plan",
+     "groups": {},
+     "panels": {
+      "expressions.neutral.neutral": {
+       "label": "NEUTRAL",
+       "sublabel": "Fixed reference · return pose",
+       "required": true,
+       "order": 1,
+       "purpose": "The fixed reference every other panel matches and every state returns to.",
+       "from": "Plan §4: Neutral; §5 page 1: NEUTRAL",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame: eyes open and round, small closed mouth, both ears upright. Matches the model views' front.",
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ],
+       "exclude": "Wing buds, a bushy tail, floppy hatchling ears, text."
+      },
+      "expressions.expressions.expression-1": {
+       "label": "HAPPY",
+       "required": true,
+       "purpose": "The happy state.",
+       "from": "Plan §4: Happy (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Bright round open eyes, small open smile, ears up with the tips tilting out.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.expressions.expression-2": {
+       "label": "DELIGHTED",
+       "required": true,
+       "purpose": "The delighted state.",
+       "from": "Plan §4: Delighted (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes closed in upward arcs, wide open smile, ears up.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.expressions.expression-3": {
+       "label": "CURIOUS",
+       "required": true,
+       "purpose": "The curious state.",
+       "from": "Plan §4: Curious (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes wide, small smile, ears pricked tall and turned forward, head slightly tilted.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.expressions.expression-4": {
+       "label": "SLEEPY",
+       "required": true,
+       "purpose": "The sleepy state.",
+       "from": "Plan §4: Sleepy (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes closed in downward arcs, head lowered, both ears bent at the middle and folding back over the head, mouth small.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.expressions.expression-5": {
+       "label": "SURPRISED",
+       "required": true,
+       "purpose": "The surprised state.",
+       "from": "Plan §4: Startled / surprised (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes wide, small round open mouth, ears straight up and stiff; the milder intensity.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.expressions.expression-6": {
+       "label": "CONTENT",
+       "required": true,
+       "purpose": "The content state.",
+       "from": "Plan §4: Content (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes closed in soft upward arcs, small closed smile, ears relaxed with the tips leaning back.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-1": {
+       "label": "AFFECTIONATE",
+       "required": true,
+       "purpose": "The affectionate state.",
+       "from": "Plan §4: Affectionate (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Soft round eyes, gentle smile, deeper blush, head leaning in, one ear tipping toward the viewer.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-2": {
+       "label": "MISCHIEVOUS",
+       "required": true,
+       "purpose": "The mischievous state.",
+       "from": "Plan §4: Mischievous (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. One eye winking, sly half-smile, one ear up and one bent at the middle.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-3": {
+       "label": "DETERMINED",
+       "required": true,
+       "purpose": "The determined state.",
+       "from": "Plan §4: Determined (CH-08)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Upper lids angled down toward the nose, eyes round, small firm mouth, ears tall and still.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-4": {
+       "label": "BASHFUL",
+       "required": true,
+       "purpose": "The bashful state.",
+       "from": "Plan §4: Bashful (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Eyes glancing down and aside, deeper blush, both ears folding down in front of the cheeks, one paw near the cheek.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-5": {
+       "label": "CONFUSED",
+       "required": true,
+       "purpose": "The confused state.",
+       "from": "Plan §4: Confused (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Head tilted, one ear up and one bent sideways at the middle, eyes round, small wavering mouth.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-6": {
+       "label": "PROUD",
+       "required": true,
+       "purpose": "The proud state.",
+       "from": "Plan §4: Proud (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Chin up, eyes half-lidded and pleased, chest out, small smile, ears tall.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.more.more-7": {
+       "label": "UPSET / POUTY",
+       "required": true,
+       "purpose": "The upset / pouty state.",
+       "from": "Plan §4: Upset / pouty (new, proposed)",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Lids lowered, eyes downcast, cheeks puffed, small downturned mouth, ears folded flat back; a gentle sulk, never distress.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "expressions.body.body-1": {
+       "label": "SLEEPY STRETCH",
+       "required": true,
+       "purpose": "The family's sleepy stretch, kept from CH-08.",
+       "from": "Plan §5 page 1: BODY (1); game design: family-specific sleepy stretch",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Sleepy stretch: front paws raised high, eyes closed, mouth open in a yawn-smile, ears bent back.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-2": {
+       "label": "EAR TWITCH",
+       "required": true,
+       "purpose": "The bunny's ear twitch.",
+       "from": "Plan §5 page 1: BODY (2); game design bunny movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Sitting, one ear flicking mid-twitch, the other upright, eyes wide.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-3": {
+       "label": "GENTLE HOP",
+       "required": true,
+       "purpose": "The bunny's gentle hop.",
+       "from": "Plan §5 page 1: BODY (3); game design bunny movements",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. A small soft hop, all four feet just off the ground line, paws tucked, ears swept back, delighted face.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "expressions.body.body-4": {
+       "label": "LOAF",
+       "required": true,
+       "purpose": "The bunny's compact shape, tucked.",
+       "from": "Plan §5 page 1: BODY (4); game design bunny compact shape",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. Tucked into a round loaf, paws hidden, ears lying along its back, eyes open and content.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "expressions.mute.muted": {
+       "label": "MUTED",
+       "required": true,
+       "purpose": "Happy reads with sound off: ears, eyes and posture carry it.",
+       "from": "Plan §5 page 1: MUTED",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. One still happy pose: bright eyes, ears up with tips tilting out, chest open. No sound marks or motion lines.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "expressions.mute.reduced": {
+       "label": "REDUCED MOTION",
+       "required": true,
+       "purpose": "The held key pose that replaces the animated sleepy stretch.",
+       "from": "Plan §5 page 1: REDUCED MOTION",
+       "subject": "Full body, feet on the ground line, same figure scale in every body panel. The sleepy stretch held as a single key pose, paws raised, eyes closed. No motion lines.",
+       "match": [
+        "expressions.body.body-1"
+       ],
+       "references": [
+        "model",
+        "ch06",
+        "ch08"
+       ]
+      },
+      "strip.strip.step-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Delighted at its peak: eyes squeezed shut, mouth wide open, ears fully up.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-2"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip.step-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Delighted easing: mouth less open, eyes still closed in arcs.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip.step-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Halfway: eyes opening, broad closed smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip.step-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Nearly neutral: eyes open, faint smile.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip.step-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Delighted easing evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP A",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip-b.step-b-1": {
+       "label": "STEP 1",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Startled at its strongest: eyes widest, ears straight up and stiff, mouth a small round O, pom-pom puffed.",
+       "match": [
+        "expressions.neutral.neutral",
+        "expressions.expressions.expression-5"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip-b.step-b-2": {
+       "label": "STEP 2",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Startle easing: ears softening, mouth smaller.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip-b.step-b-3": {
+       "label": "STEP 3",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Halfway: eyes less wide, mouth closing.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip-b.step-b-4": {
+       "label": "STEP 4",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Nearly neutral: ears upright and relaxed, face soft.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      },
+      "strip.strip-b.step-b-5": {
+       "label": "STEP 5",
+       "required": true,
+       "purpose": "Startled settling evenly back to neutral.",
+       "from": "Plan §5 page 2: STRIP B",
+       "subject": "Front-facing head and shoulders, front paws just visible, ear tips in frame, same head size and eye line as NEUTRAL. Neutral, identical to the NEUTRAL panel.",
+       "match": [
+        "expressions.neutral.neutral"
+       ],
+       "references": [
+        "model",
+        "ch08",
+        "ch06"
+       ]
+      }
+     },
+     "open": [
+      "No runtime study of the bunny exists; colour comes from the game's code values, shape from the clay model views.",
+      "Open mouth, wink, arc eyes, blush strength, gaze, cheek puff, chest and pom-pom puff go beyond the current rig; extending the model is separate work."
+     ]
+    }
+   }
+  },
+  {
    "id": "CH-06-hatchling-turnaround-r01",
    "code": "CH-06",
    "revision": 1,
@@ -20288,6 +21823,447 @@
       "Open mouth, wink, arc eyes, brows, blush strength, gaze, cheek puff, independent frill fanning and folding, raised arms, the wiggle and the splash hop exceed the current rig; extending the model is separate authorized work.",
       "CH-07 draws the splash on a Budling and the frills fanned on a Bloom; both are carried to the Hatchling here without buds, veils or markings.",
       "The game's hex values are used; CH-07's rose is softer and peachier, and the runtime study's light makes it look more magenta."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-07-hatchling-turnaround-r01",
+   "code": "CH-07",
+   "revision": 1,
+   "category": "companion",
+   "title": "Axolotl Hatchling — turnaround",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.md",
+   "json": "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.json",
+   "references": [
+    {
+     "path": "concept-art/companions/model-views/CH-07-hatchling-model-views.png",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "assets/hatchlings/hatchling-axolotl.glb",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "concept-art/companions/CH-07-axolotl-family.png",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "concept-art/companions/CH-32-axolotl-budling.png",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "concept-art/engine/plans/CH-32-turnaround-r01.md",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "design/game-design.md",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "design/playable-slice-decisions.md",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "game/src/core/hatching.js",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+     "path": "concept-art/studio/templates/character-turnaround.layout.json",
+     "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    }
+   ],
+   "brief": "CH-07-r01 · Axolotl Hatchling — turnaround\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/companions/model-views/CH-07-hatchling-model-views.png@669dfff652f6036dff6cd29f2758b7ab34e944cb\nassets/hatchlings/hatchling-axolotl.glb@669dfff652f6036dff6cd29f2758b7ab34e944cb\nconcept-art/companions/CH-07-axolotl-family.png@669dfff652f6036dff6cd29f2758b7ab34e944cb\nconcept-art/companions/CH-32-axolotl-budling.png@669dfff652f6036dff6cd29f2758b7ab34e944cb\nconcept-art/engine/plans/CH-32-turnaround-r01.md@669dfff652f6036dff6cd29f2758b7ab34e944cb\ndesign/game-design.md@669dfff652f6036dff6cd29f2758b7ab34e944cb\ndesign/playable-slice-decisions.md@669dfff652f6036dff6cd29f2758b7ab34e944cb\ngame/src/core/hatching.js@669dfff652f6036dff6cd29f2758b7ab34e944cb\nconcept-art/studio/templates/character-turnaround.layout.json@669dfff652f6036dff6cd29f2758b7ab34e944cb\nMatched turnarounds and three-quarter per stage; growth lineup, open joints/ears/frills and independent wings/buds, genetic channels and sleepy stretch.\nidentity: The accepted axolotl Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-07 family sheet: a tiny sitting plush axolotl, the big round head wider than the body, a broad low smiling face, three feathery gill frills fanned on each side of the head, a small round body sitting upright, short stubby legs with rounded mitten feet, a soft tail fin trailing behind along the ground; soft rose velvety short-pile felt with stitched seams down the face, crown and back; a pale pearl-cream underside; frills in deeper rose with embroidered veins; large dark oval eyes, soft blush. No scales, nothing wet or rubbery. No wing buds. Inherited traits for the CH-32 couple: lavender freckles across the top of each cheek (water Moon); frills on its left edged in tiny flowing waves, on its right in tiny soft scallops; the tail fin a long low sweep. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.\nmaterials: Soft rose velvety short-pile felt with hand stitching; pearl-cream underside; deeper rose gill frills with embroidered veins; tiny embroidered thread ornaments and freckles. Matte, visible fibre; never wet, glossy or scaled.\nscale: The Hatchling is the 100% base for the axolotl line, measured nose to rump (game design §5). Shape from the accepted model; real size an estimate until measured in game; a player doll's shoe and the opened felt egg for size.\nstates: Sitting turnaround; happy wiggle; little splash hop; curled asleep around its tail; beside its opened egg.\nclearances: Frills separate from each other and from the cheeks; legs off the belly; tail root clear; a tiny sweater with the frills and tail free.\nvariation: Four Venus frill ornaments by element and side; four Moon marks; three Mars tail-fin forms; felt leaning a third toward any two element colours.\nsourceStatus: Shape from the founder-accepted hatchling-axolotl.glb (D-016); look from the CH-07 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "hatchling-turnaround",
+   "assignment": "CH-07-hatchling-turnaround",
+   "sha256": {
+    "json": "5f26fb10e81573801d9695bb03c225a8b34703487974884ad5a8cdb98df9a0b9",
+    "markdown": "e7af2ca3214c829d93d781a168232fa0c47406bbcd4acfed9b99318517eab65c"
+   },
+   "spec": {
+    "identity": "The accepted axolotl Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-07 family sheet: a tiny sitting plush axolotl, the big round head wider than the body, a broad low smiling face, three feathery gill frills fanned on each side of the head, a small round body sitting upright, short stubby legs with rounded mitten feet, a soft tail fin trailing behind along the ground; soft rose velvety short-pile felt with stitched seams down the face, crown and back; a pale pearl-cream underside; frills in deeper rose with embroidered veins; large dark oval eyes, soft blush. No scales, nothing wet or rubbery. No wing buds. Inherited traits for the CH-32 couple: lavender freckles across the top of each cheek (water Moon); frills on its left edged in tiny flowing waves, on its right in tiny soft scallops; the tail fin a long low sweep. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+    "materials": "Soft rose velvety short-pile felt with hand stitching; pearl-cream underside; deeper rose gill frills with embroidered veins; tiny embroidered thread ornaments and freckles. Matte, visible fibre; never wet, glossy or scaled.",
+    "scale": "The Hatchling is the 100% base for the axolotl line, measured nose to rump (game design §5). Shape from the accepted model; real size an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+    "states": "Sitting turnaround; happy wiggle; little splash hop; curled asleep around its tail; beside its opened egg.",
+    "clearances": "Frills separate from each other and from the cheeks; legs off the belly; tail root clear; a tiny sweater with the frills and tail free.",
+    "variation": "Four Venus frill ornaments by element and side; four Moon marks; three Mars tail-fin forms; felt leaning a third toward any two element colours.",
+    "sourceStatus": "Shape from the founder-accepted hatchling-axolotl.glb (D-016); look from the CH-07 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+   },
+   "palette": [
+    {
+     "name": "Marshmallow pink",
+     "hex": "#F5D7DF",
+     "basis": "The accepted CH-32 sheet's own"
+    },
+    {
+     "name": "Lotus rose",
+     "hex": "#E7ABC7",
+     "basis": "The accepted CH-32 sheet's own"
+    },
+    {
+     "name": "Pearl cream",
+     "hex": "#FFF2EB",
+     "basis": "The accepted CH-32 sheet's own"
+    },
+    {
+     "name": "Petal blush",
+     "hex": "#E99AB4",
+     "basis": "The accepted CH-32 sheet's own"
+    },
+    {
+     "name": "Fire peach",
+     "hex": "#FF9F86",
+     "basis": "`STAR_COLOURS.fire`, game/src/core/hatching.js"
+    },
+    {
+     "name": "Earth sage",
+     "hex": "#98CC86",
+     "basis": "`STAR_COLOURS.earth`"
+    },
+    {
+     "name": "Air butter",
+     "hex": "#FFD866",
+     "basis": "`STAR_COLOURS.air`"
+    },
+    {
+     "name": "Water lavender",
+     "hex": "#AD94EA",
+     "basis": "`STAR_COLOURS.water`"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.guide.json",
+    "sha256": "cfd4e51ba12a1e0b24d248d3cde8bf15d39dc8f8a1ce1e1f5935f65f0d41d013",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-07-hatchling-turnaround-r01",
+     "planSha256": "e7af2ca3214c829d93d781a168232fa0c47406bbcd4acfed9b99318517eab65c",
+     "family": "character-turnaround@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "details": 4,
+       "materials": 8
+      },
+      "hiddenPages": [
+       "growth"
+      ]
+     },
+     "consistency": "The accepted axolotl Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-07 family sheet: a tiny sitting plush axolotl, the big round head wider than the body, a broad low smiling face, three feathery gill frills fanned on each side of the head, a small round body sitting upright, short stubby legs with rounded mitten feet, a soft tail fin trailing behind along the ground; soft rose velvety short-pile felt with stitched seams down the face, crown and back; a pale pearl-cream underside; frills in deeper rose with embroidered veins; large dark oval eyes, soft blush. No scales, nothing wet or rubbery. No wing buds. Inherited traits for the CH-32 couple: lavender freckles across the top of each cheek (water Moon); frills on its left edged in tiny flowing waves, on its right in tiny soft scallops; the tail fin a long low sweep. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+     "swatches": {
+      "identity.materials.swatch-1": {
+       "name": "Marshmallow pink",
+       "hex": "#F5D7DF",
+       "valueSource": "The accepted CH-32 sheet's own; not final."
+      },
+      "identity.materials.swatch-2": {
+       "name": "Lotus rose",
+       "hex": "#E7ABC7",
+       "valueSource": "The accepted CH-32 sheet's own; not final."
+      },
+      "identity.materials.swatch-3": {
+       "name": "Pearl cream",
+       "hex": "#FFF2EB",
+       "valueSource": "The accepted CH-32 sheet's own; not final."
+      },
+      "identity.materials.swatch-4": {
+       "name": "Petal blush",
+       "hex": "#E99AB4",
+       "valueSource": "The accepted CH-32 sheet's own; not final."
+      },
+      "identity.materials.swatch-5": {
+       "name": "Fire peach",
+       "hex": "#FF9F86",
+       "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-6": {
+       "name": "Earth sage",
+       "hex": "#98CC86",
+       "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-7": {
+       "name": "Air butter",
+       "hex": "#FFD866",
+       "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+      },
+      "identity.materials.swatch-8": {
+       "name": "Water lavender",
+       "hex": "#AD94EA",
+       "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+      }
+     },
+     "references": [
+      {
+       "id": "model",
+       "path": "concept-art/companions/model-views/CH-07-hatchling-model-views.png",
+       "role": "Clay renders of the founder-accepted in-game axolotl Hatchling model, front, three-quarter, side and back. Match this shape exactly.",
+       "required": true
+      },
+      {
+       "id": "family",
+       "path": "concept-art/companions/CH-07-axolotl-family.png",
+       "role": "Founder-supplied axolotl family sheet; the top row is the Hatchling. Use for face, felt and colour.",
+       "required": true
+      },
+      {
+       "id": "budling",
+       "path": "concept-art/companions/CH-32-axolotl-budling.png",
+       "role": "Accepted axolotl Budling, for lineage continuity only.",
+       "required": false
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+       "role": "Player base, for the shoe at the edge of the scale panel.",
+       "required": false
+      },
+      {
+       "id": "birdsong",
+       "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+       "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "CH-07 — Axolotl Hatchling",
+      "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+     },
+     "groups": {},
+     "panels": {
+      "identity.turnaround.front": {
+       "mode": "generate",
+       "label": "Front",
+       "required": true,
+       "subject": "The axolotl Hatchling sitting, facing straight on, as §2 with the couple of §3, its shape matching the model's front view: three frills fanned on each side, the ones on its left edged in tiny waves and the ones on its right in tiny scallops, lavender freckles across the cheeks, stubby legs together.",
+       "purpose": "Front",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio."
+      },
+      "identity.turnaround.three-quarter": {
+       "mode": "generate",
+       "label": "Three-quarter",
+       "required": true,
+       "subject": "The same axolotl turned three-quarters to its right so its left side faces us, matching the model's three-quarter view: the wave-edged frills, the round body, the fin trailing behind.",
+       "purpose": "Three-quarter",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.side": {
+       "mode": "generate",
+       "label": "Side",
+       "required": true,
+       "subject": "The same axolotl in profile facing right, matching the model's side view: the frills, the broad smile, the stubby legs and the long fin sweeping low behind.",
+       "purpose": "Side",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.back": {
+       "mode": "generate",
+       "label": "Back",
+       "required": true,
+       "subject": "The same axolotl from behind, matching the model's back view: the seam down the crown and back, both fans of frills, the fin root low and centred.",
+       "purpose": "Back",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.scale.lineup": {
+       "mode": "generate",
+       "label": "Scale",
+       "required": true,
+       "subject": "The axolotl Hatchling sitting beside the felt egg it came from, opened like petals, with the toe of a player doll's shoe at the edge for size.",
+       "purpose": "Scale",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "family",
+        "model",
+        "player"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.clearance.open-front": {
+       "mode": "supplied",
+       "label": "Open front",
+       "required": true,
+       "subject": "Front outline of the model in an open pose: the frills spread apart, legs held off the belly, the gaps between frills and at the leg roots marked.",
+       "purpose": "Open front",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.open-side": {
+       "mode": "supplied",
+       "label": "Open side",
+       "required": true,
+       "subject": "Side outline with the frill roots and the fin root marked, and the clearance between the frills and the cheek marked for when they fold back.",
+       "purpose": "Open side",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.clothing": {
+       "mode": "supplied",
+       "label": "Clothing",
+       "required": true,
+       "subject": "Outline wearing a very small knitted sweater from Mrs. Birdsong: the neck opening wide enough to leave the frills free, the fin free, the fit points marked. No bud holes yet.",
+       "purpose": "Clothing",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "birdsong"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.details.detail-1": {
+       "mode": "generate",
+       "label": "Frill ornaments",
+       "required": true,
+       "subject": "Four small fans of three rose frills side by side, each edged with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+       "purpose": "Frill ornaments",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-2": {
+       "mode": "generate",
+       "label": "Moon marks",
+       "required": true,
+       "subject": "Four small Hatchling faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+       "purpose": "Moon marks",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-3": {
+       "mode": "generate",
+       "label": "Mars tails",
+       "required": true,
+       "subject": "Three side views of the tiny rump and fin: a short rounded fin; a fin that curls up at the tip; a long fin sweeping low behind.",
+       "purpose": "Mars tails",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-4": {
+       "mode": "generate",
+       "label": "Two colours",
+       "required": true,
+       "subject": "Three small front views of the same Hatchling, each felted with a different couple's two colours, leaning only about a third so each is still plainly a rose axolotl: sage with a lavender underside and frills; peach with butter; lavender with sage.",
+       "purpose": "Two colours",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-1": {
+       "mode": "generate",
+       "label": "Happy wiggle",
+       "required": true,
+       "subject": "Sitting, wiggling with its eyes closed in a big smile, frills fluttering, seen at the distance the player usually sees it.",
+       "purpose": "Happy wiggle",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-2": {
+       "mode": "generate",
+       "label": "Splash hop",
+       "required": true,
+       "subject": "A small hop out of a shallow puddle, a few felt droplets around it, frills swept back.",
+       "purpose": "Splash hop",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-3": {
+       "mode": "generate",
+       "label": "Curled up",
+       "required": true,
+       "subject": "Curled asleep around its own tail fin, frills folded soft against its head.",
+       "purpose": "Curled up",
+       "from": "CH-07 hatchling turnaround plan §4",
+       "references": [
+        "model",
+        "family"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      "The model views are untextured clay renders for shape only."
      ]
     }
    }
@@ -43684,7 +45660,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "debd2e0e9b05c42ad53b3cdba9b47961d3224b4050ebe50da7f47265ae66cf5d",
+  "sha256": "f155af26ad8a045956eaf8b04870174c78cef9d065c49063767dcc567fbe360f",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -47997,6 +49973,11 @@
     "status": "reference-registered",
     "referencePaths": [
      "concept-art/companions/CH-04-fox-family.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md",
+     "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.json",
+     "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.guide.json"
     ]
    },
    {
@@ -48010,7 +49991,12 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified"
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+     "concept-art/engine/plans/CH-04-hatchling-expressions-r02.json",
+     "concept-art/engine/plans/CH-04-hatchling-expressions-r02.guide.json"
+    ]
    },
    {
     "id": "CH-34-turnaround",
@@ -48108,6 +50094,11 @@
     "status": "reference-registered",
     "referencePaths": [
      "concept-art/companions/CH-05-bear-family.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.md",
+     "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.json",
+     "concept-art/engine/plans/CH-05-hatchling-turnaround-r01.guide.json"
     ]
    },
    {
@@ -48237,7 +50228,12 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified"
+    "status": "unverified",
+    "planPaths": [
+     "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md",
+     "concept-art/engine/plans/CH-06-hatchling-expressions-r01.json",
+     "concept-art/engine/plans/CH-06-hatchling-expressions-r01.guide.json"
+    ]
    },
    {
     "id": "CH-28-turnaround",
@@ -48335,6 +50331,11 @@
     "status": "reference-registered",
     "referencePaths": [
      "concept-art/companions/CH-07-axolotl-family.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.md",
+     "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.json",
+     "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.guide.json"
     ]
    },
    {
