@@ -106,3 +106,10 @@ Face panels, front-facing head and shoulders, eyes on one line: NEUTRAL, then ha
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. CH-08 is preserved. No game change.
+
+## Review record
+
+Founder accepted both Bear Hatchling expression pages on December 20, 2026 Pacific, after independent review of the exact PNGs. The accepted model’s clay views inform shape; the approved reference prescribes a small cream pom-pom instead of the model’s bushy tail. The sheets show fourteen expressions, four full-body poses, muted happy and held stretch alternatives, and two five-step returns ending on the same pixel-identical neutral portrait. The crescent, leaf-edged right ear and scallop-stitched left ear stay in place. No wings or wing buds. Wink, open mouth, puffed cheeks and paw poses are artistic targets, not verified current rig behavior. No model, animation, audio, or game changes.
+
+- [Page 1 — The Bear Hatchling](../../companions/CH-05-hatchling-expressions-r01.png)
+- [Page 2 — From Peak to Quiet](../../companions/CH-05-hatchling-expressions-r01-page-2.png)
