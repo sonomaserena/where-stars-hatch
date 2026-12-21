@@ -485,3 +485,10 @@ What was settled in the writing:
 - No exclamation marks, though Juniper and Clover are allowed them.
 
 The voice check passes, and a new `game/test/herbal.test.js` keeps each margin line the kind it claims to be. Copy only: the feature itself isn't built.
+
+## D-070 · The axolotl's frills trail its turns; the Animation Workshop's first pilot step accepted
+
+**December 21, 2026. Founder-accepted on her phone.** Serena tested the published build (`game-b040dfaf91`, commit `59e5deb`) on her phone and approved it. When the axolotl hatchling turns, its frills swing back against the turn, the tips lean further, and when it stops they spring back, overshoot a little and settle, roots first. It works in the evening and in Look Closer, and reduced motion keeps it still. The settings are `TRAIL` in `game/src/core/creatures.js`, unchanged from the published build.
+
+The motion came from her Muse paddle study and Muse's rig sheet ([design/animation-references](animation-references/README.md)). This is step 1 of the [Animation Workshop pilot](../research/animation-workshop.md). The workshop itself remains a proposal. The lowest frill on each side trails as one piece, because its tip bone carries no felt. This approval covers this motion only. It doesn't authorize new Muse clips, spending, re-skinning or the other pilot steps.
+

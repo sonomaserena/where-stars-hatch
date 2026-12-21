@@ -662,7 +662,8 @@ Checks:
 Checks:
 
 - `test/creatures.test.js`: 13 pass, including three new tests: the frill chains in the rig, the spring (it trails, settles roots first, ignores jumps, stays still under reduced motion), and the pose. GitHub's deploy run: 144 pass, build `game-b040dfaf91`, and the address answers 404 without the key.
-- Browser: the axolotl turned to its back and front again, filmed through the game's own renderer and creature code (a test page, not a full evening). The frills trail and settle, and none clip into the face. The built page loads to the title with no errors. No phone test yet.
+- Browser: the axolotl turned to its back and front again, filmed through the game's own renderer and creature code (a test page, not a full evening). The frills trail and settle, and none clip into the face. The built page loads to the title with no errors.
+- Founder test, December 21: Serena tried it on her phone and approved it ([D-070](../design/decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)).
 
 ## Published, December 20, 2026: the hatching and the Bond Book (D-065)
 
