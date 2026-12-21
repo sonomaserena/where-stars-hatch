@@ -55,3 +55,7 @@ Exact Celestial Folkcraft Mothkeeper in a one-page expression sheet. Deep warm m
 ## Handoff
 
 After acceptance the expression art is the only active reference for expression work; the separate approved turnaround stays active and the original lantern, notebook, tint and ribbon studies stay authoritative. No game edits.
+
+## Review record
+
+- 2026-12-21: Serena accepted this expression sheet as concept art. Momo and Selvedge opened the exact PNG and verified seven busts, four body cues, both still-read groups, and continuity with the established design. Miniature Delight uses closed eyes unlike the open-eyed Two Tonight; a nonblocking variation. The new sheet is the sole active expression reference. The approved turnaround remains active for its separate assignment, and the legacy plate retains its authoritative lantern, notebook, ribbon/bead and tint studies. No fit, animation, mobile readability or game behavior was validated.
