@@ -1,6 +1,6 @@
 # CH-04 — Fox family | Growth lineup r01
 
-- Status: `approved` under the founder’s standing pre-approval for concept plans. Serena asked to do a lineup on December 21, 2026. Artwork acceptance is separate.
+- Status: `draft` (deferred, not cleared to render). Serena clarified on December 21 that she requested a lineup of the remaining work, not an art sheet. This preparatory draft has not been artistically commissioned.
 - Assignment: `CH-04-growth-lineup`; required companion group; `collection-lineup@1`.
 - Intended output: `concept-art/companions/CH-04-growth-lineup-r01.png`; retain original and all single-stage sheets.
 - [Brief](CH-04-growth-lineup-r01.json) · [Studio guide](CH-04-growth-lineup-r01.guide.json). Pinned sources: `083c9563ec40d25752ca8d2de5a4bd7ddd243df1`.
