@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-014-aquatic-bowl-r01",
-  "planSha256": "bd23c14763b6a3b8374597e6b475f5cebc21f9c3536a6ac931ffa917ec283594",
+  "planSha256": "6a23ed6d18a85cfb0fc36d313855e381fe65522c8e5fe128d4d84559537e64fc",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

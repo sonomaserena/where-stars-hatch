@@ -107,3 +107,10 @@ The accepted round sea-glass fishbowl of a storybook cottage, from the same hand
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. This completes the step 4 focus sheets. Next: the three whole-house ARC-001 sheets (furnished, synastry, atmosphere). No game change.
+
+## Review record
+
+Founder accepted both Neptune Bowl pages on December 20, 2026 Pacific, after independent visual review of the exact images. Concept art only. The accepted pale sea-green bowl on its turned honey stand contains one gold fish, one sprig and one pebble. The sea-glass reveal is an Orrery piece only for a real Neptune contact; otherwise it is a labelled symbolic memory. No care, failure or loss; reduced motion stills fish and light. Scale, fit, motion and interactions are not verified in the game. No game changes.
+
+- [Page 1 — Neptune Bowl](../../places/PRP-014-aquatic-bowl-r01.png)
+- [Page 2 — Neptune Bowl, states and discovery](../../places/PRP-014-aquatic-bowl-r01-page-2.png)
