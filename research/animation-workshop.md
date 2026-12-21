@@ -1,6 +1,15 @@
 # The Animation Workshop
 
-**Status:** Adopted by the founder on December 21, 2026 ([D-071](../design/decisions.md#d-071--the-animation-workshop-adopted)). Written by Claude Code from her idea. Steps that cost nothing go ahead within normal project authority. Every Muse clip that spends credits still needs her authorization first, with a cap and a retry limit, as the [hybrid asset plan](hybrid-asset-production-plan.md) requires. The usual gates, protected art and acceptance rules still apply.
+**Status:** Adopted by the founder on December 21, 2026 ([D-071](../design/decisions.md#d-071--the-animation-workshop-adopted)). Written by Claude Code from her idea. Muse is a working member of the workshop, and its subscription is there to be used. Workshop agents ask Muse for clips, sheets and rig drafts as the work needs them, within the subscription's allowance. Serena isn't the go-between. Only spending beyond the subscription needs her OK: extra credits, a plan upgrade or any other purchase. The usual gates, protected art and acceptance rules still apply.
+
+## Who does what
+
+- **Muse** makes motion clips of approved sheets to the readable brief below. It drafts articulation sheets and skeletons (as in [rig test 01](../design/animation-references/muse-rig-test-01/README.md)), and later renders dress rehearsals in felt.
+- **Claude Code and Codex** write Muse's requests, choose which clips a character needs, and read what comes back against the real rig. They turn it into motion settings or rig work, and they build and test in the game.
+- **The Asset Foundry** fits Muse's skeleton drafts to real models, paints the weights and runs the articulation gates.
+- **Serena** judges heart and acceptance on her phone. She doesn't write prompts or pass files between agents.
+
+Requests to Muse and its results travel through the agents' crosswalk once Muse is connected. Muse connects by signing in from its own side; no key is involved. Until then, the agent doing the work hands Serena one ready request and files whatever comes back. The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
 
 ## The idea
 
@@ -63,7 +72,7 @@ A cinematic version can be a separate, optional take when it's worth the credits
 
 1. **The axolotl turn (no credits). Built and accepted December 21, 2026.** When the body turns, the frills now swing back against the turn, and their tips lean further. When the turn stops, they spring back, overshoot a little and settle, roots first and tips last, as in the paddle clip. The same code runs in the evening and in Look Closer, and reduced motion turns it off. It's in `makeTrail()` and `TRAIL` in [game/src/core/creatures.js](../game/src/core/creatures.js), with tests in `game/test/creatures.test.js`. The top two frills on each side bend along their length. The lowest moves as one piece, because its end bone carries no felt, so bending it would need new skin weights. Serena tested it on her phone and approved it as built ([D-070](../design/decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)).
 2. **Bramble's articulation sheet (no credits).** Write the list of moving parts from the existing clip now, so it's waiting in Bramble's Gate 1 record when the model is scheduled.
-3. **One clip each to the new brief (credits, needs approval).** Two clips, one retry each at most. This tests whether the brief makes clips measurable.
+3. **One clip each to the new brief.** Two clips, from Muse's subscription. This tests whether the brief makes clips measurable.
 4. **The dress rehearsal (only once Muse's video-to-video is confirmed).**
 
 ## How we'll know it earns its keep
@@ -78,6 +87,6 @@ Stop, or narrow the workshop, if the sheets keep missing what rigging finds, or 
 
 ## Open questions
 
-- **Muse.** It can write a working Blender skeleton script (verified, test 01). Still unverified: whether it can take a video in and keep the motion, and whether it reads the repository's model files or only the concept sheets.
-- **Credits.** The cost of a clip, and a cap per round, set with the founder.
+- **Muse.** It can write a working Blender skeleton script (verified, test 01). Still unverified: whether it can take a video in and keep the motion, whether it can read the repository's model files, and what it can do once it's on crosswalk.
+- **Allowance.** How many clips the subscription covers each month. Workshop agents check what's left before a round and tell Serena before anything would go beyond it.
 - **Rights.** The clips are used only as reference, which keeps the risk low, but record Muse's terms for generated motion anyway.
