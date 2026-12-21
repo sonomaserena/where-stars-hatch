@@ -101,3 +101,7 @@ A warm storybook character turnaround of a small sitting plush bunny fairy of pe
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-29 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Dandelion Fairy r01 as concept art. Momo and Selvedge verified the floral crown and ruff, blush, low pom, asymmetric wing edges and linked three-point constellations in the main views. Follow the main views and rear wing detail for handedness, not the small Budling lineup and landing thumbnails, where peach and lavender placement drifts. The scale and clearance studies do not validate fit, geometry or runtime behavior. The older accepted sheet and the game are unchanged.

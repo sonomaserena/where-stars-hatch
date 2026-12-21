@@ -99,3 +99,7 @@ A warm storybook character turnaround of a small sitting plush bunny made of pea
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-28 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Bunny Budling r01 as concept art. Momo and Selvedge verified pearl felt, pink lop ears with distinct stitches, fire blush, correctly sided closed peach and lavender buds in all four main views, and the low pom. Follow the main views for handedness; the standing practice thumbnail appears to mirror the bud colors, and the curled pose obscures the pom attachment. The scale and clearance studies do not validate fit, geometry or runtime behavior. The older accepted sheet and the game are unchanged.
