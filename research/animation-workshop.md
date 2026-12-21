@@ -45,7 +45,7 @@ The frills and tail move on a clock. They don't respond to the body. When the ha
 
 A cinematic version can be a separate, optional take when it's worth the credits.
 
-**Muse previews, Blender builds.** A rig is a hierarchy of bones plus weights painted on a 3D mesh, and the [Asset Foundry](../asset-foundry/README.md) already builds those by script. Muse is best at showing what should move and how it should feel, and at the dress rehearsal described below. If Muse turns out to be able to drive Blender, revisit this.
+**Muse drafts the skeleton, Blender finishes the rig.** [The founder's first test](../design/animation-references/muse-rig-test-01/README.md) showed that Muse can do more than preview. From its own clips and the concept sheets, it produced rig sheets and a Blender script that builds both skeletons, and the skeletons' IK works. What it can't supply without a model is the part that makes a felt rig hold up: bones fitted to the real mesh, skin weights and corrective shapes. So Muse drafts the skeleton and the motion notes. The [Asset Foundry](../asset-foundry/README.md) fits, weights and checks them. For residents, the draft should keep the test doll's 16-bone skeleton under the doll's names, so shared clips like Walk and Sit carry over.
 
 **Every sheet gets checked against the real rig.** From each clip, Muse drafts an articulation sheet: the parts that move, where each one bends, how far it travels and what it follows. Each line is marked "seen in the clip" or "inferred". A small script then lists the model's bones and which of them the game already moves, which is how the frill bones above were found. A part the sheet needs that no bone can move is a rig gap, and it's caught before rigging. That makes Muse's reading testable instead of something we take on trust.
 
@@ -59,7 +59,7 @@ A cinematic version can be a separate, optional take when it's worth the credits
 
 ## A pilot, mostly free
 
-1. **The axolotl turn (no credits).** The Look Closer view already turns the hatchling when the player drags it or asks to see its back (`spot.yaw` in [game/src/app/main.js](../game/src/app/main.js)). Add the follow-through to the tail and frills, driven by how fast it's turning, and tune it against the existing clip. Serena compares before and after on her phone. This is a small code change with one focused test, and it needs her go-ahead to build.
+1. **The axolotl turn (no credits).** Muse's rig sheet asks for gill tips that lag behind their roots. The game's model already has those tip bones, but the game never moves them. The Look Closer view already turns the hatchling when the player drags it or asks to see its back (`spot.yaw` in [game/src/app/main.js](../game/src/app/main.js)). Add the follow-through to the tail and to each frill, tips included,, driven by how fast it's turning, and tune it against the existing clip. Serena compares before and after on her phone. This is a small code change with one focused test, and it needs her go-ahead to build.
 2. **Bramble's articulation sheet (no credits).** Write the list of moving parts from the existing clip now, so it's waiting in Bramble's Gate 1 record when the model is scheduled.
 3. **One clip each to the new brief (credits, needs approval).** Two clips, one retry each at most. This tests whether the brief makes clips measurable.
 4. **The dress rehearsal (only once Muse's video-to-video is confirmed).**
@@ -76,6 +76,6 @@ Stop, or narrow the workshop, if the sheets keep missing what rigging finds, or 
 
 ## Open questions
 
-- **Muse.** What can it do with repository access, can it take video in, and can it work in Blender? The founder says it has repository access. Nothing else on this list is verified yet.
+- **Muse.** It can write a working Blender skeleton script (verified, test 01). Still unverified: whether it can take a video in and keep the motion, and whether it reads the repository's model files or only the concept sheets.
 - **Credits.** The cost of a clip, and a cap per round, set with the founder.
 - **Rights.** The clips are used only as reference, which keeps the risk low, but record Muse's terms for generated motion anyway.
