@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-22-identity-turnaround-r01",
+  "planSha256": "1bcf148882e68cae38aad8b015f3230cce6b59aa698b99e62675e60f830089b5",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact adult Mallow felt doll: warm peach-brown felt, dark stitched oval eyes, rosy cheeks with small soft white flour flecks, short chestnut yarn waves with side sweep, dusty blush daisy-embroidered scalloped bandana tied low at nape, honey-yellow knitted sweater and rolled cuffs, cream cotton apron with two wooden buttons and single floral front pocket, crossed cream straps and full gathered waist apron panel behind, dusty rose shorts and tan felt shoes. Neutral hands empty. Preserve quiet, competent adult expression.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Chestnut Yarn",
+      "hex": "#9A673C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Felt",
+      "hex": "#D8A673",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Blush Cotton",
+      "hex": "#DCA293",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Daisy Thread",
+      "hex": "#F2DBA7",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Honey Knit",
+      "hex": "#D9AD69",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Cream Apron",
+      "hex": "#E8D5B5",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Rose Cloth",
+      "hex": "#B67F78",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Tan Felt",
+      "hex": "#956A46",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "role": "Approved Mallow appearance and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-22 — Mallow",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Exact front, two buttons and one apron pocket.",
+      "purpose": "Front",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Turn without altering ribbons, hem, or face.",
+      "purpose": "Three-quarter",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Nose-right, low bandana knot and apron side visible.",
+      "purpose": "Side",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "Low two-tailed knot above crossed cream straps and gathered rear waist apron panel, no front pocket on back.",
+      "purpose": "Back",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative Scale",
+      "required": true,
+      "subject": "Mallow and accepted lilac-knit player on one line. Illustrative only.",
+      "purpose": "Relative Scale",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open Front",
+      "required": true,
+      "subject": "Open-arm sketch of sweater, bib and cuffs.",
+      "purpose": "Open Front",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Working Bend",
+      "required": true,
+      "subject": "Small comfortable working bend in profile, no measured clearance.",
+      "purpose": "Working Bend",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing Joins",
+      "required": true,
+      "subject": "Low bandana knot, crossed straps, bib buttons and pocket attachment.",
+      "purpose": "Clothing Joins",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Daisy Bandana",
+      "required": true,
+      "subject": "Blush weave, scalloped edge, raised daisy stitches.",
+      "purpose": "Daisy Bandana",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Floral Pocket",
+      "required": true,
+      "subject": "Visible stitched flower and cream cotton around the pocket.",
+      "purpose": "Floral Pocket",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Button & Cuff",
+      "required": true,
+      "subject": "Wooden fastener, apron strap and honey knit cuff.",
+      "purpose": "Button & Cuff",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Rose Hem & Sole",
+      "required": true,
+      "subject": "Rose cloth hem, tan felt shoe and stitched welt.",
+      "purpose": "Rose Hem & Sole",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "A Quiet Offer",
+      "required": true,
+      "subject": "Holds the approved metal pastry tray with both hands; six small pastries; slight shy look aside.",
+      "purpose": "A Quiet Offer",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "A Tiny Taste",
+      "required": true,
+      "subject": "Tiny nibble and thoughtful head tilt.",
+      "purpose": "A Tiny Taste",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "A Little More Pepper",
+      "required": true,
+      "subject": "Private grin over the original closed honey recipe book with floral cover, no writing or new props.",
+      "purpose": "A Little More Pepper",
+      "from": "CH-22 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "fit, exact scale, articulation and garment motion require a production model."
+  ]
+}

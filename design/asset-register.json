@@ -4171,6 +4171,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-22-mallow.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-22-identity-turnaround-r01.md"
       ]
     },
     {

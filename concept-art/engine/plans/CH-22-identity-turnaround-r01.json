@@ -1,0 +1,31 @@
+{
+  "code": "CH-22",
+  "revision": 1,
+  "category": "people",
+  "title": "Mallow — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "commit": "a605e40bf6528112e0760744173a1cdb857e5f01"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "a605e40bf6528112e0760744173a1cdb857e5f01"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "a605e40bf6528112e0760744173a1cdb857e5f01"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "a605e40bf6528112e0760744173a1cdb857e5f01"
+    }
+  ],
+  "identity": "Exact adult Mallow felt doll: warm peach-brown felt, dark stitched oval eyes, rosy cheeks with small soft white flour flecks, short chestnut yarn waves with side sweep, dusty blush daisy-embroidered scalloped bandana tied low at nape, honey-yellow knitted sweater and rolled cuffs, cream cotton apron with two wooden buttons and single floral front pocket, crossed cream straps and full gathered waist apron panel behind, dusty rose shorts and tan felt shoes. Neutral hands empty. Preserve quiet, competent adult expression.",
+  "materials": "Soft felt, chestnut yarn, blush cotton, honey knit, cream cotton, rose cloth and wood buttons.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four neutral views and three gestures.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No redesign or new wardrobe.",
+  "sourceStatus": "Established CH-22 and Resident Bible II §7 govern. Concept only."
+}

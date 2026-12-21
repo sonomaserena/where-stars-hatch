@@ -1,0 +1,118 @@
+{
+  "plan": "CH-22-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-22 turnaround supplement §4",
+  "consistency": "Exact adult Mallow felt doll: warm peach-brown felt, dark stitched oval eyes, rosy cheeks with small soft white flour flecks, short chestnut yarn waves with side sweep, dusty blush daisy-embroidered scalloped bandana tied low at nape, honey-yellow knitted sweater and rolled cuffs, cream cotton apron with two wooden buttons and single floral front pocket, crossed cream straps and full gathered waist apron panel behind, dusty rose shorts and tan felt shoes. Neutral hands empty. Preserve quiet, competent adult expression.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-22-mallow.png",
+      "role": "Approved Mallow appearance and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Chestnut Yarn",
+      "hex": "#9A673C",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Felt",
+      "hex": "#D8A673",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Blush Cotton",
+      "hex": "#DCA293",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Daisy Thread",
+      "hex": "#F2DBA7",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Honey Knit",
+      "hex": "#D9AD69",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Cream Apron",
+      "hex": "#E8D5B5",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Rose Cloth",
+      "hex": "#B67F78",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Tan Felt",
+      "hex": "#956A46",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-22 — Mallow",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-22",
+    "revision": 1,
+    "category": "people",
+    "title": "Mallow — Turnaround Supplement",
+    "sourceCommit": "a605e40bf6528112e0760744173a1cdb857e5f01",
+    "references": [
+      "concept-art/characters/CH-22-mallow.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Soft felt, chestnut yarn, blush cotton, honey knit, cream cotton, rose cloth and wood buttons.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views and three gestures.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No redesign or new wardrobe.",
+    "sourceStatus": "Established CH-22 and Resident Bible II §7 govern. Concept only."
+  }
+}
