@@ -97,3 +97,7 @@ A warm storybook character turnaround of a small sitting plush fox of apricot nu
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-34 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted Emberheart r01 as concept art. Momo and Selvedge verified the sided ear motifs and peach/butter closed buds, forehead crescent, matte cream-tipped brush, four main views and accompanying studies. The rear view resolves the two buds where the ruff overlaps them at three quarters. Scale and clearance sketches are illustrative, not fit or gameplay validation. The older accepted sheet is unchanged.

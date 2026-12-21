@@ -101,3 +101,7 @@ A warm storybook character turnaround of a small sitting plush fox fairy of burn
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-35 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted Cinderveil r01 as concept art. Momo and Selvedge verified the sided peach/butter moth wings, paired linked stars, forehead crescent, and single candlewick brush. The neutral half-spot study uses thin arcs rather than a final motif template; the authored pattern descriptions govern. Scale and clearance sketches are illustrative, not fit or gameplay validation. The older accepted sheet is unchanged.
