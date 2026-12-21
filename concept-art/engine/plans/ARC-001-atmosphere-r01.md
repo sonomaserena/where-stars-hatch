@@ -112,3 +112,10 @@ A warm storybook atmosphere sheet for the inside of a round rose-shingled cottag
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. This completes the six ARC-001 sheets. No game change.
+
+## Review record
+
+Founder accepted both cottage atmosphere pages on December 20, 2026 Pacific, after independent review of the exact images. Concept art only. The approved furnished cottage is the shared framing and layout reference. Winter is complete without either optional decor layer; Cozy and Festive are independent, as are weather, season and time of day. The quiet still alternative keeps the scene's meaning. Pair colours use invented examples. The festive wreath belongs inside the entry outside the cutaway; Cozy retains its candle when combined with Festive. Contrast swatches are illustration samples, not a device threshold. Night-time legibility, effects, motion and timing still need device and gameplay checks. No game changes.
+
+- [Page 1 — A Cottage in Every Season](../../places/ARC-001-atmosphere-r01.png)
+- [Page 2 — The Cottage, Quietly](../../places/ARC-001-atmosphere-r01-page-2.png)

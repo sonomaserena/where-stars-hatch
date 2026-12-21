@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "ARC-001-atmosphere-r01",
-  "planSha256": "e55a1170faee8a02b6bdd352a616103f4186ca99c8262daa3f18311fe3881c80",
+  "planSha256": "23aa3c031938bd474f76b107c95e20f9bc59e1165ef7b20e3751b0ec8aa8582f",
   "family": "atmosphere-phases@1",
   "author": "Claude Code",
   "layout": {
