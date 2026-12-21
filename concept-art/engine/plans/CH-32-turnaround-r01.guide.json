@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-32-turnaround-r01",
-  "planSha256": "6fe9ccd1d0b4a70fa09f5baae48c6972eb0a4996e2ef0cde6941e1b697c4f5c7",
+  "planSha256": "f43cb37aac7a1816a0af9342de7f258d04c19fd592192af7a75dcad76a018e53",
   "family": "character-turnaround@1",
   "author": "Claude Code",
   "layout": {

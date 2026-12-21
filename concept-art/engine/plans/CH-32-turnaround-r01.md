@@ -101,3 +101,7 @@ A warm storybook character turnaround of a small sitting plush axolotl of soft r
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-32 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted The Pond Blossom r01 as concept art. Momo and Selvedge verified the rose felt, sided gill embroidery, lavender freckles, closed sage and lavender water-lily buds with opposing crescents, and the continuous scalloped tail. The rear study renders the crescents slightly bolder than the brief. The scale and clearance studies are illustrative and do not validate fit or gameplay. The earlier accepted sheet and the game are unchanged.

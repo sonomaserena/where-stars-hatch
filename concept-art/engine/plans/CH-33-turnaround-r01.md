@@ -102,3 +102,7 @@ A warm storybook character turnaround of a small plush celestial water-dragon ax
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-33 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted The Moonveil Dragon r01 as concept art. Momo and Selvedge verified the gentle rose face, lavender freckles, soft gills and rounded separate sage and lavender fin-wings, opposing crescents, and a long silk tail without scales or claws. Use the main views and brief for handedness: the perch vignette appears to swap the near wing color, and the smaller pattern examples are schematic. The scale and clearance studies are illustrative and do not validate fit or gameplay. The earlier accepted sheet and the game are unchanged.

@@ -4715,9 +4715,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-32-axolotl-budling.png"
+        "concept-art/companions/CH-32-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-32-turnaround-r01.md"
@@ -4747,9 +4747,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-33-axolotl-bloom.png"
+        "concept-art/companions/CH-33-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-33-turnaround-r01.md"
