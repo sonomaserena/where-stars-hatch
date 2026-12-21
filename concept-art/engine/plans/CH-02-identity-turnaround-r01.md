@@ -106,3 +106,9 @@ A warm storybook character turnaround of Mrs. Birdsong, a small round grandmothe
 ## Handoff
 
 Saved with its brief and guide, approved and ready for main; Momo picks it up from the repository. The registered CH-02 sheet and its single views are preserved, and its six gestures and hat and material studies are not repeated. No game change.
+
+## Review record
+
+Founder accepted this sheet on December 20, 2026 Pacific, with the companion resident sheet in the same batch, after Momo and Selvedge visually reviewed the exact PNG. Approved for concept art only. The original identity sheet and single views remain unchanged. Relative size is approximate, and clearances are unmeasured illustrations; model fit, articulation, animation and gameplay are unverified. No game changes.
+
+- [Accepted Mrs. Birdsong identity turnaround](../../characters/CH-02-identity-turnaround-r01.png)

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-02-identity-turnaround-r01",
-  "planSha256": "19ddb9cf5afeb5146a541d463aa969d37ceb06fd718d5cd128ba9b7c75614033",
+  "planSha256": "41820e5678610e1301aff84a2f18651d7219ca0a62718f13838191b112c7ffa7",
   "family": "character-turnaround@1",
   "author": "Claude Code",
   "layout": {

@@ -99,3 +99,9 @@ A warm storybook character turnaround of Button, a small very round songbird of 
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The registered CH-03 sheet and its single views are preserved, and its six gestures, beret perch and material studies are not repeated. No game change.
+
+## Review record
+
+Founder accepted this sheet on December 20, 2026 Pacific, with the companion resident sheet in the same batch, after Momo and Selvedge visually reviewed the exact PNG. Approved for concept art only. The original identity sheet and single views remain unchanged. Relative size is approximate, and clearances are unmeasured illustrations; model fit, articulation, animation and gameplay are unverified. No game changes.
+
+- [Accepted Button identity turnaround](../../characters/CH-03-identity-turnaround-r01.png)
