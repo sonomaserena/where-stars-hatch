@@ -55,3 +55,7 @@ Celestial Folkcraft illustrated felt doll, parchment and ink blue, stable eyes a
 ## Handoff
 
 New art governs expressions only once accepted. Keep the accepted turnaround and legacy standalone basket, apple/stem and pencil studies in their distinct scopes. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted the exact r01 PNG as concept art. Independent review verified the seven portraits, four body studies and 3+2 miniatures against the approved turnaround and original prop sheet. Mini counting and delight vary in eyelids or mouth; use full busts for the intended expressions. The original mood studies are superseded for this assignment only. No animation, fit, mobile readability or game behavior was validated.
