@@ -4559,6 +4559,62 @@
    "duplicates": [],
    "dhash": "005452daaaaada00",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-013-clock-motion-r01.png",
+   "folder": "places",
+   "code": "PRP-013",
+   "title": "Clock Motion R01",
+   "bytes": 2652964,
+   "sha256": "1d9c72546a71a5a2b47a8775d741474f336e610f7fab48a9f636e5b33a74def1",
+   "width": 2200,
+   "height": 3060,
+   "thumb": "library/thumbs/1d9c72546a71a5a2.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-013-clock-motion-r01.png"
+   },
+   "plans": [
+    "PRP-013-clock-motion-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-013-clock-motion"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "8aaaaaaa296c34f3",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/PRP-013-clock-motion-r01-page-2.png",
+   "folder": "places",
+   "code": "PRP-013",
+   "title": "Clock Motion R01 Page 2",
+   "bytes": 3072735,
+   "sha256": "9931baa9dcc8a3482cd21303f410fea1eeea524fac56c448131f7767480a1006",
+   "width": 2200,
+   "height": 2520,
+   "thumb": "library/thumbs/9931baa9dcc8a348.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "PRP-013-clock-motion-r01-page-2.png"
+   },
+   "plans": [
+    "PRP-013-clock-motion-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "PRP-013-clock-motion"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "2388888888261851",
+   "similar": []
   }
  ],
  "plans": [
@@ -39059,7 +39115,7 @@
    "assignment": "PRP-013-clock-motion",
    "sha256": {
     "json": "97ea503df5f66057d8a6d3fde4134e74774c84bd66e8c5cc95c3c93387361d7c",
-    "markdown": "6097916a76773003d208cfb6221b8c2dbb46dbde160ca91619006fa25c7c4956"
+    "markdown": "f28940d8dad1b2137dc0618b8343141fe5aab105ff323c5b0d6e33e99c064202"
    },
    "spec": {
     "identity": "The Saturn clock of The Hearth Between Two Stars, exactly as accepted on COL-033: a carved honey-wood wall clock 0.3 x 0.75 m with a softly arched top and a crest of carved wheat ears, a round brass face marked only by twelve notches with two slim brass hands and no numbers, a brass pendulum with a round bob engraved with a sprig of wheat swinging behind a narrow pane of glass, a small carved base. Added here: the glass front opens on two small brass hinges with a turn-button catch, and a tiny engraved ringed planet hides among the wheat on the bob. It hangs on the back wall beside the stone hearth, under the loft. No numbers, signs or readable writing.",
@@ -39104,13 +39160,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/PRP-013-clock-motion-r01.guide.json",
-    "sha256": "1ea7034e77c8b49792f3ecfe6da13b0b127745e2b37607e2fefd732dedd5d310",
+    "sha256": "b39487f8cebee7a2fa2c6c16466369a1434d1528ab39fa19de17e7027d2d42a8",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "PRP-013-clock-motion-r01",
-     "planSha256": "6097916a76773003d208cfb6221b8c2dbb46dbde160ca91619006fa25c7c4956",
+     "planSha256": "f28940d8dad1b2137dc0618b8343141fe5aab105ff323c5b0d6e33e99c064202",
      "family": "object-turnaround@1",
      "author": "Claude Code",
      "layout": {
@@ -43628,7 +43684,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "c5305d46be8aa93c6181e0cff7535eaaa1c25fc10273652cf12994f08448c6eb",
+  "sha256": "debd2e0e9b05c42ad53b3cdba9b47961d3224b4050ebe50da7f47265ae66cf5d",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -47972,9 +48028,7 @@
      "concept-art/companions/CH-34-fox-budling.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-34-turnaround-r01.md",
-     "concept-art/engine/plans/CH-34-turnaround-r01.json",
-     "concept-art/engine/plans/CH-34-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-34-turnaround-r01.md"
     ]
    },
    {
@@ -48006,9 +48060,7 @@
      "concept-art/companions/CH-35-fox-bloom.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-35-turnaround-r01.md",
-     "concept-art/engine/plans/CH-35-turnaround-r01.json",
-     "concept-art/engine/plans/CH-35-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-35-turnaround-r01.md"
     ]
    },
    {
@@ -48087,9 +48139,7 @@
      "concept-art/companions/CH-30-bear-budling.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-30-turnaround-r01.md",
-     "concept-art/engine/plans/CH-30-turnaround-r01.json",
-     "concept-art/engine/plans/CH-30-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-30-turnaround-r01.md"
     ]
    },
    {
@@ -48121,9 +48171,7 @@
      "concept-art/companions/CH-31-bear-bloom.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-31-turnaround-r01.md",
-     "concept-art/engine/plans/CH-31-turnaround-r01.json",
-     "concept-art/engine/plans/CH-31-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-31-turnaround-r01.md"
     ]
    },
    {
@@ -48171,6 +48219,11 @@
     "status": "reference-registered",
     "referencePaths": [
      "concept-art/companions/CH-06-bunny-family.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.md",
+     "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.json",
+     "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.guide.json"
     ]
    },
    {
@@ -48202,9 +48255,7 @@
      "concept-art/companions/CH-28-bunny-budling.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-28-turnaround-r01.md",
-     "concept-art/engine/plans/CH-28-turnaround-r01.json",
-     "concept-art/engine/plans/CH-28-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-28-turnaround-r01.md"
     ]
    },
    {
@@ -48236,9 +48287,7 @@
      "concept-art/companions/CH-29-bunny-bloom.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-29-turnaround-r01.md",
-     "concept-art/engine/plans/CH-29-turnaround-r01.json",
-     "concept-art/engine/plans/CH-29-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-29-turnaround-r01.md"
     ]
    },
    {
@@ -48317,9 +48366,7 @@
      "concept-art/companions/CH-32-axolotl-budling.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-32-turnaround-r01.md",
-     "concept-art/engine/plans/CH-32-turnaround-r01.json",
-     "concept-art/engine/plans/CH-32-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-32-turnaround-r01.md"
     ]
    },
    {
@@ -48351,9 +48398,7 @@
      "concept-art/companions/CH-33-axolotl-bloom.png"
     ],
     "planPaths": [
-     "concept-art/engine/plans/CH-33-turnaround-r01.md",
-     "concept-art/engine/plans/CH-33-turnaround-r01.json",
-     "concept-art/engine/plans/CH-33-turnaround-r01.guide.json"
+     "concept-art/engine/plans/CH-33-turnaround-r01.md"
     ]
    },
    {
@@ -48930,11 +48975,15 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "specification": "design/cottage-spec.md",
     "note": "Primary identity is PRP-013; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
     "planPaths": [
      "concept-art/engine/plans/PRP-013-clock-motion-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/PRP-013-clock-motion-r01.png",
+     "concept-art/places/PRP-013-clock-motion-r01-page-2.png"
     ]
    },
    {

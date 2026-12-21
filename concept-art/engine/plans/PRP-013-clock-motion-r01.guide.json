@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "PRP-013-clock-motion-r01",
-  "planSha256": "6097916a76773003d208cfb6221b8c2dbb46dbde160ca91619006fa25c7c4956",
+  "planSha256": "f28940d8dad1b2137dc0618b8343141fe5aab105ff323c5b0d6e33e99c064202",
   "family": "object-turnaround@1",
   "author": "Claude Code",
   "layout": {

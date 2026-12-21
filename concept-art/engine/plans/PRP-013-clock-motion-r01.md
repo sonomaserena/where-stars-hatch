@@ -106,3 +106,10 @@ The accepted carved honey-wood wall clock of a round storybook cottage, from the
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: PRP-014 bowl, then the three whole-house ARC-001 sheets. No game change.
+
+## Review record
+
+Founder accepted both Saturn Clock pages on December 20, 2026 Pacific, after independent visual review of the exact images. Concept art only. The accepted wheat crest, numeral-free brass face and round pendulum bob govern appearance. The close-up shows a tiny ringed planet within the engraved wheat. Discovery does not depend on the hour, and the symbolic alternative applies without a real Saturn contact. Runtime fit, motion, interaction and the proposed chime are not verified by these images. The existing quieter clock loop, audio choices and game were not changed.
+
+- [Page 1 — The Saturn Clock](../../places/PRP-013-clock-motion-r01.png)
+- [Page 2 — The Quiet Secret by the Fire](../../places/PRP-013-clock-motion-r01-page-2.png)

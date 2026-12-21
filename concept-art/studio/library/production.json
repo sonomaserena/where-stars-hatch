@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "c5305d46be8aa93c6181e0cff7535eaaa1c25fc10273652cf12994f08448c6eb",
+   "sha256": "debd2e0e9b05c42ad53b3cdba9b47961d3224b4050ebe50da7f47265ae66cf5d",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -14,12 +14,12 @@
   },
   "plans": {
    "count": 98,
-   "sha256": "e83de7585afb9a936e55dadbf75ee6e73bfb5c1b722af38ece45c8311b62e033"
+   "sha256": "4c89949665bf95cb2436336ff0bc1872ba9f8f9fe80bb8c304edd03529175c2d"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "d13327f14dce9042b07a6a254df1e57964eb4b572578906956ed90d1b290d035",
-   "files": 159
+   "sha256": "920a42dad1c28d3134444c8a0a11a1bbb3bfbb48d35c48ee9e5fd3681662c002",
+   "files": 161
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -1939,7 +1939,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/places/PRP-013-clock-motion-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [
@@ -3343,121 +3345,23 @@
  ],
  "validation": {
   "counts": {
-   "error": 16,
+   "error": 2,
    "warning": 12,
-   "info": 34
+   "info": 32
   },
   "issues": [
    {
     "level": "error",
     "code": "stale-plan",
-    "subject": "CH-28-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-28-turnaround-r01.json, which the Studio build did not find.",
+    "subject": "CH-06-hatchling-turnaround",
+    "text": "planPaths names concept-art/engine/plans/CH-06-hatchling-turnaround-r01.json, which the Studio build did not find.",
     "action": "Correct the register pointer."
    },
    {
     "level": "error",
     "code": "stale-plan",
-    "subject": "CH-28-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-28-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-29-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-29-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-29-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-29-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-30-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-30-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-30-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-30-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-31-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-31-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-31-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-31-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-32-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-32-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-32-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-32-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-33-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-33-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-33-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-33-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-34-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-34-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-34-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-34-turnaround-r01.guide.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-35-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-35-turnaround-r01.json, which the Studio build did not find.",
-    "action": "Correct the register pointer."
-   },
-   {
-    "level": "error",
-    "code": "stale-plan",
-    "subject": "CH-35-turnaround",
-    "text": "planPaths names concept-art/engine/plans/CH-35-turnaround-r01.guide.json, which the Studio build did not find.",
+    "subject": "CH-06-hatchling-turnaround",
+    "text": "planPaths names concept-art/engine/plans/CH-06-hatchling-turnaround-r01.guide.json, which the Studio build did not find.",
     "action": "Correct the register pointer."
    },
    {
@@ -3701,13 +3605,6 @@
    {
     "level": "info",
     "code": "register-pointer",
-    "subject": "CH-06-hatchling-turnaround",
-    "text": "Plan CH-06-hatchling-turnaround-r01 (approved) exists but the register's planPaths does not list it.",
-    "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
     "subject": "CH-07-hatchling-expressions",
     "text": "Plan CH-07-hatchling-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
@@ -3753,13 +3650,6 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "PRP-013-clock-motion",
-    "text": "Plan PRP-013-clock-motion-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
    },
    {
     "level": "info",

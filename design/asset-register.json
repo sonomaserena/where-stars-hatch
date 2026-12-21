@@ -4341,9 +4341,7 @@
         "concept-art/companions/CH-34-fox-budling.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-34-turnaround-r01.md",
-        "concept-art/engine/plans/CH-34-turnaround-r01.json",
-        "concept-art/engine/plans/CH-34-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-34-turnaround-r01.md"
       ]
     },
     {
@@ -4375,9 +4373,7 @@
         "concept-art/companions/CH-35-fox-bloom.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-35-turnaround-r01.md",
-        "concept-art/engine/plans/CH-35-turnaround-r01.json",
-        "concept-art/engine/plans/CH-35-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-35-turnaround-r01.md"
       ]
     },
     {
@@ -4456,9 +4452,7 @@
         "concept-art/companions/CH-30-bear-budling.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-30-turnaround-r01.md",
-        "concept-art/engine/plans/CH-30-turnaround-r01.json",
-        "concept-art/engine/plans/CH-30-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-30-turnaround-r01.md"
       ]
     },
     {
@@ -4490,9 +4484,7 @@
         "concept-art/companions/CH-31-bear-bloom.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-31-turnaround-r01.md",
-        "concept-art/engine/plans/CH-31-turnaround-r01.json",
-        "concept-art/engine/plans/CH-31-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-31-turnaround-r01.md"
       ]
     },
     {
@@ -4576,9 +4568,7 @@
         "concept-art/companions/CH-28-bunny-budling.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-28-turnaround-r01.md",
-        "concept-art/engine/plans/CH-28-turnaround-r01.json",
-        "concept-art/engine/plans/CH-28-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-28-turnaround-r01.md"
       ]
     },
     {
@@ -4610,9 +4600,7 @@
         "concept-art/companions/CH-29-bunny-bloom.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-29-turnaround-r01.md",
-        "concept-art/engine/plans/CH-29-turnaround-r01.json",
-        "concept-art/engine/plans/CH-29-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-29-turnaround-r01.md"
       ]
     },
     {
@@ -4691,9 +4679,7 @@
         "concept-art/companions/CH-32-axolotl-budling.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-32-turnaround-r01.md",
-        "concept-art/engine/plans/CH-32-turnaround-r01.json",
-        "concept-art/engine/plans/CH-32-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-32-turnaround-r01.md"
       ]
     },
     {
@@ -4725,9 +4711,7 @@
         "concept-art/companions/CH-33-axolotl-bloom.png"
       ],
       "planPaths": [
-        "concept-art/engine/plans/CH-33-turnaround-r01.md",
-        "concept-art/engine/plans/CH-33-turnaround-r01.json",
-        "concept-art/engine/plans/CH-33-turnaround-r01.guide.json"
+        "concept-art/engine/plans/CH-33-turnaround-r01.md"
       ]
     },
     {
@@ -5304,11 +5288,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/cottage-spec.md",
       "note": "Primary identity is PRP-013; accompanying subjects supply context; preserve independent IDs and clearance/state evidence.",
       "planPaths": [
         "concept-art/engine/plans/PRP-013-clock-motion-r01.md"
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-013-clock-motion-r01.png",
+        "concept-art/places/PRP-013-clock-motion-r01-page-2.png"
       ]
     },
     {
