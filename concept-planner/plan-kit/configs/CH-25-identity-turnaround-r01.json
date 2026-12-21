@@ -1,0 +1,118 @@
+{
+  "plan": "CH-25-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-25 turnaround supplement §4",
+  "consistency": "Exact Fern, adult mushroom enthusiast: warm tan felt, rosy cheeks and burnt-peach button nose, short ash-brown yarn curls, broad removable russet felt cap with cream spots, stitched rim and cream ribbed underside; mustard cable-knit poncho with cream scalloped hem, olive trousers and forest teal stitched boots.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-25-fern.png",
+      "role": "Approved Fern appearance and standalone kit.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ash-Brown Yarn",
+      "hex": "#74573F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#BF8649",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Russet Felt",
+      "hex": "#A84E32",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Trim",
+      "hex": "#E9C89E",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Mustard Knit",
+      "hex": "#C78B36",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Olive Trouser Cloth",
+      "hex": "#727447",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Forest Teal Boot Cloth",
+      "hex": "#43564A",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Warm Wicker",
+      "hex": "#9A622F",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-25 — Fern",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-25",
+    "revision": 1,
+    "category": "people",
+    "title": "Fern — Turnaround Supplement",
+    "sourceCommit": "2e118f9486e8da3b088a0172de3054fdc0108867",
+    "references": [
+      "concept-art/characters/CH-25-fern.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Ash-Brown Yarn, Warm Tan Felt, Russet Felt, Cream Trim, Mustard Knit, Olive Trouser Cloth, Forest Teal Boot Cloth, Warm Wicker.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views, separate cap and trim construction, and three poses.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No redesign or new wardrobe.",
+    "sourceStatus": "Established CH-25 and Resident Bible II §9 govern. Concept only."
+  }
+}

@@ -4291,6 +4291,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-25-fern.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-25-identity-turnaround-r01.md"
       ]
     },
     {

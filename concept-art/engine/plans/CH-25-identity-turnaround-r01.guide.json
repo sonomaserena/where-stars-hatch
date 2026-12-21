@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-25-identity-turnaround-r01",
+  "planSha256": "4d4d19c582f25c036dab555b0c1e5c052817fd2b8c15886b2f7608666374bf55",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact Fern, adult mushroom enthusiast: warm tan felt, rosy cheeks and burnt-peach button nose, short ash-brown yarn curls, broad removable russet felt cap with cream spots, stitched rim and cream ribbed underside; mustard cable-knit poncho with cream scalloped hem, olive trousers and forest teal stitched boots.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ash-Brown Yarn",
+      "hex": "#74573F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#BF8649",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Russet Felt",
+      "hex": "#A84E32",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Trim",
+      "hex": "#E9C89E",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Mustard Knit",
+      "hex": "#C78B36",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Olive Trouser Cloth",
+      "hex": "#727447",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Forest Teal Boot Cloth",
+      "hex": "#43564A",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Warm Wicker",
+      "hex": "#9A622F",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-25-fern.png",
+      "role": "Approved Fern appearance and standalone kit.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-25 — Fern",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral front with warm cheeks, hat and poncho; empty hands.",
+      "purpose": "Front",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Slight turn showing cap underside and scallop fall.",
+      "purpose": "Three-quarter",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Side shows cap over curls, gill depth and boot profile.",
+      "purpose": "Side",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back with hat covering hair and uninterrupted poncho trim; no face or extra gear.",
+      "purpose": "Back",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative Scale",
+      "required": true,
+      "subject": "Fern and accepted adult player with shared baseline. Illustrative only.",
+      "purpose": "Relative Scale",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open Front",
+      "required": true,
+      "subject": "Front garment drawing for knit neckline, cape flare and bottom trim.",
+      "purpose": "Open Front",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Kneeling Side",
+      "required": true,
+      "subject": "Profile kneels to show how layered hem falls; no anatomical or measured fit claim.",
+      "purpose": "Kneeling Side",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Cap & Hem Joins",
+      "required": true,
+      "subject": "Three details: radial fabric underside, applied spot, knitted scallop joint.",
+      "purpose": "Cap & Hem Joins",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Cap Stitch",
+      "required": true,
+      "subject": "Russet felt and cream bound edging stitches.",
+      "purpose": "Cap Stitch",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Cream Gills",
+      "required": true,
+      "subject": "Cream radial ribbing is clothing texture, not mushroom anatomy.",
+      "purpose": "Cream Gills",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Knit & Scallop",
+      "required": true,
+      "subject": "Honey yarn with cream knitted hem lobes.",
+      "purpose": "Knit & Scallop",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Cuff & Boot",
+      "required": true,
+      "subject": "Olive cloth and forest teal boot with welt stitching.",
+      "purpose": "Cuff & Boot",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Good Afternoon",
+      "required": true,
+      "subject": "Kneel to greet an illustrated mushroom in place, without handling or sampling.",
+      "purpose": "Good Afternoon",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "A Distinguished Find",
+      "required": true,
+      "subject": "Hug the original round moss-lined wicker basket, hands placed against rim or sides.",
+      "purpose": "A Distinguished Find",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Hat Adjustment",
+      "required": true,
+      "subject": "Touch the brim gently with one hand; no separate duplicate cap.",
+      "purpose": "Hat Adjustment",
+      "from": "CH-25 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Measured proportions, mobility and simulated cloth behavior are unverified."
+  ]
+}
