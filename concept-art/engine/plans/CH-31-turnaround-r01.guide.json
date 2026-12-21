@@ -1,0 +1,324 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-31-turnaround-r01",
+  "planSha256": "04c647e36105be8d90ecd71e216d72fccdebb267d0a154466e56299e1d1d4e6c",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-31 bear Bloom, The Clover Guardian, unchanged in look: a small sitting plush bear fairy of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.5× the Hatchling, head about 42% of its height, round rose-lined ears, large dark oval eyes, a cream muzzle, soft blush, a deeper torso and broader shoulders than the Budling, an integrated ruff of layered cream fluff round cheeks, neck and chest, substantial mitten paws with embroidered pads, a round cream pom-pom tail, a small crown of clover leaves and little cream blossoms between the ears, and two broad leaf wings beneath the shoulders in matte felt with branching gold-thread veins and a gold piped edge; wingspan about 130% of body length. The roundest family. Inherited traits for the CH-30 example couple: the wing on its right sage, edged in small rounded leaflets, with a botanical sprig in its right ear; the wing on its left lavender, edged in soft scallops, with scallops in its left ear; each wing carrying two or three soft rounded diamonds linked through one another in gold thread (square); a small gold crescent on the forehead below the crown; short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Honey wool",
+      "hex": "#C99B68",
+      "valueSource": "The accepted CH-31 sheet's own Honey Wool; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Oatmeal cream",
+      "hex": "#F1DFC4",
+      "valueSource": "The accepted CH-31 sheet's own Oatmeal Cream; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Clover green",
+      "hex": "#8B9D71",
+      "valueSource": "The accepted CH-31 sheet's own Clover Green; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Moon gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Starlight Gold shared with the bunny line; the crescent; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "role": "Accepted bear Bloom. Keep face, ruff, chest, paws, crown, felt and wing shape exactly; follow the front view's wing sides and change only the genetics as the plan says.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the scarf fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-31 — Bear Bloom",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The bear Bloom sitting, facing straight on, wings open behind it, as §2 with the couple of §3: a gold crescent under the clover crown, a botanical sprig in its right ear and scallops in its left; the sage wing on its right (the picture's left) edged in small rounded leaflets and the lavender wing on its left edged in scallops, each wing carrying interlocking rounded diamonds in gold thread.",
+      "purpose": "Front",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bear turned three-quarters to its left so its right side faces us, the sage wing in front with its leaflet edge and linked diamonds clear, the ruff and the pom-pom tail showing.",
+      "purpose": "Three-quarter",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same bear in profile facing right: the wing root beneath the shoulder, the deep chest and ruff, the mitten paw, the crown, the pom-pom tail.",
+      "purpose": "Side",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same bear from behind, wings fully open: sage on its right (the picture's right from behind), lavender on its left, both patterns and both edges, the centre seam, the crown from behind, the pom-pom tail low.",
+      "purpose": "Back",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The bear Budling and the bear Bloom sitting side by side on one floor line, the Bloom 1.5× the Hatchling's height against the Budling's 1.25× and plainly deeper in the chest and broader in the shoulder, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: wings fully spread at about 130% of body length, paws held away from the belly, the gap between ruff and wing roots marked.",
+      "purpose": "Open front",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the wing root beneath the shoulder marked as the attachment, the folded-wing envelope over the back, and the clearance between wings, ears, crown and tail marked.",
+      "purpose": "Open side",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted scarf, sitting on top of the ruff and clear of the wing roots, with the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Wings",
+      "required": true,
+      "subject": "The two wings flat and open, close up: the sage wing edged in small rounded leaflets, the lavender wing edged in soft scallops, both with branching gold veins and two or three rounded diamonds linked through one another in gold thread.",
+      "purpose": "Wings",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Five patterns",
+      "required": true,
+      "subject": "Five small pairs of the same honey-edged leaf wings in plain cream, each with one pattern: half a spot on each wing that meets when folded, paired stars joined by thread, interlocking rounded diamonds, three points in a triangle, mirrored crescents facing each other.",
+      "purpose": "Five patterns",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Ears and marks",
+      "required": true,
+      "subject": "Top row, four round rose-lined ears each embroidered with one Venus shape: tapered teardrops, a rounded botanical sprig, soft scallops, flowing waves. Bottom row, four small Bloom faces under the clover crown: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown between the clover, a small gold crescent on the forehead.",
+      "purpose": "Ears and marks",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views of the rump under the wing tips: a short round cream pom-pom; a pom-pom carried on a short upward curl; a longer plumed pom-pom that sweeps out and down.",
+      "purpose": "Mars tails",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Gentle flight",
+      "required": true,
+      "subject": "The Bloom drifting just above a meadow, wings spread, paws dangling, eyes closed with pleasure, seen at the distance the player usually sees it.",
+      "purpose": "Gentle flight",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Woodland slumber",
+      "required": true,
+      "subject": "Asleep curled on moss, one leaf wing folded over it like a blanket, the crown slipped a little sideways.",
+      "purpose": "Woodland slumber",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "The little guardian",
+      "required": true,
+      "subject": "Sitting tall and solemn, hugging a big acorn to its chest, wings half raised, guarding it.",
+      "purpose": "The little guardian",
+      "from": "CH-31 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a single sharp-cornered diamond on a wing, a cream forehead crescent, the same edge on both wings, the same ornament in both ears, claws, redesign of the accepted face, ruff, build, crown, felt or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "The accepted two-lobed leaf wings are kept as the reading of 'broad rounded teardrop leaves'.",
+    "Felt tint, crescent lean and glow strength are set in the renderer.",
+    "Heights and wingspan are estimates until modelled."
+  ]
+}

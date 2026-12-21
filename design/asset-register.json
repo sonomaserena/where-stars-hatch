@@ -4478,6 +4478,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-31-bear-bloom.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-31-turnaround-r01.md",
+        "concept-art/engine/plans/CH-31-turnaround-r01.json",
+        "concept-art/engine/plans/CH-31-turnaround-r01.guide.json"
       ]
     },
     {

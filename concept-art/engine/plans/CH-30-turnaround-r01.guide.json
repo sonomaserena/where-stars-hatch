@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-30-turnaround-r01",
-  "planSha256": "5dcfbce40ea088e1f793057d9dded014050fd00c4b8d4cf05cae00e4ce4f8d51",
+  "planSha256": "fbc3f779cbfd63dc6be7bd28129e1da2ba37904b121ede9ba4f6478d1105575e",
   "family": "character-turnaround@1",
   "author": "Claude Code",
   "layout": {
@@ -14,7 +14,7 @@
       "growth"
     ]
   },
-  "consistency": "The accepted CH-30 bear Budling, The Woodland Bear, unchanged in look: a small sitting plush bear of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.25× the Hatchling, head about 45% of its height, round rose-lined ears, large dark oval eyes, a cream oval muzzle with a small dark nose and gentle smile, soft blush, a plump belly with a cream oval patch, big soft paws with cream pads and rose toe beans, a round cream pom-pom tail, and two folded leaf-shaped wing buds about 18% of body height, embroidered with a central vein, high on the back. The roundest family. Inherited traits for the accepted sheet's example couple: left bud sage, right bud lavender; left ear a rounded botanical sprig, right ear soft scallops; a small gold crescent embroidered on the forehead (air Moon); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "consistency": "The accepted CH-30 bear Budling, The Woodland Bear, unchanged in look: a small sitting plush bear of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.25× the Hatchling, head about 45% of its height, round rose-lined ears, large dark oval eyes, a cream oval muzzle with a small dark nose and gentle smile, soft blush, a plump belly with a cream oval patch, big soft paws with cream pads and rose toe beans, a round cream pom-pom tail, and two folded leaf-shaped wing buds about 18% of body height, embroidered with a central vein, high on the back. The roundest family. Inherited traits for the accepted sheet's example couple: sage bud and botanical-sprig ear on its right side (the picture's left from the front), lavender bud and scalloped ear on its left; a small gold crescent embroidered on the forehead (air Moon); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
   "swatches": {
     "identity.materials.swatch-1": {
       "name": "Honey wool",
@@ -99,7 +99,7 @@
       "mode": "generate",
       "label": "Front",
       "required": true,
-      "subject": "The bear Budling sitting, facing straight on, as §2 with the couple of §3: a gold embroidered crescent on the forehead, a botanical sprig in the left ear and soft scallops in the right, the sage and lavender leaf buds peeking over the shoulders.",
+      "subject": "The bear Budling sitting, facing straight on, as §2 with the couple of §3: a gold embroidered crescent on the forehead, a botanical sprig in its right ear (the picture's left) and soft scallops in its left, the sage bud peeking over its right shoulder and the lavender over its left.",
       "purpose": "Front",
       "from": "CH-30 turnaround plan §4",
       "references": [
@@ -112,7 +112,7 @@
       "mode": "generate",
       "label": "Three-quarter",
       "required": true,
-      "subject": "The same bear turned three-quarters to its left, the sage bud, the left ear's sprig and the pom-pom tail showing.",
+      "subject": "The same bear turned three-quarters to its left, so its right side faces us: the sage bud, the right ear's sprig and the pom-pom tail showing.",
       "purpose": "Three-quarter",
       "from": "CH-30 turnaround plan §4",
       "references": [
@@ -144,7 +144,7 @@
       "mode": "generate",
       "label": "Back",
       "required": true,
-      "subject": "The same bear from behind: the centre seam, both round ears, the two leaf buds side by side between the shoulders (sage on its left, lavender on its right), the pom-pom tail low.",
+      "subject": "The same bear from behind: the centre seam, both round ears, the two leaf buds side by side between the shoulders (sage on its right, which is the picture's right from behind, lavender on its left), the pom-pom tail low.",
       "purpose": "Back",
       "from": "CH-30 turnaround plan §4",
       "references": [

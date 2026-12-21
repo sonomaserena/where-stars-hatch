@@ -30,8 +30,8 @@ The accepted sheet's example couple, kept:
 | Trait | Rule | On the turnaround |
 | --- | --- | --- |
 | Felt | One colour from each person, leaning about a third | The family's own honey and cream, untinted, as the base |
-| Wing buds | One per person, in that person's element colour | Left bud sage (an earth person), right bud lavender (a water person), as accepted |
-| Ear ornaments | Each person's Venus shape in the ear on their side | Left ear rounded botanical sprig (earth Venus), right ear soft scallops (air Venus), as accepted |
+| Wing buds | One per person, in that person's element colour | Bud on its right sage (an earth person), bud on its left lavender (a water person), as accepted (the sage bud is on the picture's left in the front view) |
+| Ear ornaments | Each person's Venus shape in the ear on their side | Its right ear a rounded botanical sprig (earth Venus), its left ear soft scallops (air Venus), as accepted |
 | Moon mark | Fire rosier cheeks, water freckles, earth crown spots, air a gold forehead crescent leaning toward that person's colour | Air Moon: the forehead crescent, now **gold**, its glow leaning very slightly toward lavender |
 | Tail | Mars: short, curled up or a long sweep | Short: the accepted round pom-pom |
 
@@ -43,10 +43,10 @@ One page, with counts `details` 4 and `materials` 8; the growth page hidden. Art
 
 **Page 1 — Identity, turnaround and clearance**
 
-- **Front** (generate; `identity.turnaround.front`): The bear Budling sitting, facing straight on, as §2 with the couple of §3: a gold embroidered crescent on the forehead, a botanical sprig in the left ear and soft scallops in the right, the sage and lavender leaf buds peeking over the shoulders.
-- **Three-quarter** (generate; `identity.turnaround.three-quarter`): The same bear turned three-quarters to its left, the sage bud, the left ear's sprig and the pom-pom tail showing.
+- **Front** (generate; `identity.turnaround.front`): The bear Budling sitting, facing straight on, as §2 with the couple of §3: a gold embroidered crescent on the forehead, a botanical sprig in its right ear (the picture's left) and soft scallops in its left, the sage bud peeking over its right shoulder and the lavender over its left.
+- **Three-quarter** (generate; `identity.turnaround.three-quarter`): The same bear turned three-quarters to its left, so its right side faces us: the sage bud, the right ear's sprig and the pom-pom tail showing.
 - **Side** (generate; `identity.turnaround.side`): The same bear in profile facing right: the round ear, the muzzle, the leaf buds on the upper back, the plump belly, the big paw and the pom-pom tail.
-- **Back** (generate; `identity.turnaround.back`): The same bear from behind: the centre seam, both round ears, the two leaf buds side by side between the shoulders (sage on its left, lavender on its right), the pom-pom tail low.
+- **Back** (generate; `identity.turnaround.back`): The same bear from behind: the centre seam, both round ears, the two leaf buds side by side between the shoulders (sage on its right, which is the picture's right from behind, lavender on its left), the pom-pom tail low.
 - **Scale** (generate; `identity.scale.lineup`): The bear Hatchling and the bear Budling sitting side by side on one floor line, the Budling 1.25× the Hatchling and visibly rounder and fuller, with the toe of a player doll's shoe at the edge for size.
 - **Open front** (supplied; `identity.clearance.open-front`): Front outline in an open pose: front paws held away from the belly patch, the gaps at the armpits and between the thighs and belly marked.
 - **Open side** (supplied; `identity.clearance.open-side`): Side outline with the leaf-bud bases on the upper back marked as attachment points, and the clearance between the buds, the ears and the tail marked.

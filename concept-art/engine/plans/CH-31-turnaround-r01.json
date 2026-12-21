@@ -1,0 +1,51 @@
+{
+  "code": "CH-31",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bear Bloom — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-30-turnaround-r01.md",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "60c6dfb06ae85b0e723a27e92d9cb4b9379b0345"
+    }
+  ],
+  "identity": "The accepted CH-31 bear Bloom, The Clover Guardian, unchanged in look: a small sitting plush bear fairy of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.5× the Hatchling, head about 42% of its height, round rose-lined ears, large dark oval eyes, a cream muzzle, soft blush, a deeper torso and broader shoulders than the Budling, an integrated ruff of layered cream fluff round cheeks, neck and chest, substantial mitten paws with embroidered pads, a round cream pom-pom tail, a small crown of clover leaves and little cream blossoms between the ears, and two broad leaf wings beneath the shoulders in matte felt with branching gold-thread veins and a gold piped edge; wingspan about 130% of body length. The roundest family. Inherited traits for the CH-30 example couple: the wing on its right sage, edged in small rounded leaflets, with a botanical sprig in its right ear; the wing on its left lavender, edged in soft scallops, with scallops in its left ear; each wing carrying two or three soft rounded diamonds linked through one another in gold thread (square); a small gold crescent on the forehead below the crown; short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Honey-tan nubbly wool felt with hand stitching; layered cream fluff ruff; cream felt muzzle, belly, pads and pom-pom; rose felt ear linings and toe beans; embroidered thread ornaments; gold crescent; clover-leaf and blossom crown in felt; matte felt leaf wings with gold-thread veins and piped edges. Matte, visible fibre.",
+  "scale": "1.5× the bear Hatchling; wingspan about 130% of body length (game design §5); about 0.93 m estimated on FUR-002. Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround with wings open; gentle flight; asleep under a wing; guarding an acorn.",
+  "clearances": "Wings spread clear of ears and crown; wing roots beneath the shoulders as attachments; folded-wing envelope over the back; scarf on the ruff, clear of the wing roots.",
+  "variation": "Five wing patterns by strongest contact; four Venus ear and wing-edge ornaments; four Moon marks; three Mars tail forms; wings in any two element colours.",
+  "sourceStatus": "CH-31 accepted December 8 (D-028); this redraw keeps its look and corrects the square pattern to interlocking rounded diamonds, the crescent to gold, the wing edges to echo each Venus and adds the three Mars tails per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
