@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "ARC-012-stair-clearance-r01",
-  "planSha256": "1c44840d244288042f77addbaf0e1cee6e3854109c259002882f166a97d09b42",
+  "planSha256": "0705b23ed19ddf98b6326ed21b02a695e60b7f1f488d226cb1f85986871a65f5",
   "family": "architecture-documentation@1",
   "author": "Claude Code",
   "layout": {

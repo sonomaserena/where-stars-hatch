@@ -115,3 +115,10 @@ The honey-wood loft stair of a round storybook cottage, in the accepted interior
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: PRP-010 Orrery, PRP-013 clock, PRP-014 bowl, then the three whole-house ARC-001 sheets. No game change.
+
+## Review record
+
+Founder accepted both stair study pages on December 20, 2026 Pacific, after independent visual review of the exact images. Concept art only. The accepted lower curve and round mirror cupboard remain; the revised upper flight turns inward and reaches the loft beside the right-hand bed. The illustrations are not measured plans. Headroom figures come from the approved study and describe the walking line, not the entire tread width; clearances and circulation still need a game fit check. The temporary game layout was not used as a source. No game implementation or deployment is implied.
+
+- [Page 1 — The Stair, Before and After](../../places/ARC-012-stair-clearance-r01.png)
+- [Page 2 — How the Stair Fits Together](../../places/ARC-012-stair-clearance-r01-page-2.png)
