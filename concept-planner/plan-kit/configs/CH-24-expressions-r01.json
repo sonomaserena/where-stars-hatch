@@ -1,0 +1,72 @@
+{
+  "plan": "CH-24-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-24 expression plan §4",
+  "consistency": "Exact Peregrine: warm tan felt, rosy cheeks, dark oval eyes, dark brown swept yarn waves with silver temples, one low rear brass-bell braid, cream scarf wrap and left rear fringe, ochre/rust/teal/plum felt coat with indigo cuffs and cable-knit jumper, loose charcoal trousers, stitched brown boots.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "role": "Approved turnaround; governs identity, scarf and braid.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "role": "Original acting and lute and other field props.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-24 — Peregrine expressions",
+    "expressions.sidebar.character-text": "Approved Peregrine; no redesign.",
+    "expressions.sidebar.reading-text": "Quiet attention, absorbed humming, delight and wry humor.",
+    "expressions.sidebar.controls-text": "Same face, silver temples, scarf, braid, and coat.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "brief": {
+    "code": "CH-24",
+    "revision": 1,
+    "category": "expression",
+    "title": "Peregrine — expressions",
+    "sourceCommit": "be9e2b84ae49fc277c8e29bc96f232cdf0f07eb4",
+    "references": [
+      "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "concept-art/characters/CH-24-peregrine.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Warm felt, dark and silver yarn, patchwork felt, indigo and cream knit, muted brass, painted wood.",
+    "scale": "Matched busts, four illustrative gestures and two miniature readability groups.",
+    "states": "Trail Neutral; Hold That Note; One More Time; There It Is; Stay Awhile; That’ll Do; I Know That Tune",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No costume or body variation.",
+    "sourceStatus": "Turnaround accepted; founder continued concept work."
+  },
+  "panels": {}
+}

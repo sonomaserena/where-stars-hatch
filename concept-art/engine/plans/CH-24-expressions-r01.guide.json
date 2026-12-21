@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-24-expressions-r01",
+  "planSha256": "c0c3508e0cb6a0b80d1627493ce8cfa813a05a9e789f638521241489975b5fd1",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact Peregrine: warm tan felt, rosy cheeks, dark oval eyes, dark brown swept yarn waves with silver temples, one low rear brass-bell braid, cream scarf wrap and left rear fringe, ochre/rust/teal/plum felt coat with indigo cuffs and cable-knit jumper, loose charcoal trousers, stitched brown boots.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "role": "Approved turnaround; governs identity, scarf and braid.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "role": "Original acting and lute and other field props.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-24 — Peregrine expressions",
+    "expressions.sidebar.character-text": "Approved Peregrine; no redesign.",
+    "expressions.sidebar.reading-text": "Quiet attention, absorbed humming, delight and wry humor.",
+    "expressions.sidebar.controls-text": "Same face, silver temples, scarf, braid, and coat.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Trail Neutral",
+      "required": true,
+      "subject": "Relaxed gaze and a calm little closed smile.",
+      "purpose": "Trail Neutral",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Hold That Note",
+      "required": true,
+      "subject": "Tip head and look up toward a sound; one eyebrow higher, small parted lips.",
+      "purpose": "Hold That Note",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "One More Time",
+      "required": true,
+      "subject": "Softly closed eyes and a little humming pucker as they repeat a phrase to themselves.",
+      "purpose": "One More Time",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "There It Is",
+      "required": true,
+      "subject": "Eyes brighten and both eyebrows lift; a delighted open smile.",
+      "purpose": "There It Is",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Stay Awhile",
+      "required": true,
+      "subject": "Soft lids and a tender sideways glance inviting quiet company.",
+      "purpose": "Stay Awhile",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "That’ll Do",
+      "required": true,
+      "subject": "An asymmetric corner smile and cocked eyebrow after an off note.",
+      "purpose": "That’ll Do",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "I Know That Tune",
+      "required": true,
+      "subject": "Familiarity, soft upward eyes, a smile that gently lifts the cheeks.",
+      "purpose": "I Know That Tune",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "A Phrase on Paper",
+      "required": true,
+      "subject": "One hand steadies the strip while the pencil rests against the paper, no legible writing.",
+      "purpose": "A Phrase on Paper",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Thigh Rhythm",
+      "required": true,
+      "subject": "Sit on the simple stone with both feet supported, one hand contacting the thigh to keep the beat; no instrument.",
+      "purpose": "Thigh Rhythm",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "A Little Out of Tune",
+      "required": true,
+      "subject": "Pinch an actual tuning peg with one hand and hold the round lute body with the other.",
+      "purpose": "A Little Out of Tune",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Finishing the Phrase",
+      "required": true,
+      "subject": "Eyes closed, seated, fretting fingers on the neck and picking fingers at the strings.",
+      "purpose": "Finishing the Phrase",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three minis: trail neutral, intent listening and delight.",
+      "purpose": "Small & Silent",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: absorbed humming and wry amusement.",
+      "purpose": "Still Reads",
+      "from": "CH-24 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, duplicated braid, changed scarf or instrument, extra figures, lettering on paper or music icons.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "In-game readability, animation timing, hand rig and musical performance are unverified."
+  ]
+}

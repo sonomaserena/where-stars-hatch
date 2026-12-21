@@ -1,0 +1,31 @@
+{
+  "code": "CH-24",
+  "revision": 1,
+  "category": "expression",
+  "title": "Peregrine — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-24-identity-turnaround-r01.png",
+      "commit": "be9e2b84ae49fc277c8e29bc96f232cdf0f07eb4"
+    },
+    {
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "commit": "be9e2b84ae49fc277c8e29bc96f232cdf0f07eb4"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "be9e2b84ae49fc277c8e29bc96f232cdf0f07eb4"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "be9e2b84ae49fc277c8e29bc96f232cdf0f07eb4"
+    }
+  ],
+  "identity": "Exact Peregrine: warm tan felt, rosy cheeks, dark oval eyes, dark brown swept yarn waves with silver temples, one low rear brass-bell braid, cream scarf wrap and left rear fringe, ochre/rust/teal/plum felt coat with indigo cuffs and cable-knit jumper, loose charcoal trousers, stitched brown boots.",
+  "materials": "Warm felt, dark and silver yarn, patchwork felt, indigo and cream knit, muted brass, painted wood.",
+  "scale": "Matched busts, four illustrative gestures and two miniature readability groups.",
+  "states": "Trail Neutral; Hold That Note; One More Time; There It Is; Stay Awhile; That’ll Do; I Know That Tune",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No costume or body variation.",
+  "sourceStatus": "Turnaround accepted; founder continued concept work."
+}
