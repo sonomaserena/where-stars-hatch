@@ -1,8 +1,10 @@
-# The Animation Workshop: a proposal
+# The Animation Workshop
 
-**Status:** Proposed, December 21, 2026. Written by Claude Code at the founder's request, from her idea. Nothing here is adopted. It authorizes no Muse generation, spending, code change or asset work. Each step below that costs credits or changes the game waits for her go-ahead.
+**Status:** Adopted by the founder on December 21, 2026 ([D-071](../design/decisions.md#d-071--the-animation-workshop-adopted)). Written by Claude Code from her idea. Steps that cost nothing go ahead within normal project authority. Every Muse clip that spends credits still needs her authorization first, with a cap and a retry limit, as the [hybrid asset plan](hybrid-asset-production-plan.md) requires. The usual gates, protected art and acceptance rules still apply.
 
 ## The idea
+
+(The sections below still read as the proposal she approved.)
 
 Serena ran two approved character sheets through Muse and got eight-second clips back: [Bramble listening to wood](../design/animation-references/bramble-listens-to-wood.mp4) and [the axolotl hatchling paddling](../design/animation-references/axolotl-paddle.mp4). Her idea is to make that a standing step. Before anyone models or animates a character, Muse animates the sheet. From that, we learn what has to move, where it bends and how it should feel. Later, rough test animations go back to Muse, which shows them in the character's own felt and plaid.
 

@@ -492,3 +492,9 @@ The voice check passes, and a new `game/test/herbal.test.js` keeps each margin l
 
 The motion came from her Muse paddle study and Muse's rig sheet ([design/animation-references](animation-references/README.md)). This is step 1 of the [Animation Workshop pilot](../research/animation-workshop.md). The workshop itself remains a proposal. The lowest frill on each side trails as one piece, because its tip bone carries no felt. This approval covers this motion only. It doesn't authorize new Muse clips, spending, re-skinning or the other pilot steps.
 
+## D-071 · The Animation Workshop adopted
+
+**December 21, 2026. Founder decision.** Serena approved the [Animation Workshop](../research/animation-workshop.md), her idea written up by Claude. Before a character is modeled or rigged, Muse animates its approved sheet. The clip shows what has to move, where it bends and how it should feel. A companion's clip ends as motion settings for the game code. A resident's clip ends as rig requirements and a timing guide. Clips are requested to a readable brief: locked camera, whole body, plain ground. Muse's articulation sheets are checked against the real skeleton. The clip and its sheet serve as the evidence for Gate 1 of the articulation protocol, so the workshop adds no new approval layer.
+
+Pilot step 1, the axolotl's frill follow-through, is accepted ([D-070](#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)). Free steps go ahead, next Bramble's list of moving parts. Each credit-consuming Muse clip still needs her authorization with a cap and retry limit. Clips remain reference only. Adoption doesn't authorize re-skinning or replacing accepted models, Bramble's model, spending or deployment beyond the private test page.
+
