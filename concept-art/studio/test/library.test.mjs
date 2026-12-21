@@ -50,7 +50,8 @@ test('Library and batch work at phone size (Chromium)', { skip: !chromium && 'Pl
     await t.test('favourite and tags are kept on this device and found by search', async () => {
       await openT01();
       const status = await page.textContent('#library-detail');
-      assert.match(status, /planning pointer, not an approval/);
+      // The earlier T01 plate is history since the accepted r01 became T01's only active reference: no register pointer, no approval.
+      assert.match(status, /no approval record links to it/);
       assert.match(status, /T01-production-pilot\.json/, 'usage lists the repository sheets');
       await page.click('#lib-fav');
       await page.waitForFunction(() => document.querySelector('#lib-fav')?.textContent === 'Remove favourite');

@@ -6,7 +6,7 @@
  "summary": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "438ce906a391b508b892c27eb684c19354a87d89f398b3ddb04d825087b28ecf",
+   "sha256": "e1ade26032fbc4a4e7e23cf35bd71ef2f03cf7be3519fb35bc072e883fadc864",
    "version": 6,
    "identities": 250,
    "collections": 47,
@@ -22,48 +22,48 @@
     "system": 16
    },
    "status": {
-    "reference-registered": 40,
-    "needs-correction": 1,
-    "unverified": 182
+    "reference-registered": 20,
+    "art-approved": 101,
+    "unverified": 102
    }
   },
   "plans": {
-   "saved": 20,
-   "approved": 14,
-   "guides": 14,
-   "validGuides": 14,
-   "assignmentsWithPlan": 19
+   "saved": 115,
+   "approved": 95,
+   "guides": 109,
+   "validGuides": 108,
+   "assignmentsWithPlan": 113
   },
   "dispositions": {
    "active-writer": 6,
    "deferred": 9,
-   "preserve-accepted": 9,
-   "artwork-correction": 1,
-   "resume-plan": 12,
+   "preserve-accepted": 102,
+   "artwork-correction": 0,
+   "resume-plan": 6,
    "add-guide": 0,
-   "verify-reference": 42,
-   "await-dependency": 18,
-   "new-plan": 126
+   "verify-reference": 20,
+   "await-dependency": 0,
+   "new-plan": 80
   },
   "requiredDispositions": {
    "active-writer": 6,
    "deferred": 0,
-   "preserve-accepted": 9,
-   "artwork-correction": 1,
-   "resume-plan": 12,
+   "preserve-accepted": 102,
+   "artwork-correction": 0,
+   "resume-plan": 6,
    "add-guide": 0,
-   "verify-reference": 42,
-   "await-dependency": 18,
-   "new-plan": 126
+   "verify-reference": 20,
+   "await-dependency": 0,
+   "new-plan": 80
   },
   "eligible": {
-   "total": 126,
-   "newPlan": 126,
+   "total": 80,
+   "newPlan": 80,
    "addGuide": 0
   },
-  "requiredWithoutPlan": 186,
+  "requiredWithoutPlan": 100,
   "blockers": {
-   "reference": 44,
+   "reference": 21,
    "dependency": 22,
    "active-writer": 6
   },
@@ -96,8 +96,8 @@
    ],
    "studioValidation": {
     "error": 0,
-    "warning": 0,
-    "info": 31
+    "warning": 12,
+    "info": 28
    }
   }
  },
@@ -105,16 +105,16 @@
   "picks": [
    "CH-32-expressions",
    "CH-33-expressions",
-   "CH-05-hatchling-expressions",
    "CH-30-expressions",
-   "CH-31-expressions"
+   "CH-31-expressions",
+   "CH-28-expressions"
   ],
   "diverse": [
    "CH-32-expressions",
    "LGT-001-phase-comparison",
    "SKY-001-sky-comparison",
-   "COL-014-overview",
-   "COL-002-overview"
+   "COL-005-overview",
+   "COL-017-overview"
   ]
  },
  "rows": [
@@ -163,16 +163,11 @@
    "subjects": [
     "T01"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit reference status identity-equivalence-unverified."
-    }
-   ],
-   "next": "Resolve first: Coverage audit reference status identity-equivalence-unverified. Then: Generate artwork from approved plan T01-species-turnaround-r01, then register it for review.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
     "order": 1
@@ -194,11 +189,11 @@
    "subjects": [
     "T02"
    ],
-   "disposition": "artwork-correction",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Needs correction",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Keep approved plan T02-species-turnaround-r01. Correct only the affected art when separately authorized. Give your artistic verdict on T02-species-turnaround-r01.png. The agent review found panels needing correction; your verdict is not recorded.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 2,
     "order": 2
@@ -220,22 +215,20 @@
    "subjects": [
     "T03"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T03 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 3
    },
-   "target": null,
-   "plan": null
+   "target": "T03-species-turnaround-r01",
+   "plan": {
+    "id": "T03-species-turnaround-r01",
+    "status": "retrospective"
+   }
   },
   {
    "id": "T04-species-turnaround",
@@ -248,22 +241,20 @@
    "subjects": [
     "T04"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T04 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 4
    },
-   "target": null,
-   "plan": null
+   "target": "T04-species-turnaround-r01",
+   "plan": {
+    "id": "T04-species-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "T05-species-turnaround",
@@ -276,22 +267,20 @@
    "subjects": [
     "T05"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T05 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 5
    },
-   "target": null,
-   "plan": null
+   "target": "T05-species-turnaround-r01",
+   "plan": {
+    "id": "T05-species-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "T06-species-turnaround",
@@ -304,22 +293,20 @@
    "subjects": [
     "T06"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Register note: Verify external holdings before planning. Coverage audit: Check external holdings for T06 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Register note: Verify external holdings before planning.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 6
    },
-   "target": null,
-   "plan": null
+   "target": "T06-species-turnaround-r01",
+   "plan": {
+    "id": "T06-species-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G01-patch-study",
@@ -332,22 +319,20 @@
    "subjects": [
     "G01"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G01 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G01 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 7
    },
-   "target": null,
-   "plan": null
+   "target": "G01-patch-study-r01",
+   "plan": {
+    "id": "G01-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G02-patch-study",
@@ -360,22 +345,20 @@
    "subjects": [
     "G02"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G02 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G02 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 8
    },
-   "target": null,
-   "plan": null
+   "target": "G02-patch-study-r01",
+   "plan": {
+    "id": "G02-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G03-patch-study",
@@ -388,22 +371,20 @@
    "subjects": [
     "G03"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G03 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G03 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 9
    },
-   "target": null,
-   "plan": null
+   "target": "G03-patch-study-r01",
+   "plan": {
+    "id": "G03-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G04-patch-study",
@@ -416,22 +397,20 @@
    "subjects": [
     "G04"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G04 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G04 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 10
    },
-   "target": null,
-   "plan": null
+   "target": "G04-patch-study-r01",
+   "plan": {
+    "id": "G04-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G05-patch-study",
@@ -444,22 +423,20 @@
    "subjects": [
     "G05"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G05 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G05 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 11
    },
-   "target": null,
-   "plan": null
+   "target": "G05-patch-study-r01",
+   "plan": {
+    "id": "G05-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "G06-patch-study",
@@ -472,22 +449,20 @@
    "subjects": [
     "G06"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Coverage audit: Check external holdings for G06 individual art, revision and acceptance against the master before drafting. Coverage audit reference status external-individual-sheet-unverified."
-    }
-   ],
-   "next": "Verify before planning: Coverage audit: Check external holdings for G06 individual art, revision and acceptance against the master before drafting.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 5,
     "order": 12
    },
-   "target": null,
-   "plan": null
+   "target": "G06-patch-study-r01",
+   "plan": {
+    "id": "G06-patch-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-002-overview",
@@ -502,17 +477,20 @@
     "BOT-002",
     "BOT-003"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-002-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 13
    },
    "target": "COL-002-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-002-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-003-overview",
@@ -527,17 +505,20 @@
     "BOT-005",
     "BOT-006"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-003-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 14
    },
    "target": "COL-003-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-003-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-004-overview",
@@ -552,17 +533,20 @@
     "BOT-007",
     "BOT-008"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-004-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 15
    },
    "target": "COL-004-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-004-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-005-overview",
@@ -654,11 +638,11 @@
     "MAT-006",
     "MAT-015"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan COL-008-overview-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
     "order": 19
@@ -742,11 +726,11 @@
    "subjects": [
     "MAT-015"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan MAT-015-surface-study-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 3,
     "order": 22
@@ -824,22 +808,25 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
      "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint is accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 25
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-001-exterior-r01",
+   "plan": {
+    "id": "ARC-001-exterior-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "ARC-001-interior",
@@ -852,22 +839,25 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-exterior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-exterior are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 26
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-001-interior-r01",
+   "plan": {
+    "id": "ARC-001-interior-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-013-overview",
@@ -1079,17 +1069,20 @@
     "FUR-003",
     "FUR-004"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-014-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 35
    },
    "target": "COL-014-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-014-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-015-overview",
@@ -1105,17 +1098,20 @@
     "FUR-007",
     "FUR-008"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-015-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 36
    },
    "target": "COL-015-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-015-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-016-overview",
@@ -1130,17 +1126,20 @@
     "FUR-010",
     "FUR-011"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-016-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 37
    },
    "target": "COL-016-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-016-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-017-overview",
@@ -1523,22 +1522,20 @@
    "subjects": [
     "CH-10"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
     "order": 53
    },
-   "target": null,
-   "plan": null
+   "target": "CH-10-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-10-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-10-expressions",
@@ -1551,17 +1548,20 @@
    "subjects": [
     "CH-10"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-10-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
     "order": 54
    },
    "target": "CH-10-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-10-expressions-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "CH-01-identity-turnaround",
@@ -1574,22 +1574,20 @@
    "subjects": [
     "CH-01"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/characters/CH-01-the-angler.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-01-the-angler.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
     "order": 55
    },
-   "target": null,
-   "plan": null
+   "target": "CH-01-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-01-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-01-expressions",
@@ -1602,17 +1600,20 @@
    "subjects": [
     "CH-01"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-01-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
     "order": 56
    },
    "target": "CH-01-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-01-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-02-identity-turnaround",
@@ -1625,22 +1626,20 @@
    "subjects": [
     "CH-02"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/characters/CH-02-mrs-birdsong.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-02-mrs-birdsong.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
     "order": 57
    },
-   "target": null,
-   "plan": null
+   "target": "CH-02-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-02-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-02-expressions",
@@ -1653,17 +1652,20 @@
    "subjects": [
     "CH-02"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-02-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
     "order": 58
    },
    "target": "CH-02-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-02-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-03-identity-turnaround",
@@ -1676,22 +1678,20 @@
    "subjects": [
     "CH-03"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/characters/CH-03-button.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-03-button.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 7,
     "order": 59
    },
-   "target": null,
-   "plan": null
+   "target": "CH-03-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-03-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-03-expressions",
@@ -1704,17 +1704,20 @@
    "subjects": [
     "CH-03"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-03-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
     "order": 60
    },
    "target": "CH-03-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-03-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-17-identity-turnaround",
@@ -1727,22 +1730,20 @@
    "subjects": [
     "CH-17"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/characters/CH-17-the-gardener.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-17-the-gardener.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
     "order": 61
    },
-   "target": null,
-   "plan": null
+   "target": "CH-17-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-17-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-17-expressions",
@@ -1755,17 +1756,20 @@
    "subjects": [
     "CH-17"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-17-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 24,
     "order": 62
    },
    "target": "CH-17-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-17-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-18-identity-turnaround",
@@ -1778,22 +1782,20 @@
    "subjects": [
     "CH-18"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/characters/CH-18-the-cartographer.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/characters/CH-18-the-cartographer.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 22,
     "order": 63
    },
-   "target": null,
-   "plan": null
+   "target": "CH-18-identity-turnaround-r01",
+   "plan": {
+    "id": "CH-18-identity-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-18-expressions",
@@ -2327,22 +2329,20 @@
     "CH-34",
     "CH-35"
    ],
-   "disposition": "verify-reference",
+   "disposition": "resume-plan",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Plan awaiting approval",
+   "blockers": [],
+   "next": "Review and approve exact saved revision CH-04-growth-lineup-r01, or ask for a new revision.",
    "priority": {
     "batch": 6,
     "order": 84
    },
-   "target": null,
-   "plan": null
+   "target": "CH-04-growth-lineup-r01",
+   "plan": {
+    "id": "CH-04-growth-lineup-r01",
+    "status": "draft"
+   }
   },
   {
    "id": "CH-04-hatchling-turnaround",
@@ -2355,22 +2355,20 @@
    "subjects": [
     "CH-04:Hatchling"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-04-fox-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
     "order": 85
    },
-   "target": null,
-   "plan": null
+   "target": "CH-04-hatchling-turnaround-r01",
+   "plan": {
+    "id": "CH-04-hatchling-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-04-hatchling-expressions",
@@ -2383,11 +2381,11 @@
    "subjects": [
     "CH-04:Hatchling"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan CH-04-hatchling-expressions-r02, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
     "order": 86
@@ -2411,15 +2409,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 87
    },
-   "target": null,
-   "plan": null
+   "target": "CH-34-turnaround-r01",
+   "plan": {
+    "id": "CH-34-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-34-expressions",
@@ -2460,15 +2461,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 89
    },
-   "target": null,
-   "plan": null
+   "target": "CH-35-turnaround-r01",
+   "plan": {
+    "id": "CH-35-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-35-expressions",
@@ -2537,22 +2541,20 @@
    "subjects": [
     "CH-05:Hatchling"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-05-bear-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
     "order": 92
    },
-   "target": null,
-   "plan": null
+   "target": "CH-05-hatchling-turnaround-r01",
+   "plan": {
+    "id": "CH-05-hatchling-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-05-hatchling-expressions",
@@ -2565,17 +2567,20 @@
    "subjects": [
     "CH-05:Hatchling"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-05-hatchling-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
     "order": 93
    },
    "target": "CH-05-hatchling-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-05-hatchling-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-30-turnaround",
@@ -2590,15 +2595,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 94
    },
-   "target": null,
-   "plan": null
+   "target": "CH-30-turnaround-r01",
+   "plan": {
+    "id": "CH-30-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-30-expressions",
@@ -2636,15 +2644,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 96
    },
-   "target": null,
-   "plan": null
+   "target": "CH-31-turnaround-r01",
+   "plan": {
+    "id": "CH-31-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-31-expressions",
@@ -2710,22 +2721,20 @@
    "subjects": [
     "CH-06:Hatchling"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-06-bunny-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
     "order": 99
    },
-   "target": null,
-   "plan": null
+   "target": "CH-06-hatchling-turnaround-r01",
+   "plan": {
+    "id": "CH-06-hatchling-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-06-hatchling-expressions",
@@ -2738,17 +2747,20 @@
    "subjects": [
     "CH-06:Hatchling"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare CH-06-hatchling-expressions-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 9,
     "order": 100
    },
    "target": "CH-06-hatchling-expressions-r01",
-   "plan": null
+   "plan": {
+    "id": "CH-06-hatchling-expressions-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-28-turnaround",
@@ -2763,15 +2775,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 101
    },
-   "target": null,
-   "plan": null
+   "target": "CH-28-turnaround-r01",
+   "plan": {
+    "id": "CH-28-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-28-expressions",
@@ -2809,15 +2824,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 103
    },
-   "target": null,
-   "plan": null
+   "target": "CH-29-turnaround-r01",
+   "plan": {
+    "id": "CH-29-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-29-expressions",
@@ -2883,22 +2901,20 @@
    "subjects": [
     "CH-07:Hatchling"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-07-axolotl-family.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 6,
     "order": 106
    },
-   "target": null,
-   "plan": null
+   "target": "CH-07-hatchling-turnaround-r01",
+   "plan": {
+    "id": "CH-07-hatchling-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-07-hatchling-expressions",
@@ -2911,11 +2927,11 @@
    "subjects": [
     "CH-07:Hatchling"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Plan awaiting approval",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Review and approve exact saved revision CH-07-hatchling-expressions-r01, or ask for a new revision.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 8,
     "order": 107
@@ -2923,7 +2939,7 @@
    "target": "CH-07-hatchling-expressions-r01",
    "plan": {
     "id": "CH-07-hatchling-expressions-r01",
-    "status": "awaiting-approval"
+    "status": "approved"
    }
   },
   {
@@ -2939,15 +2955,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 108
    },
-   "target": null,
-   "plan": null
+   "target": "CH-32-turnaround-r01",
+   "plan": {
+    "id": "CH-32-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-32-expressions",
@@ -2985,15 +3004,18 @@
    ],
    "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [],
    "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 1,
     "order": 110
    },
-   "target": null,
-   "plan": null
+   "target": "CH-33-turnaround-r01",
+   "plan": {
+    "id": "CH-33-turnaround-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-33-expressions",
@@ -3057,22 +3079,20 @@
    "subjects": [
     "CH-09"
    ],
-   "disposition": "verify-reference",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
-   "blockers": [
-    {
-     "code": "reference",
-     "text": "Registered reference art (concept-art/companions/CH-09-what-the-charts-change.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage."
-    }
-   ],
-   "next": "Verify before planning: Registered reference art (concept-art/companions/CH-09-what-the-charts-change.png) must be checked against the required coverage and its acceptance scope recorded; plan only the missing coverage.",
+   "stage": "Artwork approved",
+   "blockers": [],
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 10,
     "order": 113
    },
-   "target": null,
-   "plan": null
+   "target": "CH-09-genetics-r01",
+   "plan": {
+    "id": "CH-09-genetics-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-11-collection",
@@ -3537,18 +3557,18 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan ARC-001-blueprint-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 131
    },
-   "target": "ARC-001-blueprint-r01",
+   "target": "ARC-001-blueprint-r02",
    "plan": {
-    "id": "ARC-001-blueprint-r01",
+    "id": "ARC-001-blueprint-r02",
     "status": "approved"
    }
   },
@@ -3563,22 +3583,25 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-interior, COL-031-overview, COL-032-overview, COL-033-overview, COL-034-overview, ARC-012-stair-clearance, FUR-001-sleeping-arrangements, FUR-002-growth-bed, FUR-015-hearth-and-cake, FUR-018-dressing-nook, FUR-012-correspondence, PRP-010-working-orrery, PRP-013-clock-motion, PRP-014-aquatic-bowl. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-interior, COL-031-overview, COL-032-overview, COL-033-overview, COL-034-overview, ARC-012-stair-clearance, FUR-001-sleeping-arrangements, FUR-002-growth-bed, FUR-015-hearth-and-cake, FUR-018-dressing-nook, FUR-012-correspondence, PRP-010-working-orrery, PRP-013-clock-motion, PRP-014-aquatic-bowl are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 132
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-001-furnished-r01",
+   "plan": {
+    "id": "ARC-001-furnished-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "ARC-001-synastry",
@@ -3591,22 +3614,25 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-furnished. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-furnished are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 133
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-001-synastry-r01",
+   "plan": {
+    "id": "ARC-001-synastry-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "ARC-001-atmosphere",
@@ -3619,22 +3645,25 @@
    "subjects": [
     "ARC-001"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-synastry. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-synastry are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 134
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-001-atmosphere-r01",
+   "plan": {
+    "id": "ARC-001-atmosphere-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "ARC-012-stair-clearance",
@@ -3647,22 +3676,25 @@
    "subjects": [
     "ARC-012"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-interior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-interior are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 135
    },
-   "target": null,
-   "plan": null
+   "target": "ARC-012-stair-clearance-r01",
+   "plan": {
+    "id": "ARC-012-stair-clearance-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "FUR-001-sleeping-arrangements",
@@ -3677,22 +3709,25 @@
     "FUR-013",
     "FUR-003"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 136
    },
-   "target": null,
-   "plan": null
+   "target": "FUR-001-sleeping-arrangements-r01",
+   "plan": {
+    "id": "FUR-001-sleeping-arrangements-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "FUR-002-growth-bed",
@@ -3706,22 +3741,25 @@
     "FUR-002",
     "FUR-003"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 137
    },
-   "target": null,
-   "plan": null
+   "target": "FUR-002-growth-bed-r01",
+   "plan": {
+    "id": "FUR-002-growth-bed-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "FUR-015-hearth-and-cake",
@@ -3737,22 +3775,25 @@
     "PRP-006",
     "FOD-003"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 138
    },
-   "target": null,
-   "plan": null
+   "target": "FUR-015-hearth-and-cake-r01",
+   "plan": {
+    "id": "FUR-015-hearth-and-cake-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "FUR-018-dressing-nook",
@@ -3767,22 +3808,25 @@
     "FUR-002",
     "DEC-018"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 139
    },
-   "target": null,
-   "plan": null
+   "target": "FUR-018-dressing-nook-r01",
+   "plan": {
+    "id": "FUR-018-dressing-nook-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "FUR-012-correspondence",
@@ -3796,22 +3840,25 @@
     "FUR-012",
     "PRP-011"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 140
    },
-   "target": null,
-   "plan": null
+   "target": "FUR-012-correspondence-r01",
+   "plan": {
+    "id": "FUR-012-correspondence-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "PRP-010-working-orrery",
@@ -3824,22 +3871,25 @@
    "subjects": [
     "PRP-010"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 141
    },
-   "target": null,
-   "plan": null
+   "target": "PRP-010-working-orrery-r01",
+   "plan": {
+    "id": "PRP-010-working-orrery-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "PRP-013-clock-motion",
@@ -3852,22 +3902,25 @@
    "subjects": [
     "PRP-013"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 142
    },
-   "target": null,
-   "plan": null
+   "target": "PRP-013-clock-motion-r01",
+   "plan": {
+    "id": "PRP-013-clock-motion-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "PRP-014-aquatic-bowl",
@@ -3880,22 +3933,25 @@
    "subjects": [
     "PRP-014"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 143
    },
-   "target": null,
-   "plan": null
+   "target": "PRP-014-aquatic-bowl-r01",
+   "plan": {
+    "id": "PRP-014-aquatic-bowl-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-031-overview",
@@ -3916,22 +3972,25 @@
     "ARC-006",
     "ARC-011"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, ARC-001-interior. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, ARC-001-interior are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 4,
     "order": 144
    },
-   "target": null,
-   "plan": null
+   "target": "COL-031-overview-r01",
+   "plan": {
+    "id": "COL-031-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-032-overview",
@@ -3962,22 +4021,25 @@
     "FUR-018",
     "FUR-019"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 11,
     "order": 145
    },
-   "target": null,
-   "plan": null
+   "target": "COL-032-overview-r01",
+   "plan": {
+    "id": "COL-032-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-033-overview",
@@ -4007,22 +4069,25 @@
     "PRP-006",
     "FOD-007"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 146
    },
-   "target": null,
-   "plan": null
+   "target": "COL-033-overview-r01",
+   "plan": {
+    "id": "COL-033-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-034-overview",
@@ -4046,22 +4111,25 @@
     "DEC-006",
     "DEC-011"
    ],
-   "disposition": "await-dependency",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Not started",
+   "stage": "Artwork approved",
    "blockers": [
     {
      "code": "dependency",
-     "text": "Waits for ARC-001-blueprint, COL-031-overview. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
+     "text": "Waits for ARC-001-blueprint. Blueprint and shared-scale blockout precede final furniture dimensions: every other cottage-specification assignment waits for ARC-001-blueprint."
     }
    ],
-   "next": "Plan after ARC-001-blueprint, COL-031-overview are accepted.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 12,
     "order": 147
    },
-   "target": null,
-   "plan": null
+   "target": "COL-034-overview-r01",
+   "plan": {
+    "id": "COL-034-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-035-overview",
@@ -4085,17 +4153,20 @@
     "BOT-019",
     "BOT-020"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-035-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 148
    },
    "target": "COL-035-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-035-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-036-overview",
@@ -4113,17 +4184,20 @@
     "BOT-025",
     "BOT-026"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-036-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 149
    },
    "target": "COL-036-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-036-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "COL-037-overview",
@@ -4141,17 +4215,20 @@
     "BOT-031",
     "BOT-032"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-037-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 150
    },
    "target": "COL-037-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-037-overview-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "COL-038-overview",
@@ -4169,17 +4246,20 @@
     "BOT-035",
     "BOT-036"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-038-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 151
    },
    "target": "COL-038-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-038-overview-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "COL-039-overview",
@@ -4295,17 +4375,20 @@
    "subjects": [
     "BOT-009"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-009-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 156
    },
    "target": "BOT-009-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-009-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-010-species-study",
@@ -4318,17 +4401,20 @@
    "subjects": [
     "BOT-010"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-010-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 157
    },
    "target": "BOT-010-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-010-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-011-species-study",
@@ -4341,17 +4427,20 @@
    "subjects": [
     "BOT-011"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-011-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 158
    },
    "target": "BOT-011-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-011-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-012-species-study",
@@ -4364,17 +4453,20 @@
    "subjects": [
     "BOT-012"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-012-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 159
    },
    "target": "BOT-012-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-012-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-013-species-study",
@@ -4387,17 +4479,20 @@
    "subjects": [
     "BOT-013"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-013-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 160
    },
    "target": "BOT-013-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-013-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-014-species-study",
@@ -4410,17 +4505,20 @@
    "subjects": [
     "BOT-014"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-014-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 13,
     "order": 161
    },
    "target": "BOT-014-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-014-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-015-species-study",
@@ -4433,17 +4531,20 @@
    "subjects": [
     "BOT-015"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-015-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 162
    },
    "target": "BOT-015-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-015-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-016-species-study",
@@ -4456,17 +4557,20 @@
    "subjects": [
     "BOT-016"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-016-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 163
    },
    "target": "BOT-016-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-016-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-017-species-study",
@@ -4479,17 +4583,20 @@
    "subjects": [
     "BOT-017"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-017-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 164
    },
    "target": "BOT-017-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-017-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-018-species-study",
@@ -4502,17 +4609,20 @@
    "subjects": [
     "BOT-018"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-018-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 165
    },
    "target": "BOT-018-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-018-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-019-species-study",
@@ -4525,17 +4635,20 @@
    "subjects": [
     "BOT-019"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-019-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 166
    },
    "target": "BOT-019-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-019-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-020-species-study",
@@ -4548,17 +4661,20 @@
    "subjects": [
     "BOT-020"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-020-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 167
    },
    "target": "BOT-020-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-020-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-021-species-study",
@@ -4571,17 +4687,20 @@
    "subjects": [
     "BOT-021"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-021-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 168
    },
    "target": "BOT-021-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-021-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-022-species-study",
@@ -4594,17 +4713,20 @@
    "subjects": [
     "BOT-022"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-022-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 169
    },
    "target": "BOT-022-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-022-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-023-species-study",
@@ -4617,11 +4739,11 @@
    "subjects": [
     "BOT-023"
    ],
-   "disposition": "resume-plan",
+   "disposition": "preserve-accepted",
    "eligible": false,
-   "stage": "Awaiting artwork",
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Generate artwork from approved plan BOT-023-species-study-r01, then register it for review.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 2,
     "order": 170
@@ -4643,17 +4765,20 @@
    "subjects": [
     "BOT-024"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-024-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 171
    },
    "target": "BOT-024-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-024-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-025-species-study",
@@ -4666,17 +4791,20 @@
    "subjects": [
     "BOT-025"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-025-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 172
    },
    "target": "BOT-025-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-025-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-026-species-study",
@@ -4689,17 +4817,20 @@
    "subjects": [
     "BOT-026"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-026-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 15,
     "order": 173
    },
    "target": "BOT-026-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-026-species-study-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BOT-027-species-study",
@@ -4712,17 +4843,20 @@
    "subjects": [
     "BOT-027"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-027-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 174
    },
    "target": "BOT-027-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-027-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-029-species-study",
@@ -4735,17 +4869,20 @@
    "subjects": [
     "BOT-029"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-029-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 175
    },
    "target": "BOT-029-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-029-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-030-species-study",
@@ -4758,17 +4895,20 @@
    "subjects": [
     "BOT-030"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-030-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 176
    },
    "target": "BOT-030-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-030-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-031-species-study",
@@ -4781,17 +4921,20 @@
    "subjects": [
     "BOT-031"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-031-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 177
    },
    "target": "BOT-031-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-031-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-033-species-study",
@@ -4804,17 +4947,20 @@
    "subjects": [
     "BOT-033"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-033-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 178
    },
    "target": "BOT-033-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-033-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-034-species-study",
@@ -4827,17 +4973,20 @@
    "subjects": [
     "BOT-034"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-034-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 179
    },
    "target": "BOT-034-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-034-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-035-species-study",
@@ -4850,17 +4999,20 @@
    "subjects": [
     "BOT-035"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-035-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 180
    },
    "target": "BOT-035-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-035-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-036-species-study",
@@ -4873,17 +5025,20 @@
    "subjects": [
     "BOT-036"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-036-species-study-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 181
    },
    "target": "BOT-036-species-study-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-036-species-study-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "BOT-037-habitat-composition",
@@ -4902,17 +5057,20 @@
     "BOT-025",
     "BOT-026"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare BOT-037-habitat-composition-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 16,
     "order": 182
    },
    "target": "BOT-037-habitat-composition-r01",
-   "plan": null
+   "plan": {
+    "id": "BOT-037-habitat-composition-r01",
+    "status": "unrecorded"
+   }
   },
   {
    "id": "WLD-007-anatomy-motion",
@@ -5208,17 +5366,20 @@
     "G03",
     "G05"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-035-meadow-composition-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 14,
     "order": 194
    },
    "target": "COL-035-meadow-composition-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-035-meadow-composition-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "PRP-023-mailbox-function",
@@ -5426,17 +5587,20 @@
     "PRP-025",
     "PRP-028"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare COL-047-overview-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
     "order": 203
    },
    "target": "COL-047-overview-r01",
-   "plan": null
+   "plan": {
+    "id": "COL-047-overview-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "CH-03-delivery-motion",
@@ -5486,17 +5650,20 @@
     "FUR-014",
     "FOD-006"
    ],
-   "disposition": "new-plan",
-   "eligible": true,
-   "stage": "Not started",
+   "disposition": "preserve-accepted",
+   "eligible": false,
+   "stage": "Artwork approved",
    "blockers": [],
-   "next": "Prepare PRP-024-starpost-system-r01 (plan, structured brief and panel guide), save to main and verify before presenting for approval.",
+   "next": "Preserve the accepted scope; no new plan for this assignment. Its supplemental assignments stay separately eligible.",
    "priority": {
     "batch": 27,
     "order": 205
    },
    "target": "PRP-024-starpost-system-r01",
-   "plan": null
+   "plan": {
+    "id": "PRP-024-starpost-system-r01",
+    "status": "approved"
+   }
   },
   {
    "id": "BRD-001-wordmark",

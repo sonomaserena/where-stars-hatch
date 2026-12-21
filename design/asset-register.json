@@ -2870,13 +2870,12 @@
       "revision": 1,
       "status": "art-approved",
       "referencePaths": [
-        "concept-art/environment/T01-cloudblossom-tree.png",
         "concept-art/environment/T01-species-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/T01-species-turnaround-r01.md"
       ],
-      "note": "Fresh r01 PNG founder-approved as concept artwork, December 20, 2026. The earlier individual plate remains reference/pilot only. Raster meter labels and geometry are not validated."
+      "note": "Fresh r01 PNG founder-approved as concept artwork, December 20, 2026, and the only active reference for this assignment. The earlier individual plate (concept-art/environment/T01-cloudblossom-tree.png) is history and Studio pilot evidence only. Raster meter labels and geometry are not validated."
     },
     {
       "id": "T02-species-turnaround",
@@ -3822,12 +3821,12 @@
       "revision": 1,
       "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
         "concept-art/wardrobe/CH-10-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-10-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "The accepted r01 turnaround supplement is the only active reference for this assignment (December 21, 2026). The original CH-10 plate stays on file as source history and remains authoritative only for the eight skin tones and optional customizations."
     },
     {
       "id": "CH-10-expressions",
@@ -3975,12 +3974,12 @@
       "revision": 1,
       "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-17-the-gardener.png",
         "concept-art/characters/CH-17-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-17-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "The accepted r01 turnaround supplement is the only active reference for this assignment (December 21, 2026). The original CH-17 plate stays on file as source history and remains authoritative only for the standalone tool studies."
     },
     {
       "id": "CH-17-expressions",

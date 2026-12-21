@@ -4,7 +4,7 @@
  "sources": {
   "register": {
    "path": "design/asset-register.json",
-   "sha256": "52a36c85093b9a2e1167d9dfb3dcdbfc01310aa88901899f314f8fecfc71a887",
+   "sha256": "e1ade26032fbc4a4e7e23cf35bd71ef2f03cf7be3519fb35bc072e883fadc864",
    "version": 6,
    "approvedDate": "2026-12-10"
   },
@@ -13,13 +13,13 @@
    "sha256": "8ccf5f2c476a7dcfe7848bd078d2129a647c9f9efccdf44d8aa2e35dd71665f2"
   },
   "plans": {
-   "count": 106,
-   "sha256": "6c753b106f4da16963731a80b286378579d55890931c1a0674b57cbac457057d"
+   "count": 115,
+   "sha256": "618833d6253311bb696eb6ef7ced82d04944ab0bd45eb72702c2ff3a7dc494fa"
   },
   "inventory": {
    "path": "concept-art/manifest.tsv",
-   "sha256": "7eab9081c9b9514d1d45591bc041148b48f2ad7ad30808920715a2fafa09b40c",
-   "files": 170
+   "sha256": "acc4837cfbc46bbe591ffd0019ade5f9f3ec577a5bc910ffb02e5550086adb9f",
+   "files": 202
   },
   "holds": {
    "path": "concept-art/studio/holds.json",
@@ -935,8 +935,19 @@
    "layout": "wildlife-study@1"
   },
   "CH-10-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-10-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-10-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/wardrobe/CH-10-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -965,16 +976,38 @@
    "layout": "expression-sheet@1"
   },
   "CH-01-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-01-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-01-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-01-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-01-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-01-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-01-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-01-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -991,15 +1024,28 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/characters/CH-02-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-02-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-02-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-02-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-02-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1016,39 +1062,85 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/characters/CH-03-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-03-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-03-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-03-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-03-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-17-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-17-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-17-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-17-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "character-turnaround@1"
   },
   "CH-17-expressions": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-17-expressions-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-17-expressions-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-17-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
    "layout": "expression-sheet@1"
   },
   "CH-18-identity-turnaround": {
-   "plans": [],
-   "output": [],
+   "plans": [
+    {
+     "id": "CH-18-identity-turnaround-r01",
+     "revision": 1,
+     "status": "approved",
+     "statusDate": null,
+     "path": "concept-art/engine/plans/CH-18-identity-turnaround-r01.md",
+     "review": null
+    }
+   ],
+   "output": [
+    "concept-art/characters/CH-18-identity-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1215,7 +1307,16 @@
    "layout": "collection-lineup@1"
   },
   "CH-04-growth-lineup": {
-   "plans": [],
+   "plans": [
+    {
+     "id": "CH-04-growth-lineup-r01",
+     "revision": 1,
+     "status": "draft",
+     "statusDate": "deferred, not cleared to render",
+     "path": "concept-art/engine/plans/CH-04-growth-lineup-r01.md",
+     "review": null
+    }
+   ],
    "output": [],
    "projects": [],
    "hold": null,
@@ -1233,7 +1334,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-04-hatchling-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1258,7 +1361,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-04-hatchling-expressions-r02.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1275,7 +1380,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-34-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1309,7 +1416,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-35-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1351,7 +1460,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-05-hatchling-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1368,7 +1479,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-05-hatchling-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1385,7 +1498,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-30-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1410,7 +1525,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-31-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1443,7 +1560,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-06-hatchling-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1460,7 +1579,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-06-hatchling-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1477,7 +1598,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-28-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1502,7 +1625,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-29-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1535,7 +1660,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-07-hatchling-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1552,7 +1679,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-07-hatchling-expressions-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1569,7 +1698,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-32-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1594,7 +1725,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-33-turnaround-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -1627,7 +1760,9 @@
      "review": null
     }
    ],
-   "output": [],
+   "output": [
+    "concept-art/companions/CH-09-genetics-r01.png"
+   ],
    "projects": [],
    "hold": null,
    "dependsOn": [],
@@ -3427,7 +3562,7 @@
   "counts": {
    "error": 0,
    "warning": 12,
-   "info": 29
+   "info": 28
   },
   "issues": [
    {
@@ -3636,34 +3771,6 @@
    {
     "level": "info",
     "code": "register-pointer",
-    "subject": "CH-04-hatchling-expressions",
-    "text": "Plan CH-04-hatchling-expressions-r02 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "CH-05-hatchling-expressions",
-    "text": "Plan CH-05-hatchling-expressions-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "CH-06-hatchling-expressions",
-    "text": "Plan CH-06-hatchling-expressions-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
-    "subject": "CH-07-hatchling-expressions",
-    "text": "Plan CH-07-hatchling-expressions-r01 is approved; register status is still unverified (expected until artwork is registered).",
-    "action": "No action unless artwork exists."
-   },
-   {
-    "level": "info",
-    "code": "register-pointer",
     "subject": "CH-34-expressions",
     "text": "Plan CH-34-expressions-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
@@ -3702,6 +3809,27 @@
     "subject": "COL-013-overview",
     "text": "Plan COL-013-overview-r01 (awaiting-approval) exists but the register's planPaths does not list it.",
     "action": "Update the register pointer when convenient; the plan file remains the approval record."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+    "text": "concept-art/companions/CH-04-hatchling-expressions-r02.png and concept-art/companions/CH-05-hatchling-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+    "text": "concept-art/companions/CH-04-hatchling-expressions-r02.png and concept-art/companions/CH-07-hatchling-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
+   },
+   {
+    "level": "info",
+    "code": "similar-artwork",
+    "subject": "concept-art/companions/CH-05-hatchling-expressions-r01.png",
+    "text": "concept-art/companions/CH-05-hatchling-expressions-r01.png and concept-art/companions/CH-07-hatchling-expressions-r01.png look nearly identical (difference hash).",
+    "action": "Check whether one is a re-export of the other; nothing is merged automatically."
    },
    {
     "level": "info",
