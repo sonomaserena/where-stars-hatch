@@ -80,3 +80,7 @@ A tactile handmade resident doll on parchment: the quiet Angler in a cream woven
 ## Handoff
 
 Concept artwork is reviewed separately. Preserve the original artwork, keep the expressions assignment separate, and do not change game files.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Angler turnaround r01 as concept art. Momo and Selvedge verified the original facial construction, short curls, warm brown felt, woven straw and teal ribbon tails, two-button cardigan, and completeness of the four rod-free character views and supporting panels. The vignette suggests rather than precisely shows the snag and knee tap. Scale and garment clearance are illustrative; no fit or game behavior is validated. The original sheet and the game are unchanged.
