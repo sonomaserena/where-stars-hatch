@@ -57,3 +57,7 @@ Celestial Folkcraft felt and yarn, warm parchment, navy captions, fine gold bord
 ## Handoff
 
 After founder acceptance, update the expression assignment only; supersede only legacy expression scope. Preserve the accepted turnaround and standalone props. No game changes.
+
+## Review — 2026-12-21
+
+Founder accepted this exact r01 PNG as concept art. Independent visual review confirmed seven expressions, four gesture vignettes, three miniature expressions and two still studies; the flour stays on the same cheek and spreads only in the wipe vignette. Miniature delight closes the eyes, unlike the main portrait; the main bust governs that expression. Legacy standalone baking props and the approved turnaround remain unchanged. No rigging, gameplay or in-game readability validation.

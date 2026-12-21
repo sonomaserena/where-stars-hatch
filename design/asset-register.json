@@ -4188,10 +4188,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-   "planPaths": [
-    "concept-art/engine/plans/CH-22-expressions-r01.md"
-   ]
+      "status": "art-approved",
+      "referencePaths": [
+        "concept-art/characters/CH-22-expressions-r01.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-22-expressions-r01.md"
+      ],
+      "note": "2026-12-21: r01 alone governs expression and gesture coverage. The legacy character sheet remains available for original standalone baking props; the accepted turnaround remains authoritative for identity and clothing."
     },
     {
       "id": "CH-23-identity-turnaround",
