@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-21-expressions-r01",
+  "planSha256": "de1ecf9a4d76eb2492fc9a7de53b313c380a07ccf598460729e2b40a6666b4f4",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact approved elderly compact Bramble doll, warm brown soft felt, brown flat cap, segmented white wool beard and eyebrows, plum-olive plaid, ochre three-pocket apron with two brass buttons, crossed leather straps, patched olive trousers and brown boots. No exaggerated teeth, frailty or scowl.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "role": "Approved turnaround; governs identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "role": "Original tool and mood studies.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-21 — Bramble expressions",
+    "expressions.sidebar.character-text": "Approved Bramble; no redesign.",
+    "expressions.sidebar.reading-text": "Gruff focus, dry amusement, quiet gratitude.",
+    "expressions.sidebar.controls-text": "Same cap, beard, apron and framing.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Workshop Neutral",
+      "required": true,
+      "subject": "Attentive eyes and resting mouth beneath beard.",
+      "purpose": "Workshop Neutral",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Nearly Got This",
+      "required": true,
+      "subject": "Look down with focused knitted eyebrows, not anger.",
+      "purpose": "Nearly Got This",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Business as Usual",
+      "required": true,
+      "subject": "One outer brow lifted and a wry corner smile.",
+      "purpose": "Business as Usual",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Where is My Chisel?",
+      "required": true,
+      "subject": "Side eye with exaggerated-but-small wounded dignity, no glare.",
+      "purpose": "Where is My Chisel?",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "A Little, Perhaps",
+      "required": true,
+      "subject": "Guarded glance down and slight hesitant half smile.",
+      "purpose": "A Little, Perhaps",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "You Remembered",
+      "required": true,
+      "subject": "Soft eyes and inner eyebrows gently lifted, grateful little smile.",
+      "purpose": "You Remembered",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Worth Keeping",
+      "required": true,
+      "subject": "Quiet pride, warm gaze forward and relaxed closed-mouth smile.",
+      "purpose": "Worth Keeping",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Thumb Along the Grain",
+      "required": true,
+      "subject": "Trace the grain of a scrap resting flat on a low workbench, thumb touching wood.",
+      "purpose": "Thumb Along the Grain",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Missing Chisel",
+      "required": true,
+      "subject": "Pause with one hand over an empty workbench spot, other hand at apron pocket.",
+      "purpose": "Missing Chisel",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Tea Between Both Hands",
+      "required": true,
+      "subject": "Sit holding one plain tea mug between both hands, relaxed shoulders.",
+      "purpose": "Tea Between Both Hands",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Making Room",
+      "required": true,
+      "subject": "Slide an empty low stool beside own seat, welcoming without fuss.",
+      "purpose": "Making Room",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small and Silent",
+      "required": true,
+      "subject": "Three minis: neutral, wounded dignity and gratitude.",
+      "purpose": "Small and Silent",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two static minis: concentration and dry humor.",
+      "purpose": "Still Reads",
+      "from": "CH-21 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "readability at game scale and animation remain unverified."
+  ]
+}

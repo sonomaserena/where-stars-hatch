@@ -1,0 +1,72 @@
+{
+  "plan": "CH-21-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-21 expression plan §4",
+  "consistency": "Exact approved elderly compact Bramble doll, warm brown soft felt, brown flat cap, segmented white wool beard and eyebrows, plum-olive plaid, ochre three-pocket apron with two brass buttons, crossed leather straps, patched olive trousers and brown boots. No exaggerated teeth, frailty or scowl.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "role": "Approved turnaround; governs identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "role": "Original tool and mood studies.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, recolor, missing hair, teeth, added costume, or extra characters."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-21 — Bramble expressions",
+    "expressions.sidebar.character-text": "Approved Bramble; no redesign.",
+    "expressions.sidebar.reading-text": "Gruff focus, dry amusement, quiet gratitude.",
+    "expressions.sidebar.controls-text": "Same cap, beard, apron and framing.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "brief": {
+    "code": "CH-21",
+    "revision": 1,
+    "category": "expression",
+    "title": "Bramble — expressions",
+    "sourceCommit": "076727768978d695a39102759f7c3ad1bd96f1d7",
+    "references": [
+      "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "concept-art/characters/CH-21-bramble.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Warm brown felt, white wool, brown cap, plum-olive plaid, ochre felt and brass.",
+    "scale": "Matched head framing with four full-body moments and two still-read examples.",
+    "states": "Workshop Neutral; Nearly Got This; Business as Usual; Where is My Chisel?; A Little, Perhaps; You Remembered; Worth Keeping",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or costume variation, no seasonal recolor.",
+    "sourceStatus": "Founder resumed concept art after accepting the turnaround."
+  },
+  "panels": {}
+}

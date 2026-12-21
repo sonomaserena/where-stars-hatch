@@ -1,0 +1,31 @@
+{
+  "code": "CH-21",
+  "revision": 1,
+  "category": "expression",
+  "title": "Bramble — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-21-identity-turnaround-r01.png",
+      "commit": "076727768978d695a39102759f7c3ad1bd96f1d7"
+    },
+    {
+      "path": "concept-art/characters/CH-21-bramble.png",
+      "commit": "076727768978d695a39102759f7c3ad1bd96f1d7"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "076727768978d695a39102759f7c3ad1bd96f1d7"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "076727768978d695a39102759f7c3ad1bd96f1d7"
+    }
+  ],
+  "identity": "Exact approved elderly compact Bramble doll, warm brown soft felt, brown flat cap, segmented white wool beard and eyebrows, plum-olive plaid, ochre three-pocket apron with two brass buttons, crossed leather straps, patched olive trousers and brown boots. No exaggerated teeth, frailty or scowl.",
+  "materials": "Warm brown felt, white wool, brown cap, plum-olive plaid, ochre felt and brass.",
+  "scale": "Matched head framing with four full-body moments and two still-read examples.",
+  "states": "Workshop Neutral; Nearly Got This; Business as Usual; Where is My Chisel?; A Little, Perhaps; You Remembered; Worth Keeping",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or costume variation, no seasonal recolor.",
+  "sourceStatus": "Founder resumed concept art after accepting the turnaround."
+}
