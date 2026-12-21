@@ -1,0 +1,72 @@
+{
+  "plan": "CH-23-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-23 expression plan §4",
+  "consistency": "Exact Clover: caramel freckled felt, rosy cheeks, chestnut yarn puffs, crossed twigs at anatomical right and single leaf at left, sand canvas vest, teal and cream knit, rolled cinnamon corduroy shorts, cream socks, dusty coral boots, olive satchel on left hip over right shoulder.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "role": "Accepted turnaround; governs identity and handedness.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-23-clover.png",
+      "role": "Original field kit and acting.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-23 — Clover expressions",
+    "expressions.sidebar.character-text": "Accepted Clover; no redesign.",
+    "expressions.sidebar.reading-text": "Wonder, intense focus, proud triumph and quiet tenderness.",
+    "expressions.sidebar.controls-text": "Same puffs, twigs, leaf, felt and outfit.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "brief": {
+    "code": "CH-23",
+    "revision": 1,
+    "category": "expression",
+    "title": "Clover — expressions",
+    "sourceCommit": "0bc06ffd5c0203674101b003754a032c98670b48",
+    "references": [
+      "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "concept-art/characters/CH-23-clover.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Warm freckled felt, chestnut yarn, canvas, cream and teal wool, corduroy, coral boot finish and olive strap cloth.",
+    "scale": "Matched busts, four illustrative gestures and 3+2 still studies.",
+    "states": "Field Neutral; It Moved!; Wait. I’m Counting.; Wait, I Know!; I Worked It Out!; Can I Look Again?; Look How Little",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or wardrobe variation.",
+    "sourceStatus": "Clover turnaround accepted; founder continued the concept queue."
+  },
+  "panels": {}
+}

@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-23-expressions-r01",
+  "planSha256": "a045fa9ad9a98657d72bb49a4e8f64973a95f969dafa7b01a718d727b0abba7d",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact Clover: caramel freckled felt, rosy cheeks, chestnut yarn puffs, crossed twigs at anatomical right and single leaf at left, sand canvas vest, teal and cream knit, rolled cinnamon corduroy shorts, cream socks, dusty coral boots, olive satchel on left hip over right shoulder.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "role": "Accepted turnaround; governs identity and handedness.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-23-clover.png",
+      "role": "Original field kit and acting.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-23 — Clover expressions",
+    "expressions.sidebar.character-text": "Accepted Clover; no redesign.",
+    "expressions.sidebar.reading-text": "Wonder, intense focus, proud triumph and quiet tenderness.",
+    "expressions.sidebar.controls-text": "Same puffs, twigs, leaf, felt and outfit.",
+    "expressions.sidebar.sources-text": "Concept only; no rig or game validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Field Neutral",
+      "required": true,
+      "subject": "Easy forward gaze and relaxed, small closed smile.",
+      "purpose": "Field Neutral",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "It Moved!",
+      "required": true,
+      "subject": "Wide eyes, high brows and small round open mouth at a discovery.",
+      "purpose": "It Moved!",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Wait. I’m Counting.",
+      "required": true,
+      "subject": "Furrowed inner brows, low gaze and a closed mouth. Intent, not angry.",
+      "purpose": "Wait. I’m Counting.",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Wait, I Know!",
+      "required": true,
+      "subject": "An asymmetric lifted brow and bright grin as an idea lands.",
+      "purpose": "Wait, I Know!",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "I Worked It Out!",
+      "required": true,
+      "subject": "Head up, eyes squeezed to smiling arcs and a joyful mouth without exaggeration.",
+      "purpose": "I Worked It Out!",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Can I Look Again?",
+      "required": true,
+      "subject": "Slight head tilt, uneven eyebrows and a hesitant, small downturn.",
+      "purpose": "Can I Look Again?",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Look How Little",
+      "required": true,
+      "subject": "Soft lids, lowered gaze and a tiny tender smile.",
+      "purpose": "Look How Little",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Counting Rings",
+      "required": true,
+      "subject": "Crouch and touch a stump ring; steady the open field notebook in the other hand.",
+      "purpose": "Counting Rings",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Oh! A Question",
+      "required": true,
+      "subject": "Plant both boots and lean far forward to ask someone out of frame a question.",
+      "purpose": "Oh! A Question",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Got It!",
+      "required": true,
+      "subject": "Point with one hand at a leaf sketch while supporting the open notebook with the other.",
+      "purpose": "Got It!",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Let It Rest",
+      "required": true,
+      "subject": "Crouch, hands on knees, and watch one tiny beetle undisturbed on a leaf.",
+      "purpose": "Let It Rest",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three mini heads: neutral, wide wonder and tenderness.",
+      "purpose": "Small & Silent",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still heads: fierce concentration and pride.",
+      "purpose": "Still Reads",
+      "from": "CH-23 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, mirrored accessories, extra participants or wildlife handling.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "Readability at game scale, rigging and motion are unverified."
+  ]
+}

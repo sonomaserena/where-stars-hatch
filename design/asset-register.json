@@ -4228,7 +4228,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-23-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-24-identity-turnaround",

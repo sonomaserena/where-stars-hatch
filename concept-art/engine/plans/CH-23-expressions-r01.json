@@ -1,0 +1,31 @@
+{
+  "code": "CH-23",
+  "revision": 1,
+  "category": "expression",
+  "title": "Clover — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-23-identity-turnaround-r01.png",
+      "commit": "0bc06ffd5c0203674101b003754a032c98670b48"
+    },
+    {
+      "path": "concept-art/characters/CH-23-clover.png",
+      "commit": "0bc06ffd5c0203674101b003754a032c98670b48"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "0bc06ffd5c0203674101b003754a032c98670b48"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "0bc06ffd5c0203674101b003754a032c98670b48"
+    }
+  ],
+  "identity": "Exact Clover: caramel freckled felt, rosy cheeks, chestnut yarn puffs, crossed twigs at anatomical right and single leaf at left, sand canvas vest, teal and cream knit, rolled cinnamon corduroy shorts, cream socks, dusty coral boots, olive satchel on left hip over right shoulder.",
+  "materials": "Warm freckled felt, chestnut yarn, canvas, cream and teal wool, corduroy, coral boot finish and olive strap cloth.",
+  "scale": "Matched busts, four illustrative gestures and 3+2 still studies.",
+  "states": "Field Neutral; It Moved!; Wait. I’m Counting.; Wait, I Know!; I Worked It Out!; Can I Look Again?; Look How Little",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or wardrobe variation.",
+  "sourceStatus": "Clover turnaround accepted; founder continued the concept queue."
+}
