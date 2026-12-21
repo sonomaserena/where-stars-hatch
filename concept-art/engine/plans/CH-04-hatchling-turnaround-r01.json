@@ -1,0 +1,51 @@
+{
+  "code": "CH-04",
+  "revision": 1,
+  "category": "companion",
+  "title": "Fox Hatchling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/model-views/CH-04-hatchling-model-views.png",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-fox.glb",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-34-turnaround-r01.md",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "ee8949cec0de081d02ca939ddfb130a6917fc52f"
+    }
+  ],
+  "identity": "The accepted fox Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-04 family sheet: a tiny, compact sitting fox, the big round head wider than the body, full cheeks, large upright pointed ears with tufted inner fur, short front legs together, small round feet, a big soft brush tail; warm apricot nubbly felt with ember shading and stitched seams down the face, crown and back; a cream face mask, cream ear tufts, a small cream chest bib, cocoa socks and a cream tail tip; large dark eyes, a small dark nose, a gentle smile, soft blush. No wing buds. Inherited traits for the CH-34 couple: left ear tuft embroidered with tiny tapered teardrops, right with tiny flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up behind it. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Apricot nubbly wool felt with ember shading and hand stitching; cream mask, ear tufts, bib and tail tip; cocoa socks; tiny embroidered thread ornaments; a small gold felt crescent. Matte, visible fibre.",
+  "scale": "The Hatchling is the 100% base for the fox line (game design §5). Shape from the accepted model; real height an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+  "states": "Sitting turnaround; curious head tilt; tiny pounce; curled asleep in its tail; beside its opened egg.",
+  "clearances": "Ears separate at the roots; front legs off the bib; tail root clear of the haunch; a tiny sweater with the tail free and the ears outside.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; felt leaning a third toward any two element colours.",
+  "sourceStatus": "Shape from the founder-accepted hatchling-fox.glb (D-016); look from the CH-04 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

@@ -4310,6 +4310,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-04-fox-family.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md",
+        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.json",
+        "concept-art/engine/plans/CH-04-hatchling-turnaround-r01.guide.json"
       ]
     },
     {
