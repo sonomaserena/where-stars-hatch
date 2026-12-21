@@ -1,0 +1,51 @@
+{
+  "code": "CH-01",
+  "revision": 1,
+  "category": "people",
+  "title": "The Angler — identity turnaround",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-01-angler-front.png",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-01-angler-side.png",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-01-angler-back.png",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5"
+    }
+  ],
+  "identity": "Neutral standing, full body, hat on, no hand props. Medium-deep warm brown felt skin, short warm-brown curl crop, black oval eyes, tiny smile, honey straw hat with muted teal ribbon, dark moss-olive cardigan with two wooden buttons and two stitched patch pockets over sage ribbed knit, cocoa felt trousers and honey shoes. The original Angler remains a quiet resident of indeterminate age. Matte Celestial Folkcraft fibers, no new costume, no fishing pole in the four neutral master views. Seated gestures may contain the original reed rod and cork float. Preserve the exact pose and materials across views. No miniature player data, text, glyphs or game changes.",
+  "materials": "Short-pile wool felt, hand knit, woven straw, cotton ribbon and wooden buttons. Eight concept swatches; not calibrated.",
+  "scale": "Angler beside the default player doll on one ground line; illustrative, unmeasured.",
+  "states": "Four rod-free neutral views; dock welcome, unhooking the line and keeping time.",
+  "clearances": "Open arms, seated pose brim and knee space, separation of knit, cardigan, cuffs, rim and ribbon tails. Art diagrams only.",
+  "variation": "No growth or expressions page. The same hat and outfit across all views.",
+  "sourceStatus": "Registered CH-01 original and resident bible govern. Scope authorized by Serena’s Continue after the Angler turnaround recommendation (2026-12-21). Concept only."
+}

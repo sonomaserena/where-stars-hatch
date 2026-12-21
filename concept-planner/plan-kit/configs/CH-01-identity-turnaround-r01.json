@@ -1,0 +1,157 @@
+{
+  "plan": "CH-01-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-01 identity turnaround plan §4",
+  "consistency": "Neutral standing, full body, hat on, no hand props. Medium-deep warm brown felt skin, short warm-brown curl crop, black oval eyes, tiny smile, honey straw hat with muted teal ribbon, dark moss-olive cardigan with two wooden buttons and two stitched patch pockets over sage ribbed knit, cocoa felt trousers and honey shoes. The original Angler remains a quiet resident of indeterminate age. Matte Celestial Folkcraft fibers, no new costume, no fishing pole in the four neutral master views. Seated gestures may contain the original reed rod and cork float. Preserve the exact pose and materials across views. No miniature player data, text, glyphs or game changes.",
+  "references": [
+    {
+      "id": "sheet",
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "role": "Original identity, rod and dock gestures.",
+      "required": true
+    },
+    {
+      "id": "front",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-front.png",
+      "role": "Neutral appearance anchor.",
+      "required": true
+    },
+    {
+      "id": "side",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-side.png",
+      "role": "Side, brim, curls and shoe silhouette.",
+      "required": false
+    },
+    {
+      "id": "back",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-back.png",
+      "role": "Hat tie and rear clothing.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player doll for scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry."
+    },
+    "supplied": {
+      "references": [
+        "front",
+        "side",
+        "back"
+      ],
+      "exclude": "Rendered shading, asserted dimensions or measured clearance."
+    }
+  },
+  "panels": {
+    "identity.turnaround.side": {
+      "references": [
+        "sheet",
+        "front",
+        "side"
+      ]
+    },
+    "identity.turnaround.back": {
+      "references": [
+        "sheet",
+        "back"
+      ]
+    },
+    "identity.scale.lineup": {
+      "references": [
+        "front",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Warm brown felt",
+      "hex": "#A5673B",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Chestnut curls",
+      "hex": "#6F4121",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Woven straw",
+      "hex": "#E6BB79",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Muted teal ribbon",
+      "hex": "#456151",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Sage rib knit",
+      "hex": "#B8AD78",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Olive felt",
+      "hex": "#62572E",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Cocoa trousers",
+      "hex": "#674529",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Honey shoe",
+      "hex": "#AA7228",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-01 — The Angler",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-01",
+    "revision": 1,
+    "category": "people",
+    "title": "The Angler — identity turnaround",
+    "sourceCommit": "c9166150f6ae52e212eb5baf2b8c8b9a2ce3ddc5",
+    "references": [
+      "concept-art/characters/CH-01-the-angler.png",
+      "concept-art/characters/turnarounds/CH-01-angler-front.png",
+      "concept-art/characters/turnarounds/CH-01-angler-side.png",
+      "concept-art/characters/turnarounds/CH-01-angler-back.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "design/narrative/Volume-I-Founding-Residents.md",
+      "design/playable-slice-decisions.md",
+      "concept-art/engine/coverage.json",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Short-pile wool felt, hand knit, woven straw, cotton ribbon and wooden buttons. Eight concept swatches; not calibrated.",
+    "scale": "Angler beside the default player doll on one ground line; illustrative, unmeasured.",
+    "states": "Four rod-free neutral views; dock welcome, unhooking the line and keeping time.",
+    "clearances": "Open arms, seated pose brim and knee space, separation of knit, cardigan, cuffs, rim and ribbon tails. Art diagrams only.",
+    "variation": "No growth or expressions page. The same hat and outfit across all views.",
+    "sourceStatus": "Registered CH-01 original and resident bible govern. Scope authorized by Serena’s Continue after the Angler turnaround recommendation (2026-12-21). Concept only."
+  }
+}

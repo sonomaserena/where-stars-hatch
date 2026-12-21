@@ -3858,7 +3858,10 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-01-the-angler.png"
-      ]
+      ],
+   "planPaths": [
+    "concept-art/engine/plans/CH-01-identity-turnaround-r01.md"
+   ]
     },
     {
       "id": "CH-01-expressions",

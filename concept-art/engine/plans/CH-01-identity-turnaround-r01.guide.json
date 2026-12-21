@@ -1,0 +1,334 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-01-identity-turnaround-r01",
+  "planSha256": "06912577760cba7d526cc47c73be8ea8add397e29401d69df2015fd6a19bda5d",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Neutral standing, full body, hat on, no hand props. Medium-deep warm brown felt skin, short warm-brown curl crop, black oval eyes, tiny smile, honey straw hat with muted teal ribbon, dark moss-olive cardigan with two wooden buttons and two stitched patch pockets over sage ribbed knit, cocoa felt trousers and honey shoes. The original Angler remains a quiet resident of indeterminate age. Matte Celestial Folkcraft fibers, no new costume, no fishing pole in the four neutral master views. Seated gestures may contain the original reed rod and cork float. Preserve the exact pose and materials across views. No miniature player data, text, glyphs or game changes.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Warm brown felt",
+      "hex": "#A5673B",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Chestnut curls",
+      "hex": "#6F4121",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Woven straw",
+      "hex": "#E6BB79",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Muted teal ribbon",
+      "hex": "#456151",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Sage rib knit",
+      "hex": "#B8AD78",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Olive felt",
+      "hex": "#62572E",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Cocoa trousers",
+      "hex": "#674529",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Honey shoe",
+      "hex": "#AA7228",
+      "valueSource": "Approximate to the approved art under its warm light; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "sheet",
+      "path": "concept-art/characters/CH-01-the-angler.png",
+      "role": "Original identity, rod and dock gestures.",
+      "required": true
+    },
+    {
+      "id": "front",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-front.png",
+      "role": "Neutral appearance anchor.",
+      "required": true
+    },
+    {
+      "id": "side",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-side.png",
+      "role": "Side, brim, curls and shoe silhouette.",
+      "required": false
+    },
+    {
+      "id": "back",
+      "path": "concept-art/characters/turnarounds/CH-01-angler-back.png",
+      "role": "Hat tie and rear clothing.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player doll for scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-01 — The Angler",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral standing, full body, hat on, no hand props. Medium-deep warm brown felt skin, short warm-brown curl crop, black oval eyes, tiny smile, honey straw hat with muted teal ribbon, dark moss-olive cardigan with two wooden buttons and two stitched patch pockets over sage ribbed knit, cocoa felt trousers and honey shoes.",
+      "purpose": "Front",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same neutral standing doll turned three quarters toward picture right, hands free, identical wardrobe and bulk, both cardigan closures readable.",
+      "purpose": "Three-quarter",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "A true nose-right profile of the same doll and stance, single cheek visible, round short curls, brim projection, ribbon ends behind, layered cardigan, shoe silhouette. No rod.",
+      "purpose": "Side",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "side"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back, no face: two muted teal tails knotted at rear of woven brim, short curls below brim, plain felt cardigan back, warm gold running stitches at hem, straight cocoa trousers and honey felt shoes.",
+      "purpose": "Back",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "back"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "Angler and default player doll standing neutral on one straight baseline, same reference proportions, smaller comparable silhouettes. Compare body/head at the same illustrative scale; no dimensions and no authoritative height implied.",
+      "purpose": "Scale",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "front",
+        "player"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Clean front silhouette with arms opening just far enough to show shoulder and underarm gaps, loose hem and unobstructed hands; mark positions only.",
+      "purpose": "Open front",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side",
+        "back"
+      ],
+      "exclude": "Rendered shading, asserted dimensions or measured clearance."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Clean side silhouette and simple ghost pose with a seated bend to check brim visibility, collar and vest layers, knee shaping and hand-to-thigh space. Drawing only.",
+      "purpose": "Open side",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side",
+        "back"
+      ],
+      "exclude": "Rendered shading, asserted dimensions or measured clearance."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Small exploded or line outline study of straw brim above curls, left/right ribbon tails, knit collar, cardigan, trouser cuffs and flat shoe profiles. Illustrative paths only.",
+      "purpose": "Clothing",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side",
+        "back"
+      ],
+      "exclude": "Rendered shading, asserted dimensions or measured clearance."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Face and curls",
+      "required": true,
+      "subject": "Face close-up with dark oval eyes, curly crop visible under woven straw brim, rose warmth over brown short-pile felt, tiny neutral smile. No gender or age markers added.",
+      "purpose": "Face and curls",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Hat and tie",
+      "required": true,
+      "subject": "Underside and rear trim close-ups of the same woven cream straw brim and muted teal ribbon tied at the back with two short tails.",
+      "purpose": "Hat and tie",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Knit, button and pocket",
+      "required": true,
+      "subject": "Close swath of the light muted sage rib knit beneath dark moss-olive felt, left-side-on-viewer-right round wooden buttons as in reference, contrasting gold running stitch and soft patch-pocket lip.",
+      "purpose": "Knit, button and pocket",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Hands and shoes",
+      "required": true,
+      "subject": "Rounded felt mitten hands: relaxed and gently cupped; stitched honey shoes from side and heel. Keep same material and no distinct fingers or new accessories.",
+      "purpose": "Hands and shoes",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Making room",
+      "required": true,
+      "subject": "Wide dock-scale vignette of the Angler sliding gently down a simple low bench, an unmistakable empty seat beside them; free hand braced on bench, hat readable. Keep the welcome readable without dialogue.",
+      "purpose": "Making room",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Freeing the line",
+      "required": true,
+      "subject": "Dock-scale vignette of the Angler looking down, both hands carefully freeing their ordinary fishing line from one cardigan button. Existing reed rod and cork may appear only in vignettes, with no new gadget.",
+      "purpose": "Freeing the line",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Keeping time",
+      "required": true,
+      "subject": "Angler seated at a quiet pond with eyes on the float, free felt hand resting or tapping lightly on knee, modest glance sideways. No written lyrics or invented tune.",
+      "purpose": "Keeping time",
+      "from": "CH-01 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text within artwork; redesigned age, face or costume; plastic gloss; extra accessories; mock game geometry.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "canonical standing height and hat clearance require a model; this sheet supplies visual relationships only."
+  ]
+}
