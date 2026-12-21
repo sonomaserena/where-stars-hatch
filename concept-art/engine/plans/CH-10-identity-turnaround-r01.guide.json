@@ -1,0 +1,327 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-10-identity-turnaround-r01",
+  "planSha256": "454225e8f2ec263e973cf6bf6a4bc1610ea20db85f4f7d58b5736d20ce002734",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Existing short round CH-10 handmade doll. Two chestnut yarn buns with central part and loose cheek curls, dark stitched oval eyes, tiny smile, warm matte felt blush, lavender rib knit, cocoa-mauve stitched trousers, ochre felt shoes and thumbed mittens. No brooch. Match the original exactly; Warm tan is a demonstration only. The original eight tones and optional details remain authoritative.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Chestnut yarn",
+      "hex": "#986333",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm tan felt",
+      "hex": "#D99850",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Lavender knit",
+      "hex": "#AA869C",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cocoa-mauve felt",
+      "hex": "#79504B",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Ochre shoe",
+      "hex": "#97662E",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Gold thread",
+      "hex": "#D7A463",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Dark embroidery",
+      "hex": "#3C271A",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Warm blush",
+      "hex": "#C97755",
+      "valueSource": "Illustrative only."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Governing silhouette and palette.",
+      "required": true
+    },
+    {
+      "id": "expression",
+      "path": "concept-art/wardrobe/CH-10-expressions-r01.png",
+      "role": "Established gestures and facial construction.",
+      "required": false
+    },
+    {
+      "id": "felt",
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "role": "Material only, not button or badge.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-10 — Playable Character",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Straight front, same stance as master.",
+      "purpose": "Front",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same unposed doll turned toward the right.",
+      "purpose": "Three-quarter",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True right profile showing one eye, bun and sole profile.",
+      "purpose": "Side",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back, central yarn part and twin buns, no face.",
+      "purpose": "Back",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Proportions",
+      "required": true,
+      "subject": "Three equally sized matched full figures in Very light, Warm tan and Deep; original eight-tone plate governs.",
+      "purpose": "Proportions",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Line drawing, arms opened to show underarms and free mittens.",
+      "purpose": "Open front",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "Numerical measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Line drawing of slight seated bend and knee folds.",
+      "purpose": "Open side",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "Numerical measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing joins",
+      "required": true,
+      "subject": "Line drawing of knit collar, separate mitten, trouser seam and shoe sole.",
+      "purpose": "Clothing joins",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "Numerical measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Yarn",
+      "required": true,
+      "subject": "Center-part yarn and bun with loose side curl.",
+      "purpose": "Yarn",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Cuff",
+      "required": true,
+      "subject": "Lavender cuff meets rounded felt mitten with discreet thumb seam.",
+      "purpose": "Cuff",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Hem and sole",
+      "required": true,
+      "subject": "Cocoa felt hem, gold side stitches and ochre shoe sole seam.",
+      "purpose": "Hem and sole",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Face",
+      "required": true,
+      "subject": "Close matte felt and tiny stitched oval eye and smile.",
+      "purpose": "Face",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Lean",
+      "required": true,
+      "subject": "Look Closer lean from accepted expressions.",
+      "purpose": "Lean",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Reach",
+      "required": true,
+      "subject": "A small one-mitten reach, no prop.",
+      "purpose": "Reach",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Sit",
+      "required": true,
+      "subject": "Quiet seated pose with folded trousers, plain seat line.",
+      "purpose": "Sit",
+      "from": "CH-10 turnaround supplement §4",
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "tailoring fit, joint range, geometry and device behavior await actual production."
+  ]
+}

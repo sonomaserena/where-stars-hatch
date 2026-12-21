@@ -1,0 +1,120 @@
+{
+  "plan": "CH-10-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-10 turnaround supplement §4",
+  "consistency": "Existing short round CH-10 handmade doll. Two chestnut yarn buns with central part and loose cheek curls, dark stitched oval eyes, tiny smile, warm matte felt blush, lavender rib knit, cocoa-mauve stitched trousers, ochre felt shoes and thumbed mittens. No brooch. Match the original exactly; Warm tan is a demonstration only. The original eight tones and optional details remain authoritative.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Governing silhouette and palette.",
+      "required": true
+    },
+    {
+      "id": "expression",
+      "path": "concept-art/wardrobe/CH-10-expressions-r01.png",
+      "role": "Established gestures and facial construction.",
+      "required": false
+    },
+    {
+      "id": "felt",
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "role": "Material only, not button or badge.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base",
+        "expression",
+        "felt"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "New clothes, extra fingers, jewelry, badges or changed proportions."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "Numerical measurements."
+    }
+  },
+  "panels": {},
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Chestnut yarn",
+      "hex": "#986333",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm tan felt",
+      "hex": "#D99850",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Lavender knit",
+      "hex": "#AA869C",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cocoa-mauve felt",
+      "hex": "#79504B",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Ochre shoe",
+      "hex": "#97662E",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Gold thread",
+      "hex": "#D7A463",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Dark embroidery",
+      "hex": "#3C271A",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Warm blush",
+      "hex": "#C97755",
+      "valueSource": "Illustrative only."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-10 — Playable Character",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-10",
+    "revision": 1,
+    "category": "people",
+    "title": "Playable Character — Turnaround Supplement",
+    "sourceCommit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1",
+    "references": [
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "concept-art/wardrobe/CH-10-expressions-r01.png",
+      "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Fine matte felt, hand-knit yarn, stitched fabric and shoes.",
+    "scale": "Matched figure proportions only, no absolute dimensions.",
+    "states": "Four neutral views, three length and angle comparison samples, three pose cues.",
+    "clearances": "Illustrative sketches only.",
+    "variation": "Original eight-tone palette untouched.",
+    "sourceStatus": "Original base and approved expression art govern; founder requested next concept."
+  }
+}

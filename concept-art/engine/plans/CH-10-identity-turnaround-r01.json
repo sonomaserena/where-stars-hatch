@@ -1,0 +1,35 @@
+{
+  "code": "CH-10",
+  "revision": 1,
+  "category": "people",
+  "title": "Playable Character — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-expressions-r01.png",
+      "commit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1"
+    },
+    {
+      "path": "concept-art/wardrobe/MAT-015-surface-study-r01.png",
+      "commit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "9f73ac00f0e39269dc5a594de084e2f04e7de0b1"
+    }
+  ],
+  "identity": "Existing short round CH-10 handmade doll. Two chestnut yarn buns with central part and loose cheek curls, dark stitched oval eyes, tiny smile, warm matte felt blush, lavender rib knit, cocoa-mauve stitched trousers, ochre felt shoes and thumbed mittens. No brooch. Match the original exactly; Warm tan is a demonstration only. The original eight tones and optional details remain authoritative.",
+  "materials": "Fine matte felt, hand-knit yarn, stitched fabric and shoes.",
+  "scale": "Matched figure proportions only, no absolute dimensions.",
+  "states": "Four neutral views, three length and angle comparison samples, three pose cues.",
+  "clearances": "Illustrative sketches only.",
+  "variation": "Original eight-tone palette untouched.",
+  "sourceStatus": "Original base and approved expression art govern; founder requested next concept."
+}

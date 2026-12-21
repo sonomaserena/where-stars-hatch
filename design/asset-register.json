@@ -3823,6 +3823,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-10-identity-turnaround-r01.md"
       ]
     },
     {
