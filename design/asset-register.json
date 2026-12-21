@@ -4049,13 +4049,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-19-the-mothkeeper.png"
+        "concept-art/characters/CH-19-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-19-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "The accepted r01 is the sole active turnaround. The original CH-19 plate remains authoritative for its standalone lantern, notebook, ribbon/beads and tint studies."
     },
     {
       "id": "CH-19-expressions",

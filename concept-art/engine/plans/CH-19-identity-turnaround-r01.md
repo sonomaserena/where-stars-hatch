@@ -68,3 +68,7 @@ Exact approved character on parchment. Four tool-free neutral views; below, play
 ## Handoff
 
 Upon acceptance, the new sheet alone becomes active for turnaround. Preserve the original as history and as source for standalone lantern, notebook, ribbon/bead and tint art; expressions remain separate. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Mothkeeper turnaround as concept art. Momo and Selvedge independently opened the exact PNG and verified four neutral views, relative player comparison, three poses, three construction groups, four details and eight chips. Stitch placement and lining visibility vary slightly with pose. This new sheet supersedes the legacy CH-19 plate for turnaround only; the original remains authoritative for the standalone lantern, notebook, ribbon/bead and tint studies. No garment fit, absolute scale, color calibration, motion or game validation was performed.
