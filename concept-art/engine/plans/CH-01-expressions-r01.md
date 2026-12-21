@@ -51,3 +51,7 @@ Parchment concept sheet, handmade short-pile felt. Same face, costume, angle and
 ## Handoff
 
 Keep the accepted character references and game behavior unchanged. Review this expression illustration as a separate artistic deliverable.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Angler expression sheet r01 as concept art. Momo and Selvedge opened and inspected the exact approved PNG. The consistent felt identity, seven main heads, four dock gestures, and 4+2 still studies read at the illustrated sizes. Making Room stays close to neutral by intent; the side glance shows a slight eye-white patch, not a new eye construction. This is not rig, handset, sound, animation, or gameplay validation. The original identity art and the game are unchanged.

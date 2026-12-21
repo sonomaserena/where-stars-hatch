@@ -3874,7 +3874,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
+   "referencePaths": [
+    "concept-art/characters/CH-01-expressions-r01.png"
+   ],
    "planPaths": [
     "concept-art/engine/plans/CH-01-expressions-r01.md"
    ]
