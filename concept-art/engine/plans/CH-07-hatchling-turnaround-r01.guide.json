@@ -1,0 +1,328 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-07-hatchling-turnaround-r01",
+  "planSha256": "e7af2ca3214c829d93d781a168232fa0c47406bbcd4acfed9b99318517eab65c",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted axolotl Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-07 family sheet: a tiny sitting plush axolotl, the big round head wider than the body, a broad low smiling face, three feathery gill frills fanned on each side of the head, a small round body sitting upright, short stubby legs with rounded mitten feet, a soft tail fin trailing behind along the ground; soft rose velvety short-pile felt with stitched seams down the face, crown and back; a pale pearl-cream underside; frills in deeper rose with embroidered veins; large dark oval eyes, soft blush. No scales, nothing wet or rubbery. No wing buds. Inherited traits for the CH-32 couple: lavender freckles across the top of each cheek (water Moon); frills on its left edged in tiny flowing waves, on its right in tiny soft scallops; the tail fin a long low sweep. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Marshmallow pink",
+      "hex": "#F5D7DF",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Lotus rose",
+      "hex": "#E7ABC7",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Pearl cream",
+      "hex": "#FFF2EB",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Petal blush",
+      "hex": "#E99AB4",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "model",
+      "path": "concept-art/companions/model-views/CH-07-hatchling-model-views.png",
+      "role": "Clay renders of the founder-accepted in-game axolotl Hatchling model, front, three-quarter, side and back. Match this shape exactly.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "role": "Founder-supplied axolotl family sheet; the top row is the Hatchling. Use for face, felt and colour.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "role": "Accepted axolotl Budling, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-07 — Axolotl Hatchling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The axolotl Hatchling sitting, facing straight on, as §2 with the couple of §3, its shape matching the model's front view: three frills fanned on each side, the ones on its left edged in tiny waves and the ones on its right in tiny scallops, lavender freckles across the cheeks, stubby legs together.",
+      "purpose": "Front",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same axolotl turned three-quarters to its right so its left side faces us, matching the model's three-quarter view: the wave-edged frills, the round body, the fin trailing behind.",
+      "purpose": "Three-quarter",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same axolotl in profile facing right, matching the model's side view: the frills, the broad smile, the stubby legs and the long fin sweeping low behind.",
+      "purpose": "Side",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same axolotl from behind, matching the model's back view: the seam down the crown and back, both fans of frills, the fin root low and centred.",
+      "purpose": "Back",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The axolotl Hatchling sitting beside the felt egg it came from, opened like petals, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "family",
+        "model",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline of the model in an open pose: the frills spread apart, legs held off the belly, the gaps between frills and at the leg roots marked.",
+      "purpose": "Open front",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the frill roots and the fin root marked, and the clearance between the frills and the cheek marked for when they fold back.",
+      "purpose": "Open side",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing a very small knitted sweater from Mrs. Birdsong: the neck opening wide enough to leave the frills free, the fin free, the fit points marked. No bud holes yet.",
+      "purpose": "Clothing",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Frill ornaments",
+      "required": true,
+      "subject": "Four small fans of three rose frills side by side, each edged with one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+      "purpose": "Frill ornaments",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small Hatchling faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three side views of the tiny rump and fin: a short rounded fin; a fin that curls up at the tip; a long fin sweeping low behind.",
+      "purpose": "Mars tails",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Two colours",
+      "required": true,
+      "subject": "Three small front views of the same Hatchling, each felted with a different couple's two colours, leaning only about a third so each is still plainly a rose axolotl: sage with a lavender underside and frills; peach with butter; lavender with sage.",
+      "purpose": "Two colours",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Happy wiggle",
+      "required": true,
+      "subject": "Sitting, wiggling with its eyes closed in a big smile, frills fluttering, seen at the distance the player usually sees it.",
+      "purpose": "Happy wiggle",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Splash hop",
+      "required": true,
+      "subject": "A small hop out of a shallow puddle, a few felt droplets around it, frills swept back.",
+      "purpose": "Splash hop",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Curled up",
+      "required": true,
+      "subject": "Curled asleep around its own tail fin, frills folded soft against its head.",
+      "purpose": "Curled up",
+      "from": "CH-07 hatchling turnaround plan §4",
+      "references": [
+        "model",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, wing buds or wings, a forehead star, scales, claws, a wet, glossy or rubbery look, the same ornament on both sides' frills, a shape that departs from the model views. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "The model views are untextured clay renders for shape only."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "code": "CH-07",
+  "revision": 1,
+  "category": "companion",
+  "title": "Axolotl Hatchling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/model-views/CH-07-hatchling-model-views.png",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-axolotl.glb",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-32-turnaround-r01.md",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "669dfff652f6036dff6cd29f2758b7ab34e944cb"
+    }
+  ],
+  "identity": "The accepted axolotl Hatchling, shaped exactly as the founder-accepted in-game model (see the model views) and coloured as the CH-07 family sheet: a tiny sitting plush axolotl, the big round head wider than the body, a broad low smiling face, three feathery gill frills fanned on each side of the head, a small round body sitting upright, short stubby legs with rounded mitten feet, a soft tail fin trailing behind along the ground; soft rose velvety short-pile felt with stitched seams down the face, crown and back; a pale pearl-cream underside; frills in deeper rose with embroidered veins; large dark oval eyes, soft blush. No scales, nothing wet or rubbery. No wing buds. Inherited traits for the CH-32 couple: lavender freckles across the top of each cheek (water Moon); frills on its left edged in tiny flowing waves, on its right in tiny soft scallops; the tail fin a long low sweep. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "materials": "Soft rose velvety short-pile felt with hand stitching; pearl-cream underside; deeper rose gill frills with embroidered veins; tiny embroidered thread ornaments and freckles. Matte, visible fibre; never wet, glossy or scaled.",
+  "scale": "The Hatchling is the 100% base for the axolotl line, measured nose to rump (game design §5). Shape from the accepted model; real size an estimate until measured in game; a player doll's shoe and the opened felt egg for size.",
+  "states": "Sitting turnaround; happy wiggle; little splash hop; curled asleep around its tail; beside its opened egg.",
+  "clearances": "Frills separate from each other and from the cheeks; legs off the belly; tail root clear; a tiny sweater with the frills and tail free.",
+  "variation": "Four Venus frill ornaments by element and side; four Moon marks; three Mars tail-fin forms; felt leaning a third toward any two element colours.",
+  "sourceStatus": "Shape from the founder-accepted hatchling-axolotl.glb (D-016); look from the CH-07 family sheet; genetics per D-025 and game design §4. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

@@ -4658,6 +4658,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-07-axolotl-family.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.md",
+        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.json",
+        "concept-art/engine/plans/CH-07-hatchling-turnaround-r01.guide.json"
       ]
     },
     {
