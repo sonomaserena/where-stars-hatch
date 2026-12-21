@@ -6977,7 +6977,8 @@
     {
       "code": "LM-01",
       "name": "Moon Garden (earlier version)",
-      "path": "concept-art/places/LM-01-moon-garden-earlier-version.png"
+      "path": "concept-art/places/LM-01-moon-garden-earlier-version.png",
+      "note": "Historical: the plainer earlier layout. The ornate LM-01 Moon Garden is the reference; keep this one for history only."
     },
     {
       "code": "LM-02",

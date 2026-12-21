@@ -46765,7 +46765,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "db399222cebbfd06abddac5bd24170ccc6ba71948291d19e58804a14bfc8727b",
+  "sha256": "ba78baaba24cac4b1eddc004fdc2b985a66f30d5f698afa1cef58aa9fd1ce398",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -53745,7 +53745,8 @@
    {
     "code": "LM-01",
     "name": "Moon Garden (earlier version)",
-    "path": "concept-art/places/LM-01-moon-garden-earlier-version.png"
+    "path": "concept-art/places/LM-01-moon-garden-earlier-version.png",
+    "note": "Historical: the plainer earlier layout. The ornate LM-01 Moon Garden is the reference; keep this one for history only."
    },
    {
     "code": "LM-02",
