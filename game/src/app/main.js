@@ -5,7 +5,7 @@ import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, T
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
 import { screenRay, pick } from '../core/movement.js';
-import { prepareCreature, creaturePose, modelFor, BUDLINGS } from '../core/creatures.js';
+import { prepareCreature, creaturePose, modelFor, BUDLINGS, makeTrail } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
@@ -223,6 +223,8 @@ function showCreature({ c, prep, b, family }, keepOld = false) {
 // The founder's look at a budling made for a family other than their own (D-036): its own model, painted
 // with this garden's colours and genetics, on Look Closer's stage. Nothing in the garden changes; the garden's
 // own little one comes back the moment the stage closes.
+// follow-through for the frills, one for the evening and one for Look Closer, so moving between them isn't a turn
+const trails = { world: makeTrail(), spot: makeTrail() };
 const CREATURE_KEYS = ['creature', 'creatureEyes', 'creatureFamily', 'creatureStage', 'creatureBones', 'creatureTail', 'buds', 'mouthApple'];
 async function previewBudling(fam) {
   if (spot.open || spot.preview || !parts.creature) return;
@@ -512,7 +514,8 @@ function draw(f, dt = 1 / 60) {
     P.creature.set(H.pos, H.quat, hs);
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail });
+    const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -659,9 +662,10 @@ function spotTick(dt) {
   const O = SPOT.at, floor = [O[0], O[1] + 0.042, O[2]], f = [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)];
   const sq = 1 - Math.sin(Math.min(1, spot.wiggle) * Math.PI) * 0.1;
   const stage = spot.preview?.stage || garden.hatched?.stage || 'hatchling', S = STAGE_SCALE[stage] || 1, m = standIn(stage);   // S frames it; m draws it
-  P.creature.set(floor, basisQuat([0, 1, 0], f), [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
+  const facing = basisQuat([0, 1, 0], f), trail = trails.spot.step(facing, dt, still);   // dragged round, the frills trail
+  P.creature.set(floor, facing, [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
-  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail });
+  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);

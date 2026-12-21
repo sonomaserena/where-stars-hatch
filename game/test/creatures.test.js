@@ -3,7 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { FAMILIES, prepareCreature, readGlb, creaturePose } from '../src/core/creatures.js';
+import { FAMILIES, prepareCreature, readGlb, creaturePose, makeTrail, TRAIL } from '../src/core/creatures.js';
+import { quatAxis } from '../src/core/math.js';
 
 const bytes = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-bunny.glb', import.meta.url)));
 
@@ -237,3 +238,44 @@ test('felt masks across a tilted plane, and an ellipsoid on each side', async ()
   assert.deepEqual([out[0], out[4], out[8], out[12]], [255, 255, 0, 0]);   // in front of the plane on either side; behind it; between the sides
 });
 
+
+// Follow-through (December 21, 2026): the axolotl's frills trail a turn, the tips furthest, then settle.
+test('the axolotl frills are chains in its rig, root to tip, and the bones that bend them carry felt', () => {
+  const ax = readGlb(new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-axolotl.glb', import.meta.url))));
+  const N = ax.json.nodes, at = Object.fromEntries(N.map((n, i) => [n.name, i])), spec = FAMILIES.axolotl.bones;
+  const roots = spec.trail.map(c => c[0]);
+  assert.deepEqual([...roots].sort(), [...spec.sway.left, ...spec.sway.right].sort(), 'every swaying frill trails');
+  for (const chain of spec.trail) chain.slice(1).forEach((b, i) => assert.ok((N[at[chain[i]]].children || []).includes(at[b]), b + ' hangs from ' + chain[i]));
+  // the rig's rest turns are square to the model, so turning about local Y is turning about the body's up
+  for (const b of spec.trail.flat()) assert.ok(!N[at[b]].rotation || Math.abs(Math.abs(N[at[b]].rotation[3]) - 1) < 1e-6, b + ' rests square');
+});
+test('a turn makes the frills trail, the tips furthest; when it stops they settle; held still, nothing trails', () => {
+  const tr = makeTrail(), dt = 1 / 60, rate = 2;   // turning at 2 radians a second
+  let yaw = 0, s = tr.step(quatAxis([0, 1, 0], yaw), dt, false);
+  for (let i = 0; i < 60; i++) { yaw += rate * dt; s = tr.step(quatAxis([0, 1, 0], yaw), dt, false); }
+  assert.ok(s.root < -0.05 && s.root >= -TRAIL.max, 'the frills swing back against the turn: ' + s.root);
+  assert.ok(s.tip < s.root, 'the tips lag further than the roots: ' + [s.root, s.tip]);
+  const after = [];
+  for (let i = 0; i < 120; i++) after.push({ ...tr.step(quatAxis([0, 1, 0], yaw), dt, false) });
+  const settled = k => after.findIndex((p, i) => i > 0 && after.slice(i).every(q => Math.abs(q[k]) < 0.02));
+  assert.ok(settled('root') >= 0 && settled('tip') >= 0 && settled('root') <= settled('tip'), 'roots settle first, then tips: ' + [settled('root'), settled('tip')]);
+  assert.ok(Math.max(...after.map(p => p.tip)) > 0.01, 'the tips swing past rest before settling');
+  assert.ok(Math.abs(after.at(-1).root) < 0.005 && Math.abs(after.at(-1).tip) < 0.005, 'two seconds on, still');
+  // a jump to a new view is not a turn, and reduced motion keeps the frills where they are
+  const j = makeTrail(); j.step(quatAxis([0, 1, 0], 0), dt, false);
+  const jumped = j.step(quatAxis([0, 1, 0], 2), dt, false);
+  assert.equal(jumped.root, 0);
+  const r = makeTrail(); r.step(quatAxis([0, 1, 0], 0), dt, true);
+  assert.deepEqual({ ...r.step(quatAxis([0, 1, 0], 0.03), dt, true) }, { root: 0, tip: 0 });
+});
+test('the pose bends each frill from its root, the bend along its length reaching the tip', () => {
+  const B = FAMILIES.axolotl.bones, trail = { root: 0.2, tip: 0.32 };
+  const p = creaturePose(B, { t: 1, eyes: 1, trail }), still = creaturePose(B, { t: 1, eyes: 1, reduced: true, trail });
+  for (const [root, ...rest] of B.trail) {
+    assert.ok(Math.abs(p.turns[root][1] - 0.2) < 1e-9, root);
+    const along = rest.reduce((a, b) => a + p.turns[b][1], p.turns[root][1]);
+    assert.ok(Math.abs(along - (rest.length ? 0.32 : 0.2)) < 1e-9, root + ' to its tip');
+    assert.equal(still.turns[root][1], 0);
+  }
+  assert.equal(creaturePose(B, { t: 1, eyes: 1 }).turns.head_03[1], 0, 'no trail, no change');
+});

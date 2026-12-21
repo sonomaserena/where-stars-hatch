@@ -5,7 +5,7 @@
 // and rig), and finds where the eyes, cheeks, mouth and nose sit on the face, in the head bone's own
 // space. Each frame, creaturePose() says how the bones turn: breathing, head and ear sway, tail, legs
 // and sleep. The settings are Astral Bloom's SCULPT_FAMILY, tuned against these exact files.
-import { v, hex, mix, basisQuat } from './math.js';
+import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
 // zones: colour regions, applied in order: coat = mix(coat, colour, mask * amount). A mask multiplies
@@ -80,6 +80,8 @@ export const FAMILIES = {
     face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
       sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
+      // each frill, root to tip (makeTrail): the top two bend along their length; the lowest is one piece, its end bone carries no felt
+      trail: [['head_03', 'head_02', 'head_01'], ['head_09', 'head_08', 'head_07'], ['ear.L_01'], ['head_06', 'head_05', 'head_04'], ['head_12', 'head_11', 'head_10'], ['ear.R_01']],
       legs: [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]] },
   },
 };
@@ -427,7 +429,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 
 // ---------- movement ----------
 // s: { t, moving, asleep, eyes (0 closed .. 1 open), ears [left, right] flick, wiggle (0..1), reduced,
-//      tail ('curl' bends it up along its length, 'sweep' swings it wider) }
+//      tail ('curl' bends it up along its length, 'sweep' swings it wider), trail (makeTrail's { root, tip }) }
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
@@ -447,8 +449,53 @@ export function creaturePose(bones, s) {
     const out = face.lift * 0.07 + (sleep ? -0.18 : 0) + (still ? 0 : Math.sin(t * 2.2 + i) * 0.07 + wig * 0.25 * Math.sin(t * 16 + i)) + (s.ears?.[k] || 0) * 0.35;
     turns[b] = [0, 0, side * (bones.earIn === undefined ? out : Math.max(2.2 * Math.max(0, -side * turns[bones.head][2]) - bones.earIn, out))];
   });
+  // the frills trail a turn (makeTrail): each swings back from its root about the body's up, and bends further
+  // along its length, so its tip lags most. (The rig's rest turns are all square to the model, so local Y is up.)
+  const tr = still ? null : s.trail;
+  if (tr && bones.trail) for (const [root, ...rest] of bones.trail) {
+    (turns[root] ??= [0, 0, 0])[1] += tr.root;
+    for (const b of rest) (turns[b] ??= [0, 0, 0])[1] += (tr.tip - tr.root) / rest.length;
+  }
   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });
   // buds that are the felt's own (the bunny's petals) lift a little with each breath, and flutter when it's happy
   (bones.buds || []).forEach((b, i) => { turns[b] = [0, 0, (i ? -1 : 1) * (still ? 0 : br * 1.5 + wig * 0.22 * (0.5 + 0.5 * Math.sin(t * 30 + i)))]; });
   return { turns, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: face.lid * Math.max(0.14, sleep ? 0.14 : s.eyes ?? 1) };
+}
+
+// Follow-through (founder, December 21, 2026): when the body turns, the frills trail behind and the tips trail
+// furthest; when the turn stops they spring back, overshoot a little and settle, root first and tips last. This
+// is the motion of the axolotl paddle study and of Muse's rig sheet (design/animation-references). The body's
+// turning speed drives a soft spring at the root of each frill, and the root drives a softer one at the tip.
+// makeTrail() keeps that spring from frame to frame; creaturePose({ trail }) bends the frills by what it returns.
+// gain: radians of lag per radian a second of turn; max: the most a root swings back; root, tip: [stiffness
+// (radians a second), damping]; reach: how much further than the root the tip leans in a steady turn;
+// jump: a change of facing in one frame bigger than this is a new view or place, not a turn.
+export const TRAIL = { gain: 0.07, max: 0.35, root: [10, 0.5], tip: [7, 0.3], reach: 1.6, jump: 0.6 };
+// how far quaternion b is turned from a about a's own up (local Y), in -pi..pi
+export function yawBetween(a, b) {
+  const r = quatMul([-a[0], -a[1], -a[2], a[3]], b);
+  let ang = 2 * Math.atan2(r[1], r[3]);
+  if (ang > Math.PI) ang -= 2 * Math.PI; else if (ang < -Math.PI) ang += 2 * Math.PI;
+  return ang;
+}
+export function makeTrail() {
+  let last = null, rate = 0, r = 0, rv = 0, t = 0, tv = 0;
+  const out = { root: 0, tip: 0 };
+  return {
+    // q: the body's facing this frame (x y z w); dt: seconds since the last; still: reduced motion or out of sight
+    step(q, dt, still) {
+      const prev = last; last = q.slice();
+      if (still) { rate = r = rv = t = tv = 0; out.root = out.tip = 0; return out; }
+      if (!prev || !(dt > 0)) return out;
+      const h0 = Math.min(dt, 0.1), d = yawBetween(prev, q);
+      rate += ((Math.abs(d) > TRAIL.jump ? 0 : d / h0) - rate) * Math.min(1, dt * 20);   // smooths frame-to-frame jitter
+      const goal = Math.max(-TRAIL.max, Math.min(TRAIL.max, -TRAIL.gain * rate)), [wr, zr] = TRAIL.root, [wt, zt] = TRAIL.tip;
+      for (let left = h0; left > 1e-9; left -= 1 / 120) {   // small steps, so a slow frame can't throw the spring
+        const h = Math.min(left, 1 / 120);
+        rv += (wr * wr * (goal - r) - 2 * zr * wr * rv) * h; r += rv * h;
+        tv += (wt * wt * (TRAIL.reach * r - t) - 2 * zt * wt * tv) * h; t += tv * h;
+      }
+      out.root = r; out.tip = t; return out;
+    },
+  };
 }
