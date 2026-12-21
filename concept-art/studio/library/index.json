@@ -78,7 +78,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "61A2FF76-DEB6-4F62-A383-1EC238BA423F.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-03-identity-turnaround-r01"
+   ],
    "registerRefs": [
     {
      "kind": "asset",
@@ -570,7 +572,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "IMG_9971.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-03-identity-turnaround-r01"
+   ],
    "registerRefs": [],
    "usedBy": [],
    "duplicates": [],
@@ -591,7 +595,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "IMG_9969.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-03-identity-turnaround-r01"
+   ],
    "registerRefs": [],
    "usedBy": [],
    "duplicates": [],
@@ -612,7 +618,9 @@
     "manifest": "concept-art/manifest.tsv",
     "originalName": "IMG_9970.PNG"
    },
-   "plans": [],
+   "plans": [
+    "CH-03-identity-turnaround-r01"
+   ],
    "registerRefs": [],
    "usedBy": [],
    "duplicates": [],
@@ -4693,6 +4701,244 @@
    "duplicates": [],
    "dhash": "93cccccccc8a1959",
    "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-furnished-r01.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Furnished R01",
+   "bytes": 3134412,
+   "sha256": "bb459f3220d9c39a78edbee1187ba018a39b2a557b0a97bfea6174c670449038",
+   "width": 2200,
+   "height": 3192,
+   "thumb": "library/thumbs/bb459f3220d9c39a.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-furnished-r01.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-furnished"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "927171e8ccb6966c",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-furnished-r01-page-2.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Furnished R01 Page 2",
+   "bytes": 2185798,
+   "sha256": "3e159be80e338f7178db5f73d7fb8e5329bee104cd62eee5301cf2637c4421fd",
+   "width": 2200,
+   "height": 3960,
+   "thumb": "library/thumbs/3e159be80e338f71.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-furnished-r01-page-2.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-furnished"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "9696969119192736",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-furnished-r01-page-3.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Furnished R01 Page 3",
+   "bytes": 4906234,
+   "sha256": "26321018c61c754b8753491e4d7f271bf70582fdeddaa4b0e5f2fd4e2ef4180d",
+   "width": 2200,
+   "height": 3430,
+   "thumb": "library/thumbs/26321018c61c754b.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-furnished-r01-page-3.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-furnished"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "c4cc8c7169691999",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-synastry-r01.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Synastry R01",
+   "bytes": 4601040,
+   "sha256": "faada301fe49708e5d2d69fadc68a51e19a73fb0d3101c06a9d0c8c694359c3d",
+   "width": 2200,
+   "height": 4400,
+   "thumb": "library/thumbs/faada301fe49708e.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-synastry-r01.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-synastry"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "c4a4a61aa6b62a5a",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-synastry-r01-page-2.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Synastry R01 Page 2",
+   "bytes": 473804,
+   "sha256": "2edbbe0a3f64e8969e960e40d83c3ec14f4cbfdc145f51b258fb32ffd66d23eb",
+   "width": 2200,
+   "height": 3136,
+   "thumb": "library/thumbs/2edbbe0a3f64e896.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-synastry-r01-page-2.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-synastry"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "821a1445191c0c01",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-atmosphere-r01.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Atmosphere R01",
+   "bytes": 4739050,
+   "sha256": "faca0db7ff8d3c114895c71ec396a19dc36fc190344af48ecf9b3010833f90f3",
+   "width": 2200,
+   "height": 3456,
+   "thumb": "library/thumbs/faca0db7ff8d3c11.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-atmosphere-r01.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-atmosphere"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "96969696cccca471",
+   "similar": []
+  },
+  {
+   "path": "concept-art/places/ARC-001-atmosphere-r01-page-2.png",
+   "folder": "places",
+   "code": "ARC-001",
+   "title": "Atmosphere R01 Page 2",
+   "bytes": 3314857,
+   "sha256": "bac32809495e7325d102244569baa611cef8cfa8e8cabb650dd37ee9b30bf3f2",
+   "width": 2200,
+   "height": 3982,
+   "thumb": "library/thumbs/bac32809495e7325.jpg",
+   "origin": {
+    "manifest": "concept-art/manifest.tsv",
+    "originalName": "ARC-001-atmosphere-r01-page-2.png"
+   },
+   "plans": [
+    "ARC-001-atmosphere-r01",
+    "ARC-001-blueprint-r01",
+    "ARC-001-blueprint-r02",
+    "ARC-001-exterior-r01",
+    "ARC-001-furnished-r01",
+    "ARC-001-interior-r01",
+    "ARC-001-synastry-r01"
+   ],
+   "registerRefs": [
+    {
+     "kind": "assignment",
+     "id": "ARC-001-atmosphere"
+    }
+   ],
+   "usedBy": [],
+   "duplicates": [],
+   "dhash": "ceccaabacccc3503",
+   "similar": []
   }
  ],
  "plans": [
@@ -4762,7 +5008,7 @@
    "assignment": "ARC-001-atmosphere",
    "sha256": {
     "json": "150a3296359007d3887b36d78c292e394e277e61bd347be9e0a46dd07a2aec9c",
-    "markdown": "e55a1170faee8a02b6bdd352a616103f4186ca99c8262daa3f18311fe3881c80"
+    "markdown": "23aa3c031938bd474f76b107c95e20f9bc59e1165ef7b20e3751b0ec8aa8582f"
    },
    "spec": {
     "identity": "The Hearth Between Two Stars furnished, from the same hand as the accepted cottage sheets on parchment: the round cottage exactly as ARC-001-furnished, seen from one fixed master view (high in front of the door, about 35° down, front wall cut down, front quarter of the roof removed). Only light, weather, season and decor change: pale gold morning through the round and arched windows, warm afternoon with colour from the round stained glass, peach and lavender dusk with lamp and woodstove lit, blue snowy night lit by fire, lamp, candle and a pale moonlit circle. Warm local pools of light, no heavy bloom, nothing flashing. The accepted bear Budling unchanged. The Cottage Window: the round front window glowing behind a half-drawn curtain, rain or snow on the glass.",
@@ -4812,13 +5058,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/ARC-001-atmosphere-r01.guide.json",
-    "sha256": "320729c8a7356788c78da47692ef7cabaa2c91f4ea6e8e72e1d065b1551a6b29",
+    "sha256": "08f1e4d2913f6c62a609218fc1c5ac71671a5b763e3cb7c3adfe503091a64a83",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "ARC-001-atmosphere-r01",
-     "planSha256": "e55a1170faee8a02b6bdd352a616103f4186ca99c8262daa3f18311fe3881c80",
+     "planSha256": "23aa3c031938bd474f76b107c95e20f9bc59e1165ef7b20e3751b0ec8aa8582f",
      "family": "atmosphere-phases@1",
      "author": "Claude Code",
      "layout": {
@@ -6823,7 +7069,7 @@
    "assignment": "ARC-001-furnished",
    "sha256": {
     "json": "a607cc796109645ba07f540e04b2434722b372293dc05cb2ba45bbf25bc1ed1a",
-    "markdown": "c81436a7b92048391082547d73cabf91983788558178ae68085826b54c9f43df"
+    "markdown": "3a316acf63ce83df41c628f53f0013be457d50331a6e08eccc6c4abbf43127cb"
    },
    "spec": {
     "identity": "The Hearth Between Two Stars furnished: the accepted round cottage interior (cream curved walls, honey plank floor, picture rail, loft over the back, stone chimney breast with the iron stove in its inglenook, stair on the right) with every accepted piece in its measured place, all from one maker's hand in honey wood, cream wool, lavender, dusty rose, moss sage and muted brass. Embroidered round rug with two rose armchairs facing the fire and two knitted poufs at its near edge; sage kitchen run round the back-left wall with plate racks and a round table for two; writing desk under the round stained glass, arched bookcase, brass Orrery on its stand, wall shelf with a linen letter board; low lavender cabinet with the radio under the arched window; domed keepsake chest with the keepsake shelf above and the certificate by the door; round woven nest under the round front window with a fishbowl on the sill; honey stair with its cupboard and low round mirror door, a rounded curtail bottom step, turning in to land at the loft's edge; washroom behind a rose door; two identical quilted beds on the loft. No text.",
@@ -6868,13 +7114,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/ARC-001-furnished-r01.guide.json",
-    "sha256": "a034161c5915e94af18aa4503ef9264f8ce96ae71cf0a0394e9779e9a3448988",
+    "sha256": "9ff1993ffda9761e625f590f6fd0ecd3ec65fe02725410829dc7fe90f1de6661",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "ARC-001-furnished-r01",
-     "planSha256": "c81436a7b92048391082547d73cabf91983788558178ae68085826b54c9f43df",
+     "planSha256": "3a316acf63ce83df41c628f53f0013be457d50331a6e08eccc6c4abbf43127cb",
      "family": "architecture-documentation@1",
      "author": "Claude Code",
      "layout": {
@@ -8051,7 +8297,7 @@
    "assignment": "ARC-001-synastry",
    "sha256": {
     "json": "08791834513c484c443382746087934791a157849b92421ff7bdb75275ff3f8c",
-    "markdown": "1e03a3171614789e759252d4d7ca09d20f1860f278d74f7b985a7282b8e921a6"
+    "markdown": "3a95a27841af047f29529cec6338dc3958a1078ef01a027e4f2b32a13190858e"
    },
    "spec": {
     "identity": "The Hearth Between Two Stars as the pair's chart made into a home, drawn by the same hand as the accepted cottage sheets on parchment: the round cottage furnished exactly as ARC-001-furnished, honey wood, cream plaster and wool, lavender, dusty rose, moss sage and muted brass. Twelve ordinary anchors stand for the twelve houses (stair-cupboard mirror, bed chests, writing desk, hearth, craft basket, kitchen counter, round table, keepsake chest, bookcase, keepsake shelf, armchairs and poufs, loft nightlights). Ten accepted planetary objects live among them (lamp, nightlights, quill and letters, painted vase, stove, armchair with book and mug, carved clock, radio, fishbowl, round hatch). Aspects show only as soft muted-brass threads in the overhead Inhabitable Chart view. The accepted bear Budling and Mrs. Birdsong appear unchanged. Every chart is invented; no glyphs, text or real data.",
@@ -8101,13 +8347,13 @@
    ],
    "guide": {
     "path": "concept-art/engine/plans/ARC-001-synastry-r01.guide.json",
-    "sha256": "690fd0924beee0631d6453533f8aebd40f19fbc5ede62c2d2c7cda336be77890",
+    "sha256": "4f25680f7f79d39e42fde46f4627cf02dca25cea2a2bd8455768ea7f41e59ebd",
     "errors": [],
     "guide": {
      "format": "wsh-studio-panel-guide",
      "version": 1,
      "plan": "ARC-001-synastry-r01",
-     "planSha256": "1e03a3171614789e759252d4d7ca09d20f1860f278d74f7b985a7282b8e921a6",
+     "planSha256": "3a95a27841af047f29529cec6338dc3958a1078ef01a027e4f2b32a13190858e",
      "family": "system-study@1",
      "author": "Claude Code",
      "layout": {
@@ -18503,6 +18749,451 @@
       "Her height beside the player is a starting estimate from her current stand-in (D-019), not canon.",
       "Hat seats on the buns are drawn here for the first time.",
       "The reading chair is a placeholder; her hill chair belongs to its own furniture sheet.",
+      "Palette values are sampled from the accepted art and are not final."
+     ]
+    }
+   }
+  },
+  {
+   "id": "CH-03-identity-turnaround-r01",
+   "code": "CH-03",
+   "revision": 1,
+   "category": "people",
+   "title": "Button — identity turnaround",
+   "status": "approved",
+   "statusDate": null,
+   "markdown": "concept-art/engine/plans/CH-03-identity-turnaround-r01.md",
+   "json": "concept-art/engine/plans/CH-03-identity-turnaround-r01.json",
+   "references": [
+    {
+     "path": "concept-art/characters/CH-03-button.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/characters/turnarounds/CH-03-button-front.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/characters/turnarounds/CH-03-button-side.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/characters/turnarounds/CH-03-button-back.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/companions/CH-06-bunny-family.png",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "design/narrative/Volume-I-Founding-Residents.md",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/engine/coverage.json",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+     "path": "concept-art/studio/templates/character-turnaround.layout.json",
+     "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    }
+   ],
+   "brief": "CH-03-r01 · Button — identity turnaround\nCelestial Folkcraft. Retain approved proportions, textile grain, rounded silhouettes and quiet local light.\nconcept-art/characters/CH-03-button.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/characters/turnarounds/CH-03-button-front.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/characters/turnarounds/CH-03-button-side.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/characters/turnarounds/CH-03-button-back.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/wardrobe/CH-10-player-base-and-skin-tones.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/companions/CH-06-bunny-family.png@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\ndesign/narrative/Volume-I-Founding-Residents.md@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/engine/coverage.json@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nconcept-art/studio/templates/character-turnaround.layout.json@18bcaf7a1c4f0489749fdaf591e5bda299b7435c\nFront, side, rear and three-quarter neutral with scale; open arms, face detail, clothing clearance and gesture at Wander distance. CH-03 delivery-motion supplement (D-030): carry, perch, flight, release and grip/clearance; preserve approved identity.\nidentity: The accepted CH-03 Button, unchanged in look: a small, very round songbird in felt and wool, body nearly as wide as tall, russet felt head, back, wings and tail, a fluffy cream wool face and breast, an upright tuft of three russet felt feathers, dark round eyes with a small highlight, soft pink blush, a tiny ochre painted-wood beak, short russet wings edged in lavender blanket-stitch, a short fanned tail, small ochre three-toed feet. Celestial Folkcraft felt and wool, parchment ground, soft neutral light. No text.\nmaterials: Russet felt head, back, wings and tail; fluffy cream wool face and breast; lavender blanket-stitch on the wing edges; a tiny painted-wood beak; ochre felt feet. Matte, visible fibre.\nscale: Clearly smaller than a bunny Hatchling; a starting estimate, shown beside one with the player doll's shoe at the edge.\nstates: Standing turnaround; wing spread; four foot grips; carrying a letter; one foot tucked on a rail; peering under his breast for a pebble; shaking a drip off his tuft.\nclearances: Wings clear of the body at the roots; tuft clear when the head tilts; tail clear when it fans; toes round a perch; letter corner in the beak clear of the breast.\nvariation: Four foot grips; wings folded, raised or spread.\nsourceStatus: CH-03 registered reference sheet, its look established in Volume I; this redraw keeps it and adds scale, clearance, face, wing, feet, carrying and everyday actions. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.\nLabel every panel, separate mesh, map, glow and interactive parts; compare at Wander, Look Closer and Little Universe scale.",
+   "briefError": null,
+   "purpose": "identity-turnaround",
+   "assignment": "CH-03-identity-turnaround",
+   "sha256": {
+    "json": "e4b10926492baf326bfe285de9913abbda0c721433b2cff9c8e8080c80af2774",
+    "markdown": "ad4806f9fab8d8da343acdeaaad318e36acc16c0611df9a7a2dafb0c8b24e24a"
+   },
+   "spec": {
+    "identity": "The accepted CH-03 Button, unchanged in look: a small, very round songbird in felt and wool, body nearly as wide as tall, russet felt head, back, wings and tail, a fluffy cream wool face and breast, an upright tuft of three russet felt feathers, dark round eyes with a small highlight, soft pink blush, a tiny ochre painted-wood beak, short russet wings edged in lavender blanket-stitch, a short fanned tail, small ochre three-toed feet. Celestial Folkcraft felt and wool, parchment ground, soft neutral light. No text.",
+    "materials": "Russet felt head, back, wings and tail; fluffy cream wool face and breast; lavender blanket-stitch on the wing edges; a tiny painted-wood beak; ochre felt feet. Matte, visible fibre.",
+    "scale": "Clearly smaller than a bunny Hatchling; a starting estimate, shown beside one with the player doll's shoe at the edge.",
+    "states": "Standing turnaround; wing spread; four foot grips; carrying a letter; one foot tucked on a rail; peering under his breast for a pebble; shaking a drip off his tuft.",
+    "clearances": "Wings clear of the body at the roots; tuft clear when the head tilts; tail clear when it fans; toes round a perch; letter corner in the beak clear of the breast.",
+    "variation": "Four foot grips; wings folded, raised or spread.",
+    "sourceStatus": "CH-03 registered reference sheet, its look established in Volume I; this redraw keeps it and adds scale, clearance, face, wing, feet, carrying and everyday actions. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+   },
+   "palette": [
+    {
+     "name": "Russet felt",
+     "hex": "#B35C4D",
+     "basis": "Sampled from the accepted CH-03 front view; wings"
+    },
+    {
+     "name": "Rust crown",
+     "hex": "#D37755",
+     "basis": "Sampled from the accepted CH-03 front view; crown"
+    },
+    {
+     "name": "Cream wool",
+     "hex": "#FBDDBB",
+     "basis": "Sampled from the accepted CH-03 front view; breast"
+    },
+    {
+     "name": "Lavender stitch",
+     "hex": "#B3787B",
+     "basis": "Sampled from the accepted CH-03 front view; blanket-stitch"
+    },
+    {
+     "name": "Painted wood",
+     "hex": "#E3953E",
+     "basis": "Sampled from the accepted CH-03 front view; beak"
+    },
+    {
+     "name": "Ochre feet",
+     "hex": "#B97030",
+     "basis": "Sampled from the accepted CH-03 front view; feet"
+    },
+    {
+     "name": "Eye brown",
+     "hex": "#463220",
+     "basis": "Sampled from the accepted CH-03 front view; eyes"
+    }
+   ],
+   "guide": {
+    "path": "concept-art/engine/plans/CH-03-identity-turnaround-r01.guide.json",
+    "sha256": "f3c112f585725c106ef51de2b412e93cfa202627031ded1de02783ea75422806",
+    "errors": [],
+    "guide": {
+     "format": "wsh-studio-panel-guide",
+     "version": 1,
+     "plan": "CH-03-identity-turnaround-r01",
+     "planSha256": "ad4806f9fab8d8da343acdeaaad318e36acc16c0611df9a7a2dafb0c8b24e24a",
+     "family": "character-turnaround@1",
+     "author": "Claude Code",
+     "layout": {
+      "counts": {
+       "details": 4,
+       "materials": 7
+      },
+      "hiddenPages": [
+       "growth"
+      ]
+     },
+     "consistency": "The accepted CH-03 Button, unchanged in look: a small, very round songbird in felt and wool, body nearly as wide as tall, russet felt head, back, wings and tail, a fluffy cream wool face and breast, an upright tuft of three russet felt feathers, dark round eyes with a small highlight, soft pink blush, a tiny ochre painted-wood beak, short russet wings edged in lavender blanket-stitch, a short fanned tail, small ochre three-toed feet. Celestial Folkcraft felt and wool, parchment ground, soft neutral light. No text.",
+     "swatches": {
+      "identity.materials.swatch-1": {
+       "name": "Russet felt",
+       "hex": "#B35C4D",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-2": {
+       "name": "Rust crown",
+       "hex": "#D37755",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-3": {
+       "name": "Cream wool",
+       "hex": "#FBDDBB",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-4": {
+       "name": "Lavender stitch",
+       "hex": "#B3787B",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-5": {
+       "name": "Painted wood",
+       "hex": "#E3953E",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-6": {
+       "name": "Ochre feet",
+       "hex": "#B97030",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      },
+      "identity.materials.swatch-7": {
+       "name": "Eye brown",
+       "hex": "#463220",
+       "valueSource": "Sampled from the accepted CH-03 front view; not final."
+      }
+     },
+     "references": [
+      {
+       "id": "sheet",
+       "path": "concept-art/characters/CH-03-button.png",
+       "role": "Registered Button sheet. Keep tuft, face, beak, wings, tail and feet exactly.",
+       "required": true
+      },
+      {
+       "id": "front",
+       "path": "concept-art/characters/turnarounds/CH-03-button-front.png",
+       "role": "Accepted front view; the anchor's look.",
+       "required": true
+      },
+      {
+       "id": "side",
+       "path": "concept-art/characters/turnarounds/CH-03-button-side.png",
+       "role": "Accepted side view.",
+       "required": false
+      },
+      {
+       "id": "back",
+       "path": "concept-art/characters/turnarounds/CH-03-button-back.png",
+       "role": "Accepted back view.",
+       "required": false
+      },
+      {
+       "id": "player",
+       "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+       "role": "Player base, for the shoe at the edge of the scale panel.",
+       "required": false
+      },
+      {
+       "id": "bunny",
+       "path": "concept-art/companions/CH-06-bunny-family.png",
+       "role": "Bunny family sheet; its top-row Hatchling stands beside Button for scale.",
+       "required": false
+      }
+     ],
+     "text": {
+      "identity.header.title": "CH-03 — Button",
+      "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+     },
+     "groups": {},
+     "panels": {
+      "identity.turnaround.front": {
+       "mode": "generate",
+       "label": "Front",
+       "required": true,
+       "subject": "Button standing facing straight on, as §2: the very round body nearly as wide as tall, the upright three-feather russet tuft, dark round eyes, soft pink blush, the tiny ochre painted-wood beak, the fluffy cream face and breast, short russet wings edged in lavender blanket-stitch held at his sides, small ochre feet a little apart.",
+       "purpose": "Front",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio."
+      },
+      "identity.turnaround.three-quarter": {
+       "mode": "generate",
+       "label": "Three-quarter",
+       "required": true,
+       "subject": "The same bird turned three-quarters to his left so his right side faces us: the tuft, one eye, the beak in profile, the right wing with its lavender stitch, the short tail just showing.",
+       "purpose": "Three-quarter",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.side": {
+       "mode": "generate",
+       "label": "Side",
+       "required": true,
+       "subject": "The same bird in profile facing right: the round head and the tuft leaning slightly back, the beak, the cream breast curving into the russet back, the folded wing, the short fanned tail and the feet.",
+       "purpose": "Side",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front",
+        "side"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.turnaround.back": {
+       "mode": "generate",
+       "label": "Back",
+       "required": true,
+       "subject": "The same bird from behind: the russet back, the tuft rising from the crown, both folded wings with their stitched edges, the short fanned tail and the heels of the feet.",
+       "purpose": "Back",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front",
+        "back"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.scale.lineup": {
+       "mode": "generate",
+       "label": "Scale",
+       "required": true,
+       "subject": "Button standing beside a bunny Hatchling from the bunny family sheet, both facing us on one ground line, with the toe of the player doll's shoe at the edge for size.",
+       "purpose": "Scale",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front",
+        "bunny",
+        "player"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.clearance.open-front": {
+       "mode": "supplied",
+       "label": "Open front",
+       "required": true,
+       "subject": "Front outline with both wings held out from the body, the gaps at the wing roots marked, the feet apart, the tuft standing clear of the crown.",
+       "purpose": "Open front",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "front",
+        "side"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.open-side": {
+       "mode": "supplied",
+       "label": "Open side",
+       "required": true,
+       "subject": "Side outline with the head tilted, the tuft clear of the back, the tail fanned clear of the body, and the wing raised clear of the breast as it opens.",
+       "purpose": "Open side",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "front",
+        "side"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.clearance.clothing": {
+       "mode": "supplied",
+       "label": "Perch and carry",
+       "required": true,
+       "subject": "Button wears nothing, so this panel marks where things meet him: the toes closing round a perch, the foot tucked up into the breast, a letter's corner in the beak clear of the breast, and the underside where he rests on a hat.",
+       "purpose": "Perch and carry",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "front",
+        "side"
+       ],
+       "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+      },
+      "identity.details.detail-1": {
+       "mode": "generate",
+       "label": "Face",
+       "required": true,
+       "subject": "His face close up from the front: the dark round eyes with their highlight, the soft blush, the cream wool face, the tiny ochre painted-wood beak with its wood grain just visible, the three tuft feathers above.",
+       "purpose": "Face",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-2": {
+       "mode": "generate",
+       "label": "Wing",
+       "required": true,
+       "subject": "One russet wing spread open from the side, showing its layered felt feathers and the lavender blanket-stitch along its edge.",
+       "purpose": "Wing",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-3": {
+       "mode": "generate",
+       "label": "Feet",
+       "required": true,
+       "subject": "Four close studies of his ochre feet, in order: gripping a wooden rail; gripping the edge of a knitted hat brim; one foot tucked up into the cream breast; one foot resting over a dull grey pebble.",
+       "purpose": "Feet",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.details.detail-4": {
+       "mode": "generate",
+       "label": "Letter",
+       "required": true,
+       "subject": "Button standing very upright with a small sealed letter held carefully by one corner in his beak, wings folded, eyes on the way ahead.",
+       "purpose": "Letter",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-1": {
+       "mode": "generate",
+       "label": "Foot tucked",
+       "required": true,
+       "subject": "Perched on a wooden rail with one foot tucked up, looking over his shoulder with one eye, seen at the distance the player usually sees him.",
+       "purpose": "Foot tucked",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-2": {
+       "mode": "generate",
+       "label": "Where did it go",
+       "required": true,
+       "subject": "Standing, bent forward to peer under his own breast at the ground, one foot lifted, a grey pebble just visible behind him, seen at the same distance.",
+       "purpose": "Where did it go",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      },
+      "identity.gesture.gesture-3": {
+       "mode": "generate",
+       "label": "Drip shake",
+       "required": true,
+       "subject": "Mid-shake on a rail, his tuft and head a soft blur of motion, a single felt droplet flying off the tuft, eyes squeezed shut, seen at the same distance.",
+       "purpose": "Drip shake",
+       "from": "CH-03 identity turnaround plan §4",
+       "references": [
+        "sheet",
+        "front"
+       ],
+       "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+       "match": [
+        "identity.turnaround.front"
+       ]
+      }
+     },
+     "open": [
+      "His size beside a Hatchling is a starting estimate; the old sheet shows him only against the beret.",
+      "The Perch and carry panel stands in for the clothing panel, since he wears nothing.",
       "Palette values are sampled from the accepted art and are not final."
      ]
     }
@@ -47293,7 +47984,7 @@
  ],
  "register": {
   "path": "design/asset-register.json",
-  "sha256": "f04d435582a886e3bdb928bffb04626c6764810b1b5e5effa2fc511af05f8939",
+  "sha256": "52a36c85093b9a2e1167d9dfb3dcdbfc01310aa88901899f314f8fecfc71a887",
   "version": 6,
   "approvedDate": "2026-12-10",
   "source": {
@@ -51215,6 +51906,9 @@
     "status": "reference-registered",
     "referencePaths": [
      "concept-art/characters/CH-03-button.png"
+    ],
+    "planPaths": [
+     "concept-art/engine/plans/CH-03-identity-turnaround-r01.md"
     ]
    },
    {
@@ -52392,11 +53086,16 @@
     "approach": "focus",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "specification": "design/cottage-spec.md",
     "note": "Ground and loft, starting and lived-in variants; reference registered furniture.",
     "planPaths": [
      "concept-art/engine/plans/ARC-001-furnished-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/ARC-001-furnished-r01.png",
+     "concept-art/places/ARC-001-furnished-r01-page-2.png",
+     "concept-art/places/ARC-001-furnished-r01-page-3.png"
     ]
    },
    {
@@ -52410,11 +53109,15 @@
     "approach": "system",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "specification": "design/cottage-spec.md",
     "note": "12 domestic anchors, both chart perspectives, planetary objects, contextual encounters, selected threads and Inhabitable Chart.",
     "planPaths": [
      "concept-art/engine/plans/ARC-001-synastry-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/ARC-001-synastry-r01.png",
+     "concept-art/places/ARC-001-synastry-r01-page-2.png"
     ]
    },
    {
@@ -52428,11 +53131,15 @@
     "approach": "system",
     "requirement": "required",
     "revision": 1,
-    "status": "unverified",
+    "status": "art-approved",
     "specification": "design/cottage-spec.md",
     "note": "Fixed views day/season/weather, Cottage Window, rest, decor layers and accessibility.",
     "planPaths": [
      "concept-art/engine/plans/ARC-001-atmosphere-r01.md"
+    ],
+    "referencePaths": [
+     "concept-art/places/ARC-001-atmosphere-r01.png",
+     "concept-art/places/ARC-001-atmosphere-r01-page-2.png"
     ]
    },
    {

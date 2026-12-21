@@ -1,0 +1,51 @@
+{
+  "code": "CH-03",
+  "revision": 1,
+  "category": "people",
+  "title": "Button — identity turnaround",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-03-button-front.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-03-button-side.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-03-button-back.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "18bcaf7a1c4f0489749fdaf591e5bda299b7435c"
+    }
+  ],
+  "identity": "The accepted CH-03 Button, unchanged in look: a small, very round songbird in felt and wool, body nearly as wide as tall, russet felt head, back, wings and tail, a fluffy cream wool face and breast, an upright tuft of three russet felt feathers, dark round eyes with a small highlight, soft pink blush, a tiny ochre painted-wood beak, short russet wings edged in lavender blanket-stitch, a short fanned tail, small ochre three-toed feet. Celestial Folkcraft felt and wool, parchment ground, soft neutral light. No text.",
+  "materials": "Russet felt head, back, wings and tail; fluffy cream wool face and breast; lavender blanket-stitch on the wing edges; a tiny painted-wood beak; ochre felt feet. Matte, visible fibre.",
+  "scale": "Clearly smaller than a bunny Hatchling; a starting estimate, shown beside one with the player doll's shoe at the edge.",
+  "states": "Standing turnaround; wing spread; four foot grips; carrying a letter; one foot tucked on a rail; peering under his breast for a pebble; shaking a drip off his tuft.",
+  "clearances": "Wings clear of the body at the roots; tuft clear when the head tilts; tail clear when it fans; toes round a perch; letter corner in the beak clear of the breast.",
+  "variation": "Four foot grips; wings folded, raised or spread.",
+  "sourceStatus": "CH-03 registered reference sheet, its look established in Volume I; this redraw keeps it and adds scale, clearance, face, wing, feet, carrying and everyday actions. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

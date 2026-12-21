@@ -3919,6 +3919,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-03-button.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-03-identity-turnaround-r01.md"
       ]
     },
     {

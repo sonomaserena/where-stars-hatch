@@ -1,0 +1,337 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-03-identity-turnaround-r01",
+  "planSha256": "ad4806f9fab8d8da343acdeaaad318e36acc16c0611df9a7a2dafb0c8b24e24a",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 7
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-03 Button, unchanged in look: a small, very round songbird in felt and wool, body nearly as wide as tall, russet felt head, back, wings and tail, a fluffy cream wool face and breast, an upright tuft of three russet felt feathers, dark round eyes with a small highlight, soft pink blush, a tiny ochre painted-wood beak, short russet wings edged in lavender blanket-stitch, a short fanned tail, small ochre three-toed feet. Celestial Folkcraft felt and wool, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Russet felt",
+      "hex": "#B35C4D",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Rust crown",
+      "hex": "#D37755",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Cream wool",
+      "hex": "#FBDDBB",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Lavender stitch",
+      "hex": "#B3787B",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Painted wood",
+      "hex": "#E3953E",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Ochre feet",
+      "hex": "#B97030",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Eye brown",
+      "hex": "#463220",
+      "valueSource": "Sampled from the accepted CH-03 front view; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "sheet",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Registered Button sheet. Keep tuft, face, beak, wings, tail and feet exactly.",
+      "required": true
+    },
+    {
+      "id": "front",
+      "path": "concept-art/characters/turnarounds/CH-03-button-front.png",
+      "role": "Accepted front view; the anchor's look.",
+      "required": true
+    },
+    {
+      "id": "side",
+      "path": "concept-art/characters/turnarounds/CH-03-button-side.png",
+      "role": "Accepted side view.",
+      "required": false
+    },
+    {
+      "id": "back",
+      "path": "concept-art/characters/turnarounds/CH-03-button-back.png",
+      "role": "Accepted back view.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "bunny",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Bunny family sheet; its top-row Hatchling stands beside Button for scale.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-03 — Button",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Button standing facing straight on, as §2: the very round body nearly as wide as tall, the upright three-feather russet tuft, dark round eyes, soft pink blush, the tiny ochre painted-wood beak, the fluffy cream face and breast, short russet wings edged in lavender blanket-stitch held at his sides, small ochre feet a little apart.",
+      "purpose": "Front",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bird turned three-quarters to his left so his right side faces us: the tuft, one eye, the beak in profile, the right wing with its lavender stitch, the short tail just showing.",
+      "purpose": "Three-quarter",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same bird in profile facing right: the round head and the tuft leaning slightly back, the beak, the cream breast curving into the russet back, the folded wing, the short fanned tail and the feet.",
+      "purpose": "Side",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "side"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same bird from behind: the russet back, the tuft rising from the crown, both folded wings with their stitched edges, the short fanned tail and the heels of the feet.",
+      "purpose": "Back",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "back"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "Button standing beside a bunny Hatchling from the bunny family sheet, both facing us on one ground line, with the toe of the player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "bunny",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline with both wings held out from the body, the gaps at the wing roots marked, the feet apart, the tuft standing clear of the crown.",
+      "purpose": "Open front",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the head tilted, the tuft clear of the back, the tail fanned clear of the body, and the wing raised clear of the breast as it opens.",
+      "purpose": "Open side",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Perch and carry",
+      "required": true,
+      "subject": "Button wears nothing, so this panel marks where things meet him: the toes closing round a perch, the foot tucked up into the breast, a letter's corner in the beak clear of the breast, and the underside where he rests on a hat.",
+      "purpose": "Perch and carry",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Face",
+      "required": true,
+      "subject": "His face close up from the front: the dark round eyes with their highlight, the soft blush, the cream wool face, the tiny ochre painted-wood beak with its wood grain just visible, the three tuft feathers above.",
+      "purpose": "Face",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing",
+      "required": true,
+      "subject": "One russet wing spread open from the side, showing its layered felt feathers and the lavender blanket-stitch along its edge.",
+      "purpose": "Wing",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Feet",
+      "required": true,
+      "subject": "Four close studies of his ochre feet, in order: gripping a wooden rail; gripping the edge of a knitted hat brim; one foot tucked up into the cream breast; one foot resting over a dull grey pebble.",
+      "purpose": "Feet",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Letter",
+      "required": true,
+      "subject": "Button standing very upright with a small sealed letter held carefully by one corner in his beak, wings folded, eyes on the way ahead.",
+      "purpose": "Letter",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Foot tucked",
+      "required": true,
+      "subject": "Perched on a wooden rail with one foot tucked up, looking over his shoulder with one eye, seen at the distance the player usually sees him.",
+      "purpose": "Foot tucked",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Where did it go",
+      "required": true,
+      "subject": "Standing, bent forward to peer under his own breast at the ground, one foot lifted, a grey pebble just visible behind him, seen at the same distance.",
+      "purpose": "Where did it go",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Drip shake",
+      "required": true,
+      "subject": "Mid-shake on a rail, his tuft and head a soft blur of motion, a single felt droplet flying off the tuft, eyes squeezed shut, seen at the same distance.",
+      "purpose": "Drip shake",
+      "from": "CH-03 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a gift parcel or player's object in his beak or feet, a redesign of the accepted tuft, face, beak, wings, tail or feet, a long or pointed tail, realistic feathers, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "His size beside a Hatchling is a starting estimate; the old sheet shows him only against the beret.",
+    "The Perch and carry panel stands in for the clothing panel, since he wears nothing.",
+    "Palette values are sampled from the accepted art and are not final."
+  ]
+}
