@@ -4583,6 +4583,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-29-bunny-bloom.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-29-turnaround-r01.md",
+        "concept-art/engine/plans/CH-29-turnaround-r01.json",
+        "concept-art/engine/plans/CH-29-turnaround-r01.guide.json"
       ]
     },
     {

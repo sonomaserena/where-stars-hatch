@@ -1,0 +1,51 @@
+{
+  "code": "CH-29",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bunny Bloom — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-29-bunny-bloom.png",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "concept-art/companions/CH-28-bunny-budling.png",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-28-turnaround-r01.md",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "ce074b246c483eabe93009fc1c27a369ad6604d7"
+    }
+  ],
+  "identity": "The accepted CH-29 bunny Bloom, The Dandelion Fairy, unchanged in look: a small sitting plush bunny fairy of pearl-cream felt with hand stitching down the centre seam, 1.5× the Hatchling, head about 42% of its height, large dark oval eyes, tiny pink nose, small w-shaped mouth, long flowing pink-lined ears hanging past the shoulders, cloudlike cheek fluff, a chest ruff of fluff and little cream flowers, a crown of cream flowers and sage leaves, short soft paws, a fluffy pom-pom tail, and two wings rising beneath the shoulders, each a pair of rounded fans edged in translucent dandelion fluff with fine gold veins and a glowing three-point trine constellation. Inherited traits for the same invented couple as the CH-28 redraw: left wing peach, right wing lavender, each fading to cream at the fluff edge; left ear and left wing edge embroidered with tapered teardrops, right ear and right wing edge with soft scallops; deeper rosy cheeks; short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Pearl-cream wool felt with hand stitching; pink felt ear linings; embroidered thread ornaments; cream felt flowers and sage leaves; soft fluff ruff and pom-pom; translucent wing fans with dandelion-fluff edges, gold embroidered veins and softly glowing constellation stars. Matte, visible fibre.",
+  "scale": "1.5× the bunny Hatchling; wingspan about 170% of body length (game design §5). Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround with wings open; first flight; wing-folded sleep; dandelion landing shedding a seed.",
+  "clearances": "Wings spread clear of ears and crown; wing roots beneath the shoulders as attachments; folded-wing envelope over the back; scarf below the wing roots and ruff, ears outside it.",
+  "variation": "Five wing patterns by strongest contact; four Venus ear and wing-edge ornaments; four Moon marks; three Mars tail forms; wings in any two element colours.",
+  "sourceStatus": "CH-29 accepted December 8 (D-028); this redraw keeps its look and corrects the genetics per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
