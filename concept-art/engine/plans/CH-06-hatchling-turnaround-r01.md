@@ -96,3 +96,7 @@ A warm storybook character turnaround of a tiny, very round sitting plush bunny 
 ## Handoff
 
 Saved with its brief, guide and the model views, approved and pushed; Momo picks it up from the repository. The family sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted the reviewed Bunny Hatchling turnaround r01 as concept art. Momo and Selvedge visually checked the exact final PNG: four wingless views, sided ear embroidery, separate Moon marks, three Mars tails and legible two-color examples. The swatches and clearance sketches are illustrative; no color calibration, garment fit, or game behavior was validated. The original family sheet is unchanged.
