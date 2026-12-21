@@ -105,3 +105,10 @@ A warm storybook system sheet about a tiny plush bear of honey-tan nubbly felt t
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The old CH-09 sheet is preserved as history. No game change.
+
+## Review record
+
+Founder accepted both CH-09 pages on December 21, 2026 Pacific, after independent visual review. The guide uses two invented charts, a bear growth lineup, six rendered trait studies, and five conditions. Growth heights are design targets, not measurements from the art. The original CH-09 image is preserved, unchanged, as historical reference. This acceptance applies to concept art only; no game, model, rig, or chart data changed.
+
+- [What the Charts Change](../../companions/CH-09-genetics-r01.png)
+- [What Stays, What's Uncertain](../../companions/CH-09-genetics-r01-page-2.png)
