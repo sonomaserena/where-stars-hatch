@@ -1,0 +1,119 @@
+{
+  "plan": "CH-17-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-17 turnaround supplement §4",
+  "consistency": "Preserve the short mature Gardener exactly: rich warm brown felt, dark oval embroidered eyes, charcoal curls with silver at the front, ink-blue wrap with cream specks, top-front knot and two low rear tails, rust knit with ecru cuffs, two-button ochre canvas apron with two pockets, scalloped hem and blue stitched moon shapes, crossed rear straps and one waist bow, cocoa trousers and moss shoes. No tools in the four neutral masters.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "role": "Governing Gardener art.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Scale comparison only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ink wrap",
+      "hex": "#3E5269",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Cream print",
+      "hex": "#D6BD94",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Charcoal yarn",
+      "hex": "#51483D",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Brown felt",
+      "hex": "#A76032",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Rust knit",
+      "hex": "#9B4F32",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Ochre canvas",
+      "hex": "#C78C33",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Cocoa trousers",
+      "hex": "#754E34",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Moss shoe",
+      "hex": "#74785D",
+      "valueSource": "Illustrative only."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-17 — The Gardener",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-17",
+    "revision": 1,
+    "category": "people",
+    "title": "The Gardener — Turnaround Supplement",
+    "sourceCommit": "9407ed2997c6e59a1c44364fda72f90c41970c92",
+    "references": [
+      "concept-art/characters/CH-17-the-gardener.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "design/doll-skin.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Matte wool felt, printed woven cloth, rust knit, ochre canvas and stitched shoes.",
+    "scale": "Illustrative juxtaposition, no dimensions.",
+    "states": "Four neutral views plus three gestures.",
+    "clearances": "Three art-only garment studies.",
+    "variation": "Original identity and tools remain unchanged.",
+    "sourceStatus": "Original CH-17 reference and Resident Bible II; concept only."
+  }
+}

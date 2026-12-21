@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-17-identity-turnaround-r01",
+  "planSha256": "a93c5ff7a83c6dbcfcd97db64bbeb87a5c917166d42c5cefe285b49cec3adbb2",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Preserve the short mature Gardener exactly: rich warm brown felt, dark oval embroidered eyes, charcoal curls with silver at the front, ink-blue wrap with cream specks, top-front knot and two low rear tails, rust knit with ecru cuffs, two-button ochre canvas apron with two pockets, scalloped hem and blue stitched moon shapes, crossed rear straps and one waist bow, cocoa trousers and moss shoes. No tools in the four neutral masters.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Ink wrap",
+      "hex": "#3E5269",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Cream print",
+      "hex": "#D6BD94",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Charcoal yarn",
+      "hex": "#51483D",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Brown felt",
+      "hex": "#A76032",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Rust knit",
+      "hex": "#9B4F32",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Ochre canvas",
+      "hex": "#C78C33",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Cocoa trousers",
+      "hex": "#754E34",
+      "valueSource": "Illustrative only."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Moss shoe",
+      "hex": "#74785D",
+      "valueSource": "Illustrative only."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "role": "Governing Gardener art.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Scale comparison only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-17 — The Gardener",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral front with both pockets and buttons.",
+      "purpose": "Front",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Neutral three-quarter right, same posture.",
+      "purpose": "Three-quarter",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Strict right profile, visible ecru cuff and wrap tail.",
+      "purpose": "Side",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True back with no face, crossed apron straps and separate waist bow and two scarf tails.",
+      "purpose": "Back",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Same floor line with the accepted CH-10 player; no dimensions.",
+      "purpose": "Relative scale",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Arms open a little to show cuff and underarm paths.",
+      "purpose": "Open front",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Crouch side",
+      "required": true,
+      "subject": "Crouched side figure with apron folding over knee.",
+      "purpose": "Crouch side",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing joins",
+      "required": true,
+      "subject": "Wrap, crossed straps, waist bow and pocket shapes separated in a tailor sketch.",
+      "purpose": "Clothing joins",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Wrap and curls",
+      "required": true,
+      "subject": "Wrap knot and silver curls.",
+      "purpose": "Wrap and curls",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Apron stitches",
+      "required": true,
+      "subject": "Ochre pocket and stitched blue moon scallop.",
+      "purpose": "Apron stitches",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Cuff and mitten",
+      "required": true,
+      "subject": "Rust knit and ecru cuff meeting a felt mitten.",
+      "purpose": "Cuff and mitten",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Hem and shoe",
+      "required": true,
+      "subject": "Cocoa hem and moss shoe stitch.",
+      "purpose": "Hem and shoe",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Considering colours",
+      "required": true,
+      "subject": "Arms folded considering two colors.",
+      "purpose": "Considering colours",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "A better angle",
+      "required": true,
+      "subject": "Small step to see the pairing from another angle.",
+      "purpose": "A better angle",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Seedling",
+      "required": true,
+      "subject": "Kneeling near a single seedling.",
+      "purpose": "Seedling",
+      "from": "CH-17 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "garment fit and device appearance remain untested."
+  ]
+}

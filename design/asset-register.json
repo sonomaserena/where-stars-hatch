@@ -3976,6 +3976,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-17-the-gardener.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-17-identity-turnaround-r01.md"
       ]
     },
     {

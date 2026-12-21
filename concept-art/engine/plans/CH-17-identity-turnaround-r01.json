@@ -1,0 +1,35 @@
+{
+  "code": "CH-17",
+  "revision": 1,
+  "category": "people",
+  "title": "The Gardener — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "commit": "9407ed2997c6e59a1c44364fda72f90c41970c92"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "9407ed2997c6e59a1c44364fda72f90c41970c92"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "9407ed2997c6e59a1c44364fda72f90c41970c92"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "9407ed2997c6e59a1c44364fda72f90c41970c92"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "9407ed2997c6e59a1c44364fda72f90c41970c92"
+    }
+  ],
+  "identity": "Preserve the short mature Gardener exactly: rich warm brown felt, dark oval embroidered eyes, charcoal curls with silver at the front, ink-blue wrap with cream specks, top-front knot and two low rear tails, rust knit with ecru cuffs, two-button ochre canvas apron with two pockets, scalloped hem and blue stitched moon shapes, crossed rear straps and one waist bow, cocoa trousers and moss shoes. No tools in the four neutral masters.",
+  "materials": "Matte wool felt, printed woven cloth, rust knit, ochre canvas and stitched shoes.",
+  "scale": "Illustrative juxtaposition, no dimensions.",
+  "states": "Four neutral views plus three gestures.",
+  "clearances": "Three art-only garment studies.",
+  "variation": "Original identity and tools remain unchanged.",
+  "sourceStatus": "Original CH-17 reference and Resident Bible II; concept only."
+}
