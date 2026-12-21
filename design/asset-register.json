@@ -4339,6 +4339,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-34-fox-budling.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-34-turnaround-r01.md",
+        "concept-art/engine/plans/CH-34-turnaround-r01.json",
+        "concept-art/engine/plans/CH-34-turnaround-r01.guide.json"
       ]
     },
     {
@@ -4368,6 +4373,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-35-fox-bloom.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-35-turnaround-r01.md",
+        "concept-art/engine/plans/CH-35-turnaround-r01.json",
+        "concept-art/engine/plans/CH-35-turnaround-r01.guide.json"
       ]
     },
     {

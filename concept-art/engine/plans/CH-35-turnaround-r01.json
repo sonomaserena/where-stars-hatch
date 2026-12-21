@@ -1,0 +1,51 @@
+{
+  "code": "CH-35",
+  "revision": 1,
+  "category": "companion",
+  "title": "Fox Bloom — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-34-turnaround-r01.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    }
+  ],
+  "identity": "The accepted CH-35 fox Bloom, The Cinderveil, kept in look: a small sitting plush fox fairy of burnished apricot nubbly wool felt with ember shading, 1.5× the Hatchling, head about 42% of its height, tall upright ears with dark rims and cream inner tufts, a cream face mask, large dark eyes, a small dark nose, gentle smile, soft blush, soft cream cheek tufts, a great layered cream chest mane, dark cocoa socks and plush pads, a big plumed brush tail with a cream tip glowing like a lit candlewick, and two moth wings on each side beneath the shoulders with rounded upper lobes, scalloped lower edges, velvety felt, embroidered veins and a gold piped edge; wingspan about 150% of body length. Inherited traits for the CH-34 couple: wings on its left peach, on its right butter yellow, both dusky with smoky ember shading toward the roots; two small gold stars joined by an embroidered thread on each upper lobe (sextile), no crescents; left ear and left wing edges embroidered with tapered teardrops, right ear and right wing edges with flowing waves; a small gold crescent on the forehead; the tail curled up. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Burnished apricot nubbly wool felt with ember shading; layered cream mane and cheek tufts; cocoa socks and pads; velvety felt moth wings with embroidered veins, gold piping and smoky root shading; gold embroidered stars, thread and crescent; a softly glowing cream tail tip. Matte, visible fibre.",
+  "scale": "1.5× the fox Hatchling; wingspan about 150% of body length (game design §5). Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround with wings open; twilight flight with glowing tail tip; asleep under folded wings; leaping after a shooting star.",
+  "clearances": "Upper and lower wings separated; wings clear of ears and tail; wing roots beneath the shoulders as attachments; folded-wing envelope over the back; scarf over the mane, clear of the wing roots.",
+  "variation": "Five wing patterns by strongest contact; four Venus ear and wing-edge ornaments; four Moon marks; three Mars tail forms; wings in any two element colours.",
+  "sourceStatus": "CH-35 accepted December 11 (D-046); this redraw keeps its look and adds one colour per side, a single sextile pattern, the couple's ear and wing-edge ornaments, the Moon mark, dusky root shading and the three Mars tails per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

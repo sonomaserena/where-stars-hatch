@@ -1,0 +1,323 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-35-turnaround-r01",
+  "planSha256": "a4ecd2fa721bdd3afae6fd447826fdf80b56beacf52f1da2d8077eb71a11a912",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-35 fox Bloom, The Cinderveil, kept in look: a small sitting plush fox fairy of burnished apricot nubbly wool felt with ember shading, 1.5× the Hatchling, head about 42% of its height, tall upright ears with dark rims and cream inner tufts, a cream face mask, large dark eyes, a small dark nose, gentle smile, soft blush, soft cream cheek tufts, a great layered cream chest mane, dark cocoa socks and plush pads, a big plumed brush tail with a cream tip glowing like a lit candlewick, and two moth wings on each side beneath the shoulders with rounded upper lobes, scalloped lower edges, velvety felt, embroidered veins and a gold piped edge; wingspan about 150% of body length. Inherited traits for the CH-34 couple: wings on its left peach, on its right butter yellow, both dusky with smoky ember shading toward the roots; two small gold stars joined by an embroidered thread on each upper lobe (sextile), no crescents; left ear and left wing edges embroidered with tapered teardrops, right ear and right wing edges with flowing waves; a small gold crescent on the forehead; the tail curled up. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Burnished apricot",
+      "hex": "#D99156",
+      "valueSource": "The accepted CH-35 sheet's own; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Autumn ember",
+      "hex": "#B86B39",
+      "valueSource": "The accepted CH-35 sheet's own; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Candlelight cream",
+      "hex": "#FFF0CE",
+      "valueSource": "The accepted CH-35 sheet's own; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Antique gold",
+      "hex": "#D6A258",
+      "valueSource": "The accepted CH-35 sheet's own; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "role": "Accepted fox Bloom. Keep face, ears, mane, cheek tufts, socks, tail, felt and wing shape; apply the plan's genetics and dusky root shading.",
+      "required": true
+    },
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "role": "Accepted fox Budling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the scarf fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-35 — Fox Bloom",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The fox Bloom sitting, facing straight on, wings open behind it, as §2 with the couple of §3: a small gold crescent on the forehead, teardrops embroidered in the left ear and waves in the right, the great cream mane, the peach wings on its left and the butter wings on its right, both smoky toward the roots, each upper lobe carrying two small gold stars joined by thread, the plumed tail curled up beside it with its tip softly glowing.",
+      "purpose": "Front",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same fox turned three-quarters to its right so its left side faces us: the peach wings with their teardrop edges and paired stars, the mane, the tail curled up with its glowing tip.",
+      "purpose": "Three-quarter",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same fox in profile facing right, standing: the wing roots beneath the shoulder, the mane, the cocoa socks, the plumed tail curled over the back.",
+      "purpose": "Side",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same fox from behind, wings fully open: peach on its left, butter on its right, paired stars on each upper lobe, each side's edge stitched in its own Venus shape, the tail with its glowing tip.",
+      "purpose": "Back",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The fox Budling and the fox Bloom sitting side by side on one floor line, the Bloom 1.5× the Hatchling's height against the Budling's 1.25×, with its fuller mane and cheek tufts, and the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: wings fully spread at about 150% of body length, the upper and lower wings on each side separated, front paws away from the mane, each gap marked.",
+      "purpose": "Open front",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the wing roots beneath the shoulder marked as the attachment, the folded-wing envelope over the back, and the clearance between wings, ears and the tail marked.",
+      "purpose": "Open side",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted scarf, sitting over the mane and clear of the wing roots, with the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Wings",
+      "required": true,
+      "subject": "The four wings flat and open, close up: rounded upper lobes and scalloped lower edges, velvety felt, embroidered veins, smoky ember shading at the roots; the left pair peach with teardrop-stitched edges, the right pair butter with wave-stitched edges; two gold stars joined by thread on each upper lobe.",
+      "purpose": "Wings",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Five patterns",
+      "required": true,
+      "subject": "Five small sets of the same moth wings in plain cream, each with one pattern: half a spot on each side that meets when folded, paired stars joined by thread, interlocking rounded diamonds, three points in a triangle, mirrored crescents facing each other.",
+      "purpose": "Five patterns",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Ears and marks",
+      "required": true,
+      "subject": "Top row, four tall fox ears, each cream tuft embroidered in one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves. Bottom row, four small Bloom faces: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Ears and marks",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views with the plumed brush tail and its glowing cream tip: short and plump, tucked close; curled up over the back; long and sweeping out to the side.",
+      "purpose": "Mars tails",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Twilight flight",
+      "required": true,
+      "subject": "Flying low over a meadow at dusk, wings spread, the tail tip glowing like a candle and leaving a faint warm trail, seen at the distance the player usually sees it.",
+      "purpose": "Twilight flight",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Sheltered sleep",
+      "required": true,
+      "subject": "Asleep curled on the grass, the wings on one side folded over it like a little tent, nose in the tail, the tip glowing low.",
+      "purpose": "Sheltered sleep",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Chasing a shooting star",
+      "required": true,
+      "subject": "Leaping up in a twist after a small shooting star, wings open, mane flying, delighted.",
+      "purpose": "Chasing a shooting star",
+      "from": "CH-35 turnaround plan §4",
+      "references": [
+        "bloom",
+        "budling"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, the same colour on both sides' wings, crescents mixed with the stars, bare ears, the same ornament on both sides, claws, harsh fire or flame effects, redesign of the accepted face, mane, ears, socks, tail or wing shape. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "'Dusky' is read as smoky ember shading toward the wing roots over each person's colour.",
+    "Felt tint, glow and wick warmth are set in the renderer; heights and wingspan are estimates until modelled."
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-34-turnaround-r01",
+  "planSha256": "e7f53c2e37703661d1f40a1e3807d85cfa3c8647c36fd28d0e05abc7e9a0080e",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-34 fox Budling, Emberheart, unchanged in look: a small sitting plush fox of warm apricot nubbly wool felt with ember shading and hand stitching, 1.25× the Hatchling, head about 45% of its height, large developed upright ears with dark rims and cream inner tufts, a cream face mask, large dark eyes, a small dark nose, gentle smile, soft blush, a small layered cream chest ruff, dark cocoa socks and pads, a big fuller brush tail with a cream tip, and two folded feather-like wing buds with embroidered veins high on the back. Inherited traits for one invented couple: bud on its left peach, on its right butter yellow; left ear tuft embroidered with tapered teardrops, right with flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Apricot",
+      "hex": "#D99156",
+      "valueSource": "The accepted CH-34 sheet's own; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Ember",
+      "hex": "#B86B39",
+      "valueSource": "The accepted CH-34 sheet's own; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Cream",
+      "hex": "#F4DFC0",
+      "valueSource": "The accepted CH-34 sheet's own; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cocoa",
+      "hex": "#79513C",
+      "valueSource": "The accepted CH-34 sheet's own; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "role": "Accepted fox Budling. Keep face, ears, mask, ruff, socks, tail, felt and bud shape exactly; add the plan's genetics.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "role": "Accepted fox Hatchling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "role": "Accepted fox Bloom, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-34 — Fox Budling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The fox Budling sitting, facing straight on, as §2 with the couple of §3: a small gold crescent on the forehead, tapered teardrops embroidered in the left ear and flowing waves in the right, the peach bud peeking over its left shoulder and the butter bud over its right, the brush tail curled up beside it.",
+      "purpose": "Front",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same fox turned three-quarters to its right so its left side faces us: the teardrop ear, the peach bud, the chest ruff, the brush tail curling up with its cream tip.",
+      "purpose": "Three-quarter",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same fox in profile facing right: the upright ear, the muzzle, the bud on the upper back, the cocoa socks and the tail curled up behind.",
+      "purpose": "Side",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same fox from behind: the stitched seam, both ears, the two buds side by side (peach on its left, butter on its right), the brush tail with its cream tip.",
+      "purpose": "Back",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The fox Hatchling and the fox Budling sitting side by side on one floor line, the Budling 1.25× the Hatchling with fuller tail, bigger ears and its small ruff, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: front paws held away from the ruff and belly, the gaps at the armpits marked, the tail drawn clear of the haunch.",
+      "purpose": "Open front",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the bud bases on the upper back marked as attachment points, the tail root, and the clearance between the buds, ears and tail marked.",
+      "purpose": "Open side",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted sweater: the neck over the ruff, two holes for the buds, the tail left free, the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear ornaments",
+      "required": true,
+      "subject": "Four upright fox ears side by side, each with its cream inner tuft embroidered in one Venus shape: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves.",
+      "purpose": "Ear ornaments",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small fox faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown between the ears, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views, each with the brush tail and its cream tip: short and plump, tucked close; curled up over the back; long and sweeping out to the side.",
+      "purpose": "Mars tails",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Wing buds",
+      "required": true,
+      "subject": "The two folded buds close up from behind, layered felt with embroidered veins, one peach and one butter yellow. Then the same pair in sage and lavender, to show they take each person's colour.",
+      "purpose": "Wing buds",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Head tilt",
+      "required": true,
+      "subject": "Sitting with its head tilted far over, ears pricked, watching a small butterfly, seen at the distance the player usually sees it.",
+      "purpose": "Head tilt",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Pounce",
+      "required": true,
+      "subject": "Mid-pounce at something in the grass, front paws together, rump up, tail swept high.",
+      "purpose": "Pounce",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Hugging its tail",
+      "required": true,
+      "subject": "Curled up asleep, nose tucked into its own brush tail, hugging it with both front paws.",
+      "purpose": "Hugging its tail",
+      "from": "CH-34 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, matching bud colours, bare ears, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, ruff, socks, tail or felt. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "The in-game hybrid fox Budling is checked against this sheet once accepted.",
+    "Felt tint is set in the renderer; heights are estimates until modelled."
+  ]
+}

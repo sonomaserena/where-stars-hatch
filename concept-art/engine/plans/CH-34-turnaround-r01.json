@@ -1,0 +1,51 @@
+{
+  "code": "CH-34",
+  "revision": 1,
+  "category": "companion",
+  "title": "Fox Budling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-34-fox-budling.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/companions/CH-04-fox-family.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/companions/CH-35-fox-bloom.png",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "research/budlings/fox-budling-pilot.md",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "7e9e3db3a894ff550377d6ff3ccd7401dc2f4c94"
+    }
+  ],
+  "identity": "The accepted CH-34 fox Budling, Emberheart, unchanged in look: a small sitting plush fox of warm apricot nubbly wool felt with ember shading and hand stitching, 1.25× the Hatchling, head about 45% of its height, large developed upright ears with dark rims and cream inner tufts, a cream face mask, large dark eyes, a small dark nose, gentle smile, soft blush, a small layered cream chest ruff, dark cocoa socks and pads, a big fuller brush tail with a cream tip, and two folded feather-like wing buds with embroidered veins high on the back. Inherited traits for one invented couple: bud on its left peach, on its right butter yellow; left ear tuft embroidered with tapered teardrops, right with flowing waves; a small gold crescent on the forehead (air Moon); the brush tail curled up. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Apricot nubbly wool felt with ember shading and hand stitching; cream mask, tufts, ruff and tail tip; cocoa socks and pads; embroidered thread ornaments; gold crescent; layered felt wing buds with embroidered veins. Matte, visible fibre.",
+  "scale": "1.25× the fox Hatchling (game design §5). Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround; curious head tilt; pounce; asleep hugging its tail.",
+  "clearances": "Paws separate from ruff and belly; tail clear of the haunch; bud bases are attachment points clear of ears and tail; sweater over the ruff with bud holes and the tail free.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; buds in any two element colours.",
+  "sourceStatus": "CH-34 accepted December 11 (D-046); this redraw keeps its look and adds the couple's buds, ear ornaments, Moon mark and three Mars tails per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
