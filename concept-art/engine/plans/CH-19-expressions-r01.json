@@ -1,0 +1,35 @@
+{
+  "code": "CH-19",
+  "revision": 1,
+  "category": "expression",
+  "title": "The Mothkeeper — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "commit": "dbb7ccde7f9ea24dfa498a8cc8cb6f86ebdafeee"
+    },
+    {
+      "path": "concept-art/characters/CH-19-the-mothkeeper.png",
+      "commit": "dbb7ccde7f9ea24dfa498a8cc8cb6f86ebdafeee"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "dbb7ccde7f9ea24dfa498a8cc8cb6f86ebdafeee"
+    },
+    {
+      "path": "design/doll-skin.md",
+      "commit": "dbb7ccde7f9ea24dfa498a8cc8cb6f86ebdafeee"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "dbb7ccde7f9ea24dfa498a8cc8cb6f86ebdafeee"
+    }
+  ],
+  "identity": "Same established Mothkeeper: deep warm-brown fine matte felt, sleepy dark stitched oval eyes, center-part dark-brown yarn twists with muted bead ends and low plum velvet bow, dusty plum rib knit and indigo outer cloak with lilac lining and amber stitchwork, gray wide trousers and plum shoes. Preserve calm posture, deep complexion, exact hair and clothing. No daylight redesign, wings, wizard props or changed character.",
+  "materials": "Matte wool felt, dark twists, muted beads, plum velvet, embroidered indigo cloth.",
+  "scale": "Matched head framing with four full-body moments and two still-read examples.",
+  "states": "Sleepy Neutral; Good Morning; Just About to Settle; Oh, You’re Early; A Private Joke; Not Quite Noon; Two Tonight",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or costume variation, no seasonal recolor.",
+  "sourceStatus": "Next concept art requested; separate from approved turnaround."
+}

@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-19-expressions-r01",
+  "planSha256": "1fb93afd62fb3f5c79c804d31259cba3e4f8d91fe80a208ebb9daa993853b8f7",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Same established Mothkeeper: deep warm-brown fine matte felt, sleepy dark stitched oval eyes, center-part dark-brown yarn twists with muted bead ends and low plum velvet bow, dusty plum rib knit and indigo outer cloak with lilac lining and amber stitchwork, gray wide trousers and plum shoes. Preserve calm posture, deep complexion, exact hair and clothing. No daylight redesign, wings, wizard props or changed character.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-19-identity-turnaround-r01.png",
+      "role": "Current accepted character turnaround.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-19-the-mothkeeper.png",
+      "role": "Original source for tools, ribbon study and existing expression range only.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-19 — The Mothkeeper expressions",
+    "expressions.sidebar.character-text": "Approved Mothkeeper; no redesign.",
+    "expressions.sidebar.reading-text": "Sleepy warmth, dry amusement and rare bright delight.",
+    "expressions.sidebar.controls-text": "Stable felt, bow, cloak and framing.",
+    "expressions.sidebar.sources-text": "Concept only; no rig, timing or phone validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Sleepy Neutral",
+      "required": true,
+      "subject": "Half-lidded resting gaze and nearly level tiny smile.",
+      "purpose": "Sleepy Neutral",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Good Morning",
+      "required": true,
+      "subject": "Lids open a touch, warm quiet smile, keep unhurried posture.",
+      "purpose": "Good Morning",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Just About to Settle",
+      "required": true,
+      "subject": "Gaze drops and one brow settles, lips still.",
+      "purpose": "Just About to Settle",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Oh, You’re Early",
+      "required": true,
+      "subject": "Gentle slight eyebrow lift and a tiny embroidered O, no wide-eyed alarm.",
+      "purpose": "Oh, You’re Early",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "A Private Joke",
+      "required": true,
+      "subject": "One corner of small smile tips upward, dry amusement.",
+      "purpose": "A Private Joke",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Not Quite Noon",
+      "required": true,
+      "subject": "Brow rises sadly at one end, eyelids narrow, small soft downturn; no glare.",
+      "purpose": "Not Quite Noon",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Two Tonight",
+      "required": true,
+      "subject": "Open lids and a rare bigger stitched smile, not a shout, no teeth.",
+      "purpose": "Two Tonight",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "First Lantern",
+      "required": true,
+      "subject": "Bends slightly to the original little lantern on crook, relaxed stance.",
+      "purpose": "First Lantern",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Watching It Settle",
+      "required": true,
+      "subject": "Settles by the original lantern, hands folded; one moth resting near lantern without motion lines.",
+      "purpose": "Watching It Settle",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "A Step of Her Own",
+      "required": true,
+      "subject": "One small self-amused dance step, sleeves kept plainly cloth.",
+      "purpose": "A Step of Her Own",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Finish the Toast",
+      "required": true,
+      "subject": "Seated with a plate and a single plain piece of toast, ordinary quiet pause, no new inventory or animation.",
+      "purpose": "Finish the Toast",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small and Silent",
+      "required": true,
+      "subject": "Three minis: sleepy neutral, surprise, delighted; retain asymmetry.",
+      "purpose": "Small and Silent",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still busts: kind dusk welcome and private joke, differentiated by eyes and smile; no motion.",
+      "purpose": "Still Reads",
+      "from": "CH-19 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No change to complexion or silhouette, no actual wings, magic, realistic teeth, new costume, or text inside illustrations.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "animation, timing, mobile readability and prop pickup await production."
+  ]
+}
