@@ -470,3 +470,18 @@ The specification is [The Herbal](living-rhythm.md#6b-the-herbal-plants-in-the-f
 Every attribution was checked against the text of Culpeper's *Complete Herbal* (Project Gutenberg #49513) before being written down. One recalled attribution was wrong. Culpeper gives chamomile no planet: he only reports, scornfully, that the Egyptians gave it to the Sun. It ships as a reported tradition, labelled as one. Fictional plants (whispering tree, cloudblossom, moonleaf, Moonbell, Mooncap) get house-invented planets, never presented as herbal tradition. Only planets are borrowed. No remedy, edibility or medicinal claim appears anywhere.
 
 Design only. No art, generation or game code is authorized by this record.
+
+## D-069 · The Herbal's words
+
+**December 21, 2026. Founder direction, Claude writing.** Serena: “Write the herbal page lines in the house voice.” Every Herbal page from [D-068](#d-068--the-herbal-plants-join-the-field-journal-with-their-planets-from-the-old-herbals) now has its words, in `HERBAL` in `game/src/core/content.js`: 30 pages (twelve flowers, six fungi, six woodland plants, six trees), each in the Fireside Voice's naturalist manner, plus the margin line for every plant with a planet, the contact line, and the pressing, sketching, pairing, seasonal and ring lines.
+
+What was settled in the writing:
+
+- Margin lines come in four kinds, and the wording keeps them apart. Checked attributions say “In the old herbals.” The lantern willow borrows the willow's planet and says so. Chamomile is told as a report. Plants no herbal knew say “The old herbals never met…” and then give the garden's own lore.
+- The contact line borrows the Almanac Tale's distances from 4A.11 and ends on the real term.
+- Fungi are sketched, never picked. The moonleaf shrub shares the moonleaf tree's Moon.
+- Chamomile's joke lands on the herbalist, not on the Egyptians.
+- Resident margin lines are the Volumes' own where they fit: Juniper's spring tree line, Fern's two lines and Clover's “I drew it upside down.” The Gardener's rearranging, the Mothkeeper's breakfast and Clover's dandelion caption are close adaptations within the Volumes' voice and humour.
+- No exclamation marks, though Juniper and Clover are allowed them.
+
+The voice check passes, and a new `game/test/herbal.test.js` keeps each margin line the kind it claims to be. Copy only: the feature itself isn't built.

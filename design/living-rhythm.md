@@ -112,7 +112,7 @@ Soundscape: gentle intermittent dove coos in daytime, soft owl calls on eligible
 
 **Founder-approved December 21, 2026.** The Field Journal gains a plant section, the Herbal. It isn't a new book, and the rule against additional collection books stands. Flowers, fungi, woodland plants and trees from §2 each get a page in the naturalist's manner of the Fireside Voice: what, where, when and one observed detail.
 
-**Pressing.** A plant's page is filled by pressing a specimen into the journal. The page keeps the actual pressing: the colour it was picked in, its state (bud, bloom, seed head, fiddlehead) and the season. In a shared garden each person presses their own, and a finished page shows the two pressings side by side, each held by a thread in its presser's colour. A solo page is complete with one pressing and shows no empty slot. A later pressing in another season adds a seasonal variant to the page. Variants are a pleasure, never a requirement. Pressing never removes a plant from the world. Seasonal plants such as the snowdrop follow §6: one pressing in any season completes the page, and missed seasons have a revisit route.
+**Pressing.** A plant's page is filled by pressing a specimen into the journal. The page keeps the actual pressing: the colour it was picked in, its state (bud, bloom, seed head, fiddlehead) and the season. In a shared garden each person presses their own, and a finished page shows the two pressings side by side, each held by a thread in its presser's colour. A solo page is complete with one pressing and shows no empty slot. A later pressing in another season adds a seasonal variant to the page. Variants are a pleasure, never a requirement. Pressing never removes a plant from the world. Fungi are sketched, not picked, and a sketched page works the same way. Seasonal plants such as the snowdrop follow §6: one pressing in any season completes the page, and missed seasons have a revisit route.
 
 **The planet note.** Seventeenth-century herbals gave plants ruling planets, the garden half of the almanac tradition the Almanac Tale already speaks (4A.06). Each page with a planet carries one margin note in that register: *"In the old herbals, the violet belonged to Venus."* If the pair has a real synastry contact involving that planet, either person's, the note adds one line naming the tightest such contact by owner and distance in the house manner, and **See the connection** opens it in Our Chart. Time-dependent placements follow the existing unknown-birth-time rules. With no qualifying contact the note simply stays a note. It's a garnish, not a gate, so it needs no symbolic fallback and never gets one. Only planets are borrowed. Remedies, edibility and medicinal claims never appear, which matters most for foxglove.
 
@@ -130,6 +130,7 @@ Soundscape: gentle intermittent dove coos in daytime, soft owl calls on eligible
 | Buttercup | BOT-011 | Mars | Culpeper, CROWFOOT, whose many names include Gold Cups and Butterflowers: “This fiery and hot-spirited herb of Mars” |
 | Ivy | BOT-028 | Saturn | Culpeper, IVY: “under the dominion of Saturn” |
 | Moss cushion | BOT-032 | Saturn | Culpeper, MOSSES: “All sorts of Mosses are under the dominion of Saturn” |
+| Moonleaf shrub | BOT-029 | Moon | House invention, with the moonleaf tree |
 | Lantern willow | T02 | Moon | Borrowed from Culpeper's THE WILLOW TREE: “The Moon owns it.” The lantern willow is fictional; the note says it's the willow's planet |
 | Chamomile | BOT-017 | Sun, as reported | Culpeper names no ruler. He reports that the Egyptians dedicated it to the Sun, and scoffs at them. The note says exactly that |
 | Whispering tree | T05 | Sun | House invention: it leans toward the light |
@@ -148,15 +149,13 @@ House inventions are written as the garden's own lore, never as herbal tradition
 
 **Completion.** Herbal pages count toward the Field Journal's existing ending. The naturalist's wall plate can display a favourite pressing. No new reward or currency.
 
-Illustrative, in the house voice:
+**The words** (D-069) are written and live in `HERBAL` in [game/src/core/content.js](../game/src/core/content.js): every page, the margin lines, the pressing, sketching, pairing and ring lines, and the contact line. `game/test/voice.test.js` and `game/test/herbal.test.js` check them. One page, as a pair would see it:
 
-> Violet. In the shade under the whispering tree, in March. It kept its face turned down, as if it were listening.
+> **Violet.** Whispering Grove, in the shade. Early spring. It keeps its face turned down, as if it were listening.
 >
-> *In the old herbals, the violet belonged to Venus. Ada’s Venus and Rio’s Moon sit a third of the way round.* See the connection
+> *In the old herbals, the violet belonged to Venus. Ada’s Venus and Rio’s Moon sit a third of the way round, an easy distance for getting along. Astrologers call this a trine.* See the connection
 
-> *Chamomile. An old herbalist wrote that the Egyptians gave it to the Sun. He didn't believe a word of it.*
-
-Scope: design specification only. No art, mesh, generation or game code is authorized here. Player-facing lines are drafted at implementation under D-064 and checked by `game/test/voice.test.js`.
+Scope: no art, mesh, generation or game behaviour is authorized here. The copy waits in `content.js` until the feature is built.
 
 ## 7. Production and verification
 
