@@ -1,0 +1,31 @@
+{
+  "code": "CH-24",
+  "revision": 1,
+  "category": "people",
+  "title": "Peregrine — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "commit": "928304c6cae75f3f4f8d774872e4ceeec9f5576e"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "928304c6cae75f3f4f8d774872e4ceeec9f5576e"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "928304c6cae75f3f4f8d774872e4ceeec9f5576e"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "928304c6cae75f3f4f8d774872e4ceeec9f5576e"
+    }
+  ],
+  "identity": "Exact Peregrine traveling musician, in their forties: warm tan rosy felt, dark oval eyes, side-swept dark brown yarn and silver temples, one central bell-tipped braid, cream knitted wrap with a single long fringed left rear tail, open ochre/rust/teal/plum stitched travelling coat with ink cuffs, indigo knit, loose charcoal trousers, caramel stitched boots.",
+  "materials": "Dark Brown Yarn, Warm Tan Felt, Mustard Felt, Rust Felt, Muted Teal Felt, Plum Felt, Ink-Blue Knit, Cream Knit.",
+  "scale": "Illustrative comparison only.",
+  "states": "Four neutral views, scarf and braid construction, and three traveling musician gestures.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No redesign or new wardrobe.",
+  "sourceStatus": "Established CH-24 and Resident Bible II §8 govern. Concept only."
+}

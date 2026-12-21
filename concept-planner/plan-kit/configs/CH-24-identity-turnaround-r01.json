@@ -1,0 +1,118 @@
+{
+  "plan": "CH-24-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-24 turnaround supplement §4",
+  "consistency": "Exact Peregrine traveling musician, in their forties: warm tan rosy felt, dark oval eyes, side-swept dark brown yarn and silver temples, one central bell-tipped braid, cream knitted wrap with a single long fringed left rear tail, open ochre/rust/teal/plum stitched travelling coat with ink cuffs, indigo knit, loose charcoal trousers, caramel stitched boots.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "role": "Approved Peregrine appearance and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Dark Brown Yarn",
+      "hex": "#4E3727",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#C4874F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Mustard Felt",
+      "hex": "#CB922E",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Rust Felt",
+      "hex": "#A55635",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Muted Teal Felt",
+      "hex": "#496A6D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Plum Felt",
+      "hex": "#75465B",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Ink-Blue Knit",
+      "hex": "#354360",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Cream Knit",
+      "hex": "#E4D2B1",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-24 — Peregrine",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-24",
+    "revision": 1,
+    "category": "people",
+    "title": "Peregrine — Turnaround Supplement",
+    "sourceCommit": "928304c6cae75f3f4f8d774872e4ceeec9f5576e",
+    "references": [
+      "concept-art/characters/CH-24-peregrine.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Dark Brown Yarn, Warm Tan Felt, Mustard Felt, Rust Felt, Muted Teal Felt, Plum Felt, Ink-Blue Knit, Cream Knit.",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views, scarf and braid construction, and three traveling musician gestures.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No redesign or new wardrobe.",
+    "sourceStatus": "Established CH-24 and Resident Bible II §8 govern. Concept only."
+  }
+}

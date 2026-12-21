@@ -4251,6 +4251,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-24-peregrine.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-24-identity-turnaround-r01.md"
       ]
     },
     {

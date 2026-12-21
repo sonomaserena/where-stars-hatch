@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-24-identity-turnaround-r01",
+  "planSha256": "1b6830cc185b9ec43b880f2ced4ca633ca50df741a1b5feb1dc7060c0fd0b0c4",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact Peregrine traveling musician, in their forties: warm tan rosy felt, dark oval eyes, side-swept dark brown yarn and silver temples, one central bell-tipped braid, cream knitted wrap with a single long fringed left rear tail, open ochre/rust/teal/plum stitched travelling coat with ink cuffs, indigo knit, loose charcoal trousers, caramel stitched boots.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Dark Brown Yarn",
+      "hex": "#4E3727",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#C4874F",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Mustard Felt",
+      "hex": "#CB922E",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Rust Felt",
+      "hex": "#A55635",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Muted Teal Felt",
+      "hex": "#496A6D",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Plum Felt",
+      "hex": "#75465B",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Ink-Blue Knit",
+      "hex": "#354360",
+      "valueSource": "Illustrative approximation."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Cream Knit",
+      "hex": "#E4D2B1",
+      "valueSource": "Illustrative approximation."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-24-peregrine.png",
+      "role": "Approved Peregrine appearance and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-24 — Peregrine",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral standing figure, empty hands, open coat, indigo knit and short front scarf ends.",
+      "purpose": "Front",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Turn without moving coat fittings or changing the silver-temple silhouette.",
+      "purpose": "Three-quarter",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Profile with the hanging bell braid distinct from the scarf tail and no held props.",
+      "purpose": "Side",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True rear, one bell braid from the centre and main scarf tail over the left back; no face.",
+      "purpose": "Back",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative Scale",
+      "required": true,
+      "subject": "Illustrative common baseline: Peregrine and accepted adult player. Not a height measurement.",
+      "purpose": "Relative Scale",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open Front",
+      "required": true,
+      "subject": "Open coat shows front seam, knit and cuffs; no new closure.",
+      "purpose": "Open Front",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Seated Side",
+      "required": true,
+      "subject": "Seated profile demonstrates drape with the original lute, not measured clearance.",
+      "purpose": "Seated Side",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Scarf & Braid Joins",
+      "required": true,
+      "subject": "Rear diagram shows knitted tail and central braid hanging apart with three small bells.",
+      "purpose": "Scarf & Braid Joins",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measurements."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Silver & Yarn",
+      "required": true,
+      "subject": "Deep brown yarn and visible silver at the temple.",
+      "purpose": "Silver & Yarn",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Patch Seams",
+      "required": true,
+      "subject": "Felt patch junctions and golden stitch thread.",
+      "purpose": "Patch Seams",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Fringe & Knit",
+      "required": true,
+      "subject": "Cream fringe against indigo knit.",
+      "purpose": "Fringe & Knit",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Braid Bells",
+      "required": true,
+      "subject": "Simple brass bells tied at the end of the low braid.",
+      "purpose": "Braid Bells",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Catching a Tune",
+      "required": true,
+      "subject": "Pause and lift a hand gently toward the ear, caught by birdsong.",
+      "purpose": "Catching a Tune",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Noting Birdsong",
+      "required": true,
+      "subject": "Bring a pencil to the held paper strip, no legible writing.",
+      "purpose": "Noting Birdsong",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Playing Softly",
+      "required": true,
+      "subject": "Seated with the round dark blue lute, one hand at neck and other at strings; legacy prop design governs.",
+      "purpose": "Playing Softly",
+      "from": "CH-24 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign or props in neutral master views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Scale, joint clearance, costume movement and playing motion require later model tests."
+  ]
+}
