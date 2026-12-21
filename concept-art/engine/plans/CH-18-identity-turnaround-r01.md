@@ -68,3 +68,7 @@ Handmade storybook Cartographer on parchment, exact existing identity. Four neut
 ## Handoff
 
 Keep the original reference, tools and game unchanged. Expressions remain separate.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Cartographer turnaround supplement as concept art. Momo and Selvedge opened the exact sheet and confirmed the shared design, braid, scarf, diagonal strap and single case in four neutral views; the relative scale, three poses, three construction groups, four close-ups and eight chips are present. The map-folding cue shows a partly open map and the construction pose has a modest arm spread. The existing identity and tool sheet remains authoritative. No garment fit, color calibration, animation or game behavior was verified.

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-18-identity-turnaround-r01",
-  "planSha256": "e0126d907de876cccb2bb0fe350b38fd76756d05193b1dcce210b998d31f189f",
+  "planSha256": "d491f19e67eeddef53aac41a301876c2cc9bd945a9b65a831deab4d91fa6b2c9",
   "family": "character-turnaround@1",
   "author": "Momo",
   "layout": {
