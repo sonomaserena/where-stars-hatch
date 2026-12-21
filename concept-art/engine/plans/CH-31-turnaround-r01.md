@@ -101,3 +101,7 @@ A warm storybook character turnaround of a small sitting plush bear fairy of hon
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-31 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted The Clover Guardian r01 as concept art. Momo and Selvedge verified the clover crown, gold crescent, distinct wing edges and rounded interlocking diamonds on the main wings. The alternate star panel does not clearly show its connecting stitch, the joining halves use simplified wing shapes, and the technical sketches use simplified diamonds. For production markings the brief governs; no geometry or fit was validated. The older accepted sheet and the game are unchanged.

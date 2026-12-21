@@ -96,3 +96,7 @@ A warm storybook character turnaround of a small sitting plush bear of honey-tan
 ## Handoff
 
 Saved with its brief and guide, approved and pushed; Momo picks it up from the repository. The accepted CH-30 sheet is preserved. No game change.
+
+## Review record
+
+- 2026-12-21: Serena accepted The Woodland Bear r01 as concept art. Momo and Selvedge verified the sprig/sage and scallop/lavender sidedness, gold crescent, closed buds, cream pom and supporting studies. Scale and sweater sketches illustrate design targets, not measured clearance or fit. The older accepted sheet and the game are unchanged.

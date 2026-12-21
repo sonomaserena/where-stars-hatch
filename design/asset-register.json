@@ -4473,9 +4473,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-30-bear-budling.png"
+        "concept-art/companions/CH-30-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-30-turnaround-r01.md"
@@ -4505,9 +4505,9 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-31-bear-bloom.png"
+        "concept-art/companions/CH-31-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-31-turnaround-r01.md"
