@@ -4268,10 +4268,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
+      "referencePaths": [
+        "concept-art/characters/CH-24-expressions-r01.png"
+      ],
       "planPaths": [
         "concept-art/engine/plans/CH-24-expressions-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 supersedes the original expression and gesture studies only. The approved turnaround and original standalone lute, scarf tail, bell braid, paper strips and pencil remain authoritative."
     },
     {
       "id": "CH-25-identity-turnaround",
