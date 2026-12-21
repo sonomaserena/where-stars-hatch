@@ -1,0 +1,71 @@
+{
+  "code": "CH-06",
+  "revision": 1,
+  "category": "expression",
+  "title": "Bunny Hatchling — expression sheet",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/engine/brief.mjs",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/companions/model-views/CH-06-hatchling-model-views.png",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "assets/hatchlings/hatchling-bunny.glb",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/companions/CH-08-hatchling-expressions.png",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-06-hatchling-turnaround-r01.md",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "game/src/core/creatures.js",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    },
+    {
+      "path": "game/src/core/expressions.mjs",
+      "commit": "cd1beaedbdf4a60bdca6ab9989ce9e07bc22d914"
+    }
+  ],
+  "identity": "The bunny Hatchling as the accepted game model assets/hatchlings/hatchling-bunny.glb (SHA-256 808dada7…) is shaped, per its clay model views, with CH-06 and CH-08 behind it, wearing the CH-28 couple: tiny compact plump sitting plush bunny of pearl-white felt with stitched seams, the very round head nearly as wide as the body, very full rosy cheeks, tall upright pink-lined ears (left embroidered with tiny teardrops, right with tiny scallops), large dark oval eyes with one white highlight, tiny pink nose, small w mouth, tiny paws together, round back feet, small round pom-pom tail. Ears bend at the middle, never at the roots. No wing buds. Face panels: front-facing head and shoulders at one scale with eyes on one line and the ear tips in frame. Body panels: one figure scale on one ground line. Matte felt, parchment ground, soft even light. Fourteen canonical states: neutral, happy, delighted, curious, sleepy, startled/surprised, content, affectionate, mischievous, determined, bashful, confused, proud, upset/pouty.",
+  "materials": "Matte pearl felt, no fur shine; glossy dark eyes only. Game reference colours: base #F2E7D5, belly #FFF5E7, inner ear #E9AAA9, tip #FFF8EE, nose #C77F85, blush #ED9BA2, eyes #3b2f4a. Coat, cheeks, pom-pom and ear ornaments are chart-driven and never change with expression.",
+  "scale": "Front-facing head-and-shoulders framing for every face panel at one scale and camera, eyes on one line, ear tips in frame; full-body panels at one figure scale on one ground line. Head about 50% of body height excluding ears.",
+  "states": "Neutral reference; 6 + 7 expression panels; four body poses (sleepy stretch, ear twitch, gentle hop, loaf); a muted happy still and a reduced-motion held sleepy-stretch pose; two five-step strips, delighted to neutral and startled to neutral.",
+  "clearances": "Character reference, not a physical asset. The model exists with four leg chains and ears that sway at the middle joints, never the roots; the game drives lid, head roll, ear lift and mouth width, plus breathing, tail, ear sway and a reduced-motion hold. Mouth shapes, wink, gaze, cheek puff and pom-pom puff are targets beyond the rig.",
+  "variation": "Lid and mouth curves, smile size, ear bend and blush strength may be refined, keeping states distinct, CH-08's face language and the model's identity. Changing the state list, framing, anatomy or colours needs a new revision.",
+  "sourceStatus": "Model views, CH-06, CH-08 and game code inspected firsthand by Claude Code at cd1beae. Pattern from the founder-approved CH-04-hatchling-expressions r02. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

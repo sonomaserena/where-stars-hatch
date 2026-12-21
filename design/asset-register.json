@@ -4328,7 +4328,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.md",
+        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.json",
+        "concept-art/engine/plans/CH-04-hatchling-expressions-r02.guide.json"
+      ]
     },
     {
       "id": "CH-34-turnaround",
@@ -4560,7 +4565,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md",
+        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.json",
+        "concept-art/engine/plans/CH-06-hatchling-expressions-r01.guide.json"
+      ]
     },
     {
       "id": "CH-28-turnaround",
