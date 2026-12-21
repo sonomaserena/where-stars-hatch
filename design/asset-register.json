@@ -4674,6 +4674,11 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-32-axolotl-budling.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-32-turnaround-r01.md",
+        "concept-art/engine/plans/CH-32-turnaround-r01.json",
+        "concept-art/engine/plans/CH-32-turnaround-r01.guide.json"
       ]
     },
     {

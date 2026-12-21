@@ -1,0 +1,47 @@
+{
+  "code": "CH-32",
+  "revision": 1,
+  "category": "companion",
+  "title": "Axolotl Budling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "d35dd6cd990315bc08336adb9bcf91b696ebda24"
+    }
+  ],
+  "identity": "The accepted CH-32 axolotl Budling, The Pond Blossom, unchanged in look: a small sitting plush axolotl of soft rose velvety short-pile felt with a pale pearl-cream underside and hand stitching down the back, nose to rump about 135% of the Hatchling, a broad low-set smiling face with large dark oval eyes and soft blush, a full rounded teardrop torso, four webbed mitten paws with rounded toes and embroidered pads, three layered flower-petal gill frills on each side in deeper rose with embroidered veins, a broad flowing layered scalloped tail fin, two compact folded water-lily wing buds on the upper back, pale pearly speckles on the back as family shading. No scales, nothing wet or rubbery. Inherited traits for one example couple: no forehead star; lavender freckles across the top of each cheek (water Moon); frills on its left edged in flowing waves, on its right in soft scallops; bud on its left lavender, on its right sage, each plain pearlescent felt with one faint crescent facing the other; long sweeping tail fin. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "materials": "Soft rose velvety short-pile plush with satin and pearlescent accents; pearl-cream underside; deeper rose petal frills and tail fin with embroidered veins and edges; pearlescent felt water-lily buds. Matte to soft satin, visible pile.",
+  "scale": "Nose-to-rump length about 135% of the axolotl Hatchling (D-029). Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround; pond paddle; asleep on a lily pad; frills fanned with delight.",
+  "clearances": "Frills separate from cheeks and shoulders; paws separate from the belly; bud bases are attachment points clear of frills and fin; sweater with a wide neck, bud holes and the fin free.",
+  "variation": "Four Venus frill ornaments by element and side; four Moon marks; three Mars fin forms; buds in any two element colours, plain or hinting at the Bloom's pattern.",
+  "sourceStatus": "CH-32 accepted December 11 (D-046) under D-029; this redraw keeps its look and removes the teal, the bud diamonds and the forehead star, and adds the three Mars fins per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

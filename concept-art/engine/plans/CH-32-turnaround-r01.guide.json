@@ -1,0 +1,330 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-32-turnaround-r01",
+  "planSha256": "a27b2733cdd0f2c24e40d283e791bea7a543f18e6bcb2d5554c6e37e8bd03d26",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-32 axolotl Budling, The Pond Blossom, unchanged in look: a small sitting plush axolotl of soft rose velvety short-pile felt with a pale pearl-cream underside and hand stitching down the back, nose to rump about 135% of the Hatchling, a broad low-set smiling face with large dark oval eyes and soft blush, a full rounded teardrop torso, four webbed mitten paws with rounded toes and embroidered pads, three layered flower-petal gill frills on each side in deeper rose with embroidered veins, a broad flowing layered scalloped tail fin, two compact folded water-lily wing buds on the upper back, pale pearly speckles on the back as family shading. No scales, nothing wet or rubbery. Inherited traits for one example couple: no forehead star; lavender freckles across the top of each cheek (water Moon); frills on its left edged in flowing waves, on its right in soft scallops; bud on its left lavender, on its right sage, each plain pearlescent felt with one faint crescent facing the other; long sweeping tail fin. Celestial Folkcraft plush, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Marshmallow pink",
+      "hex": "#F5D7DF",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Lotus rose",
+      "hex": "#E7ABC7",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Pearl cream",
+      "hex": "#FFF2EB",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Petal blush",
+      "hex": "#E99AB4",
+      "valueSource": "The accepted CH-32 sheet's own; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth; replaces Moonwater Teal."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-32-axolotl-budling.png",
+      "role": "Accepted axolotl Budling. Keep face, body, gills, paws, fin and plush exactly; remove the teal, bud diamonds and forehead star and follow the plan's genetics.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "role": "Accepted axolotl Hatchling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-33-axolotl-bloom.png",
+      "role": "Accepted axolotl Bloom, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-32 — Axolotl Budling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The axolotl Budling sitting, facing straight on, as §2 with the couple of §3: no forehead star, lavender freckles across the top of each cheek, the frills on its left edged in waves and on its right in scallops, the two water-lily buds just showing over the shoulders, lavender on its left and sage on its right.",
+      "purpose": "Front",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same axolotl turned three-quarters to its right so its left side faces us: the wave-edged frills, the lavender bud with its faint crescent, the long sweeping tail fin curving round.",
+      "purpose": "Three-quarter",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same axolotl in profile facing right: the teardrop body, the webbed paws, the bud on the upper back, the tail fin sweeping long behind.",
+      "purpose": "Side",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same axolotl from behind: the stitched back seam, the pearly speckles, the frills fanning on both sides, the two buds side by side (lavender on its left, sage on its right) each with one faint crescent facing the other, the tail fin spread wide.",
+      "purpose": "Back",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The axolotl Hatchling and the axolotl Budling side by side on one floor line, the Budling about 135% of the Hatchling nose to rump and visibly fuller, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: the three frills on each side fanned out clear of the cheeks and shoulders, front paws held away from the belly, each gap marked.",
+      "purpose": "Open front",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the bud bases on the upper back marked as attachment points, the tail fin's root, and the clearance between the buds, the frills and the fin marked.",
+      "purpose": "Open side",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted sweater: a wide neck that clears the frills, two holes for the buds, the tail fin left free, the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Frill ornaments",
+      "required": true,
+      "subject": "Four single rose petal-frills side by side, each edged in one Venus shape in embroidery: tapered teardrops, rounded botanical leaves, soft scallops, flowing waves. Then one head from the front with waves on its left frills and scallops on its right.",
+      "purpose": "Frill ornaments",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small axolotl faces from the front, the same face each time, framed by the frills: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars fins",
+      "required": true,
+      "subject": "Three side views of the rump, each with the broad scalloped fin: short and rounded, held close; carried in an upward curl; long and sweeping out behind.",
+      "purpose": "Mars fins",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Wing buds",
+      "required": true,
+      "subject": "The two folded water-lily buds close up from behind, pearlescent felt, one lavender and one sage, each with one faint crescent facing the other. Then the same pair plain in peach and butter yellow, to show they take each person's colour and can stay unmarked.",
+      "purpose": "Wing buds",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Pond paddle",
+      "required": true,
+      "subject": "Paddling at the surface of the pond among lily pads, frills fanned, paws working, little bubbles, seen at the distance the player usually sees it.",
+      "purpose": "Pond paddle",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Blossom rest",
+      "required": true,
+      "subject": "Asleep on a lily pad, curled round with the long fin wrapped over its paws, frills folded soft.",
+      "purpose": "Blossom rest",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Playful pop",
+      "required": true,
+      "subject": "Sitting up, frills fanned wide and trembling with delight, the buds twitching.",
+      "purpose": "Playful pop",
+      "from": "CH-32 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, teal or turquoise, diamonds on the buds, a forehead star, the same ornament on both sides' frills, scales, claws, wet or rubbery surfaces, redesign of the accepted face, body, gills, paws, fin or plush. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Felt tint and freckle colour are set in the renderer.",
+    "Lengths are estimates until modelled."
+  ]
+}
