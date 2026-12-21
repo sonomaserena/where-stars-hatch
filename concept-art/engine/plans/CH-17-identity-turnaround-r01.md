@@ -67,3 +67,7 @@ Exact handmade Gardener design. Parchment, restrained gold rules and ink-blue he
 ## Handoff
 
 Preserve original master and original tool art. No gameplay changes.
+
+## Review record
+
+- 2026-12-21: Serena accepted this turnaround supplement as concept art. Momo and Selvedge opened and checked the exact sheet: four matching neutral views, one player comparison, three pose studies, three construction groups, four close-ups and eight chips. The cream cuffs are more prominent than on some original views; topstitch and crescent spacing are illustrative. The original identity and tool art remain authoritative. No dimensions, fit, garment clearance, color calibration or game behavior were verified.

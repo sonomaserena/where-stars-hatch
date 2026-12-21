@@ -3973,9 +3973,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-17-the-gardener.png"
+        "concept-art/characters/CH-17-the-gardener.png",
+        "concept-art/characters/CH-17-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-17-identity-turnaround-r01.md"
