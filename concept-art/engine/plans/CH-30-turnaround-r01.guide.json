@@ -1,0 +1,330 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-30-turnaround-r01",
+  "planSha256": "5dcfbce40ea088e1f793057d9dded014050fd00c4b8d4cf05cae00e4ce4f8d51",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-30 bear Budling, The Woodland Bear, unchanged in look: a small sitting plush bear of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.25× the Hatchling, head about 45% of its height, round rose-lined ears, large dark oval eyes, a cream oval muzzle with a small dark nose and gentle smile, soft blush, a plump belly with a cream oval patch, big soft paws with cream pads and rose toe beans, a round cream pom-pom tail, and two folded leaf-shaped wing buds about 18% of body height, embroidered with a central vein, high on the back. The roundest family. Inherited traits for the accepted sheet's example couple: left bud sage, right bud lavender; left ear a rounded botanical sprig, right ear soft scallops; a small gold crescent embroidered on the forehead (air Moon); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Honey wool",
+      "hex": "#C99B68",
+      "valueSource": "The accepted CH-30 sheet's own Honey Wool; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Oatmeal cream",
+      "hex": "#F1DFC4",
+      "valueSource": "The accepted CH-30 sheet's own Oatmeal Cream; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Moon gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Starlight Gold from the accepted CH-29 sheet; the air-Moon crescent; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Eye brown",
+      "hex": "#231309",
+      "valueSource": "Sampled from the accepted CH-30 eye; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Fire peach",
+      "hex": "#FF9F86",
+      "valueSource": "STAR_COLOURS.fire, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Earth sage",
+      "hex": "#98CC86",
+      "valueSource": "STAR_COLOURS.earth, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Air butter",
+      "hex": "#FFD866",
+      "valueSource": "STAR_COLOURS.air, game/src/core/hatching.js."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Water lavender",
+      "hex": "#AD94EA",
+      "valueSource": "STAR_COLOURS.water, game/src/core/hatching.js."
+    }
+  },
+  "references": [
+    {
+      "id": "budling",
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "role": "Accepted bear Budling. Keep face, ears, muzzle, belly patch, paws, felt and leaf buds exactly; make the crescent gold and follow the plan's genetics.",
+      "required": true
+    },
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Accepted bear Hatchling, for the scale lineup and continuity.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "role": "Accepted bear Bloom, for lineage continuity only.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the shoe at the edge of the scale panel.",
+      "required": false
+    },
+    {
+      "id": "birdsong",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Mrs. Birdsong's knitting, for the sweater fit diagram.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-30 — Bear Budling",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "The bear Budling sitting, facing straight on, as §2 with the couple of §3: a gold embroidered crescent on the forehead, a botanical sprig in the left ear and soft scallops in the right, the sage and lavender leaf buds peeking over the shoulders.",
+      "purpose": "Front",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same bear turned three-quarters to its left, the sage bud, the left ear's sprig and the pom-pom tail showing.",
+      "purpose": "Three-quarter",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same bear in profile facing right: the round ear, the muzzle, the leaf buds on the upper back, the plump belly, the big paw and the pom-pom tail.",
+      "purpose": "Side",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same bear from behind: the centre seam, both round ears, the two leaf buds side by side between the shoulders (sage on its left, lavender on its right), the pom-pom tail low.",
+      "purpose": "Back",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "The bear Hatchling and the bear Budling sitting side by side on one floor line, the Budling 1.25× the Hatchling and visibly rounder and fuller, with the toe of a player doll's shoe at the edge for size.",
+      "purpose": "Scale",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline in an open pose: front paws held away from the belly patch, the gaps at the armpits and between the thighs and belly marked.",
+      "purpose": "Open front",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with the leaf-bud bases on the upper back marked as attachment points, and the clearance between the buds, the ears and the tail marked.",
+      "purpose": "Open side",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Outline wearing Mrs. Birdsong's knitted sweater, a size bigger than the Hatchling's: the neck opening, two holes for the leaf buds, the tail left free, the fit points marked.",
+      "purpose": "Clothing",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "birdsong"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear ornaments",
+      "required": true,
+      "subject": "Four round rose-lined bear ears side by side, each embroidered with one Venus shape: tapered teardrops, a rounded botanical sprig, soft scallops, flowing waves.",
+      "purpose": "Ear ornaments",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Moon marks",
+      "required": true,
+      "subject": "Four small bear faces from the front, the same face each time: deeper rosy cheeks, freckles across the top of each cheek, soft spots on the crown between the ears, a small gold crescent on the forehead.",
+      "purpose": "Moon marks",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Mars tails",
+      "required": true,
+      "subject": "Three back views of the rump, each with a cream pom-pom: short and round tucked close; a pom-pom carried on a short upward curl; a longer plumed pom-pom that sweeps out and down.",
+      "purpose": "Mars tails",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Wing buds",
+      "required": true,
+      "subject": "The two folded leaf buds close up from behind, soft felt with an embroidered central vein, one sage and one lavender, then the same pair in peach and butter yellow to show they take each person's colour.",
+      "purpose": "Wing buds",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Big stretch",
+      "required": true,
+      "subject": "The welcome-back stretch, seen at the distance the player usually sees it: up on its back paws, front paws reaching high, mouth open in a yawn, the leaf buds twitching.",
+      "purpose": "Big stretch",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Carrying something",
+      "required": true,
+      "subject": "Walking with deliberate, careful steps, holding a little woven basket with an acorn in it against its belly in both paws, very proud.",
+      "purpose": "Carrying something",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Practising",
+      "required": true,
+      "subject": "Sitting, peering over its own shoulder at the leaf buds as they part just slightly, head tilted, puzzled and pleased.",
+      "purpose": "Practising",
+      "from": "CH-30 turnaround plan §4",
+      "references": [
+        "budling",
+        "family"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a cream forehead crescent, the same ornament in both ears, open wings, claws, redesign of the accepted face, ears, build, felt or leaf buds. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Felt tint and the crescent's lean toward its person's colour are set in the renderer.",
+    "Heights are estimates until modelled."
+  ]
+}

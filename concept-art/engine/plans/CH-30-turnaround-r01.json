@@ -1,0 +1,47 @@
+{
+  "code": "CH-30",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bear Budling — turnaround",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-30-bear-budling.png",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "concept-art/companions/CH-31-bear-bloom.png",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "concept-art/README.md",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "game/src/core/hatching.js",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "72adef93e00d4611b40bd9703857ac8a14fbe4a4"
+    }
+  ],
+  "identity": "The accepted CH-30 bear Budling, The Woodland Bear, unchanged in look: a small sitting plush bear of honey-tan nubbly wool felt with hand stitching down the centre seam, 1.25× the Hatchling, head about 45% of its height, round rose-lined ears, large dark oval eyes, a cream oval muzzle with a small dark nose and gentle smile, soft blush, a plump belly with a cream oval patch, big soft paws with cream pads and rose toe beans, a round cream pom-pom tail, and two folded leaf-shaped wing buds about 18% of body height, embroidered with a central vein, high on the back. The roundest family. Inherited traits for the accepted sheet's example couple: left bud sage, right bud lavender; left ear a rounded botanical sprig, right ear soft scallops; a small gold crescent embroidered on the forehead (air Moon); short round pom-pom tail. Celestial Folkcraft felt, parchment ground, soft neutral light. No text.",
+  "materials": "Honey-tan nubbly wool felt with hand stitching; cream felt muzzle, belly patch, pads and pom-pom; rose felt ear linings and toe beans; embroidered thread ornaments; gold embroidered crescent; leaf-shaped felt wing buds with an embroidered vein. Matte, visible fibre.",
+  "scale": "1.25× the bear Hatchling (game design §5); about 0.78 m estimated on FUR-002. Estimates until modelled; a player doll's shoe for size only.",
+  "states": "Sitting turnaround; big stretch; carrying a little basket; practising with its leaf buds.",
+  "clearances": "Paws separate from the belly; bud bases are attachment points clear of the ears and tail; sweater with bud holes and tail free.",
+  "variation": "Four Venus ear ornaments by element and side; four Moon marks; three Mars tail forms; leaf buds in any two element colours.",
+  "sourceStatus": "CH-30 accepted December 8 (D-028); this redraw keeps its look and corrects the Moon crescent to gold and adds the three Mars tails per D-025 and game design §4–§5. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}
