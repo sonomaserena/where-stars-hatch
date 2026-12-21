@@ -1,0 +1,59 @@
+{
+  "code": "CH-02",
+  "revision": 1,
+  "category": "people",
+  "title": "Mrs. Birdsong — identity turnaround",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/characters/CH-03-button.png",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "design/narrative/Volume-I-Founding-Residents.md",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "88ce773fbaa592e645168db622611112f3ad60fd"
+    }
+  ],
+  "identity": "The accepted CH-02 Mrs. Birdsong, unchanged in look: a small, round, grandmotherly felt doll, head and buns about two-fifths of her height, warm peach felt skin, a small round nose, dark oval eyes, short grey felt brows, soft rosy blush and a gentle smile, round thin brass-rimmed glasses, honey yarn hair going silver with silver strands swept back from the forehead into two big honey yarn buns high on each side of the head and a few loose silver curls by the ears, an oversized lavender cable-knit turtleneck with lilac ribbing at collar, cuffs and hem half covering her round mitten hands, sage felt trousers with cream running stitches, brown felt boots with cream stitching. Calm upright stance. Bareheaded unless the panel names a hat; the seasonal hats are the accepted rose felt cloche with a cream flower, honey straw with a green bow, mulberry knitted beret and slate-blue knitted hat with a cream pompom. Celestial Folkcraft felt and knit, parchment ground, soft neutral light. No text.",
+  "materials": "Peach felt skin; honey and silver yarn hair wound into two buns; thin brass glasses rims; lavender cable-knit turtleneck with lilac ribbing; sage felt trousers with cream running stitches; brown felt boots with cream stitching. Matte, visible fibre.",
+  "scale": "About the player doll's height, broader through the sweater; a starting estimate from her current stand-in (D-019).",
+  "states": "Standing turnaround; four seasonal hats worn; reading aloud seated; admiring a turned-out cuff; straightening the beret beneath Button.",
+  "clearances": "Arms clear of the sweater body; back bun and glasses clear of the collar when the head tips back; cuff over the wrist; hem over the trouser waist; trouser hem over the boot; hat seats between the buns.",
+  "variation": "Four seasonal hats; four hand grips; glasses on or slid down.",
+  "sourceStatus": "CH-02 registered reference sheet, called the approved silhouette in Volume I; this redraw keeps its look and adds scale, clearance, face, hats worn, hands, the mended cuff and Wander-distance gestures. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change."
+}

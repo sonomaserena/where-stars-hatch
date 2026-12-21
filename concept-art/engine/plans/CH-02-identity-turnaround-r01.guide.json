@@ -1,0 +1,343 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-02-identity-turnaround-r01",
+  "planSha256": "19ddb9cf5afeb5146a541d463aa969d37ceb06fd718d5cd128ba9b7c75614033",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "The accepted CH-02 Mrs. Birdsong, unchanged in look: a small, round, grandmotherly felt doll, head and buns about two-fifths of her height, warm peach felt skin, a small round nose, dark oval eyes, short grey felt brows, soft rosy blush and a gentle smile, round thin brass-rimmed glasses, honey yarn hair going silver with silver strands swept back from the forehead into two big honey yarn buns high on each side of the head and a few loose silver curls by the ears, an oversized lavender cable-knit turtleneck with lilac ribbing at collar, cuffs and hem half covering her round mitten hands, sage felt trousers with cream running stitches, brown felt boots with cream stitching. Calm upright stance. Bareheaded unless the panel names a hat; the seasonal hats are the accepted rose felt cloche with a cream flower, honey straw with a green bow, mulberry knitted beret and slate-blue knitted hat with a cream pompom. Celestial Folkcraft felt and knit, parchment ground, soft neutral light. No text.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Peach felt",
+      "hex": "#FABB8B",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Honey yarn",
+      "hex": "#C78F5A",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Silver yarn",
+      "hex": "#E6C4AB",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Lavender cable",
+      "hex": "#A87183",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Lilac ribbing",
+      "hex": "#D7ABB2",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Sage felt",
+      "hex": "#847245",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Boot brown",
+      "hex": "#945C36",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Brass",
+      "hex": "#CB8959",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    }
+  },
+  "references": [
+    {
+      "id": "sheet",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Registered Mrs. Birdsong sheet. Keep face, glasses, hair, sweater, trousers, boots, hats and props exactly.",
+      "required": true
+    },
+    {
+      "id": "front",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+      "role": "Accepted front view; the anchor's look.",
+      "required": true
+    },
+    {
+      "id": "side",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+      "role": "Accepted side view.",
+      "required": false
+    },
+    {
+      "id": "back",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+      "role": "Accepted back view.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the scale panel.",
+      "required": false
+    },
+    {
+      "id": "button",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Button, perched on her beret in one gesture.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-02 — Mrs. Birdsong",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Mrs. Birdsong standing facing straight on, as §2: two honey yarn buns high on each side of her head with silver strands swept back from the forehead, round brass glasses, grey brows, rosy cheeks and a gentle smile, the oversized lavender cable turtleneck with lilac ribbing half covering her round hands, sage trousers with cream running stitches, brown felt boots, feet a little apart.",
+      "purpose": "Front",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "The same woman turned three-quarters to her left so her right side faces us: the right bun, the glasses arm over her ear, the silver curls, the sweater's cable falling over her shoulder, the cuff over her round hand.",
+      "purpose": "Three-quarter",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "The same woman in profile facing right: the big bun at the back of her head, the silver strands round the ear, the glasses on her small round nose, the deep turtleneck collar, the sleeve hanging over the hand, the stitched trouser seam and the boot.",
+      "purpose": "Side",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "side"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "The same woman from behind: the centre parting running down to silver at the nape, both buns, a few loose curls, the cable knit across her back, the lilac hem, the trouser seams and the heels of her boots.",
+      "purpose": "Back",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "back"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Scale",
+      "required": true,
+      "subject": "Mrs. Birdsong standing beside the player doll from the player base sheet, both facing us on one floor line, about the same height, her outline broader through the oversized sweater, at the distance the player usually sees her.",
+      "purpose": "Scale",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "player"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outline with her arms held out and a little down from the sweater body, the gaps at the armpits and between the sleeve and the hem marked, the hem clear of the trouser waist, the feet apart with the boots clear of each other.",
+      "purpose": "Open front",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with her head tipped back as if at the telescope: the back bun clear of the turtleneck collar, the glasses arm over the ear, the chin clear of the collar roll, and the sleeve clear of the body as the arm swings forward.",
+      "purpose": "Open side",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing",
+      "required": true,
+      "subject": "Front outline of the layers: the turtleneck collar over the neck, the sweater hem over the trouser waist, the cuff turn-back line over the wrist, the trouser hem over the boot, and on the crown the seat where each seasonal hat sits between the two buns.",
+      "purpose": "Clothing",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Face",
+      "required": true,
+      "subject": "Her face close up from the front: the round brass glasses on her small round nose, dark oval eyes, short grey brows, soft blush, the silver strands swept back from the forehead into the honey buns. Beside it the same face with the glasses slid down her nose and her eyes looking over the lenses.",
+      "purpose": "Face",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Hats worn",
+      "required": true,
+      "subject": "Four head-and-shoulders views of her in three-quarter, the same face each time, wearing in order the rose felt cloche with its cream flower, the honey straw with its green bow, the mulberry knitted beret, the slate-blue knitted hat with its cream pompom, each sitting on the crown between and partly over the two buns, the buns still showing at the sides.",
+      "purpose": "Hats worn",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Hands",
+      "required": true,
+      "subject": "Four close studies of her round felt hands with the lilac cuff over the wrist: holding two wooden knitting needles with a little pink knitting; holding the lavender-sprigged teacup by its handle; holding a small book open with one finger keeping her place; one finger raised.",
+      "purpose": "Hands",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "The cuff",
+      "required": true,
+      "subject": "Her lilac sweater cuff turned inside out over her wrist, showing the neat mend on the reverse in matching lavender yarn, the small careful stitches tidier than the knit on the outside.",
+      "purpose": "The cuff",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Reading aloud",
+      "required": true,
+      "subject": "Sitting on a plain wooden chair with a small book open in her lap, one finger holding her place and the other hand lifted mid-argument, head tilted, seen at the distance the player usually sees her.",
+      "purpose": "Reading aloud",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Admiring the cuff",
+      "required": true,
+      "subject": "Standing, her left wrist lifted close to her face with the cuff turned inside out, head bent, glasses low on her nose, pleased with the stitches, seen at the same distance.",
+      "purpose": "Admiring the cuff",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Straightening the beret",
+      "required": true,
+      "subject": "Standing in the mulberry knitted beret with Button, the small russet felt bird, perched on top of it, both her hands reaching up to straighten the brim beneath him, seen at the same distance.",
+      "purpose": "Straightening the beret",
+      "from": "CH-02 identity turnaround plan §4",
+      "references": [
+        "sheet",
+        "front",
+        "button"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Her height beside the player is a starting estimate from her current stand-in (D-019), not canon.",
+    "Hat seats on the buns are drawn here for the first time.",
+    "The reading chair is a placeholder; her hill chair belongs to its own furniture sheet.",
+    "Palette values are sampled from the accepted art and are not final."
+  ]
+}

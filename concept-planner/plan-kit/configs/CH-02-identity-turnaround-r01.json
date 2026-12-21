@@ -1,0 +1,179 @@
+{
+  "plan": "CH-02-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Claude Code",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-02 identity turnaround plan §4",
+  "consistency": "The accepted CH-02 Mrs. Birdsong, unchanged in look: a small, round, grandmotherly felt doll, head and buns about two-fifths of her height, warm peach felt skin, a small round nose, dark oval eyes, short grey felt brows, soft rosy blush and a gentle smile, round thin brass-rimmed glasses, honey yarn hair going silver with silver strands swept back from the forehead into two big honey yarn buns high on each side of the head and a few loose silver curls by the ears, an oversized lavender cable-knit turtleneck with lilac ribbing at collar, cuffs and hem half covering her round mitten hands, sage felt trousers with cream running stitches, brown felt boots with cream stitching. Calm upright stance. Bareheaded unless the panel names a hat; the seasonal hats are the accepted rose felt cloche with a cream flower, honey straw with a green bow, mulberry knitted beret and slate-blue knitted hat with a cream pompom. Celestial Folkcraft felt and knit, parchment ground, soft neutral light. No text.",
+  "references": [
+    {
+      "id": "sheet",
+      "path": "concept-art/characters/CH-02-mrs-birdsong.png",
+      "role": "Registered Mrs. Birdsong sheet. Keep face, glasses, hair, sweater, trousers, boots, hats and props exactly.",
+      "required": true
+    },
+    {
+      "id": "front",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+      "role": "Accepted front view; the anchor's look.",
+      "required": true
+    },
+    {
+      "id": "side",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+      "role": "Accepted side view.",
+      "required": false
+    },
+    {
+      "id": "back",
+      "path": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+      "role": "Accepted back view.",
+      "required": false
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Player base, for the scale panel.",
+      "required": false
+    },
+    {
+      "id": "button",
+      "path": "concept-art/characters/CH-03-button.png",
+      "role": "Button, perched on her beret in one gesture.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "sheet",
+        "front"
+      ],
+      "exclude": "Text, letters, numbers, astrological glyphs, a second teacup, large slippers, a crossword or any other sign of another person, a redesign of the accepted face, glasses, buns, sweater, trousers, boots or hats, plastic gloss, photorealism. Labels come from Studio.",
+      "match": "identity.turnaround.front"
+    },
+    "supplied": {
+      "references": [
+        "front",
+        "side"
+      ],
+      "exclude": "Shading, illustration inside the drawing. Labels come from Studio."
+    }
+  },
+  "panels": {
+    "identity.turnaround.side": {
+      "references": [
+        "sheet",
+        "front",
+        "side"
+      ]
+    },
+    "identity.turnaround.back": {
+      "references": [
+        "sheet",
+        "front",
+        "back"
+      ]
+    },
+    "identity.scale.lineup": {
+      "references": [
+        "sheet",
+        "front",
+        "player"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "references": [
+        "sheet",
+        "front",
+        "button"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Peach felt",
+      "hex": "#FABB8B",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Honey yarn",
+      "hex": "#C78F5A",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Silver yarn",
+      "hex": "#E6C4AB",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Lavender cable",
+      "hex": "#A87183",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Lilac ribbing",
+      "hex": "#D7ABB2",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Sage felt",
+      "hex": "#847245",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Boot brown",
+      "hex": "#945C36",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Brass",
+      "hex": "#CB8959",
+      "valueSource": "Sampled from the accepted CH-02 front view; not final."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-02 — Mrs. Birdsong",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "open": [
+    "Her height beside the player is a starting estimate from her current stand-in (D-019), not canon.",
+    "Hat seats on the buns are drawn here for the first time.",
+    "The reading chair is a placeholder; her hill chair belongs to its own furniture sheet.",
+    "Palette values are sampled from the accepted art and are not final."
+  ],
+  "brief": {
+    "code": "CH-02",
+    "revision": 1,
+    "category": "people",
+    "title": "Mrs. Birdsong — identity turnaround",
+    "materials": "Peach felt skin; honey and silver yarn hair wound into two buns; thin brass glasses rims; lavender cable-knit turtleneck with lilac ribbing; sage felt trousers with cream running stitches; brown felt boots with cream stitching. Matte, visible fibre.",
+    "scale": "About the player doll's height, broader through the sweater; a starting estimate from her current stand-in (D-019).",
+    "states": "Standing turnaround; four seasonal hats worn; reading aloud seated; admiring a turned-out cuff; straightening the beret beneath Button.",
+    "clearances": "Arms clear of the sweater body; back bun and glasses clear of the collar when the head tips back; cuff over the wrist; hem over the trouser waist; trouser hem over the boot; hat seats between the buns.",
+    "variation": "Four seasonal hats; four hand grips; glasses on or slid down.",
+    "sourceStatus": "CH-02 registered reference sheet, called the approved silhouette in Volume I; this redraw keeps its look and adds scale, clearance, face, hats worn, hands, the mended cuff and Wander-distance gestures. Plan approved under D-066 and the founder's direction of 2026-12-21. No game change.",
+    "sourceCommit": "88ce773",
+    "references": [
+      "concept-art/characters/CH-02-mrs-birdsong.png",
+      "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+      "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+      "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+      "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "concept-art/characters/CH-03-button.png",
+      "design/narrative/Volume-I-Founding-Residents.md",
+      "design/game-design.md",
+      "design/playable-slice-decisions.md",
+      "concept-art/engine/coverage.json",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ]
+  }
+}

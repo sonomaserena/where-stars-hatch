@@ -3887,6 +3887,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/characters/CH-02-mrs-birdsong.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-02-identity-turnaround-r01.md"
       ]
     },
     {
