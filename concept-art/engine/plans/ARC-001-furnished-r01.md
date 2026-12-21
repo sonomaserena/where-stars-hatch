@@ -162,3 +162,11 @@ A round rose-roofed storybook cottage seen from above in a cutaway, fully furnis
 ## Handoff
 
 Saved with its brief and guide, approved under D-066 and pushed; Momo picks it up from the repository. Next: ARC-001-synastry, then ARC-001-atmosphere. No game change.
+
+## Review record
+
+Founder accepted all three furnished cottage pages on December 20, 2026 Pacific, after independent review of the exact images. Concept art only. Based on the approved ARC-001 r02 cottage and ARC-012 stair, not the temporary in-game layout. The cutaway and room vignettes illustrate appearance; the approved placement plan and part sheets govern dimensions and part identity. Quiet starting-home and lived-in variations preserve fixed furniture positions and keep memories in bounded displays. Verify the 0.45 m kitchen pinch against the 0.90 m target, the rounded first stair tread and the loft arrival before treating the layout as fit-tested. No game changes.
+
+- [Page 1 — The Hearth Between Two Stars](../../places/ARC-001-furnished-r01.png)
+- [Page 2 — How the Cottage Fits Together](../../places/ARC-001-furnished-r01-page-2.png)
+- [Page 3 — A House That Gets Lived In](../../places/ARC-001-furnished-r01-page-3.png)
