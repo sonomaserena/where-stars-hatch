@@ -3820,9 +3820,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png"
+        "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+        "concept-art/wardrobe/CH-10-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-10-identity-turnaround-r01.md"

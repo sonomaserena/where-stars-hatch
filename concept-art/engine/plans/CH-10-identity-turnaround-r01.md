@@ -72,3 +72,7 @@ A one-page Celestial Folkcraft supplement in parchment, muted gold rules and ink
 ## Handoff
 
 The original CH-10 art governs identity and customization. No game changes.
+
+## Review record
+
+- 2026-12-21: Serena accepted this turnaround supplement as concept art. Momo and Selvedge opened the exact PNG and checked the four matching views, three illustrative tone examples, three poses, three construction sketches, four close-ups and eight material chips. The tiny stray gold fragment at the cuff crop edge is not an accessory. The original four-view and eight-tone master remains authoritative. No color calibration, garment fit, animation or game behavior was verified.
