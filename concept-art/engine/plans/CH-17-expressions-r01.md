@@ -56,3 +56,7 @@ Handmade storybook expression board on parchment. Give the Gardener an affection
 ## Handoff
 
 Preserve the original design, pose sheet and turnaround; no game edits.
+
+## Review record
+
+- 2026-12-21: Serena accepted the Gardener’s expression sheet as concept art. Momo and Selvedge opened the exact PNG and confirmed seven busts, four posture cues, and both still-read groups. The miniature Delight is a more emphatic alternative to the upper stitched smile, not an exact repeat. The seated pose folds the apron hem out of view; the original master and turnaround govern. No phone readability, animation, fit or game behavior was verified.
