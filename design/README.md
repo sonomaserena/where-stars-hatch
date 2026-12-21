@@ -16,6 +16,7 @@ The current creative and product design for Where Stars Hatch.
 - [Experience Design](experience-design/README.md): the Studio's branding, illustration, component, responsive-interface and motion families, the lettering exception and the six Where Wonder Sleeps guide contracts (D-048).
 - [Doll skin — MAT-015](doll-skin.md): the one felt skin for the player and every human resident, across all eight tones (D-042).
 - [Canonical visual specification](visual-spec.md): required seasonal, decorative, expressive, celestial and concept-production systems; [rollout](visual-rollout.md).
+- [Character motion references](animation-references/README.md): original Bramble and Axolotl studies, with animation handoff notes; reference only.
 - [Resident Character Bible](narrative/README.md): the three canonical volumes about the residents and their community.
 - [Commercial sustainability](commercial-sustainability.md): the monetization principles, player protections, planned premium offerings and business-model research plan.
 - [Master Asset Register](asset-register.md): stable asset identities, collection codes and concept sheet assignments; [machine-readable register](asset-register.json).
