@@ -1,0 +1,27 @@
+{
+  "code": "WLD-003",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Bee anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "53f23427b6f7ac917c9a3bca87d801f338d35a4a"
+    },
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "53f23427b6f7ac917c9a3bca87d801f338d35a4a"
+    },
+    {
+      "path": "concept-art/environment/COL-035-meadow-composition-r01.png",
+      "commit": "53f23427b6f7ac917c9a3bca87d801f338d35a4a"
+    }
+  ],
+  "identity": "Exact WLD-003 Bee from COL-040 and COL-023: tiny plush honey-yellow fuzzy thorax, cocoa felt rounded head, glossy small black bead compound eyes, exactly two short curved cocoa antennae with rounded tips, oval tapered fuzzy abdomen with alternating honey-gold and dark chocolate horizontal stripes, six articulated cocoa legs rooted in thorax, three pairs only. Four pale sheer cream textile membrane wings with honey-gold stitched veins (two larger forewings, two smaller hindwings, normally coupled/overlapping each side); no butterfly embroidery, no extra antennae, no exposed stinger or anthropomorphic face. Preserve identity, proportions and stripe placement across all views.",
+  "materials": "Warm wool pile on thorax and abdomen with dark cocoa stripes, matte brown felt legs/head, dark bead eyes, delicate translucent parchment organza-like textile wing membrane, gold stitched veins. Soft daylight and natural matte meadow textures from COL-035. No metallic neon or hard plastic.",
+  "scale": "Very small insect, illustrative proportion to tiny daisy bloom and resident finger; at Wander distance barely visible by flower, Look Closer readable, Little Universe not individually resolved. No invented numerical threshold.",
+  "states": "Daytime spring/summer, common intermittent near flowers/hive, gentle pollination, rest, takeoff, hover, landing and departure. No harmful interaction, no audible wingbeats; optional eligible soft bee sound only, quiet visual cue and static equivalent. No mandatory encounter, no chase.",
+  "clearances": "Proposed distinct thoracic wing roots and leg roots, four wings overlap on each side, three pairs of legs, separation between wings/body/legs, feet touch flower; unmeasured actual rig clearance.",
+  "variation": "Same individual throughout; no decorative redesign or extra species.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

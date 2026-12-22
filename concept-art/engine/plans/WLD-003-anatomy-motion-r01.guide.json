@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-003-anatomy-motion-r01",
+  "planSha256": "32df1312582d95d36c7a102e24479375cd279604d8ed4a90715a4268b02e2c04",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-003 Bee from COL-040 and COL-023: tiny plush honey-yellow fuzzy thorax, cocoa felt rounded head, glossy small black bead compound eyes, exactly two short curved cocoa antennae with rounded tips, oval tapered fuzzy abdomen with alternating honey-gold and dark chocolate horizontal stripes, six articulated cocoa legs rooted in thorax, three pairs only. Four pale sheer cream textile membrane wings with honey-gold stitched veins (two larger forewings, two smaller hindwings, normally coupled/overlapping each side); no butterfly embroidery, no extra antennae, no exposed stinger or anthropomorphic face. Preserve identity, proportions and stripe placement across all views.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Golden wool",
+      "hex": "#D99B35",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cocoa felt",
+      "hex": "#583A29",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Dark bead",
+      "hex": "#392C28",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Canonical bee identity and wing materials",
+      "required": true
+    },
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Relative scale and identity",
+      "required": true
+    },
+    {
+      "id": "meadow",
+      "path": "concept-art/environment/COL-035-meadow-composition-r01.png",
+      "role": "Habitat and scale context",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Same head with two bead eyes and two antennae; wings paired above thorax.",
+      "purpose": "Front",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same fuzzy golden thorax, striped abdomen, two wing pairs.",
+      "purpose": "Three-quarter",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True lateral silhouette, one visible eye, three near legs; two near wings overlap, far pair occluded.",
+      "purpose": "Side",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "No face on abdomen; fixed golden and cocoa stripe order.",
+      "purpose": "Back",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny bee on a daisy bloom near resident fingertip, illustrative.",
+      "purpose": "Relative scale",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Four wings",
+      "required": true,
+      "subject": "Dorsal wings extended two larger forewings and two smaller hindwings, all rooted on thorax.",
+      "purpose": "Four wings",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral exactly three legs per thorax side; two head antennae.",
+      "purpose": "Six legs",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Proposed joint gap",
+      "required": true,
+      "subject": "Show separate wing and leg attachments, no measured clearance.",
+      "purpose": "Proposed joint gap",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Wings overlap over back while all feet supported by flower.",
+      "purpose": "Rest",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny bee next to flower at Wander distance, never oversized.",
+      "purpose": "Distance",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Resting bee, visual alternative and no forced movement.",
+      "purpose": "Quiet static",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Key pose 1",
+      "required": true,
+      "subject": "Grounded flower rest.",
+      "purpose": "Key pose 1",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Key pose 2",
+      "required": true,
+      "subject": "Lift off, wing upstroke and feet release.",
+      "purpose": "Key pose 2",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Key pose 3",
+      "required": true,
+      "subject": "Hover, wings spread.",
+      "purpose": "Key pose 3",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Key pose 4",
+      "required": true,
+      "subject": "Downstroke; same anatomy.",
+      "purpose": "Key pose 4",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Key pose 5",
+      "required": true,
+      "subject": "Land, feet touch flower, wings overlap.",
+      "purpose": "Key pose 5",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Foot pads resting on flower.",
+      "purpose": "Contact",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Feet release from petal during lift.",
+      "purpose": "Release",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Feet meet petal before rest.",
+      "purpose": "Return",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Wool and stripes",
+      "required": true,
+      "subject": "Golden wool pile and dark cocoa stripe boundary.",
+      "purpose": "Wool and stripes",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing membrane and root",
+      "required": true,
+      "subject": "Translucent cream textile and stitched golden veins, root near thorax.",
+      "purpose": "Wing membrane and root",
+      "from": "WLD-003-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "meadow"
+      ]
+    }
+  },
+  "open": [
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.",
+    "Founder artistic acceptance pending."
+  ]
+}
