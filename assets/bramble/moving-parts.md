@@ -4,6 +4,8 @@
 
 **What it's drawn from.** The approved [turnaround](../../concept-art/characters/CH-21-identity-turnaround-r01.png) decides shape and proportion. The approved [expressions sheet](../../concept-art/characters/CH-21-expressions-r01.png) shows the poses Bramble has to reach. Muse's [first](../../design/animation-references/bramble-listens-to-wood.mp4) and [second](../../design/animation-references/bramble-listens-readable-01.mp4) listening clips show the movement, and Muse's [rig sheet](../../design/animation-references/muse-rig-test-01/README.md) suggested parts.
 
+**Materials.** The [starting materials](materials/README.md) hold the felts, plaid, wool and wood for these parts, with the script that makes them. They aren't final.
+
 Each line says how we know it: **clip** (seen in a listening clip), **sheet** (drawn on an approved sheet) or **inferred** (a judgment that still needs testing).
 
 ## Three things to know first
