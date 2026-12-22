@@ -50,6 +50,17 @@ It shows the game's own hatchling model, felt, eyes and motion code, turning at 
 | 3.75–3.95 s | It blinks again |
 | About 4.5 s | The frills and tail have settled |
 
+## CH-07 Axolotl Hatchling — The same turn in felt, by Muse
+File: [axolotl-felt-dress-rehearsal.mp4](axolotl-felt-dress-rehearsal.mp4). Made by Pilcrow, Serena's Muse, December 22, 2026, from the clip above, with the CH-07 sheet for the look. Five seconds, 24 frames a second, 720 × 1280. One take, inside the subscription. Stored unchanged. Reference only, not approved art.
+
+Compared frame by frame with our clip:
+
+- **Kept:** both turns start and stop within about one frame (0.04 s) of ours. Both blinks fall inside their turns. The camera holds still.
+- **Not confirmed:** how closely the frills' swing and settling match. Pilcrow reports that they survived. The swing is small in both clips, and the outlines don't show it clearly.
+- **Changed:** frills larger and more ruffled, with pale wavy trim; softer, peachier pink; brown eyes; mauve cheeks; and the figure slightly wider in the frame. Partway into the first blink, the half-closed eyes look briefly cross.
+
+Our clip was filmed before the eyes were set against the cheeks (`81ea93b`), so its bulging eyes are out of date.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
