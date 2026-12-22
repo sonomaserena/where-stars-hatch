@@ -4939,7 +4939,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-32-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-33-turnaround",
@@ -4971,7 +4974,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-33-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-13-hatching",

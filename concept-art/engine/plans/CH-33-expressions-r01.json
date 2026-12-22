@@ -1,0 +1,35 @@
+{
+  "code": "CH-33",
+  "revision": 1,
+  "category": "expression",
+  "title": "Axolotl Bloom (The Moonveil Dragon) — expression sheet",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-33-turnaround-r01.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/companions/CH-29-expressions-r01.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/companions/CH-29-expressions-r01-page-2.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    }
+  ],
+  "identity": "Exact CH-33 approved art: rose plush round face, cream chest, dark glossy oval eyes, little w mouth, lavender cheek freckles, no forehead symbol. Pink flowing silk gill veils rooted at head, left-viewer scalloped embroidery and right-viewer wave trim, gold edges. Distinct fin-wings rooted at upper back behind shoulders separated from head gills; lavender viewer-left with gold crescent and scallop edging, sage viewer-right with mirrored crescent and wave edging; reverse rear. Long sweep pink silk tail rooted only at rump, four rounded webbed paws, no claws, horns, crown, jewelry or scales.",
+  "materials": "Rose plush wool, cream belly, lavender and sage embroidered dorsal structures, pink tail and layered silk veils, gold stitching.",
+  "scale": "Fixed portrait camera and illustrative body scale.",
+  "states": "14 states; 6 poses, two still reads, two five-step strips.",
+  "clearances": "Illustrative only.",
+  "variation": "One fictional couple, no genetics changes.",
+  "sourceStatus": "Founder directed continuation; exact accepted turnaround governs identity."
+}

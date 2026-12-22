@@ -1,0 +1,35 @@
+{
+  "code": "CH-32",
+  "revision": 1,
+  "category": "expression",
+  "title": "Axolotl Budling (The Pond Blossom) — expression sheet",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-32-turnaround-r01.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/companions/CH-28-expressions-r01.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/companions/CH-28-expressions-r01-page-2.png",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-07-hatchling-expressions-r01.md",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "a7813068027bd2cb250b1333854de8fb11e71bf9"
+    }
+  ],
+  "identity": "Exact CH-32 accepted art: rose plush, cream chest, broad round head, dark glossy oval eyes, small w mouth and lavender cheek freckles, no forehead symbol. Pink head frills follow the accepted illustrated front/side silhouette with scalloped cream embroidery viewer-left, flowing waves viewer-right. Closed lavender dorsal bud viewer-left, sage right, gold facing crescents; reverse in rear. Roots on upper back, behind shoulder and distinct from gills, never collar or chest. Four rounded paws and one long scalloped pink fan tail rooted at rump; no open wings, no extra limbs or redesign.",
+  "materials": "Rose plush wool, cream belly, lavender and sage embroidered dorsal structures, pink tail fan, gold stitching.",
+  "scale": "Fixed portrait camera and illustrative body scale.",
+  "states": "14 states; 5 poses, two still reads, two five-step strips.",
+  "clearances": "Illustrative only.",
+  "variation": "One fictional couple, no genetics changes.",
+  "sourceStatus": "Founder directed continuation; exact accepted turnaround governs identity."
+}
