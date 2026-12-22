@@ -57,3 +57,9 @@ Handmade tactile wool and felt, warm parchment, navy captions, gold rules, ident
 ## Handoff
 
 Once accepted, r01 supersedes the legacy expression and gesture studies only; the approved turnaround and original standalone earmuffs, latch, teapot with cosy, gift parcel remain authoritative. No game change.
+
+## Review and founder acceptance — December 21, 2026 Pacific
+
+- LW81: Momo and Selvedge independently opened the exact rendered PNG against the accepted turnaround and original master. All thirteen groups, seven busts, four body gestures and 3+2 miniatures passed. Stable wool locks, matte felt face, rose earmuffs, coat, pockets and hem embroidery. Grounded poses; believable mitten contact with earmuff, parcel and teacup. Serena accepted this exact sheet as concept art through the review picker on December 21, 2026 Pacific.
+- PNG 358289257b0a9e47a90fb4b497b0d3d160d7b8db30a72a1da3781908f8e8eaf8, 2,556,770 bytes. r01 is sole active expression and gesture reference and supersedes original acting studies only. The approved CH-26 turnaround and the original standalone earmuffs, gate latch, teapot with cosy and gift parcel remain active for their distinct scopes. Earlier art and manifest record retained.
+- The two quiet smiles (Rather Nice and You Can Stay) differ subtly in brows and smile openness. Game-zoom readability untested. Gift post, latch and sprig illustrative; original standalone masters govern. No new gesture timing, fitted garment, rig, game mechanic, or runtime behavior verified.

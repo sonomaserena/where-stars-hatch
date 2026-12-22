@@ -4335,7 +4335,7 @@
       "planPaths": [
         "concept-art/engine/plans/CH-26-identity-turnaround-r01.md"
       ],
-      "note": "2026-12-21: r01 is sole turnaround and garment-construction reference. Original retains standalone earmuffs, gate latch, teapot with cosy, and gift parcel plus legacy expressions until the separate expression sheet is accepted."
+      "note": "2026-12-21: r01 is sole turnaround and garment-construction reference. Original retains standalone earmuffs, gate latch, teapot with cosy and gift parcel. The separately accepted expression sheet governs acting."
     },
     {
       "id": "CH-26-expressions",
@@ -4348,10 +4348,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-26-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/characters/CH-26-expressions-r01.png"
+      ],
+      "note": "2026-12-21: r01 supersedes original expression and gesture studies only. Approved turnaround and original standalone earmuffs, gate latch, teapot with cosy, and gift parcel remain authoritative."
     },
     {
       "id": "CH-27-identity-turnaround",
