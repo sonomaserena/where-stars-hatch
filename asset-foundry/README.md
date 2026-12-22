@@ -49,7 +49,7 @@ Use the [visual-development pipeline](rendering/visual-development.md), [materia
 ## Reuse and grow, as needed
 
 - [Component helpers](builders/components.py): independent mesh creation and safe unrigged pivot placement. Blender execution still needs qualification in the authoring environment.
-- [Substance 3D in Blender](substance/README.md): setup and connection check for Adobe's add-on, from Serena's Drive. Making maps from a material is still untested.
+- [Substance 3D in Blender](substance/README.md): setup and connection check for Adobe's add-on, from Serena's Drive. Making maps from a material is still untested. Also covers Adobe's materials library and its terms.
 - [Failure playbook](knowledge/failure-playbook.md): bounded retries and prevention patterns. Record reproducible cases in regressions alongside actual fixes.
 - Existing reference scripts: [Blender readiness suite](../research/phase-3/01-technical-readiness/claude-code-blender/suite), [jog motion checks](../experiments/phase-3/gate-2/planet-doll/jog), [doll optimization](../experiments/phase-3/gate-2/planet-doll/slim). Inspect for applicability; preserve original research evidence. Prefer adapting a proven script to a new explicit contract over copying it blindly.
 - Add reusable rigs, material recipes, vegetation/architecture modules and standardized rendering/export wrappers only as actual asset assignments exercise and qualify them. Keep editable family masters in existing assets paths; avoid a second asset library. CharacterForge and Software Foundry are reference sources, not mandatory dependencies.

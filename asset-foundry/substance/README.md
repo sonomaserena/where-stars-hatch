@@ -17,4 +17,21 @@ Serena has made Adobe's Substance 3D add-on for Blender (3.1.0) available to eve
 
 - Use the CPU engine. The add-on starts on OpenGL, which needs a graphics card.
 - This plays finished `.sbsar` materials. It can't author new ones; that takes Substance Designer.
-- Keep Adobe's files out of this repository, which is public. Before committing maps made from an Adobe library material, check that material's license and record it.
+- Keep Adobe's files out of this repository, which is public. The library's terms below cover the maps too.
+
+## Finding materials: the Substance 3D Assets library
+
+[Adobe's library](https://substance3d.adobe.com/assets/allassets) held 23,469 assets on December 22, 2026: materials as `.sbsar`, and models as FBX, GLB and USD. Serena has an account and works without a computer.
+
+**Who does what.** Sessions can browse the library signed out, in Playwright's Chromium. Downloading needs Serena's sign-in, so give them a direct link to one chosen asset. They download it on their phone and put it in the `Adobe` Drive folder. The download hasn't been tried on their phone yet. Never ask for their Adobe password.
+
+**Cost.** The full library needs a paid Substance subscription; 156 assets are marked free ([list](https://substance3d.adobe.com/assets/allassets?free=true)). Which kind of account Serena has isn't recorded. Suggest free assets unless they say they subscribe, and never start a subscription or trial.
+
+**Search.** On December 22, 2026 the site's search was failing: sorting by relevance gave an error, and other sorting ignored the search word. The free list and the collections loaded.
+
+**Terms** ([April 22, 2025](https://www.adobe.com/go/substance3dassets); check for a newer version before use):
+
+- An asset may ship as part of a larger work, such as the game, or changed into a new work. The work's main value can't be the asset itself.
+- Nobody else may be able to download or extract the asset by itself. This repository is public, so don't commit a library material, a library model or plain maps exported from one. Decide where such files will be kept before using any in the game.
+- Library assets, and anything made from them, may not be used to create, train, test or improve AI systems. Don't send them to Muse, Meshy or another generator without checking this first.
+- They can't go into a logo or trademark. That rules them out for the wordmark.
