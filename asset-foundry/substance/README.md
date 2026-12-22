@@ -27,7 +27,9 @@ Serena has made Adobe's Substance 3D add-on for Blender (3.1.0) available to eve
 
 **Cost.** Serena's account covers the full library (confirmed December 22, 2026), so choose the best material, free or not. Never buy anything or change the plan.
 
-**Search.** On December 22, 2026 the site's search was failing: sorting by relevance gave an error, and other sorting ignored the search word. The free list and the collections loaded.
+**Search.** On December 22, 2026 the site's search was failing: sorting by relevance gave an error, and other sorting ignored the search word. The free list and category pages worked, for example [Fabric](https://substance3d.adobe.com/assets/allassets?category=Fabric) (1,121 materials). Scroll one and filter the names.
+
+**Suggested for the first test, not chosen as art:** [Wool loden boiled](https://substance3d.adobe.com/assets/allassets/df99cd7042c7476ee67a10d50786cc8c51e40f30), a procedural `.sbsar`. The same shelf also has Felt, Synthetic Felt Rough and several stitched felts.
 
 **Terms** ([April 22, 2025](https://www.adobe.com/go/substance3dassets); check for a newer version before use):
 
