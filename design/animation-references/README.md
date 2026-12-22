@@ -36,6 +36,20 @@ Borrow: the blink during each turn, and the tail moving after the head. Both are
 
 Don't copy the frill timing. The two turns disagree: a big forward swing on the first, almost none on the second. During the turns the frills don't visibly trail, though the brief asked for it. The same turn put through the game's `makeTrail()` trails during the turn, carries the tips about 17° past their place and settles about a second after the head stops. That motion was accepted on Serena's phone ([D-070](../decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)) and stays as it is.
 
+## CH-07 Axolotl Hatchling — Turn, filmed from the game
+File: [axolotl-turn-in-game-01.mp4](axolotl-turn-in-game-01.mp4). Made by Claude Code, December 22, 2026, for the workshop's dress rehearsal. This is our own motion going out to Pilcrow, not a Muse clip. Five seconds, 30 frames a second, 720 × 1280, silent, still camera, plain cream.
+
+It shows the game's own hatchling model, felt, eyes and motion code, turning at 2.5 radians a second, the speed it uses to look round at you. The cream backdrop, the lighting and the soft shadow under it were set up for the film. The game's random blinks are left out, so both blinks belong to the turns.
+
+| Time | What happens |
+|---|---|
+| 0.5–1.0 s | The whole body turns to the other side |
+| 0.7–0.9 s | It blinks |
+| About 1.5 s | The frills and tail have settled |
+| 3.55–4.05 s | It turns back |
+| 3.75–3.95 s | It blinks again |
+| About 4.5 s | The frills and tail have settled |
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
