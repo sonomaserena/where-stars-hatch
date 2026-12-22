@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-004-anatomy-motion-r01",
+  "planSha256": "44b4df68f4fa52366fd4e1294a357deb7e1a165e7440d9278f78d581477dad4d",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-004 Firefly from COL-040 and COL-023: tiny beetle-shaped handcrafted body; moss-sage round felt head, dark bead eyes, exactly two short brown curved knob-tipped antennae FROM THE HEAD (not mouth or thorax), cocoa thorax and segmented abdomen; two elongated dark mulberry/slate-purple felt elytra with fine honey-gold leaf sprig embroidery and warm amber stitched rim; two translucent cream membrane hindwings folded beneath elytra and exposed only in flight. Two elytra plus two hindwings, not four flight membranes. Six cocoa articulated legs rooted only in thorax, three pairs; no extra feelers/legs, no human facial features. Rounded honey-amber luminous terminal abdominal segment under shell, no separate lantern, no glow on head or wing covers. Preserve identity, paired stitched sprigs and silhouette across all poses.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Cocoa felt",
+      "hex": "#583A29",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Lantern gold",
+      "hex": "#F2C057",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Canonical firefly identity and material",
+      "required": true
+    },
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Relative scale and identity",
+      "required": true
+    },
+    {
+      "id": "lanternwood",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Dusk atmosphere and felt-doll scale",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Sage head, two bead eyes/two antennae, legs and closed cover seams.",
+      "purpose": "Front",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same sage head, stitched dark mulberry covers, terminal amber abdomen.",
+      "purpose": "Three-quarter",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True one-eye lateral view, three near legs with far ones hidden, closed covers.",
+      "purpose": "Side",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "No second face, paired elytra closed, amber tip below shell.",
+      "purpose": "Back",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny firefly on leaf near a matte brown felt-doll fingertip, no real human skin.",
+      "purpose": "Relative scale",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Elytra and hindwings",
+      "required": true,
+      "subject": "Dorsal two open mulberry felt covers and exactly two cream membranous hindwings, separate roots.",
+      "purpose": "Elytra and hindwings",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral 3 legs each side only thorax-rooted; two antennae from head.",
+      "purpose": "Six legs",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Proposed joint separation",
+      "required": true,
+      "subject": "Elytra hinge and membrane root separate, no numeric clearance.",
+      "purpose": "Proposed joint separation",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Closed rest",
+      "required": true,
+      "subject": "Feet contact leaf, elytra paired and membrane hidden.",
+      "purpose": "Closed rest",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny warm dot in wide damp clearing near pond, not oversized.",
+      "purpose": "Distance",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Rest with steady dim glow, no flashing or audible wingbeats.",
+      "purpose": "Quiet static",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Key pose 1",
+      "required": true,
+      "subject": "Closed rest.",
+      "purpose": "Key pose 1",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Key pose 2",
+      "required": true,
+      "subject": "Covers open, two membranes unfold.",
+      "purpose": "Key pose 2",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Key pose 3",
+      "required": true,
+      "subject": "Gentle takeoff, feet release.",
+      "purpose": "Key pose 3",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Key pose 4",
+      "required": true,
+      "subject": "Flight with covers raised and two translucent hindwings.",
+      "purpose": "Key pose 4",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Key pose 5",
+      "required": true,
+      "subject": "Landing and refold.",
+      "purpose": "Key pose 5",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Foot rests on leaf.",
+      "purpose": "Contact",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Foot lifts from surface.",
+      "purpose": "Release",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Foot contacts leaf again.",
+      "purpose": "Return",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Cover and wing materials",
+      "required": true,
+      "subject": "Gold foliate embroidery, amber rim, cream sheer membrane.",
+      "purpose": "Cover and wing materials",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Amber terminal abdomen",
+      "required": true,
+      "subject": "Off/on comparison same shape and subtle warm glow.",
+      "purpose": "Amber terminal abdomen",
+      "from": "WLD-004-anatomy-motion plan §4",
+      "references": [
+        "insects",
+        "wildlife",
+        "lanternwood"
+      ]
+    }
+  },
+  "open": [
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.",
+    "Founder artistic acceptance pending."
+  ]
+}

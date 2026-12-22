@@ -1,0 +1,27 @@
+{
+  "code": "WLD-004",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Firefly anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "85ea80204ef116b42556c7d52a1ebffae1c57f0e"
+    },
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "85ea80204ef116b42556c7d52a1ebffae1c57f0e"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "85ea80204ef116b42556c7d52a1ebffae1c57f0e"
+    }
+  ],
+  "identity": "Exact WLD-004 Firefly from COL-040 and COL-023: tiny beetle-shaped handcrafted body; moss-sage round felt head, dark bead eyes, exactly two short brown curved knob-tipped antennae FROM THE HEAD (not mouth or thorax), cocoa thorax and segmented abdomen; two elongated dark mulberry/slate-purple felt elytra with fine honey-gold leaf sprig embroidery and warm amber stitched rim; two translucent cream membrane hindwings folded beneath elytra and exposed only in flight. Two elytra plus two hindwings, not four flight membranes. Six cocoa articulated legs rooted only in thorax, three pairs; no extra feelers/legs, no human facial features. Rounded honey-amber luminous terminal abdominal segment under shell, no separate lantern, no glow on head or wing covers. Preserve identity, paired stitched sprigs and silhouette across all poses.",
+  "materials": "Moss-sage matte felt head, suede/cocoa legs and thorax, dark mulberry felt shell with honey embroidered leaf sprigs and amber rim; sheer cream organza-like flight membrane gold veins; softly glowing amber terminal abdomen visible below/rear of shell, dim/unlit counterpart retains shape. Warm local glow only, restrained bloom, no flashing/high contrast. LM-02 dusk/natural foliage.",
+  "scale": "Very tiny (smaller than bee, moth and butterfly in COL-040), fingertip/flower and leaf scale only, tiny distant amber point at Wander, closer visual details; no game-distance or dimensional claims.",
+  "states": "Intermittent dusk/night, spring and summer ONLY, damp clearings/pond. Rest on leaf or moss, six-foot contact, open elytra and unfold two membranes, takeoff, gentle drift, landing and fold wings. Quiet/no audible wingbeats; non-flashing steady dim glow or still resting equivalent; no required audio, encounter or progress gate.",
+  "clearances": "Separate elytra hinges and membrane roots on thorax, wing clearance from abdomen and six legs, three pairs rooted on thorax; proposed unmeasured. Elytra open like two rigid fabric covers and never act as flight membranes; hindwings unfold below and tuck back. No exaggerated mechanical hinge.",
+  "variation": "Same individual throughout; terminal light off/on only, no decorative redesign.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

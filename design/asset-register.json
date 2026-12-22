@@ -3920,7 +3920,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/WLD-004-anatomy-motion-r01.md"
+      ]
     },
     {
       "id": "WLD-005-anatomy-motion",
