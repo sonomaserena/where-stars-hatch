@@ -3860,10 +3860,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/WLD-001-anatomy-motion-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/WLD-001-anatomy-motion-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_dfc57c5dc06481918935053b3cb32378). Momo and independent Selvedge reopened exact final PNG and three approved references; PASS. Coral/butter leaf embroidery, cream stitches and cocoa body, four wings, six thoracic legs, two clubbed antennae; corrected resident label, hand/flower illustrative size and distinct side profile. Five poses, contact, static alternative, material details and six swatches. Nonblocking dorsal eyes stylized; hind-leg leader near leg tip, 'Two Wings Stacked' describes visible near lobes (explicit four-wing diagram governs), root callout approximate. No measured fit, topology, rigging, motion timing, device or gameplay validation."
     },
     {
       "id": "WLD-002-anatomy-motion",

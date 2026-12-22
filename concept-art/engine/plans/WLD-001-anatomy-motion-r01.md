@@ -1,6 +1,6 @@
 # WLD-001 — Butterfly anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_325a937f26cc8191b4effd877e1b9a07); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_dfc57c5dc06481918935053b3cb32378).
 - Assignment: WLD-001-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-001-anatomy-motion-r01.png`.
 - Pinned source: `3abb18472917d1be402c859decf0b376af8fa0a1`.
@@ -72,4 +72,11 @@ No live model/rig authority; concept art only. No actual size, temporal cadence,
 ## Open items
 
 - Non-blocking: Measured geometry, rig articulation, wing and foot clearance, timing, game-distance thresholds and actual reduced-motion behaviour require production validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_dfc57c5dc06481918935053b3cb32378). Momo and independent Selvedge reopened exact final PNG and three approved references; PASS. Coral/butter leaf embroidery, cream stitches and cocoa body, four wings, six thoracic legs, two clubbed antennae; corrected resident label, hand/flower illustrative size and distinct side profile. Five poses, contact, static alternative, material details and six swatches. Nonblocking dorsal eyes stylized; hind-leg leader near leg tip, 'Two Wings Stacked' describes visible near lobes (explicit four-wing diagram governs), root callout approximate. No measured fit, topology, rigging, motion timing, device or gameplay validation.
+
+- File: `concept-art/environment/WLD-001-anatomy-motion-r01.png`
+- SHA-256: `59fb49db28d4e66b324b094519dbdaeb349a4f64d768e67b32f061c59dcf1f12`
+- Bytes: 2524686
