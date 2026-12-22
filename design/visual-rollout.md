@@ -15,7 +15,7 @@ All six stages required. This is an implementation sequence, not a list of optio
 
 | Step | What | Comes after | Status |
 | --- | --- | --- | --- |
-| 04A | All four Hatchlings remade in felt with their drawn faces, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) | Their approved sheets and motion studies | **Now.** Bunny done (D-079). Axolotl in the game, waiting for Serena's look there (D-080). Fox and bear to do |
+| 04A | All four Hatchlings remade in felt with their drawn faces, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) | Their approved sheets and motion studies | **Now.** Bunny done (D-079). Axolotl in the game, waiting for Serena's look there (D-080). Bear next ([pass-off](../experiments/felt-bear/README.md)), then the fox |
 | 04B | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for moments already in the game (D-081) | 04A, so all four get them together | Planned |
 | 04C | Reasons to show off, part two: hide and seek, the step that's too tall, the pebble, copycat and the pond (D-081) | 04B | Planned |
 | 04D | The Budlings remade in felt with their own faces, and the same games grown up with them | 04C | Planned. Fox and bunny Budlings are in the game but have drifted from their sheets. Bear and axolotl aren't built |
