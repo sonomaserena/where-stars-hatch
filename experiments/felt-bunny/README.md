@@ -1,8 +1,41 @@
-# Felt bunny: pass-off
+# Felt bunny
 
-**Assignment, December 22, 2026.** Serena said yes to the Bunny Hatchling as the second character through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). Work through step 4, her first look on her phone, then stop until she loves it. After that, bring the bunny into the game (steps 5 to 7). The rebuild is authorized. Credits, purchases and public release aren't.
+The Bunny Hatchling, second through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). Serena said yes to making her on December 22, 2026.
 
-Nothing is built yet. Steps 1 and 2 are mostly done below.
+**Where it stands, December 22, 2026: step 4, her first look on her phone. Built and waiting for Serena. She has not accepted it yet.** Don't bring the bunny into the game (steps 5 to 7) until she says she loves her. Credits, purchases and public release aren't authorized.
+
+![The CH-06 sheet, the model at the same size, then delighted, mischievous, bashful, hopping, napping and stretching](look.jpg)
+
+## What's here
+
+- `shape.py`, `build_model.py`: her shape, colours, shading, bones, stitches, ear ornaments, and the patches her face is drawn on. They write `felt-bunny.glb`. They need numpy, scikit-image and fast-simplification.
+- `felt-bunny.glb`: 42,114 triangles, 22 bones. Colour alpha is the baked soft shadow. `_ZONE` marks head, body and legs, tail, ear wool, ear lining and nose. Threads, face patches and the ear's own axes are in `extras`.
+- `main.js`: the felt surface, 32,000 loose curls, yarn, eyes and mouth. three.js, for the test page only. `pose.js` holds the movement and the moods, with no engine in it.
+- `round.py turn|faces|poses|dark` puts the sheet above the model at one size. `zoom.py` is closer. `phone.py` presses every button at phone size.
+- `build.sh` makes `dist/index.html`, after `npm install`.
+
+A frame draws about 328,000 triangles, against about 260,000 for the axolotl.
+
+## How she was made to do it
+
+- **Pieces, not one skin.** Legs, body, head, ears and tail are separate shells that overlap, like a sewn toy. The armpits stay open, so the paws can reach her cheeks without tearing.
+- **The face is drawn, not modelled.** Two eye patches and one mouth patch follow her head, and 18 numbers draw them: for each eye lid, cheek, slant, brow and size; for the mouth open, wide, curve, o, wobble, sideways and tall; then blush. Every mood is a row in `MOODS`, and any two mix. This is what the axolotl needs next.
+- **Each ear has four bends**, given as bend, lean and twist along the ear itself, so both ears take the same numbers.
+- **The hop** lasts 1.34 seconds. Front paws land at 0.60, the ears are furthest forward at 0.85 and up by about 1.1, as in the motion study. She only travels while she's in the air.
+
+## Checked
+
+Desktop Chromium, software rendering, December 22, 2026: all four views, all thirteen moods and four poses beside the sheet, the hop frame by frame, a dark backdrop, and the page at 375 × 640, 393 × 760 and 430 × 850. Every button and a pat worked, with no page errors and nothing off the screen. Forehead, cheek and paw colours are within a few shades of the sheet.
+
+**Not checked:** speed on a phone, Safari, PlayCanvas, and the Foundry's measured clearance tests. Clearance was judged by eye.
+
+## Different from the sheet, or missing
+
+- Seen from the side or three-quarters, the far ear is nearly edge-on. The sheet turns both ears toward us from every angle, which one solid shape can't do.
+- Her wool curls are finer than the turnaround's big swirls, closer to the expression pages. The ear rims are lumpier and less plaited.
+- Her eyes are slightly larger than drawn, on purpose.
+- The awake loaf and the whole ear flopping sideways have no button.
+- Only the sample couple is here: scallops and teardrops, a short tail, cream felt. The other ear patterns, Moon marks, tails and colour pairs belong to step 5.
 
 ## What to match
 
@@ -33,18 +66,12 @@ Serena loved big, low eyes and round cheeks on the axolotl. The bunny's drawn ey
 - **The nap** is a loaf, chin down, with the ears fallen forward.
 - **Paws lift** to the face for bashful and overhead for the sleepy stretch, so keep the armpits open and give the front legs two joints.
 
-## The mouth: build it properly this time
-
-The expression sheets show open mouths, a surprised o, a wink, a frown, a crooked mouth and small brows. The game can't do any of that yet. `game/src/core/expressions.mjs` only has lids, head tilt, ear lift and smile width, so the axolotl's face does less than her CH-07 sheet too. Give the bunny a mouth that opens and frowns, eyes that close separately, and stitched brows for the few moods that need them. Then give the same to the axolotl. Serena has been told about the gap.
-
 ## What the couple's charts change
 
 The patterns and colours on the sheet belong to a sample couple. In the game, the charts choose the felt colours, the Venus pattern stitched in each ear (first person on the bunny's own left), the Moon mark, and the tail: the pom-pom sitting short, on an upward curl, or on a long sweep. The clip swaps the ear patterns partway, so ignore them there.
 
-## Starting from the axolotl's work
+## Going into the game, once she loves her
 
-- **Copy the approach** from [`felt-axolotl/`](../felt-axolotl/README.md): `shape.py` (rounded shapes blended into one body, and painted colour), `build_model.py` (mesh, bones, stitches, GLB), `main.js` (felt, wool, yarn and eyes), `pose.js` (movement), `page.html` and `build.sh`. The general parts are the blending helpers, meshing, baked shade, stitch projection, GLB writing, felt texture and wool. The head, frills, body and tail are hers.
-- **Judge each round** with `shot.py` (stills of the test page), then `phone.py` (every button at phone size). Put stills beside the sheet at one size every time.
 - **Going into the game:** `FAMILIES.bunny` in `game/src/core/creatures.js` becomes a `felt: true` entry like the axolotl's. `wool()`, `fresh()` and `game/src/render/felt.js` can be shared. `prepareFelt()`, `yarn()` and `feltPose()` in `game/src/core/felt.js` assume frills, so split out what both need. Keep the old GLB, unused.
 
 ## Traps already met
@@ -56,9 +83,12 @@ The patterns and colours on the sheet belong to a sample couple. In the game, th
 - Pale cream on cream is hard to see. Check the outline against a darker backdrop as well.
 - Loose wool must stay clear of the eyes and mouth.
 - Two colours can mix to brown. `fresh()` fixes it.
+- A mirrored ear needs its turning axis mirrored and all three of its angles reversed.
+- Loose curls in a darker shade of the same colour look grey. Shift them toward caramel.
+- Strong light and dark in the wool tile reads as freckles or bread crust. Keep the tile quiet and let the loose curls do the work.
+- An ear facing outward crosses the other one when it swings back. Twist it forward as it goes.
+- Leave room for the buttons on short phones (`NAV` in `main.js`).
 
-## Showing Serena
+## Her page
 
-Her phone can't open Claude artifacts. The axolotl's page is on her Netlify account as `felt-axolotl-test`, locked to her login. Make a second one the same way, `felt-bunny-test`, and leave the lock on. Leave the axolotl's page alone. Include turning, sitting, hopping, napping, a pat, a few moods, and the axolotl's soft cream backdrop.
-
-Tell her in plain words what to look at, and anything that's missing.
+`felt-bunny-test` on Serena's Netlify account, set up like `felt-axolotl-test`, locked to her login. To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.
