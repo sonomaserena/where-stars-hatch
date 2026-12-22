@@ -533,7 +533,7 @@ function draw(f, dt = 1 / 60) {
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02 });
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, speed: H.speed, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02, stretch: H.stretch, cheer: H.cheer, rock: H.rock, drowsy: H.drowsy, ...chosen(H.t) });
     P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
@@ -637,6 +637,11 @@ addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(
 // and its field notes sit beside it. The stage stands well away from the planet, on its own layer.
 const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
+// a feeling or a move chosen in the test room, held or played over and over
+function chosen(t) {
+  if (!TRY) return null;
+  return { ...(TRY.mood ? { expression: TRY.mood } : {}), ...(TRY.move ? { [TRY.move]: TRY.move === 'stretch' ? (t % 6 < 0.2 ? 1.6 : 0) : t % 6 - 1 } : {}) };
+}
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser() {
   if (!parts.creature || !garden.charts?.a || !garden.birth || spot.open || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
@@ -683,7 +688,7 @@ function spotTick(dt) {
   const facing = basisQuat([0, 1, 0], f), trail = trails.spot.step(facing, dt, still);   // dragged round, the frills trail
   P.creature.set(floor, facing, [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
-  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail });
+  const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail, ...chosen(spot.t) });
   P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);

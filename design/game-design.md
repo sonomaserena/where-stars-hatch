@@ -113,6 +113,51 @@ The family comes from the pair together: the element strongest across both chart
 
 The original eight states (curious, delighted, sleepy, surprised, content, affectionate, determined and mischievous) and family-specific sleepy stretch remain. D-022 expands the mandatory expression library for every family and growth phase, player and residents; see [visual specification, expressions](visual-spec.md#3-facial-and-embodied-expression) for the full canonical set, anatomical cues and accessibility. Express emotion through eyes, posture, ears/frills, breathing and timing; preserve the welcome-back stretch.
 
+### Reasons to show off
+
+**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one.
+
+A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most of that never happens on an ordinary evening, because nothing in the garden asks for it. This section gives every face a reason. Something happens, the little one reacts, and there is usually something you can do back.
+
+**What keeps it gentle**
+
+- **You can see why.** A face always answers something in the garden: an apple, a noise, you. It never makes faces at nothing.
+- **It's never your fault.** Pouting and confusion belong to small comic troubles, like an apple that rolls away. They pass in a few seconds. It never sulks because you were gone.
+- **One small thing at a time,** a few seconds long, with quiet in between. Nothing calls you over, keeps count or gives a prize. Walk past, and it finishes its game and catches you up.
+- **Each family does it its own way.** The same puddle gets four different answers.
+- **Everything still reads with the sound off and with reduced motion.** The faces stay, a line says what it did, and the leaping about is left out.
+
+**First, faces for what already happens.** The garden is full of moments the little one meets with the same calm look.
+
+| What happens | How it takes it |
+| --- | --- |
+| You wake it on the doormat | Sleepy, a long stretch and a yawn, then happy to see you |
+| A light comes on, or a windfall lies on the path | Curious, head to one side |
+| The frog plops into the water | Surprised |
+| It gets its apple | Happy, and content after the last bite |
+| You sit down beside it | Content, then affectionate, leaning your way |
+| You admire it | Bashful at first. Once it's used to you, proud |
+| You catch it at one of its habits | Its own face for each: mischievous before a pounce, determined when it digs, proud when it shows off, delighted in the zoomies |
+| The Angler's line comes up empty | A small pout on the Angler's behalf |
+
+**Then, little things to do together.**
+
+- **Hide and seek.** It slips behind a tree and holds very still, with its frills or ears sticking out on both sides. Look the wrong way first and it can't bear it, and peeps. Find it and it springs out, delighted.
+- **The step that's too tall.** It decides to climb something it can't: a root, the edge of the jetty, the cottage step. It frowns at it, wriggles, tries, slides back down and looks at its own feet. You can wait, or crouch and give it a push. At the top it is enormously proud.
+- **The pebble.** It rolls one to you with its nose and looks up. Roll it back and you have a game. Keep it, and it goes shy behind a paw. (Carrying things in its mouth still waits for the Budling.)
+- **Copycat.** You wave, sit or turn round, and it copies you, slightly wrong. It checks your face. Do it again and it gets it.
+- **Somebody in the pond.** It finds its own reflection, tilts its head, and the other one does too. It jumps. Then it says hello.
+- **Something on its nose.** A butterfly by day or a moth by lantern light settles there. It goes very still and tries to look at it with both eyes. If you're still too, it stays longer. Then comes the sneeze.
+- **Puddles, after rain.** The axolotl jumps in with both feet and splashes, as she does on her sheet. The fox pounces on its own reflection. The bunny clears it in one leap and looks back to see whether you saw. The bear sits down in it.
+- **One for each season.** Drifting petals to snap at in spring, dandelion seeds to chase in summer, a leaf pile with only a tail showing in autumn, and a first careful paw in the snow.
+- **Music.** When someone plays, or the frog gets going at dusk, it sits down and rocks from side to side until it's over.
+
+**As it grows,** the same games grow with it. A Budling carries the pebble over, tries to flutter over the puddle and doesn't quite make it. A Bloom plays hide and seek from up in the tree.
+
+**Exploratory: whose idea of fun?** The two charts could decide which of these games it asks for most, so two gardens play differently and **See the connection** can say why. It needs a rule that holds up for someone who reads charts.
+
+**Order of work.** Faces for what already happens come first, for the bunny and the axolotl, who can already make them. The fox and bear join as they are remade. Next come the games that need nothing new in the garden: hide and seek, the step, the pebble, copycat and the pond. Puddles wait for rain, and the season games go in with their seasons. Each one goes in the Test room as it's built.
+
 ### The egg and the hatching
 
 Two stars, one in each person's colour, fall from the real sky over the garden by the cottage door. They spiral around each other, trails braiding, and land as one egg with a soft flash and a little bounce. The egg is felt and stitching, with the two colours braided or spiralled together and pale speckles. Its look never reveals which family is inside.

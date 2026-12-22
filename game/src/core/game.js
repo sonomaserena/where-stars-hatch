@@ -299,11 +299,12 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // ---------- the hatchling ----------
+  const LONG_STRETCH = { axolotl: 3.8 };   // her stretch has a yawn in it, so she finishes before she follows you
   function wake() {
     if (hatch.mode !== 'waiting') return;
     if (visit.scene === 'cushion') { startGrowing(); return; }
     if (hatch.asleep) {
-      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = 1.5;
+      hatch.asleep = false; hatch.stretch = 1.6; hatch.mode = 'waking'; hatch.wakeT = LONG_STRETCH[garden.hatched?.family] && !reducedMotion ? LONG_STRETCH[garden.hatched.family] : 1.5;
       caption(HATCHLING.returns[0].wake); emit('sound', { name: 'trill' });
       diary(2.5);
     } else hatch.mode = visit.scene === 'bench' ? 'bench' : 'follow';
@@ -351,7 +352,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     h.speed = 0; h.hop = 0; h.lift = a.from === 'bench' ? a.lift : groundLift(h.w.n);
     if (t < 0.8) { turnToward(h.w, toYou, dt * 6); Object.assign(h.poseTo, { pitch: -0.2, ears: 0.55, tall: 0.12 }); }
     else if (t < 2.6) { h.w.f = rotate(h.w.f, h.w.n, (Math.PI * 2 / 1.8) * dt); Object.assign(h.poseTo, { pitch: -0.12, ears: 0.4, tall: 0.1 }); }   // slowly round
-    else { turnToward(h.w, toYou, dt * 8); Object.assign(h.poseTo, { pitch: -0.22, ears: 0.6, tall: 0.1 }); if (!a.beamed) { a.beamed = true; h.squish = 0.8; h.earT = [0.01, 0.01]; } h.eyesClosedUntil = visit.time + 0.2; }
+    else { turnToward(h.w, toYou, dt * 8); Object.assign(h.poseTo, { pitch: -0.22, ears: 0.6, tall: 0.1 }); if (!a.beamed) { a.beamed = true; h.squish = 0.8; h.cheerAt = visit.time; h.earT = [0.01, 0.01]; } h.eyesClosedUntil = visit.time + 0.2; }
     if (t > 3.6 || dist(player.w.n, h.w.n) > 5) { h.mode = a.from === 'favourite' ? 'follow' : a.from; h.admire = null; if (cam.override === 'admire') cam.override = null; }
   }
   function admirePose() {
@@ -1201,7 +1202,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
         if (dist(h.w.n, w.stand) > 0.1 && !w.gift) { stepToward(w.stand, 1.9, dt); return; }
         h.speed = 0; h.hop = 0; h.lift = 0;
         turnToward(h.w, toward(h.w, w.n), dt * 6);
-        if (orchard.attend(w, dt)) { h.squish = 0.55; h.eyesClosedUntil = visit.time + 0.35; }
+        if (orchard.attend(w, dt)) { h.squish = 0.55; h.eyesClosedUntil = visit.time + 0.35; if (w.gift && !orchard.st.gift) h.cheerAt = visit.time; }   // the last bite: a happy hop
         // a budling picks the windfall up and brings it to you (design 5: it can carry things now)
         if (grown() && w.apple && (w.apple.sniffT || 0) > 1.0 && orchard.pickUp(w.apple)) { h.mode = 'fetch'; h.fetchT = 0; }
         return;
@@ -1299,6 +1300,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     hatch.eyes += ((closed ? 0.12 : drowsy ? 0.5 : 1) - hatch.eyes) * 0.3;
     if (!closed && !hatch.still && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
+    H.stretch = hatch.stretch; H.cheer = hatch.cheerAt == null ? null : visit.time - hatch.cheerAt; H.rock = hatch.mode === 'favourite' && hatch.favT ? hatch.favT - 0.8 : null; H.drowsy = drowsy;   // for a companion with moves of her own (felt.js)
     H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish; H.speed = hatch.speed || 0; H.bounce = H.moving && hatch.hop === 1 ? hatch.bounce || 0 : 0;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0) + hatch.pose.ears);
     if (hatch.pose.tall) { const k = hatch.pose.tall; H.scale = [H.scale[0] * (1 - k * 0.4), H.scale[1] * (1 + k), H.scale[2] * (1 - k * 0.4)]; }

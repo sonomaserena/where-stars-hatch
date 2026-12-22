@@ -21,7 +21,7 @@ const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, fi
 // the four sculpted hatchling families (D-016, D-024), each checked against its recorded SHA-256
 const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
   bunny: '19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
-  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22' } };
+  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
   fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };

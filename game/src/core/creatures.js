@@ -74,7 +74,7 @@ export const FAMILIES = {
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
   axolotl: { // CH-07, as the felt axolotl Serena chose (D-075): felt.js dresses and moves her, render/felt.js draws her
-    felt: true, file: 'hatchling-axolotl-felt.glb', sha256: '07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22',
+    felt: true, file: 'hatchling-axolotl-felt.glb', sha256: '04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d',
     height: 0.62, bounds: { floor: 0.004, top: 2.6135 },
     rides: 1.68,   // how much bigger her units are than the old models', for what they were made to hold (buds, an apple)
     coat: { base: '#eebbb3', frill: '#d47c84', belly: '#f3cdbc' },   // her own felts at their middle; the painted model has the rest

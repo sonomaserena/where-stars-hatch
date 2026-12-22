@@ -1,6 +1,7 @@
 // The felt bunny's own cloth, for the studio in felt.js: the shaders Serena approved in experiments/felt-bunny. Her wool
 // is short tight curls, and her face is drawn on soft patches that follow her head, so it can open, frown and wink.
 import { NF, curls, stitches } from '../core/felt-bunny.js';
+import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: fat soft curls with fine strands over them, read back as height and slope by felt.js. Keep it quiet:
 // strong light and dark in here reads as freckles.
@@ -18,7 +19,7 @@ function draw(g, S, rnd, wrap) {
 const LIGHT = { dim: '.958,.905,.848', bright: '1.02,1.02,1.01', under: '.95,.895,.85', crease: '.68,.46,.32', rim: '1.,.945,.875', edge: '.26' };
 
 export function bunnyCloth({ VERT, skin, air }) {
-  const AIR = air(LIGHT), FACE_U = `uniform float uF[${NF}];\n`;
+  const AIR = air(LIGHT), FACE_U = faceUniforms(NF);
   const COAT_VS = n => `attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;attribute vec4 aJ;attribute vec4 aW;attribute float aZ;
 varying vec3 vP;varying vec3 vN;varying vec3 vW;varying vec4 vC;varying float vZ;varying vec3 m0;varying vec3 m1;varying vec3 m2;\n${VERT}${skin(n)}
 void main(){vP=aPos;vN=aNor;vC=aCol;vZ=aZ;mat4 S=skin(aJ,aW);mat3 M=mat3(matrix_model)*mat3(S);m0=M[0];m1=M[1];m2=M[2];vec4 w=matrix_model*vec4(rest((S*vec4(aPos,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
@@ -55,9 +56,7 @@ void main(){float s=.5+.5*sin(vT*6.2832);vec3 t=texture2D(uTex,vR.xy*1.5+vR.z*.7
   const FACE_VS = (n, head) => `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;\nuniform float uE;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${VERT}${skin(n)}
 void main(){vU=aUv;vec3 q=aPos+aNor*.013;if(uE!=0.){float cl=uE>0.?max(uF[0],uF[1]):max(uF[5],uF[6]);q+=aNor*.034*(1.-cl)*sqrt(max(0.,1.-dot(aUv/vec2(.13,.185),aUv/vec2(.13,.185))));}vec4 w=matrix_model*vec4(rest((uB[${head}]*vec4(q,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
   const FACE = `uniform sampler2D uTex;\nuniform float uE;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${AIR}
-float aa(float d){float w=fwidth(d)*.75+1e-5;return smoothstep(w,-w,d);}
-vec4 lay(vec4 a,vec3 c,float k){float o=k+a.a*(1.-k);return o<1e-4?vec4(c,0.):vec4((c*k+a.rgb*a.a*(1.-k))/o,o);}
-const vec3 THREAD=vec3(.335,.200,.130);\n`;
+${FACE_KIT}const vec3 THREAD=vec3(.335,.200,.130);\n`;
   const EYE_FS = `${FACE}float F(int i){return uE>0.?uF[i]:uF[i+5];}
 void main(){float top=F(0),bot=F(1),tilt=F(2),brow=F(3),sz=F(4);vec2 r=vec2(.109,.157)*sz;vec2 p=vU/r;float x=p.x,cl=max(top,bot),bend=mix(-.30,.26,max(smoothstep(.72,1.,top),brow*.62));
  float yT=mix(1.3,-.40,top)+x*x*bend;yT=mix(yT,.30-.30*x*x,smoothstep(.3,1.,bot))+tilt*x;
@@ -100,16 +99,9 @@ void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15
   return {
     tile: draw, bends: 4, wool: curls, yarn: stitches, COAT_VS, COAT_FS: P => COAT_FS(P.X.blush), WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 },
     // her face, carried by the head bone exactly as her felt is, squash and all; returns what to do with each new pose
-    face(P, { shape, draw: put, material, set, shade }) {
-      const vert = FACE_VS(P.bones.length, P.bones.findIndex(b => b.name === 'head'));
-      for (const [patch, side, frag] of [[P.X.eye, 1, EYE_FS], [P.X.eye, -1, EYE_FS], [P.X.mouth, 0, MOUTH_FS]]) {
-        const s = side || 1, pos = [], nor = [], uv = [], idx = [];
-        patch.p.forEach((p, i) => { pos.push(p[0] * s, p[1], p[2]); nor.push(patch.n[i][0] * s, patch.n[i][1], patch.n[i][2]); uv.push(...patch.uv[i]); });
-        for (let y = 0; y < patch.ny - 1; y++) for (let x = 0; x < patch.nx - 1; x++) { const o = y * patch.nx + x; idx.push(o, o + 1, o + patch.nx, o + 1, o + patch.nx + 1, o + patch.nx); }
-        const m = shape([['aPos', new Float32Array(pos), 3], ['aNor', new Float32Array(nor), 3], ['aUv', new Float32Array(uv), 2]], pos.length / 3, idx);
-        const mat = material(side ? 'eye' : 'mouth', vert, frag, m.at, { blend: true }); mat.setParameter('uE', side); put('face', m.mesh, mat, undefined, -0.04);   // over her loose curls
-      }
-      const calm = new Float32Array(NF); calm[4] = calm[9] = calm[11] = calm[12] = 1;
+    face(P, kit) {
+      const { set, shade } = kit; facePatches(P, kit, { vert: FACE_VS(P.bones.length, P.bones.findIndex(b => b.name === 'head')), eye: EYE_FS, mouth: MOUTH_FS });
+      const calm = calmFace(NF);
       return more => {
         const f = more.face ? Float32Array.from(more.face) : calm, N = more.asleep || 0, air = more.air || 0, root = more.shifts?.root || [0, 0, 0], k = 1 - air * 0.12;
         set('uF[0]', f); set('uAir', air); shade.e.setLocalPosition(root[0], 0.03 + root[1], root[2] - 0.22 + 0.30 * N); shade.e.setLocalScale((1.42 + 0.10 * N) * k, 1, (1.30 + 0.34 * N) * k);

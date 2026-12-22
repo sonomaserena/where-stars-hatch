@@ -676,4 +676,4 @@ Checks:
 
 ## The Test room
 
-In the private build, Test room (on the title and beside Garden) opens a pretend garden with any animal, age, look, season, light, Moon or evening. The choices live in `src/core/tryout.js`, the panel in `src/app/testroom.js`, and `test/tryout.test.js` checks them. The pretend garden is kept in memory only, so the garden saved on the device isn't written. Add a choice there whenever something new varies between players ([D-073](../design/decisions.md#d-073--the-test-room)). `node build.mjs --host --players` keeps the room shut.
+In the private build, Test room (on the title and beside Garden) opens a pretend garden with any animal, age, face, movement, look, season, light, Moon or evening. The choices live in `src/core/tryout.js`, the panel in `src/app/testroom.js`, and `test/tryout.test.js` checks them. The pretend garden is kept in memory only, so the garden saved on the device isn't written. Add a choice there whenever something new varies between players ([D-073](../design/decisions.md#d-073--the-test-room)). `node build.mjs --host --players` keeps the room shut.

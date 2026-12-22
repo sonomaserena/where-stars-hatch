@@ -590,3 +590,21 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Faces.** She can make all fourteen from her expression sheet: open mouth, wink, frown, brows. The game itself only calls for delight, sleep and blinking so far, so the rest show in the picture tools and not yet in play. The axolotl's face is next to get the same.
 - **Still to come.** She grows into the first bunny Budling, which is smooth white and doesn't match her or its own sheet. The long sleepy stretch from the sheet isn't in the game.
 - **Weight.** About 328,000 triangles up close, against the axolotl's 260,000, thinned from further away. Serena finds it smooth on her phone; it hasn't been measured.
+
+## D-080 · The axolotl's faces and moves join the game
+
+**December 22, 2026.** Serena said "She's perfect!" of the [new faces and movement](../experiments/felt-axolotl/README.md#faces-and-movement) on their test page. That was taken as her yes to step 5 of the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md). **She hasn't seen them in the game yet.**
+
+- **Her face.** Drawn on soft patches, as the bunny's is, so she can make all fourteen faces from CH-07. Her brown eyes, small mouth and upward blinks are the ones Serena accepted.
+- **Her body.** Same shape and colours. Her front legs are separate pieces, so she can lift her paws.
+- **Where her new moves show in play.** She stretches and yawns when she wakes, and finishes before she follows. She does two happy hops when you admire her and after the last bite of an apple. She rocks from side to side when she settles in her favourite spot. Her lids droop on the sleepy walk home. She laughs when you pat her.
+- **In the Test room.** Two new choices: Face, for every animal, and Movement, for the axolotl. The fox and bear only have the old small changes of eye, tilt and ear.
+- **Not yet in play.** The other faces have no moment that calls for them, for her or the bunny. That is what D-081 is for.
+
+## D-081 · Reasons to show off
+
+**December 22, 2026. Founder direction.** Serena: "we may not have enough stuff for the hatchlings to show off their expressions and movements in our blueprint so we should make a section in blueprint to expand things they can do to give them an excuse to show them off". The [game design](game-design.md#reasons-to-show-off) had the faces, the habits and a scatter of small scenes, but nothing said when each face happens. The new section does.
+
+- **Faces for existing moments come before new games.** They cost least and change every evening.
+- **New games reuse what's there:** trees, steps, the pond, wildlife, weather and seasons. There are no meters, prizes or prompts, and the little one never sulks at the player.
+- **Which moments made the list** is Claude's first draft. Nothing in the section is built yet.

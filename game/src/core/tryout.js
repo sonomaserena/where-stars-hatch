@@ -11,6 +11,7 @@ import { quirksOf, WHERE, KIND_OF } from './quirks.js';
 import { HATCHLING } from './content.js';
 import { moonAge } from './sky.js';
 import { newGarden } from './save.js';
+import { expressions } from './expressions.mjs';
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const COLOR = { fire: 'Peach', earth: 'Sage', air: 'Butter yellow', water: 'Lavender' };
@@ -19,6 +20,7 @@ const EAR = { teardrop: 'Teardrops', sprig: 'Leafy sprig', scallops: 'Scallops',
 const SPOT = { step: 'Cottage step', jetty: 'End of the jetty', bench: 'Dock bench', hilltop: 'Hilltop', chair: 'Mrs. Birdsong’s chair', orchard: 'Orchard' };
 const HABIT = { showoff: 'Showing off', circles: 'Turning in circles', pounce: 'Pouncing', zoomies: 'Zoomies', preen: 'Preening', chatter: 'Chatting to the frog',
   tiptoe: 'Tiptoeing', stillness: 'Sitting still', staring: 'Staring at the water', digging: 'Digging' };
+const FACE = { neutral: 'Calm', upset: 'Pouty' };
 const flip = o => Object.fromEntries(Object.entries(o).map(([k, x]) => [x, k]));
 const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELEMENT_OF_FAMILY = flip(FAMILIES);
 
@@ -27,6 +29,8 @@ const list = o => Object.entries(o);
 export const CHOICES = {
   family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
   age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
+  mood: ['Face', [['', 'Whatever the moment brings'], ...Object.keys(expressions.companion).map(k => [k, FACE[k] || cap(k)])]],
+  move: ['Movement', [['', 'Whatever the moment brings'], ['cheer', 'Happy hop'], ['rock', 'Slow wiggle'], ['stretch', 'Stretch and yawn']]],
   coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
   markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
   earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
@@ -43,7 +47,7 @@ export const CHOICES = {
   place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage']]],
 };
 export const GROUPS = [
-  ['The little one', ['family', 'age']],
+  ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['The garden', ['season', 'light', 'clock', 'moon']],
   ['The evening', ['evening', 'arrive', 'pages', 'habit', 'place']],

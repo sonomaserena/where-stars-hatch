@@ -6,8 +6,9 @@ import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat,
   SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8,
   TYPE_FLOAT32, TYPE_INT8, TYPE_UINT8, INDEXFORMAT_UINT16, INDEXFORMAT_UINT32, BUFFER_STATIC, PRIMITIVE_TRIANGLES, PIXELFORMAT_RGBA8, ADDRESS_REPEAT,
   FILTER_LINEAR, FILTER_LINEAR_MIPMAP_LINEAR, BLEND_NORMAL, CULLFACE_NONE } from 'playcanvas';
-import { wool, yarn } from '../core/felt.js';
+import { NF, wool, yarn } from '../core/felt.js';
 import { bunnyCloth } from './felt-bunny.js';
+import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
 function woolTile(S, draw = strands) {
@@ -47,10 +48,11 @@ vec3 lit(vec3 c, vec3 n, float ao, vec3 v) {
 const AIR = air({ dim: '.87,.79,.77', bright: '1.045,1.045,1.045', under: '.95,.90,.885', crease: '.60,.36,.345', rim: '1.,.90,.865', edge: '.30' });
 const skin = n => `uniform mat4 uB[${n}];\nmat4 skin(vec4 j,vec4 w){return uB[int(j.x+.5)]*w.x+uB[int(j.y+.5)]*w.y+uB[int(j.z+.5)]*w.z+uB[int(j.w+.5)]*w.w;}
 vec3 rest(vec3 p){float f=.012;return p.y<f?vec3(p.x*(1.+(f-p.y)*.10),f-.004*smoothstep(0.,-.5,p.y),p.z):p;}\n`;   // soft felt flattens where it meets the ground
+const FACE_U = faceUniforms(NF);
 const COAT_VS = n => `attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;attribute vec4 aJ;attribute vec4 aW;attribute float aZ;
 varying vec3 vP;varying vec3 vN;varying vec3 vW;varying vec4 vC;varying float vZ;varying vec3 m0;varying vec3 m1;varying vec3 m2;\n${VERT}${skin(n)}
 void main(){vP=aPos;vN=aNor;vC=aCol;vZ=step(2.5,aZ);mat4 S=skin(aJ,aW);mat3 M=mat3(matrix_model)*mat3(S);m0=M[0];m1=M[1];m2=M[2];vec4 w=matrix_model*vec4(rest((S*vec4(aPos,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
-const COAT_FS = `uniform sampler2D uTex;\nuniform vec3 view_position;\nvarying vec3 vP;varying vec3 vN;varying vec3 vW;varying vec4 vC;varying float vZ;varying vec3 m0;varying vec3 m1;varying vec3 m2;\n${AIR}
+const COAT_FS = `uniform sampler2D uTex;\nuniform vec3 view_position;\n${FACE_U}varying vec3 vP;varying vec3 vN;varying vec3 vW;varying vec4 vC;varying float vZ;varying vec3 m0;varying vec3 m1;varying vec3 m2;\n${AIR}
 void main(){vec3 n=normalize(vN),b=pow(abs(n),vec3(4.));b/=b.x+b.y+b.z;
  float sc=mix(.64,.66,vZ),lump=mix(.55,1.1,vZ),bump=mix(.95,1.1,vZ);vec3 dk=mix(vec3(.86,.62,.58),vec3(.74,.48,.50),vZ);
  vec3 q=vP*sc;vec3 tx=texture2D(uTex,q.zy).xyz,ty=texture2D(uTex,q.xz+.37).xyz,tz=texture2D(uTex,q.xy+.71).xyz;
@@ -60,6 +62,7 @@ void main(){vec3 n=normalize(vN),b=pow(abs(n),vec3(4.));b/=b.x+b.y+b.z;
  g+=(vec3(0.,lx.y-.5,lx.x-.5)*b.x+vec3(ly.x-.5,0.,ly.y-.5)*b.y+vec3(lz.x-.5,lz.y-.5,0.)*b.z)*6.;
  float h=((tx.z*b.x+ty.z*b.y+tz.z*b.z)-.5)*.95+h2*.30+((lx.z*b.x+ly.z*b.y+lz.z*b.z)-.5)*lump;
  vec3 nn=normalize(n+(g-n*dot(g,n))*bump);vec3 c=vC.rgb;float k=h,am=.61;
+ if(vZ<.5&&vP.y>.95){vec3 e=(vec3(abs(vP.x),vP.yz)-vec3(.735,1.285,1.05))/vec3(.27,.20,.6);c=mix(c,vec3(.930,.470,.560),exp(-dot(e,e)*1.1)*uF[17]*.62);}
  c=k<0.?mix(c,c*dk,clamp(-k*3.2,0.,1.)*am*1.7):mix(c,mix(c,vec3(1.,.93,.90),.62),clamp(k*2.6,0.,1.)*am);
  gl_FragColor=vec4(air(vW)*lit(c,normalize(mat3(m0,m1,m2)*nn),vC.a,normalize(view_position-vW)),1.);}`;
 const WOOL_VS = n => `attribute vec3 aPos;attribute vec3 iP;attribute vec4 iN;attribute vec4 iT;attribute vec4 iC;attribute vec4 iS;attribute vec4 iJ;attribute vec4 iW;
@@ -73,28 +76,54 @@ void main(){float t=aPos.x;vec3 N=normalize(iN.xyz),T=normalize(iT.xyz-N*dot(iT.
  vC=vec4(c*air(w.xyz),al*(.20+.42*fract(ph*3.7))*smoothstep(0.,.08,t)*smoothstep(1.,.72,t)*mix(.45,1.,smoothstep(.0,.35,face))*smoothstep(-.4,.0,face)*smoothstep(-.02,.03,sp.y));
  gl_Position=matrix_viewProjection*w;}`;
 const WOOL_FS = `varying vec4 vC;void main(){gl_FragColor=vC;}`;
-const YARN_VS = n => `attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;attribute vec4 aJ;attribute vec4 aW;attribute vec4 aT;uniform float uMouth;
+const YARN_VS = n => `attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;attribute vec4 aJ;attribute vec4 aW;attribute vec4 aT;
 varying vec4 vC;varying float vT;varying vec3 vN;varying vec3 vW;\n${VERT}${skin(n)}
-void main(){vC=aCol;vT=aT.x;mat4 S=skin(aJ,aW);vN=mat3(matrix_model)*mat3(S)*aNor;vec3 p=aPos;p.x*=mix(1.,uMouth,aT.y);vec4 w=matrix_model*vec4(rest((S*vec4(p,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
+void main(){vC=aCol;vT=aT.x;mat4 S=skin(aJ,aW);vN=mat3(matrix_model)*mat3(S)*aNor;vec4 w=matrix_model*vec4(rest((S*vec4(aPos,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
 const YARN_FS = `uniform vec3 view_position;\nvarying vec4 vC;varying float vT;varying vec3 vN;varying vec3 vW;\n${AIR}
 void main(){float s=.5+.5*sin(vT*6.2832);gl_FragColor=vec4(air(vW)*lit(vC.rgb*mix(vec3(vC.a+.08,vC.a,vC.a-.02),vec3(1.04),s),normalize(vN),1.,normalize(view_position-vW)),1.);}`;
-const EYE_VS = `attribute vec3 aPos;uniform float uOpen;uniform float uSmile;varying vec3 vP;varying vec3 vW;\n${VERT}
-void main(){vP=aPos;vec3 q=aPos;float s=clamp(1.-uOpen,0.,1.);q.y+=pow(s,7.)*uSmile*2.6*((uSmile>0.?.45:.30)-q.x*q.x);vec4 w=matrix_model*vec4(q,1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
-const EYE_FS = `uniform sampler2D uTex;\nuniform float uOpen;\nvarying vec3 vP;varying vec3 vW;\n${AIR}
-void main(){vec2 p=vP.xy;float r=length(p*vec2(1.,1.));
- vec2 d=p-vec2(-.05,-.22);float an=atan(d.y,d.x);float th=.5+.5*sin(an*46.+texture2D(uTex,p*.3).z*9.);
+// Her face, as accepted on the test page. Drawn a hair nearer than it is, so the lumps in her felt never poke through.
+const FACE_VS = (n, head) => `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;attribute float aSag;\nuniform float uE;\nuniform float uSize;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${VERT}${skin(n)}
+void main(){vU=aUv;vec3 q=aPos+aNor*.012;if(uE!=0.){float cl=uE>0.?max(uF[0],uF[1]):max(uF[5],uF[6]),r=length(aUv/vec2(.165,.215));vec3 N=normalize(vec3(uE*.37,.17,.91));q+=N*(1.-smoothstep(.4,1.,cl))*(min(aSag,.05)*smoothstep(1.35,1.,r)+.060*sqrt(max(0.,1.-r*r)));}
+ vec4 w=matrix_model*vec4(rest((uB[${head}]*vec4(q,1.)).xyz),1.);vW=w.xyz;vec4 near=matrix_viewProjection*vec4(vW+normalize(view_position-vW)*.06*uSize,1.);gl_Position=matrix_viewProjection*w;gl_Position.z=near.z/near.w*gl_Position.w;}`;
+const FACE = `uniform sampler2D uTex;\nuniform float uE;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${AIR}${FACE_KIT}const vec2 RAD=vec2(.165,.215);\n`;
+const EYE_FS = `${FACE}float F(int i){return uE>0.?uF[i]:uF[i+5];}
+// the brown felt button she already had: threads round a low centre, and two soft lights
+vec3 button(vec2 p,float cl){float r=length(p);vec2 d=p-vec2(-.05,-.22);float an=atan(d.y,d.x);float th=.5+.5*sin(an*46.+texture2D(uTex,p*.3).z*9.);
  float w=texture2D(uTex,p*.16+.2).z,w2=texture2D(uTex,vec2(p.x*.5,p.y*.09)+.6).z;
  vec3 c=mix(vec3(.215,.120,.080),vec3(.54,.385,.30),clamp(.46+(w-.5)*3.0+(th-.5)*.26+(w2-.5)*1.1,0.,1.));
- c=mix(c,vec3(.185,.095,.075),smoothstep(.80,.97,r)*.75);
- c*=mix(.80,1.16,smoothstep(-.9,.9,p.y));
- vec2 h=(p-vec2(-.02,.50))/vec2(.27,.205);float hr=length(h)*(1.+.035*sin(atan(h.y,h.x)*13.));
- vec3 hl=mix(vec3(.93,.80,.80),vec3(.99,.92,.91),texture2D(uTex,p*.3).z);
- c=mix(c,hl,smoothstep(1.06,.90,hr)*smoothstep(.45,.8,uOpen));
- vec2 h2=(p-vec2(.30,-.42))/vec2(.13,.10);c=mix(c,hl,smoothstep(1.1,.8,length(h2))*.85*smoothstep(.45,.8,uOpen));
- c=mix(c,vec3(.60,.38,.30),smoothstep(.35,.95,-p.y-.15*abs(p.x))*.35);
- gl_FragColor=vec4(c*air(vW),1.);}`;
+ c=mix(c,vec3(.185,.095,.075),smoothstep(.80,.97,r)*.75);c*=mix(.80,1.16,smoothstep(-.9,.9,p.y));
+ vec2 h=(p-vec2(-.02,.50))/vec2(.27,.205);float hr=length(h)*(1.+.035*sin(atan(h.y,h.x)*13.));vec3 hl=mix(vec3(.93,.80,.80),vec3(.99,.92,.91),texture2D(uTex,p*.3).z);
+ c=mix(c,hl,smoothstep(1.06,.90,hr)*smoothstep(.80,.55,cl));vec2 h2=(p-vec2(.30,-.42))/vec2(.13,.10);c=mix(c,hl,smoothstep(1.1,.8,length(h2))*.85*smoothstep(.80,.55,cl));
+ return mix(c,vec3(.60,.38,.30),smoothstep(.35,.95,-p.y-.15*abs(p.x))*.35);}
+void main(){float top=F(0),bot=F(1),tilt=F(2),brow=F(3),sz=F(4);vec2 r=RAD*sz,p=vU/r;float x=p.x,cl=max(top,bot),low=smoothstep(.3,1.,bot),bend=mix(-.30,.26,max(smoothstep(.72,1.,top),brow*.55));
+ float yT=mix(mix(1.3,-.36,top)+x*x*bend,.16-.40*x*x,low)+tilt*x,yB=mix(-1.4,.02-.42*x*x,bot);yB=mix(yB,yT,smoothstep(.62,1.,top));
+ float e=(length(p)-1.)*min(r.x,r.y),in_=max(e,max((p.y-yT)*r.y*.85,(yB-p.y)*r.y*.85)),open=1.-smoothstep(.78,1.,cl);vec4 o=vec4(0.);
+ o=lay(o,button(vec2(uE*p.x,p.y),cl),aa(in_)*open);
+ // the lid's edge, a soft roll of the same brown felt; a brow is the same roll, drawn longer
+ float on=max(smoothstep(.50,.88,cl),brow),hl=mix(.95,1.10,smoothstep(.5,1.,cl))+brow*.26,xc=clamp(x,-hl,hl);
+ float yy=mix(mix(1.3,-.36,top)+xc*xc*bend,.16-.40*xc*xc,low)+tilt*xc,sl=(2.*xc*mix(bend,-.40,low)+tilt)*r.y/r.x,d=length(vec2((x-xc)*r.x,(p.y-yy)*r.y/sqrt(1.+sl*sl)));
+ float k=abs(xc)/hl,th=mix(.0235,.0170,brow)*mix(sqrt(max(0.,1.-k*k*.93)),1.-.45*smoothstep(.55,1.,k),brow);
+ vec3 tc=mix(vec3(.300,.180,.130),vec3(.47,.32,.24),clamp(.40+(texture2D(uTex,vU*1.3+.2).z-.5)*2.4,0.,1.))*mix(.80,1.18,smoothstep(-th,th,(p.y-yy)*r.y));
+ o=lay(o,tc,aa(d-th)*on);if(o.a<.004)discard;gl_FragColor=vec4(o.rgb*air(vW),o.a);}`;
+const MOUTH_FS = `${FACE}float bow(float u){u=sqrt(u*u+.0035);return .018-.042*pow(sin(3.14159*min(u,.86)/.95),.55)+max(u-.86,0.)*.07;}   // her small w, as it was sewn
+float line(float x,float cu,float sq,float sm,float W){float u=clamp(abs(x)/W,0.,1.2),s=clamp(x/W,-1.,1.);float a=mix(.020-.060*u*u,bow(u)*mix(1.,1.25,step(.12,W)),clamp(cu*.5+.5,0.,1.));a=mix(a,-.012+.023*sin(x*44.+.9),sq);return mix(a,-.020+.034*s+.030*s*s,sm);}
+void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15],tall=uF[16],sm=uF[18];vec2 p=vU-vec2(sh,-.018);
+ float W=mix(.085,.108,clamp(cu*.5+.5,0.,1.))*wide;W=mix(W,.100,max(sq,sm));vec4 o=vec4(0.);
+ float xc=clamp(p.x,-W,W),f=line(xc,cu,sq,sm,W),e=.002,sl=(line(xc+e,cu,sq,sm,W)-line(xc-e,cu,sq,sm,W))/(2.*e),d=length(vec2(p.x-xc,(p.y-f)/sqrt(1.+min(sl*sl,4.))));
+ float th=.0135;vec3 deep=vec3(.46,.155,.150),tong=vec3(.930,.500,.480);
+ float wo=W*.93,D=.055+.27*open,yb=-D*pow(max(0.,1.-p.x*p.x/(wo*wo)),.47),m=max(max(p.y-line(p.x,cu,sq,sm,W),(yb-p.y)*.75),abs(p.x)-wo)+(1.-smoothstep(.02,.12,open))*.05;
+ vec2 R0=vec2(.052+.062*tall,.066+.100*tall),q=(p-vec2(0.,-.050-.105*tall))/max(R0*smoothstep(0.,.9,oo),vec2(1e-3));float mo=(length(q)-1.)*R0.x*smoothstep(0.,.5,oo)+(1.-smoothstep(.05,.15,oo))*.05;
+ float mm=min(m,mo),g=texture2D(uTex,vU*2.3).z-.5,big=step(.5,oo),lowT=mix(-D,-.050-.105*tall-R0.y*.95,big),tr=mix(wo*.80,R0.x*.92,big);vec2 tq=(p-vec2(0.,lowT+.005))/vec2(tr,mix(D*.46,R0.y*.80,big));
+ vec3 c=mix(deep*(1.+g*.5),tong*(1.+g*.35),aa((length(tq)-1.)*.05));c*=mix(.72,1.,smoothstep(0.,-.045,p.y-f));o=lay(o,c,aa(mm));
+ vec3 YARN=vec3(.369,.227,.180);o=lay(o,YARN,aa(abs(mm)-.0080)*step(mm,.03));
+ float a=1.-smoothstep(.15,.6,oo),t=th*(1.-.30*smoothstep(.75,1.,abs(xc)/W));vec3 tc=YARN*(.90+.22*sin((vU.x-vU.y*.8)*210.))*mix(.80,1.22,smoothstep(-t,t,p.y-f));o=lay(o,tc,aa(d-t)*a);
+ if(o.a<.004)discard;gl_FragColor=vec4(o.rgb*air(vW),o.a);}`;
+function axolotlFace(P, kit) {
+  const { set, shade } = kit, calm = calmFace(NF); facePatches(P, kit, { vert: FACE_VS(P.bones.length, P.bones.findIndex(b => b.name === 'head')), eye: EYE_FS, mouth: MOUTH_FS });
+  return more => { const N = more.asleep || 0; set('uF[0]', more.face ? Float32Array.from(more.face) : calm); set('uAir', more.air || 0); shade.e.setLocalPosition(0, 0.03, 0.12 + 0.20 * N); shade.e.setLocalScale(1.35 + 0.1 * N, 1, 1.18 + 0.22 * N); };
+}
 const SHADE_VS = `attribute vec3 aPos;varying vec2 v;\n${VERT}void main(){v=aPos.xz;gl_Position=matrix_viewProjection*matrix_model*vec4(aPos,1.);gl_Position.z-=.0006*gl_Position.w;}`;
-const SHADE_FS = `uniform vec3 uSky;varying vec2 v;void main(){float r=length(v);float a=pow(max(0.,1.-r),1.15)*.40+smoothstep(.62,.18,r)*.22;gl_FragColor=vec4(vec3(.36,.25,.24)*uSky,a*.85);}`;
+const SHADE_FS = `uniform vec3 uSky;\nuniform float uAir;\nvarying vec2 v;void main(){float r=length(v);float a=pow(max(0.,1.-r),1.15)*.40+smoothstep(.62,.18,r)*.22;gl_FragColor=vec4(vec3(.36,.25,.24)*uSky,a*.85*(1.-uAir*.5));}`;
 
 // How bright and what colour a white felt would look out there, against the late-afternoon light her colours were
 // chosen in. The same sums the engine does for everything else, filmic curve included, so she dims with the garden.
@@ -105,8 +134,8 @@ export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 
 export function feltStudio(app, camera, fov) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
-  const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, ball = null, quad = null; const tiles = {}, strandOf = {};
-  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: {} }, bunny: bunnyCloth({ VERT, skin, air }) };
+  const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
+  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }) };
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {
@@ -128,11 +157,8 @@ export function feltStudio(app, camera, fov) {
       const s = [], si = [], n = cloth.bends; for (let i = 0; i <= n; i++) { s.push(i / n, -1, 0, i / n, 1, 0); if (i < n) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
       strandOf[kind] = shape([['aPos', new Float32Array(s), 3]], s.length / 3, si); strandOf[kind].mesh.incRefCount();   // kept, though the engine drops a mesh with its last user
     }
-    if (ball) return;
-    const p = [], ix = [], R = 18, Q = 28; for (let i = 0; i <= R; i++) for (let j = 0; j <= Q; j++) { const a = i / R * Math.PI, b = j / Q * 2 * Math.PI; p.push(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)); if (i < R && j < Q) { const o = i * (Q + 1) + j; ix.push(o, o + 1, o + Q + 1, o + 1, o + Q + 2, o + Q + 1); } }
-    ball = shape([['aPos', new Float32Array(p), 3]], p.length / 3, ix);
-    quad = shape([['aPos', new Float32Array([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1]), 3]], 4, [0, 2, 1, 0, 3, 2]);
-    for (const x of [ball, quad]) x.mesh.incRefCount();
+    if (quad) return;
+    quad = shape([['aPos', new Float32Array([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1]), 3]], 4, [0, 2, 1, 0, 3, 2]); quad.mesh.incRefCount();
   }
 
   return {
@@ -166,11 +192,10 @@ export function feltStudio(app, camera, fov) {
       // the skeleton: her pose in her own space, handed to the shaders as one list of matrices
       const list = new Float32Array(16 * n), index = Object.fromEntries(P.bones.map((b, i) => [b.name, i])), at = P.bones.map(() => new Mat4()), local = new Mat4(), home = P.bones.map(b => new Mat4().setTranslate(-b.rest[0], -b.rest[1], -b.rest[2])), out = new Mat4();
       const q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat(), pv = new Vec3(), sv = new Vec3(), none = [0, 0, 0], nodes = {};
-      // something riding a bone (her eyes, a bud, an apple): a node that follows it
+      // something riding a bone (a bud, an apple): a node that follows it
       const ride = (bone, size = 1) => { const k = bone + size; if (!nodes[k]) { const e = new Entity('ride'), s = new Entity('size'); s.setLocalScale(size, size, size); e.addChild(s); inner.addChild(e); nodes[k] = { e, s, i: index[bone] }; } return nodes[k].s; };
-      const eyeMat = cloth.face ? null : material('eye', EYE_VS, EYE_FS, ball.at), eyes = cloth.face ? [] : P.eyes.map(p => ({ p, ...draw('eye', ball.mesh, eyeMat, ride(p.bone)) }));
       let asleep = 0, thick = -1; const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
-      const wear = cloth.face?.(P, { shape, draw, material, set, shade });   // a face of its own: the bunny's
+      const wear = cloth.face(P, { shape, draw, material, set, shade });   // what to do with each new pose's face
       const api = {
         set(p, r, s = [1, 1, 1]) {
           // asleep, the game flattens every companion; she lies down instead, so she keeps her shape
@@ -194,10 +219,7 @@ export function feltStudio(app, camera, fov) {
             list.set(out.mul2(at[i], home[i]).data, i * 16);
           });
           for (const k in nodes) { const { e, i } = nodes[k]; at[i].getTranslation(pv); e.setLocalPosition(pv); e.setLocalRotation(q.setFromMat4(at[i])); }
-          asleep = more.asleep || 0; set('uB[0]', list); if (wear) return wear(more); const lid = more.eyes ?? 1, open = Math.max(0, (lid - 0.13) / 0.87), s = Math.max(0, 1 - open), drop = [0, -0.035 * s, 0];
-          set('uMouth', more.mouthWidth ?? 1); set('uOpen', open); set('uSmile', more.smile ?? 1);
-          for (const { p, e } of eyes) { q.set(p.r[0], p.r[1], p.r[2], p.r[3]); q.transformVector(pv.set(...drop), pv); e.setLocalPosition(p.p[0] + pv.x, p.p[1] + pv.y, p.p[2] + pv.z); e.setLocalRotation(q); e.setLocalScale(0.165, 0.215 * open + 0.026 * s, 0.060 - 0.02 * s); }
-          shade.e.setLocalPosition(0, 0.03, 0.12 + 0.20 * asleep); shade.e.setLocalScale(1.35 + 0.1 * asleep, 1, 1.18 + 0.22 * asleep);
+          asleep = more.asleep || 0; set('uB[0]', list); wear(more);
         },
         show(on) { holder.enabled = on; },
         entity: holder,

@@ -3,7 +3,6 @@
 // her, her yarn and loose wool, and how she moves. Her sheet is CH-07. The art leads; match it, not this file.
 // Everything is in the model's own units: she stands on y = 0, faces +z, and her left is +x.
 import { readGlb, writeGlb, feltColours, rayHit, maskAt } from './creatures.js';
-import { targetPose } from './expressions.mjs';
 import { v, hex, mix, basisQuat, smooth, clamp } from './math.js';
 
 export const seen = c => c.map(x => clamp(x, 0, 1) ** (1 / 2.2));           // hex() is linear light; her felt is painted as it is seen
@@ -28,7 +27,7 @@ export function fresh(plain, C, spec, look) {
 }
 
 // Her cream yarn, the moon's gold, and how far a trim leans to the colour of the person whose Venus shaped it
-const YARN = [244 / 255, 196 / 255, 188 / 255], GOLD = [0.89, 0.68, 0.33], INK = [0.36, 0.23, 0.18], LEAN = 0.5;
+const YARN = [244 / 255, 196 / 255, 188 / 255], GOLD = [0.89, 0.68, 0.33], LEAN = 0.5;
 const FRECKLES = [[-0.115, 0.055], [-0.02, 0.105], [0.075, 0.06], [0.005, -0.005]];
 
 const light = c => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
@@ -163,7 +162,6 @@ export function yarn({ coat, X, pins, look }) {
   const { pos, zone, idx } = coat, { tube, dot, done } = needle(coat);
   let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c255 = (...a) => a.map(x => x / 255), trims = X.threads.filter(t => t.k === 'vein');
   for (const { k, p } of X.threads) {
-    if (k === 'mouth') tube(spline(p, 70), 0.0135, INK, 7, 0.8, 0, 1);
     if (k === 'toe') tube(spline(p, 10), 0.0068, c255(166, 112, 112), 3, 0.8, 1);
     if (k === 'knot') tube(spline(p, 10), 0.012, c255(252, 222, 210), 1, 0.8, 1);
     if (k === 'cord') for (const m of [1, -1]) tube(spline(p, 70).map((q, i) => [q[0], q[1] + m * Math.cos(i / 70 * 44) * 0.009, q[2] + m * Math.sin(i / 70 * 44) * 0.004]), 0.0075, c255(252, 222, 210), 3, 0.8, 1);
@@ -194,32 +192,128 @@ export function yarn({ coat, X, pins, look }) {
   return done();
 }
 
+// ---------- her faces and playful moves ----------
+// Serena accepted these on the test page (experiments/felt-axolotl/pose.js, December 22, 2026). A pose is { f, bone: { r, t, s } }:
+// turns about x, y, z, shifts and stretches. f is her face, 19 numbers: each eye [lid down, cheek up, slant, brow, size],
+// her own left first; the mouth [open, wide, curve (1 smile, -1 frown), o, wobble, sideways, tall]; blush; a one-sided smirk.
+export const NF = 19;
+const TAU = Math.PI * 2, S = Math.sin, Z = [0, 0, 0], ONE = [1, 1, 1], SIDES = [['L', 1], ['R', -1]], between = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
+const ez = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * x * (x * (6 * x - 15) + 10); }, bell = (a, b, c, x) => Math.min(ez(a, b, x), 1 - ez(b, c, x));
+const eye = (lid = 0, cheek = 0, slant = 0, brow = 0, size = 1) => [lid, cheek, slant, brow, size], mouth = ({ open = 0, wide = 1, curve = 1, o = 0, wob = 0, x = 0, tall = 0 } = {}) => [open, wide, curve, o, wob, x, tall];
+const faceOf = (l, r, m, blush = 0, smirk = 0) => [...l, ...(r || l), ...m, blush, smirk];
+const CALM = faceOf(eye(), null, mouth()), ASLEEP = faceOf(eye(1), null, mouth()), GLEE = faceOf(eye(0, 1), null, mouth({ open: 0.55, wide: 1.45 }), 0.35);
+// f(i, side) gives a frill's [root, tip] turns; z lifts it. hold(1) fans them wide, hold(-1) lets them hang.
+const frills = (p, f) => { for (const [s, m] of SIDES) for (let i = 1; i < 4; i++) { const [a, b] = f(i, m); p[`frill${i}.${s}`] = { r: [a[0], a[1] * m, a[2] * m] }; p[`frill${i}Tip.${s}`] = { r: [b[0], b[1] * m, b[2] * m] }; } };
+const tails = (p, f) => { for (let k = 0; k < 4; k++) p['tail' + (k + 1)] = { r: f(k) }; };
+const DOWN = [[1.05, 0.50], [0.88, 0.42], [0.62, 0.30]], FAN = [[0.30, 0.12], [0.14, 0.06], [-0.10, -0.05]], hold = (up, i) => (up < 0 ? DOWN : FAN)[i - 1].map(x => x * up);
+const ripple = (t, i, m) => [S(t * TAU / 2.5 + i * 1.3 + m * 0.7) * 0.022, S(t * TAU / 2.5 + i * 1.3 - 0.6) * 0.03];
+function rest(t) {   // sitting, facing front: what the rest start from
+  const p = { f: CALM, head: { r: [0, 0, S(t * TAU / 5) * 0.012], t: [0, S(t * TAU / 2.5) * 0.008, 0] } };
+  frills(p, (i, m) => ripple(t, i, m).map(x => [0, 0, x])); tails(p, k => [0, S(t * TAU / 2.5 - k * 0.5) * 0.05, 0]); return p;
+}
+// Two happy hops on the spot: her frills and tail press down as she rises, fly up as she falls, and settle.
+const HOP = 0.62, OFF = 0.13, ON = 0.49, HOPS = 2; export const CHEER = HOPS * HOP + 0.95;
+const flight = u => { const a = (u - OFF) / (ON - OFF); return a > 0 && a < 1 ? [4 * a * (1 - a), 1 - 2 * a] : [0, 0]; };   // how high, and how fast
+function hopPose(t) {
+  const end = HOPS * HOP, going = t < end, u = going ? t % HOP : HOP, p = rest(t), [air] = going ? flight(u) : [0];
+  const drag = late => { let s = 0; for (let j = 0; j < 6; j++) { const q = t - late - j * 0.022; if (q > 0 && q < end) s += flight(q % HOP)[1] / 6; } return s; }, after = t - end + HOP - ON, ring = after > 0 ? S(after * 17) * Math.exp(-after * 5.5) * 0.30 : 0;
+  const c = going ? Math.max(bell(0, 0.07, OFF + 0.05, u), bell(ON - 0.02, 0.55, HOP + 0.02, u) * 0.9) : Math.max(0, 1 - (t - end) * 7) * 0.5, d = drag(0.02), d2 = drag(0.075);
+  p.air = air; p.hips = { r: [-air * 0.10, 0, 0], t: [0, air * 0.62 - c * 0.05, 0], s: [1 + c * 0.05, 1 - c * 0.10 + air * 0.04, 1 + c * 0.03] }; p.chest = { r: [c * 0.06 - air * 0.08, 0, 0] }; p.head = { r: [c * 0.07 - air * 0.05, 0, S(t * TAU / CHEER) * 0.05], t: [0, -c * 0.05, 0] };
+  for (const [s, m] of SIDES) { p['frontUpr.' + s] = { r: [-air * 0.55, 0, m * air * 1.05], t: [0, air * 0.04, air * 0.05] }; p['frontPaw.' + s] = { r: [air * 0.25, 0, 0] }; p['hindUpr.' + s] = { r: [air * 0.40, 0, m * air * 0.16], t: [0, -air * 0.03, 0] }; p['hindFoot.' + s] = { r: [air * 0.45, 0, 0] }; }
+  frills(p, () => [[0, 0, -d * 0.62 - ring * 0.6], [0, 0, -d2 * 0.80 - ring]]); tails(p, k => [-(k < 2 ? d : d2) * (0.24 + 0.07 * k) - ring * 0.25, 0, 0]);
+  p.f = between(CALM, GLEE, going ? ez(0, 0.12, t) : 1 - ez(0.35, 0.85, t - end)); return p;
+}
+// The happy wiggle: a slow rock from side to side, lifting the paw on the light side.
+export const ROCK = 4.2;
+function rockPose(t) {
+  const a = t * TAU / 1.4, s = S(a), l = S(a - 0.55), l2 = S(a - 1.05), p = rest(t);
+  p.hips = { r: [0, 0, s * 0.12], t: [-s * 0.05, Math.abs(s) * 0.03, 0] }; p.chest = { r: [-0.04, 0, s * 0.04] }; p.head = { r: [-0.03, s * 0.05, s * 0.10 + l * 0.05], t: [0, Math.abs(Math.cos(a)) * -0.012, 0] };
+  for (const [n, m] of SIDES) { const k = clamp(s * m, 0, 1); p['frontUpr.' + n] = { r: [-0.55 * k, 0, m * 0.85 * k], t: [0, 0.03 * k, 0.05 * k] }; p['frontPaw.' + n] = { r: [0.30 * k, 0, 0] }; }
+  frills(p, (i, m) => { const [f, g] = hold(0.45, i); return [[0, 0, f - l * m * 0.11], [0, 0, g - l2 * m * 0.17]]; }); tails(p, k => [0, -S(a - 0.4 - k * 0.5) * (0.16 + 0.04 * k), 0]);
+  p.f = faceOf(eye(0, 1), null, mouth({ open: 0.42, wide: 1.35 }), 0.35); return p;
+}
+// The sleepy stretch: paws up by her cheeks, a big yawn, then down again.
+export const STRETCH = 3.6;
+function stretchPose(t) {
+  const k = Math.min(ez(0.25, 1.25, t), 1 - ez(2.7, 3.6, t)), y = Math.min(ez(0.35, 1.1, t), 1 - ez(2.5, 3.1, t)), sh = S(t * 17) * 0.010 * k, d = bell(0, 0.35, 1.3, t) * 0.8, p = rest(t);
+  p.hips = { t: [0, k * 0.02, 0], s: [1 - 0.02 * k, 1 + 0.05 * k, 1] }; p.chest = { r: [-0.14 * k, 0, 0], t: [0, 0.05 * k, 0] }; p.head = { r: [-0.13 * k, 0, 0.03 * k + sh], t: [0, 0.07 * k, -0.04 * k] };
+  for (const [n, m] of SIDES) { p['frontUpr.' + n] = { r: [-0.10 * k, 0, m * (2.36 * k + sh)], t: [m * 0.10 * k, 0.04 * k, 0.10 * k], s: [1 - 0.06 * k, 1 + 0.60 * k, 1 + 0.10 * k] }; p['frontPaw.' + n] = { r: [-0.55 * k, 0, m * 0.10 * k] }; }
+  frills(p, i => { const a = hold(-1, i), b = hold(1, i); return [[0, 0, a[0] * d + b[0] * k], [0, 0, a[1] * d + b[1] * k]]; }); tails(p, () => [k * 0.06, sh * 3, 0]);
+  p.f = between(CALM, faceOf(eye(), null, mouth({ o: 1, tall: 1 }), 0.15), y); p.f[1] = p.f[6] = Math.min(ez(0.30, 0.48, t), 1 - ez(2.95, 3.15, t)); return p;
+}
+// The game's fourteen feelings (expressions.mjs), each as CH-07's expression sheet draws it; upset is the sheet's pouty.
+// r: her head's turn; up: her frills, 1 fanned to -1 hanging, or one number a side.
+const M = (f, r, up = 0, x = {}) => ({ f, r, up: Array.isArray(up) ? up : [up, up], ...x });
+const PAW = { 'frontUpr.R': { r: [-1.12, -0.10, 0], t: [-0.04, 0.05, 0.36], s: [1, 1.30, 1.45] }, 'frontPaw.R': { r: [0.35, 0, 0] } };   // one paw to her cheek
+export const MOODS = {
+  neutral: M(CALM, Z),
+  happy: M(faceOf(eye(), null, mouth({ open: 0.40, wide: 1.40 })), [-0.03, 0, 0], 0.45),
+  delighted: M(faceOf(eye(0, 1), null, mouth({ open: 1, wide: 1.80 }), 0.45), [-0.08, 0, 0.03], 1, { burst: 1 }),
+  curious: M(faceOf(eye(0, 0, 0, 0, 1.03), null, mouth()), [0.02, 0, -0.34], [0.10, 0.55]),
+  sleepy: M(faceOf(eye(1), null, mouth({ wide: 1.05 })), [0.13, 0, 0.02], -1, { t: [0, -0.05, 0.02] }),
+  surprised: M(faceOf(eye(0, 0, 0, 0, 1.08), null, mouth({ o: 1 })), [-0.05, 0, 0], 0.8, { t: [0, 0.03, -0.03], start: 1 }),
+  content: M(faceOf(eye(0, 1), null, mouth({ wide: 1.15 }), 0.20), [0.02, 0, 0.04], 0.15),
+  affectionate: M(faceOf(eye(0.30, 0, -0.20, 0.85), null, mouth({ wide: 1.25 }), 0.70), [0.05, 0, -0.20], -0.12),
+  mischievous: M(faceOf(eye(), eye(0, 1), mouth({ x: 0.05 }), 0.15, 1), [0.01, 0, 0.10], [0.55, -0.15]),
+  determined: M(faceOf(eye(0.28, 0, 0.40, 1, 0.99), null, mouth({ wide: 1.10 })), [0.09, 0, 0], -0.20, { t: [0, -0.01, 0.05] }),
+  bashful: M(faceOf(eye(0.44, 0, -0.24, 0.9), null, mouth({ wide: 1.10, x: 0.03 }), 1), [0.17, 0.14, 0.14], -0.55, { t: [0, -0.04, 0.02], paws: PAW }),
+  confused: M(faceOf(eye(0, 0, 0, 0, 1.02), null, mouth({ wob: 1, x: -0.05 })), [0.02, 0, -0.30], [-0.45, 0.45]),
+  proud: M(faceOf(eye(0.52, 0, -0.03, 0.85), null, mouth({ wide: 1.30 }), 0.15), [-0.15, 0, 0], 0.55, { t: [0, 0.03, -0.02], chest: { r: [-0.10, 0, 0], s: [1.04, 1.03, 1.05] } }),
+  upset: M(faceOf(eye(0.44, 0, -0.10, 0.85), null, mouth({ curve: -1 }), 0.30), [0.15, 0, 0], -0.90, { t: [0, -0.04, 0.02] }),
+};
+function moodPose(name, t, age) {   // age: seconds she has felt it. In delight her frills tuck in, then spring wide.
+  const m = MOODS[name], p = rest(t), sprung = m.burst || m.start, spring = sprung && age > 0.16 && age < 1.6 ? S((age - 0.16) * 13) * Math.exp(-(age - 0.16) * 4.5) * 0.45 : 0;
+  p.f = m.f; if (m.chest) p.chest = m.chest; p.head = { r: v.add(m.r, p.head.r), t: v.add(m.t || Z, p.head.t) }; Object.assign(p, m.paws);
+  const tuck = m.burst ? bell(0, 0.08, 0.24, age) : 0, b = m.burst ? Math.abs(S(t * TAU * 0.95)) * 0.045 : m.start ? bell(0, 0.10, 0.34, age) * 0.10 : 0; if (b) p.hips = { t: [0, b, 0], s: [1, 1 + b * 0.5, 1] };
+  frills(p, (i, s) => { const [f, g] = hold(m.up[s > 0 ? 0 : 1], i), [a, c] = ripple(t, i, s), D = hold(-1, i); return [[0, tuck * 0.25, f * (1 - tuck) + D[0] * tuck * 0.6 + a + spring * 0.35], [0, tuck * 0.25, g * (1 - tuck) + D[1] * tuck * 0.6 + c + spring * 0.6]]; });
+  tails(p, k => [m.start ? bell(0, 0.16, 0.7, age) * 0.16 : 0, m.burst ? S(t * TAU * 0.95 - k * 0.6) * 0.13 : S(t * TAU / 2.5 - k * 0.5) * 0.05, 0]); return p;
+}
+
 // ---------- how she moves ----------
 // creaturePose() for her: the same inputs, and turns per bone as [x, y, z] (turned y, then x, then z). She has
-// shifts too (bone: [x, y, z]), since a soft body settles as well as turns. smile: 1, her closed eyes curve up,
-// happy; -1, down, asleep. She sits up from a walk and lies down to sleep gradually, remembered per s.trail.
+// shifts too (bone: [x, y, z]), since a soft body settles as well as turns, stretches (sizes) and a drawn face.
+// She sits up from a walk and lies down to sleep gradually, remembered per s.trail. Also from the game: stretch, which
+// sets off her sleepy stretch when it jumps up; cheer and rock, the seconds since a happy hop or wiggle began; drowsy.
 export const STEP = 0.74, SETTLE = { walk: 4.5, nap: 1.1 };
-const memory = new WeakMap(), TAU = Math.PI * 2;
+const memory = new WeakMap();
 export function feltPose(B, s) {
-  const t = s.t, still = !!s.reduced, wig = still ? 0 : clamp(s.wiggle || 0, 0, 1), sleep = !!s.asleep, moving = !!s.moving && !still, S = Math.sin;
-  const face = targetPose('companion', s.expression || 'delighted', s.expression ? (s.intensity ?? 1) : (sleep ? 0 : s.delight || 0));
-  let W = moving && !sleep ? 1 : 0, N = sleep ? 1 : 0, ph = t / STEP;
+  const t = s.t, still = !!s.reduced, wig = still ? 0 : clamp(s.wiggle || 0, 0, 1), sleep = !!s.asleep, moving = !!s.moving && !still, want = s.expression || null, much = clamp(s.intensity ?? 1, 0, 1);
+  if (want && !MOODS[want]) throw RangeError('Unknown expression or intensity');
+  let W = moving && !sleep ? 1 : 0, N = sleep ? 1 : 0, ph = t / STEP, mood = want, K = want ? much : 0, age = 9, joy = wig, yawn = null;
   if (s.trail && !still) {
-    const m = memory.get(s.trail) || { t, W, N, ph: 0 }, dt = t - m.t, to = (a, b, r) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), dt * r);
-    if (dt >= 0 && dt < 0.5) { m.W = to(m.W, W, SETTLE.walk); m.N = to(m.N, N, SETTLE.nap); m.ph += dt / STEP; } else { m.W = W; m.N = N; }
-    m.t = t; memory.set(s.trail, m); W = smooth(m.W); N = smooth(m.N); ph = m.ph;
+    const m = memory.get(s.trail) || { t, W, N, ph: 0, mood, K, age, joy, yawn, pull: 0 }, dt = t - m.t, to = (a, b, r) => a + Math.sign(b - a) * Math.min(Math.abs(b - a), dt * r);
+    if (dt >= 0 && dt < 0.5) {
+      m.W = to(m.W, W, SETTLE.walk); m.N = to(m.N, N, SETTLE.nap); m.ph += dt / STEP; m.joy = Math.max(wig, m.joy - dt);
+      if (m.mood === want) { m.K = to(m.K, want ? much : 0, 5); m.age += dt; } else if ((m.K = to(m.K, 0, 6)) <= 0) { m.mood = want; m.age = 0; }   // one feeling fades before the next begins
+      if ((s.stretch || 0) > m.pull + 0.2) m.yawn = 0; else if (m.yawn != null && m.N < 0.4 && (m.yawn += dt * 1.2) > STRETCH) m.yawn = null;
+    } else Object.assign(m, { W, N, mood, K, age, joy, yawn });
+    m.t = t; m.pull = s.stretch || 0; memory.set(s.trail, m); W = smooth(m.W); N = smooth(m.N); ph = m.ph; mood = m.mood; K = smooth(m.K); age = m.age; joy = m.joy; yawn = m.yawn;
   }
-  const T = {}, D = {}, add = (b, x, y, z) => { const q = T[b] ??= [0, 0, 0]; q[0] += x; q[1] += y; q[2] += z; }, shift = (b, x, y, z) => { const q = D[b] ??= [0, 0, 0]; q[0] += x; q[1] += y; q[2] += z; };
-  const A = 1 - N, calm = still ? 0 : 1, br = S(t * (sleep ? 1.65 : 2.1)) * (still ? 0.4 : 1), joy = S(t * 14) * wig;
-  // sitting: breathing, small looks about, the tilt of whatever she's feeling
-  add(B.head, 0, A * calm * S(t * 0.7) * 0.06 + joy * 0.05, A * (face.tilt * 0.22 + calm * S(t * 0.9) * 0.035) - joy * 0.10); shift(B.head, 0, br * 0.008 * calm, 0);
-  add('hips', 0, 0, joy * 0.09); add(B.chest, -0.05 * wig, 0, -joy * 0.06); shift('hips', 0, Math.abs(joy) * 0.03, 0);
-  const curl = s.tail === 'curl' ? 0.34 : 0, swing = s.tail === 'sweep' ? 1.7 : 1;
-  B.tail.forEach((b, i) => add(b, curl * (i + 1) * 0.5 * (1 - N * 0.7), A * calm * (S(t * 2.4 - i * 0.7) * 0.11 * swing * (1 - W) + joy * 0.12), 0));
-  for (const [list, m, e] of [[B.sway.left, 1, 0], [B.sway.right, -1, 1]]) list.forEach((b, i) => {
-    const out = A * face.lift * 0.17 + (s.ears?.[e] || 0) * 0.4 + 0.15 * wig + calm * (S(t * 2.2 + i * 1.1 + e) * 0.035 + wig * 0.14 * S(t * 16 + i)), tip = b.replace('.', 'Tip.');
-    add(b, 0, 0, m * out); add(tip, 0, 0, m * (out * 0.5 + calm * S(t * 2.2 + i * 1.1 + e - 0.7) * 0.03));
-  });
+  const T = {}, D = {}, size = {}, add = (b, x, y, z) => { const q = T[b] ??= [0, 0, 0]; q[0] += x; q[1] += y; q[2] += z; }, shift = (b, x, y, z) => { const q = D[b] ??= [0, 0, 0]; q[0] += x; q[1] += y; q[2] += z; };
+  const A = 1 - N, up = A * (1 - W), calm = still ? 0 : 1, br = S(t * (sleep ? 1.65 : 2.1)) * (still ? 0.4 : 1); let f = CALM.slice(), air = 0;
+  const FR = [[B.sway.left, 1, 0], [B.sway.right, -1, 1]], tipOf = b => b.replace('.', 'Tip.');
+  // sitting: breathing, small looks about
+  add(B.head, 0, A * calm * S(t * 0.7) * 0.06, A * calm * S(t * 0.9) * 0.035); shift(B.head, 0, br * 0.008 * calm, 0);
+  const swing = s.tail === 'sweep' ? 1.7 : 1; B.tail.forEach((b, i) => add(b, 0, A * calm * S(t * 2.4 - i * 0.7) * 0.11 * swing * (1 - W), 0));
+  for (const [list, m, e] of FR) list.forEach((b, i) => { add(b, 0, 0, m * calm * S(t * 2.2 + i * 1.1 + e) * 0.035); add(tipOf(b), 0, 0, m * calm * (S(t * 2.2 + i * 1.1 + e) * 0.0175 + S(t * 2.2 + i * 1.1 + e - 0.7) * 0.03)); });
+  // what she's feeling and doing, each eased over the last: face by k, body only as far as she's sitting up
+  const over = (p, k) => {
+    if (k <= 0) return; f = between(f, p.f, k * A); air += ((p.air || 0) - air) * k * up; k *= up; if (k <= 0) return;
+    for (const n of new Set([...Object.keys(T), ...Object.keys(D), ...Object.keys(size), ...Object.keys(p)])) { if (n === 'f' || n === 'air') continue; const q = p[n] || {}; T[n] = between(T[n] || Z, q.r || Z, k); D[n] = between(D[n] || Z, q.t || Z, k); if (q.s || size[n]) size[n] = between(size[n] || ONE, q.s || ONE, k); }
+  };
+  const T0 = still ? 0 : t, glad = want ? 0 : smooth(clamp(s.delight || 0, 0, 1)), glee = smooth(clamp(joy / 0.45, 0, 1)), during = (x, long) => (still || x == null || x < 0 || x > long ? 0 : Math.min(ez(0, 0.35, x), 1 - ez(long - 0.5, long, x)));
+  if (s.drowsy && !want) over(moodPose('sleepy', T0, 9), 0.5);
+  if (mood) over(moodPose(mood, T0, age), K);
+  const rocking = during(s.rock, ROCK), hopping = still || s.cheer == null || s.cheer < 0 || s.cheer > CHEER ? 0 : Math.min(ez(0, 0.10, s.cheer), 1 - ez(CHEER - 0.35, CHEER, s.cheer));
+  if (rocking) over(rockPose(s.rock), rocking);
+  if (yawn != null && !still) over(stretchPose(yawn), Math.min(ez(0, 0.15, yawn), 1 - ez(STRETCH - 0.3, STRETCH, yawn)));
+  if (hopping) over(hopPose(s.cheer), hopping);
+  // a pat, and being glad: a shimmy, and her frills out
+  const pat = wig * (1 - hopping), shimmy = S(t * 14) * pat;
+  add(B.head, -0.04 * pat, shimmy * 0.05, -shimmy * 0.10); add('hips', 0, 0, shimmy * 0.09); add(B.chest, -0.05 * pat, 0, -shimmy * 0.06); shift('hips', 0, Math.abs(shimmy) * 0.03, 0);
+  const curl = s.tail === 'curl' ? 0.34 : 0; B.tail.forEach((b, i) => add(b, curl * (i + 1) * 0.5 * (1 - N * 0.7), A * shimmy * 0.12, 0));
+  for (const [list, m, e] of FR) list.forEach((b, i) => { const [r, u] = hold(0.45 * glad * A * (1 - hopping), i + 1), out = (s.ears?.[e] || 0) * 0.4 * (1 - hopping) + 0.15 * pat + pat * 0.14 * S(t * 16 + i); add(b, 0, 0, m * (out + r)); add(tipOf(b), 0, 0, m * (out * 0.5 + u)); });
+  f = between(f, GLEE, Math.max(glee, glad) * A * (1 - hopping));
   // a small rolling waddle
   if (W > 0) {
     const a = ph * TAU, c = Math.cos(a), k = S(a), up = Math.abs(c);
@@ -227,7 +321,7 @@ export function feltPose(B, s) {
     add(B.head, (-0.10 + S(a * 2 + 0.6) * 0.035) * W, k * 0.07 * W, (-k * 0.095 + S(a + 0.5) * 0.02) * W); shift(B.head, 0, S(a * 2 - 0.5) * 0.014 * W, 0.02 * W);
     for (const [leg, m, paw, far, lift] of B.steps) { const q = k * m, r = Math.max(0, c * m); add(leg, -q * far * W, 0, 0); add(paw, (q * far * 0.75 - r * 0.25) * W, 0, 0); shift(paw, 0, (r * lift - 0.047) * W, 0); }
     B.tail.forEach((b, i) => add(b, 0, S(a - i * 0.7) * -(0.20 + i * 0.035) * W * (swing > 1 ? 1.25 : 1), 0));
-    for (const [list, m] of [[B.sway.left, 1], [B.sway.right, -1]]) list.forEach((b, i) => { add(b, 0, 0, m * S(a * 2 - 0.8 - i * 0.3) * 0.07 * W); add(b.replace('.', 'Tip.'), 0, 0, m * S(a * 2 - 1.6 - i * 0.3) * 0.12 * W); });
+    for (const [list, m] of FR) list.forEach((b, i) => { add(b, 0, 0, m * S(a * 2 - 0.8 - i * 0.3) * 0.07 * W); add(tipOf(b), 0, 0, m * S(a * 2 - 1.6 - i * 0.3) * 0.12 * W); });
   }
   // asleep: on her cushion she dozes sitting up under the blanket; anywhere else she lies with her chin on the ground
   // and her tail curled round
@@ -238,14 +332,18 @@ export function feltPose(B, s) {
       add(B.chest, 0.34 * N, 0.08 * N, 0); shift(B.chest, 0, -0.10 * N, 0.04 * N); add(B.head, -0.30 * N, 0.42 * N, -0.12 * N + b * 0.006); shift(B.head, 0.08 * N, -0.60 * N + b * 0.010, 0.30 * N);
       B.tail.forEach((x, i) => add(x, 0, -[1.05, 0.75, 0.55, 0.45][i] * N, 0)); shift(B.tail[0], 0.12 * N, -0.04 * N, 0.08 * N);
     }
-    for (const [list, m] of [[B.sway.left, 1], [B.sway.right, -1]]) list.forEach((x, i) => add(x, 0, 0, m * ((s.tucked ? -0.12 : m > 0 ? 0.08 : -0.10) + i * 0.05 + b * 0.012) * N));
+    for (const [list, m] of FR) list.forEach((x, i) => add(x, 0, 0, m * ((s.tucked ? -0.12 : m > 0 ? 0.08 : -0.10) + i * 0.05 + b * 0.012) * N));
+    f = between(f, ASLEEP, smooth(clamp(N * 1.6, 0, 1)));
   }
   // the frills and tail follow a turn late (makeTrail), as every companion's do
   const tr = still ? null : s.trail;
-  if (tr) for (const [root, tip] of B.trail) { add(root, 0, tr.root, 0); add(tip, 0, tr.tip - tr.root, 0); }
+  if (tr) for (const [root, tip] of B.trail) { add(root, 0, tr.root || 0, 0); add(tip, 0, (tr.tip || 0) - (tr.root || 0), 0); }
   if (tr?.tail) { const [base, ...more] = B.tail; add(base, 0, tr.tail, 0); for (const b of more) add(b, 0, (tr.tailTip - tr.tail) / more.length, 0); }
   for (const [leg] of B.legs) T[leg] ??= [0, 0, 0];
-  const open = face.lid * Math.max(0.14, Math.min(s.eyes ?? 1, tr?.eyes ?? 1)), glee = smooth(clamp(wig / 0.45, 0, 1));
-  const eyes = open + ((sleep ? 0.12 : open) - open) * smooth(clamp(N * 1.6, 0, 1)), chest = still ? 0.4 : 1;
-  return { turns: T, shifts: D, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.006 * chest, 1 + br * 0.008 * chest, 1 + br * 0.008 * chest], eyes: eyes + (0.12 - eyes) * glee, smile: sleep ? -1 : 1, asleep: N };
+  // her blinks curve up, as Serena liked them; only sleepiness brings the lids down
+  const shut = clamp((1 - Math.min(s.eyes ?? 1, tr?.eyes ?? 1)) / 0.88, 0, 1) * A;
+  for (const o of [0, 5]) if (s.drowsy && !want) { const l = f[o] = Math.max(f[o], shut), half = A * (1 - Math.abs(2 * l - 1)); f[o + 2] -= 0.22 * half; f[o + 3] = Math.max(f[o + 3], 0.8 * half); }   // heavy lids slope down and out, or she looks cross
+    else if (f[o] < 0.25 && f[o + 1] < 0.4) f[o + 1] += (1 - f[o + 1]) * shut;
+  const c = size[B.chest] || ONE, k = still ? 0.4 : 1; delete size[B.chest];
+  return { turns: T, shifts: D, sizes: size, face: f, air, mouthWidth: 1, smile: 1, asleep: N, chest: [c[0] * (1 + br * 0.006 * k), c[1] * (1 + br * 0.008 * k), c[2] * (1 + br * 0.008 * k)], eyes: 1 - 0.88 * Math.max(f[0], f[1]) };
 }

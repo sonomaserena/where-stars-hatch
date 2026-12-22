@@ -58,7 +58,7 @@ Same flow, different craft. Not everything should be fluffy.
 
 | Kind | Made of | How far it's proven |
 | --- | --- | --- |
-| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl and bunny Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bunny's two files, `felt-bunny.js` in `core` and `render`: she has the drawn face. |
+| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl and bunny Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bunny's two files, `felt-bunny.js` in `core` and `render`. The drawn face's patches are shared, in `render/felt-face.js`. |
 | Human residents and the player | Fine smooth felt with no fuzzy halo ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Not yet. The first resident through sets the look. Check the deepest skin tone first. |
 | Button | Felt and wool bird | Not yet. Start from the companions' wool. |
 | Wisp | Gauze | Not yet. |
@@ -76,7 +76,7 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 - The shaders carried over to PlayCanvas exactly. There was nothing to rebuild.
 - "Accepted" on an old build had come to mean "don't touch", and it was protecting models that never matched their sheets.
 - Outside the game first was right. The look got settled without the old model or the old rules in the way.
-- Open the expression sheet as well as the turnaround. The axolotl went in without the open mouths, wink, frowns and brows on hers, because the game's shared expressions couldn't make them.
+- Open the expression sheet as well as the turnaround. The axolotl went in without the open mouths, wink, frowns and brows on hers, because the game's shared expressions couldn't make them. She got them later the same day, drawn as the bunny's are.
 - Budlings and Blooms have their own approved sheets. A bigger Hatchling is a stand-in, not a finished age.
 
 ## What the second one taught us
@@ -87,3 +87,5 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 - Read the small panels on the sheet before going into the game: colour pairs, marks, tails and ear patterns. The bunny's gold leaves and coloured front are only there.
 - An animal with its own gait has to undo the little bounce the game gives every hatchling (`bones.hops`).
 - A Budling can borrow its Hatchling's colours in code. Fingerprint the Budlings before and after a swap.
+- A face nobody asks for never shows. Before finishing, check which moments in the game call for each one ([Reasons to show off](../../design/game-design.md#reasons-to-show-off)).
+- Half-closed eyes with flat lids look cross. Slope them down and out for sleepy or fond.

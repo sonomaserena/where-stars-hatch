@@ -1,6 +1,6 @@
 # Felt axolotl
 
-The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). Built outside the game on December 22, 2026. The game uses the accepted version of this model and its shaders ([D-077](../../design/decisions.md#d-077--the-felt-axolotl-joins-the-game)), last in this folder at `b1e6a05`. The files here now hold her new faces and movement, which are **waiting for Serena** and aren't in the game. The game's copies are `assets/hatchlings/hatchling-axolotl-felt.glb`, `game/src/core/felt.js` and `game/src/render/felt.js`.
+The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). Built outside the game on December 22, 2026. The game uses this model and these shaders ([D-077](../../design/decisions.md#d-077--the-felt-axolotl-joins-the-game), [D-080](../../design/decisions.md#d-080--the-axolotls-faces-and-moves-join-the-game)). Its copies are `assets/hatchlings/hatchling-axolotl-felt.glb`, `game/src/core/felt.js` and `game/src/render/felt.js`.
 
 ![Sitting, blinking, walking and napping, in the light coat](look.jpg)
 
@@ -14,13 +14,13 @@ The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/d
 
 **Weight.** The light coat draws about 263,000 triangles with 34,000 fibres, against about 1.4 million for the first version she approved. It hasn't been timed on a phone. The full coat is gone from the page. The game thins the wool as she gets smaller on screen.
 
-## Faces and movement, waiting for Serena
+## Faces and movement
 
 ![Each face from her expression sheet, with hers beneath it](faces.jpg)
 
 ![Stretch, wiggle, hop and the delighted burst, after four poses from the sheet](moves.jpg)
 
-Built December 22, 2026, from the expression sheet (`concept-art/companions/CH-07-hatchling-expressions-r01.png` and its second page) and the four clips in the [motion study](../../design/animation-references/README.md#ch-07-axolotl-hatchling--motion-study-four-takes). **She hasn't seen this yet. Don't bring it into the game until she says she loves it.**
+Built December 22, 2026, from the expression sheet (`concept-art/companions/CH-07-hatchling-expressions-r01.png` and its second page) and the four clips in the [motion study](../../design/animation-references/README.md#ch-07-axolotl-hatchling--motion-study-four-takes). **Serena accepted them on the test page the same day: "She's perfect!"**
 
 - **Kept:** her shape, colours, wool, frills, brown eyes, small mouth, waddle, nap and the wiggle when she's patted.
 - **New:** thirteen moods, a hop in place for excitement, a slow wiggle, and a stretch with a yawn. Her eyes and mouth are now drawn on soft patches that follow her head, as the bunny's are.
@@ -31,7 +31,11 @@ Built December 22, 2026, from the expression sheet (`concept-art/companions/CH-0
 
 **Checked** in desktop Chromium with software rendering, at 375 × 640: every button and mood, a pat, no page errors, nothing off the screen. Old and new stills of sitting, side, back, blinking, walking and napping were compared by eye. **Not checked:** a real phone, Safari, speed, and the Foundry's measured clearance tests.
 
-**After her yes:** move the face, front legs and movement into `game/src/core/felt.js` and `game/src/render/felt.js`, the way the bunny's went in, and update the game's model, `design/looks.json`, the decision log and tests.
+**In the game**, December 22, 2026. Her poses are in `game/src/core/felt.js`, and her face is in `game/src/render/felt.js`, on patches she shares with the bunny (`felt-face.js`).
+
+![Waking with a yawn, a hop when admired, delighted, bashful at night, rocking, and three in Look Closer](faces-in-game.jpg)
+
+Checked in the built game through the Test room, in desktop Chromium with software rendering at phone size: waking, being admired, four faces, the rock, and Look Closer by day and night, with no page errors. The bunny is drawn exactly as before. The hop after an apple and the rock in her favourite spot were run in the game's code and do happen, but weren't photographed there. **Not checked:** a real phone, or speed. Serena hasn't seen these in the game yet.
 
 ## In the game
 

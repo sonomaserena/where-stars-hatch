@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { FAMILIES, prepareCreature, creaturePose, makeTrail } from '../src/core/creatures.js';
+import { MOODS, NF, CHEER, STRETCH } from '../src/core/felt.js';
 import { expressions } from '../src/core/expressions.mjs';
 
 const spec = FAMILIES.axolotl, bytes = () => new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + spec.file, import.meta.url)));
@@ -12,6 +13,7 @@ const mean = (P, want) => { const c = P.coat, s = [0, 0, 0]; let n = 0; for (let
 const body = z => z < 0.5, frill = z => z > 2.5;
 
 test('without charts she is painted exactly as approved', () => {
+  assert.ok(readFileSync(new URL('../../experiments/felt-axolotl/felt-axolotl.glb', import.meta.url)).equals(Buffer.from(bytes())), 'the model Serena accepted, byte for byte');
   const a = prepareCreature(bytes(), 'axolotl').felt(), b = prepareCreature(bytes(), 'axolotl', { coat: null, markings: [], tail: null }).felt();
   assert.deepEqual(a.coat.col, b.coat.col);
   const [r, g, bl] = mean(a, body); assert.ok(r > g + 25 && r > bl + 20, 'pink: ' + [r, g, bl]);
@@ -51,4 +53,22 @@ test('asleep she lies down with her eyes shut, tucked in she dozes sitting up; r
   const a = creaturePose(B, { t: 1, moving: true, reduced: true, eyes: 1 }), b = creaturePose(B, { t: 4.4, moving: true, reduced: true, eyes: 1 });
   assert.deepEqual(a.turns['frontUpr.L'], b.turns['frontUpr.L']); assert.deepEqual(a.turns.tail1, b.turns.tail1);
   for (const e of Object.keys(expressions.companion)) { const p = creaturePose(B, { t: 1, expression: e, eyes: 1, wiggle: 0.5, moving: true }); assert.ok(Object.values(p.turns).flat().concat(Object.values(p.shifts).flat(), p.eyes, p.mouthWidth, p.chest).every(Number.isFinite), e); }
+});
+
+test('she can make all fourteen faces from her sheet: one eye winks, the mouth opens and frowns', () => {
+  assert.deepEqual(Object.keys(MOODS).sort(), Object.keys(expressions.companion).sort());
+  const f = e => creaturePose(spec.bones, { t: 0.4, eyes: 1, reduced: true, expression: e }).face;
+  for (const e of Object.keys(MOODS)) { const x = f(e); assert.ok(x.length === NF && x.every(Number.isFinite), e); }
+  assert.ok(f('delighted')[10] > 0.9 && f('neutral')[10] === 0, 'open'); assert.ok(f('upset')[12] < 0 && f('neutral')[12] > 0, 'frown'); assert.ok(f('surprised')[13] > 0.9, 'an o');
+  const w = f('mischievous'); assert.ok(w[6] > 0.9 && w[1] < 0.1, 'a wink of her right eye'); assert.throws(() => f('furious'), RangeError);
+});
+
+test('her own moves: she hops when she cheers, yawns when she stretches, and is back to calm after each', () => {
+  const B = spec.bones, at = o => creaturePose(B, { t: 1, eyes: 1, ...o }), calm = at({});
+  let high = 0; for (let c = 0; c < CHEER; c += 1 / 60) high = Math.max(high, at({ cheer: c }).shifts.hips[1]); assert.ok(high > 0.5 && high < 0.7, 'height ' + high);
+  for (const o of [{ cheer: CHEER + 0.01 }, { cheer: -1 }, { rock: -1 }, { rock: 99 }, { cheer: 0.3, reduced: true, t: 1 }]) { const p = at(o); assert.equal(p.air, 0); assert.ok(p.face[10] === 0, JSON.stringify(o)); }
+  assert.ok(at({ cheer: 0.3, moving: true }).air < 0.01, 'never while she walks');
+  const trail = makeTrail(), yawn = []; let last; for (let i = 0; i < 60 * 5; i++) { last = creaturePose(B, { t: i / 60, eyes: 1, trail, stretch: Math.max(0, i < 5 ? 0 : 1.6 - (i - 5) / 60) }); yawn.push(last.face[13]); }
+  assert.ok(Math.max(...yawn) > 0.95, 'a wide yawn'); assert.ok(yawn.findLastIndex(x => x > 0.05) / 60 < STRETCH, 'over in time'); assert.ok(last.face[13] < 0.01 && Math.abs((last.turns['frontUpr.L'] || [0, 0, 0])[2]) < 0.01, 'paws down'); assert.ok(calm.face[13] === 0);
+  const drowsy = at({ drowsy: true, eyes: 0.5 }); assert.ok(drowsy.face[0] > 0.4 && drowsy.face[1] < 0.1, 'heavy lids, not a smile'); const blink = at({ eyes: 0.12 }); assert.ok(blink.face[1] > 0.9 && blink.face[0] < 0.1, 'her blinks curve up');
 });

@@ -4,12 +4,12 @@
     {
       "id": "axolotl-hatchling",
       "model": "assets/hatchlings/hatchling-axolotl-felt.glb",
-      "sha256": "07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22",
+      "sha256": "04d62cd0797609fe879ba19586d70253ad9054b35a58873c2855f2704cbd8a5d",
       "target": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
       "newer": "design/animation-references/axolotl-felt-dress-rehearsal.mp4",
       "motion": "design/animation-references/axolotl-turn-readable-01.mp4",
       "state": "matches",
-      "note": "Serena, on her phone in the game, December 22, 2026: \"She looks so good!\" She hasn't said how smoothly Look Closer runs. Still missing from her CH-07 expression sheet: open mouths, the wink, frowns and brows. Clips of her faces and movement arrived December 22, 2026; read what not to copy in design/animation-references/README.md#ch-07-axolotl-hatchling--motion-study-four-takes."
+      "note": "Serena, on her phone in the game, December 22, 2026: \"She looks so good!\" Of her new faces and movement, on the test page the same day: \"She's perfect!\" She hasn't seen those in the game yet, or said how smoothly Look Closer runs. Differs from the sheet: brown eyes, larger than its navy ones; no splash under her hop; each frill moves as one piece."
     },
     {
       "id": "fox-hatchling",
