@@ -4563,13 +4563,14 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-05-bear-family.png"
+        "concept-art/companions/CH-05-growth-lineup-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-05-growth-lineup-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 is sole active bear family growth comparison; old family sheet preserved historically. Individually accepted Hatchling, Woodland Bear and Clover Guardian turnarounds govern construction."
     },
     {
       "id": "CH-05-hatchling-turnaround",

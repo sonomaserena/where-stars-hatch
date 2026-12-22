@@ -1,6 +1,6 @@
 # CH-05 — Bear family | Growth lineup r01
 
-- Status: `approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and the founder's direction of 2026-12-21 to redraw the companion growth sheets with the same pre-approval. Drafted by Momo on 2026-12-21 Pacific at the founder's request ("Continue"). Plan approval is not artwork acceptance, fit validation or authorization to spend.
+- Status: `art-approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and the founder's direction of 2026-12-21 to redraw the companion growth sheets with the same pre-approval. Drafted by Momo on 2026-12-21 Pacific at the founder's request ("Continue"). Founder accepted the final artwork on 2026-12-21 Pacific. This is not fit validation or authorization to spend.
 - Assignment: `CH-05-growth-lineup`; required companion group; `collection-lineup@1`.
 - Intended output: `concept-art/companions/CH-05-growth-lineup-r01.png`; original and all single-stage art remain intact.
 - [Brief](CH-05-growth-lineup-r01.json) · [Studio guide](CH-05-growth-lineup-r01.guide.json). Pinned source: `21eea01878f39f15e143354d6ff28382cfa4a677`.
@@ -68,3 +68,7 @@ A warm handmade storybook wool-felt bear growth comparison with the exact accept
 ## Handoff
 
 Use the new lineup as sole active family comparison only once founder accepts; retain all prior sources. No game change.
+
+## Artistic acceptance — 2026-12-21 (Pacific)
+
+Founder accepted the final r01 after Momo's visual review and Selvedge's independent inspection of the exact PNG against all three approved turnarounds. Final file `concept-art/companions/CH-05-growth-lineup-r01.png`, 2,341,618 bytes, SHA-256 `a8024b9406623d00c3f5008cb6ab1d00db19e6c52bc78ae7194e6d1a375628ff`. Corrected the first candidate to separate the rendered relative scale with shoe from silhouettes and reverse the open rear wing detail (lavender picture-left, sage picture-right). The main Hatchling's rounded haunches, cream muzzle/belly patch, broad paw tops, rose-lined ears, sprig/scallops and gold crescent match the approved front; the Budling has two closed buds and rose pads; the Clover Guardian's clover crown, layered cream ruff and gold interlocking diamonds, veins, botanical/scalloped wing edges match. All panels complete; three main heights increase on one baseline, approximately 1:1.22:1.48–1.50 by visual reading only. The miniature Budling simplifies paw soles into tops, cream belly swatch is shared, and silhouettes and vignette details are illustrative. Accepted individual turnarounds take precedence. Exact construction, body and wing dimensions, tail correction in game, motion and lighting untested. The old family sheet is superseded for this assignment only; retained unchanged with existing stage sheets. No game changes.
