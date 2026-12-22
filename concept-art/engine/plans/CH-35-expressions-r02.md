@@ -1,6 +1,6 @@
 # CH-35 — Fox Bloom, The Cinderveil | Expression sheet r02
 
-- Status: `approved` under founder direction to continue companion sheets with internal review; visual acceptance remains separate. 
+- Status: `art-approved` under founder direction to continue companion sheets with internal review; visual acceptance remains separate. 
 - Assignment: `CH-35-expressions`; required focus; `expression-sheet@1`.
 - Supersedes the unaccepted [r01 plan](CH-35-expressions-r01.md) only. Preserves all fourteen semantic states, five body poses, two still alternatives and both five-step strips; current accepted individual turnaround governs appearance and genetics rather than older reference art. Prior production observations are historical, not reverified.
 - Intended artwork: `concept-art/companions/CH-35-expressions-r02.png` and `concept-art/companions/CH-35-expressions-r02-page-2.png`. [Brief](CH-35-expressions-r02.json) · [Studio guide](CH-35-expressions-r02.guide.json). Pinned source: `ffc5931f0748c2fa80846da58c28ba370c11e793`.
@@ -65,3 +65,7 @@ Exact current reference identity, sided motifs, crescent, all fourteen expressio
 ## Handoff
 
 When accepted, register both r02 pages as active expression references; don't replace the turnaround. Preserve all historic sources. No game change.
+
+## Artistic acceptance — 2026-12-22 (Pacific)
+
+Founder accepted both pages after Momo and Selvedge independently inspected exact final PNGs against CH-35's accepted turnaround. `CH-35-expressions-r02.png` (2,604,155 bytes; SHA-256 `cfb98f3cd0035663006f4de363651cb9b6ac423ca46d3d2a8d5556b7fc500f8a`); `CH-35-expressions-r02-page-2.png` (2,868,767 bytes; SHA-256 `8e6ff5e23d9e76a00a36a71d7bf27d4ddfcf67e7ac16a550bc42d0093bdaf58a`). First-page prior draft was held for incorrect left ear stitch and mismatched lower wing colors. A fresh render used the already passed transition page as primary identity reference and a focused correction made both flight poses visibly airborne. The final 14 portraits, five action poses, two still reads and both five-step strips preserve inherited forehead crescent, left gold wave/right drops, butter-left and peach-right upper and lower lobes, paired connected upper stars, cream mane, curl plume and cocoa paws. The two neutral endpoints match. Angled action views simplify foreshortened ear stitches, pounce/stretch wings partly occluded and sweeping plume stands rather than sits; accepted turnaround governs exact construction. No rig, fit, motion, lighting or runtime behavior validated. Supersedes unaccepted r01 plan only. No earlier art deleted or game changed.
