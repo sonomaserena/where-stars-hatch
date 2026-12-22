@@ -1,0 +1,227 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-05-growth-lineup-r01",
+  "planSha256": "fab495d08adb7fc69e65e5906405c27e28f42815598e7ac785b7a63c09c946f8",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "One invented couple across three bear stages, exact accepted front turnarounds at common seated baseline. Honey nubby wool, rose-lined circular ears with front viewer-left cream botanical sprig and viewer-right scalloped embroidery; gold forehead crescent on center seam, cream oval muzzle and belly, soft blush, dark oval eyes. Hatchling plump body and rounded paws with no wings or crown, tail hidden in front; Woodland Bear closed sage bud at picture-left, lavender at right, broad rose toe pads; Clover Guardian deeper chest, cream ruff, clover crown, open sage left with rounded leafy edging, lavender right with scallop edging; each carries linked rounded golden diamonds and branching gold veins. Rear view reverses colors. Short round cream pom-pom at all stages. Heights targeted 1:1.25:1.5, not measured; no redesign or gameplay claim.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey Wool",
+      "hex": "#C99B68",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Oatmeal Cream",
+      "hex": "#F1DFC4",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Clover Green",
+      "hex": "#8B9D71",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Moon Gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Earth Sage",
+      "hex": "#98CC86",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Water Lavender",
+      "hex": "#AD94EA",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Historical composition only: superseded bushy tail and older colors are not current identity.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "role": "Exact accepted Hatchling seated proportions, face, embroidery, no buds, pom-pom.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-30-turnaround-r01.png",
+      "role": "Exact accepted Woodland Bear Budling.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "role": "Exact accepted Clover Guardian Bloom.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-05 — Bear family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Hatchling",
+      "required": true,
+      "subject": "Exact front view from accepted Hatchling turnaround, proportionally scaled; large round honey felt head, round high ears (sprig viewer-left, scallops viewer-right), gold crescent and center seam, oval cream muzzle, small belly patch; substantial round seated haunches and forward broad soft paws with tops showing, not exaggerated chibi. No buds, crown or visible front tail.",
+      "purpose": "Hatchling",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "The Woodland Bear",
+      "required": true,
+      "subject": "Exact front from CH-30, 1.25× visual target, same motifs, wider cream belly, two visible rose toe-bean pads, two closed leaf buds with gold veins, sage viewer-left, lavender viewer-right, no crown.",
+      "purpose": "The Woodland Bear",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "The Clover Guardian",
+      "required": true,
+      "subject": "Exact front from CH-31, 1.5× visual target, deeper chest, cream layered cheek/neck/chest ruff, two large rose-padded mitten paws, clover and cream flower crown, gold crescent visible; two broad open leaf wings following accepted lobed silhouette, sage left with leaflet edge, lavender right with scallops, gold branching veins and interlocking rounded diamonds on both.",
+      "purpose": "The Clover Guardian",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Stage silhouettes",
+      "required": true,
+      "subject": "Three matte brown front silhouettes on one ground line, no wings, two closed buds, two open broad wings with crown, at intended relative heights.",
+      "purpose": "Stage silhouettes",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At garden distance",
+      "required": true,
+      "subject": "Separate views of each seated stage in the same quiet twilight meadow at matching camera distance, accurate silhouettes, only the Bloom glows softly.",
+      "purpose": "At garden distance",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Three matched miniatures aligned beside a cloth player shoe at one visual scale; illustrative not fit proof.",
+      "purpose": "Relative scale",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear stitches",
+      "required": true,
+      "subject": "Matching paired rose-lined round ears with a cream botanical sprig on viewer-left and cream scalloped stitch on viewer-right.",
+      "purpose": "Ear stitches",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing development",
+      "required": true,
+      "subject": "Pair of closed leaf buds and the Bloom's open rear wings: lavender viewer-left, sage viewer-right, gold veins, linked rounded gold diamonds on both, scallop and leaflet trim respectively.",
+      "purpose": "Wing development",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Pom-pom tails",
+      "required": true,
+      "subject": "Three rear rump close-ups showing the same low round cream pom-pom as anatomy grows, not bushy. No new tail variation.",
+      "purpose": "Pom-pom tails",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Felt and ruff",
+      "required": true,
+      "subject": "Small cream belly patch, fuller cream belly and integral layered cream Bloom ruff with paw pad/rose toe-bean sample; honey wool remains tactile.",
+      "purpose": "Felt and ruff",
+      "from": "CH-05 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    }
+  },
+  "open": [
+    "real posed heights, wingspan, mesh/fit, emissive strength and gameplay not measured. Older in-game tail remains separate work."
+  ]
+}
