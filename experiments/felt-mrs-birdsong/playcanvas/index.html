@@ -22,10 +22,10 @@ app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW); app.setCanvasResolution(pc.RESOL
 const camera = new pc.Entity('camera'); camera.addComponent('camera', { clearColor: new pc.Color().fromString(STUDIO), fov: 26, nearClip: 0.1, farClip: 40, toneMapping: pc.TONEMAP_ACES, gammaCorrection: pc.GAMMA_SRGB }); app.root.addChild(camera);
 
 // 2 · a stop-motion lighting rig: a warm key with soft shadows, a cool fill, and warm light from all around
-const RIG = { key: { color: [1, 0.91, 0.82], intensity: 0.85, from: [-0.55, 1.25, 0.85] }, fill: { color: [0.74, 0.84, 1], intensity: 0.30, from: [0.95, 0.30, 0.55] }, sky: [0.84, 0.75, 0.70] };
+const RIG = { key: { color: [1, 0.91, 0.82], intensity: 0.85, from: [-0.55, 1.25, 0.85] }, fill: { color: [0.74, 0.84, 1], intensity: 0.30, from: [0.95, 0.30, 0.55] }, back: { color: [1, 0.88, 0.76], intensity: 0.75, from: [0.35, 0.85, -1.0] }, sky: [0.84, 0.75, 0.70] };
 const lamp = (name, { color, intensity, from }, more = {}) => { const e = new pc.Entity(name); e.addComponent('light', { type: 'directional', color: new pc.Color(...color), intensity, ...more }); app.root.addChild(e); e.setPosition(...from); e.lookAt(0, 0, 0); e.rotateLocal(90, 0, 0); return e; };   // a directional light shines down its own -y
 const key = lamp('key', RIG.key, { castShadows: true, shadowType: pc.SHADOW_VSM_16F, vsmBlurSize: 25, vsmBlurMode: pc.BLUR_GAUSSIAN, vsmBias: 0.02, shadowResolution: 1024, shadowDistance: 14, numCascades: 1, shadowBias: 0.2, normalOffsetBias: 0.05, shadowIntensity: 0.32 });
-const fill = lamp('fill', RIG.fill, { castShadows: false });
+const fill = lamp('fill', RIG.fill, { castShadows: false }), back = lamp('back', RIG.back, { castShadows: false });   // the back light is warm and soft, so her buns glow at the edge and the back of her head isn't in the dark
 app.scene.ambientLight = new pc.Color(...RIG.sky);
 
 // a floor you can't see, only the shadow she leaves on it
@@ -33,25 +33,31 @@ const floorM = new pc.StandardMaterial(); floorM.shadowCatcher = true; floorM.us
 const floor = new pc.Entity('floor'); floor.addComponent('render', { type: 'plane', material: floorM, castShadows: false, receiveShadows: true }); floor.setLocalScale(12, 1, 12); floor.setPosition(0, FLOOR_Y, 0); app.root.addChild(floor);
 
 // 3 · felt and yarn, on every StandardMaterial in the model, and her glasses and eyes on their own
-const CREAM = new pc.Color(1, 0.94, 0.84), LAVENDER = new pc.Color(0.96, 0.86, 1), HALO = { 'Skin felt': [CREAM, 0.50], 'Honey yarn': [CREAM, 0.50], 'Silver yarn': [CREAM, 0.42], 'Knit': [LAVENDER, 0.52], 'Ribbing': [LAVENDER, 0.46], 'Sage felt': [CREAM, 0.30], 'Boot felt': [CREAM, 0.26], 'Loose wool': [CREAM, 0.50], 'Thread': [CREAM, 0.30] };   // the colour of the wool's glow, and how bright
+const CREAM = new pc.Color(1, 0.94, 0.84), LAVENDER = new pc.Color(0.96, 0.86, 1), HALO = { 'Skin felt': [CREAM, 0.50], 'Honey yarn': [CREAM, 0.72], 'Silver yarn': [CREAM, 0.50], 'Knit': [LAVENDER, 0.72], 'Ribbing': [LAVENDER, 0.62], 'Sage felt': [CREAM, 0.30], 'Boot felt': [CREAM, 0.26], 'Loose wool': [CREAM, 0.50], 'Thread': [CREAM, 0.30] };   // the colour of the wool's glow, and how bright
+// Occlusion only knows how to turn things grey. On yarn, the hollows go to a warm brown or plum instead
+const HOLLOW = { 'Honey yarn': [0.56, 0.44, 0.34], 'Silver yarn': [0.52, 0.46, 0.42], 'Knit': [0.48, 0.41, 0.45], 'Ribbing': [0.56, 0.48, 0.52] };
 const YARN = ['Honey yarn', 'Silver yarn', 'Knit', 'Ribbing'], clothOf = m => m.name.replace(/^Fuzz\.\d /, '');
-const grain = async url => { const a = await new Promise((ok, no) => app.assets.loadFromUrl(new URL(url, location.href).href, 'texture', (e, a) => e ? no(e) : ok(a))), t = a.resource; t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 8; return t; };
-function felt(entity, grains) {
+const picture = async url => { const a = await new Promise((ok, no) => app.assets.loadFromUrl(new URL(url, location.href).href, 'texture', (e, a) => e ? no(e) : ok(a))), t = a.resource; t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 8; return t; };
+function felt(entity, grain) {
   const seen = new Set();
   for (const render of entity.findComponents('render')) for (const mi of render.meshInstances) {
     const m = mi.material; if (!(m instanceof pc.StandardMaterial) || seen.has(m)) continue; seen.add(m);
     m.glossInvert = false; m.sheenGlossInvert = false;            // a .glb stores roughness, the opposite of gloss
     m.useMetalness = true; m.metalness = 0; m.metalnessMap = null; m.glossMap = null; m.gloss = 0.12;
     const cloth = clothOf(m), fuzz = m.name.startsWith('Fuzz');
-    if (m.name === 'Brass') { m.gloss = 0.4; m.metalness = 0.15; m.diffuse = new pc.Color(0.40, 0.29, 0.18); m.update(); continue; }        // dark brown and a little polished, against all that wool
+    if (m.name === 'Brass') { m.gloss = 0.4; m.metalness = 0.15; m.diffuse = new pc.Color(0.32, 0.23, 0.14); m.update(); continue; }        // dark brown and a little polished, against all that wool
     if (m.name === 'Eye felt') { m.gloss = 0.3; m.update(); continue; }
     if (!HALO[cloth]) { m.update(); continue; }
     const [glow, bright] = HALO[cloth]; m.useSheen = true; m.sheen = glow.clone().mulScalar(bright * (fuzz ? 1.15 : 1)); m.sheenGloss = 0.35;
     m.bumpiness = 1.8; m.aoIntensity = 1.5;
+    if (YARN.includes(cloth)) {                                   // hair and sweater are softer than her felt
+      m.bumpiness = 0.68; m.aoIntensity = 0.7; m.sheenGloss = 0.43; const h = HOLLOW[cloth].map(x => x.toFixed(3)).join(', ');
+      if (!fuzz) { m.getShaderChunks(pc.SHADERLANGUAGE_GLSL).set('aoDiffuseOccPS', `void occludeDiffuse(float ao) { dDiffuseLight *= mix(vec3(${h}), vec3(1.0), ao); }`); m.shaderChunksVersion = '2.24'; }
+    }
     if (m.name === 'Loose wool') m.twoSidedLighting = false;      // a fibre is lit like the cloth it lies on, whichever way it has curled
     if (fuzz) { m.opacityVertexColor = true; m.cull = pc.CULLFACE_BACK; mi.castShadows = false; if (FUZZ_HASH) { m.opacityDither = pc.DITHER_BLUENOISE; m.alphaTest = 0.02; } else m.alphaToCoverage = true; }
     else if (m.normalMap) {                                       // grain finer than the baked maps can hold, for when you pinch right in
-      const yarn = YARN.includes(cloth) && cloth !== 'Honey yarn'; m.diffuseDetailMap = yarn ? grains.yarn : grains.felt; m.diffuseDetailMapUv = 1; m.diffuseDetailMapTiling = yarn ? new pc.Vec2(1, 1) : new pc.Vec2(cloth === 'Honey yarn' ? 0.16 : 0.32, cloth === 'Honey yarn' ? 0.16 : 0.32); m.diffuseDetailMode = pc.DETAILMODE_OVERLAY;
+      m.diffuseDetailMap = grain; m.diffuseDetailMapUv = 0; m.diffuseDetailMapTiling = new pc.Vec2(5.32, 5.32); m.diffuseDetailMode = pc.DETAILMODE_OVERLAY;
     }
     m.update();
   }
@@ -59,12 +65,14 @@ function felt(entity, grains) {
 }
 const FUZZ_HASH = new URLSearchParams(location.search).get('fuzz') === 'hash';
 
-// ---- load her ----
-const asset = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(new URL('mrs-birdsong_textured.glb', location.href).href, 'mrs-birdsong_textured.glb', 'container', (err, a) => err ? no(err) : ok(a))).catch(e => { say('She couldn’t be fetched. Check your connection and reload the page.'); throw e; });
-const her = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(her); const cloth = felt(her, { yarn: await grain('yarn-grain.jpg'), felt: await grain('felt-grain.jpg') });
+// ---- load her: the 3.4 MB phone version, or the full one with ?full ----
+const HERSELF = new URLSearchParams(location.search).has('full') ? 'mrs-birdsong_textured.glb' : 'mrs-birdsong_mobile.glb', near = f => new URL(f, location.href).href;
+pc.dracoInitialize({ jsUrl: near('draco/draco_decoder_gltf.js'), wasmUrl: near('draco/draco_decoder_gltf.wasm'), numWorkers: 2 });
+const asset = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(near(HERSELF), HERSELF, 'container', (err, a) => err ? no(err) : ok(a))).catch(e => { say('She couldn’t be fetched. Check your connection and reload the page.'); throw e; });
+const her = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(her); const cloth = felt(her, await picture('felt-grain.webp'));
 for (const r of her.findComponents('render')) for (const mi of r.meshInstances) if (['Loose wool', 'Eye light', 'Lash thread', 'Brass'].includes(mi.material.name)) mi.castShadows = mi.material.name === 'Brass';
 her.addComponent('anim', { activate: true, speed: 1 }); for (const a of asset.resource.animations) if (['Idle', 'Walk', 'Greeting'].includes(a.resource.name)) her.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, a.resource.name !== 'Greeting');
-const bone = n => her.findByName(n), head = bone('Head'), armL = bone('UpperArm.L'), armR = bone('UpperArm.R'), glasses = bone('Glasses'), eyes = ['Eye.L', 'Eye.R'].map(bone), glints = ['Glint.L', 'Glint.R'].map(bone), rest = glasses.getLocalPosition().clone();
+const bone = n => her.findByName(n), head = bone('Head'), armL = bone('UpperArm.L'), armR = bone('UpperArm.R'), glasses = bone('Glasses'), lids = ['Eye.L', 'Eye.R', 'Glint.L', 'Glint.R', 'Lashes.L', 'Lashes.R'].flatMap(n => bone(n).render.meshInstances), rest = glasses.getLocalPosition().clone();
 
 // 4 · drag to turn her, pinch or scroll to look closer
 const view = { yaw: 0, pitch: 4, zoom: 1, y: null }, to = { yaw: 0, pitch: 4, zoom: 1 }, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -88,7 +96,7 @@ $('peek').onclick = () => { wantPeek = !wantPeek; $('peek').setAttribute('aria-p
 function touch(pk, shut, easeL, easeR = 1) {   // laid over the clip each frame: arms in to where the sheet rests them, head down, glasses down her nose, eyes shut
   armL.setLocalRotation(q.setFromAxisAngle(Z, -15.5 * easeL).mul(armL.getLocalRotation())); armR.setLocalRotation(q.setFromAxisAngle(Z, 15.5 * easeR).mul(armR.getLocalRotation()));
   if (pk) head.setLocalRotation(q.copy(head.getLocalRotation()).mul(new pc.Quat().setFromAxisAngle(XA, 11.5 * pk)));
-  glasses.setLocalPosition(rest.x, rest.y - 0.060 * pk, rest.z + 0.026 * pk); for (const e of eyes) e.setLocalScale(1 + 0.15 * shut, 1 - 0.90 * shut, 1); for (const g of glints) g.enabled = shut < 0.4;
+  glasses.setLocalPosition(rest.x, rest.y - 0.060 * pk, rest.z + 0.026 * pk); for (const l of lids) l.morphInstance.setWeight('blink', shut);
 }
 app.on('update', dt => {
   if (TEST) return; dt = Math.min(dt, 0.05); T += dt; her.anim.speed = still ? 0 : 1; if (mode === 'Greeting' && (waved += dt) > 1.75 && !still) act('Idle');
@@ -97,5 +105,5 @@ app.on('update', dt => {
 });
 addEventListener('resize', () => { app.resizeCanvas(); frame(); });
 say(''); frame(); app.start(); act('Idle');
-window.STUDIO = { app, pc, her, cloth, key, fill, view, RIG, felt, ready: true, async pose(clip, t, o = {}) { her.anim.speed = 0; her.anim.baseLayer.play(clip); her.anim.baseLayer.activeStateCurrentTime = t; app.autoRender = false; await new Promise(r => app.once('update', () => { touch(o.peek || 0, o.blink || 0, o.easeL ?? 1); Object.assign(view, { yaw: 0, pitch: 0, zoom: 1, y: 0.958 }, o.view); frame(); app.renderNextFrame = true; app.once('frameend', r); })); } };
+window.STUDIO = { app, pc, her, cloth, key, fill, back, view, RIG, felt, ready: true, async pose(clip, t, o = {}) { her.anim.speed = 0; her.anim.baseLayer.play(clip); her.anim.baseLayer.activeStateCurrentTime = t; app.autoRender = false; await new Promise(r => app.once('update', () => { touch(o.peek || 0, o.blink || 0, o.easeL ?? 1); Object.assign(view, { yaw: 0, pitch: 0, zoom: 1, y: 0.958 }, o.view); frame(); app.renderNextFrame = true; app.once('frameend', r); })); } };
 </script></body></html>

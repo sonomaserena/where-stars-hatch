@@ -6,31 +6,36 @@ December 22, 2026. Serena asked for the viewer in the game's own engine, on ordi
 
 ![Closer: cheek, white strands, knit and bun](near.jpg)
 
-**Her page:** `felt-birdsong-test` on Netlify (deploy `6b2ab62dbec4aae217a4553a`), locked to Serena's team login. This viewer is at the root, and the three.js version is kept at `/first.html`. To update it, deploy a clean folder holding `dist/index.html`, `dist/mrs-birdsong_textured.glb`, `dist/yarn-grain.jpg`, `dist/felt-grain.jpg`, `dist/first.html` (the page one folder up, built) and a `netlify.toml` that publishes `dist`. **After every deploy, check that the login covers all projects.** On December 22 the setting read "non-production only" after a deploy and had to be set back to all. Whether the page was open before that isn't known.
+**Her page:** `felt-birdsong-test` on Netlify (deploy `6b2ac198f6ca56c11b535676`), locked to Serena's team login. This viewer is at the root, and the three.js version is kept at `/first.html`. To update it, deploy a clean folder holding a `netlify.toml` that publishes `dist`, and in `dist`: `index.html`, `mrs-birdsong_mobile.glb`, `felt-grain.webp`, `draco/`, and `first.html` (the page one folder up, built). **After every deploy, check that the login covers all projects.** On December 22 the setting read "non-production only" after a deploy and had to be set back to all. Whether the page was open before that isn't known. It held after the next deploy.
 
 ## What's here
 
-- `index.html`: the whole viewer. PlayCanvas 2.24.2 from jsDelivr, the game's version, with the game's ACES tone curve, sRGB and `#f7efe5` behind her.
-- `mrs-birdsong_textured.glb`: what the viewer loads. 357,948 triangles, 22.9 MB.
-- `mrs-birdsong.glb`: the step before it, without the fine wool or the fuzz.
-- `bake_maps.py` makes `mrs-birdsong.glb` from [felt-mrs-birdsong.glb](../felt-mrs-birdsong.glb), and works out which way the wool runs along every strand. `fiber_pass.py` runs in Blender 4.3.2 and makes the textured one, in about four minutes.
-- `light_fit.py` and `dye_fit.py` compare her with the sheet inside the engine. `shot.py` and `near.py` take the pictures.
+- `index.html`: the whole viewer. PlayCanvas 2.24.2 from jsDelivr, the game's version, with the game's ACES tone curve, sRGB and `#f7efe5` behind her. `?full` loads the big file, where it's present.
+- `mrs-birdsong_mobile.glb`: what the viewer loads. 299,184 triangles, 3.5 MB, with Draco shapes and WebP pictures. Head colour is 2048 px, the other colours and normals are 1024, occlusion is 512.
+- `mrs-birdsong_textured.glb`: the full version it's made from, 20.9 MB. `mrs-birdsong.glb` is the step before, without the fine wool or the fuzz.
+- To rebuild, in order: `bake_maps.py`, `fiber_pass.py` (Blender 4.3.2, about four minutes), `slim.mjs`.
+- `yarn_fit.py`, `light_fit.py` and `dye_fit.py` compare her with the sheet. `shot.py`, `near.py` and `blink.py` take the pictures.
+- `draco/`: Google's Draco 1.5.9 unpacker (Apache-2.0), unchanged.
 
-## Serena's settings (second round, December 22)
+## Serena's settings (third round, December 22)
 
-Up close she still looked like smooth clay. She asked for this, and all of it was read back from the running engine:
+She loves the face, cheeks and stray edge fuzz: "look amazing now". **Leave those alone.** The yarn looked engraved, "almost like carved wood", and the back of her head was too dark.
 
-- **In Blender:** fine Noise and Voronoi fibres at tiling 80 to 120 in the normal map on skin, hair, trousers and sweater. A twisted ply along the yarn. Stronger occlusion in the knit, under her bangs and round her collar. Two thin fuzz shells on her buns, sweater and cheeks.
-- **In PlayCanvas:** `bumpiness` 1.8, `aoIntensity` 1.5, `useSheen` with `sheenGloss` 0.35 in cream and lavender. The glasses are a darker brown at `gloss` 0.4. `gloss` 0.12 and `metalness` 0 on cloth stay from the first round.
+| | Skin, trousers, boots | Hair and sweater |
+| --- | --- | --- |
+| `bumpiness` | 1.8 | 0.68 |
+| `aoIntensity` | 1.5 | 0.7 |
+| `sheenGloss` | 0.35 | 0.43 |
+| Sheen | cream, 0.26 to 0.50 | cream or lavender, 0.50 to 0.72 |
 
-Chosen here:
+- **Softer relief:** fibres and plies are blurred before Blender bakes them.
+- **Warm hollows:** the grooves are dyed brown in her hair and plum in her sweater. `StandardMaterial` can only occlude toward black, so the yarn also swaps in a one-line `aoDiffuseOccPS` that occludes toward the same colours. **The game would need that line too.**
+- **A warm back light** (1, .88, .76) at 0.75 from behind and above, with no shadow. It can't reach her face.
+- **Her blink is a blend shape called `blink`** on the eyes, glints and lashes. There was no eyelid bone or shape before, only eyes that squashed.
+- **Her glasses** are gloss 0.4 and a darker brown than the paint alone, to allow for the back light.
+- **Her hairline** has 1,300 short white hairs over the seam between hair and forehead.
 
-- **Occlusion never goes below 0.40 in the map.** At `aoIntensity` 1.5, anything lower turned the grooves tar black.
-- **Her skin's fibres are about a third as deep as the yarn's.** Any deeper and her forehead looked like stubble.
-- **Sheen brightness is 0.26 to 0.52,** by cloth. At full strength it hazes over the stitches.
-- **The fuzz uses alpha to coverage, not strict hashing.** Hashing (`?fuzz=hash`) looks like sand up close.
-- **The new pictures and shells go into her original file.** Blender's exporter would rebuild her skeleton and clips.
-- **Key** (1, .91, .82) at 0.85 with blurred shadows, **fill** (.74, .84, 1) at 0.30, **sky** (.84, .75, .70).
+From the first two rounds: `gloss` 0.12 and `metalness` 0 on cloth, two fuzz shells on buns, sweater and cheeks (alpha to coverage, because strict hashing looks like sand), occlusion never below 0.40 in the map, and skin fibres a third as deep as the yarn's.
 
 ## Worth knowing for the next resident
 
@@ -39,6 +44,9 @@ Chosen here:
 - **The game's tone curve shifts colour.** Peach goes yellow and honey goes mustard. `DYE` in `bake_maps.py` corrects each cloth, so other lights may need another look.
 - **Draw yarn fibres from the strand's direction, not from texture coordinates.** Coordinates stretch and fold on a knit, and the fibres came out as wood grain. `spin()` in `bake_maps.py` pulls noise out along the strand instead.
 - **Look at the normal map after a bake.** For several rounds the fibres reached only the colour, because a comment had swallowed the line that joined them to the normal.
+- **PlayCanvas drops blend shapes from Draco pieces,** without saying so. `slim.mjs` leaves the blinking pieces uncompressed.
+- **Slimming can merge materials that look the same in the file** but are told apart by name in the viewer. Keep names unique.
+- **Match the sheet with numbers.** `yarn_fit.py` showed the mid-tones were right and only the hollows were wrong.
 - **Metal goes black with nothing to reflect.** The brass is mostly painted.
 - **Turn off `twoSidedLighting` for loose fibres,** or half of them are lit from behind and look like dark prickles.
 
@@ -50,8 +58,8 @@ Chosen here:
 
 ## Different from the sheet
 
-Everything in [the list one folder up](../README.md#different-from-the-sheet-or-missing). Also: her hair and sweater strands are chunkier and fewer than drawn, her glasses are darker than the sheet's because Serena asked for that, and her lashes stay up when she blinks. Her back reads darker than drawn because the key light is in front, and her hair is a little more golden.
+Everything in [the list one folder up](../README.md#different-from-the-sheet-or-missing). Also: her hair and sweater strands are chunkier and fewer than drawn, the white hair at the back is paler, her hair is a little more golden, and her glasses are darker because Serena asked for that.
 
 ## Checked
 
-Desktop Chromium, software rendering, against a local copy of the engine: front, side and back, four close looks, and every button at 393 × 760 with PlayCanvas's debug build reporting no errors. The buttons also fit at 375 × 640. `asset-foundry/validate.mjs` passes. **Not checked:** a real phone, Safari, speed or memory. At 22.9 MB she is far too heavy for the game as she is.
+Desktop Chromium, software rendering, against a local copy of the engine, on the small file: front, side and back, four close looks, the blink, and every button at 393 × 760 with PlayCanvas's debug build reporting no errors. The buttons also fit at 375 × 640. `asset-foundry/validate.mjs` passes for both files. **Not checked:** a real phone, Safari, speed or memory.

@@ -9,7 +9,7 @@ SRC = 'experiments/felt-mrs-birdsong/felt-mrs-birdsong.glb'; OUT = 'experiments/
 NAMES = ['Skin felt', 'Honey yarn', 'Silver yarn', 'Knit', 'Ribbing', 'Sage felt', 'Boot felt']; SKIN, HONEY, SILVER, KNIT, RIB, SAGE, BOOT = range(7); rng = np.random.default_rng(11)
 # dye: what each cloth's colour is multiplied by, so that after the game's filmic tone curve it lands on the sheet's colour.
 # Skin, trousers and boots are dye_fit.py's numbers. Hair, knit and ribbing were finished by eye, because the dark gaps between strands skew an average
-DYE = np.array([[1.415, .87, .88], [.93, .845, .93], [1.02, .93, .90], [.90, .95, .98], [1.0, .93, .98], [.798, .87, 1.298], [.442, .631, .872]])
+DYE = np.array([[1.415, .87, .88], [.93, .845, .93], [.97, .885, .855], [.90, .95, .98], [1.0, .93, .98], [.798, .87, 1.298], [.442, .631, .872]])
 raw = open(SRC, 'rb').read(); nj = struct.unpack('<I', raw[12:16])[0]; D = json.loads(raw[20:20 + nj]); X = D['extras']; B = 28 + nj
 def acc(i):
     a = D['accessors'][i]; v = D['bufferViews'][a['bufferView']]; k = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]
@@ -102,7 +102,7 @@ def bake(faces, name):
     f0 = fl[T3[t]]; f = np.einsum('ij,ijk->ik', b, f0); f -= n * np.einsum('ij,ij->i', f, n)[:, None]; ln = np.linalg.norm(f, axis=1); yarn = np.isin(lb, [HONEY, SILVER, KNIT, RIB]) & (ln > .2); f /= np.maximum(ln, 1e-6)[:, None]
     rgb, ao = c[:, :3].copy(), c[:, 3]; hgt = np.zeros(len(p)); y = yarn
     a1, b1 = comb(p[y], f[y], 5.2, .0036), comb(p[y] + .31, f[y], 2.7, .0066); hair = (lb[y] <= SILVER)[:, None]; ss = lambda e0, e1, v: (lambda q: q * q * (3 - 2 * q))(np.clip((v - e0) / (e1 - e0), 0, 1))[:, None]
-    q = rgb[y]; q = q * (1 - ss(-.05, -.95, a1 * .75 + b1 * .45) * .62 * (1 - np.where(hair, [.66, .52, .40], [.60, .47, .56]))); pale = ss(.28, .85, a1) * .60; q = q + (q + (np.array([1, .965, .93]) - q) * .62 - q) * pale; rgb[y] = q * (1 + .07 * b1)[:, None]; hgt[y] = a1 * .0011 + b1 * .0018
+    q = rgb[y]; q = q * (1 - ss(-.05, -.95, a1 * .75 + b1 * .45) * .50 * (1 - np.where(hair, [.72, .56, .42], [.70, .52, .60]))); pale = ss(.28, .85, a1) * .60; q = q + (q + (np.array([1, .965, .93]) - q) * .62 - q) * pale; rgb[y] = q * (1 + .07 * b1)[:, None]; hgt[y] = a1 * .0011 + b1 * .0018
     for k, sc, dk, lt, am, hh in ((SKIN, 1.45, (.90, .74, .64), (1, .90, .80), .62, .0016), (SAGE, 1., (.60, .60, .46), (.80, .78, .58), 1., .0052), (BOOT, 1.15, (.52, .42, .36), (.80, .60, .44), 1., .0050)):
         s = (lb == k); 
         if not s.any(): continue
@@ -112,8 +112,9 @@ def bake(faces, name):
     g1 = np.einsum('ij,ijk->ik', b, g0); g1 -= n * np.einsum('ij,ij->i', g1, n)[:, None]; g1 /= np.linalg.norm(g1, axis=1)[:, None] + 1e-9; st = lambda a_: np.clip(.5 + (a_ - a_.mean()) / a_.std() * .17, 0, 1)
     fib = np.full(len(p), .5, np.float32); ply = np.full(len(p), .8, np.float32); py, gy_ = p[y], g1[y]
     fib[y] = st(st(spin(py, gy_, .0026, .026, fluff, 15)) * .62 + st(spin(py + .37, gy_, .0050, .036, fluff, 13)) * .38); c_ = st(spin(py + .71, gy_, .0125, .052, fluff, 13)); ply[y] = np.sqrt(np.clip(np.abs(c_ - .5) / .20, 0, 1))        # plies meet where the drawn-out wool crosses its middle, so each meeting is one thin line
-    strand = (fib, ply)
-    deep = .17 + .42 * rgb; k_ = np.clip((ao - .04) / .76, 0, 1); k_ = (k_ * k_ * (3 - 2 * k_))[:, None]; rgb = rgb * (1 - .46 * (1 - k_) * (1 - deep))                 # the dark line between strands, as the sheet draws it
+    strand = (fib, ply, np.isin(lb, [HONEY, SILVER, KNIT, RIB]).astype(np.float32))
+    deep = .17 + .42 * rgb; k_ = np.clip((ao - .04) / .76, 0, 1); k_ = (k_ * k_ * (3 - 2 * k_))[:, None]; soft = np.isin(lb, [HONEY, SILVER, KNIT, RIB])[:, None]; warm = np.where(np.isin(lb, [HONEY, SILVER])[:, None], [.72, .62, .52], [.68, .58, .62])      # between strands of yarn it goes warm brown or plum, never grey
+    rgb = rgb * np.where(soft, 1 - .60 * (1 - k_) * (1 - warm), 1 - .46 * (1 - k_) * (1 - deep))                 # the dark line between strands, as the sheet draws it
     # normals: the slope of the fibres' height, in each triangle's own directions, with up the way glTF means it (toward the top of the picture)
     near = distance_transform_edt(~on, return_distances=False, return_indices=True); fill = lambda a_: (lambda im: im[near[0], near[1]])((lambda im: (im.__setitem__(on, a_), im)[1])(np.zeros((S, S) + a_.shape[1:], np.float32)))
     e1, e2 = V[T3[:, 1]] - V[T3[:, 0]], V[T3[:, 2]] - V[T3[:, 0]]; u1, u2 = tuv[:, 1] - tuv[:, 0], tuv[:, 2] - tuv[:, 0]; dt = u1[:, 0] * u2[:, 1] - u2[:, 0] * u1[:, 1]; dt = np.where(np.abs(dt) < 1e-9, 1e-9, dt); du = np.linalg.norm((e1 * u2[:, [1]] - e2 * u1[:, [1]]) / dt[:, None], axis=1); dv = np.linalg.norm((e2 * u1[:, [0]] - e1 * u2[:, [0]]) / dt[:, None], axis=1)
@@ -165,7 +166,7 @@ f_ = rng.choice(len(F), K, p=pw / pw.sum()); u = rng.random((K, 2)); u = np.wher
 p, n, c = mix(V), mix(N), mix(C)[:, :3]; n /= np.linalg.norm(n, axis=1)[:, None]; kl = tl[f_]; G = np.array([grow[k] for k in range(7)])[kl]; stray = rng.random(K) < G[:, 3]; fdir = mix(fl); yl = np.linalg.norm(fdir, axis=1); any_ = rng.normal(size=(K, 3)); any_ /= np.linalg.norm(any_, axis=1)[:, None]
 d = np.where((yl > .2)[:, None], fdir / np.maximum(yl, 1e-6)[:, None] * rng.choice([-1, 1], K)[:, None] + any_ * np.where(stray, .8, .18)[:, None], any_); d -= n * np.einsum('ij,ij->i', d, n)[:, None]; d /= np.linalg.norm(d, axis=1)[:, None]; s_ = np.cross(n, d)
 ln = G[:, 1] * rng.uniform(.6, 1.45, K); lift = np.where(stray, rng.uniform(.35, .9, K), G[:, 2] * rng.uniform(.3, 1.6, K)); bend = rng.uniform(-1, 1, K) * np.where(stray, 2.2, .9); roll = rng.uniform(-1.2, 1.2, K); wd = rng.uniform(.0008, .0016, K); eye = X['face']; keep = ~((kl == SKIN) & (p[:, 2] > .2) & (np.hypot((np.abs(p[:, 0]) - eye['ex']) / .05, (p[:, 1] - eye['ey']) / .085) < 1))
-tint = np.where(rng.random(K) < .55, rng.uniform(.15, .75, K), 0)[:, None]; cc = DYE[kl] * lin((c * (1 - tint) + pale[kl] * tint) * np.where(rng.random(K) < .12, .9, 1)[:, None]); seg = 6; P_, N_, C_, I_ = [], [], [], []; side = s_ * np.cos(roll)[:, None] + n * np.sin(roll)[:, None]; big = F[f_, b.argmax(1)]
+tint = np.where(rng.random(K) < .55, rng.uniform(.15, .75, K), 0)[:, None]; cc = DYE[kl] * lin((c * (1 - tint) + pale[kl] * tint) * np.where(rng.random(K) < .12, .9, 1)[:, None]); seg = 4; P_, N_, C_, I_ = [], [], [], []; side = s_ * np.cos(roll)[:, None] + n * np.sin(roll)[:, None]; big = F[f_, b.argmax(1)]
 for i in range(seg + 1):
     q = i / seg; x = p + d * (ln * q)[:, None] + s_ * (bend * ln * q * q * .5 + ln * .05 * np.sin(q * 4 + roll * 3))[:, None] + n * (lift * ln * np.sin(q * 2.3) + .0012)[:, None]; w_ = (wd * (1 - .75 * q) * .5)[:, None]
     for sg in (-1, 1): P_.append(x + side * w_ * sg); N_.append(n); C_.append(cc)
@@ -177,6 +178,14 @@ for i in range(seg + 1):
     q = i / seg; x = bp + bd * (bl * q)[:, None] + bn * (bl * .16 * np.sin(q * 2.6) + .0006)[:, None]; w_ = (bw * (1 - .7 * q) * .5)[:, None]
     for k_, sg in enumerate((-1, 1)): j_ = 2 * i + k_; P_[j_] = np.r_[P_[j_], x + bs_ * w_ * sg]; N_[j_] = np.r_[N_[j_], bn]; C_[j_] = np.r_[C_[j_], bc]
 big = np.r_[big, cKDTree(V).query(bp)[1]]; keep = np.r_[keep, np.ones(Bk, bool)]; K += Bk
+# her hairline: short white hairs laid along the seam where hair meets forehead, or the seam shows as a row of teeth
+r3 = np.random.default_rng(23); pid = np.unique(np.round(V * 1e5), axis=0, return_inverse=True)[1].ravel()[F]; eg = np.sort(np.vstack([pid[:, [0, 1]], pid[:, [1, 2]], pid[:, [2, 0]]]), 1); ev = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]); el_ = np.tile(tl, 3); sk = el_ == SKIN; hr = np.isin(el_, [HONEY, SILVER]); code = eg[:, 0].astype(np.int64) * (pid.max() + 1) + eg[:, 1]; seam = np.flatnonzero(sk & np.isin(code, code[hr])); e0, e1_ = V[ev[seam, 0]], V[ev[seam, 1]]; md = (e0 + e1_) / 2; ok = md[:, 1] > 1.2; e0, e1_, seam, md = e0[ok], e1_[ok], seam[ok], md[ok]
+Hk = 1300; el3 = np.linalg.norm(e1_ - e0, axis=1); hi = r3.choice(len(e0), Hk, p=el3 / el3.sum()); hp = e0[hi] + (e1_ - e0)[hi] * r3.random((Hk, 1)); hv = ev[seam[hi], 0]; hn = N[hv]; near_ = cKDTree(md).query(hp, 9)[1]; run = md[near_] - md[near_].mean(1)[:, None]; run = np.linalg.svd(run)[2][:, 0]; run *= r3.choice([-1, 1], Hk)[:, None]; hd = run + r3.normal(size=(Hk, 3)) * .22; hd -= hn * np.einsum('ij,ij->i', hd, hn)[:, None]; hd /= np.linalg.norm(hd, axis=1)[:, None]; hs = np.cross(hn, hd); hl = r3.uniform(.030, .062, Hk); hw = r3.uniform(.0016, .0030, Hk); hp = hp - hd * (hl * .5)[:, None] + hs * r3.normal(0, .0045, Hk)[:, None]
+shade_ = np.clip(C[hv, 3] / .8, .35, 1)[:, None]; hc = (DYE[SILVER] * lin(np.array([222, 206, 196]) / 255. * r3.uniform(.82, 1.04, Hk)[:, None]) * (shade_ * .75 + .25) * np.where(shade_ < .7, [1, .92, .86], 1)).clip(0, 1); hb = r3.uniform(-.5, .5, Hk); surf = cKDTree(V)
+for i in range(seg + 1):
+    q = i / seg; x = hp + hd * (hl * q)[:, None] + hs * (hb * hl * q * q * .5)[:, None]; nn_ = surf.query(x)[1]; x = x - N[nn_] * np.einsum('ij,ij->i', x - V[nn_], N[nn_])[:, None] + N[nn_] * (.0022 + .0040 * np.sin(np.pi * q)); w_ = (hw * (.35 + .65 * np.sin(np.pi * min(max(q, .06), .94))) * .5)[:, None]
+    for k_, sg in enumerate((-1, 1)): j_ = 2 * i + k_; P_[j_] = np.r_[P_[j_], x + hs * w_ * sg]; N_[j_] = np.r_[N_[j_], hn]; C_[j_] = np.r_[C_[j_], hc]
+big = np.r_[big, hv]; keep = np.r_[keep, np.ones(Hk, bool)]; K += Hk
 P_, N_, C_ = (np.stack(a, 1).reshape(-1, 3) for a in (P_, N_, C_)); m = 2 * (seg + 1); base = np.arange(K)[keep][:, None] * m; I_ = np.concatenate([base + np.array([2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]) for i in range(seg)], 1)
 meshes.append({'name': 'Loose wool', 'primitives': [{'attributes': skinned(P_, N_, None, C_, np.repeat(J[big], m, 0), np.repeat(W[big], m, 0)), 'indices': ind(I_), 'material': material('Loose wool', [1, 1, 1], doubleSided=True)}]})
 
@@ -204,23 +213,28 @@ def disc(cx, cy, rx, ry, up, dome, sx, rings=9, k=36):
         for i in range(k): a, b_ = 1 + r * k + i, 1 + r * k + (i + 1) % k; f += [[a, a + k, b_], [b_, a + k, b_ + k]]
     v = np.array(v); q = [(v[:, 1] - Zg[0, 0, 1]) / (Zg[-1, 0, 1] - Zg[0, 0, 1]) * (E_['ny'] - 1), (v[:, 0] - Zg[0, 0, 0]) / (Zg[0, -1, 0] - Zg[0, 0, 0]) * (E_['nx'] - 1)]; rr = ((v[:, 0] - cx) / rx) ** 2 + ((v[:, 1] - cy) / ry) ** 2; v[:, 2] = map_coordinates(Zg[:, :, 2], q, order=1, mode='nearest') + up + dome * np.sqrt(np.clip(1 - rr, 0, 1)) - .004 * (rr > .98)
     v[:, 0] *= sx; f = np.array(f); f = f if sx > 0 else f[:, ::-1]; n = np.zeros_like(v); fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); [np.add.at(n, f[:, i], fn) for i in range(3)]; return v, n / np.linalg.norm(n, axis=1)[:, None], f
-def piece(name, v, n, f, m, origin, col=None, parent=None):
-    o = np.array(origin, float); meshes.append({'name': name, 'primitives': [{'attributes': skinned(rot(v - o), rot(n), None, col), 'indices': ind(f), 'material': m}]}); nodes.append({'name': name, 'mesh': len(meshes) - 1, 'translation': inH(o[None])[0].tolist()}); ride.append(len(nodes) - 1)
+def piece(name, v, n, f, m, origin, col=None, shut=None):
+    o = np.array(origin, float); meshes.append({'name': name, 'primitives': [{'attributes': skinned(rot(v - o), rot(n), None, col), 'indices': ind(f), 'material': m}]}); 
+    if shut is not None: meshes[-1]['primitives'][0]['targets'] = [{'POSITION': put(rot(shut - v).astype('<f4'), 'VEC3', 5126, 34962, mm=True)}]; meshes[-1].update({'weights': [0.], 'extras': {'targetNames': ['blink']}})
+    nodes.append({'name': name, 'mesh': len(meshes) - 1, 'translation': inH(o[None])[0].tolist()}); ride.append(len(nodes) - 1)
 eyeM = material('Eye felt', lin(np.array([.095, .082, .090]))); litM = material('Eye light', lin(np.array([1, .975, .94])), emissiveFactor=[.55, .52, .48]); ex, ey = eye['ex'], eye['ey']
 for sx, k in ((1, 'L'), (-1, 'R')):
     o = [sx * ex, ey, float(Zg[6, 5, 2])]; v, n, f = disc(ex, ey, .0365, .068, .003, .010, sx); v2, n2, f2 = disc(ex - sx * .008, ey + .034, .0095, .0132, .0125, .002, sx, 4, 20)
-    piece('Eye.' + k, v, n, f, eyeM, o); piece('Glint.' + k, v2, n2, f2, litM, o)
+    mid = np.array([sx * ex, ey, 0]); face_ = lambda q: map_coordinates(Zg[:, :, 2], [(q[:, 1] - Zg[0, 0, 1]) / (Zg[-1, 0, 1] - Zg[0, 0, 1]) * (E_['ny'] - 1), (np.abs(q[:, 0]) - Zg[0, 0, 0]) / (Zg[0, -1, 0] - Zg[0, 0, 0]) * (E_['nx'] - 1)], order=1, mode='nearest')
+    def lid(q, back=0):                                            # shut along the curve of her face, standing a little proud so the middle of the blink never dips into it
+        z = (q - mid) * [1.15, .10, 1] + mid; z[:, 2] += face_(z) - face_(q) + .008 - back; return z
+    piece('Eye.' + k, v, n, f, eyeM, o, shut=lid(v)); piece('Glint.' + k, v2, n2, f2, litM, o, shut=lid(v2, .03))               # the glint tucks in behind the lid
 def wire(path, r, closed=False, seg=48, Q=10):
     c = np.array([path(u) for u in np.linspace(0, 1, seg, not closed)]); tg = np.roll(c, -1, 0) - np.roll(c, 1, 0)
     if not closed: tg[0] = c[1] - c[0]; tg[-1] = c[-1] - c[-2]
     tg /= np.linalg.norm(tg, axis=1)[:, None]; up = np.cross(tg, [0, .05, 1.]); up /= np.linalg.norm(up, axis=1)[:, None]; sd = np.cross(tg, up); a = np.linspace(0, 2 * np.pi, Q, False); nn = up[:, None] * np.cos(a)[None, :, None] + sd[:, None] * np.sin(a)[None, :, None]; m_ = seg if closed else seg - 1
     f = [[i * Q + j, (i + 1) % seg * Q + j, i * Q + (j + 1) % Q, i * Q + (j + 1) % Q, (i + 1) % seg * Q + j, (i + 1) % seg * Q + (j + 1) % Q] for i in range(m_) for j in range(Q)]; return (c[:, None] + nn * r).reshape(-1, 3), nn.reshape(-1, 3), np.array(f).reshape(-1, 3)
-lash = []                                                              # three small stitches at each outer corner
-for sx in (-1, 1):
-    for a, b_ in (((.022, .056), (.034, .082)), ((.030, .046), (.050, .066)), ((.012, .064), (.016, .088))):
-        zz = lambda q: float(map_coordinates(Zg[:, :, 2], [[(ey + q[1] - Zg[0, 0, 1]) / (Zg[-1, 0, 1] - Zg[0, 0, 1]) * (E_['ny'] - 1)], [(ex + q[0] - Zg[0, 0, 0]) / (Zg[0, -1, 0] - Zg[0, 0, 0]) * (E_['nx'] - 1)]], order=1, mode='nearest')[0]) + .004
-        lash.append(wire(lambda u: [sx * (ex + a[0] + (b_[0] - a[0]) * u), ey + a[1] + (b_[1] - a[1]) * u, zz(a) + (zz(b_) - zz(a)) * u], .0024, seg=4, Q=6))
-o = np.cumsum([0] + [len(q[0]) for q in lash[:-1]]); piece('Lashes', *[np.concatenate([q[i] for q in lash]) for i in (0, 1)], np.concatenate([q[2] + k for q, k in zip(lash, o)]), material('Lash thread', lin(np.array([.25, .16, .13])), doubleSided=True), [0, ey, 0.])
+# three small stitches at each outer corner, each drawn twice: standing up, and swept down along the closed lid
+zz = lambda q, up: float(map_coordinates(Zg[:, :, 2], [[(ey + q[1] - Zg[0, 0, 1]) / (Zg[-1, 0, 1] - Zg[0, 0, 1]) * (E_['ny'] - 1)], [(ex + q[0] - Zg[0, 0, 0]) / (Zg[0, -1, 0] - Zg[0, 0, 0]) * (E_['nx'] - 1)]], order=1, mode='nearest')[0]) + up
+stitch = lambda sx, a, b_, up: wire(lambda u: [sx * (ex + a[0] + (b_[0] - a[0]) * u), ey + a[1] + (b_[1] - a[1]) * u, zz(a, up) + (zz(b_, up) - zz(a, up)) * u], .0024, seg=4, Q=6); lashM = material('Lash thread', lin(np.array([.25, .16, .13])), doubleSided=True)
+for sx, k in ((1, 'L'), (-1, 'R')):
+    up_ = [stitch(sx, a, b_, .004) for a, b_ in (((.022, .056), (.034, .082)), ((.030, .046), (.050, .066)), ((.012, .064), (.016, .088)))]; dn_ = [stitch(sx, a, b_, .013) for a, b_ in (((.028, -.003), (.040, -.027)), ((.039, .000), (.058, -.016)), ((.014, -.005), (.019, -.032)))]
+    o = np.cumsum([0] + [len(q[0]) for q in up_[:-1]]); piece('Lashes.' + k, *[np.concatenate([q[i] for q in up_]) for i in (0, 1)], np.concatenate([q[2] + b_ for q, b_ in zip(up_, o)]), lashM, [sx * ex, ey, 0.], shut=np.concatenate([q[0] for q in dn_]))
 Z = X['bridge'] - .006; gy = eye['gy']; w = []
 for s in (-1, 1):
     w.append(wire(lambda u: [s * .172 + .105 * np.cos(u * 2 * np.pi), gy + .099 * np.sin(u * 2 * np.pi), Z - .026 * max(0, np.cos(u * 2 * np.pi) * s)], .0066, True)); q = np.array([[s * .274, gy, Z - .026], [s * .325, gy + .003, Z - .075], [s * .385, gy + .004, .17], [s * .425, gy + .002, .05]]); w.append(wire(lambda u: [np.interp(u * 3, range(4), q[:, i]) for i in range(3)], .0056, seg=12))

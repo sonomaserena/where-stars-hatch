@@ -9,7 +9,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet,
 def open_page(p, w, h, test=True, engine='playcanvas.min.mjs'):
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']); pg = b.new_page(viewport={'width': w, 'height': h}); pg.errs = []
     pg.on('console', lambda m: (pg.errs.append(m.text), print(m.type, m.text[:900])) if m.type in ('error', 'warning') and 'GPU stall' not in m.text and 'swiftshader' not in m.text.lower() else 0); pg.on('pageerror', lambda e: (pg.errs.append(str(e)), print('ERR', str(e)[:900])))
-    pg.route('**/cdn.jsdelivr.net/**', lambda r: r.fulfill(path=PC + engine, content_type='text/javascript')); pg.goto(URL + ('?test' if test else '')); pg.wait_for_function('window.STUDIO?.ready', timeout=180000); return b, pg
+    pg.route('**/cdn.jsdelivr.net/**', lambda r: r.fulfill(path=PC + engine, content_type='text/javascript')); pg.goto(URL + ('?test' if test else '')); pg.wait_for_function('window.STUDIO?.ready', timeout=90000); return b, pg
 def shots(jobs, w=800, h=800, setup=None, **k):
     r = []
     with sync_playwright() as p:
