@@ -20,13 +20,15 @@ What Mrs. Birdsong's clips taught us, for every request:
 
 And from the Angler's: leave room in the frame on the side they move toward.
 
+And from Button's: seven takes is a lot for one week's video limit, so keep the shorts to two where two will do.
+
 ## The order
 
 | | Resident | Why then | Their own shorts | Watch for |
 | --- | --- | --- | --- | --- |
 | Done | Mrs. Birdsong (CH-02) | | Telescope, beret and mending | [Clip notes](../design/animation-references/README.md) |
 | Done | The Angler (CH-01) | The first resident a player meets, still played by the shared test doll | Making room on the bench. The snagged line. | [Clip notes](../design/animation-references/README.md) |
-| 2 | Button (CH-03) | Goes everywhere and will carry the post. The only bird, so he needs his own body. | A short flight from ground to rail. Carrying a letter by its corner and letting go. The pebble he can't find under himself. | Hops, never a walk. No gift or parcel near him when he's up to mischief. |
+| Done | Button (CH-03) | Goes everywhere and will carry the post. The only bird, so he needs his own body. | A short flight from ground to rail. Carrying a letter by its corner and letting go. The pebble he can't find under himself. | [Clip notes](../design/animation-references/README.md) |
 | 3 | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. A run after a rolling apple. | The odd boots staying on the right feet. |
 | 4 | The Mothkeeper (CH-19) | Out in the evening, which is when the game takes place now | Hanging the lantern and watching a moth settle. One small dance step for nobody. | Sleeves are cloth, not wings. The lantern, beads and long twists all swing late. |
 | 5 | The Gardener (CH-17) | The Moon Garden is beside the cottage | Kneeling to a seedling and getting up again. Watering. Leaning to see two colours from a better angle. | The apron hem and the wrap's two tails. |
@@ -50,4 +52,4 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | Date | Resident | Crosswalk task | State |
 | --- | --- | --- | --- |
 | December 22, 2026 | The Angler | `axdf3d` | Back, viewed and filed the same day. No retakes. |
-| December 22, 2026 | Button | `ru2osq` | Waiting for Muse |
+| December 22, 2026 | Button | `ru2osq` | Back, viewed and filed the same day. No retakes. |

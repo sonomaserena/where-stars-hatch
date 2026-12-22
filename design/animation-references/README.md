@@ -321,6 +321,56 @@ Files: [the study](CH-01-angler-motion-study-r01.mp4) (30 s), [the turnaround](C
 
 No retake is needed. The contact sheet, prompt and settings weren't in Pilcrow's note, which says the set stayed inside the subscription.
 
+## CH-03 Button — Motion study, seven takes
+Files: [the study](CH-03-button-motion-study-r01.mp4) (30 s), [the turnaround](CH-03-button-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-03-button-motion-study-face-r01.mp4) (15 s), [the loops](CH-03-button-motion-study-loop-r01.mp4) (20 s), [the short flight](CH-03-button-short-flight-r01.mp4) (8 s), [the letter](CH-03-button-letter-r01.mp4) (10 s) and [the pebble](CH-03-button-pebble-r01.mp4) (12 s). Made by Serena's Muse, December 22, 2026. 24 frames a second, 720 × 1280 (the face is 720 × 920), cream backdrop. Stored unchanged. Muse reports that Serena approved each take, and that a second try at the flight was dropped because he came out much smaller and the rail moved. Claude Code read all seven from stills at least twice a second, with the hops, wingbeats, flight, letter and pebble closer. Times are approximate. Left and right are Button's own.
+
+**Borrow:**
+
+- **The pebble**, the whole take. He hops over it and lands on top of it. He looks one way and then the other. At 5.4 seconds he folds nearly in half to look under his own breast, and picks up a foot to see better. Nobody asked for the foot, and it's the best thing in the set. He backs off, finds the pebble with his beak open in delight, hops straight back on top of it, and stands there very upright from 10.5 seconds.
+- **The hop**, 5.4–9.1 seconds of the loops. A small crouch, both feet leaving together, about half a second in the air. The wings lift a little on the way down, and the tuft bends back on the way up and springs forward on landing. He rests for up to half a second between hops.
+- **The flight**, 1.4–6 seconds. A deep crouch, then a jump, with the wings opening as he leaves the ground. He beats them about twice a second, going almost straight up. His feet reach forward for the rail before he lands. The wings fold last.
+- **The wingbeat**, 10.8–13.6 seconds of the loops. About two beats a second. The open wing is the one on [his character sheet](../../concept-art/characters/CH-03-button.png), with the lavender edge in front and the feathers hanging behind it.
+- **Letting go of the letter**, 4.7–6.9 seconds. He leans his whole body to lower it, opens his beak, and keeps looking at it for a moment after it's down.
+- **The look back**, 13–14.5 seconds of the study. Only the head turns. The body stays pointed away.
+- **Falling asleep**, 15–18.5 seconds of the loops. The wings wrap round his front, he sinks, and the tuft flops over last.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Quiet perch | Face, 0–1 s |
+| What was that? | Face, 2.5–3.5 s |
+| Did you see? | The sheet. The clip barely changes from quiet perch. |
+| One sharp scold | Face, 6.5–7 s |
+| Where did it go? | Face, 9–10 s |
+| I'll make room | The sheet. The clip shows whites round the eyes and looks lost. |
+| Settled | Face, 13–14.9 s |
+
+**Don't copy:**
+
+- **The wing that helps with the letter**, 4.6–6.7 seconds. His far wing comes round and steadies the envelope like a hand. The beak does this job alone.
+- **The angry eyes**, 25.4–27.5 seconds of the study. After the scold his eyes go flat and slanted under a brow line, and they stay that way while he stands on one foot. His expression sheet keeps them round.
+- **The foot he tucks**, same place. It sticks out to the side. On the sheet it goes up into his belly.
+- **The turn**, 9.5–12.5 seconds of the study. He steps round, one foot after the other. In the game he should turn in hops.
+- **The raised wing**, 15.5–18.5 seconds of the study. The lavender edge becomes a ring round a cream patch, with loose feathers outside it. Use the wing from the flight.
+- **The jumps in the study.** He grows as he hops, shrinks at about 9.3 seconds, and changes direction between one frame and the next at about 23.4 and again near 28. Take each movement separately.
+- **The pebble that disappears.** There's nothing under the lifted foot, and the pebble isn't there again until he has hopped back at about 7.5 seconds. In the game it stays where it is and he hides it.
+- **The end of the flight.** At about 6.7 seconds he shifts and his felt changes texture. Stop at 6.5.
+- **The tuft.** It splits into extra strands in the scold and shrinks to almost nothing at the end of the sleep loop. It's always three feathers.
+
+Muse's note calls the flight path unreliable and says he jumps back partway. Stepping through it twelve times a second, Claude Code found no jump. He rises, hovers above the rail and drops onto it. It goes up and not across, so a longer flight still has to be worked out in the game.
+
+**What his own model will need**, from these takes and the sheets:
+
+- Wings that fold flat, open to show separate feathers, and wrap round his front.
+- A body that bends far enough for the beak to point back under the breast.
+- Feet that leave the ground together, tuck, reach and grip.
+- A tuft and a tail that move late, with a tuft that can flop and a tail that can fan.
+- A beak that opens, and one fixed place at its tip where a letter's corner can hang and swing.
+- Round, dark eyes that blink and close into curves, with no brows.
+
+No retake is needed. Button has no model of his own in the game yet, so he isn't in [the looks ledger](../looks.json). The contact sheet, prompt and settings weren't in Muse's note, which says nothing was bought.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
