@@ -32,27 +32,36 @@ app.scene.ambientLight = new pc.Color(...RIG.sky);
 const floorM = new pc.StandardMaterial(); floorM.shadowCatcher = true; floorM.useSkybox = false; floorM.blendType = pc.BLEND_MULTIPLICATIVE; floorM.depthWrite = false; floorM.update();
 const floor = new pc.Entity('floor'); floor.addComponent('render', { type: 'plane', material: floorM, castShadows: false, receiveShadows: true }); floor.setLocalScale(12, 1, 12); floor.setPosition(0, FLOOR_Y, 0); app.root.addChild(floor);
 
-// 3 · felt and yarn, on every StandardMaterial in the model
-const WARM = new pc.Color(1, 0.93, 0.84), NOT_CLOTH = new Set(['Brass', 'Eye light']);   // her glasses are metal and the glints in her eyes are light
-function felt(entity) {
+// 3 · felt and yarn, on every StandardMaterial in the model, and her glasses and eyes on their own
+const CREAM = new pc.Color(1, 0.94, 0.84), LAVENDER = new pc.Color(0.96, 0.86, 1), HALO = { 'Skin felt': [CREAM, 0.50], 'Honey yarn': [CREAM, 0.50], 'Silver yarn': [CREAM, 0.42], 'Knit': [LAVENDER, 0.52], 'Ribbing': [LAVENDER, 0.46], 'Sage felt': [CREAM, 0.30], 'Boot felt': [CREAM, 0.26], 'Loose wool': [CREAM, 0.50], 'Thread': [CREAM, 0.30] };   // the colour of the wool's glow, and how bright
+const YARN = ['Honey yarn', 'Silver yarn', 'Knit', 'Ribbing'], clothOf = m => m.name.replace(/^Fuzz\.\d /, '');
+const grain = async url => { const a = await new Promise((ok, no) => app.assets.loadFromUrl(new URL(url, location.href).href, 'texture', (e, a) => e ? no(e) : ok(a))), t = a.resource; t.addressU = t.addressV = pc.ADDRESS_REPEAT; t.anisotropy = 8; return t; };
+function felt(entity, grains) {
   const seen = new Set();
   for (const render of entity.findComponents('render')) for (const mi of render.meshInstances) {
-    const m = mi.material; if (!(m instanceof pc.StandardMaterial) || seen.has(m) || NOT_CLOTH.has(m.name)) continue; seen.add(m);
-    m.glossInvert = false; m.sheenGlossInvert = false;            // a .glb stores roughness, the opposite of gloss. Left on, 0.12 comes out nearly polished
-    m.useMetalness = true; m.metalness = 0; m.metalnessMap = null;
-    m.gloss = 0.12; m.glossMap = null;
-    m.useSheen = true; m.sheen = new pc.Color().lerp(m.diffuse, WARM, 0.45).mulScalar(SHEEN); m.sheenGloss = 0.25;
-    m.bumpiness = 1.4; m.aoIntensity = 1.2;
+    const m = mi.material; if (!(m instanceof pc.StandardMaterial) || seen.has(m)) continue; seen.add(m);
+    m.glossInvert = false; m.sheenGlossInvert = false;            // a .glb stores roughness, the opposite of gloss
+    m.useMetalness = true; m.metalness = 0; m.metalnessMap = null; m.glossMap = null; m.gloss = 0.12;
+    const cloth = clothOf(m), fuzz = m.name.startsWith('Fuzz');
+    if (m.name === 'Brass') { m.gloss = 0.4; m.metalness = 0.15; m.diffuse = new pc.Color(0.40, 0.29, 0.18); m.update(); continue; }        // dark brown and a little polished, against all that wool
+    if (m.name === 'Eye felt') { m.gloss = 0.3; m.update(); continue; }
+    if (!HALO[cloth]) { m.update(); continue; }
+    const [glow, bright] = HALO[cloth]; m.useSheen = true; m.sheen = glow.clone().mulScalar(bright * (fuzz ? 1.15 : 1)); m.sheenGloss = 0.35;
+    m.bumpiness = 1.8; m.aoIntensity = 1.5;
     if (m.name === 'Loose wool') m.twoSidedLighting = false;      // a fibre is lit like the cloth it lies on, whichever way it has curled
+    if (fuzz) { m.opacityVertexColor = true; m.cull = pc.CULLFACE_BACK; mi.castShadows = false; if (FUZZ_HASH) { m.opacityDither = pc.DITHER_BLUENOISE; m.alphaTest = 0.02; } else m.alphaToCoverage = true; }
+    else if (m.normalMap) {                                       // grain finer than the baked maps can hold, for when you pinch right in
+      const yarn = YARN.includes(cloth) && cloth !== 'Honey yarn'; m.diffuseDetailMap = yarn ? grains.yarn : grains.felt; m.diffuseDetailMapUv = 1; m.diffuseDetailMapTiling = yarn ? new pc.Vec2(1, 1) : new pc.Vec2(cloth === 'Honey yarn' ? 0.16 : 0.32, cloth === 'Honey yarn' ? 0.16 : 0.32); m.diffuseDetailMode = pc.DETAILMODE_OVERLAY;
+    }
     m.update();
   }
   return seen;
 }
-const SHEEN = 0.42;   // how strong the glow is. At 1 it hazes over the dark lines between her stitches
+const FUZZ_HASH = new URLSearchParams(location.search).get('fuzz') === 'hash';
 
 // ---- load her ----
-const asset = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(new URL('mrs-birdsong.glb', location.href).href, 'mrs-birdsong.glb', 'container', (err, a) => err ? no(err) : ok(a))).catch(e => { say('She couldn’t be fetched. Check your connection and reload the page.'); throw e; });
-const her = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(her); const cloth = felt(her);
+const asset = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(new URL('mrs-birdsong_textured.glb', location.href).href, 'mrs-birdsong_textured.glb', 'container', (err, a) => err ? no(err) : ok(a))).catch(e => { say('She couldn’t be fetched. Check your connection and reload the page.'); throw e; });
+const her = asset.resource.instantiateRenderEntity({ castShadows: true, receiveShadows: true }); app.root.addChild(her); const cloth = felt(her, { yarn: await grain('yarn-grain.jpg'), felt: await grain('felt-grain.jpg') });
 for (const r of her.findComponents('render')) for (const mi of r.meshInstances) if (['Loose wool', 'Eye light', 'Lash thread', 'Brass'].includes(mi.material.name)) mi.castShadows = mi.material.name === 'Brass';
 her.addComponent('anim', { activate: true, speed: 1 }); for (const a of asset.resource.animations) if (['Idle', 'Walk', 'Greeting'].includes(a.resource.name)) her.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, a.resource.name !== 'Greeting');
 const bone = n => her.findByName(n), head = bone('Head'), armL = bone('UpperArm.L'), armR = bone('UpperArm.R'), glasses = bone('Glasses'), eyes = ['Eye.L', 'Eye.R'].map(bone), glints = ['Glint.L', 'Glint.R'].map(bone), rest = glasses.getLocalPosition().clone();

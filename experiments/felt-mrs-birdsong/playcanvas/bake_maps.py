@@ -19,12 +19,49 @@ V = A['POSITION'].astype(float); N = A['NORMAL'][:, :3] / 127.; C = A['COLOR_0']
 lin = lambda c: np.where(c <= .04045, c / 12.92, ((np.maximum(c, 0) + .055) / 1.055) ** 2.4); srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
 tl = np.sort(L[F], 1)[:, 1]; high = (V[F][:, :, 1].mean(1) > 1.12) & (tl <= SILVER)
 
+# ---------- a second set of texture coordinates that runs along each strand, so a twist can wind round it and fibres can follow it.
+# v follows the ply (the strand's own direction, turned a further 15 degrees), u goes across it, one tile is TILE wide
+TILE = .09
+def wind():
+    from scipy import sparse; from scipy.sparse.linalg import spsolve; from scipy.sparse.csgraph import breadth_first_order, minimum_spanning_tree, connected_components
+    q, first, node = np.unique(np.round(V * 1e5), axis=0, return_index=True, return_inverse=True); node = node.ravel(); k = len(q); p, n, f = V[first], N[first], fl[first].copy(); fn = node[F]
+    yarn = np.linalg.norm(f, axis=1) > .3; c, s_ = np.cos(np.radians(15)), np.sin(np.radians(15)); f = f - n * np.einsum('ij,ij->i', f, n)[:, None]; f /= np.linalg.norm(f, axis=1)[:, None] + 1e-9; f = f * c + np.cross(n, f) * s_
+    e = np.unique(np.sort(np.vstack([fn[:, [0, 1]], fn[:, [1, 2]], fn[:, [2, 0]]]), 1), axis=0); e = e[yarn[e].all(1)]; d = p[e[:, 1]] - p[e[:, 0]]; el = np.linalg.norm(d, axis=1) + 1e-9
+    ns = n.copy()                                                                                  # creases are judged on a slightly smoothed surface, so lumps inside a strand don't count
+    for _ in range(3): a_ = ns.copy(); np.add.at(a_, e[:, 0], ns[e[:, 1]]); np.add.at(a_, e[:, 1], ns[e[:, 0]]); ns = a_ / (np.linalg.norm(a_, axis=1)[:, None] + 1e-9)
+    agree = np.einsum('ij,ij->i', f[e[:, 0]], f[e[:, 1]]); crease = np.exp(14 * np.minimum(0, np.einsum('ij,ij->i', ns[e[:, 1]] - ns[e[:, 0]], d) / el + .05)); w = crease * np.abs(agree) ** 4 + 1e-4
+    # point every strand's fibres the same way along it: walk out over the most trustworthy edges, flipping as needed
+    cost = sparse.coo_matrix((1.0001 - w / w.max() + 1e-6, (e[:, 0], e[:, 1])), (k, k)).tocsr(); tree = minimum_spanning_tree(cost); tree = tree + tree.T; sign = np.zeros(k); nc, comp = connected_components(tree, directed=False)
+    for r0 in np.unique(comp[yarn], return_index=True)[1]:
+        root = np.flatnonzero(yarn)[r0]; order, pre = breadth_first_order(tree, root, directed=False); sign[root] = 1
+        for i in order[1:]: j = pre[i]; sign[i] = sign[j] * (1 if f[i] @ f[j] >= 0 else -1)
+    f = f * np.where(sign == 0, 1, sign)[:, None]
+    for _ in range(70):                                                                            # comb each strand smooth, or every wobble turns into wood grain
+        g_ = f * .25; s2 = np.where(np.einsum('ij,ij->i', f[e[:, 0]], f[e[:, 1]]) < 0, -1, 1) * crease; np.add.at(g_, e[:, 0], f[e[:, 1]] * s2[:, None]); np.add.at(g_, e[:, 1], f[e[:, 0]] * s2[:, None]); g_ -= n * np.einsum('ij,ij->i', g_, n)[:, None]; f = g_ / (np.linalg.norm(g_, axis=1)[:, None] + 1e-9)
+    w = crease * np.abs(np.einsum('ij,ij->i', f[e[:, 0]], f[e[:, 1]])) ** 6 + 1e-4; flip = np.where(np.einsum('ij,ij->i', f[e[:, 0]], f[e[:, 1]]) < 0, -1, 1)[:, None]; fm = f[e[:, 0]] + f[e[:, 1]] * flip; fm /= np.linalg.norm(fm, axis=1)[:, None] + 1e-9; nm = n[e[:, 0]] + n[e[:, 1]]; am = np.cross(nm, fm); am /= np.linalg.norm(am, axis=1)[:, None] + 1e-9
+    G = sparse.coo_matrix((np.r_[-np.ones(len(e)), np.ones(len(e))], (np.r_[np.arange(len(e)), np.arange(len(e))], np.r_[e[:, 0], e[:, 1]])), (len(e), k)).tocsr(); W_ = sparse.diags(w); M = (G.T @ W_ @ G + sparse.identity(k) * 1e-7).tocsc()
+    out = np.stack([spsolve(M, G.T @ (w * np.einsum('ij,ij->i', a, d) / TILE)) for a in (am, fm)], 1); good = w > .5; err = np.abs(G @ out[:, 0] - np.einsum('ij,ij->i', am, d) / TILE)[good]; print('strand coordinates: typical slip', round(float(np.median(err) * TILE), 5), 'of an edge', round(float(np.median(el)), 4)); return out[node], yarn[node], f[node]
+UV1, WOUND, ALONG = wind()
+
 # ---------- wool, as numbers: loose fluff to comb along a strand, and a repeating sheet of matted fibres
 fluff = rng.random((64, 64, 64), dtype=np.float32)
 def comb(p, f, freq, step):
     s = 0
     for i in range(-4, 5): s = s + map_coordinates(fluff, (((p + f * (i * step)) * freq * 64) % 64).T, order=1, mode='grid-wrap')
     return (s / 9 - .5) * 3
+@numba.njit(parallel=True, cache=True)
+def spin(p, f, cell, reach, noise, taps):
+    '''Wool drawn out along f: loose noise, averaged over a short straight run of fibre. It needs no unwrapping, so nothing can stretch or fold.'''
+    out = np.empty(len(p), np.float32); m = noise.shape[0]
+    for i in numba.prange(len(p)):
+        tot = 0.; ws = 0.
+        for k in range(taps):
+            h = (k + .5) / taps * 2 - 1; w = .5 + .5 * np.cos(np.pi * h); x = (p[i, 0] + f[i, 0] * h * reach) / cell; y = (p[i, 1] + f[i, 1] * h * reach) / cell; z = (p[i, 2] + f[i, 2] * h * reach) / cell
+            x0, y0, z0 = np.floor(x), np.floor(y), np.floor(z); a, b, c = x - x0, y - y0, z - z0; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); c = c * c * (3 - 2 * c); xi, yi, zi = int(x0) % m, int(y0) % m, int(z0) % m; xj, yj, zj = (xi + 1) % m, (yi + 1) % m, (zi + 1) % m
+            v = ((noise[xi, yi, zi] * (1 - a) + noise[xj, yi, zi] * a) * (1 - b) + (noise[xi, yj, zi] * (1 - a) + noise[xj, yj, zi] * a) * b) * (1 - c) + ((noise[xi, yi, zj] * (1 - a) + noise[xj, yi, zj] * a) * (1 - b) + (noise[xi, yj, zj] * (1 - a) + noise[xj, yj, zj] * a) * b) * c
+            tot += v * w; ws += w
+        out[i] = tot / ws
+    return out
 mat = np.full((1024, 1024), .5, np.float32)
 for i in range(9000):
     q = rng.random(2) * 1024; a = rng.random() * 6.283; k = (rng.random() - .5) * .75; pts = [q]; st = (24 + rng.random() * 70) / 6
@@ -70,6 +107,12 @@ def bake(faces, name):
         s = (lb == k); 
         if not s.any(): continue
         g = matted(p[s], n[s], sc); q = rgb[s]; d_ = (np.clip(-g * 3.4, 0, 1) * am)[:, None]; l_ = (np.clip(g * 2.9, 0, 1) * am * .85)[:, None]; q = q * (1 - d_ * (1 - np.array(dk))); rgb[s] = q + (np.array(lt) - q) * .62 * l_ * (g > 0)[:, None]; hgt[s] = g * hh
+    # for fiber_pass.py: how high the fibres and the plies stand at every point, following the twist
+    g0 = ALONG[T3[t]].copy(); g0[:, 1] *= np.where(np.einsum('ij,ij->i', g0[:, 0], g0[:, 1]) < 0, -1, 1)[:, None]; g0[:, 2] *= np.where(np.einsum('ij,ij->i', g0[:, 0], g0[:, 2]) < 0, -1, 1)[:, None]
+    g1 = np.einsum('ij,ijk->ik', b, g0); g1 -= n * np.einsum('ij,ij->i', g1, n)[:, None]; g1 /= np.linalg.norm(g1, axis=1)[:, None] + 1e-9; st = lambda a_: np.clip(.5 + (a_ - a_.mean()) / a_.std() * .17, 0, 1)
+    fib = np.full(len(p), .5, np.float32); ply = np.full(len(p), .8, np.float32); py, gy_ = p[y], g1[y]
+    fib[y] = st(st(spin(py, gy_, .0026, .026, fluff, 15)) * .62 + st(spin(py + .37, gy_, .0050, .036, fluff, 13)) * .38); c_ = st(spin(py + .71, gy_, .0125, .052, fluff, 13)); ply[y] = np.sqrt(np.clip(np.abs(c_ - .5) / .20, 0, 1))        # plies meet where the drawn-out wool crosses its middle, so each meeting is one thin line
+    strand = (fib, ply)
     deep = .17 + .42 * rgb; k_ = np.clip((ao - .04) / .76, 0, 1); k_ = (k_ * k_ * (3 - 2 * k_))[:, None]; rgb = rgb * (1 - .46 * (1 - k_) * (1 - deep))                 # the dark line between strands, as the sheet draws it
     # normals: the slope of the fibres' height, in each triangle's own directions, with up the way glTF means it (toward the top of the picture)
     near = distance_transform_edt(~on, return_distances=False, return_indices=True); fill = lambda a_: (lambda im: im[near[0], near[1]])((lambda im: (im.__setitem__(on, a_), im)[1])(np.zeros((S, S) + a_.shape[1:], np.float32)))
@@ -80,9 +123,12 @@ def bake(faces, name):
     img = lambda a_: np.round(np.clip(fill(a_.astype(np.float32)), 0, 1) * 255).astype(np.uint8)
     col = img(srgb(np.clip(ratio, 0, 1))); nor = img(nt * .5 + .5); occ = img(np.repeat(.26 + .74 * ao[:, None], 3, 1)); occ = cv2.resize(occ, (S // 2, S // 2), interpolation=cv2.INTER_AREA)
     jpg = lambda a_, q_: cv2.imencode('.jpg', a_[:, :, ::-1], [cv2.IMWRITE_JPEG_QUALITY, q_])[1].tobytes()
+    np.save(OUT.replace('mrs-birdsong.glb', f'strand-{name}.npy'), np.flipud(np.dstack([fill(a_) for a_ in strand])).astype(np.float16))
     # vertices: xatlas may split one of ours, so go back through its map
     back = vs[vm]; prims = {k: idx[cl == k] for k in np.unique(cl)}
-    return {'v': back, 'uv': uv, 'prims': prims, 'tones': tones, 'maps': [jpg(col, 91), jpg(nor, 92), jpg(occ, 88)]}
+    ta, tb, tc = V[back][idx[:, 0]], V[back][idx[:, 1]], V[back][idx[:, 2]]; world = np.linalg.norm(np.cross(tb - ta, tc - ta), axis=1).sum(); ua, ub = uv[idx[:, 1]] - uv[idx[:, 0]], uv[idx[:, 2]] - uv[idx[:, 0]]; flat = np.abs(ua[:, 0] * ub[:, 1] - ua[:, 1] * ub[:, 0]).sum(); size = np.sqrt(world / flat); print(name, 'one texel is', round(size / S, 5), 'wide')
+    uv1 = np.where(WOUND[back][:, None], UV1[back], uv * size / (2 * TILE))                   # felt has no direction, so it just repeats the first set, finer
+    return {'v': back, 'uv': uv, 'uv1': uv1, 'prims': prims, 'tones': tones, 'maps': [jpg(col, 91), jpg(nor, 92), jpg(occ, 88)]}
 groups = [bake(np.flatnonzero(high), 'head'), bake(np.flatnonzero(~high), 'body')]
 
 # ---------- the file
@@ -94,9 +140,10 @@ def put(a, typ, comp, target=None, norm=False, mm=False):
     q = {'bufferView': view(a.tobytes(), target), 'componentType': comp, 'count': len(a), 'type': typ}; q.update({'normalized': True} if norm else {})
     if mm: q['min'] = np.atleast_1d(a.min(0)).astype(float).tolist(); q['max'] = np.atleast_1d(a.max(0)).astype(float).tolist()
     accs.append(q); return len(accs) - 1
-def skinned(v, n, uv=None, col=None, j=None, w=None):
+def skinned(v, n, uv=None, col=None, j=None, w=None, uv1=None):
     a = {'POSITION': put(v.astype('<f4'), 'VEC3', 5126, 34962, mm=True), 'NORMAL': accs.append({'bufferView': view(np.c_[np.round(np.clip(n, -1, 1) * 127), np.zeros(len(n))].astype('i1').tobytes(), 34962), 'componentType': 5120, 'count': len(n), 'type': 'VEC3', 'normalized': True}) or len(accs) - 1}; views[-1]['byteStride'] = 4
     if uv is not None: a['TEXCOORD_0'] = put(uv.astype('<f4'), 'VEC2', 5126, 34962)
+    if uv1 is not None: a['TEXCOORD_1'] = put(uv1.astype('<f4'), 'VEC2', 5126, 34962)
     if col is not None: a['COLOR_0'] = put(np.round(np.c_[np.clip(col, 0, 1), np.ones(len(col))] * 255).astype('u1'), 'VEC4', 5121, 34962, True)
     if j is not None: a['JOINTS_0'] = put(j.astype('u1'), 'VEC4', 5121, 34962); a['WEIGHTS_0'] = put(w.astype('u1'), 'VEC4', 5121, 34962, True)
     return a
@@ -108,20 +155,28 @@ ind = lambda f: put(f.astype('<u4').ravel(), 'SCALAR', 5125, 34963)
 for g, nm in zip(groups, ('Head', 'Body')):
     tx = []
     for b, k in zip(g['maps'], ('colour', 'normal', 'occlusion')): images.append({'name': f'{nm} {k}', 'mimeType': 'image/jpeg', 'bufferView': view(b)}); textures.append({'source': len(images) - 1, 'sampler': 0}); tx.append(len(textures) - 1)
-    v = g['v']; at_ = skinned(V[v], N[v], g['uv'], None, J[v], W[v])
+    v = g['v']; at_ = skinned(V[v], N[v], g['uv'], None, J[v], W[v], g['uv1'])
     meshes.append({'name': nm, 'primitives': [{'attributes': at_, 'indices': ind(f), 'material': material(NAMES[k], g['tones'][k] * DYE[k], tx)} for k, f in g['prims'].items()]})
 
 # loose wool: thin ribbons lying along each strand, with a few flyaways, lit like everything else
 grow = {SKIN: (0, .030, .02, 0), HONEY: (.8, .055, .04, .09), SILVER: (.9, .055, .04, .09), KNIT: (1., .034, .10, .12), RIB: (1.4, .030, .13, .14), SAGE: (1.2, .038, .08, .07), BOOT: (1.3, .034, .08, .07)}
-pale = np.array([[255, 226, 200], [246, 212, 160], [250, 240, 232], [216, 172, 200], [248, 226, 240], [190, 184, 134], [190, 138, 98]]) / 255.; K = 11500; TV = V[F]; area = np.linalg.norm(np.cross(TV[:, 1] - TV[:, 0], TV[:, 2] - TV[:, 0]), axis=1); aot = C[F][:, :, 3].mean(1); pw = area * np.array([grow[k][0] for k in range(7)])[tl] * np.clip(aot / .8, .02, 1) ** 2
+pale = np.array([[255, 226, 200], [246, 212, 160], [250, 240, 232], [216, 172, 200], [248, 226, 240], [190, 184, 134], [190, 138, 98]]) / 255.; K = 6500; TV = V[F]; area = np.linalg.norm(np.cross(TV[:, 1] - TV[:, 0], TV[:, 2] - TV[:, 0]), axis=1); aot = C[F][:, :, 3].mean(1); pw = area * np.array([grow[k][0] for k in range(7)])[tl] * np.clip(aot / .8, .02, 1) ** 2
 f_ = rng.choice(len(F), K, p=pw / pw.sum()); u = rng.random((K, 2)); u = np.where(u.sum(1)[:, None] > 1, 1 - u, u); b = np.c_[1 - u.sum(1), u]; mix = lambda a: np.einsum('ij,ijk->ik', b, a[F[f_]])
 p, n, c = mix(V), mix(N), mix(C)[:, :3]; n /= np.linalg.norm(n, axis=1)[:, None]; kl = tl[f_]; G = np.array([grow[k] for k in range(7)])[kl]; stray = rng.random(K) < G[:, 3]; fdir = mix(fl); yl = np.linalg.norm(fdir, axis=1); any_ = rng.normal(size=(K, 3)); any_ /= np.linalg.norm(any_, axis=1)[:, None]
 d = np.where((yl > .2)[:, None], fdir / np.maximum(yl, 1e-6)[:, None] * rng.choice([-1, 1], K)[:, None] + any_ * np.where(stray, .8, .18)[:, None], any_); d -= n * np.einsum('ij,ij->i', d, n)[:, None]; d /= np.linalg.norm(d, axis=1)[:, None]; s_ = np.cross(n, d)
-ln = G[:, 1] * rng.uniform(.6, 1.45, K); lift = np.where(stray, rng.uniform(.35, .9, K), G[:, 2] * rng.uniform(.3, 1.6, K)); bend = rng.uniform(-1, 1, K) * np.where(stray, 2.2, .9); roll = rng.uniform(-1.2, 1.2, K); wd = rng.uniform(.0011, .0021, K); eye = X['face']; keep = ~((kl == SKIN) & (p[:, 2] > .2) & (np.hypot((np.abs(p[:, 0]) - eye['ex']) / .05, (p[:, 1] - eye['ey']) / .085) < 1))
-tint = np.where(rng.random(K) < .55, rng.uniform(.15, .75, K), 0)[:, None]; cc = DYE[kl] * lin((c * (1 - tint) + pale[kl] * tint) * np.where(rng.random(K) < .12, .9, 1)[:, None]); seg = 4; P_, N_, C_, I_ = [], [], [], []; side = s_ * np.cos(roll)[:, None] + n * np.sin(roll)[:, None]; big = F[f_, b.argmax(1)]
+ln = G[:, 1] * rng.uniform(.6, 1.45, K); lift = np.where(stray, rng.uniform(.35, .9, K), G[:, 2] * rng.uniform(.3, 1.6, K)); bend = rng.uniform(-1, 1, K) * np.where(stray, 2.2, .9); roll = rng.uniform(-1.2, 1.2, K); wd = rng.uniform(.0008, .0016, K); eye = X['face']; keep = ~((kl == SKIN) & (p[:, 2] > .2) & (np.hypot((np.abs(p[:, 0]) - eye['ex']) / .05, (p[:, 1] - eye['ey']) / .085) < 1))
+tint = np.where(rng.random(K) < .55, rng.uniform(.15, .75, K), 0)[:, None]; cc = DYE[kl] * lin((c * (1 - tint) + pale[kl] * tint) * np.where(rng.random(K) < .12, .9, 1)[:, None]); seg = 6; P_, N_, C_, I_ = [], [], [], []; side = s_ * np.cos(roll)[:, None] + n * np.sin(roll)[:, None]; big = F[f_, b.argmax(1)]
 for i in range(seg + 1):
-    q = i / seg; x = p + d * (ln * q)[:, None] + s_ * (bend * ln * q * q * .5 + ln * .10 * np.sin(q * 6 + roll * 3))[:, None] + n * (lift * ln * np.sin(q * 2.3) + .0012)[:, None]; w_ = (wd * (1 - .75 * q) * .5)[:, None]
+    q = i / seg; x = p + d * (ln * q)[:, None] + s_ * (bend * ln * q * q * .5 + ln * .05 * np.sin(q * 4 + roll * 3))[:, None] + n * (lift * ln * np.sin(q * 2.3) + .0012)[:, None]; w_ = (wd * (1 - .75 * q) * .5)[:, None]
     for sg in (-1, 1): P_.append(x + side * w_ * sg); N_.append(n); C_.append(cc)
+brow = []
+for q in X['brows']:
+    q = np.array(q); M_ = 420; u_ = rng.uniform(.03, .90, M_); s0 = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; at0 = lambda v_: np.stack([np.interp(v_ * s0[-1], s0, q[:, k]) for k in range(3)], 1); t0 = at0(u_ + .05) - at0(u_); t0 /= np.linalg.norm(t0, axis=1)[:, None]; a_ = rng.uniform(-1.5, 1.5, M_); up_ = np.array([0, 0, 1.]) - t0 * t0[:, [2]]; up_ /= np.linalg.norm(up_, axis=1)[:, None]; sd_ = np.cross(t0, up_); no = up_ * np.cos(a_)[:, None] + sd_ * np.sin(a_)[:, None]; rad = .0128 * np.sin(np.pi * u_) ** .5; brow.append((at0(u_) + no * rad[:, None], no, t0 * rng.choice([-1, 1], M_)[:, None] + rng.normal(size=(M_, 3)) * .28))
+bp, bn, bd = (np.concatenate([q[i] for q in brow]) for i in range(3)); bd /= np.linalg.norm(bd, axis=1)[:, None]; bs_ = np.cross(bn, bd); Bk = len(bp); bl = rng.uniform(.014, .034, Bk); bc = lin(np.array([196, 182, 176]) / 255. * rng.uniform(.80, 1.12, Bk)[:, None]).clip(0, 1); bw = rng.uniform(.0010, .0017, Bk)
+for i in range(seg + 1):
+    q = i / seg; x = bp + bd * (bl * q)[:, None] + bn * (bl * .16 * np.sin(q * 2.6) + .0006)[:, None]; w_ = (bw * (1 - .7 * q) * .5)[:, None]
+    for k_, sg in enumerate((-1, 1)): j_ = 2 * i + k_; P_[j_] = np.r_[P_[j_], x + bs_ * w_ * sg]; N_[j_] = np.r_[N_[j_], bn]; C_[j_] = np.r_[C_[j_], bc]
+big = np.r_[big, cKDTree(V).query(bp)[1]]; keep = np.r_[keep, np.ones(Bk, bool)]; K += Bk
 P_, N_, C_ = (np.stack(a, 1).reshape(-1, 3) for a in (P_, N_, C_)); m = 2 * (seg + 1); base = np.arange(K)[keep][:, None] * m; I_ = np.concatenate([base + np.array([2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]) for i in range(seg)], 1)
 meshes.append({'name': 'Loose wool', 'primitives': [{'attributes': skinned(P_, N_, None, C_, np.repeat(J[big], m, 0), np.repeat(W[big], m, 0)), 'indices': ind(I_), 'material': material('Loose wool', [1, 1, 1], doubleSided=True)}]})
 
@@ -134,7 +189,7 @@ def tube(pts, r, rgb, ply, shape=None, seg=10, Q=7, sk=True):
     v = c[:, None] + nn * (r * e)[:, None, None]; tw = .5 + .5 * np.sin((u[:, None] * ply + a[None] / np.pi) * 2 * np.pi); col = lin(np.array(rgb) / 255.)[None, None] * (.84 + .24 * tw)[:, :, None]; f = [[i * (Q + 1) + j + o for o in (0, 1, Q + 1, 1, Q + 2, Q + 1)] for i in range(seg) for j in range(Q)]; near = tree.query(c[seg // 2])[1]; k = (seg + 1) * (Q + 1)
     return v.reshape(-1, 3), nn.reshape(-1, 3), col.reshape(-1, 3), np.array(f).reshape(-1, 3), np.repeat(J[[near]], k, 0), np.repeat(W[[near]], k, 0)
 def join(parts): o = np.cumsum([0] + [len(q[0]) for q in parts[:-1]]); return [np.concatenate([q[i] for q in parts]) if i != 3 else np.concatenate([q[3][:, ::-1] + k for q, k in zip(parts, o)]) for i in range(6)]
-arch = lambda e: (lambda u: .4 + .6 * np.sin(np.pi * np.clip(u, .02, .98)) ** e); th = join([tube(t['p'], .0058 if t['k'] == 'welt' else .0072, (250, 208, 136), 3) for t in X['threads']] + [tube(q, .013, (190, 175, 168), 7, arch(.5), 24) for q in X['brows']] + [tube(X['smile'], .0040, (112, 56, 44), 12, arch(.5), 30)])
+arch = lambda e: (lambda u: .02 + .98 * np.sin(np.pi * u).clip(0) ** e); th = join([tube(t['p'], .0058 if t['k'] == 'welt' else .0072, (250, 208, 136), 3) for t in X['threads']] + [tube(q, .013, (190, 175, 168), 7, arch(.5), 24) for q in X['brows']] + [tube(X['smile'], .0040, (112, 56, 44), 12, arch(.5), 30)])
 meshes.append({'name': 'Thread', 'primitives': [{'attributes': skinned(th[0], th[1], None, th[2], th[4], th[5]), 'indices': ind(th[3]), 'material': material('Thread', [1, 1, 1], doubleSided=True)}]})
 
 # eyes and glasses ride her head as their own pieces, so she can blink and the glasses can slide
@@ -180,5 +235,5 @@ g = {'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_me
 while len(blob) % 4: blob.append(0)
 g['buffers'][0]['byteLength'] = len(blob); js = json.dumps(g, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
 open(OUT, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(js) + len(blob)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(blob), 0x004E4942) + blob); print('materials', [m['name'] for m in mats_], 'MB', round(len(blob) / 1e6, 1), 'maps KB', [len(b) // 1024 for q in groups for b in q['maps']])
-for q, k in zip(groups, ('head', 'body')):
-    for b, w_ in zip(q['maps'], ('c', 'n', 'o')): open(f'/home/claude/work/pc/{k}_{w_}.jpg', 'wb').write(b)
+# the matted-fibre sheet, for the Blender pass and the viewer's close-up grain
+cv2.imwrite('experiments/felt-mrs-birdsong/playcanvas/felt-sheet.png', np.round(np.clip(mat, 0, 1) * 255).astype(np.uint8))
