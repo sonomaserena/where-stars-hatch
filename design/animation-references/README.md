@@ -103,6 +103,44 @@ The cause is in the approved turnarounds. On both sheets, the front view puts th
 
 What stays fixed is whose side is whose. The game already keeps the first person's pattern on the left and the second person's on the right, so the swap in the clips changes nothing we take from them. Use the clips for movement and the charts for markings.
 
+## CH-05 Bear Hatchling — Motion study, four takes
+Files: [the study](CH-05-bear-hatchling-motion-study-r01.mp4) (30 s), [the turnaround](CH-05-bear-hatchling-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-05-bear-hatchling-motion-study-face-r01.mp4) (15 s) and [the loops](CH-05-bear-hatchling-motion-study-loop-r01.mp4) (15 s). Made by Pilcrow, Serena's Muse, December 22, 2026, from the approved CH-05 turnaround and expression sheets. 24 frames a second, still camera, cream backdrop. Stored unchanged. Pilcrow reports that Serena reviewed the set, had the study retaken because an ear had grown long like a bunny's, and approved sending it. Claude Code read all four from stills twice a second, with the hops, ears, nap and faces closer. Times are approximate.
+
+The study:
+
+| Time | What happens |
+|---|---|
+| 0–2.3 s | Rest |
+| 2.5–9.5 s | Three hops, nearly on the spot. The first two land sitting, the third on all fours |
+| 10.5–13 s | Turns to the other three-quarter view and sits |
+| 16–17 s | Curious |
+| 17.5–18.5 s | Happy |
+| 19.5–20.3 s | Sleepy |
+| 20.5–21.5 s | Startled |
+| 22.5–23.2 s | Content |
+| 23.5–25.7 s | Lifts one paw, then the other |
+| 26–27.8 s | Nap, flat on its belly with its cheek on its paws |
+| 28–30 s | Wakes, shakes out and sits |
+
+**Borrow:**
+
+- **The hop.** A slow crouch, a little over half a second in the air, then a soft sink and a blink on landing. All three hops agree, so the timing can be trusted.
+- **The steady ears.** In the hops they tip a little and come straight back. That suits [the approved plan](../../concept-art/engine/plans/CH-05-hatchling-expressions-r01.md): "its ears stay round and barely move."
+- **The whole turnaround.** It shows both sides, the back seam and the pom-pom, and ends where it began. It also keeps the leaf on the bear's right ear all the way round. The sheet's three-quarter and side views put the scallops there.
+- **The face take**, for blinks and mouth shapes. It starts and ends on the same face.
+- **0–9.2 s of the loops.** Breathing and a hop on all fours, back to nearly the same picture. Use it for the body, not the ears.
+
+**Don't copy:**
+
+- **The nap loop's ears.** At about 12 seconds both ears fold over and go long, like a puppy's, and stay that way to the end. The part that repeats most cleanly (12.5–14.25 s) has them. The ears also flop on take-off and landing at 5.9 and 7.2 seconds. The sheet's sleeping bear keeps its ears round and up.
+- **The study's ears from 20.5 to about 27.8 seconds.** During one blink they shrink and the scallops vanish. Both are back when it wakes. Take ear size from the turnaround.
+- **Eyelashes and eye whites.** The nap loop has lashes. The startled face has whites in the study and the face take, and small lashes in the study. The sheets have neither.
+- **The study's nap framing and ending.** One ear leaves the picture from 26 to 29 seconds. It ends facing the opposite way from its opening, so it can't loop.
+
+Not seen in the stills: the tail or an ear moving on its own. The contact sheet, proportions, prompt, settings and allowance the template asks for weren't in Pilcrow's report. No retake is needed; the sheets and the plan answer everything the clips get wrong.
+
+**The takes show two versions of the bear, because the sheets do.** The turnaround and loops follow the turnaround sheet: a small heart-shaped belly patch, cream stitching and no eyebrows. The study and face follow the expression sheets: a long belly panel with a rust-coloured seam, and small stitched eyebrows. The leaf also changes from a cream sprig to green felt, but that belongs to the charts. For the build, take the body from the turnaround sheet, which is the ledger's target, and the eyebrows from the expression sheets, because the faces need them. Show Serena that choice at the first look.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

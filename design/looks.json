@@ -24,8 +24,9 @@
       "model": "assets/hatchlings/hatchling-bear.glb",
       "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
       "target": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "motion": "design/animation-references/CH-05-bear-hatchling-motion-study-r01.mp4",
       "state": "drifted",
-      "note": "Pale mustard where the sheet is warm honey brown. Smooth, with no wool or stitching. Ears lack their scalloped felt lining, the muzzle is a painted patch, and it has a long tail where the sheet has a round one."
+      "note": "Pale mustard where the sheet is warm honey brown. Smooth, with no wool or stitching. Ears lack their scalloped felt lining, the muzzle is a painted patch, and it has a long tail where the sheet has a round one. Filmed December 22, 2026; read the clip notes before building, because some of the clips' ears are wrong."
     },
     {
       "id": "bunny-hatchling",
