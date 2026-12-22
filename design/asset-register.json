@@ -4688,11 +4688,14 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-06-bunny-family.png"
+        "concept-art/companions/CH-06-growth-lineup-r01.png"
       ],
-   "planPaths": ["concept-art/engine/plans/CH-06-growth-lineup-r01.md"]
+      "planPaths": [
+        "concept-art/engine/plans/CH-06-growth-lineup-r01.md"
+      ],
+      "note": "2026-12-21: r01 is sole active bunny family growth comparison; old family sheet preserved historically. Individually accepted Hatchling, Budling and Dandelion Fairy turnarounds govern construction."
     },
     {
       "id": "CH-06-hatchling-turnaround",
