@@ -1,10 +1,10 @@
 # Bramble (CH-21): moving parts
 
-22 December 2026 · Animation Workshop, pilot step 2 · Written before any model exists, as input to Gate 1 of the [articulation protocol](../../research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol). No model is scheduled or authorized by this list.
+22 December 2026, timing updated the same day from Muse's second clip · Animation Workshop, pilot step 2 · Written before any model exists, as input to Gate 1 of the [articulation protocol](../../research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol). No model is scheduled or authorized by this list.
 
-**What it's drawn from.** The approved [turnaround](../../concept-art/characters/CH-21-identity-turnaround-r01.png) decides shape and proportion. The approved [expressions sheet](../../concept-art/characters/CH-21-expressions-r01.png) shows the poses Bramble has to reach. Muse's [listening clip](../../design/animation-references/bramble-listens-to-wood.mp4) shows the movement, and Muse's [rig sheet](../../design/animation-references/muse-rig-test-01/README.md) suggested parts.
+**What it's drawn from.** The approved [turnaround](../../concept-art/characters/CH-21-identity-turnaround-r01.png) decides shape and proportion. The approved [expressions sheet](../../concept-art/characters/CH-21-expressions-r01.png) shows the poses Bramble has to reach. Muse's [first](../../design/animation-references/bramble-listens-to-wood.mp4) and [second](../../design/animation-references/bramble-listens-readable-01.mp4) listening clips show the movement, and Muse's [rig sheet](../../design/animation-references/muse-rig-test-01/README.md) suggested parts.
 
-Each line says how we know it: **clip** (seen in the listening clip), **sheet** (drawn on an approved sheet) or **inferred** (a judgment that still needs testing).
+Each line says how we know it: **clip** (seen in a listening clip), **sheet** (drawn on an approved sheet) or **inferred** (a judgment that still needs testing).
 
 ## Three things to know first
 
@@ -61,8 +61,8 @@ That makes 26 bones, against 40 in Muse's kit. Left out, with reasons:
 | Thumb | `Thumb` | Slides along the grain by itself | Hand | Sheet |
 | Fingers | `Fingers` | Curl together up to about 70° around wood, mug and stool | Hand | Clip and sheet for the grip, inferred for the angle |
 | Hips to boots | `Thigh`, `Shin`, `Foot` | Planted when listening. The doll's Sit turns the thigh 73° and the knee 57° | Pelvis | Sheet for sitting |
-| Beard | `Beard` | A few degrees, slightly late, always attached to the face | Head | Inferred; no swing is visible in the clip |
-| Apron skirt | `Apron_01` at the waistband, `Apron_02` partway down | Swings a little when walking; lies over the lap and tips at the knees when sitting | Pelvis, pushed by the thighs | Sheet for the lap, inferred for the swing |
+| Beard | `Beard` | A degree or two at most, always attached to the face | Head | Inferred; no swing is visible in either clip |
+| Apron skirt | `Apron_01` at the waistband, `Apron_02` partway down | Trails the body by about a quarter second and settles; lies over the lap and tips at the knees when sitting | Pelvis, pushed by the thighs | Clip for the trailing, sheet for the lap |
 | Apron bib, buttons, straps | Weighted to `Chest` | Bend with the body, never stretch | Chest | Clip |
 | Pocket tools | Fixed to the apron | None of their own | Apron | Clip |
 | Cap | Fixed to `Head` | None of its own | Head | Clip |
@@ -87,21 +87,31 @@ That makes 26 bones, against 40 in Muse's kit. Left out, with reasons:
 
 Standing, facing forward, boots apart as drawn. Arms lifted away from the apron to match the doll's resting arms, hands open, thumb clear, mouth closed, eyes open. The approved standing pose hides the hips and presses the hands close to the apron, so it can't be the modeling pose. An open front, side and back reference or a Blender blockout is still needed.
 
-## Timing of the listening clip
+## Timing
 
-Read from frames half a second apart. The camera moves in throughout, so distances can't be measured.
+From Muse's [second clip](../../design/animation-references/bramble-listens-readable-01.mp4), made to the workshop's brief and read frame by frame on December 22. The camera is still: the boots stay within two pixels throughout, so distances can be measured. Heights are shares of the figure in the clip.
 
 | Time | What happens |
 |---|---|
-| 0–1 s | Both hands turn the scrap in front of the bib |
-| 1–2 s | The right hand lifts it to the right ear; the left settles on the apron |
-| 2–4 s | Holds and listens, boots still |
-| About 4.5 s | Eyes close, then open |
-| About 5.5 s | The smile opens |
-| About 6 s | Eyes close again, smiling |
-| To 8 s | Still listening. **The wood never comes back down** |
+| 0–0.9 s | At rest, wood in both hands |
+| 0.9–2.0 s | Looks down and turns the wood over |
+| 2.0–2.6 s | Lifts it to the right ear, body turning toward it |
+| About 2.6–3.4 s | Listens with eyes closed |
+| About 3.5 s | Eyes open and the head starts back |
+| 3.6–4.2 s | The wood comes down |
+| About 4.4 s | Settled in the starting pose |
 
-Use the lift and the pause. The return to rest has to come from the next clip.
+**The apron trails.** When Bramble straightens up, the head leads. The apron's hem is about a quarter of a second behind it, swings very slightly past its resting place and settles by about 4.4 s. The hem travels about 2% of Bramble's height, much of it the body's own turn, so the swing itself is small. That is the timing for `Apron_01` and `Apron_02`.
+
+**The beard doesn't visibly swing.** It rides with the face. `Beard` can be a very small late movement or be dropped if the bone budget is tight.
+
+Three things in this clip aren't Bramble and shouldn't be copied:
+
+- **Both hands go to the ear.** The left arm reaches right across the chest. The approved Listening to Wood pose uses one hand, so the game does too, with the left hand resting on the apron as in the [first clip](../../design/animation-references/bramble-listens-to-wood.mp4).
+- **The legs are a little long.** The apron hem sits near 0.23 of full height, against 0.18 on the approved sheet. Take joint positions from the sheet, never from the clip.
+- **The pocket tools change.** An orange pencil appears that isn't on the sheet.
+
+The first clip still has the warmer listening pause, about six seconds long. For the game, use the second clip's lift and return with a longer pause in the middle.
 
 ## Poses to test, in this order
 
@@ -113,6 +123,5 @@ Use the lift and the pause. The return to rest has to come from the next clip.
 
 ## Still open
 
-- Muse's next clip shows the whole body from a still camera. It should settle the return to rest and whether the beard and apron visibly trail. It was requested on December 22.
 - Whether the doll's clips look right on Bramble. The match is worked out from the files and hasn't been played.
 - The route (Blender, Meshy or both), the open reference and the budget. The [asset record](asset-record.json) keeps Gate 1 pending until those exist.

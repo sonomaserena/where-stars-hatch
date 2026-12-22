@@ -50,6 +50,7 @@ The frills and tail move on a clock. They don't respond to the body. When the ha
 - the approved turnaround as input
 - a locked camera
 - the whole body, feet included
+- which hand or paw does what
 - plain ground in the sheet's own colours
 - a side or three-quarter view
 - one action, four to six seconds, starting and ending in idle so the return to rest is visible
@@ -72,7 +73,7 @@ A cinematic version can be a separate, optional take when it's worth the credits
 
 1. **The axolotl turn (no credits). Built and accepted December 21, 2026.** When the body turns, the frills now swing back against the turn, and their tips lean further. When the turn stops, they spring back, overshoot a little and settle, roots first and tips last, as in the paddle clip. The same code runs in the evening and in Look Closer, and reduced motion turns it off. It's in `makeTrail()` and `TRAIL` in [game/src/core/creatures.js](../game/src/core/creatures.js), with tests in `game/test/creatures.test.js`. The top two frills on each side bend along their length. The lowest moves as one piece, because its end bone carries no felt, so bending it would need new skin weights. Serena tested it on her phone and approved it as built ([D-070](../design/decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)).
 2. **Bramble's articulation sheet (no credits). Written December 22, 2026.** The [list of moving parts](../assets/bramble/moving-parts.md) is waiting in Bramble's Gate 1 record for when the model is scheduled. It recommends shoulder bones the doll doesn't have, because Bramble's short arms only just reach the apron pockets, and that Muse's joint heights don't match the approved sheet.
-3. **One clip each to the new brief.** Two clips, from Muse's subscription. This tests whether the brief makes clips measurable. Bramble's was requested from Muse on December 22. The axolotl's waits until we've seen it.
+3. **One clip each to the new brief.** Two clips, from Muse's subscription. This tests whether the brief makes clips measurable. **Bramble's arrived December 22, and the brief works.** The [clip](../design/animation-references/bramble-listens-readable-01.mp4) holds the camera still enough to measure, and it showed the apron trailing the body by about a quarter second. It left out which hand does what, and Muse used both, so the brief above now asks for that. The axolotl's was requested the same day.
 4. **The dress rehearsal (only once Muse's video-to-video is confirmed).**
 
 ## How we'll know it earns its keep
@@ -88,5 +89,5 @@ Stop, or narrow the workshop, if the sheets keep missing what rigging finds, or 
 ## Open questions
 
 - **Muse.** It can write a working Blender skeleton script (verified, test 01). Still unverified: whether it can take a video in and keep the motion, whether it can read the repository's model files, and what it can do once it's on crosswalk.
-- **Allowance.** How many clips the subscription covers each month. Workshop agents check what's left before a round and tell Serena before anything would go beyond it.
+- **Allowance.** After one five-second clip, Pilcrow reported 1% of the weekly limit used. Workshop agents check what's left before a round and tell Serena before anything would go beyond it.
 - **Rights.** The clips are used only as reference, which keeps the risk low, but record Muse's terms for generated motion anyway.
