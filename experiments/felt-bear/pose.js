@@ -27,8 +27,8 @@ export function look(t,calm=0){const g=1-calm,y=turn(t)*g,yb=lag(t,.16)*g,l=lag(
   plusTo(p,'head',{r:[Math.abs(v)*.045,(y-yb*.40)*YAW,-lag(t,.26)*.07*g],t:[0,-Math.abs(v)*.010,0]});ears(p,Math.abs(v)*.02,0,Math.abs(v)*.02,0);p.tail1={r:[0,(l-y)*.12+S(t*1.9)*.02,0]};return p}
 // ---- the belly sit: back on his rump, soles to us, paws on his tummy. k blends the legs, a the arms ----
 const sitBack=(p,k,a=k)=>{plusTo(p,'hips',{r:[-.10*k,0,0],t:[0,.01*k,-.10*k]});plusTo(p,'chest',{r:[.06*k,0,0]});
-  for(const[s,m]of[['L',1],['R',-1]]){plusTo(p,'hindUpr.'+s,{r:[-1.12*k,.20*k*m,0],t:[.03*k*m,-.10*k,.24*k],s:[1-.10*k,1-.12*k,1-.16*k]});plusTo(p,'hindFoot.'+s,{r:[-.24*k,0,0],t:[0,-.06*k,-.03*k],s:[1+.24*k,1+.16*k,1+.28*k]});
-    plusTo(p,'frontUpr.'+s,{r:[-.44*a,.16*a*m,.10*a*m],t:[.02*a*m,.02*a,-.04*a]});plusTo(p,'frontPaw.'+s,{r:[-.30*a,-.62*a*m,0],t:[.02*a*m,.02*a,-.08*a],s:[1-.20*a,1-.10*a,1-.16*a]})}return p};
+  for(const[s,m]of[['L',1],['R',-1]]){plusTo(p,'hindUpr.'+s,{r:[-1.12*k,.20*k*m,0],t:[.03*k*m,-.10*k,.24*k],s:[1-.10*k,1-.12*k,1-.16*k]});plusTo(p,'hindFoot.'+s,{r:[-.24*k,0,0],t:[0,-.06*k,-.03*k],s:[1+.30*k,1+.16*k,1+.36*k]});
+    plusTo(p,'frontUpr.'+s,{r:[-.74*a,.10*a*m,.08*a*m],t:[.04*a*m,.03*a,-.08*a]});plusTo(p,'frontPaw.'+s,{r:[.05*a,-.75*a*m,0],t:[.02*a*m,.02*a,-.10*a],s:[1-.22*a,1-.16*a,1-.20*a]})}return p};
 export function belly(t){const p=base(t),b=breathe(t);sitBack(p,1);plusTo(p,'trunk',{s:[1+b*.008,1,1+b*.012]});p.f=blink(CALM,blinkAt(t));plusTo(p,'head',{r:[0,S(t*.45)*.10,S(t*.45-.6)*.03]});return p}
 // ---- on all fours: his back level, his head up ----
 const P0=1.02,P1=1.08,H=[.30,-.12],spin=(y,z,a)=>[y*C(a)-z*S(a),y*S(a)+z*C(a)];                     // where his joints rest, as [height, forward]
@@ -52,8 +52,8 @@ export function walk(ph,t){const p=allFours(t),u=((ph%1)+1)%1,sf=S((u-.12)*PI2),
   p.head.r=[dip*.055-.02,-sf*.05,-sf*.055];p.head.t[2]+=dip*.03;p.tail1.r[1]=sh*.16;ears(p,dip*.05,0);p.f=blink(CALM,((t*.23)%1)<.05?1:0);p.f[23]=1;return p}
 // ---- the happy hop, timed from the clip: a slow crouch, a little over half a second in the air, a soft sink and a blink ----
 export const HOP=2.35;const UP=.80,DOWN=1.37;
-export function hop(t){const u=((t%HOP)+HOP)%HOP,a=(u-UP)/(DOWN-UP),air=a>0&&a<1?4*a*(1-a):0,v=a>0&&a<1?1-2*a:0,p=base(t),cr=hold(.05,.55,.62,UP+.02,u),push=bell(.62,UP,UP+.16,u),sink=bell(DOWN-.02,DOWN+.13,DOWN+.62,u),c=cr+sink*.95,kick=hold(UP+.04,UP+.32,DOWN+.22,DOWN+.80,u);
-  p.air=air;plusTo(p,'hips',{r:[cr*.10-air*.06,0,0],t:[0,air*.66,0],s:[1+c*.045,1-c*.11+push*.09+air*.03,1+c*.035]});plusTo(p,'chest',{r:[cr*.12-push*.10,0,0]});plusTo(p,'head',{r:[cr*.12-push*.12+sink*.10-air*.04,0,S(Math.floor(t/HOP)*2.1)*.05*air],t:[0,-c*.05+push*.02,cr*.03]});
+export function hop(t){const u=((t%HOP)+HOP)%HOP,a=(u-UP)/(DOWN-UP),air=a>0&&a<1?4*a*(1-a):0,v=a>0&&a<1?1-2*a:0,p=base(t),cr=hold(.05,.55,.62,UP+.02,u),push=bell(.62,UP,UP+.16,u),sink=bell(DOWN-.02,DOWN+.13,DOWN+.62,u),c=cr+sink*.95,kick=hold(UP-.03,UP+.20,DOWN+.22,DOWN+.80,u),off=hold(UP-.04,UP+.08,DOWN-.02,DOWN+.16,u);plusTo(p,'trunk',{t:[0,off*.09,0],s:[1,1-off*.10,1]});
+  p.air=air;plusTo(p,'hips',{r:[cr*.10-air*.06,0,0],t:[0,air*.56,0],s:[1+c*.045,1-c*.11+push*.09+air*.03,1+c*.035]});plusTo(p,'chest',{r:[cr*.12-push*.10,0,0]});plusTo(p,'head',{r:[cr*.12-push*.12+sink*.10-air*.04,0,S(Math.floor(t/HOP)*2.1)*.05*air],t:[0,-c*.05+push*.02,cr*.03]});
   for(const[s,m]of[['L',1],['R',-1]]){plusTo(p,'hindUpr.'+s,{r:[push*.18-kick*1.02,kick*.16*m,0],t:[kick*.03*m,-push*.05-kick*.14,kick*.26],s:[1-.10*kick,1-.12*kick,1-.16*kick]});plusTo(p,'hindFoot.'+s,{r:[push*.30-kick*.22,0,0],t:[0,-push*.12-kick*.06,-kick*.02],s:[1+.18*kick,1+.12*kick,1+.22*kick]});plusTo(p,'frontUpr.'+s,{r:[-kick*.95+cr*.06,0,m*(kick*.42)],t:[0,kick*.03,0]});plusTo(p,'frontPaw.'+s,{r:[-kick*.10,0,0]})}
   ears(p,v>0?v*.13:v*.09,air*.05);p.tail1={r:[-v*.20,0,0]};p.f=mixF(CALM,GLEE,hold(UP-.12,UP+.06,DOWN+.35,HOP-.25,u));if(cr>0)p.f=blink(p.f,bell(.12,.26,.44,u));p.f[1]=p.f[6]=Math.max(p.f[1]*(1-air*.0),bell(DOWN-.02,DOWN+.12,DOWN+.55,u));return p}
 // ---- the nap: curled round to one side, chin on his paws, ears round and up ----

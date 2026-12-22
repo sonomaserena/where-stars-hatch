@@ -124,7 +124,7 @@ def ao(p,n,parts):   # parts: (function, how much it counts). Things that move a
 # ---------- colour: honey, measured from the sheet ----------
 C=lambda *a:np.array(a,float)/255
 mix=lambda a,b,t:a*(1-t[:,None])+b*t[:,None]
-HONEY,LIGHT,WARM,TOAST=C(242,160,80),C(252,180,100),C(228,140,60),C(198,112,42)
+HONEY,LIGHT,WARM,TOAST=C(239,153,70),C(251,174,90),C(224,133,52),C(192,106,38)
 CREAM,CREAMLIT,CREAMLOW=C(252,216,172),C(255,228,190),C(240,188,134)
 BLUSH=V(.615,1.480)
 def wool(p):         # paler on top of the lumps, deeper in the folds
@@ -140,4 +140,4 @@ def col_ear(p,l): return mix(wool(p),LIGHT,ss(.0,.45,l[:,1])*.35)
 def col_lining(l):
     c=np.tile(C(228,132,84),(len(l),1)); d,_=ring(l); c=mix(c,C(192,98,54),ss(-.12,-.0,d)*.55); c=mix(c,C(196,102,58),ss(.05,-.40,l[:,1])*.55)
     return mix(c,C(240,154,104),ss(0,.7,noise(l*5+2))*.35)
-def col_tail(p): return mix(np.tile(C(255,234,204),(len(p),1)),C(222,164,108),ss(.248,.205,np.linalg.norm(p-TC,axis=1)))
+def col_tail(p): return mix(np.tile(C(255,234,204),(len(p),1)),C(236,184,128),ss(.240,.200,np.linalg.norm(p-TC,axis=1)))

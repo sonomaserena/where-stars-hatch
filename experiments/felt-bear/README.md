@@ -1,10 +1,61 @@
-# Felt bear: pass-off
+# Felt bear
 
-**Assignment, December 22, 2026.** Serena asked for the Bear Hatchling to be built the way the bunny and the axolotl were, in a fresh chat. The bear is the third through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Work through step 4, her first look on her phone, then **stop until she loves it**. After that, bring the bear into the game (steps 5 to 7).
+The Bear Hatchling, third through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Serena asked for him on December 22, 2026.
 
-The rebuild is authorized. Spending money or credits, buying anything and making anything public aren't.
+**Where he stands, December 22, 2026: built outside the game and waiting for Serena's first look (step 4). Nothing in `game/` has changed. Don't start on the game until she says she loves him.** Spending, buying and making anything public aren't authorized.
 
-Nothing is built yet. Steps 1 and 2 are done: the sheets are approved, the clips are in, and both have been read below.
+![The CH-05 turnaround on the left, the model on the right](look.jpg)
+
+[Every face](faces.jpg), [the poses](poses.jpg) and [what the charts change](charts.jpg), each beside the sheet.
+
+## His page
+
+`felt-bear-test` on Serena's Netlify account, team `hollisaine-sonoma`, locked to her login for the whole project. Live since December 22, 2026 (deploy `6b2a90a4812c7165e796ec9e`). Opened without her login, it answers 401. To update it, run `build.sh` and deploy a clean folder holding only `dist/index.html` and a `netlify.toml` that publishes `dist`. Leave `felt-bunny-test`, `felt-axolotl-test` and `axolotl-faces-test` alone.
+
+## What's here
+
+- `shape.py`, `build_model.py`: his shape, colours, shading, bones, stitches, ear patterns, Moon marks, tails and face patches. They write `felt-bear.glb`. They need numpy, scikit-image and fast-simplification.
+- `felt-bear.glb`: 48,009 triangles, 21 bones. Colour alpha is the baked soft shadow. `_ZONE` marks 0 head, 1 body, 2 pom-pom, 3 ear wool, 4 ear lining, 5 nose, 6 and 7 the stalks of the curled and sweeping tails, 8 muzzle, 9 front legs, 10 hind legs. Threads, the four Venus patterns, three Moon marks and the face patches are in `extras`.
+- `main.js`: the felt surface, 24,500 loose curls, yarn and the drawn face. three.js, for the test page only. `pose.js` holds the movement and the moods, with no engine in it.
+- `round.py turn|dark|plain|faces|poses|moves|nap|wear` puts the sheet beside the model. `colours.py` compares colours at the same spots. `look.py` is closer. `phone.py` presses every button at phone size. `pictures.py` makes the tall pictures for Serena.
+- `build.sh` makes `dist/index.html`, after `npm install`.
+
+A frame draws about 332,000 triangles, against about 328,000 for the bunny.
+
+## How he was made to do it
+
+- **The face is 24 numbers.** The first 19 are the axolotl's, in the same order. Then come his own five: tilt and height for each eyebrow, his own left first, and the tip of his tongue.
+- **The muzzle is its own piece,** a bump blended onto a thin oval patch that follows his face. Without the patch, its edge has a sharp corner from the side. Its lower half drops as the mouth opens (`jaw` in `main.js`), and the drawing drops with it.
+- **`w` in a pose** is a turn about x made before the others. When his body tips forward, `w` stands a leg or his head up straight again. The bunny and axolotl don't have it, so the game's posing code needs it.
+- **The walk plants each paw** (`plant` in `pose.js`): it works out where the joint is and puts the paw exactly on the ground, so he doesn't hover or slide much. One stride takes 1.95 seconds and carries him 0.92 units. The game needs a quicker version.
+- **`trunk` and `bust`** carry only his torso, so it can flatten when he's on all fours without squashing his legs or head.
+- **The torso is round underneath,** below the ground. The shader flattens it while he sits. Cut flat, it looked sliced when he lay down.
+- **The cream patch, soles and pads are drawn in the shader** (`patchAt`, with a twin in JavaScript for the loose wool), so the edge can be ragged.
+- **Shade near the ground** (`low` in `main.js`) follows him as he moves. It isn't baked in, so a lifted paw isn't dark.
+
+## Traps met
+
+- Hard-edged locks in the wool tile look like carved wood. Blur them, and keep about a third of the grain.
+- The forehead needs quieter wool, or the locks read as wrinkles.
+- Loose curls hide the creases between his pieces. They thin out where the baked shade is dark.
+- Stretching a short band of leg smears its wool. Spread the bend over a longer stretch.
+
+## Different from the sheets, or missing
+
+- **The two sheets draw slightly different bears.** The body, heart-shaped patch and cream stitching come from the turnaround, and the eyebrows from the expression sheet. The green leaves and pink scallops on the expression sheet weren't used.
+- The sample couple's colour pairs (sage and lavender) aren't made. The game's colour code will do them.
+- The page wears only the sample couple: a sprig, scallops, the crescent and a short tail. The other patterns, marks and tails are in the model and in `charts.jpg`.
+- From three-quarters the far ear is nearly edge-on, and from the side less of the eye shows. The sheet turns both toward us.
+- A hind foot peeks out beside each front paw in the calm sit. From the side, the thigh and paw are less distinct than drawn.
+- His outline is fuzzier than the sheet's neat, knobbly one.
+- In the paw pat, the cream is under the paw, not over the toes. The soles are smaller and rounder than drawn. The wave has no hook at its end.
+- Eyes are slightly larger than drawn, on purpose.
+
+## Checked
+
+Desktop Chromium, software rendering, December 22, 2026: four views, fourteen faces, seven poses, the hop and walk frame by frame, and the open mouth from the side. The page was run at 375 × 640 with every button, every mood and a pat, with no page errors. The buttons fit at 393 × 760 and 430 × 850 too. Forehead, cheek, chin, muzzle and paw-top colours are within about 18 of the sheet out of 255. The lower paws and haunches are lighter than drawn.
+
+**Not checked:** a real phone, Safari, speed, and the Foundry's measured clearance tests. Clearance was judged by eye.
 
 ## What to match
 
@@ -35,26 +86,9 @@ Read from the sheets:
 
 **It sits two ways, so the legs have to allow both.** The turnaround's calm sit has the front paws together on the ground between two big haunches. The expression sheet's belly sit is back on its rump, soles facing us and front paws free. Build the legs as separate overlapping pieces from the start, with the hind legs able to swing forward.
 
-## The face
+## How he moves
 
-Fourteen faces, drawn on patches that follow the head, as the other two do it. The axolotl's list of 19 numbers is the newest, and adds a one-sided smirk to the bunny's 18. What's different here:
-
-- **The mouth patch has to follow the muzzle,** which is far more curved than a cheek. Check the open mouth from the side.
-- **The nose stays put** while the mouth opens beneath it.
-- **The eyebrows are always there,** small and rust-coloured. They tilt for determined, bashful, proud and pouty. The other two only draw brows when a mood needs them.
-- **The ears barely move.** The bear's feelings are in its eyes, mouth, cheeks, the tilt of that heavy head, and its paws. Don't borrow the bunny's folding ears.
-- Its own left eye winks for mischievous. For bashful, its own right paw comes up to its cheek.
-
-## How it moves
-
-The bear is the slow, steady one: "broad soft paws, deliberate steps, big stretches" ([game design](../../design/game-design.md#families)).
-
-- **Getting around is the slow deliberate step** on all fours, head up, one heavy paw at a time. The turnaround sheet's second gesture has the tip of its tongue out, which is worth keeping. The game's player moves briskly, so it needs a quicker version that still feels heavy.
-- **The hop is for being happy.** Take its timing from the study: a slow crouch, a little over half a second in the air, a soft sink and a blink.
-- **The big stretch** is both paws up and a huge yawn. It's the bear's signature.
-- **The paw pat:** head down, patting the ground with one broad paw.
-- **The nap** is curled up with its chin on its paws and its ears round and up. The nap clip's long floppy ears and eyelashes are mistakes.
-- **A pat** from the player gets its own small happy answer, slower than the others'.
+The bear is the slow, steady one: "broad soft paws, deliberate steps, big stretches" ([game design](../../design/game-design.md#families)). Built: the calm sit, belly sit, slow walk with the tip of his tongue out, happy hop (timed from the study: a slow crouch, 0.57 seconds in the air, a soft sink and a blink), curled nap, big stretch with a yawn, paw pat, and a slow lean when he's patted. His ears barely move. Don't give him the bunny's folding ears.
 
 ## What the couple's charts change
 
@@ -64,20 +98,6 @@ The leaves, scallops, crescent and colours on the sheets belong to a sample coup
 - **Venus, one pattern in each ear:** a teardrop, a leafy sprig, scallops round the lining, or a wave. The first person's is on the bear's own left, as with the bunny.
 - **Moon marks:** rosier cheeks, dark freckles, three pale gold petals with a drop beneath them, or a gold crescent.
 - **Mars tail:** the pom-pom sitting short, on an upward curl, or at the end of a long sweep.
-
-## Where to start
-
-Copy the bunny's folder, [`felt-bunny/`](../felt-bunny/README.md). It has the same kind of body: separate pieces, curls, lined ears with patterns, and a pom-pom with three tails. Take from [`felt-axolotl/`](../felt-axolotl/README.md) the 19-number face, `hop`, `rock` and `stretch` in `pose.js`, and the face patches drawn a hair nearer so lumps in the felt never poke through (`faceV` in `main.js`).
-
-Go in the flow's order: shape in plain felt first, then colours, face, wool, stitching. Put it beside the sheet every round (`round.py`), and finish with one pass at phone size (`phone.py`). Commit to main as you go.
-
-Read "Traps already met" in the bunny's notes and the two "taught us" lists in the flow. Most of what went wrong before is written there.
-
-## Showing Serena
-
-She only has a phone, and it can't open Claude artifacts. Make a new project on her Netlify account, `felt-bear-test`, on the team `hollisaine-sonoma`. New ones there start locked to her login. Check that the lock is on for the whole project, and leave it on. Deploy from a clean folder holding only `dist/index.html` and a `netlify.toml` that publishes `dist`, then confirm that opening the page without her login answers 401. Leave `felt-bunny-test`, `felt-axolotl-test` and `axolotl-faces-test` alone.
-
-The page needs turning, sitting, walking, hopping, a nap, a stretch, a pat and every mood, on the same cream backdrop. Send her the link, and pictures in the chat beside the sheet. Write to her in warm plain sentences. In the same message, tell her what to look at first and anything from the sheets that's missing or different.
 
 ## After she loves it
 

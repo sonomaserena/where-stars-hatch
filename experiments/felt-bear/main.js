@@ -73,7 +73,7 @@ void main(){vec3 n=normalize(vN),b=pow(abs(n),vec3(4.));b/=b.x+b.y+b.z;
  float h=(tx.z*b.x+ty.z*b.y+tz.z*b.z)-.47;
  float brow=vZ<.5?exp(-pow(vP.x/.55,2.)-pow((vP.y-1.98)/.34,2.))*smoothstep(.2,.5,vP.z):0.;vec3 nn=normalize(n+(g-n*dot(g,n))*bump*(1.-.45*brow)*uFelt);vec3 c=vC.rgb;
  float pd=patchAt(vZ,vP,n.y),leg=step(8.5,vZ),cream=smoothstep(.010,-.010,pd-h*mix(.085,.014,leg)*uFelt);c=mix(c,${f3(...CREAM.map(x=>x/255))}*mix(1.,.93,smoothstep(.55,.25,vP.y)*(1.-leg)),cream);dk=mix(dk,vec3(.92,.80,.64),cream);
- float k=(h+h2*.30)*uFelt*(1.-.88*nose)*mix(1.,.55,muz)*mix(1.,.75,cream)*(1.-.50*brow),am=.60;
+ float k=(h+h2*.30)*uFelt*(1.-.88*nose)*mix(1.,.55,muz)*mix(1.,.75,cream)*(1.-.50*brow)*(1.-.45*pom),am=.60;
  if(vZ<.5){vec3 bb=(vec3(abs(vP.x),vP.yz)-${f3(X.blush[0],X.blush[1],.35)})/vec3(.225,.175,.9);k*=1.-.55*exp(-dot(bb,bb))*step(0.,vP.z);vec3 e=(vec3(abs(vP.x),vP.yz)-${f3(X.blush[0],X.blush[1],.35)})/vec3(.235,.185,.9);c=mix(c,vec3(.965,.440,.310),exp(-dot(e,e)*1.1)*smoothstep(.05,.35,vP.z)*uF[17]*.70);}
  c=k<0.?mix(c,c*dk,smoothstep(.0,.30,-k)*am*1.45):mix(c,mix(c,mix(vec3(1.,.800,.500),vec3(1.,.93,.82),max(max(muz,pom),cream)),.50),smoothstep(.0,.36,k)*am*1.1);
  vec3 wn=normalize(mat3(m0,m1,m2)*nn),v=normalize(cameraPosition-vW);c=lit(c,wn,vC.a,v,uShade)*low(vY,uShade);
@@ -97,7 +97,7 @@ const fur=(()=>{const F=idx.length/3,cdf=new Float32Array(F);let sum=0;const a=n
     const pd=patchAt(z,p[0],p[1],p[2],mxA(nor,3,1));if(pd<.01)cream=true;
     iP.set(p,k*3);for(let j=0;j<3;j++)iN[k*4+j]=mxA(nor,3,j)*127;iN[k*4+3]=mxA(col,4,3)/255*127;
     const th=rnd()*6.283,q=rnd()*2-1,s1=Math.sqrt(1-q*q);iT[k*4]=s1*Math.cos(th)*127;iT[k*4+1]=s1*Math.sin(th)*127;iT[k*4+2]=q*127;iT[k*4+3]=rnd()*127;
-    const stray=rnd()<o.st,lt=rnd(),s=lt<.62?.30+.60*rnd():0,dk=lt>.80?(cream?[.955,.880,.780]:[.900,.780,.600]):[1,1,1],tn=o.pale||(cream?[255,238,208]:[255,200,124]);for(let j=0;j<3;j++){const base=cream&&z!==8&&z!==2?CREAM[j]:mxA(col,4,j);iC[k*4+j]=Math.min(255,(base*(1-s*mu)+tn[j]*s*mu)*dk[j])}iC[k*4+3]=255;
+    const stray=rnd()<o.st,lt=rnd(),s=lt<.62?.30+.60*rnd():0,dk=lt>.80?(cream?[.955,.880,.780]:[.900,.780,.600]):[1,1,1],tn=o.pale||(cream?[255,238,208]:[254,192,108]);for(let j=0;j<3;j++){const base=cream&&z!==8&&z!==2?CREAM[j]:mxA(col,4,j);iC[k*4+j]=Math.min(255,(base*(1-s*mu)+tn[j]*s*mu)*dk[j])}iC[k*4+3]=255;
     const big=w>u?(w>v?i0:i2):(u>v?i1:i2);for(let j=0;j<4;j++){iJ[k*4+j]=jnt[big*4+j];iW[k*4+j]=wgt[big*4+j]}
     iS[k*4]=(stray?o.len*(1.0+rnd()*.7):o.len*(.70+1.0*rnd()))*near;iS[k*4+1]=stray?.08+rnd()*.16:.03+rnd()*.10;iS[k*4+2]=(rnd()<.5?-1:1)*(stray?1+rnd()*2:1.9+rnd()*2.0);iS[k*4+3]=rnd()*6.283;k++}
   const SEG=5,rp=[],ri=[];for(let i=0;i<=SEG;i++){rp.push(i/SEG,-1,0,i/SEG,1,0);if(i<SEG){const n=i*2;ri.push(n,n+1,n+2,n+1,n+3,n+2)}}
@@ -111,7 +111,7 @@ void main(){float t=position.x;vec3 N=normalize(iN.xyz),T=normalize(iT.xyz-N*dot
  float wd=(iT.w*iT.w*iT.w*.0170+.0034)*uWide,mn=uPx*.55,al=min(1.,wd/mn);wd=max(wd,mn);w.xyz+=side*position.y*wd*.5*(1.-.45*t*t);vE=position.y;
  vec3 c=lit(iC.rgb,normalize(M*normalize(N+D*.15)),mix(iN.w,1.,.25*t),v,uShade)*low(sp.y,uShade);float face=dot(normalize(M*N),v);
  c=mix(c,vec3(1.,.820,.560),smoothstep(.45,-.1,face)*.20*smoothstep(.45,.95,iN.w));
- vC=vec4(c,al*(.26+.44*fract(ph*3.7))*smoothstep(0.,.08,t)*smoothstep(1.,.72,t)*mix(.45,1.,smoothstep(.0,.35,face))*smoothstep(-.4,.0,face)*smoothstep(-.02,.03,sp.y));
+ vC=vec4(c,al*mix(.25,1.,smoothstep(.15,.75,iN.w))*(.26+.44*fract(ph*3.7))*smoothstep(0.,.08,t)*smoothstep(1.,.72,t)*mix(.45,1.,smoothstep(.0,.35,face))*smoothstep(-.4,.0,face)*smoothstep(-.02,.03,sp.y));
  gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec4 vC;varying float vE;void main(){gl_FragColor=vec4(vC.rgb*(1.05-.14*vE*vE+.05*vE),vC.a);}`});
 const furM=new THREE.Mesh(fur,furMat);furM.frustumCulled=false;furM.renderOrder=5;root.add(furM);
 // ---- stitches, ear ornaments and his Moon mark, all one piece, pinned to the nearest felt ----
@@ -124,8 +124,8 @@ const thr=(()=>{const cell=.09,grid=new Map(),K=(x,y,z)=>Math.floor(x/cell)+','+
   const leaf=r=>s=>Math.max(.04,Math.sin(Math.PI*Math.pow(s,.82))**.80);
   for(const t of[...X.threads,...X.venus[WEAR.left],...flip(X.venus[WEAR.right]),...(X.marks[WEAR.mark]||[])]){const p=t.p.map(V3),z=t.z;
     if(t.k==='toe')tube(p,.0105,[150,82,34],2,.88,z,12);
-    if(t.k==='scallop')tube(p,.0135,IVORY,4,.88,z,16);if(t.k==='cord')tube(p,t.r||.0145,IVORY,14,.88,z,60,t.r?()=>1:0);if(t.k==='stem')tube(p,.0115,IVORY,4,.90,z,10);
-    if(t.k==='leaf')tube(p,t.r,IVORY,0,.98,z,18,leaf(),.40);if(t.k==='wave')tube(p,t.r,IVORY,9,.90,z,40,s=>.42+.58*Math.sin(Math.PI*s)**.6);
+    if(t.k==='scallop')tube(p,.0135,IVORY,0,.96,z,16);if(t.k==='cord')tube(p,t.r||.0145,IVORY,0,.96,z,60,t.r?()=>1:0);if(t.k==='stem')tube(p,.0115,IVORY,0,.96,z,10);
+    if(t.k==='leaf')tube(p,t.r,IVORY,0,.98,z,18,leaf(),.40);if(t.k==='wave')tube(p,t.r,IVORY,0,.96,z,40,s=>.42+.58*Math.sin(Math.PI*s)**.6);
     if(t.k==='moon')tube(p,t.r,GOLD,0,1,z,44,s=>Math.max(.05,Math.sin(Math.PI*s)**.85),.45,1);if(t.k==='petal')tube(p,t.r,[255,222,164],0,1,z,18,leaf(),.45,.5);if(t.k==='freckle')tube(p,t.r,[92,46,20],0,1,z,10,s=>Math.sqrt(Math.max(.02,1-(2*s-1)**2)),.8);
     if(t.k==='seam'){const cv=new THREE.CatmullRomCurve3(p),T=cv.getLength(),on=t.rim?3:z;tube(p,.0042,t.soft?[226,172,112]:[200,126,58],10,.92,on,110);
       const big=t.soft?.75:1;for(let s=.020;s+.080<T;s+=.070+.034){const q=[],l=.068*(.90+rnd()*.2)*big;let v=near(cv.getPointAt((s+l/2)/T),on);const up=new THREE.Vector3(nor[v*3],nor[v*3+1],nor[v*3+2]);for(let j=0;j<=6;j++){q.push(cv.getPointAt((s+l*j/6)/T).addScaledVector(up,Math.sin(j/6*Math.PI)*.009+.001))}tube(q,.0108*big,t.soft?[238,190,128]:[255,226,170],1.5,.93,on,8)}}}
@@ -172,8 +172,8 @@ void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15
  // an open mouth hangs from the smile
  float wo=W*.90,D=.06+.190*open,yb=-D*pow(max(0.,1.-p.x*p.x/(wo*wo)),.42),m=max(max(p.y-f,(yb-p.y)*.75),abs(p.x)-wo)+(1.-smoothstep(.02,.12,open))*.05;
  // or it's a soft round o, tall for a yawn
- vec2 R0=vec2(.042+.080*tall,.056+.094*tall),q=(p-vec2(0.,-.052-.080*tall))/max(R0*smoothstep(0.,.9,oo),vec2(1e-3));float mo=(length(q)-1.)*R0.x*smoothstep(0.,.5,oo)+(1.-smoothstep(.05,.15,oo))*.05;
- float mm=min(m,mo),big=step(.5,oo),lowT=mix(-D,-.052-.080*tall-R0.y*.95,big),tr=mix(wo*.78,R0.x*.90,big);vec2 tq=(p-vec2(0.,lowT+.005))/vec2(tr,mix(D*.64,R0.y*.85,big));
+ vec2 R0=vec2(.042+.112*tall,.056+.076*tall),q=(p-vec2(0.,-.052-.066*tall))/max(R0*smoothstep(0.,.9,oo),vec2(1e-3));float mo=(length(q)-1.)*R0.x*smoothstep(0.,.5,oo)+(1.-smoothstep(.05,.15,oo))*.05;
+ float mm=min(m,mo),big=step(.5,oo),lowT=mix(-D,-.052-.066*tall-R0.y*.95,big),tr=mix(wo*.78,R0.x*.90,big);vec2 tq=(p-vec2(0.,lowT+.005))/vec2(tr,mix(D*.64,R0.y*.85,big));
  vec3 c=mix(deep*(1.+g*.4),tong*(1.+g*.25),aa((length(tq)-1.)*.05));c*=mix(.74,1.,smoothstep(0.,-.045,p.y-f));o=lay(o,c,aa(mm));o=lay(o,THREAD,aa(abs(mm)-.0060)*step(mm,.03));
  // the tip of his tongue, for when he's concentrating on his feet
  vec2 bq=(p-vec2(.052,-.076))/vec2(.034,.040);float bl=max((length(bq)-1.)*.034,p.y-f);o=lay(o,vec3(.900,.400,.270)*(1.+g*.2)*mix(.82,1.06,smoothstep(.2,-.6,bq.y)),aa(bl)*tg*(1.-smoothstep(.02,.2,max(open,oo))));
@@ -196,7 +196,7 @@ const seen=()=>Math.max((TEST?.vis||3.30)*cam.userData.k,TEST?0:3.75/(1-NAV));  
 function view(){const e=EL+userPitch,vis0=seen(),d=D0*(1+wide*.42)/zoom,ty=1.38-(TEST?0:NAV*.5*vis0*(1+wide*.42)/zoom*.92);const T=aimAt?new THREE.Vector3(aimAt[0]*Math.cos(userYaw),aimAt[1],-aimAt[0]*Math.sin(userYaw)):new THREE.Vector3(0,ty-wide*.12-low*.38*(1-NAV),0);cam.position.set(Math.sin(userYaw)*Math.cos(e)*d,Math.sin(e)*d+T.y,Math.cos(userYaw)*Math.cos(e)*d);cam.lookAt(T);U.uPx.value=vis0*(1+wide*.42)/zoom/(cam.userData.h)}
 function size(w,h,dpr){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.userData.k=h/w;cam.userData.h=h*dpr;D0=seen()/2/Math.tan(13*Math.PI/180);cam.updateProjectionMatrix();view()}
 const layer={fuzz:v=>furM.visible=v,felt:v=>U.uFelt.value=+v,shade:v=>{U.uShade.value=+v;sh.visible=v},stitch:v=>thr.visible=v,face:v=>headO.visible=v,back:h=>R.setClearColor(new THREE.Color(h),1)};
-const RAD=1.15;   // he walks a small ring
+const RAD=.82;   // he walks a small ring
 window.BEAR={size,layer,MOODS,aim(x,y){aimAt=x==null?null:[x,y];view()},info:()=>R.info.render,orbit(a,b,w=0,z=1){userYaw=a;userPitch=b;wide=w;zoom=z;view()},show(mode,t=0,k=1,yaw){let p,pl=[0,0,0,0];if(mode==='look')p=look(t);else if(mode==='rest')p=look(0,1);else if(mode==='belly')p=belly(t);else if(mode==='nap'){p=mix(look(0,1),nap(t),k);pl[3]=k}else if(mode==='walk'){p=walk(t,.8);pl[4]=1}else if(mode==='hop')p=hop(t);else if(mode==='stretch')p=stretch(t);else if(mode==='paw')p=pawpat(t);else if(mode==='pat')p=plus(look(0,1),lean(t));else p=mix(look(0,1),mood(mode,t),k);if(yaw!=null)p.yaw=yaw;apply(p,pl);R.render(scene,cam)}};
 if(!TEST){let dpr=Math.min(devicePixelRatio||1,2.5);const fit=()=>{NAV=Math.min(.5,document.querySelector('nav').offsetHeight/innerHeight);size(innerWidth,innerHeight,dpr)};
   let T=0,last=0,mode='sit',feel=null,shown=null,age=0,kM=0,ang=0,ph=0,patT=0,slow=0,n=0,cut=1;const now={hop:0,stretch:0,paw:0},K={belly:0,walk:0,nap:0,hop:0,stretch:0,paw:0},still=matchMedia('(prefers-reduced-motion: reduce)').matches;

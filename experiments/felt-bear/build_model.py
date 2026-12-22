@@ -33,7 +33,7 @@ v,t,n=part(arm,(-.05,-.05,-.25),(.85,1.15,.95),.018,3300); y=v[:,1]; w=W(len(v))
 both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(arm,1),(mir(arm),.5),(head,.6),(torso,.75),(leg,.75)]),.34)],9,w)
 v,t,n=part(leg,(.15,-.05,-.75),(1.05,.95,.55),.018,3100); y,z=v[:,1],v[:,2]; w=W(len(v)); k=ss(.50,.12,y-.12*(z+.02)); w[:,IX['hindUpr.L']]=1-k; w[:,IX['hindFoot.L']]=k
 both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(leg,1),(torso,.8),(arm,.8),(head,.5)]),.34)],10,w)
-v,t,n=part(tail,TC-.36,TC+.36,.016,3200); w=W(len(v)); w[:,IX['tail2']]=1; P.append((v,t,n,np.c_[col_tail(v),np.maximum(ao(v,n,[(tail,1),(torso,.8)]),.40)],2,w))
+v,t,n=part(tail,TC-.36,TC+.36,.016,3200); w=W(len(v)); w[:,IX['tail2']]=1; P.append((v,t,n,np.c_[col_tail(v),np.maximum(ao(v,n,[(tail,.8),(torso,.5)]),.62)],2,w))
 for k,z in(('curl',6),('sweep',7)):
     f,cv=stalk(k); v,t,n=part(f,cv.min(0)-.25,cv.max(0)+.25,.02,1100); s=np.argmin(np.linalg.norm(v[:,None]-cv[None],axis=-1),1)/24; u=ss(.35,.95,s); h=ss(.22,.0,s)
     w=W(len(v)); w[:,IX['hips']]=h; w[:,IX['tail1']]=(1-h)*(1-u); w[:,IX['tail2']]=(1-h)*u; P.append((v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(f,1),(torso,.8)]),.45)],z,w))
