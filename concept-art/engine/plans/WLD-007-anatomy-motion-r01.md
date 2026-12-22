@@ -1,6 +1,6 @@
 # WLD-007 — Owl anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_58c253755ce08191a48106f5549a752f); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_aee22e4ad4108191be02b72d03fc2fb1).
 - Assignment: WLD-007-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-007-anatomy-motion-r01.png`.
 - Pinned source: `6ef3d4b9096e3a09b9d04bb287d2cebc7751e7c4`.
@@ -81,5 +81,10 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, sound and gameplay require production validation.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-007-anatomy-motion-r01.png`
+- SHA-256: `917e67fbb4e0a0a36eac9390bd7394682f303d3a7bd76b6ed619bede576ec6ff`; 2393837 bytes.
+- Founder accepted 2026-12-22 (Sentinel_aee22e4ad4108191be02b72d03fc2fb1). Momo and independent Selvedge opened exact final PNG and approved references COL-023 and LM-02; PASS. Tawny rounded no-tuft owl, cream paired facial discs, amber-ring dark eyes, honey beak and feet, scalloped breast, layered russet feathered wings. Corrected isolated foot from three forward toes to four distinct toes, two forward and two back; contact closeups corrected, rear tips sometimes naturally occluded. Four views, five poses, wing fold/extension, illustrative shoulder gap, grasp/release/return, quiet static, six swatches, small scale cue, eligible night/empty perch, all seasons night and occasional dusk; occasional soft hoot, one eligible visit night per roughly 2–4 nights target, not guarantee. Nonblocking: front subtly angled; static alternative text/rest pose; return approaching branch before contact, inset shows grasp. No measured geometry, rig, flight, timing, accessibility, sound or gameplay validation.
