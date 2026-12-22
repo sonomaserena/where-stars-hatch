@@ -1,0 +1,23 @@
+{
+ "edits": "arms turned out 36 degrees at the shoulder (front, back); hand lifted to match (side); legs parted; glasses and ground wash removed; 2x Lanczos",
+ "views": {
+  "front": {
+   "source": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+   "source_sha256": "c7dbcf4d09df8fb2582d7f967970091f590984a7451dc42539edeb73ecde403d",
+   "file": "assets/mrs-birdsong/reference/CH-02-open-front.png",
+   "sha256": "9ebd0fb71154f650cc0d36737558f5f1db753b8f6820106b01523c2ca45caad4"
+  },
+  "side": {
+   "source": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+   "source_sha256": "d0c588a20ddbc7adf15cfb0fe4038c47618406c498b2c014f46506b7b0a20e3c",
+   "file": "assets/mrs-birdsong/reference/CH-02-open-side.png",
+   "sha256": "b16f30a2b9bf5b414c1c53cfe4d06c977585978f1acb2acdde914deeeb3d78b5"
+  },
+  "back": {
+   "source": "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png",
+   "source_sha256": "3ef97fc1b41bc1ea20705b0923a52c081e3af95e16e147e3966ad9c21409af56",
+   "file": "assets/mrs-birdsong/reference/CH-02-open-back.png",
+   "sha256": "dc55e81138b8dcaa269352c0466c668ae1aba5f57a04882da9b4347ed7f09c3e"
+  }
+ }
+}

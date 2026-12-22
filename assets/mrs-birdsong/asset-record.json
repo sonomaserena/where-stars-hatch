@@ -1,0 +1,116 @@
+{
+  "assetId": "CH-02-mrs-birdsong",
+  "sourceRevision": "concept-art/characters/CH-02-identity-turnaround-r01.png sha256 10ec82f63e239ca01a99ba1ca9f685d596c8f5817061e5f7b0e2e82da96958f2 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy multi-image draft from the open-armed reference, then Blender. Glasses, hats and props are separate pieces, never part of the draft.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of sweater",
+      "legs separate from boots to crotch",
+      "thumb clear of mitten hand, sized to needle, cup handle and book",
+      "sweater hem clear of trousers",
+      "buns clear of each other, leaving a crown seat for hats",
+      "glasses clear of face, with room to slide down the nose"
+    ],
+    "allowedConnections": [
+      "buns and hairline to head",
+      "face curls at their roots",
+      "collar to neck",
+      "cuffs to wrists",
+      "trouser hems to boots",
+      "glasses at nose and temples"
+    ],
+    "movingParts": [
+      "16 shared doll bones: Root, Pelvis, Spine, Head, UpperArm/Forearm/Hand/Thigh/Shin/Foot L and R",
+      "Chest",
+      "Clavicle L/R",
+      "Thumb L/R",
+      "Index L/R (the raised finger)",
+      "Fingers L/R",
+      "Glasses",
+      "Cuff.L turns back",
+      "Grip L/R (non-deforming)",
+      "Hat seat (non-deforming)",
+      "face shapes: blink, look, brows, mouth"
+    ],
+    "rangeOfMotion": [
+      "both hands to the hat (beret take, 1.5-4 s)",
+      "both hands to the telescope mount",
+      "right hand to nose, one finger up",
+      "both hands meet at the chest to knit",
+      "sit with feet on the ground (loops)",
+      "head dips while eyes look up over the glasses (face take, 3.5-6.3 s)",
+      "small steps, one about every 0.75 s (study, 2-5 s)"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "Phone budget not set. The draft is kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 22, 2026. The approved standing pose rests the arms on the sweater and closes the legs, so it was not sent. An open reference was cut from the approved single views: arms out 36 degrees, legs parted, glasses and ground wash removed. Gaps, attachments and moving parts come from the sheet and stills from all six motion takes. Serena approved about 20 credits in chat the same day.",
+      "evidence": [
+        "assets/mrs-birdsong/reference/open-reference.json",
+        "assets/mrs-birdsong/reference/CH-02-open-front.png",
+        "assets/mrs-birdsong/reference/CH-02-open-side.png",
+        "assets/mrs-birdsong/reference/CH-02-open-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Draft: one closed piece, 200,000 triangles, no open or non-manifold edges. By eye, arms, legs, buns and curls are clear of what they should be clear of. No scripted clearance check yet, and the hands have no separate thumb or finger, so this gate stays open.",
+      "evidence": [
+        "assets/mrs-birdsong/evidence/draft-clay.jpg"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/mrs-birdsong/meshy/01a29e55/model.glb",
+      "sha256": "5aa6c6c6f9219dba24ae6be00c5afabe762650a5abf79f8534bfed160238a308"
+    },
+    {
+      "path": "experiments/felt-mrs-birdsong/mrs-birdsong-r01.glb",
+      "sha256": "341b1b997f638153f41b18597121b6dfeb20e83b3e56165cf469934e75b0c648"
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "credits": 20,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-02-identity-turnaround-r01; CH-02-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}
