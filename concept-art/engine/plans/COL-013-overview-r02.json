@@ -1,0 +1,103 @@
+{
+  "code": "COL-013",
+  "revision": 2,
+  "category": "architecture",
+  "title": "Exterior architecture kit — collection overview",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "design/cottage-spec.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-blueprint-r02.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/plans/ARC-001-exterior-r01.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-031-overview-r01.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/engine/plans/COL-013-overview-r01.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "asset-foundry/rendering/visual-development.md",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/COL-031-overview-r01.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/COL-031-overview-r01-page-2.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "a14e2c96b06b2de6b6d44c81ec96562b3c372e4c"
+    }
+  ],
+  "identity": "ARC-002 Roof module Existing one-twelfth bell-flared cottage roof wedge with honey rafter/boarding and overlapping rounded rose felt-like shingles; finial remains separate where applicable.; ARC-003 Shingle Existing rose starter, field and cap shapes (scalloped edge) exactly COL-031.; ARC-004 Door Existing arched lavender plank door, fieldstone surround, two unequal gold stars, brass hanging ring pull on right, right hinge as viewed from outside, opens inward per r02; no redesign.; ARC-005 Window Existing honey timber six opening families: round four-pane, small arched, round stained glass, kitchen, high washroom, rear dormer; two rear dormers in shell. Representative round window is acceptable with six-type mini strip from accepted art.; ARC-006 Chimney Existing rounded warm fieldstone stack, rose cap per accepted ARC-001 artwork (written slate-like finish historical discrepancy), restrained brass flashing and hollow flue intent.; ARC-007 Fence Low natural walnut-brown post and two horizontal rail fence bays with rounded post tops and small gold star on leaf-facing face, CF-01. Repeat through common posts: 2 rails per bay, no painted sage or picket redesign. LM-04 woven wattle remains alternate context only, no extra identity.; ARC-008 Gate LM-04 honey/walnut timber arched-top single plank garden gate with leaf carving and horizontal carved latch, two ball-topped posts. Match fence height; show one fixed hinge pivot, latch opposite, open 90-degree schematic and unobstructed passage. No locked mechanic.; ARC-009 Bridge Proposed short gentle arch crossing in natural walnut structural timber, honey-plank continuous deck, low two-rail parapets both sides with rounded star posts echo fence, two grounded fieldstone abutments, clear underside. New visual proposal, not existing approved bridge; no dimensions or structural guarantees.; ARC-010 Exterior accent Existing honey plank box with purple/lavender and cream flowers, underside supports, small removable white-flowered climbing vine on narrow timber trellis (proposed mounting). Keep off path and separate from lantern/Starpost; no new botanical ID.; ARC-011 Shutter Existing sage painted arched plank pair with gold stars and aged iron strap hinges, turn-button catch, as accepted COL-031 / ARC-001, not LM-04 heart variant.",
+  "materials": "Warm cream plaster, dusty rose shingles, fieldstone, honey and walnut wood, lavender panels, sage shutters, subdued brass and iron. Existing accepted cottage palette; garden proposed variants.",
+  "scale": "Illustrative common scale versus neutral resident; cottage geometry per approved r02, no new measurements.",
+  "states": "Gate closed/open with same pivot, window box/trellis separately mounted, static bridge and fence.",
+  "clearances": "Visible unobstructed approaches and underside, gate sweep schematic only; all implementation validation pending.",
+  "variation": "Six accepted cottage modules unchanged; proposed fence, gate, bridge and exterior accents clarified within existing identity.",
+  "sourceStatus": "Founder continuation authorizes rendering. Old r01 never approved, superseded by new plan r02; existing accepted cottage references unchanged. Artistic acceptance pending."
+}

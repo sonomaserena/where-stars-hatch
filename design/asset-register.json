@@ -3445,9 +3445,12 @@
       ],
       "approach": "group",
       "requirement": "required",
-      "revision": 1,
+      "revision": 2,
       "status": "unverified",
-      "collectionId": "COL-ARC-01"
+      "collectionId": "COL-ARC-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-013-overview-r02.md"
+      ]
     },
     {
       "id": "LM-01-supplement",

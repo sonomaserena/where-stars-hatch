@@ -1,0 +1,522 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-013-overview-r02",
+  "planSha256": "2c2043d6afd6f87e2c81d677b371eb658dea347b1bf52576bbad9e2cb4471c1d",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "details": 4,
+      "materials": 8,
+      "members": 4
+    }
+  },
+  "consistency": "Ten members in ARC-002–011 order; six cottage members retain accepted COL-031 and ARC-001 identity. Four garden components follow LM-04, CF-01 or proposed bridge. No new cottage geometry.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream wall",
+      "hex": "#F9D9B3",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Rose shingle",
+      "hex": "#C96872",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Fieldstone",
+      "hex": "#A07D77",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Door lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Walnut timber",
+      "hex": "#A66F41",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    },
+    "lineup.materials.swatch-8": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "Accepted COL-031 palette and LM-04 r01 proposed timber/shutter anchors; illustrative, not measured"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-04-building-kit.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/LM-03-paths-rests-and-waymarks.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-031-overview-r01.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/places/COL-031-overview-r01-page-2.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref5",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref6",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    },
+    {
+      "id": "ref7",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Visually inspected approved architecture reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.sidebar.collection-text": "Exterior building kit: six established cottage pieces and four garden modules.",
+    "lineup.sidebar.shared-text": "Warm tactile material, rounded natural wood and fieldstone.",
+    "lineup.sidebar.differences-text": "Roof/entry reused; two-rail fence, arched gate, continuous bridge, detachable accents.",
+    "lineup.sidebar.sources-text": "Pinned a14e2c96b06b2de6b6d44c81ec96562b3c372e4c; source images examined; old r01 draft superseded, accepted cottage sources untouched.",
+    "members.production-notes.text": "Four exterior module studies. Cottage joins, swing, openings and measurements remain in accepted COL-031 / ARC-001. No physical validation."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "ARC-002 Roof module",
+      "required": true,
+      "subject": "Existing one-twelfth bell-flared cottage roof wedge with honey rafter/boarding and overlapping rounded rose felt-like shingles; finial remains separate where applicable.",
+      "purpose": "ARC-002 Roof module",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "ARC-003 Shingle",
+      "required": true,
+      "subject": "Existing rose starter, field and cap shapes (scalloped edge) exactly COL-031.",
+      "purpose": "ARC-003 Shingle",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "ARC-004 Door",
+      "required": true,
+      "subject": "Existing arched lavender plank door, fieldstone surround, two unequal gold stars, brass hanging ring pull on right, right hinge as viewed from outside, opens inward per r02; no redesign.",
+      "purpose": "ARC-004 Door",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "ARC-005 Window",
+      "required": true,
+      "subject": "Existing honey timber six opening families: round four-pane, small arched, round stained glass, kitchen, high washroom, rear dormer; two rear dormers in shell. Representative round window is acceptable with six-type mini strip from accepted art.",
+      "purpose": "ARC-005 Window",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "ARC-006 Chimney",
+      "required": true,
+      "subject": "Existing rounded warm fieldstone stack, rose cap per accepted ARC-001 artwork (written slate-like finish historical discrepancy), restrained brass flashing and hollow flue intent.",
+      "purpose": "ARC-006 Chimney",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "ARC-007 Fence",
+      "required": true,
+      "subject": "Low natural walnut-brown post and two horizontal rail fence bays with rounded post tops and small gold star on leaf-facing face, CF-01. Repeat through common posts: 2 rails per bay, no painted sage or picket redesign. LM-04 woven wattle remains alternate context only, no extra identity.",
+      "purpose": "ARC-007 Fence",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "ARC-008 Gate",
+      "required": true,
+      "subject": "LM-04 honey/walnut timber arched-top single plank garden gate with leaf carving and horizontal carved latch, two ball-topped posts. Match fence height; show one fixed hinge pivot, latch opposite, open 90-degree schematic and unobstructed passage. No locked mechanic.",
+      "purpose": "ARC-008 Gate",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "ARC-009 Bridge",
+      "required": true,
+      "subject": "Proposed short gentle arch crossing in natural walnut structural timber, honey-plank continuous deck, low two-rail parapets both sides with rounded star posts echo fence, two grounded fieldstone abutments, clear underside. New visual proposal, not existing approved bridge; no dimensions or structural guarantees.",
+      "purpose": "ARC-009 Bridge",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "ARC-010 Exterior accent",
+      "required": true,
+      "subject": "Existing honey plank box with purple/lavender and cream flowers, underside supports, small removable white-flowered climbing vine on narrow timber trellis (proposed mounting). Keep off path and separate from lantern/Starpost; no new botanical ID.",
+      "purpose": "ARC-010 Exterior accent",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "ARC-011 Shutter",
+      "required": true,
+      "subject": "Existing sage painted arched plank pair with gold stars and aged iron strap hinges, turn-button catch, as accepted COL-031 / ARC-001, not LM-04 heart variant.",
+      "purpose": "ARC-011 Shutter",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Scale silhouettes",
+      "required": true,
+      "subject": "Ten members and neutral resident silhouette on shared conceptual ground line, labels and proportions only, not measured.",
+      "purpose": "Scale silhouettes",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Wander read",
+      "required": true,
+      "subject": "Illustrative clear pathway through open gate and bridge, away from accepted cottage shell. No new design or runtime view.",
+      "purpose": "Wander read",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Resident comparison",
+      "required": true,
+      "subject": "Neutral resident silhouette alongside door/fence/gate/bridge, no new character appearance or measured clearance.",
+      "purpose": "Resident comparison",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Roof/lap",
+      "required": true,
+      "subject": "Reuse accepted COL-031 shapes and join; existing art authority.",
+      "purpose": "Roof/lap",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Opening hinge",
+      "required": true,
+      "subject": "Existing paired-star door ring and right-hinge/inward swing; COL-031 art authority.",
+      "purpose": "Opening hinge",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Fence/gate",
+      "required": true,
+      "subject": "Two rails to post sockets; gate fixed hinge, latch opposite.",
+      "purpose": "Fence/gate",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Bridge/accents",
+      "required": true,
+      "subject": "Bridge deck to support rail and planter bracket/trellis attach.",
+      "purpose": "Bridge/accents",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Fence modules",
+      "required": true,
+      "subject": "Post, exactly two rails per bay, sockets and shared middle post. Front, side/end, plan plus exploded bay and two-bay repeat.",
+      "purpose": "Fence modules",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Gate",
+      "required": true,
+      "subject": "Front, side and plan; fixed hinge on left as viewed from path (proposed, not cottage door), latch on opposite right; closed/open 90° matching pivot and clear passage; gate arched with carved leaf.",
+      "purpose": "Gate",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Bridge",
+      "required": true,
+      "subject": "Longitudinal elevation shows gently arched continuous deck from bank to bank, end elevation across width with rails flanking deck, top plan shows uninterrupted planking and rails. Exploded deck/beam/rail/abutment and clear underside.",
+      "purpose": "Bridge",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Exterior accents",
+      "required": true,
+      "subject": "Window box front/side/top with removable brackets, trellis anchored clear of doorway and hinges, small vine, no obstruction.",
+      "purpose": "Exterior accents",
+      "from": "COL-013-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5",
+        "ref6",
+        "ref7"
+      ],
+      "exclude": "No new cottage geometry, unrelated identity, exact measured fit or game behavior."
+    }
+  },
+  "open": [
+    "Actual fit, structural geometry, collision, animation, clearance, accessibility, device testing and production assets unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}
