@@ -6741,12 +6741,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-008-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_20569e5c034c81919103ee748d1cced7). Momo and independent Selvedge opened exact final PNG and approved references COL-023 and CF-01; PASS. Dusty mauve head, matte bead eye, narrow dark beak, blush wool breast, tawny layered wings with dark oval spots, tapered long tail, rose feet; two wings and two legs; isolated foot exactly three forward and one rear toe. Four views, five key poses (perch, walk, forage, takeoff, landing), contact/release/land, coo/rest, quiet static, dawn/day/occasional dusk all seasons, six named swatches and macros. Nonblocking: three-quarter view close to side, naturally overlapped toes in posed contact views (isolated schematic governs), foreground habitat bird enlarged for discovery legibility, Little Universe not separately illustrated. No measured geometry, rig, clearance, timing, audio, accessibility or gameplay validated.",
+      "referencePaths": [
+        "concept-art/environment/WLD-008-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-009-anatomy-motion",

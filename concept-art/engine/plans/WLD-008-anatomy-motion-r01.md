@@ -1,6 +1,6 @@
 # WLD-008 — Mourning dove anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_0fe7c1744fcc819197f40e3c5961c9bb); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_20569e5c034c81919103ee748d1cced7).
 - Assignment: WLD-008-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-008-anatomy-motion-r01.png`.
 - Pinned source: `6d87d79337c9552e565a983db68d2fa1f5338130`.
@@ -81,5 +81,10 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and toe clearance, rigging, motion timing, accessibility, sound and gameplay require production validation.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-008-anatomy-motion-r01.png`
+- SHA-256: `7a4853a839992b26ffe0077d4a472b38b86fb82c6562f331b622dcbcf8a2db9d`; 2677845 bytes.
+- Founder accepted 2026-12-22 (Sentinel_20569e5c034c81919103ee748d1cced7). Momo and independent Selvedge opened exact final PNG and approved references COL-023 and CF-01; PASS. Dusty mauve head, matte bead eye, narrow dark beak, blush wool breast, tawny layered wings with dark oval spots, tapered long tail, rose feet; two wings and two legs; isolated foot exactly three forward and one rear toe. Four views, five key poses (perch, walk, forage, takeoff, landing), contact/release/land, coo/rest, quiet static, dawn/day/occasional dusk all seasons, six named swatches and macros. Nonblocking: three-quarter view close to side, naturally overlapped toes in posed contact views (isolated schematic governs), foreground habitat bird enlarged for discovery legibility, Little Universe not separately illustrated. No measured geometry, rig, clearance, timing, audio, accessibility or gameplay validated.
