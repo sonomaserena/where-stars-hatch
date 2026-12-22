@@ -23,16 +23,16 @@ def both(v,t,n,c,z,w):   # w: weights written for the left side; copy to the rig
     P.append((v*M,t[:,::-1],n*M,c,z,q))
 v,t,n=part(head,(-1.2,.85,-1.15),(1.2,2.7,1.15),.022,11500); w=W(len(v)); w[:,IX['head']]=1
 P.append((v,t,n,np.c_[col_head(v,n),ao(v,n,[(head,1),(torso,.8),(limbs,.4),(ears,.6),(muzzle,.35)]).clip(.35)],0,w))
-v,t,n=part(muzzle,(-.45,1.1,.45),(.45,1.85,1.2),.014,3000); k=(muzzle(v)<1)&(skull(v)>-.06); t=t[k[t].any(1)]; u=np.unique(t); re=np.zeros(len(v),int); re[u]=np.arange(len(u)); v,n,t=v[u],n[u],re[t]
+v,t,n=part(muzzle,(-.48,1.05,.40),(.48,1.85,1.2),.014,4200); k=(skull(v)>-.05); t=t[k[t].any(1)]; u=np.unique(t); re=np.zeros(len(v),int); re[u]=np.arange(len(u)); v,n,t=v[u],n[u],re[t]
 w=W(len(v)); w[:,IX['head']]=1; P.append((v,t,n,np.c_[col_muzzle(v),ao(v,n,[(muzzle,1),(head,.75),(nose,.5)]).clip(.45)],8,w))
 v,t,n=part(nose,NOSE-.18,NOSE+.18,.012,560); w=W(len(v)); w[:,IX['nose']]=1; c=mix(np.tile(C(112,58,30),(len(v),1)),C(158,92,56),ss(-.01,.045,v[:,1]-NOSE[1])); P.append((v,t,n,np.c_[c,np.clip(ao(v,n,[(muzzle,.7)]),.6,1)],5,w))
-v,t,n=part(torso,(-1.0,-.05,-1.0),(1.0,1.25,.95),.022,5000); x,y,z=v.T; w=W(len(v)); ch=ss(.34,.80,y)
+v,t,n=part(torso,(-1.0,-.32,-1.0),(1.0,1.25,.95),.022,5000); x,y,z=v.T; w=W(len(v)); ch=ss(.34,.80,y)
 w[:,IX['bust']]=ch; w[:,IX['trunk']]=1-ch
-P.append((v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(torso,1),(head,.7),(limbs,.70),(tail,.4)]),.42)],1,w))
-v,t,n=part(arm,(-.05,-.05,-.25),(.85,1.15,.95),.018,3300); y=v[:,1]; w=W(len(v)); k=ss(.50,.26,y-.25*(v[:,2]-.3)); w[:,IX['frontUpr.L']]=1-k; w[:,IX['frontPaw.L']]=k
-both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(arm,1),(mir(arm),.5),(head,.6),(torso,.55),(leg,.5)]),.42)],9,w)
-v,t,n=part(leg,(.15,-.05,-.75),(1.05,.95,.55),.018,3100); y,z=v[:,1],v[:,2]; w=W(len(v)); k=ss(.30,.14,y-.18*(z+.02)); w[:,IX['hindUpr.L']]=1-k; w[:,IX['hindFoot.L']]=k
-both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(leg,1),(torso,.6),(arm,.55),(head,.5)]),.42)],10,w)
+P.append((v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(torso,1),(head,.7),(limbs,.62),(tail,.4)]),.42)],1,w))
+v,t,n=part(arm,(-.05,-.05,-.25),(.85,1.15,.95),.018,3300); y=v[:,1]; w=W(len(v)); k=ss(.60,.24,y-.25*(v[:,2]-.3)); w[:,IX['frontUpr.L']]=1-k; w[:,IX['frontPaw.L']]=k
+both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(arm,1),(mir(arm),.5),(head,.6),(torso,.75),(leg,.75)]),.34)],9,w)
+v,t,n=part(leg,(.15,-.05,-.75),(1.05,.95,.55),.018,3100); y,z=v[:,1],v[:,2]; w=W(len(v)); k=ss(.50,.12,y-.12*(z+.02)); w[:,IX['hindUpr.L']]=1-k; w[:,IX['hindFoot.L']]=k
+both(v,t,n,np.c_[col_body(v,n),np.maximum(ao(v,n,[(leg,1),(torso,.8),(arm,.8),(head,.5)]),.34)],10,w)
 v,t,n=part(tail,TC-.36,TC+.36,.016,3200); w=W(len(v)); w[:,IX['tail2']]=1; P.append((v,t,n,np.c_[col_tail(v),np.maximum(ao(v,n,[(tail,1),(torso,.8)]),.40)],2,w))
 for k,z in(('curl',6),('sweep',7)):
     f,cv=stalk(k); v,t,n=part(f,cv.min(0)-.25,cv.max(0)+.25,.02,1100); s=np.argmin(np.linalg.norm(v[:,None]-cv[None],axis=-1),1)/24; u=ss(.35,.95,s); h=ss(.22,.0,s)
@@ -72,7 +72,7 @@ for sx in(1,-1):
     for back in(0,1):                                                                                             # round the rim, front and back
         k=1.10 if not back else 1.10; q=np.c_[RA*k*np.cos(a),RB*k*np.sin(a),np.full(120,-.35 if back else .30)]
         add('seam',toear(drop(earcup,q,2,-1 if back else 1))*V(sx,1,1),3,rim=1)
-s=np.linspace(0,1,26); add('seam',drop(torso,np.c_[s*0,.98-.90*s,s*0+1.1],2,1),1,soft=1)
+s=np.linspace(0,1,26); add('seam',drop(torso,np.c_[s*0,.98-.92*s,s*0+1.1],2,1),1,soft=1)
 add('seam',drop(torso,np.c_[s*0,.98-.50*s,s*0-1.1],2,-1),1)
 # the four Venus patterns, all for his own left ear; his right wears its mirror. The sheet's sample couple has scallops on his left, a sprig on his right
 def online(xy,off=.010):
@@ -85,17 +85,17 @@ A0,A1,N=rad(176),rad(-50),12; arc=lambda a,r:np.c_[r*np.cos(a)*1.02,r*np.sin(a)]
 sew('scallops','cord',online(arc(np.linspace(A0,A1,60),.318),.012))
 for i in range(N):
     a0=A0+(A1-A0)*i/N; da=(A1-A0)/N; b=np.linspace(0,np.pi,14); sew('scallops','scallop',online(arc(a0+da*(.5-.46*np.cos(b)),.320+.074*np.sin(b)**.75),.010))
-b=np.linspace(0,1,40)*2*np.pi; sew('teardrop','cord',online(np.c_[.085*np.sin(b)*np.sin(b/2)**1.3,.150*np.cos(b)+.02],.012),r=.020)       # fire: one open teardrop
+b=np.linspace(0,1,40)*2*np.pi; sew('teardrop','cord',online(np.c_[.055+.092*np.sin(b)*np.sin(b/2)**1.3,.155*np.cos(b)+.055],.012),r=.020)       # fire: one open teardrop
 stem=lambda s:np.c_[.095-.13*s+.05*np.sin(s*2.2),-.150+.29*s]; s=np.linspace(0,1,14); sew('sprig','stem',online(stem(s),.006))             # earth: a leafy sprig
 for s0,dx,dy,l in((1.0,-.10,1,.155),(.62,.95,.55,.155),(.28,1,.02,.155),(.50,-.90,.50,.140)):
     q=stem(np.array([s0]))[0]; d=V(dx,dy)/np.hypot(dx,dy); s=np.linspace(0,1,12); sew('sprig','stem',online(q+d*(.055*s)[:,None],.006)); sew('sprig','leaf',online(q+d*(.030+l*s)[:,None],.012),r=.056)
-s=np.linspace(0,1,30); sew('waves','wave',online(np.c_[-.20+.40*s,-.055+.085*np.sin(s*5.2-.5)+.10*s],.012),r=.026)                         # water: one slow wave
+s=np.linspace(0,1,30); sew('waves','wave',online(np.c_[-.150+.40*s,.030+.075*np.sin(s*5.4-.3)+.05*s+.10*np.clip(s-.8,0,1)],.012),r=.028)                         # water: one slow wave
 # ---- Moon marks, on his forehead and cheeks ----
 def onface(xy,off=.012): q=np.c_[xy,np.full(len(xy),1.3)]; return drop(head,q,2,1,off=off)
 MARKS={}
 b=np.linspace(rad(112),rad(368),34); MARKS['crescent']=[dict(k='moon',p=R(onface(np.c_[.004+.118*np.cos(b),2.108+.118*np.sin(b)],.020)),z=0,r=.074)]
 s=np.linspace(0,1,14); MARKS['petals']=[dict(k='petal',p=R(onface(np.c_[x+dx*(s-.5),y+l*(s-.5)],.012)),z=0,r=r) for x,y,dx,l,r in((0,2.17,0,.235,.062),(-.175,2.09,-.09,.165,.046),(.175,2.09,.09,.165,.046),(0,1.965,0,-.130,.044))]
-MARKS['freckles']=[dict(k='freckle',p=R(onface(np.c_[x+(s-.5)*.034,y+0*s],.004)),z=0,r=.019) for m in(1,-1) for x,y in((m*.52,1.44),(m*.63,1.51),(m*.72,1.43),(m*.61,1.35))]
+MARKS['freckles']=[dict(k='freckle',p=R(onface(np.c_[x+(s-.5)*.034,y+0*s],.004)),z=0,r=.026) for m in(1,-1) for x,y in((m*.50,1.40),(m*.61,1.50),(m*.73,1.42),(m*.60,1.32))]
 # ---- face: soft patches that follow his head, for eyes, brows and mouth to be drawn on ----
 def patch(f,c0,R0,U0,xs,ys):
     g=np.stack(np.meshgrid(xs,ys,indexing='xy'),-1).reshape(-1,2); p=c0+g[:,:1]*R0+g[:,1:]*U0; N=nrm(np.cross(R0,U0)); N=N if N[2]>0 else -N; p=p+N*.35
@@ -129,7 +129,7 @@ nodes.append(dict(name='felt-bear',mesh=0,skin=0))
 js=dict(asset=dict(version='2.0',generator='felt bear build_model.py'),scene=0,scenes=[dict(nodes=[0,len(BONES)])],nodes=nodes,
  meshes=[dict(name='felt-bear',primitives=[dict(attributes=at,indices=ii,material=0)])],materials=[dict(name='Felt coat',pbrMetallicRoughness=dict(baseColorFactor=[1,1,1,1],metallicFactor=0,roughnessFactor=1))],
  skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],
- extras=dict(threads=T,eye=EYE,mouth=MOUTH,eyeAt=R(e0[0]),blush=[BLUSH[0],BLUSH[1]],nose=NOSE.tolist(),muzzle=dict(c=MC.tolist(),r=[.366,.292,.268]),venus=VENUS,marks=MARKS,tails={k:dict(pom=R(P_[2])) for k,P_ in STALKS.items()},ear=dict(b=R(EB),u=R(ER[:,0]),d=R(ER[:,1]),n=R(ER[:,2]))))
+ extras=dict(threads=T,eye=EYE,mouth=MOUTH,eyeAt=R(e0[0]),blush=[BLUSH[0],BLUSH[1]],nose=NOSE.tolist(),muzzle=dict(c=MC.tolist(),r=[.340,.282,.252]),venus=VENUS,marks=MARKS,tails={k:dict(pom=R(P_[2])) for k,P_ in STALKS.items()},ear=dict(b=R(EB),u=R(ER[:,0]),d=R(ER[:,1]),n=R(ER[:,2]))))
 while len(bl)%4: bl+=b'\0'
 js['buffers'][0]['byteLength']=len(bl); jb=json.dumps(js,separators=(',',':')).encode(); jb+=b' '*(-len(jb)%4)
 open('felt-bear.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(jb)+len(bl))+struct.pack('<I4s',len(jb),b'JSON')+jb+struct.pack('<I4s',len(bl),b'BIN\0')+bl)

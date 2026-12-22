@@ -39,17 +39,20 @@ def head(p):
     q=p-HC; face=ss(.45,.80,q[...,2])*ss(.80,.45,np.abs(q[...,0]))*ss(.62,.40,q[...,1])  # calmer felt where the eyes go
     return skull(p)+lumps(q)*(1-.80*face)
 # ---------- the muzzle: a short soft bump of smooth felt, sewn on ----------
-MC=V(0,1.455,.72)
-def muzzle(p): return egg(p-MC,.356,.290,.258,.390,.40,2.05,2.0)+.004*noise(p*9)
+MC=V(0,1.455,.775)
+def bump(p): return egg(p-MC,.340,.282,.252,.335,.300,2.05,2.0)
+def muzzle(p):       # the bump, blended onto a thin round patch that follows his face, so its edge is an oval from every side
+    z=np.maximum(p[...,2],.25); u,v=p[...,0]/z/.362,(p[...,1]-1.458)/z; v=v/np.where(v>0,.285,.312); cone=(np.hypot(u,v)-1)*.27
+    return smax(smin(bump(p),skull(p)-.012,.07),np.maximum(cone,.45-p[...,2]),.018)+.004*noise(p*9)
 NOSE=V(0,1.615,1.062)
 def nose(p):
     q=p-NOSE; return smin(ell(q,V(0,.012,0),V(.100,.048,.060)),ell(q,V(0,-.014,.002),V(.078,.050,.060)),.03)
-def face(p): return smin(skull(p),muzzle(p),.03)
+def face(p): return smin(skull(p),bump(p),.05)
 
 # ---------- body, front legs, hind legs: separate pieces, sewn together, so every joint stays open ----------
 def torso(p):
     d=ell(p,V(0,.44,-.045),V(.800,.62,.765)); d=smin(d,ell(p,V(0,.76,.01),V(.64,.36,.60)),.20)
-    return floor(d+lumps(p),p)
+    return d+lumps(p)          # his bottom stays round under the ground, for when he gets up or lies down; the shader flattens it while he sits
 PAW=V(.340,.262,.500)
 def arm(p):      # his left; mirrored for the right
     d=cap(p,V(.525,.80,.06),V(.470,.36,.26),.235,.205)
@@ -74,8 +77,8 @@ def tail(p):
     for c,r in zip(TP,TR): d=smin(d,np.linalg.norm(q-c,axis=-1)-r,.012)
     return np.maximum(d+.004*noise(p*18),-(p[...,1]-.004))
 # Mars's other two tails (CH-05): a stalk that curls up, or a long one that sweeps along the ground, each with the pom-pom at its end
-STALKS=dict(curl=([V(0,.28,-.62),V(.16,.27,-.90),V(.23,.46,-1.10),V(.06,.66,-1.13)],[.150,.135,.125,.115],V(-.10,.82,-1.10)),
-            sweep=([V(0,.24,-.60),V(-.14,.21,-.94),V(-.46,.165,-1.14),V(-.80,.165,-1.12)],[.175,.155,.140,.13],V(-.98,.285,-1.08)))
+STALKS=dict(curl=([V(0,.28,-.62),V(.20,.26,-.90),V(.33,.45,-1.08),V(.14,.64,-1.12)],[.150,.135,.125,.115],V(-.10,.82,-1.10)),
+            sweep=([V(0,.25,-.60),V(-.10,.22,-.90),V(-.36,.175,-1.05),V(-.60,.175,-1.03)],[.170,.155,.140,.13],V(-.78,.285,-1.00)))
 def curve(P,n=25):
     t=np.linspace(0,len(P)-1,n); i=np.minimum(t.astype(int),len(P)-2); f=(t-i)[:,None]; g=lambda k:np.array([P[min(max(j,0),len(P)-1)] for j in k]); a,b,c,d=g(i-1),g(i),g(i+1),g(i+2)
     return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3)
@@ -117,7 +120,7 @@ def ao(p,n,parts):   # parts: (function, how much it counts). Things that move a
     for d in dirs:
         for s,k in((.05,.35),(.12,.35),(.26,.2),(.5,.10)):
             q=p+d*s+n*.01; o+=k*np.clip(1-np.min([1*s-(s-f(q))*w for f,w in parts],0)/s,0,1)
-    gr=np.clip(p[:,1]/.42,0,1); return np.clip(1-o/len(dirs)*1.05,0,1)*(.64+.36*gr)
+    return np.clip(1-o/len(dirs)*1.05,0,1)      # the ground's own shade is added as he moves, in the shader
 # ---------- colour: honey, measured from the sheet ----------
 C=lambda *a:np.array(a,float)/255
 mix=lambda a,b,t:a*(1-t[:,None])+b*t[:,None]

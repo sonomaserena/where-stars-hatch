@@ -14,7 +14,7 @@ const bones=J.nodes.filter((n,i)=>J.skins[0].joints.includes(i)).map(n=>({name:n
 bones.forEach((b,i)=>b.kids.forEach(k=>bones[k].par=i));bones.forEach(b=>{b.rest.copy(b.at);if(b.par>=0)b.rest.add(bones[b.par].rest)});
 const NB=bones.length,mats=Array.from({length:NB},()=>new THREE.Matrix4()),byName=Object.fromEntries(bones.map((b,i)=>[b.name,i]));
 // the sheet's sample couple: scallops on his own left ear, a sprig on his right, a gold crescent, a short tail
-const WEAR={left:'scallops',right:'sprig',mark:'crescent',tail:'short',...(TEST?.wear||{})};
+const WEAR={left:'scallops',right:'sprig',mark:'crescent',tail:'short',...(window.__WEAR||{})};
 if(WEAR.tail!=='short'){const b=bones[byName.tail2],to=X.tails[WEAR.tail].pom,d=[to[0]-b.rest.x,to[1]-b.rest.y,to[2]-b.rest.z];for(let i=0;i<NV;i++)if(zone[i]===2){for(let j=0;j<3;j++)pos[i*3+j]+=d[j];col[i*4+3]=Math.max(col[i*4+3],200)}b.at.add(new THREE.Vector3(...d));b.rest.set(...to)}
 const idx=ALL.filter((_,i)=>{const z=zone[ALL[i-i%3]];return z===6?WEAR.tail==='curl':z===7?WEAR.tail==='sweep':true});
 const U={uFelt:{value:1},uShade:{value:1},uTex:{value:null},uPx:{value:.005},uWide:{value:1.6},uB:{value:mats},uF:{value:new Float32Array(NF)}};
@@ -26,8 +26,11 @@ function woolTile(S=1024){
   const N=1250;for(let i=0;i<N;i++){const x=rnd()*S,y=rnd()*S,len=110+rnd()*100,W=40+rnd()*24,bend=(rnd()<.5?-1:1)*(1.2+rnd()*2.4),a0=rnd()*6.283,n=7,ST=13,hi=.82+rnd()*.30;
     const line=s=>{const q=[];for(let j=0;j<=n;j++){const t=j/n,a=a0+bend*t,rr=len/bend,px=rr*(Math.sin(a)-Math.sin(a0)),py=-rr*(Math.cos(a)-Math.cos(a0)),w=s*W*.5*Math.pow(Math.sin(Math.PI*(.06+.88*t)),.6);q.push([px-Math.sin(a)*w,py+Math.cos(a)*w])}return q};
     wrap(x,y,len+W,()=>{for(let k=0;k<ST;k++){const s=-1+2*k/(ST-1),q=line(s),h=1-Math.pow(Math.abs(s),2.4),l=(70+(112*h+26*s)*hi+(rnd()-.5)*26)|0;g.strokeStyle=`rgb(${l},${l},${l})`;g.lineWidth=W/ST*1.75;g.beginPath();g.moveTo(...q[0]);for(let j=1;j<=n;j++){const p=q[j],e=j<n?[(p[0]+q[j+1][0])/2,(p[1]+q[j+1][1])/2]:p;g.quadraticCurveTo(p[0],p[1],e[0],e[1])}g.stroke()}})}
-  const im=g.getImageData(0,0,S,S),d=im.data,h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
-  const m=S-1;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
+  const im=g.getImageData(0,0,S,S),d=im.data,m=S-1,h=new Float32Array(S*S),b=new Float32Array(S*S),RB=3;
+  // felt has no hard edges: soften each lock where it lies on the next, and keep a little of its grain
+  for(let y=0;y<S;y++){let s=0;for(let k=-RB;k<=RB;k++)s+=d[(y*S+(k&m))*4];for(let x=0;x<S;x++){b[y*S+x]=s;s+=d[(y*S+((x+RB+1)&m))*4]-d[(y*S+((x-RB)&m))*4]}}
+  for(let x=0;x<S;x++){let s=0;for(let k=-RB;k<=RB;k++)s+=b[(k&m)*S+x];for(let y=0;y<S;y++){h[y*S+x]=(s/((2*RB+1)**2)*.62+d[(y*S+x)*4]*.38)/255;s+=b[((y+RB+1)&m)*S+x]-b[((y-RB)&m)*S+x]}}
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
     const dx=h[y*S+((x+6)&m)]-h[y*S+((x-6)&m)]+(h[y*S+((x+2)&m)]-h[y*S+((x-2)&m)])*.8,dy=h[((y+6)&m)*S+x]-h[((y-6)&m)*S+x]+(h[((y+2)&m)*S+x]-h[((y-2)&m)*S+x])*.8;
     d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}
   const t=new THREE.DataTexture(new Uint8Array(d.buffer.slice(0)),S,S);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t}
@@ -44,49 +47,51 @@ vec3 lit(vec3 c,vec3 n,float ao,vec3 v,float on){
   c*=mix(vec3(.60,.38,.22),vec3(1.),smoothstep(0.,1.,pow(a,.72)));
   float rim=pow(1.-clamp(dot(n,v),0.,1.),2.6);
   c=mix(c,vec3(1.,.790,.510),rim*.17*smoothstep(-.7,.5,n.y)*a);
-  return c;}`;
+  return c;}
+vec3 low(float y,float on){return mix(vec3(1.),mix(vec3(.74,.58,.40),vec3(1.),smoothstep(-.04,.40,y)),on);}`;   // close to the ground, less light gets in
 const f3=(...a)=>`vec3(${a.map(x=>x.toFixed(3)).join(',')})`;
 const SKIN=`uniform mat4 uB[${NB}];mat4 skin(vec4 j,vec4 w){return uB[int(j.x+.5)]*w.x+uB[int(j.y+.5)]*w.y+uB[int(j.z+.5)]*w.z+uB[int(j.w+.5)]*w.w;}
 vec3 rest(vec3 p){float f=.012;return p.y<f?vec3(p.x*(1.+(f-p.y)*.10),f-.004*smoothstep(0.,-.5,p.y),p.z):p;}`;   // soft felt flattens where it meets the ground
 // when his mouth opens, the lower half of the muzzle drops with it, and so does the drawing on it
-const JAW=`uniform float uF[${NF}];vec3 jaw(vec3 p){float o=max(uF[10],uF[13]*(.35+.65*uF[16]));p.y-=o*.115*smoothstep(1.50,1.24,p.y);p.z-=o*.020*smoothstep(1.46,1.20,p.y);return p;}`;
+const JAW=`uniform float uF[${NF}];vec3 jaw(vec3 p){float o=max(uF[10],uF[13]*(.35+.65*uF[16]));p.y-=o*.080*smoothstep(1.50,1.24,p.y);p.z-=o*.020*smoothstep(1.46,1.20,p.y);return p;}`;
 const at=(g,n,a,s,z)=>g.setAttribute(n,new THREE.BufferAttribute(a,s,z));
 const bodyG=new THREE.BufferGeometry();at(bodyG,'position',pos,3);at(bodyG,'normal',nor,3);at(bodyG,'color2',col,4,true);at(bodyG,'aJ',jnt,4);at(bodyG,'aW',wgt,4,true);at(bodyG,'aZ',zone,1);bodyG.setIndex(new THREE.BufferAttribute(idx,1));
 const root=new THREE.Group();scene.add(root);
 // where the cream is: a heart-shaped patch on his front, his soles, and his palms. d<0 is cream; the wool's own lumps rag the edge
-const CREAM=[252,216,172],patchAt=(z,x,y,zz,ny)=>{const ax=Math.abs(x);if(z===1&&zz>0)return ax-(y>.72?.375*Math.sqrt(Math.max(0,1-((y-.72)/.42)**2)):.375*(1-Math.min(1,(.72-y)/.52)**1.7));if(z===10&&ny<-.3&&y<.12)return(Math.hypot((ax-.625)/.135,(zz-.035)/.200)-1)*.15;if(z===9&&ny<-.3&&y<.12)return(Math.hypot((ax-.340)/.170,(zz-.560)/.165)-1)*.15;return 1};
+const CREAM=[252,216,172],patchAt=(z,x,y,zz,ny)=>{const ax=Math.abs(x);if(z===1&&zz>0)return ax-(y>.72?.375*Math.sqrt(Math.max(0,1-((y-.72)/.42)**2)):.375*(1-Math.min(1,(.72-y)/.52)**1.7));if(z===10&&ny<-.3&&y<.12)return(Math.hypot((ax-.625)/.135,(zz-.015)/.185)-1)*.15;if(z===9&&ny<-.3&&y<.12)return(Math.hypot((ax-.340)/.160,(zz-.525)/.150)-1)*.15;return 1};
 const PATCH=`float patchAt(float z,vec3 p,float ny){float ax=abs(p.x);if(z>.5&&z<1.5)return p.z<0.?1.:ax-(p.y>.72?.375*sqrt(max(0.,1.-pow((p.y-.72)/.42,2.))):.375*(1.-pow(min(1.,(.72-p.y)/.52),1.7)));
- if(z>9.5)return ny<-.3&&p.y<.12?(length(vec2((ax-.625)/.135,(p.z-.035)/.200))-1.)*.15:1.;if(z>8.5)return ny<-.3&&p.y<.12?(length(vec2((ax-.340)/.170,(p.z-.560)/.165))-1.)*.15:1.;return 1.;}`;
-const skinMat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 color2,aJ,aW;attribute float aZ;varying vec3 vP,vN,vW;varying vec4 vC;varying float vZ;varying vec3 m0,m1,m2;${SKIN}${JAW}
-void main(){vP=position;vN=normal;vC=color2;vZ=aZ;mat4 S=skin(aJ,aW);mat3 M=mat3(modelMatrix)*mat3(S);m0=M[0];m1=M[1];m2=M[2];vec3 q=aZ>7.5&&aZ<8.5?jaw(position):position;vec4 w=modelMatrix*vec4(rest((S*vec4(q,1.)).xyz),1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`
-uniform sampler2D uTex;uniform float uFelt,uShade,uF[${NF}];varying vec3 vP,vN,vW;varying vec4 vC;varying float vZ;varying vec3 m0,m1,m2;${LIGHT}${PATCH}
+ if(z>9.5)return ny<-.3&&p.y<.12?(length(vec2((ax-.625)/.135,(p.z-.015)/.185))-1.)*.15:1.;if(z>8.5)return ny<-.3&&p.y<.12?(length(vec2((ax-.340)/.160,(p.z-.525)/.150))-1.)*.15:1.;return 1.;}`;
+const skinMat=new THREE.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 color2,aJ,aW;attribute float aZ;varying vec3 vP,vN,vW;varying vec4 vC;varying float vZ,vY;varying vec3 m0,m1,m2;${SKIN}${JAW}
+void main(){vP=position;vN=normal;vC=color2;vZ=aZ;mat4 S=skin(aJ,aW);mat3 M=mat3(modelMatrix)*mat3(S);m0=M[0];m1=M[1];m2=M[2];vec3 q=aZ>7.5&&aZ<8.5?jaw(position):position;vec3 sp=(S*vec4(q,1.)).xyz;vY=sp.y;vec4 w=modelMatrix*vec4(rest(sp),1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`
+uniform sampler2D uTex;uniform float uFelt,uShade,uF[${NF}];varying vec3 vP,vN,vW;varying vec4 vC;varying float vZ,vY;varying vec3 m0,m1,m2;${LIGHT}${PATCH}
 void main(){vec3 n=normalize(vN),b=pow(abs(n),vec3(4.));b/=b.x+b.y+b.z;
  float nose=step(4.5,vZ)*step(vZ,5.5),muz=step(7.5,vZ)*step(vZ,8.5),lin=step(3.5,vZ)*step(vZ,4.5),pom=step(1.5,vZ)*step(vZ,2.5);
- float sc=mix(mix(.74,.95,max(lin,pom)),.80,muz),bump=mix(mix(1.40,1.0,lin),.32,muz);bump=mix(bump,.12,nose);vec3 dk=mix(mix(vec3(.78,.60,.40),vec3(.80,.60,.52),lin),vec3(.93,.83,.70),max(muz,pom));
+ float sc=mix(mix(.64,.95,max(lin,pom)),.80,muz),bump=mix(mix(1.30,1.0,lin),.32,muz);bump=mix(bump,.12,nose);vec3 dk=mix(mix(vec3(.78,.60,.40),vec3(.80,.60,.52),lin),vec3(.93,.83,.70),max(muz,pom));
  vec3 q=vP*sc;vec3 tx=texture2D(uTex,q.zy).xyz,ty=texture2D(uTex,q.xz+.37).xyz,tz=texture2D(uTex,q.xy+.71).xyz;
  vec3 g=(vec3(0.,tx.y-.5,tx.x-.5)*b.x+vec3(ty.x-.5,0.,ty.y-.5)*b.y+vec3(tz.x-.5,tz.y-.5,0.)*b.z)*2.;
  vec3 q2=q*3.1+.13;float h2=(texture2D(uTex,q2.zy).z*b.x+texture2D(uTex,q2.xz).z*b.y+texture2D(uTex,q2.xy).z*b.z)-.5;
  float h=(tx.z*b.x+ty.z*b.y+tz.z*b.z)-.47;
- vec3 nn=normalize(n+(g-n*dot(g,n))*bump*uFelt);vec3 c=vC.rgb;
- float pd=patchAt(vZ,vP,n.y),leg=step(8.5,vZ),cream=smoothstep(.010,-.010,pd-h*mix(.085,.03,leg)*uFelt);c=mix(c,${f3(...CREAM.map(x=>x/255))}*mix(1.,.93,smoothstep(.55,.25,vP.y)*(1.-leg)),cream);dk=mix(dk,vec3(.92,.80,.64),cream);
- float k=(h+h2*.22)*uFelt*(1.-.88*nose)*mix(1.,.55,muz)*mix(1.,.75,cream),am=.60;
- if(vZ<.5){vec3 e=(vec3(abs(vP.x),vP.yz)-${f3(X.blush[0],X.blush[1],.35)})/vec3(.235,.185,.9);c=mix(c,vec3(.965,.440,.310),exp(-dot(e,e)*1.1)*smoothstep(.05,.35,vP.z)*uF[17]*.70);}
+ float brow=vZ<.5?exp(-pow(vP.x/.55,2.)-pow((vP.y-1.98)/.34,2.))*smoothstep(.2,.5,vP.z):0.;vec3 nn=normalize(n+(g-n*dot(g,n))*bump*(1.-.45*brow)*uFelt);vec3 c=vC.rgb;
+ float pd=patchAt(vZ,vP,n.y),leg=step(8.5,vZ),cream=smoothstep(.010,-.010,pd-h*mix(.085,.014,leg)*uFelt);c=mix(c,${f3(...CREAM.map(x=>x/255))}*mix(1.,.93,smoothstep(.55,.25,vP.y)*(1.-leg)),cream);dk=mix(dk,vec3(.92,.80,.64),cream);
+ float k=(h+h2*.30)*uFelt*(1.-.88*nose)*mix(1.,.55,muz)*mix(1.,.75,cream)*(1.-.50*brow),am=.60;
+ if(vZ<.5){vec3 bb=(vec3(abs(vP.x),vP.yz)-${f3(X.blush[0],X.blush[1],.35)})/vec3(.225,.175,.9);k*=1.-.55*exp(-dot(bb,bb))*step(0.,vP.z);vec3 e=(vec3(abs(vP.x),vP.yz)-${f3(X.blush[0],X.blush[1],.35)})/vec3(.235,.185,.9);c=mix(c,vec3(.965,.440,.310),exp(-dot(e,e)*1.1)*smoothstep(.05,.35,vP.z)*uF[17]*.70);}
  c=k<0.?mix(c,c*dk,smoothstep(.0,.30,-k)*am*1.45):mix(c,mix(c,mix(vec3(1.,.800,.500),vec3(1.,.93,.82),max(max(muz,pom),cream)),.50),smoothstep(.0,.36,k)*am*1.1);
- vec3 wn=normalize(mat3(m0,m1,m2)*nn),v=normalize(cameraPosition-vW);c=lit(c,wn,vC.a,v,uShade);
+ vec3 wn=normalize(mat3(m0,m1,m2)*nn),v=normalize(cameraPosition-vW);c=lit(c,wn,vC.a,v,uShade)*low(vY,uShade);
  c+=nose*vec3(.30,.20,.14)*pow(max(0.,dot(wn,normalize(vec3(-.15,.90,.55)))),14.)*uShade;
  gl_FragColor=vec4(c,1.);}`});
 const bodyM=new THREE.Mesh(bodyG,skinMat);bodyM.frustumCulled=false;root.add(bodyM);
 // ---- loose wool: soft curls, each rooted on the coat and following the same bones ----
-const COUNT=TEST?.wool||25000,E0=X.eyeAt;
-const GROW={0:{d:1,len:.115,st:.016},1:{d:1,len:.105,st:.016},2:{d:.55,len:.050,st:.02,pale:[255,244,224]},3:{d:.95,len:.080,st:.012},4:{d:.7,len:.070,st:0,pale:[244,172,136]},5:{d:0},6:{d:1,len:.10,st:.03},7:{d:1,len:.10,st:.03},8:{d:.45,len:.050,st:0,pale:[255,238,212]},9:{d:1,len:.105,st:.025},10:{d:1,len:.105,st:.025}};
+const SPOTS=(X.marks[WEAR.mark]||[]).flatMap(m=>m.p.map(q=>[...q,m.r+.022]));   // loose wool keeps clear of his Moon mark
+const COUNT=TEST?.wool||24500,E0=X.eyeAt;
+const GROW={0:{d:1,len:.115,st:.016},1:{d:1,len:.105,st:.016},2:{d:.55,len:.050,st:.02,pale:[255,244,224]},3:{d:.95,len:.080,st:.012},4:{d:.7,len:.070,st:0,pale:[244,172,136]},5:{d:0},6:{d:1,len:.10,st:.03},7:{d:1,len:.10,st:.03},8:{d:.45,len:.050,st:0,pale:[255,238,212]},9:{d:1.2,len:.105,st:.025},10:{d:1.8,len:.105,st:.025}};
 const fur=(()=>{const F=idx.length/3,cdf=new Float32Array(F);let sum=0;const a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
   for(let f=0;f<F;f++){a.fromArray(pos,idx[f*3]*3);b.fromArray(pos,idx[f*3+1]*3).sub(a);c.fromArray(pos,idx[f*3+2]*3).sub(a);sum+=b.cross(c).length()*GROW[zone[idx[f*3]]].d;cdf[f]=sum}
   const iP=new Float32Array(COUNT*3),iS=new Float32Array(COUNT*4),iN=new Int8Array(COUNT*4),iT=new Int8Array(COUNT*4),iC=new Uint8Array(COUNT*4),iJ=new Uint8Array(COUNT*4),iW=new Uint8Array(COUNT*4);let k=0,gd=0;
   while(k<COUNT&&gd++<COUNT*3){const r=rnd()*sum;let lo=0,hi=F-1;while(lo<hi){const m=lo+hi>>1;cdf[m]<r?lo=m+1:hi=m}
     let u=rnd(),v=rnd();if(u+v>1){u=1-u;v=1-v}const w=1-u-v,i0=idx[lo*3],i1=idx[lo*3+1],i2=idx[lo*3+2],z=zone[i0],o=GROW[z],mxA=(q,s,j)=>q[i0*s+j]*w+q[i1*s+j]*u+q[i2*s+j]*v;
     const p=[mxA(pos,3,0),mxA(pos,3,1),mxA(pos,3,2)],ax=Math.abs(p[0]);let near=1,mu=1,cream=z===8||z===2;
-    if(z===0){const y=p[1],zz=p[2],e=zz>.2?Math.hypot((ax-E0[0])/.135,(y-E0[1])/.185):9,mz=zz>.45?Math.hypot(ax/.335,(y-1.455)/.270):9,br=zz>.2?Math.hypot((ax-.42)/.13,(y-2.12)/.06):9;if(e<1||mz<1||br<1)continue;
-      near=Math.min(1,.30+.60*Math.min(e-1,br-1,(mz-1)*1.6+.25))*(ax<.035&&(y>1.7||zz<0)?.4:1);if(zz>.1)mu=Math.min(1,.20+.80*Math.max(0,Math.hypot((ax-X.blush[0])/.22,(y-X.blush[1])/.17)-.5));if(WEAR.mark==='crescent'&&zz>.3&&Math.hypot(p[0],y-2.108)<.20)continue}
+    if(z===0){const y=p[1],zz=p[2],e=zz>.2?Math.hypot((ax-E0[0])/.135,(y-E0[1])/.185):9,mz=zz>.45?Math.hypot(ax/.325,(y-1.458)/.262):9,br=zz>.2?Math.hypot((ax-.42)/.13,(y-2.12)/.06):9;if(e<1||mz<.965||br<1)continue;
+      near=Math.min(1,.34+.62*Math.min(e-1,(br-1)*1.3,(mz-1)*1.6+.20))*(ax<.035&&(y>1.7||zz<0)?.4:1);if(zz>.1)mu=Math.min(1,.20+.80*Math.max(0,Math.hypot((ax-X.blush[0])/.22,(y-X.blush[1])/.17)-.5));if(zz>.3&&SPOTS.some(s=>(s[0]-p[0])**2+(s[1]-y)**2<s[3]*s[3]))continue}
     else if(z===8){const m=Math.hypot(ax/.23,(p[1]-1.45)/.16);if(m<1||p[1]>1.55)continue}
     else if(z===1||z>5){if(p[1]<.035||(z===1&&p[1]>1.02))continue;near=p[1]<.2?.60:z===1&&ax<.035?.4:1}
     const pd=patchAt(z,p[0],p[1],p[2],mxA(nor,3,1));if(pd<.01)cream=true;
@@ -94,7 +99,7 @@ const fur=(()=>{const F=idx.length/3,cdf=new Float32Array(F);let sum=0;const a=n
     const th=rnd()*6.283,q=rnd()*2-1,s1=Math.sqrt(1-q*q);iT[k*4]=s1*Math.cos(th)*127;iT[k*4+1]=s1*Math.sin(th)*127;iT[k*4+2]=q*127;iT[k*4+3]=rnd()*127;
     const stray=rnd()<o.st,lt=rnd(),s=lt<.62?.30+.60*rnd():0,dk=lt>.80?(cream?[.955,.880,.780]:[.900,.780,.600]):[1,1,1],tn=o.pale||(cream?[255,238,208]:[255,200,124]);for(let j=0;j<3;j++){const base=cream&&z!==8&&z!==2?CREAM[j]:mxA(col,4,j);iC[k*4+j]=Math.min(255,(base*(1-s*mu)+tn[j]*s*mu)*dk[j])}iC[k*4+3]=255;
     const big=w>u?(w>v?i0:i2):(u>v?i1:i2);for(let j=0;j<4;j++){iJ[k*4+j]=jnt[big*4+j];iW[k*4+j]=wgt[big*4+j]}
-    iS[k*4]=(stray?o.len*(1.0+rnd()*.7):o.len*(.70+1.0*rnd()))*near;iS[k*4+1]=stray?.08+rnd()*.16:.03+rnd()*.10;iS[k*4+2]=(rnd()<.5?-1:1)*(stray?1+rnd()*2.2:2.2+rnd()*2.6);iS[k*4+3]=rnd()*6.283;k++}
+    iS[k*4]=(stray?o.len*(1.0+rnd()*.7):o.len*(.70+1.0*rnd()))*near;iS[k*4+1]=stray?.08+rnd()*.16:.03+rnd()*.10;iS[k*4+2]=(rnd()<.5?-1:1)*(stray?1+rnd()*2:1.9+rnd()*2.0);iS[k*4+3]=rnd()*6.283;k++}
   const SEG=5,rp=[],ri=[];for(let i=0;i<=SEG;i++){rp.push(i/SEG,-1,0,i/SEG,1,0);if(i<SEG){const n=i*2;ri.push(n,n+1,n+2,n+1,n+3,n+2)}}
   const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(rp),3));g.setIndex(ri);const I=(n,a,z)=>g.setAttribute(n,new THREE.InstancedBufferAttribute(a,n==='iP'?3:4,z));I('iP',iP);I('iS',iS);I('iN',iN,true);I('iT',iT,true);I('iC',iC,true);I('iJ',iJ,false);I('iW',iW,true);g.userData.full=k;g.instanceCount=k;return g})();
 const furMat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:THREE.DoubleSide,vertexShader:`
@@ -103,11 +108,11 @@ void main(){float t=position.x;vec3 N=normalize(iN.xyz),T=normalize(iT.xyz-N*dot
  // a true curl: the thread turns steadily as it goes, so it closes toward a little loop
  float a=k*t;vec3 D=T*cos(a)+Bn*sin(a);vec3 p=iP+(T*sin(a)+Bn*(1.-cos(a)))*(L/k)+N*(lift*L*sin(t*2.6)+.003);vec3 q=D+N*lift*cos(t*2.6);
  mat4 S=skin(iJ,iW);mat3 M=mat3(modelMatrix)*mat3(S);vec3 sp=(S*vec4(p,1.)).xyz;vec4 w=modelMatrix*vec4(rest(sp),1.);vec3 v=normalize(cameraPosition-w.xyz),side=normalize(cross(normalize(M*q),v)+1e-5);
- float wd=(iT.w*iT.w*.0085+.0030)*uWide,mn=uPx*.55,al=min(1.,wd/mn);wd=max(wd,mn);w.xyz+=side*position.y*wd*.5*(1.-.45*t*t);vE=position.y;
- vec3 c=lit(iC.rgb,normalize(M*normalize(N+D*.15)),mix(iN.w,1.,.55*t),v,uShade);float face=dot(normalize(M*N),v);
+ float wd=(iT.w*iT.w*iT.w*.0170+.0034)*uWide,mn=uPx*.55,al=min(1.,wd/mn);wd=max(wd,mn);w.xyz+=side*position.y*wd*.5*(1.-.45*t*t);vE=position.y;
+ vec3 c=lit(iC.rgb,normalize(M*normalize(N+D*.15)),mix(iN.w,1.,.25*t),v,uShade)*low(sp.y,uShade);float face=dot(normalize(M*N),v);
  c=mix(c,vec3(1.,.820,.560),smoothstep(.45,-.1,face)*.20*smoothstep(.45,.95,iN.w));
  vC=vec4(c,al*(.26+.44*fract(ph*3.7))*smoothstep(0.,.08,t)*smoothstep(1.,.72,t)*mix(.45,1.,smoothstep(.0,.35,face))*smoothstep(-.4,.0,face)*smoothstep(-.02,.03,sp.y));
- gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec4 vC;varying float vE;void main(){gl_FragColor=vec4(vC.rgb*(1.05-.13*vE*vE),vC.a);}`});
+ gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec4 vC;varying float vE;void main(){gl_FragColor=vec4(vC.rgb*(1.05-.14*vE*vE+.05*vE),vC.a);}`});
 const furM=new THREE.Mesh(fur,furMat);furM.frustumCulled=false;furM.renderOrder=5;root.add(furM);
 // ---- stitches, ear ornaments and his Moon mark, all one piece, pinned to the nearest felt ----
 const thr=(()=>{const cell=.09,grid=new Map(),K=(x,y,z)=>Math.floor(x/cell)+','+Math.floor(y/cell)+','+Math.floor(z/cell);for(let i=0;i<NV;i++){const k=K(pos[i*3],pos[i*3+1],pos[i*3+2]);(grid.get(k)||grid.set(k,[]).get(k)).push(i)}
@@ -121,7 +126,7 @@ const thr=(()=>{const cell=.09,grid=new Map(),K=(x,y,z)=>Math.floor(x/cell)+','+
     if(t.k==='toe')tube(p,.0105,[150,82,34],2,.88,z,12);
     if(t.k==='scallop')tube(p,.0135,IVORY,4,.88,z,16);if(t.k==='cord')tube(p,t.r||.0145,IVORY,14,.88,z,60,t.r?()=>1:0);if(t.k==='stem')tube(p,.0115,IVORY,4,.90,z,10);
     if(t.k==='leaf')tube(p,t.r,IVORY,0,.98,z,18,leaf(),.40);if(t.k==='wave')tube(p,t.r,IVORY,9,.90,z,40,s=>.42+.58*Math.sin(Math.PI*s)**.6);
-    if(t.k==='moon')tube(p,t.r,GOLD,0,1,z,44,s=>Math.max(.05,Math.sin(Math.PI*s)**.85),.45,1);if(t.k==='petal')tube(p,t.r,[255,222,164],0,1,z,18,leaf(),.45,.5);if(t.k==='freckle')tube(p,t.r,[122,62,26],0,1,z,10,s=>Math.sqrt(Math.max(.02,1-(2*s-1)**2)),.8);
+    if(t.k==='moon')tube(p,t.r,GOLD,0,1,z,44,s=>Math.max(.05,Math.sin(Math.PI*s)**.85),.45,1);if(t.k==='petal')tube(p,t.r,[255,222,164],0,1,z,18,leaf(),.45,.5);if(t.k==='freckle')tube(p,t.r,[92,46,20],0,1,z,10,s=>Math.sqrt(Math.max(.02,1-(2*s-1)**2)),.8);
     if(t.k==='seam'){const cv=new THREE.CatmullRomCurve3(p),T=cv.getLength(),on=t.rim?3:z;tube(p,.0042,t.soft?[226,172,112]:[200,126,58],10,.92,on,110);
       const big=t.soft?.75:1;for(let s=.020;s+.080<T;s+=.070+.034){const q=[],l=.068*(.90+rnd()*.2)*big;let v=near(cv.getPointAt((s+l/2)/T),on);const up=new THREE.Vector3(nor[v*3],nor[v*3+1],nor[v*3+2]);for(let j=0;j<=6;j++){q.push(cv.getPointAt((s+l*j/6)/T).addScaledVector(up,Math.sin(j/6*Math.PI)*.009+.001))}tube(q,.0108*big,t.soft?[238,190,128]:[255,226,170],1.5,.93,on,8)}}}
   const g=new THREE.BufferGeometry();at(g,'position',new Float32Array(P),3);at(g,'normal',new Float32Array(N),3);at(g,'color2',new Uint8Array(C2),4,true);at(g,'aJ',new Uint8Array(Jn),4);at(g,'aW',new Uint8Array(Wt),4,true);at(g,'aT',new Float32Array(Tw),2);g.setIndex(Ix);
@@ -139,7 +144,7 @@ const vec3 THREAD=vec3(.270,.140,.070);const vec2 RAD=vec2(.108,.151);`;
 const faceV=`uniform float uE;varying vec2 vU;${JAW}void main(){vU=uv;vec3 q=position+normal*.012;if(uE!=0.){float cl=uE>0.?max(uF[0],uF[1]):max(uF[5],uF[6]);vec2 r=uv/(RAD*1.15);q+=normal*.036*(1.-smoothstep(.4,1.,cl))*sqrt(max(0.,1.-dot(r,r)));}else q=jaw(q);
  vec4 v=viewMatrix*modelMatrix*vec4(q,1.),near=projectionMatrix*(v+vec4(0.,0.,.05,0.));gl_Position=projectionMatrix*v;gl_Position.z=near.z/near.w*gl_Position.w;}`.replace('uniform float uE;','uniform float uE;const vec2 RAD=vec2(.108,.151);');   // drawn a hair nearer, so the lumps in his felt never poke through
 const eyeFrag=`${FACE}float F(int i){return uE>0.?uF[i]:uF[i+5];}
-void main(){float top=F(0),bot=F(1),tilt=F(2),line=F(3),sz=F(4);vec2 r=RAD*sz,p=vU/r;float x=p.x,cl=max(top,bot),low=smoothstep(.3,1.,bot),bend=mix(-.30,.30,smoothstep(.72,1.,top));bend=mix(bend,.02,line);
+void main(){float top=F(0),bot=F(1),tilt=F(2),line=F(3),sz=F(4);vec2 r=RAD*sz,p=vU/r;float x=p.x,cl=max(top,bot),low=smoothstep(.3,1.,bot),bend=mix(-.30,.30,smoothstep(.72,1.,top));bend=mix(bend,-.09,line);
  float yT=mix(mix(1.3,-.30,top)+x*x*bend,.22-.42*x*x,low)+tilt*x,yB=mix(-1.4,.09-.44*x*x,bot);yB=mix(yB,yT,smoothstep(.62,1.,top));
  float e=(length(p)-1.)*min(r.x,r.y),in_=max(e,max((p.y-yT)*r.y*.85,(yB-p.y)*r.y*.85)),open=1.-smoothstep(.78,1.,cl);vec4 o=vec4(0.);
  // a dark brown eye, warmer toward the bottom, with one soft light near the top
@@ -151,8 +156,8 @@ void main(){float top=F(0),bot=F(1),tilt=F(2),line=F(3),sz=F(4);vec2 r=RAD*sz,p=
  // the lid, a line of thread
  float on=max(smoothstep(.50,.85,cl),line),hl=mix(.95,1.24,smoothstep(.5,1.,cl))+line*.22,xc=clamp(x,-hl,hl);
  float yy=mix(mix(1.3,-.30,top)+xc*xc*bend,.22-.42*xc*xc,low)+tilt*xc,sl=(2.*xc*mix(bend,-.42,low)+tilt)*r.y/r.x,d=length(vec2((x-xc)*r.x,(p.y-yy)*r.y/sqrt(1.+sl*sl)));
- float th=mix(mix(.0125,.0160,smoothstep(.5,1.,cl)),.0165,line)*(1.-.45*smoothstep(.55,1.,abs(xc)/hl))*sqrt(sz);
- vec3 tc=THREAD*(.90+.26*sin((vU.x+vU.y)*240.))*mix(.85,1.30,smoothstep(-th,th,(p.y-yy)*r.y));o=lay(o,tc,aa(d-th)*on);
+ float th=mix(mix(.0125,.0160,smoothstep(.5,1.,cl)),.0195,line)*(1.-.45*smoothstep(.55,1.,abs(xc)/hl))*sqrt(sz);
+ vec3 tc=THREAD*(.95+.10*sin((vU.x+vU.y)*240.))*mix(.85,1.30,smoothstep(-th,th,(p.y-yy)*r.y));o=lay(o,tc,aa(d-th)*on);
  // the eyebrow: a small stitch of rust thread, always there
  int bi=uE>0.?19:21;float bt=uF[bi],bu=uF[bi+1];vec2 b=vU-vec2(.015,.440+bu);float bw=.088,bx=clamp(b.x,-bw,bw),by=.020*(1.-bx*bx/(bw*bw))+bt*bx*.62,bs=bt*.62-.040*bx/(bw*bw),bd=length(vec2(b.x-bx,(b.y-by)/sqrt(1.+bs*bs))),bh=.0098*(1.-.40*smoothstep(.45,1.,abs(bx)/bw));
  o=lay(o,vec3(.690,.330,.110),smoothstep(bh+.012,bh-.002,bd)*.35);o=lay(o,vec3(.640,.285,.095)*(.97+.09*sin((b.x-b.y*.7)*190.))*mix(.86,1.18,smoothstep(-bh,bh,b.y-by)),aa(bd-bh));
@@ -163,12 +168,12 @@ float line(float x,float cu,float sq,float sm,float W){float u=clamp(abs(x)/W,0.
 void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15],tall=uF[16],sm=uF[18],tg=uF[23];vec2 p=vU-vec2(sh,-.030);
  float sm1=clamp(cu*.5+.5,0.,1.),W=mix(.068,.168,sm1)*wide;W=mix(W,.092,sq);vec4 o=vec4(0.);
  float xc=clamp(p.x,-W,W),f=line(xc,cu,sq,sm,W),e=.002,sl=(line(min(xc+e,W),cu,sq,sm,W)-line(max(xc-e,-W),cu,sq,sm,W))/(2.*e),d=length(vec2(p.x-xc,(p.y-f)/sqrt(1.+min(sl*sl,5.))));
- float th=.0084,g=texture2D(uTex,vU*2.3).z-.5;vec3 deep=vec3(.440,.165,.090),tong=vec3(.930,.475,.340);
+ float th=.0084,g=texture2D(uTex,vU*2.3).z-.5;vec3 deep=vec3(.500,.200,.110),tong=vec3(.940,.500,.360);
  // an open mouth hangs from the smile
- float wo=W*.90,D=.06+.235*open,yb=-D*pow(max(0.,1.-p.x*p.x/(wo*wo)),.42),m=max(max(p.y-f,(yb-p.y)*.75),abs(p.x)-wo)+(1.-smoothstep(.02,.12,open))*.05;
+ float wo=W*.90,D=.06+.190*open,yb=-D*pow(max(0.,1.-p.x*p.x/(wo*wo)),.42),m=max(max(p.y-f,(yb-p.y)*.75),abs(p.x)-wo)+(1.-smoothstep(.02,.12,open))*.05;
  // or it's a soft round o, tall for a yawn
- vec2 R0=vec2(.040+.062*tall,.056+.092*tall),q=(p-vec2(0.,-.052-.080*tall))/max(R0*smoothstep(0.,.9,oo),vec2(1e-3));float mo=(length(q)-1.)*R0.x*smoothstep(0.,.5,oo)+(1.-smoothstep(.05,.15,oo))*.05;
- float mm=min(m,mo),big=step(.5,oo),lowT=mix(-D,-.052-.080*tall-R0.y*.95,big),tr=mix(wo*.78,R0.x*.90,big);vec2 tq=(p-vec2(0.,lowT+.005))/vec2(tr,mix(D*.50,R0.y*.85,big));
+ vec2 R0=vec2(.042+.080*tall,.056+.094*tall),q=(p-vec2(0.,-.052-.080*tall))/max(R0*smoothstep(0.,.9,oo),vec2(1e-3));float mo=(length(q)-1.)*R0.x*smoothstep(0.,.5,oo)+(1.-smoothstep(.05,.15,oo))*.05;
+ float mm=min(m,mo),big=step(.5,oo),lowT=mix(-D,-.052-.080*tall-R0.y*.95,big),tr=mix(wo*.78,R0.x*.90,big);vec2 tq=(p-vec2(0.,lowT+.005))/vec2(tr,mix(D*.64,R0.y*.85,big));
  vec3 c=mix(deep*(1.+g*.4),tong*(1.+g*.25),aa((length(tq)-1.)*.05));c*=mix(.74,1.,smoothstep(0.,-.045,p.y-f));o=lay(o,c,aa(mm));o=lay(o,THREAD,aa(abs(mm)-.0060)*step(mm,.03));
  // the tip of his tongue, for when he's concentrating on his feet
  vec2 bq=(p-vec2(.052,-.076))/vec2(.034,.040);float bl=max((length(bq)-1.)*.034,p.y-f);o=lay(o,vec3(.900,.400,.270)*(1.+g*.2)*mix(.82,1.06,smoothstep(.2,-.6,bq.y)),aa(bl)*tg*(1.-smoothstep(.02,.2,max(open,oo))));
@@ -179,20 +184,20 @@ for(const[p,sx,f,e]of[[X.eye,1,eyeFrag,1],[X.eye,-1,eyeFrag,-1],[X.mouth,1,mouth
 // ---- ground shadow ----
 const shU={uA:{value:1}},sh=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:shU,transparent:true,depthWrite:false,vertexShader:`varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uA;varying vec2 v;void main(){float r=length(v);float a=pow(max(0.,1.-r),1.15)*.40+smoothstep(.70,.18,r)*.26*uA;gl_FragColor=vec4(.62,.42,.30,a*mix(.55,1.05,uA));}`}));sh.rotation.x=-Math.PI/2;sh.position.y=.002;const shG=new THREE.Group();shG.add(sh);scene.add(shG);
 // ---- put a pose on the bones ----
-const q=new THREE.Quaternion(),eu=new THREE.Euler(),v1=new THREE.Vector3(),v2=new THREE.Vector3(1,1,1),L=new THREE.Matrix4(),IB=bones.map(b=>new THREE.Matrix4().makeTranslation(-b.rest.x,-b.rest.y,-b.rest.z));
+const q=new THREE.Quaternion(),qe=new THREE.Quaternion(),XA=new THREE.Vector3(1,0,0),eu=new THREE.Euler(),v1=new THREE.Vector3(),v2=new THREE.Vector3(1,1,1),L=new THREE.Matrix4(),IB=bones.map(b=>new THREE.Matrix4().makeTranslation(-b.rest.x,-b.rest.y,-b.rest.z));
 const order=[];(function go(i){order.push(i);bones[i].kids.forEach(go)})(0);
-function apply(p,place=[0,0,0,0]){for(const i of order){const b=bones[i],o=p[b.name]||{},r=o.r||[0,0,0],t=o.t||[0,0,0],s=o.s||[1,1,1];eu.set(r[0],r[1],r[2],'YXZ');q.setFromEuler(eu);v1.set(b.at.x+t[0],b.at.y+t[1],b.at.z+t[2]);v2.set(s[0],s[1],s[2]);L.compose(v1,q,v2);b.par>=0?b.w.multiplyMatrices(bones[b.par].w,L):b.w.copy(L);mats[i].multiplyMatrices(b.w,IB[i])}
+function apply(p,place=[0,0,0,0,0]){for(const i of order){const b=bones[i],o=p[b.name]||{},r=o.r||[0,0,0],t=o.t||[0,0,0],s=o.s||[1,1,1];eu.set(r[0],r[1],r[2],'YXZ');q.setFromEuler(eu);if(o.w)q.premultiply(qe.setFromAxisAngle(XA,o.w));v1.set(b.at.x+t[0],b.at.y+t[1],b.at.z+t[2]);v2.set(s[0],s[1],s[2]);L.compose(v1,q,v2);b.par>=0?b.w.multiplyMatrices(bones[b.par].w,L):b.w.copy(L);mats[i].multiplyMatrices(b.w,IB[i])}
   headO.matrix.copy(mats[byName.head]);headO.matrixWorldNeedsUpdate=true;U.uF.value.set(p.f);
-  const ry=p.yaw+place[2],air=p.air||0,f=place[3];root.rotation.y=ry;root.position.set(place[0],0,place[1]);shG.position.set(place[0],0,place[1]);shG.rotation.y=ry;shU.uA.value=1-air*.9;const k=1-air*.12;sh.scale.set((1.36+f*.10)*k,(1.30+f*.24)*k,1);sh.position.z=.02}
+  const ry=p.yaw+place[2],air=p.air||0,f=place[3],g=place[4]||0;root.rotation.y=ry;root.position.set(place[0],0,place[1]);shG.position.set(place[0],0,place[1]);shG.rotation.y=ry;shU.uA.value=1-air*.9;const k=1-air*.12;sh.scale.set((1.36+f*.24-g*.10)*k,(1.30+f*.06+g*.40)*k,1);sh.position.set(f*.34,.002,.02-f*.04-g*.22)}
 // ---- camera ----
-let userYaw=0,userPitch=0,zoom=1,D0=14,wide=0,low=0;const EL=11*Math.PI/180;
+let userYaw=0,userPitch=0,zoom=1,D0=14,wide=0,low=0,aimAt=null;const EL=11*Math.PI/180;
 let NAV=0;   // how much of the screen the buttons take, from the bottom
 const seen=()=>Math.max((TEST?.vis||3.30)*cam.userData.k,TEST?0:3.75/(1-NAV));   // units from top to bottom of the screen
-function view(){const e=EL+userPitch,vis0=seen(),d=D0*(1+wide*.42)/zoom,ty=1.38-(TEST?0:NAV*.5*vis0*(1+wide*.42)/zoom*.92);const T=new THREE.Vector3(0,ty-wide*.12-low*.38*(1-NAV),0);cam.position.set(Math.sin(userYaw)*Math.cos(e)*d,Math.sin(e)*d+T.y,Math.cos(userYaw)*Math.cos(e)*d);cam.lookAt(T);U.uPx.value=vis0*(1+wide*.42)/zoom/(cam.userData.h)}
+function view(){const e=EL+userPitch,vis0=seen(),d=D0*(1+wide*.42)/zoom,ty=1.38-(TEST?0:NAV*.5*vis0*(1+wide*.42)/zoom*.92);const T=aimAt?new THREE.Vector3(aimAt[0]*Math.cos(userYaw),aimAt[1],-aimAt[0]*Math.sin(userYaw)):new THREE.Vector3(0,ty-wide*.12-low*.38*(1-NAV),0);cam.position.set(Math.sin(userYaw)*Math.cos(e)*d,Math.sin(e)*d+T.y,Math.cos(userYaw)*Math.cos(e)*d);cam.lookAt(T);U.uPx.value=vis0*(1+wide*.42)/zoom/(cam.userData.h)}
 function size(w,h,dpr){R.setPixelRatio(dpr);R.setSize(w,h,false);cam.aspect=w/h;cam.userData.k=h/w;cam.userData.h=h*dpr;D0=seen()/2/Math.tan(13*Math.PI/180);cam.updateProjectionMatrix();view()}
 const layer={fuzz:v=>furM.visible=v,felt:v=>U.uFelt.value=+v,shade:v=>{U.uShade.value=+v;sh.visible=v},stitch:v=>thr.visible=v,face:v=>headO.visible=v,back:h=>R.setClearColor(new THREE.Color(h),1)};
 const RAD=1.15;   // he walks a small ring
-window.BEAR={size,layer,MOODS,info:()=>R.info.render,orbit(a,b,w=0,z=1){userYaw=a;userPitch=b;wide=w;zoom=z;view()},show(mode,t=0,k=1,yaw){let p,pl=[0,0,0,0];if(mode==='look')p=look(t);else if(mode==='rest')p=look(0,1);else if(mode==='belly')p=belly(t);else if(mode==='nap'){p=mix(look(0,1),nap(t),k);pl[3]=k}else if(mode==='walk')p=walk(t,.8);else if(mode==='hop')p=hop(t);else if(mode==='stretch')p=stretch(t);else if(mode==='paw')p=pawpat(t);else if(mode==='pat')p=plus(look(0,1),lean(t));else p=mix(look(0,1),mood(mode,t),k);if(yaw!=null)p.yaw=yaw;apply(p,pl);R.render(scene,cam)}};
+window.BEAR={size,layer,MOODS,aim(x,y){aimAt=x==null?null:[x,y];view()},info:()=>R.info.render,orbit(a,b,w=0,z=1){userYaw=a;userPitch=b;wide=w;zoom=z;view()},show(mode,t=0,k=1,yaw){let p,pl=[0,0,0,0];if(mode==='look')p=look(t);else if(mode==='rest')p=look(0,1);else if(mode==='belly')p=belly(t);else if(mode==='nap'){p=mix(look(0,1),nap(t),k);pl[3]=k}else if(mode==='walk'){p=walk(t,.8);pl[4]=1}else if(mode==='hop')p=hop(t);else if(mode==='stretch')p=stretch(t);else if(mode==='paw')p=pawpat(t);else if(mode==='pat')p=plus(look(0,1),lean(t));else p=mix(look(0,1),mood(mode,t),k);if(yaw!=null)p.yaw=yaw;apply(p,pl);R.render(scene,cam)}};
 if(!TEST){let dpr=Math.min(devicePixelRatio||1,2.5);const fit=()=>{NAV=Math.min(.5,document.querySelector('nav').offsetHeight/innerHeight);size(innerWidth,innerHeight,dpr)};
   let T=0,last=0,mode='sit',feel=null,shown=null,age=0,kM=0,ang=0,ph=0,patT=0,slow=0,n=0,cut=1;const now={hop:0,stretch:0,paw:0},K={belly:0,walk:0,nap:0,hop:0,stretch:0,paw:0},still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const paint=()=>{document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode&&!(mode==='sit'&&feel)));document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===feel))};
@@ -210,6 +215,6 @@ if(!TEST){let dpr=Math.min(devicePixelRatio||1,2.5);const fit=()=>{NAV=Math.min(
     const w=sm(K.walk),nn=sm(K.nap);wide=w;low=nn;if(!still&&w>0){ph+=dt*w/STEP;ang+=dt*w*STRIDE/STEP/RAD}
     let p=look(T,sm(Math.max(kM,K.paw,K.hop,K.stretch)));if(K.belly)p=mix(p,belly(T),sm(K.belly));if(shown)p=mix(p,mood(shown,T,age),sm(kM));if(K.hop)p=mix(p,hop(now.hop),sm(K.hop));if(K.paw)p=mix(p,pawpat(now.paw),sm(K.paw));if(K.stretch)p=mix(p,stretch(now.stretch),sm(K.stretch));p=mix(mix(p,walk(ph,T),w),nap(T),nn);if(patT>0){patT=Math.max(0,patT-dt/PAT);p=plus(p,lean(1-patT))}
     // from sitting at the middle out to the ring and back, always facing the way he walks
-    const px=Math.cos(ang)*RAD*w,pz=Math.sin(ang)*RAD*w*.8,hd=Math.atan2(-Math.sin(ang),Math.cos(ang)*.8);apply(p,[px,pz,hd*w,nn]);view();
+    const px=Math.cos(ang)*RAD*w,pz=Math.sin(ang)*RAD*w*.8,hd=Math.atan2(-Math.sin(ang),Math.cos(ang)*.8);apply(p,[px,pz,hd*w,nn,w]);view();
     if(raw<.5){slow+=raw;if(++n===45){const f=slow/n;n=slow=0;if(f>.030&&cut>.35){cut-=.2;fur.instanceCount=Math.round(fur.userData.full*cut);if(dpr>1.6){dpr=1.6;fit()}}}}
     R.render(scene,cam)};requestAnimationFrame(loop)}
