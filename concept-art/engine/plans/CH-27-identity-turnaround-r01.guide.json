@@ -1,0 +1,299 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-27-identity-turnaround-r01",
+  "planSha256": "7b05dc12fdd9bd9a67098ffde5d16d745da6686230a06924267dd29840cf3aa4",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact Wisp: mysterious luminous nonhuman being, floating round teardrop body, warm moon-pearl felt face, dark oval bead eyes, tiny mouth and rosy cheeks, lavender felt layered scalloped gauze-look mantle with subtle cream/gold embroidery, two small matching side flaps, one continuous upward curled flame tuft, delicate tapered cream thread fringe below, restrained pearl-and-amber glow from between lower scallops. Fixed colors; no chart variation, feet, legs, wings, new anatomy, age, origin or collectible relationship.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Moon Pearl",
+      "hex": "#E6DADB",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Pale Lilac",
+      "hex": "#C7C5E0",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Blue Lilac",
+      "hex": "#B1A9D1",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Face",
+      "hex": "#F7E6D3",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Violet Tint",
+      "hex": "#DCC0DB",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Soft Amber",
+      "hex": "#EFC28B",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Fringe Thread",
+      "hex": "#ECD6C3",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Dark Bead",
+      "hex": "#4F4A51",
+      "valueSource": "Median from approved art; illustrative, not final."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "role": "Approved original Wisp and standalone construction and glow studies.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Illustrative relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-27 — Wisp",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Hover front-on: full flame tuft, moon-pearl face, symmetrical small flaps, tiered embroidered mantle, delicate cream fringe and gentle amber light, no legs.",
+      "purpose": "Front",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Rotate the same floating body 45 degrees; face, flap and lower scallops remain consistent.",
+      "purpose": "Three-quarter",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True right-facing profile with only near eye, rounded body, near flap, layered mantle and hanging fringe.",
+      "purpose": "Side",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True rear, lavender overlapping scallops uninterrupted, no face; same tuft and fringe and narrow soft light between lower layers.",
+      "purpose": "Back",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Illustrative small Wisp hovering beside accepted adult doll on common floor shadow level. No canonical height or measured distance.",
+      "purpose": "Relative scale",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Sepia schematic front silhouette with side flaps modestly opened to show layered contours without inventing internal anatomy.",
+      "purpose": "Open front",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit, anatomy or attachment claims."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Sepia side outline showing tuft and mantle thickness, air gap under fringe; no leg, hidden limb or internal structure.",
+      "purpose": "Open side",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit, anatomy or attachment claims."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Layer joins",
+      "required": true,
+      "subject": "Three separate original component outlines: curled tuft contour, unit of layered scallops, tapered fringe threads. No new assembly specification.",
+      "purpose": "Layer joins",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit, anatomy or attachment claims."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Pearl felt",
+      "required": true,
+      "subject": "Moon-pearl wool face surface with blush, eye and felt texture.",
+      "purpose": "Pearl felt",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Gauze-look felt",
+      "required": true,
+      "subject": "Close-up original lavender embroidered scallops, stitched margins, warm highlights.",
+      "purpose": "Gauze-look felt",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Tuft and thread",
+      "required": true,
+      "subject": "Continuous curled lilac wool tuft and fine cream embroidery thread.",
+      "purpose": "Tuft and thread",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Soft glow",
+      "required": true,
+      "subject": "Warm amber light subtle through lower scallop gaps with cream fringe, never chart colored.",
+      "purpose": "Soft glow",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Drifting tilt",
+      "required": true,
+      "subject": "Float gently inclined as a whole, fringe hangs softly, no feet.",
+      "purpose": "Drifting tilt",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Behind the tree",
+      "required": true,
+      "subject": "Small Wisp partially hidden behind an illustrated tree, one face edge and one eye visible, no player pursuit implied.",
+      "purpose": "Behind the tree",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Moth nearby",
+      "required": true,
+      "subject": "Wisp at comfortable distance orienting gently toward one resting moth, mild warmer amber light, no capture.",
+      "purpose": "Moth nearby",
+      "from": "CH-27 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Model scale, tuft/fringe attachment and motion, clearance, lighting and runtime validation remain unverified.",
+    "Glow-state study is separate; preserve original dimmed/resting/brightened reference."
+  ]
+}

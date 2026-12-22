@@ -1,0 +1,118 @@
+{
+  "plan": "CH-27-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-27 turnaround supplement §4",
+  "consistency": "Exact Wisp: mysterious luminous nonhuman being, floating round teardrop body, warm moon-pearl felt face, dark oval bead eyes, tiny mouth and rosy cheeks, lavender felt layered scalloped gauze-look mantle with subtle cream/gold embroidery, two small matching side flaps, one continuous upward curled flame tuft, delicate tapered cream thread fringe below, restrained pearl-and-amber glow from between lower scallops. Fixed colors; no chart variation, feet, legs, wings, new anatomy, age, origin or collectible relationship.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "role": "Approved original Wisp and standalone construction and glow studies.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Illustrative relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign, chart colors, legs, feet, wings, origin or gameplay claims."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit, anatomy or attachment claims."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Moon Pearl",
+      "hex": "#E6DADB",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Pale Lilac",
+      "hex": "#C7C5E0",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Blue Lilac",
+      "hex": "#B1A9D1",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Cream Face",
+      "hex": "#F7E6D3",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Violet Tint",
+      "hex": "#DCC0DB",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Soft Amber",
+      "hex": "#EFC28B",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Fringe Thread",
+      "hex": "#ECD6C3",
+      "valueSource": "Median from approved art; illustrative, not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Dark Bead",
+      "hex": "#4F4A51",
+      "valueSource": "Median from approved art; illustrative, not final."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-27 — Wisp",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-27",
+    "revision": 1,
+    "category": "people",
+    "title": "Wisp — Turnaround Supplement",
+    "sourceCommit": "90e43c575eaa910c830910d8868c5a2bd17e2f0e",
+    "references": [
+      "concept-art/characters/CH-27-wisp.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Moon Pearl, Pale Lilac, Blue Lilac, Cream Face, Violet Tint, Soft Amber, Fringe Thread, Dark Bead",
+    "scale": "Illustrative only; no final size.",
+    "states": "Four hovering views, layer schematics, three gestures.",
+    "clearances": "Unmeasured. No new anatomy or rig decisions.",
+    "variation": "Fixed pearl-and-amber glow; no redesign.",
+    "sourceStatus": "CH-27 and Resident Bible II §11 govern; concept only."
+  }
+}

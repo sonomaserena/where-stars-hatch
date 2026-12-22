@@ -1,0 +1,31 @@
+{
+  "code": "CH-27",
+  "revision": 1,
+  "category": "people",
+  "title": "Wisp — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "commit": "90e43c575eaa910c830910d8868c5a2bd17e2f0e"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "90e43c575eaa910c830910d8868c5a2bd17e2f0e"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "90e43c575eaa910c830910d8868c5a2bd17e2f0e"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "90e43c575eaa910c830910d8868c5a2bd17e2f0e"
+    }
+  ],
+  "identity": "Exact Wisp: mysterious luminous nonhuman being, floating round teardrop body, warm moon-pearl felt face, dark oval bead eyes, tiny mouth and rosy cheeks, lavender felt layered scalloped gauze-look mantle with subtle cream/gold embroidery, two small matching side flaps, one continuous upward curled flame tuft, delicate tapered cream thread fringe below, restrained pearl-and-amber glow from between lower scallops. Fixed colors; no chart variation, feet, legs, wings, new anatomy, age, origin or collectible relationship.",
+  "materials": "Moon Pearl, Pale Lilac, Blue Lilac, Cream Face, Violet Tint, Soft Amber, Fringe Thread, Dark Bead",
+  "scale": "Illustrative only; no final size.",
+  "states": "Four hovering views, layer schematics, three gestures.",
+  "clearances": "Unmeasured. No new anatomy or rig decisions.",
+  "variation": "Fixed pearl-and-amber glow; no redesign.",
+  "sourceStatus": "CH-27 and Resident Bible II §11 govern; concept only."
+}
