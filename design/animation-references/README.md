@@ -80,7 +80,7 @@ File: [bunny-hatchling-motion-reference.mp4](bunny-hatchling-motion-reference.mp
 
 Borrow: the ears on landing. They trail behind in the air. When the front paws touch down they swing forward over the face, furthest about a quarter second later, and stand up again about half a second after touchdown. The first two hops both do this, so the timing can be trusted. Borrow the sleepy ears and the one-ear fold too.
 
-It starts and ends in the same pose, at the same angle and nearly the same size, about 25 pixels further right. Don't copy the leafy sprig in the ear, which has more leaves than the sheet's teardrops, or the ear markings while it faces right (see below).
+It starts and ends in the same pose, at the same angle and nearly the same size, about 25 pixels further right. The ear patterns aren't a guide to anything; the charts set those (see below).
 
 ## CH-28 Bunny Budling — Motion study
 File: [bunny-budling-motion-reference.mp4](bunny-budling-motion-reference.mp4). Made by Pilcrow the same day, in the same format, from the approved CH-28 turnaround and the corrected expression sheets. Stored unchanged. Serena says the clip is good. Read the same way, with the first hop, the turn and the startled and content faces read closer.
@@ -99,7 +99,9 @@ In the first hop of each clip, the near ear's scallops turn into teardrops. The 
 
 The cause is in the approved turnarounds. On both sheets, the front view puts the teardrops on the bunny's own left ear. The three-quarter and side views face right, so they show its right side, yet they draw the left ear's teardrops there. CH-28 does the same with the peach bud. Muse followed one view and then the other.
 
-Build from the front view. CH-28's back view, its ear labels and its [written plan](../../concept-art/engine/plans/CH-28-turnaround-r01.md) agree with it: teardrops and peach on the bunny's left, scallops and lavender on its right. The CH-06 expression sheet agrees too, and says the markings "stay on their own ears." The approved sheets themselves are unchanged.
+**The patterns belong to the couple, not to the bunny.** For every companion, the charts choose the ear or frill pattern, the wing-bud colours, the Moon marks and the tail, as [`traits.js`](../../game/src/core/traits.js) and [the CH-28 plan](../../concept-art/engine/plans/CH-28-turnaround-r01.md) set out. The sheets only show one invented pair: a fire Venus's teardrops on the first person's side, the creature's left, and an air Venus's scallops on the second person's side, its right. Don't model any of these patterns or colours as fixed.
+
+What stays fixed is whose side is whose. The game already keeps the first person's pattern on the left and the second person's on the right, so the swap in the clips changes nothing we take from them. Use the clips for movement and the charts for markings.
 
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
