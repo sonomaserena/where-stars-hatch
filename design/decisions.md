@@ -538,7 +538,7 @@ All four hatchlings have drifted, not only the axolotl ([side by side](look-chec
 
 **What this settles.**
 
-- The axolotl Hatchling's look is the felt axolotl test, with CH-07 behind it for everything the test doesn't show: frill ornaments, Moon marks, tails and colour pairs. The model `hatchling-axolotl.glb` is retired as a guide to her look. It stays in the game until her replacement is ready.
+- The axolotl Hatchling's look is the [felt axolotl test](../experiments/felt-axolotl/README.md), with CH-07 behind it for everything the test doesn't show: frill ornaments, Moon marks, tails and colour pairs. The model `hatchling-axolotl.glb` is retired as a guide to her look. It stays in the game until her replacement is ready.
 - The fox, bear and bunny Hatchlings are to be brought to their own approved sheets.
 - Plans that call a production model the identity anchor, or ask for art that matches the model, are superseded on that point. Approved artwork made from them stands.
 

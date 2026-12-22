@@ -2,7 +2,7 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
-> **Update, December 22, 2026, later: the art leads, the model follows ([D-075](../design/decisions.md#d-075--the-art-leads-the-model-follows)). Start here.** All four hatchlings have drifted from Serena's approved sheets ([side by side](../design/look-check/2026-12-22-hatchlings-against-sheets.jpg)). Don't read "accepted" in any note below as approval of a model's colours, eyes, shape or material. The axolotl Hatchling is being rebuilt outside the game to the felt look Serena chose; no model in the game has changed yet. Before showing her any companion work, put it beside its sheet.
+> **Update, December 22, 2026, later: the art leads, the model follows ([D-075](../design/decisions.md#d-075--the-art-leads-the-model-follows)). Start here.** All four hatchlings have drifted from Serena's approved sheets ([side by side](../design/look-check/2026-12-22-hatchlings-against-sheets.jpg)). Don't read "accepted" in any note below as approval of a model's colours, eyes, shape or material. The axolotl Hatchling is being rebuilt [outside the game](../experiments/felt-axolotl/README.md) to the felt look Serena chose; no model in the game has changed yet. Before showing her any companion work, put it beside its sheet.
 
 > **Update, December 22, 2026: hatchling looks and the Test room.** All of this is on main and deployed to the private test page.
 >
