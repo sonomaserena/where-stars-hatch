@@ -61,6 +61,46 @@ Compared frame by frame with our clip:
 
 Our clip was filmed before the eyes were set against the cheeks (`81ea93b`), so its bulging eyes are out of date.
 
+## CH-06 Bunny Hatchling — Motion study
+File: [bunny-hatchling-motion-reference.mp4](bunny-hatchling-motion-reference.mp4). Made by Pilcrow, Serena's Muse, December 22, 2026, from the approved CH-06 turnaround and expression sheets. Thirty seconds, 24 frames a second, 720 × 1280, still camera, plain white. Stored unchanged. Serena says the clip is good. Claude Code read it from stills twice a second, with the first hop, the landing of the second and the turn read closer. Times are approximate.
+
+| Time | What happens |
+|---|---|
+| 0–2 s | Rest |
+| 2–7.5 s | Three hops, facing right |
+| 7.8–9.3 s | Two quick hops bring it round to face left. The back shows for about a third of a second |
+| 9.5–11.5 s | Curious: head tilted, one ear folded |
+| 12–13 s | Happy |
+| 13.5–15 s | Sleepy, both ears down |
+| 15.5–17 s | Startled |
+| 17.5–18.5 s | Content, paws tucked to the chest |
+| 19–21.5 s | One ear folds, then the other |
+| 22.5–27 s | Nap, waking at the end |
+| 27.5–30 s | Shakes out and returns to rest |
+
+Borrow: the ears on landing. They trail behind in the air. When the front paws touch down they swing forward over the face, furthest about a quarter second later, and stand up again about half a second after touchdown. The first two hops both do this, so the timing can be trusted. Borrow the sleepy ears and the one-ear fold too.
+
+It starts and ends in the same pose, at the same angle and nearly the same size, about 25 pixels further right. Don't copy the leafy sprig in the ear, which has more leaves than the sheet's teardrops, or the ear markings while it faces right (see below).
+
+## CH-28 Bunny Budling — Motion study
+File: [bunny-budling-motion-reference.mp4](bunny-budling-motion-reference.mp4). Made by Pilcrow the same day, in the same format, from the approved CH-28 turnaround and the corrected expression sheets. Stored unchanged. Serena says the clip is good. Read the same way, with the first hop, the turn and the startled and content faces read closer.
+
+Borrow: the heavy ears. They stream back in the hop, float up as the body comes down, and drop to the cheeks about a quarter second after the front paws land. Borrow the way each ear lifts and bends on its own (19.5–21.5 s), and the flat-out nap with an ear over the paws (23.5–27.5 s).
+
+The wing buds hold up. They sit at the shoulders in every still, and never close across the chest like a collar.
+
+Don't copy:
+
+- **The face after about 15 seconds.** The startled face gains eyelashes, eyebrows and whites around the eyes. The sheet has plain dark ovals. They return for the ear folds (19–22 s), then the lashes come back in the nap and stay to the end. Take every expression from the sheet.
+- **The ending.** It starts on all fours at three-quarters and ends sitting upright, feet forward, nearly facing us, with half-closed eyes. It can't loop.
+
+## Both bunnies — the markings change sides
+In the first hop of each clip, the near ear's scallops turn into teardrops. The Budling's near bud turns from lavender to peach at the same moment, about 2.7 seconds in.
+
+The cause is in the approved turnarounds. On both sheets, the front view puts the teardrops on the bunny's own left ear. The three-quarter and side views face right, so they show its right side, yet they draw the left ear's teardrops there. CH-28 does the same with the peach bud. Muse followed one view and then the other.
+
+Build from the front view. CH-28's back view, its ear labels and its [written plan](../../concept-art/engine/plans/CH-28-turnaround-r01.md) agree with it: teardrops and peach on the bunny's left, scallops and lavender on its right. The CH-06 expression sheet agrees too, and says the markings "stay on their own ears." The approved sheets themselves are unchanged.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

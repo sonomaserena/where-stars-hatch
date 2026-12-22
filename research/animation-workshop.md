@@ -110,8 +110,9 @@ The study shows how a whole character moves, for whoever models and rigs it. The
 
 **Checks before it's used**
 
-- The first and last frames match in pose, angle, size and position. If the character drifts, retake it within the allowance. Both bunny clips drifted a little in the hops and ended nearer the front than they began, and neither showed the back, by Pilcrow's own report.
-- The design matches the approved sheet.
+- The first and last frames match in pose, angle, size and position. If the character drifts, retake it within the allowance. The bunny Hatchling came back to its opening pose. The Budling ended in a different one ([notes](../design/animation-references/README.md#ch-28-bunny-budling--motion-study)).
+- The design matches the approved sheet all the way through, faces included. The Budling picked up eyelashes halfway.
+- Left and right markings stay on their own sides. Before asking for a study, check that the sheet's side views agree with its front. Both bunny sheets disagree, and the clips swapped the markings mid-hop.
 - Every gap and joint named above can be seen.
 - An action is trusted only when it repeats the same way. A clip can contradict itself, as the axolotl's two turns did.
 

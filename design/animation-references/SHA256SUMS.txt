@@ -4,3 +4,5 @@
 03a93f0aadd75bb9b274ce827ca72f7353dce74ffab3fcc10ed6d37ce017f240  axolotl-turn-readable-01.mp4
 3e4ea6046da5c1d8201409ac7bf008a36369164ad907aca82930b41390006dc0  axolotl-turn-in-game-02.mp4
 448ed001c61914c6da6147ae3b614ca579fd95accd8802f1486b9147b27624a0  axolotl-felt-dress-rehearsal.mp4
+bb6bf48ef036fe9a982c9b7b51092bf454696d7e1f6bf2680d1d6a064a3b43f7  bunny-hatchling-motion-reference.mp4
+28104dd38ac74cad837623559b452a66d894e0fac8dbd0131133f6b7dc91f6d3  bunny-budling-motion-reference.mp4
