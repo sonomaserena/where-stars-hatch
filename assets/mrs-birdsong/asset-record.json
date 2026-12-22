@@ -90,11 +90,15 @@
       "sha256": "5aa6c6c6f9219dba24ae6be00c5afabe762650a5abf79f8534bfed160238a308"
     },
     {
-      "path": "experiments/felt-mrs-birdsong/mrs-birdsong-r01.glb",
-      "sha256": "341b1b997f638153f41b18597121b6dfeb20e83b3e56165cf469934e75b0c648"
+      "path": "experiments/felt-mrs-birdsong/felt-mrs-birdsong.glb",
+      "sha256": "e3460e68cf1c44bda628eb496b847239a0dc0ace795f803d9ad020442ee0d7f6"
     }
   ],
-  "failures": [],
+  "failures": [
+    "Round 1, colour only: read as smooth clay. Serena rejected the texture.",
+    "Round 2, first try: loose fibres too long, the knit disappeared. Shortened.",
+    "Round 2: the draft's knit was too shallow to shade. Deepened in build_model.py."
+  ],
   "measurements": {
     "credits": 20,
     "elapsedMinutes": null,
@@ -110,7 +114,10 @@
     "seasonVariants": [],
     "tintContract": "",
     "lightingProfile": "",
-    "comparisonEvidence": [],
+    "comparisonEvidence": [
+      "experiments/felt-mrs-birdsong/look.jpg",
+      "experiments/felt-mrs-birdsong/near.jpg"
+    ],
     "deviceMeasurements": null
   }
 }

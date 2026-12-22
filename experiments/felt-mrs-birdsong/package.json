@@ -1,0 +1,6 @@
+{
+  "name": "felt-mrs-birdsong",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "0.188.0" }
+}
