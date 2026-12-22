@@ -29,7 +29,7 @@ And from Button's: seven takes is a lot for one week's video limit, so keep the 
 | Done | Mrs. Birdsong (CH-02) | | Telescope, beret and mending | [Clip notes](../design/animation-references/README.md) |
 | Done | The Angler (CH-01) | The first resident a player meets, still played by the shared test doll | Making room on the bench. The snagged line. | [Clip notes](../design/animation-references/README.md) |
 | Done | Button (CH-03) | Goes everywhere and will carry the post. The only bird, so he needs his own body. | A short flight from ground to rail. Carrying a letter by its corner and letting go. The pebble he can't find under himself. | [Clip notes](../design/animation-references/README.md) |
-| 3 | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. The run goes in the loops. | The odd boots staying on the right feet. |
+| Done | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. The run goes in the loops. | [Clip notes](../design/animation-references/README.md) |
 | 4 | The Mothkeeper (CH-19) | Out in the evening, which is when the game takes place now | Hanging the lantern and watching a moth settle. One small dance step for nobody. | Sleeves are cloth, not wings. The lantern, beads and long twists all swing late. |
 | 5 | The Gardener (CH-17) | The Moon Garden is beside the cottage | Kneeling to a seedling and getting up again. Watering. Leaning to see two colours from a better angle. | The apron hem and the wrap's two tails. |
 | 6 | Bramble (CH-21) | Already has [a listening clip](../design/animation-references/bramble-listens-readable-01.mp4) and [a list of moving parts](../assets/bramble/moving-parts.md) | The missing chisel. Sliding a stool over for company. Sanding goes in the loops. | Short arms that only just reach the apron pockets. |
@@ -53,4 +53,5 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | --- | --- | --- | --- |
 | December 22, 2026 | The Angler | `axdf3d` | Back, viewed and filed the same day. No retakes. |
 | December 22, 2026 | Button | `ru2osq` | Back, viewed and filed the same day. No retakes. |
-| December 22, 2026 | Juniper | `wktu58` | Waiting for Muse. Six takes, and the pencil can come last if the video limit runs out. |
+| December 22, 2026 | Juniper | `wktu58` | Back, viewed and filed the same day. No retakes. |
+| December 22, 2026 | The Mothkeeper | `ypfl10` | Waiting for Muse |

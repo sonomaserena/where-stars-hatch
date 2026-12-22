@@ -371,6 +371,53 @@ Muse's note calls the flight path unreliable and says he jumps back partway. Ste
 
 No retake is needed. Button has no model of his own in the game yet, so he isn't in [the looks ledger](../looks.json). The contact sheet, prompt and settings weren't in Muse's note, which says nothing was bought.
 
+## CH-20 Juniper — Motion study, six takes
+Files: [the study](CH-20-juniper-motion-study-r01.mp4) (30 s), [the turnaround](CH-20-juniper-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-20-juniper-motion-study-face-r01.mp4) (15 s), [the loops](CH-20-juniper-motion-study-loop-r01.mp4) (20 s), [losing count](CH-20-juniper-losing-count-r01.mp4) (12 s) and [the pencil](CH-20-juniper-pencil-r01.mp4) (12 s). Made by Serena's Muse, December 22, 2026: the study on one account and the other five on another. 24 frames a second, cream backdrop. The study is 720 × 1280 and the rest are 720 × 960. Stored unchanged. Muse reports that Serena approved every take and that nothing was made twice. Claude Code read all six from stills twice a second, with the walk, run, counting and pencil closer. Times are approximate. Left and right are Juniper's own.
+
+The boots, cuffs, pencil and leaf stay on their proper sides in every take, all the way round the turn.
+
+**Borrow:**
+
+- **Losing count**, the whole take. The right hand holds the basket handle from start to finish. The left finger touches an apple about once a second, four times. The head comes up at 4.5 seconds and the finger is still pointing when the wave begins. Afterward they look down, the finger goes to their chin and the mouth makes a small round "oh". Then a smile, and they start again.
+- **The shrug**, 2.5–2.9 seconds of the pencil. After the front pockets come up empty, they hold out both palms. Nobody asked for it, and it's just right.
+- **Hunting through the pockets**, 0.5–6.2 seconds of the pencil. Front pockets with both hands, then the right side, then the left. They lean into each side and stick out that foot.
+- **The wave**, 13.3–17.3 seconds of the study. The whole arm goes up from the shoulder, the body tips away from it, and the eyes squeeze shut.
+- **The walk**, 5–10 seconds of the loops. A step about every 0.6 seconds, heel first, with the opposite arm swinging. The curls bounce a little after each step.
+- **The run**, 10.1–12.5 seconds of the loops. A step a little faster than every 0.4 seconds, leaning forward, mouth open, both boots off the ground between steps. This is the run for a rolling apple.
+- **Not standing still**, 20.5–23.9 seconds of the study. They hop from boot to boot with their arms out. We asked for rocking from heel to toe, and this has more of Juniper in it.
+- **Sitting**, 15–20 seconds of the loops. Hands on knees, both boots flat on the ground.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Orchard neutral | Face, 0–1 s |
+| Whole-hearted hello | Face, 2.5–4 s |
+| Twenty-four | Face, 5–6 s |
+| Where was I? | Losing count, 9–10 s. In the face take they look worried instead of puzzled. |
+| Was it Button? | Face, 10.5–11.5 s |
+| The pencil! | The pencil, 10.5–11.9 s. In the face take it comes out sly. |
+| You remembered? | Face, 13.5–14.9 s |
+
+**Don't copy:**
+
+- **The smile that comes too soon**, 10.2 seconds of the pencil. They're smiling before the hand gets there, and it lands just under the pencil. In the game the fingers should touch it, everything should stop for a moment, and then the smile.
+- **Two stumbles in the run**, at about 12.7 and 14.2 seconds of the loops. The legs skip and the same boot leads twice.
+- **The side pockets**, 3–6.2 seconds of the pencil. A pocket opens at each hip. The sheet has two in front and two behind.
+- **The bend**, 25–27.5 seconds of the study. They fold at the waist with nearly straight legs. For a crouch, use losing count and the bent side view on the turnaround sheet.
+
+**What their own model will need**, from these takes and the sheets:
+
+- A left hand that can point one finger, and a right hand that closes round a basket handle.
+- Arms that reach the front pockets, the back pockets and the top of the head.
+- Knees and hips that crouch properly, with the wide trouser legs folding cleanly.
+- A run as well as a walk.
+- Loose curls that follow the head a moment late, with the pencil and leaf fixed to the hair.
+- Apples that stay in the pockets when they're patted.
+- Brows that move separately, and eyes that can slide sideways and show a sliver of white.
+
+No retake is needed. Juniper has no model in the game yet, so they aren't in [the looks ledger](../looks.json). The contact sheet, prompt and settings weren't in Muse's note, which says nothing was bought.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
