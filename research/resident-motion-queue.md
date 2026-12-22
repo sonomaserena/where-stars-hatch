@@ -1,0 +1,50 @@
+# The residents' motion queue
+
+**Status:** Founder direction, December 22, 2026. Serena asked Claude to decide each resident's animation studies from how they fit the game, and to send them to Muse one resident at a time. The order and the choices below are Claude's, and she can change any of them. The format is [the motion study](animation-workshop.md#the-motion-study) (D-076).
+
+## How it runs
+
+- **One resident at a time.** The next request goes out once the last set is viewed and filed.
+- **Small flaws get a note, not a retake.** Ask again only when a flaw hides the thing we needed to see, or changes who the character is.
+- **Everyone gets the same four takes:** the study (30 s), the turnaround (10 s), the face (15 s) and the loops (about 20 s). Then two or three shorts of the things only they do.
+- **Reread first.** Before writing a request, open that resident's chapter in the [Character Bible](../design/narrative/README.md) and both approved sheets. The notes below are a plan, not a finished brief.
+
+What Mrs. Birdsong's clips taught us, for every request:
+
+- Eyes stay solid dark ovals as drawn. No irises, no lashes, and no whites beyond what the sheet shows.
+- Furniture and props are in the picture from the first frame. Each one is picked up from somewhere and put back.
+- Seated feet rest on the ground.
+- Say which hand does what.
+- Costume details stay put. No new patches, and hats don't pass through hair.
+- Resting faces look content, not sad or tired.
+
+## The order
+
+| | Resident | Why then | Their own shorts | Watch for |
+| --- | --- | --- | --- | --- |
+| Done | Mrs. Birdsong (CH-02) | | Telescope, beret and mending | [Clip notes](../design/animation-references/README.md) |
+| 1 | The Angler (CH-01) | The first resident a player meets, still played by the shared test doll | Making room on the bench. The snagged line. | The rod and line staying whole. Ribbon tails and brim. |
+| 2 | Button (CH-03) | Goes everywhere and will carry the post. The only bird, so he needs his own body. | A short flight from ground to rail. Carrying a letter by its corner and letting go. The pebble he can't find under himself. | Hops, never a walk. No gift or parcel near him when he's up to mischief. |
+| 3 | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. A run after a rolling apple. | The odd boots staying on the right feet. |
+| 4 | The Mothkeeper (CH-19) | Out in the evening, which is when the game takes place now | Hanging the lantern and watching a moth settle. One small dance step for nobody. | Sleeves are cloth, not wings. The lantern, beads and long twists all swing late. |
+| 5 | The Gardener (CH-17) | The Moon Garden is beside the cottage | Kneeling to a seedling and getting up again. Watering. Leaning to see two colours from a better angle. | The apron hem and the wrap's two tails. |
+| 6 | Bramble (CH-21) | Already has [a listening clip](../design/animation-references/bramble-listens-readable-01.mp4) and [a list of moving parts](../assets/bramble/moving-parts.md) | The missing chisel. Sliding a stool over for company. Sanding goes in the loops. | Short arms that only just reach the apron pockets. |
+| 7 | Mallow (CH-22) | The bakery follows the orchard's apples | Offering the tray while looking away. Rubbing off flour and making it worse. Kneading goes in the loops. | Six pastries staying six. The tray staying level. |
+| 8 | Clover (CH-23) | About ten years old, so quicker than everyone else | Skidding to a stop to lean in with a question. Crouching to watch a beetle and leaving it be. | A child's weight and speed. The satchel bouncing late. |
+| 9 | Peregrine (CH-24) | Comes and goes, sometimes for days | Tuning a peg, then playing. Stopping mid-step for a bird's tune. | Which hand is on the neck and which on the strings. The bell braid. |
+| 10 | Fern (CH-25) | Mushroom Hollow | Kneeling to greet a mushroom. The dramatic recoil, then the solemn apology. | A person in a hat, not a mushroom. The wide cap clearing the ground. |
+| 11 | Nettle (CH-26) | Opens up slowly, and appears by choice | One earmuff nudged aside, foot tapping, caught. Leaving a parcel on the gatepost. | Guarded, never menacing. An adult in their sixties. |
+| 12 | The Cartographer (CH-18) | Three loose pieces swing at once, so they're easier once the others have taught us how | Folding the map and winning. Lowering a pointing hand to let someone else lead. | Scarf, braid and map tube. A blank map. |
+| 13 | Wisp (CH-27) | The rarest, and the only one with no legs | Peeking from behind a tree. Warming in colour as a moth comes near. | Drifts instead of walking. Pale on cream, so ask for one extra take on dusk blue to see the glow. |
+
+The order can bend. If the game needs someone sooner, they move up.
+
+## Later, not now
+
+Serena named these for after the residents: the hatchlings' older ages and probably the playable character, along with anything else that moves in its own distinct way. Of the older ages, only the bunny Budling (CH-28) has been filmed. The [wildlife list](../design/living-rhythm.md) is the likeliest source of the rest, with the owl, the dove, the frog, the squirrel and the bat all moving differently.
+
+## Sent
+
+| Date | Resident | Crosswalk task | State |
+| --- | --- | --- | --- |
+| December 22, 2026 | The Angler | `axdf3d` | Waiting for Muse |
