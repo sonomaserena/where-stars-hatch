@@ -1,6 +1,6 @@
 # CH-28 — Bunny Budling | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-28-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-28-expressions-r01.png` and `concept-art/companions/CH-28-expressions-r01-page-2.png`. [Brief](CH-28-expressions-r01.json) · [Studio guide](CH-28-expressions-r01.guide.json). Pinned source: `954fd8d18a4bf198e9d561bfae3ff096783f0de9`.
 
@@ -14,7 +14,7 @@
 
 ### 2. Identity
 
-Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings. Every portrait is one fictional genetic example. Expressions change eyes, lids, mouth, blush, ear angle, head and posture, not markings, fabric or other inherited traits. Current accepted turnaround governs.
+Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Buds attach dorsally on the upper back behind shoulders, never on neck or chest; front views show only small laterally occluded tips. Validate root, depth and occlusion against accepted side and rear views. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings. Every portrait is one fictional genetic example. Expressions change eyes, lids, mouth, blush, ear angle, head and posture, not markings, fabric or other inherited traits. Current accepted turnaround governs.
 
 ### 3. Exact Studio arrangement — expression-sheet@1
 
@@ -64,3 +64,10 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both pages in the corrected four-page Bunny batch. Founder rejected the initial candidate's collar-like wing buds. Both pages were edited so the paired closed buds are dorsal with the chest unobstructed; small lateral tips emerge behind the shoulders. Momo and Selvedge independently inspected exact final images against approved front, side and rear turnaround views; all expressions and poses retained. Far ear motif in angled hop is foreshortened. Earlier drafts remain unaccepted. Accepted turnaround governs actual anatomy and attachment. No rig, animation, fit or runtime behavior validated.
+
+- `CH-28-expressions-r01.png`: 2304512 bytes; SHA-256 `65924f818f092bdab6af4612634933b77c5497ddc04f266e88352945fad3f12a`.
+- `CH-28-expressions-r01-page-2.png`: 2351783 bytes; SHA-256 `0877feff46de700b9f79030f7d5084f296ca1b657244c5cd89cd8b9b1a9a683f`.

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "CH-28-expressions-r01",
-  "planSha256": "33f312d2cb463ecd1f2a807be834f997a58d760e8c436e5dc6d5f4d4e2c8e2f0",
+  "planSha256": "ea0ebee8a0957ee4c5ebe6539b3364b220db5d6096db7691bc2ba737ffa3d05c",
   "family": "expression-sheet@1",
   "author": "Momo",
   "layout": {
@@ -16,7 +16,7 @@
     "hiddenSections": [],
     "hiddenPages": []
   },
-  "consistency": "Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings.",
+  "consistency": "Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Buds attach dorsally on the upper back behind shoulders, never on neck or chest; front views show only small laterally occluded tips. Validate root, depth and occlusion against accepted side and rear views. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings.",
   "swatches": {},
   "references": [
     {
@@ -42,7 +42,7 @@
     "expressions.header.title": "CH-28 — Bunny Budling",
     "expressions.header.kicker": "BUNNY BUDLING · EXPRESSION SHEET · R01",
     "expressions.footer.status": "Concept target, not gameplay.",
-    "expressions.sidebar.character-text": "Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings.",
+    "expressions.sidebar.character-text": "Exact CH-28 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks. Broad floppy pink lined lop ears to shoulders, viewer-left cream scallops, viewer-right three tapered teardrops. Closed lavender petal bud viewer-left, peach right, gold central veins. Rear reverses colors. Buds attach dorsally on the upper back behind shoulders, never on neck or chest; front views show only small laterally occluded tips. Validate root, depth and occlusion against accepted side and rear views. Plump seated body, rounded paws, low cream short pom tail, no crown, ruff, forehead crescent or open wings.",
     "expressions.sidebar.reading-text": "Fourteen fixed semantic states, body poses, two still alternatives.",
     "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
     "expressions.sidebar.sources-text": "Accepted CH-28 turnaround and CH-06 expression precedent.",

@@ -4798,10 +4798,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-28-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-28-expressions-r01.png",
+        "concept-art/companions/CH-28-expressions-r01-page-2.png"
+      ],
+      "note": "2026-12-22: both r01 expression pages artistically accepted; founder correction: buds originate on upper back, never neck/chest; current CH-28 turnaround governs identity; no runtime claim."
     },
     {
       "id": "CH-29-turnaround",
@@ -4833,10 +4838,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-29-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-29-expressions-r01.png",
+        "concept-art/companions/CH-29-expressions-r01-page-2.png"
+      ],
+      "note": "2026-12-22: both r01 expression pages artistically accepted; current CH-29 turnaround governs identity; no runtime claim."
     },
     {
       "id": "CH-07-growth-lineup",

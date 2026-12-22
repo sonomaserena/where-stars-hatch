@@ -1,6 +1,6 @@
 # CH-29 — Bunny Bloom, The Dandelion Fairy | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-29-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-29-expressions-r01.png` and `concept-art/companions/CH-29-expressions-r01-page-2.png`. [Brief](CH-29-expressions-r01.json) · [Studio guide](CH-29-expressions-r01.guide.json). Pinned source: `954fd8d18a4bf198e9d561bfae3ff096783f0de9`.
 
@@ -65,3 +65,10 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both pages in the corrected four-page Bunny batch. Momo and Selvedge independently inspected both exact images; wings read behind the body, and floral ruff is intentional. Loaf peach wing corrected; slight fold simplification is illustrative. Accepted turnaround governs actual anatomy and attachment. No rig, animation, fit or runtime behavior validated.
+
+- `CH-29-expressions-r01.png`: 2433674 bytes; SHA-256 `31db878ac123fdd222becfca70a07a91f92f1c09bddd304a671a373953ab7d17`.
+- `CH-29-expressions-r01-page-2.png`: 2586136 bytes; SHA-256 `1e317335dcbe08be8a55949d801be641c17f05b121f1b23a64086b64c11d75f9`.
