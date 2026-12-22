@@ -4516,10 +4516,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 2,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-34-expressions-r02.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-34-expressions-r02.png",
+        "concept-art/companions/CH-34-expressions-r02-page-2.png"
+      ],
+      "note": "2026-12-22: both r02 expression pages accepted; current CH-34 turnaround governs identity. r01 plan retained historically, no runtime claim."
     },
     {
       "id": "CH-35-turnaround",

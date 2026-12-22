@@ -1,6 +1,6 @@
 # CH-34 — Fox Budling, Emberheart | Expression sheet r02
 
-- Status: `approved` under founder direction to continue companion sheets with internal review; visual acceptance remains separate. 
+- Status: `art-approved` under founder direction to continue companion sheets with internal review; visual acceptance remains separate. 
 - Assignment: `CH-34-expressions`; required focus; `expression-sheet@1`.
 - Supersedes the unaccepted [r01 plan](CH-34-expressions-r01.md) only. Preserves all fourteen semantic states, five body poses, two still alternatives and both five-step strips; current accepted individual turnaround governs appearance and genetics rather than older reference art. Prior production observations are historical, not reverified.
 - Intended artwork: `concept-art/companions/CH-34-expressions-r02.png` and `concept-art/companions/CH-34-expressions-r02-page-2.png`. [Brief](CH-34-expressions-r02.json) · [Studio guide](CH-34-expressions-r02.guide.json). Pinned source: `ffc5931f0748c2fa80846da58c28ba370c11e793`.
@@ -65,3 +65,7 @@ Exact current reference identity, sided motifs, crescent, all fourteen expressio
 ## Handoff
 
 When accepted, register both r02 pages as active expression references; don't replace the turnaround. Preserve all historic sources. No game change.
+
+## Artistic acceptance — 2026-12-22 (Pacific)
+
+Founder accepted both pages after Momo and Selvedge independently inspected the exact final PNGs against CH-34's accepted turnaround. `CH-34-expressions-r02.png` (2,618,757 bytes; SHA-256 `3d5ab9b00c21206c26319a6d0d44acd8d043c5851deea3d8682dee9b66527fd7`); `CH-34-expressions-r02-page-2.png` (2,494,021 bytes; SHA-256 `7c683c446aa8e706123f6d710612d4cceac43bcfe2c05ae0bdcdf83f1a019b4f`). All fourteen expressions, five action poses, two still reads and both five-step strips are present. Warm orange wool, small cream ruff, forehead crescent, left wave/right drops and front butter-left/peach-right closed buds remain consistent, no full wings/tail glow. Two focused corrections restored matching open-eyed closed-mouth neutral endpoints; the 0.25 frames are near-neutral rather than precise timed interpolation. Muted happy shows a closed-eye smile and sweeping brush stands rather than sits, nonblocking illustrated pose variation. Existing turnaround governs exact construction. No rig, fit, motion, lighting or runtime behavior validated. Supersedes unaccepted r01 plan only; no earlier art deleted or game change.
