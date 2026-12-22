@@ -47,7 +47,7 @@ The patterns and colours on the sheet belong to a sample couple. In the game, th
 - **Judge each round** with `shot.py` (stills of the test page), then `phone.py` (every button at phone size). Put stills beside the sheet at one size every time.
 - **Going into the game:** `FAMILIES.bunny` in `game/src/core/creatures.js` becomes a `felt: true` entry like the axolotl's. `wool()`, `fresh()` and `game/src/render/felt.js` can be shared. `prepareFelt()`, `yarn()` and `feltPose()` in `game/src/core/felt.js` assume frills, so split out what both need. Keep the old GLB, unused.
 
-**Traps already met**
+## Traps already met
 
 - Paint the colours as they're seen. The shaders write the final colour themselves, so nothing should convert it again.
 - Yarn drawn with its triangles wound backwards looks inside out.
