@@ -1,0 +1,23 @@
+{
+  "code": "WLD-007",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Owl anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "6ef3d4b9096e3a09b9d04bb287d2cebc7751e7c4"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "6ef3d4b9096e3a09b9d04bb287d2cebc7751e7c4"
+    }
+  ],
+  "identity": "Match the exact WLD-007 owl of COL-023 (second row third cell): tiny rounded tawny felt woodland owl, no ear tufts; two large round close-set dark bead eyes ringed in warm amber within two cream plush facial discs, tiny honey-brown hooked beak, rounded cinnamon crown, pale warm cream layered scallop breast with subtle brown feather chevrons, russet and caramel overlapping layered flight feathers, short tail, two small honey-ochre feet. Not a snowy owl or horned owl, no accessories, no clothing, no magic glow; same proportions, face, feather pattern, body color across views.",
+  "materials": "Tactile wool plush facial discs, needle-felt head and breast, lightly embroidered scallop chevrons, individually layered soft felt flight feathers with warm chestnut seams, matte dark bead eyes and amber rims, ochre felt feet. Soft handcrafted celestial folkcraft; no plastic or realistic sharp claws.",
+  "scale": "Small bird, larger than frog but smaller than resident and mammal silhouettes: perch alongside a resident head or boot cue, never a giant companion. Wander tiny owl silhouette on bough; Look Closer readable face; Little Universe only subtle shape. Illustrative scale, not measured.",
+  "states": "All seasons, night and occasional dusk. Encounter-availability target one eligible visit night per roughly 2–4 nights, not a promise of sightings, no reroll or timer. Perch, gentle head turn, rest, soft distant intermittent hoot with optional visual clue, fly away and return/land. Quiet static alternative, sound off, no predation, no frightening chase, no compulsory audio.",
+  "clearances": "Two wings only with natural shoulders, elbows/wrists and layered primary/secondary feathers; wings fold along flanks with natural separation. Two feet each 4 toes (two forward, two back in zygodactyl perching pose), feathered short legs and flexible grasp on bough; no extra limbs or wings, wing silhouettes don't cross body. Head can gently turn without twisting torso. Conceptual, not measured mesh/rig or clearance.",
+  "variation": "One unchanged owl; night/dusk and absent/perch states only.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

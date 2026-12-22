@@ -1,0 +1,322 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-007-anatomy-motion-r01",
+  "planSha256": "45eccdd9feaaaeff237ec14662d55d78c0322788865bbd8669e1d23df11f0a0f",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Match the exact WLD-007 owl of COL-023 (second row third cell): tiny rounded tawny felt woodland owl, no ear tufts; two large round close-set dark bead eyes ringed in warm amber within two cream plush facial discs, tiny honey-brown hooked beak, rounded cinnamon crown, pale warm cream layered scallop breast with subtle brown feather chevrons, russet and caramel overlapping layered flight feathers, short tail, two small honey-ochre feet. Not a snowy owl or horned owl, no accessories, no clothing, no magic glow; same proportions, face, feather pattern, body color across views.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Cream plush",
+      "hex": "#F8DDB7",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Cinnamon crown",
+      "hex": "#B77B4F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Russet feather",
+      "hex": "#9D6244",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Honey ochre",
+      "hex": "#D99A45",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Bead dark",
+      "hex": "#302522",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Night indigo",
+      "hex": "#484777",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact owl identity/relative scale",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Approved woodland lighting and tactile canopy",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Round cream paired facial discs, tawny crown, two large amber-rimmed bead eyes, tiny beak, scalloped breast and feet.",
+      "purpose": "Front",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same head and feather pattern; layered russet flank.",
+      "purpose": "Three-quarter",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "One visible eye, tiny short beak, folded wing, short tail.",
+      "purpose": "Side",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Layered chestnut back, folded wings, short tail; no rear eyes.",
+      "purpose": "Rear",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Small owl on bough above felt resident scale cue.",
+      "purpose": "Relative scale",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Wing fold and extension",
+      "required": true,
+      "subject": "Two natural wings folded and fully open, attached at shoulder, distinct overlapping primaries and secondaries.",
+      "purpose": "Wing fold and extension",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Perch feet",
+      "required": true,
+      "subject": "One isolated foot showing four toes, two forward and two back, beside pair of feet gripping branch.",
+      "purpose": "Perch feet",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Wing clearance",
+      "required": true,
+      "subject": "Illustrative gap between feather layers and folded wing/body, no fusion or measured distances.",
+      "purpose": "Wing clearance",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Eyes gently closed, stable perch.",
+      "purpose": "Rest",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny recognizable owl on branch in wide dusk woodland; empty perch possible.",
+      "purpose": "Distance",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still perched owl, soft visual discovery cue, optional sound.",
+      "purpose": "Quiet static",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Perch",
+      "required": true,
+      "subject": "Feet grip branch, wings folded.",
+      "purpose": "Perch",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Head turn",
+      "required": true,
+      "subject": "Gentle head turn only, body stays aligned.",
+      "purpose": "Head turn",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Open wings",
+      "required": true,
+      "subject": "Crouch and unfurl two wings.",
+      "purpose": "Open wings",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Lift off",
+      "required": true,
+      "subject": "Both feet release, two wings extended, legs tuck.",
+      "purpose": "Lift off",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Two feet reach branch and wings slow controlled return.",
+      "purpose": "Return",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Toes curled around branch, not fused.",
+      "purpose": "Contact",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Toes open and separate from bark.",
+      "purpose": "Release",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Land",
+      "required": true,
+      "subject": "Feet grasp bough again.",
+      "purpose": "Land",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Facial disc",
+      "required": true,
+      "subject": "Cream wool facial ring, amber rim and dark bead.",
+      "purpose": "Facial disc",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Flight feathers",
+      "required": true,
+      "subject": "Russet/caramel layered overlapping wool feather tips.",
+      "purpose": "Flight feathers",
+      "from": "WLD-007-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "woodland"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, sound and gameplay require production validation."
+  ]
+}

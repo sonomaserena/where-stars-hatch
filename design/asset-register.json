@@ -6720,8 +6720,12 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
-      "specification": "design/living-rhythm.md"
+      "status": "plan-approved",
+      "specification": "design/living-rhythm.md",
+      "planPaths": [
+        "concept-art/engine/plans/WLD-007-anatomy-motion-r01.md"
+      ],
+      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
     },
     {
       "id": "WLD-008-anatomy-motion",
