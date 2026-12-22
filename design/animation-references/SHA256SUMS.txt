@@ -14,3 +14,7 @@ fbec9611aad9236d7c59ba2e7f1eee696af0b3bda6e8c01dbdedebdc0eea271a  CH-04-fox-hatc
 0b57dae60a96adebe61463df4fee93ea5c9481cf3f6d9af4198701cb96fb2d85  CH-04-fox-hatchling-motion-study-turnaround-r01.mp4
 f07232e86510ac197c1730563fb3f93c74b5f4608464f2d59a78702987d36b08  CH-04-fox-hatchling-motion-study-face-r01.mp4
 a4008478bd6ad0c4af2f3e17f1767644fcd19c4d15c065c17c5652b9ea842ea4  CH-04-fox-hatchling-motion-study-loop-r01.mp4
+ac4b5f1737a3d55306138aefd00321ad36b8c10eaeebb6934ce3566cbd22ca52  CH-07-axolotl-hatchling-motion-study-r01.mp4
+d8d8dc99f6de1979c649717e3fe1c371bfd0411fd6c36d1ccffd6e9a19679c2c  CH-07-axolotl-hatchling-motion-study-turnaround-r01.mp4
+6cc7080d55f2dafc46495f1ffca20814c1288002b579070384c089b1c3739f9c  CH-07-axolotl-hatchling-motion-study-face-r01.mp4
+9ca192bc310784efa67d71f3b6a33869e010788583d2263f04a31c69ee537331  CH-07-axolotl-hatchling-motion-study-loop-r01.mp4

@@ -61,6 +61,46 @@ Compared frame by frame with our clip:
 
 Our clip was filmed before the eyes were set against the cheeks (`81ea93b`), so its bulging eyes are out of date.
 
+## CH-07 Axolotl Hatchling — Motion study, four takes
+Files: [the study](CH-07-axolotl-hatchling-motion-study-r01.mp4) (30 s), [the turnaround](CH-07-axolotl-hatchling-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-07-axolotl-hatchling-motion-study-face-r01.mp4) (15 s) and [the loops](CH-07-axolotl-hatchling-motion-study-loop-r01.mp4) (20 s). Made by Pilcrow, Serena's Muse, December 22, 2026, from the approved CH-07 turnaround and expression sheets. 24 frames a second, still camera, cream backdrop. Stored unchanged. Serena approved sending them and caught the frill going wrong in the loops. Claude Code read all four from stills twice a second, with the frills, hops, yawn, wiggle, naps and faces closer. Times are approximate.
+
+**These are for her expressions and movement only.** Her felt model is finished and accepted ([D-077](../decisions.md#d-077--the-felt-axolotl-joins-the-game)). Where a clip draws her differently, change nothing on the model.
+
+**Don't copy:**
+
+- **The frill in the nap loop, 18.4–19.5 s.** This is the one Serena caught. The top frill on the viewer's right curls into a knob, opens into a ragged claw with loose threads, then turns back into a frill. It ends standing up, so the nap doesn't loop either. Only 17.9–18.3 seconds is safe.
+- **The frills in the breathing loop.** After each blink, at about 1–1.4 and 3–3.3 seconds, all six flick forward. The near three bunch up and their stitching smears. It's far too big for breathing. The gentle ripple she has in the game is better.
+- **The way into the nap, 16.6–17.8 s of the loops.** She lands in a belly flop, her tail leaves the picture, and it comes back as a lump.
+- **"One frill at a time."** Neither take manages it. In the study, all three near frills fold together at 12.2–12.6 and 13.4–14 seconds. In the face take, a folding frill brings its neighbour along. Single frills do lift alone, at 11.6–11.8 seconds in the study and 13.3–13.5 in the face take. Use those lifts and work out the folds on the rig.
+- **The frills in the study's yawn, 20.8–22.4 s.** The far ones vanish behind her head and the near ones are cut off by the picture's edge. The sheet's stretch shows all six. Her raised paws also cross the lower frills, so check that they clear on the rig.
+- **The tail in the face take.** It swaps sides behind her body, once in about a sixth of a second (11–11.2 s).
+- **The study's sleepy face and nap.** With her lids half down at 9 seconds she looks cross. In the nap at 25.5–27.8 seconds her face is pressed down and frowning. The sheet's sleepy face has closed, curved eyes and a little smile.
+
+**Borrow:**
+
+- **The frills in the hop.** They press down as she rises, fly up as she falls and settle as she lands. The tail does the same. It holds for the hops in the study (2–4 and 23.5–25.2 s) and the loops, so the timing can be trusted. She is off the ground for about a third of a second, and hops about every 0.6 seconds. `feltPose()` in `game/src/core/felt.js` has a waddle but no hop.
+- **The burst of delight**, 7.5–8 s in the study. The frills tuck in for an instant, then spring wide as her mouth opens.
+- **The startle**, 10 s in the study. The frills fly up and the tail lifts with them.
+- **The happy wiggle**, 8.8–12 s in the loops. She rocks from side to side, about 1.4 seconds for there and back, lifting the paw on the light side. The game's wiggle is about three times faster. Pilcrow calls the tail a counter-sway, but it shows on the side she leans to and is hidden the rest of the time, so don't rely on it.
+- **The splash hop**, 13.8–16.5 s in the loops, arms flung wide. There is no water in the clip; the sheet has it.
+
+**Which take to use for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Happy | Study, 15.5–16.8 s |
+| Delighted | Face, 3.2–4.7 s |
+| Curious | Face, 2–2.8 s |
+| Surprised | Study, 10–10.3 s, or face, 10–11 s |
+| Pouty | Face, 7–7.8 s. All six frills hang down clearly |
+| Bashful | Two halves: the smile from the face take (5–6.3 s), the lowered frills from the study (18–18.8 s). The study's own mouth makes her look worried |
+| Affectionate | Close to it: face, 11.7–13.8 s |
+| Sleepy | The loops, 17.9–18.3 s |
+| Yawn | Face, 8.3–9.8 s, for the mouth and frills. Study, 19.2–20.6 s, for the paws. The mouth opens wider than any on the sheet |
+| Mischievous, Determined, Confused, Proud | Not filmed. Work from the sheet. The wink and the brows are only there |
+
+The stitching on the frills changes between scallops and waves, and the study ends facing the other way. Neither matters: the charts set the stitching, and the study isn't a loop. No retake is needed.
+
 ## CH-06 Bunny Hatchling — Motion study
 File: [bunny-hatchling-motion-reference.mp4](bunny-hatchling-motion-reference.mp4). Made by Pilcrow, Serena's Muse, December 22, 2026, from the approved CH-06 turnaround and expression sheets. Thirty seconds, 24 frames a second, 720 × 1280, still camera, plain white. Stored unchanged. Serena says the clip is good. Claude Code read it from stills twice a second, with the first hop, the landing of the second and the turn read closer. Times are approximate.
 
