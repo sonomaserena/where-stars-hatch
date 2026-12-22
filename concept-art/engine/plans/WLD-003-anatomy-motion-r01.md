@@ -1,6 +1,6 @@
 # WLD-003 — Bee anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_5bff349f15908191a18eb37ff87ce3d7); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_0ecedb90fe788191bb066af0a2e4adcd).
 - Assignment: WLD-003-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-003-anatomy-motion-r01.png`.
 - Pinned source: `53f23427b6f7ac917c9a3bca87d801f338d35a4a`.
@@ -83,4 +83,9 @@ Concept art only; no live model/rig authority.
 ## Open items
 
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-003-anatomy-motion-r01.png`
+- SHA-256: `80861b42b5c817e8ddae9cb37cb772b7bc3dd986c4c0d763ec7d6522f4c17a1f`; 2672455 bytes.
+- Founder accepted 2026-12-22 (Sentinel_0ecedb90fe788191bb066af0a2e4adcd). Momo and independent Selvedge visually inspected exact final PNG and three approved references; PASS. Honey wool thorax, cocoa bead-eyed head, honey/cocoa abdomen, two knobbed antennae, four cream stitched membrane wings, six thoracic legs in ventral view. Corrected felt doll fingertip, tiny meadow distance cue, no audible wingbeats note. Four views, proposed joint separation, rest, static alternative, five poses, contact/release/return, two detail panels and six swatches. Nonblocking near/far leg occlusion, stripe counts vary subtly with occlusion, downstroke motion blur illustrative. No measured roots, clearance, rig, timing, device, audio or gameplay validation.

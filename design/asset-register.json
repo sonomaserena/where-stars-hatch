@@ -3900,10 +3900,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/WLD-003-anatomy-motion-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/WLD-003-anatomy-motion-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_0ecedb90fe788191bb066af0a2e4adcd). Momo and independent Selvedge visually inspected exact final PNG and three approved references; PASS. Honey wool thorax, cocoa bead-eyed head, honey/cocoa abdomen, two knobbed antennae, four cream stitched membrane wings, six thoracic legs in ventral view. Corrected felt doll fingertip, tiny meadow distance cue, no audible wingbeats note. Four views, proposed joint separation, rest, static alternative, five poses, contact/release/return, two detail panels and six swatches. Nonblocking near/far leg occlusion, stripe counts vary subtly with occlusion, downstroke motion blur illustrative. No measured roots, clearance, rig, timing, device, audio or gameplay validation."
     },
     {
       "id": "WLD-004-anatomy-motion",
