@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-005-overview-r01",
-  "planSha256": "6e84dd05f7b3d92fdce395b45cc14ce24ba19ac34506bb357d1d8f3f644844f8",
+  "planSha256": "c50dd0e0a6fdb5620b64b92750ff1ca727a7a2c9e5045fed3bc30ed62a1aa7cb",
   "family": "object-turnaround@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -283,7 +283,6 @@
     }
   },
   "open": [
-    "Actual geometry, fit, collisions, texture maps, clearance, performance and phone readability remain unverified.",
-    "Founder artistic acceptance pending."
+    "Actual geometry, fit, collisions, texture maps, clearance, performance and phone readability remain unverified."
   ]
 }

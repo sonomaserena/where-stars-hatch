@@ -1,6 +1,6 @@
 # COL-007 — Forest floor overview r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, message Sentinel_b5a34485544c8191aca8c71bc9ae2b44). Artistic acceptance separate.
+- Status: `art-approved` by founder on 2026-12-22; concept art only.
 - Category: natural; required group, revision 1; no prior sheet.
 - Intended output: `concept-art/environment/COL-007-overview-r01.png`.
 - Pinned source: `639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3`.
@@ -64,4 +64,12 @@ Render a polished wide storybook concept sheet in parchment, restrained ink and 
 ## Open items
 
 - Non-blocking: Actual geometry, fit, collisions, texture maps, clearance, performance and phone readability remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Non-blocking: Founder artistic acceptance complete; technical validation separate.
+
+## Artistic acceptance and visual QA
+
+Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: pinecone and leaf litter, six views each, six variants, two macros, six palette chips and scale relative to paver. Corrected leaf underside, brand header and relative cluster label. No measured geometry, texture, fit, collision or gameplay validation.
+
+- `concept-art/environment/COL-007-overview-r01.png`: 2486219 bytes, SHA-256 `47311aabc52f143c1b96c5035b777236746639d6b5377737c89e0a3eca447cd0`.
+
+Independent Selvedge reopened exact final PNG and approved source artwork: PASS. Minor natural shape/patch drift between views, dimensional consistency and underside/contact illustrative; technical reconstruction, scale and phone read remain unverified. No production asset or runtime change.

@@ -3179,11 +3179,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-NAT-01",
       "planPaths": [
         "concept-art/engine/plans/COL-005-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-005-overview-r01.png"
+      ],
+      "note": "Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: stone and pebble, six views each, six size and color variants, two macro details, six palette chips, scale vs paver and context. Corrected pebble tints and chip labels. No measured geometry, texture, fit, collision or gameplay validation."
     },
     {
       "id": "COL-006-overview",
@@ -3198,11 +3202,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-NAT-02",
       "planPaths": [
         "concept-art/engine/plans/COL-006-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-006-overview-r01.png"
+      ],
+      "note": "Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: branch, log, stump, six views each, nine variants, three material macros, six palette chips and path-relative scale. Corrected branch underside and log dark contact strip; stump soil contact. No measured geometry, texture, fit, collision or gameplay validation."
     },
     {
       "id": "COL-007-overview",
@@ -3216,11 +3224,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-NAT-03",
       "planPaths": [
         "concept-art/engine/plans/COL-007-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-007-overview-r01.png"
+      ],
+      "note": "Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: pinecone and leaf litter, six views each, six variants, two macros, six palette chips and scale relative to paver. Corrected leaf underside, brand header and relative cluster label. No measured geometry, texture, fit, collision or gameplay validation."
     },
     {
       "id": "COL-008-overview",

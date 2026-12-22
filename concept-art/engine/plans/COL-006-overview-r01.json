@@ -71,5 +71,5 @@
   "states": "Ordinary static scenery; variation strip only, no gameplay states.",
   "clearances": "Contact and path-relative visual composition, not measured fit or collision.",
   "variation": "Three slender branch forms with natural fork variation; Three fallen logs with taper, lengths and moss variation; Three low root-flared stump variants with different organic rim",
-  "sourceStatus": "Founder continuation authorizes render; pinned actual references inspected; awaiting artistic acceptance."
+  "sourceStatus": "Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: branch, log, stump, six views each, nine variants, three material macros, six palette chips and path-relative scale. Corrected branch underside and log dark contact strip; stump soil contact. No measured geometry, texture, fit, collision or gameplay validation."
 }

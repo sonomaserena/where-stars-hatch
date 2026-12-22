@@ -67,5 +67,5 @@
   "states": "Ordinary static scenery; variation strip only, no gameplay states.",
   "clearances": "Contact and path-relative visual composition, not measured fit or collision.",
   "variation": "Small/medium/large rounded fieldstones, same broad family; Small smooth oval/round pebble forms of three subdued mineral tints",
-  "sourceStatus": "Founder continuation authorizes render; pinned actual references inspected; awaiting artistic acceptance."
+  "sourceStatus": "Founder accepted r01 2026-12-22. Momo and independent Selvedge visual review PASS: stone and pebble, six views each, six size and color variants, two macro details, six palette chips, scale vs paver and context. Corrected pebble tints and chip labels. No measured geometry, texture, fit, collision or gameplay validation."
 }
