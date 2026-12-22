@@ -113,6 +113,8 @@ The study shows how a whole character moves, for whoever models and rigs it. The
 - The first and last frames match in pose, angle, size and position. If the character drifts, retake it within the allowance. The bunny Hatchling came back to its opening pose. The Budling ended in a different one ([notes](../design/animation-references/README.md#ch-28-bunny-budling--motion-study)).
 - The design matches the approved sheet all the way through, faces included. The Budling picked up eyelashes halfway.
 - For companions, the patterns and colours that come from the charts are only a sample couple's. If they change sides mid-clip, as both bunnies' did, note it and move on. The game sets them from the players' charts, so it's no reason for a retake.
+- Ears, limbs and tail keep the sheet's size and shape in every take, and the whole body stays in the picture. Look hardest at the nap, the loops and the moment after a blink. The bear's ears went long and floppy in its nap loop, shrank during a blink in the study, and one left the picture as it lay down ([notes](../design/animation-references/README.md#ch-05-bear-hatchling--motion-study-four-takes)).
+- Every take shows the same design. If the turnaround and expression sheets differ, follow the turnaround for the body, take only the face from the expressions, and say so in the report.
 - Every gap and joint named above can be seen.
 - An action is trusted only when it repeats the same way. A clip can contradict itself, as the axolotl's two turns did.
 
