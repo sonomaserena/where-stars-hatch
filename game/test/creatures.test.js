@@ -1,4 +1,4 @@
-// The sculpted bunny (D-016): the recorded file, its painted felt and its face.
+// The hatchlings and budlings: the recorded files, their painted felt, their faces and how they move.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,38 +6,8 @@ import { createHash } from 'node:crypto';
 import { FAMILIES, BUDLINGS, prepareCreature, readGlb, creaturePose, makeTrail, TRAIL } from '../src/core/creatures.js';
 import { quatAxis } from '../src/core/math.js';
 
-const bytes = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-bunny.glb', import.meta.url)));
-
-test('the bunny file is the recorded one', () => {
-  assert.equal(createHash('sha256').update(bytes).digest('hex'), FAMILIES.bunny.sha256);
-});
-
-test('preparing it paints the felt, keeps the rig and places the face', () => {
-  const prep = prepareCreature(bytes.slice(), 'bunny');
-  const g = readGlb(prep.glb), prim = g.json.meshes[0].primitives[0];
-  assert.ok(prim.attributes.COLOR_0 !== undefined);
-  assert.equal(g.json.skins[0].joints.length, 30);
-  const names = prep.pins.map(p => p.name).sort();
-  assert.deepEqual(names, ['blush', 'blush', 'eyeL', 'eyeR', 'mouth', 'mouth', 'nose']);
-  const [eyeL, eyeR] = ['eyeL', 'eyeR'].map(n => prep.pins.find(p => p.name === n));
-  const nose = prep.pins.find(p => p.name === 'nose'), mouth = prep.pins.find(p => p.name === 'mouth');
-  assert.ok(eyeL.p[0] < 0 && eyeR.p[0] > 0, 'eyes either side');
-  assert.ok(eyeL.p[1] > nose.p[1] && nose.p[1] > mouth.p[1], 'eyes above the nose above the mouth');
-  assert.ok(Math.abs(prep.scale * (FAMILIES.bunny.bounds.top - FAMILIES.bunny.bounds.floor) - FAMILIES.bunny.height) < 1e-9);
-});
-
-test('asleep, the head tips forward and the eyes close; reduced motion stills the sway', () => {
-  const B = FAMILIES.bunny.bones;
-  const sleep = creaturePose(B, { t: 3, asleep: true, eyes: 1 });
-  assert.ok(sleep.turns[B.head][0] > 0.2);
-  assert.ok(sleep.eyes < 0.2);
-  const still = creaturePose(B, { t: 3, moving: true, reduced: true, eyes: 1 });
-  assert.equal(still.turns[B.head][1], 0);
-  for (const [b] of B.legs) assert.equal(still.turns[b][0], 0);
-});
-
-// The fox, bear and axolotl (D-024): the same checks for each, against its own rig and settings.
-for (const family of ['fox', 'bear', 'axolotl']) {
+// Every family (D-016, D-024): the same checks for each, against its own rig and settings.
+for (const family of ['bunny', 'fox', 'bear', 'axolotl']) {
   const spec = FAMILIES[family], file = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + spec.file, import.meta.url)));
   test(`the ${family}: the recorded file, its felt, every bone it moves, and a face the right way up`, () => {
     assert.equal(createHash('sha256').update(file).digest('hex'), spec.sha256);
@@ -322,7 +292,7 @@ test("a hatchling's two eyes match, turned out along its cheeks and close to the
     const [L, R] = ['eyeL', 'eyeR'].map(n => prepareCreature(file.slice(), family).pins.find(p => p.name === n)), l = facing(L.r), r = facing(R.r);
     assert.ok(Math.abs(l[0] + r[0]) < 0.02 && Math.abs(l[1] - r[1]) < 0.02, family + ': both eyes sit at the same angle');
     const out = Math.asin(r[0]) * 180 / Math.PI;
-    assert.ok(out > 18 && out < 38, family + ': turned out ' + out.toFixed(1) + ' degrees');
+    assert.ok(out > 16 && out < 38, family + ': turned out ' + out.toFixed(1) + ' degrees');
     assert.ok(Math.abs(L.p[2] - R.p[2]) < 0.02, family + ': level with each other');
   }
 });

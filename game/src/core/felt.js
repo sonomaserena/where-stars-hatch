@@ -6,9 +6,9 @@ import { readGlb, writeGlb, feltColours, rayHit, maskAt } from './creatures.js';
 import { targetPose } from './expressions.mjs';
 import { v, hex, mix, basisQuat, smooth, clamp } from './math.js';
 
-const seen = c => c.map(x => clamp(x, 0, 1) ** (1 / 2.2));           // hex() is linear light; her felt is painted as it is seen
-const own = h => seen(hex(h));
-const read = (g, i, n) => { const a = g.json.accessors[i], b = g.json.bufferViews[a.bufferView], T = { 5126: Float32Array, 5123: Uint16Array, 5121: Uint8Array }[a.componentType], o = g.bin.byteOffset + (b.byteOffset || 0); return new T(g.bin.buffer.slice(o, o + a.count * n * T.BYTES_PER_ELEMENT)); };
+export const seen = c => c.map(x => clamp(x, 0, 1) ** (1 / 2.2));           // hex() is linear light; her felt is painted as it is seen
+export const own = h => seen(hex(h));
+export const read = (g, i, n) => { const a = g.json.accessors[i], b = g.json.bufferViews[a.bufferView], T = { 5126: Float32Array, 5123: Uint16Array, 5121: Uint8Array }[a.componentType], o = g.bin.byteOffset + (b.byteOffset || 0); return new T(g.bin.buffer.slice(o, o + a.count * n * T.BYTES_PER_ELEMENT)); };
 const near = (p, n, x, y, z) => Math.hypot(p[n] - x, p[n + 1] - y, p[n + 2] - z);
 
 // Two dyes that pull against each other (sage over rose) mix to brown. Wool should stay fresh, so whatever colour is
@@ -16,7 +16,7 @@ const near = (p, n, x, y, z) => Math.hypot(p[n] - x, p[n + 1] - y, p[n + 2] - z)
 const LAB = [[0.4122, 0.5363, 0.0515], [0.2119, 0.6807, 0.1074], [0.0883, 0.2817, 0.6300]], OK = [[0.2105, 0.7936, -0.0041], [1.9780, -2.4286, 0.4506], [0.0259, 0.7828, -0.8087]];
 const ML = [[1, 0.3963, 0.2158], [1, -0.1056, -0.0639], [1, -0.0895, -1.2915]], RGB = [[4.0767, -3.3077, 0.2310], [-1.2684, 2.6098, -0.3413], [-0.0042, -0.7034, 1.7076]];
 const by3 = (M, c) => M.map(r => r[0] * c[0] + r[1] * c[1] + r[2] * c[2]), lab = c => by3(OK, by3(LAB, c).map(Math.cbrt)), unlab = c => by3(RGB, by3(ML, c).map(x => x ** 3)).map(x => clamp(x, 0.004, 1));
-function fresh(plain, C, spec, look) {
+export function fresh(plain, C, spec, look) {
   if (!look?.coat) return C;
   const out = { ...C };
   for (const [k, [who, amount]] of Object.entries(spec.tint)) {
@@ -131,25 +131,36 @@ export function wool({ coat: { pos, nor, col, jnt, wgt, zone, idx }, head: H, pi
 // ---------- yarn, seams, stitches and marks ----------
 // One mesh, each piece pinned to the felt nearest it. A piece: points along it, how thick (a number, or a
 // function of 0..1), its colour as it is seen, how tightly it is twisted, and how dark the twist's grooves are.
-const spline = (P, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), f = t - k, a = P[Math.max(0, k - 1)], b = P[k], c = P[k + 1], d = P[Math.min(P.length - 1, k + 2)];
+export const spline = (P, n) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), f = t - k, a = P[Math.max(0, k - 1)], b = P[k], c = P[k + 1], d = P[Math.min(P.length - 1, k + 2)];
   return [0, 1, 2].map(j => 0.5 * (2 * b[j] + (c[j] - a[j]) * f + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * f * f + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * f * f * f)); });
-export function yarn({ coat: { pos, jnt, wgt, zone, idx }, X, pins, look }) {
+// The needle: tubes of yarn and felted dots, each point pinned to the nearest felt of its zone, so it moves with it.
+// flat (0..1) presses a tube down against the felt it lies on.
+export function needle({ pos, nor, jnt, wgt, zone }) {
   const cell = 0.09, grid = new Map(), key = (x, y, z) => Math.floor(x / cell) + ',' + Math.floor(y / cell) + ',' + Math.floor(z / cell);
   for (let i = 0; i < zone.length; i++) { const k = key(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); }
   const nearest = (p, z) => { let best = 0, bd = 1e9; for (let r = 1; r < 4 && bd > 1e8; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) for (const i of grid.get(key(p[0] + a * cell, p[1] + b * cell, p[2] + c * cell)) || []) { if (zone[i] !== z) continue; const d = near(pos, i * 3, ...p); if (d < bd) { bd = d; best = i; } } return best; };
   const out = { pos: [], nor: [], col: [], jnt: [], wgt: [], twist: [], lips: [], idx: [] };
   const point = (p, n, rgb, dk, tw, i, lips = 0) => { out.pos.push(...p); out.nor.push(...n); out.col.push(...rgb.map(x => Math.round(clamp(x, 0, 1) * 255)), dk * 255); out.twist.push(tw); out.lips.push(lips); for (let q = 0; q < 4; q++) { out.jnt.push(jnt[i * 4 + q]); out.wgt.push(wgt[i * 4 + q]); } };
-  const tube = (P, thick, rgb, twist, dk, z, lips = 0) => {
+  const tube = (P, thick, rgb, twist, dk, z, lips = 0, flat = 0) => {
     const n = P.length - 1, Q = 6, b0 = out.twist.length; let N = null;
     for (let i = 0; i <= n; i++) {
       const T = v.norm(v.sub(P[Math.min(n, i + 1)], P[Math.max(0, i - 1)])); N = N || v.cross(T, Math.abs(T[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]); N = v.norm(v.sub(N, v.mul(T, v.dot(N, T))));
       const B = v.cross(T, N), at = nearest(P[i], z), r = typeof thick === 'function' ? thick(i / n) : thick * Math.min(1, 0.15 + Math.sin(Math.PI * Math.min(0.5, Math.min(i, n - i) * 0.5)));
-      for (let j = 0; j <= Q; j++) { const a = j / Q * 2 * Math.PI, d = v.add(v.mul(N, Math.cos(a)), v.mul(B, Math.sin(a))); point(v.add(P[i], v.mul(d, r)), d, rgb, dk, i / n * twist + j / Q * 2, at, lips); if (i < n && j < Q) { const o = b0 + i * (Q + 1) + j; out.idx.push(o, o + 1, o + Q + 1, o + 1, o + Q + 2, o + Q + 1); } }
+      for (let j = 0; j <= Q; j++) { const a = j / Q * 2 * Math.PI, d = v.add(v.mul(N, Math.cos(a)), v.mul(B, Math.sin(a))), up = flat && [nor[at * 3], nor[at * 3 + 1], nor[at * 3 + 2]], o = flat ? v.sub(d, v.mul(up, v.dot(d, up) * flat)) : d; point(v.add(P[i], v.mul(o, r)), d, rgb, dk, i / n * twist + j / Q * 2, at, lips); if (i < n && j < Q) { const o = b0 + i * (Q + 1) + j; out.idx.push(o, o + 1, o + Q + 1, o + 1, o + Q + 2, o + Q + 1); } }
     }
   };
   // a felted dot: a low dome lying on the felt
   const dot = (p, n, rx, ry, rgb, z) => { const u = v.norm(v.cross(Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1], n)), w = v.cross(n, u), at = nearest(p, z), b0 = out.twist.length, R = 4, S = 12;
     for (let i = 0; i <= R; i++) for (let j = 0; j <= S; j++) { const a = i / R * Math.PI / 2, th = j / S * 2 * Math.PI, d = v.add(v.mul(u, Math.cos(th) * rx * Math.sin(a)), v.mul(w, Math.sin(th) * ry * Math.sin(a))); point(v.add(p, v.add(d, v.mul(n, Math.cos(a) * 0.014 - 0.004))), v.norm(v.add(v.mul(n, 0.4 + Math.cos(a)), v.mul(d, 4))), rgb, 0.8, 0, at); if (i < R && j < S) { const o = b0 + i * (S + 1) + j; out.idx.push(o, o + S + 1, o + 1, o + 1, o + S + 1, o + S + 2); } } };
+  return { tube, dot, nearest, done: () => ({ pos: new Float32Array(out.pos), nor: new Float32Array(out.nor), col: new Uint8Array(out.col), jnt: new Uint8Array(out.jnt), wgt: new Uint8Array(out.wgt), twist: new Float32Array(out.twist), lips: new Float32Array(out.lips), idx: new Uint32Array(out.idx) }) };
+}
+// a point any distance along a line of points
+export function measure(line) {
+  const len = [0]; for (let i = 1; i < line.length; i++) len.push(len[i - 1] + v.len(v.sub(line[i], line[i - 1])));
+  return { length: len.at(-1), at: s => { let i = 1; while (i < len.length - 1 && len[i] < s) i++; return v.lerp(line[i - 1], line[i], (s - len[i - 1]) / (len[i] - len[i - 1])); } };
+}
+export function yarn({ coat, X, pins, look }) {
+  const { pos, zone, idx } = coat, { tube, dot, done } = needle(coat);
   let seed = 9; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c255 = (...a) => a.map(x => x / 255), trims = X.threads.filter(t => t.k === 'vein');
   for (const { k, p } of X.threads) {
     if (k === 'mouth') tube(spline(p, 70), 0.0135, INK, 7, 0.8, 0, 1);
@@ -158,8 +169,8 @@ export function yarn({ coat: { pos, jnt, wgt, zone, idx }, X, pins, look }) {
     if (k === 'cord') for (const m of [1, -1]) tube(spline(p, 70).map((q, i) => [q[0], q[1] + m * Math.cos(i / 70 * 44) * 0.009, q[2] + m * Math.sin(i / 70 * 44) * 0.004]), 0.0075, c255(252, 222, 210), 3, 0.8, 1);
     if (k === 'seam') {   // a sunk seam with a running stitch over it
       const z = p[0][1] > 1.05 ? 0 : 1, mid = z ? [0, 0.55, -0.1] : [0, X.head[1] - 0.2, X.head[2]], line = spline(p, 220); tube(spline(p, 110), 0.0065, c255(206, 140, 130), 12, 0.8, z);
-      const len = [0]; for (let i = 1; i < line.length; i++) len.push(len[i - 1] + v.len(v.sub(line[i], line[i - 1]))); const along = s => { let i = 1; while (i < len.length - 1 && len[i] < s) i++; return v.lerp(line[i - 1], line[i], (s - len[i - 1]) / (len[i] - len[i - 1])); };
-      for (let s = 0.036; s + 0.075 < len.at(-1); s += 0.072 * (0.85 + rnd() * 0.3) + 0.038) tube(Array.from({ length: 9 }, (_, j) => { const q = along(s + 0.072 * j / 8); return v.add(q, v.mul(v.norm(v.sub(q, mid)), Math.sin(j / 8 * Math.PI) * 0.018)); }), 0.011, c255(250, 212, 200), 1.5, 0.8, z);
+      const { length, at: along } = measure(line);
+      for (let s = 0.036; s + 0.075 < length; s += 0.072 * (0.85 + rnd() * 0.3) + 0.038) tube(Array.from({ length: 9 }, (_, j) => { const q = along(s + 0.072 * j / 8); return v.add(q, v.mul(v.norm(v.sub(q, mid)), Math.sin(j / 8 * Math.PI) * 0.018)); }), 0.011, c255(250, 212, 200), 1.5, 0.8, z);
     }
   }
   // The frills' trim. Each person's Venus shapes it on their side (CH-07): fire a row of teardrops, earth a leafy
@@ -180,7 +191,7 @@ export function yarn({ coat: { pos, jnt, wgt, zone, idx }, X, pins, look }) {
     if (p.name === 'spot') dot(p.at, p.n, 0.10 * p.size, 0.085 * p.size, mix(own(M('spots').colour), [0.62, 0.30, 0.34], M('spots').both ? 0.42 : 0.3), 0);
     if (p.name === 'crescent') { const u = v.norm(v.cross([0, 1, 0], p.n)), w = v.cross(p.n, u), k = p.size; tube(Array.from({ length: 25 }, (_, i) => { const a = Math.PI * (1.02 + i / 24 * 0.96) - 0.55; return v.add(v.add(p.at, v.mul(p.n, 0.012)), v.add(v.mul(u, Math.cos(a) * 0.105 * k), v.mul(w, (Math.sin(a) * 0.105 + 0.045) * k))); }), t => (0.006 + Math.sin(t * Math.PI) * 0.027) * k, mix(GOLD, own(M('crescent').colour), 0.22), 0, 0.92, 0); }
   }
-  return { pos: new Float32Array(out.pos), nor: new Float32Array(out.nor), col: new Uint8Array(out.col), jnt: new Uint8Array(out.jnt), wgt: new Uint8Array(out.wgt), twist: new Float32Array(out.twist), lips: new Float32Array(out.lips), idx: new Uint32Array(out.idx) };
+  return done();
 }
 
 // ---------- how she moves ----------

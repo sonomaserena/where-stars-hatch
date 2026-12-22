@@ -2,14 +2,14 @@
 
 The Bunny Hatchling, second through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). Serena said yes to making her on December 22, 2026.
 
-**Where it stands, December 22, 2026: step 4, her first look on her phone. Built and waiting for Serena. She has not accepted it yet.** Don't bring the bunny into the game (steps 5 to 7) until she says she loves her. Credits, purchases and public release aren't authorized.
+**Where it stands, December 22, 2026: in the game ([D-079](../../design/decisions.md#d-079--the-felt-bunny-joins-the-game)), waiting for Serena to see her there.** About the test page she said: "She looks great! I can’t tell anything looks off to me." The game's copies are `assets/hatchlings/hatchling-bunny-felt.glb`, `game/src/core/felt-bunny.js` and `game/src/render/felt-bunny.js`.
 
 ![The CH-06 sheet, the model at the same size, then delighted, mischievous, bashful, hopping, napping and stretching](look.jpg)
 
 ## What's here
 
 - `shape.py`, `build_model.py`: her shape, colours, shading, bones, stitches, ear ornaments, and the patches her face is drawn on. They write `felt-bunny.glb`. They need numpy, scikit-image and fast-simplification.
-- `felt-bunny.glb`: 42,114 triangles, 22 bones. Colour alpha is the baked soft shadow. `_ZONE` marks head, body and legs, tail, ear wool, ear lining and nose. Threads, face patches and the ear's own axes are in `extras`.
+- `felt-bunny.glb`: 44,314 triangles, 23 bones. Colour alpha is the baked soft shadow. `_ZONE` marks head, body and legs, tail, ear wool, ear lining, nose and the stalks of the two longer tails, which the test page leaves out. Threads, all four ear patterns, face patches and the ear's own axes are in `extras`.
 - `main.js`: the felt surface, 32,000 loose curls, yarn, eyes and mouth. three.js, for the test page only. `pose.js` holds the movement and the moods, with no engine in it.
 - `round.py turn|faces|poses|dark` puts the sheet above the model at one size. `zoom.py` is closer. `phone.py` presses every button at phone size.
 - `build.sh` makes `dist/index.html`, after `npm install`.
@@ -27,7 +27,7 @@ A frame draws about 328,000 triangles, against about 260,000 for the axolotl.
 
 Desktop Chromium, software rendering, December 22, 2026: all four views, all thirteen moods and four poses beside the sheet, the hop frame by frame, a dark backdrop, and the page at 375 × 640, 393 × 760 and 430 × 850. Every button and a pat worked, with no page errors and nothing off the screen. Forehead, cheek and paw colours are within a few shades of the sheet.
 
-**Not checked:** speed on a phone, Safari, PlayCanvas, and the Foundry's measured clearance tests. Clearance was judged by eye.
+That covers the test page. Clearance was judged by eye.
 
 ## Different from the sheet, or missing
 
@@ -35,7 +35,7 @@ Desktop Chromium, software rendering, December 22, 2026: all four views, all thi
 - Her wool curls are finer than the turnaround's big swirls, closer to the expression pages. The ear rims are lumpier and less plaited.
 - Her eyes are slightly larger than drawn, on purpose.
 - The awake loaf and the whole ear flopping sideways have no button.
-- Only the sample couple is here: scallops and teardrops, a short tail, cream felt. The other ear patterns, Moon marks, tails and colour pairs belong to step 5.
+- The test page shows only the sample couple: scallops and teardrops, a short tail, cream felt. The game has the rest.
 
 ## What to match
 
@@ -70,9 +70,13 @@ Serena loved big, low eyes and round cheeks on the axolotl. The bunny's drawn ey
 
 The patterns and colours on the sheet belong to a sample couple. In the game, the charts choose the felt colours, the Venus pattern stitched in each ear (first person on the bunny's own left), the Moon mark, and the tail: the pom-pom sitting short, on an upward curl, or on a long sweep. The clip swaps the ear patterns partway, so ignore them there.
 
-## Going into the game, once she loves her
+## In the game
 
-- **Going into the game:** `FAMILIES.bunny` in `game/src/core/creatures.js` becomes a `felt: true` entry like the axolotl's. `wool()`, `fresh()` and `game/src/render/felt.js` can be shared. `prepareFelt()`, `yarn()` and `feltPose()` in `game/src/core/felt.js` assume frills, so split out what both need. Keep the old GLB, unused.
+![Garden by day, sunset, dusk and night, Look Closer by day and night, napping, tucked in, three colour pairs, a sweeping tail, and one hop](in-game.jpg)
+
+Checked December 22, 2026, in desktop Chromium with software rendering: the built game through the Test room at phone size (following the player, an egg, ready to grow up, the morning after, and the Budling in Look Closer) with no page errors; the garden at four times of day; and the pictures above. The axolotl's moods drew pixel for pixel the same before and after, and both Budlings' prepared models are identical. The full test suite was run once.
+
+**Not checked:** speed on a phone, Safari, and the Foundry's measured clearance tests.
 
 ## Traps already met
 
@@ -91,4 +95,4 @@ The patterns and colours on the sheet belong to a sample couple. In the game, th
 
 ## Her page
 
-`felt-bunny-test` on Serena's Netlify account, set up like `felt-axolotl-test`, locked to her login. Live since December 22, 2026 (deploy `6b2a6536b50885b23da3ee21`); opened without her login, it answers 401. To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.
+`felt-bunny-test` on Serena's Netlify account, set up like `felt-axolotl-test`, locked to her login. Live since December 22, 2026 (deploy `6b2a6536b50885b23da3ee21`, from the model before the extra tails and ear patterns were added; she looks the same); opened without her login, it answers 401. To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.

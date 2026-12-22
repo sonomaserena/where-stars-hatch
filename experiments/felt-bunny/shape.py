@@ -66,6 +66,19 @@ def tail(p):
     q=p-TC; d=np.linalg.norm(q,axis=-1)-.232
     for c,r in zip(TP,TR): d=smin(d,np.linalg.norm(q-c,axis=-1)-r,.014)
     return np.maximum(d+.006*noise(p*18),-(p[...,1]-.004))
+# Mars's other two tails (CH-06): a stalk that curls up, or a long one that sweeps along the ground, each with the pom-pom at its end
+STALKS=dict(curl=([V(0,.36,-.86),V(-.10,.38,-1.16),V(-.29,.56,-1.33),V(-.40,.86,-1.33)],[.17,.145,.125,.11],V(-.42,1.00,-1.32)),
+            sweep=([V(0,.26,-.84),V(-.16,.20,-1.22),V(-.50,.155,-1.44),V(-.90,.16,-1.42)],[.19,.165,.145,.13],V(-1.08,.285,-1.38)))
+def curve(P,n=25):
+    t=np.linspace(0,len(P)-1,n); i=np.minimum(t.astype(int),len(P)-2); f=(t-i)[:,None]; g=lambda k:np.array([P[min(max(j,0),len(P)-1)] for j in k]); a,b,c,d=g(i-1),g(i),g(i+1),g(i+2)
+    return .5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3)
+def stalk(k):
+    P,R,_=STALKS[k]; C=curve(P); r=np.interp(np.linspace(0,1,25),np.linspace(0,1,len(R)),R)
+    def f(p):
+        d=np.full(p.shape[:-1],9.)
+        for i in range(24): d=smin(d,cap(p,C[i],C[i+1],r[i],r[i+1]),.02)
+        return np.maximum(d+pebble(p,.7),-(p[...,1]-.004))
+    return f,C
 # ---------- ears: a flat felt cup with a rolled wool rim, and a pink lining set inside it ----------
 EL,EW,RR=1.27,.455,.094
 EB=V(.450,1.89,-.25); _d=nrm(V(.31,1,-.25)); _n=V(.52,0,.86); _n=nrm(_n-_d*(_n@_d)); ER=np.stack([_d,np.cross(_n,_d),_n],1)   # columns: length, width, face

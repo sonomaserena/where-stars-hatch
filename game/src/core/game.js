@@ -1273,7 +1273,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       walk(h.w, h.w.f, Math.min(speed * dt, dist(h.w.n, p)));
       h.hopT += dt * (3.2 + speed * 1.3);
       h.hop = 1;
-      h.lift = groundLift(h.w.n) + Math.abs(Math.sin(h.hopT)) * 0.09 * slow;
+      h.bounce = Math.abs(Math.sin(h.hopT)) * 0.09 * slow; h.lift = groundLift(h.w.n) + h.bounce;
     }
   }
 
@@ -1299,7 +1299,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     hatch.eyes += ((closed ? 0.12 : drowsy ? 0.5 : 1) - hatch.eyes) * 0.3;
     if (!closed && !hatch.still && rand() < 0.004) hatch.eyes = 0.15; // a blink
     H.eyes = hatch.eyes;
-    H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish;
+    H.t = visit.time; H.mode = hatch.mode; H.moving = hatch.speed > 0.05; H.asleep = !!hatch.asleep; H.wiggle = hatch.squish; H.speed = hatch.speed || 0; H.bounce = H.moving && hatch.hop === 1 ? hatch.bounce || 0 : 0;
     H.ears = hatch.earT.map((t, i) => (t > 0 ? Math.sin(t / 0.45 * Math.PI) * 0.6 : 0) - stretch * 0.25 + (hatch.hop ? Math.sin(hatch.hopT + i) * 0.12 : 0) + hatch.pose.ears);
     if (hatch.pose.tall) { const k = hatch.pose.tall; H.scale = [H.scale[0] * (1 - k * 0.4), H.scale[1] * (1 + k), H.scale[2] * (1 - k * 0.4)]; }
     // standing on the cottage step against the doorframe: upright in the cottage's own frame

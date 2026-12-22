@@ -578,3 +578,15 @@ The two bunny clips stand as made. This doesn't approve them as art, order retak
 It doesn't authorize spending beyond Muse's subscription.
 
 **Same day:** Serena said yes to the Bunny Hatchling as the next one through ([pass-off](../experiments/felt-bunny/README.md)). The others wait for her word.
+
+## D-079 · The felt bunny joins the game
+
+**December 22, 2026.** Asked whether she loved the [felt bunny](../experiments/felt-bunny/README.md) on its test page, Serena said: "She looks great! I can’t tell anything looks off to me." That was taken as her yes to step 5 of the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md). The bunny Hatchling is now that model, in place of `hatchling-bunny.glb`, which stays in the repository unused. **She hasn't seen her in the game yet.**
+
+- **Her look.** The approved model and shaders, unchanged. With no charts she is painted as approved, with the sheet's teardrops and scallops.
+- **Colours, as CH-06's colour pairs have them.** One person's colour is pale in her coat. The other's is bright in her ears and down her front. Her blush stays her own.
+- **Traits.** Each person's Venus is stitched in the ear on their side, the first person on the bunny's own left. Moon marks follow the sheet: freckles, a rosier blush, three gold leaves on the forehead, or a gold crescent. The pom-pom sits short, on an upward curl, or at the end of a long sweep.
+- **Movement.** Her own hop, planted on the ground and travelling only in the air, quicker as she goes faster. A loaf nap, and a doze sitting up in bed. Ears that trail a turn, lift, flick and lie flat when the game asks.
+- **Faces.** She can make all fourteen from her expression sheet: open mouth, wink, frown, brows. The game itself only calls for delight, sleep and blinking so far, so the rest show in the picture tools and not yet in play. The axolotl's face is next to get the same.
+- **Still to come.** She grows into the first bunny Budling, which is smooth white and doesn't match her or its own sheet. The long sleepy stretch from the sheet isn't in the game.
+- **Weight.** About 328,000 triangles up close, against the axolotl's 260,000, thinned from further away. Not timed on a phone.

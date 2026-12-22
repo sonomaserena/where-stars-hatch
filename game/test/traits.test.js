@@ -126,7 +126,7 @@ test('the sample couple’s look dresses the hatchling, and each kind of mark si
 });
 
 test('a short tail shrinks from its nub, a sweeping one grows and swings wider, a curl bends up', () => {
-  for (const family of ['bunny', 'fox', 'bear', 'axolotl']) {
+  for (const family of ['fox', 'bear', 'axolotl']) {   // (the bunny's tails are three shapes of their own: felt-bunny.test.js)
     const B = FAMILIES[family].bones, scaleOf = (tail, bone) => readGlb(prepareCreature(glb(family), family, { coat: ['#ff9f86', '#ffd866'], markings: [], tail }).glb).json.nodes.find(n => n.name === bone).scale?.[0] ?? 1;
     assert.ok(scaleOf('short', B.nub) < 0.7, family + ' short');
     assert.ok(scaleOf('sweep', B.tail[0]) > 1.1, family + ' sweep');

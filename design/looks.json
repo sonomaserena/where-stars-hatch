@@ -30,12 +30,12 @@
     },
     {
       "id": "bunny-hatchling",
-      "model": "assets/hatchlings/hatchling-bunny.glb",
-      "sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
+      "model": "assets/hatchlings/hatchling-bunny-felt.glb",
+      "sha256": "19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f",
       "target": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/bunny-hatchling-motion-reference.mp4",
-      "state": "drifted",
-      "note": "Cold white where the sheet is warm cream. No wool, no stitching, small flat cheeks, violet-black eyes, and ears without their felt lining. Her felt replacement is built outside the game and waiting for Serena: experiments/felt-bunny/README.md."
+      "state": "unchecked",
+      "note": "Serena, about her test page, December 22, 2026: \"She looks great! I can't tell anything looks off to me.\" Now in the game, where she hasn't seen her yet. Seen from the side, the far ear is nearly edge-on, where the sheet turns both ears toward us. She can make every face on her expression sheet, but the game only asks for a few of them."
     },
     {
       "id": "fox-budling",

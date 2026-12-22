@@ -9,7 +9,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,1,60);
 // ---- read the model file ----
 const buf=Uint8Array.from(atob(GLB),c=>c.charCodeAt(0)).buffer,dv=new DataView(buf),jl=dv.getUint32(12,true),J=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),B0=28+jl,X=J.extras;
 const acc=i=>{const a=J.accessors[i],b=J.bufferViews[a.bufferView],n={SCALAR:1,VEC3:3,VEC4:4,MAT4:16}[a.type]*a.count,T={5126:Float32Array,5123:Uint16Array,5121:Uint8Array}[a.componentType];return new T(buf.slice(B0+b.byteOffset,B0+b.byteOffset+n*T.BYTES_PER_ELEMENT))};
-const A=J.meshes[0].primitives[0].attributes,pos=acc(A.POSITION),nor=acc(A.NORMAL),col=acc(A.COLOR_0),jnt=acc(A.JOINTS_0),wgt=acc(A.WEIGHTS_0),zone=acc(A._ZONE),idx=acc(J.meshes[0].primitives[0].indices),NV=pos.length/3;
+const A=J.meshes[0].primitives[0].attributes,pos=acc(A.POSITION),nor=acc(A.NORMAL),col=acc(A.COLOR_0),jnt=acc(A.JOINTS_0),wgt=acc(A.WEIGHTS_0),zone=acc(A._ZONE),ALL=acc(J.meshes[0].primitives[0].indices),idx=ALL.filter((_,i)=>zone[ALL[i-i%3]]<5.5),NV=pos.length/3;
 const bones=J.nodes.filter((n,i)=>J.skins[0].joints.includes(i)).map(n=>({name:n.name,at:new THREE.Vector3(...n.translation),kids:n.children||[],par:-1,w:new THREE.Matrix4(),rest:new THREE.Vector3()}));
 bones.forEach((b,i)=>b.kids.forEach(k=>bones[k].par=i));bones.forEach(b=>{b.rest.copy(b.at);if(b.par>=0)b.rest.add(bones[b.par].rest)});
 const NB=bones.length,mats=Array.from({length:NB},()=>new THREE.Matrix4()),byName=Object.fromEntries(bones.map((b,i)=>[b.name,i]));
@@ -105,7 +105,8 @@ const thr=(()=>{const cell=.09,grid=new Map(),K=(x,y,z)=>Math.floor(x/cell)+','+
   const near=(p,zn)=>{let best=0,bd=1e9;for(let r=1;r<4&&bd>1e8;r++)for(let x=-r;x<=r;x++)for(let y=-r;y<=r;y++)for(let z=-r;z<=r;z++)for(const i of grid.get(K(p.x+x*cell,p.y+y*cell,p.z+z*cell))||[]){if(zn!=null&&zone[i]!==zn)continue;const d=(pos[i*3]-p.x)**2+(pos[i*3+1]-p.y)**2+(pos[i*3+2]-p.z)**2;if(d<bd){bd=d;best=i}}return best};
   const P=[],N=[],C2=[],Jn=[],Wt=[],Tw=[],Ix=[],V3=a=>new THREE.Vector3(...a);
   const tube=(pts,r,rgb,tw,dk,zn,seg,shape,fl)=>{const cv=new THREE.CatmullRomCurve3(pts),n=seg||pts.length*2,fr=cv.computeFrenetFrames(n,false),b0=P.length/3,Q=6;for(let i=0;i<=n;i++){const c=cv.getPointAt(i/n),v=near(c,zn),e=shape?shape(i/n):Math.min(1,Math.sin(Math.PI*Math.min(.5,Math.min(i,n-i)*.5))+.15);const nv=new THREE.Vector3(nor[v*3],nor[v*3+1],nor[v*3+2]);for(let j=0;j<=Q;j++){const a=j/Q*6.2832,d=fr.normals[i].clone().multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i],Math.sin(a)),o=d.clone();if(fl)o.addScaledVector(nv,-o.dot(nv)*fl);P.push(c.x+o.x*r*e,c.y+o.y*r*e,c.z+o.z*r*e);N.push(d.x,d.y,d.z);C2.push(rgb[0],rgb[1],rgb[2],dk*255);Tw.push(i/n*tw+j/Q*2);for(let q=0;q<4;q++){Jn.push(jnt[v*4+q]);Wt.push(wgt[v*4+q])}if(i<n&&j<Q){const o=b0+i*(Q+1)+j;Ix.push(o,o+1,o+Q+1,o+1,o+Q+2,o+Q+1)}}}};
-  for(const t of X.threads){const p=t.p.map(V3),z=t.z;
+  const flip=l=>l.map(t=>({...t,p:t.p.map(([x,y,z])=>[-x,y,z])}));
+  for(const t of[...X.threads,...X.venus.teardrop,...flip(X.venus.scallops)]){const p=t.p.map(V3),z=t.z;
     if(t.k==='toe')tube(p,.0062,[206,158,118],3,.85,z,10);if(t.k==='scallop')tube(p,.0195,[255,238,218],9,.84,z,20);if(t.k==='stem')tube(p,.012,[255,236,216],8,.84,z,10);
     if(t.k==='drop')tube(p,t.r,[255,238,220],1,.97,z,18,s=>Math.max(.03,Math.sin(Math.PI*Math.pow(s,2.1))**.75*.92+.10*(1-s)*Math.min(1,s*9)),.35);
     if(t.k==='seam'){const cv=new THREE.CatmullRomCurve3(p),T=cv.getLength();tube(p,.0040,[232,196,160],12,.9,z,110);

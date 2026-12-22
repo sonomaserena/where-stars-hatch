@@ -1,43 +1,50 @@
-// Draws the felt axolotl (src/core/felt.js, D-075): her matted felt, loose wool, yarn and embroidered eyes, in the
-// shaders Serena approved in experiments/felt-axolotl. PlayCanvas's own materials aren't used, so the camera's
-// filmic colour doesn't touch her: her felt is painted as it is seen, then dimmed and tinted by the garden's light.
+// Draws the felt companions. The studio at the end is shared: the skeleton, the garden's light and how thickly the
+// wool is drawn. The cloth in this file is the axolotl's (src/core/felt.js, D-075), in the shaders Serena approved in
+// experiments/felt-axolotl; the bunny's is in felt-bunny.js (D-079). PlayCanvas's own materials aren't used, so the
+// camera's filmic colour doesn't touch them: felt is painted as it is seen, then dimmed and tinted by the garden's light.
 import { Entity, Mesh, MeshInstance, ShaderMaterial, VertexBuffer, VertexFormat, IndexBuffer, BoundingBox, Texture, Mat4, Quat, Vec3,
   SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8,
   TYPE_FLOAT32, TYPE_INT8, TYPE_UINT8, INDEXFORMAT_UINT16, INDEXFORMAT_UINT32, BUFFER_STATIC, PRIMITIVE_TRIANGLES, PIXELFORMAT_RGBA8, ADDRESS_REPEAT,
   FILTER_LINEAR, FILTER_LINEAR_MIPMAP_LINEAR, BLEND_NORMAL, CULLFACE_NONE } from 'playcanvas';
 import { wool, yarn } from '../core/felt.js';
+import { bunnyCloth } from './felt-bunny.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
-function woolTile(S) {
+function woolTile(S, draw = strands) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,S,S);g.lineCap='round';
   const wrap=(x,y,r,f)=>{for(const a of[-S,0,S])for(const b of[-S,0,S])if(x+a>-r&&x+a<S+r&&y+b>-r&&y+b<S+r){g.save();g.translate(x+a,y+b);f();g.restore()}};
+  draw(g,S,rnd,wrap);
+  const im=g.getImageData(0,0,S,S),d=im.data,h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
+  const m=S-1;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
+    const dx=h[y*S+((x+2)&m)]-h[y*S+((x-2)&m)]+h[y*S+((x+1)&m)]-h[y*S+((x-1)&m)],dy=h[((y+2)&m)*S+x]-h[((y-2)&m)*S+x]+h[((y+1)&m)*S+x]-h[((y-1)&m)*S+x];
+    d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}
+  return new Uint8Array(d.buffer.slice(0));}
+function strands(g,S,rnd,wrap){
   for(let i=0;i<420;i++){const r=26+rnd()*60,x=rnd()*S,y=rnd()*S,l=rnd()<.5?70:190,a=.10+rnd()*.12;
     wrap(x,y,r,()=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(${l},${l},${l},${a})`);q.addColorStop(1,`rgba(${l},${l},${l},0)`);g.fillStyle=q;g.fillRect(-r,-r,2*r,2*r)})}
   for(let i=0;i<9500;i++){const x=rnd()*S,y=rnd()*S,L=22+rnd()*rnd()*120;let an=rnd()*6.283;const k=(rnd()-.5)*.55,n=7,st=L/n;
     const light=rnd()<.30+.4*i/9500,l=light?205+rnd()*50:28+rnd()*60,a=(light?.22:.17)+rnd()*.25,w=.9+rnd()*2;
     const pts=[[0,0]];let px=0,py=0;for(let j=0;j<n;j++){an+=k+(rnd()-.5)*.5;px+=Math.cos(an)*st;py+=Math.sin(an)*st;pts.push([px,py])}
     wrap(x,y,L,()=>{g.strokeStyle=`rgba(${l|0},${l|0},${l|0},${a})`;g.lineWidth=w;g.beginPath();g.moveTo(0,0);for(let j=1;j<n;j++){const p=pts[j],q=pts[j+1];g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}g.stroke()})}
-  const im=g.getImageData(0,0,S,S),d=im.data,h=new Float32Array(S*S);for(let i=0;i<S*S;i++)h[i]=d[i*4]/255;
-  const m=S-1;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
-    const dx=h[y*S+((x+2)&m)]-h[y*S+((x-2)&m)]+h[y*S+((x+1)&m)]-h[y*S+((x-1)&m)],dy=h[((y+2)&m)*S+x]-h[((y-2)&m)*S+x]+h[((y+1)&m)*S+x]-h[((y-1)&m)*S+x];
-    d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}
-  return new Uint8Array(d.buffer.slice(0));}
+}
 const VERT = `uniform mat4 matrix_model;\nuniform mat4 matrix_viewProjection;\nuniform vec3 view_position;\n`;
-const AIR = `uniform vec3 uUp;\nuniform vec3 uLight;\nuniform vec3 uSky;\nuniform vec4 uLamp;\n
+// how one cloth takes the light: its shaded and lit sides, its underside, its creases and the glow round its edge
+const air = ({ dim, bright, under, crease, rim, edge }) => `uniform vec3 uUp;\nuniform vec3 uLight;\nuniform vec3 uSky;\nuniform vec4 uLamp;\n
 vec3 air(vec3 w) { float d = distance(w, uLamp.xyz); return min(uSky + vec3(.32, .20, .09) * uLamp.w * (1. - smoothstep(.5, 2.6, d)), vec3(1.06)); }
 vec3 lit(vec3 c, vec3 n, float ao, vec3 v) {
   float w=.5+.5*dot(n,uLight), nu=dot(n,uUp); w=w*w*(3.-2.*w);
   float under=smoothstep(.2,-.9,nu);
-  c*=mix(vec3(.87,.79,.77),vec3(1.045,1.045,1.045),w);
-  c*=mix(vec3(1.),vec3(.95,.90,.885),under);
+  c*=mix(vec3(${dim}),vec3(${bright}),w);
+  c*=mix(vec3(1.),vec3(${under}),under);
   float a=clamp(ao,0.,1.); a=mix(a,1.,.10);
-  c*=mix(vec3(.60,.36,.345),vec3(1.),smoothstep(0.,1.,pow(a,.72)));
+  c*=mix(vec3(${crease}),vec3(1.),smoothstep(0.,1.,pow(a,.72)));
   float rim=pow(1.-clamp(dot(n,v),0.,1.),2.6);
-  c=mix(c,vec3(1.,.90,.865),rim*.30*smoothstep(-.7,.5,nu)*a);
+  c=mix(c,vec3(${rim}),rim*${edge}*smoothstep(-.7,.5,nu)*a);
   return c;}
 `;
+const AIR = air({ dim: '.87,.79,.77', bright: '1.045,1.045,1.045', under: '.95,.90,.885', crease: '.60,.36,.345', rim: '1.,.90,.865', edge: '.30' });
 const skin = n => `uniform mat4 uB[${n}];\nmat4 skin(vec4 j,vec4 w){return uB[int(j.x+.5)]*w.x+uB[int(j.y+.5)]*w.y+uB[int(j.z+.5)]*w.z+uB[int(j.w+.5)]*w.w;}
 vec3 rest(vec3 p){float f=.012;return p.y<f?vec3(p.x*(1.+(f-p.y)*.10),f-.004*smoothstep(0.,-.5,p.y),p.z):p;}\n`;   // soft felt flattens where it meets the ground
 const COAT_VS = n => `attribute vec3 aPos;attribute vec3 aNor;attribute vec4 aCol;attribute vec4 aJ;attribute vec4 aW;attribute float aZ;
@@ -98,7 +105,8 @@ export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 
 export function feltStudio(app, camera, fov) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
-  const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, tex = null, ball = null, quad = null, strand = null;
+  const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, ball = null, quad = null; const tiles = {}, strandOf = {};
+  const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: {} }, bunny: bunnyCloth({ VERT, skin, air }) };
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {
@@ -112,15 +120,19 @@ export function feltStudio(app, camera, fov) {
     mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: idx.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1.2, 0), new Vec3(2, 1.6, 2));
     return { mesh, at };
   }
-  function shared() {
-    if (tex) return;
-    const S = 1024; tex = new Texture(gd, { name: 'wool', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
+  // what every companion of a kind shares, made the first time one is drawn and kept for the next
+  function shared(kind) {
+    const S = 1024, cloth = CLOTH[kind];
+    tiles[kind] ??= new Texture(gd, { name: 'wool-' + kind, width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S, cloth.tile)] });
+    if (!strandOf[kind]) {
+      const s = [], si = [], n = cloth.bends; for (let i = 0; i <= n; i++) { s.push(i / n, -1, 0, i / n, 1, 0); if (i < n) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+      strandOf[kind] = shape([['aPos', new Float32Array(s), 3]], s.length / 3, si); strandOf[kind].mesh.incRefCount();   // kept, though the engine drops a mesh with its last user
+    }
+    if (ball) return;
     const p = [], ix = [], R = 18, Q = 28; for (let i = 0; i <= R; i++) for (let j = 0; j <= Q; j++) { const a = i / R * Math.PI, b = j / Q * 2 * Math.PI; p.push(Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)); if (i < R && j < Q) { const o = i * (Q + 1) + j; ix.push(o, o + 1, o + Q + 1, o + 1, o + Q + 2, o + Q + 1); } }
     ball = shape([['aPos', new Float32Array(p), 3]], p.length / 3, ix);
     quad = shape([['aPos', new Float32Array([-1, 0, -1, 1, 0, -1, 1, 0, 1, -1, 0, 1]), 3]], 4, [0, 2, 1, 0, 3, 2]);
-    const s = [], si = []; for (let i = 0; i <= 3; i++) { s.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const n = i * 2; si.push(n, n + 1, n + 2, n + 1, n + 3, n + 2); } }
-    strand = shape([['aPos', new Float32Array(s), 3]], 8, si);
-    for (const x of [ball, quad, strand]) x.mesh.incRefCount();   // kept for the next one, though the engine drops a mesh with its last user
+    for (const x of [ball, quad]) x.mesh.incRefCount();
   }
 
   return {
@@ -130,12 +142,11 @@ export function feltStudio(app, camera, fov) {
     },
     stage(on, light) { stage = on ? STAGE[light] : null; },
     build(fit) {
-      shared();
-      const P = fit.felt(), W = wool(P), Y = yarn(P), n = P.bones.length, mats = [];
+      const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who], W = cloth.wool(P), Y = cloth.yarn(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
       const material = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => {
-        const m = new ShaderMaterial({ uniqueName: 'felt-' + name + '-' + n, vertexGLSL, fragmentGLSL, attributes });
+        const m = new ShaderMaterial({ uniqueName: 'felt-' + who + '-' + name + '-' + n, vertexGLSL, fragmentGLSL, attributes });
         if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; }
-        m.setParameter('uTex', tex); m.update(); mats.push(m); return m;
+        m.setParameter('uTex', tex); for (const k in cloth.start) m.setParameter(k, cloth.start[k]); m.update(); mats.push(m); return m;
       };
       const holder = new Entity('creature'), inner = new Entity('fit'); holder.addChild(inner); app.root.addChild(holder);
       inner.setLocalScale(fit.scale, fit.scale, fit.scale); inner.setLocalPosition(0, fit.floor, 0);
@@ -145,20 +156,21 @@ export function feltStudio(app, camera, fov) {
         e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); parent.addChild(e); return { e, mi };
       };
       const c = P.coat, coat = shape([['aPos', c.pos, 3], ['aNor', c.nor, 3], ['aCol', c.col, 4, 1], ['aJ', c.jnt, 4], ['aW', c.wgt, 4, 1], ['aZ', c.zone, 1]], c.zone.length, c.idx);
-      draw('coat', coat.mesh, material('coat', COAT_VS(n), COAT_FS, coat.at));
+      draw('coat', coat.mesh, material('coat', cloth.COAT_VS(n), cloth.COAT_FS(P), coat.at));
       const tw = new Float32Array(Y.twist.length * 4); Y.twist.forEach((x, i) => { tw[i * 4] = x; tw[i * 4 + 1] = Y.lips[i]; });
       const thread = shape([['aPos', Y.pos, 3], ['aNor', Y.nor, 3], ['aCol', Y.col, 4, 1], ['aJ', Y.jnt, 4], ['aW', Y.wgt, 4, 1], ['aT', tw, 4]], Y.twist.length, Y.idx);
-      draw('yarn', thread.mesh, material('yarn', YARN_VS(n), YARN_FS, thread.at));
+      draw('yarn', thread.mesh, material('yarn', cloth.YARN_VS(n), cloth.YARN_FS, thread.at));
       const each = buffer([['iP', W.root, 3], ['iN', W.way, 4, 1], ['iT', W.lie, 4, 1], ['iC', W.tone, 4, 1], ['iS', W.shape, 4], ['iJ', W.bone, 4], ['iW', W.hold, 4, 1]], W.count, 1);
-      const fur = draw('wool', strand.mesh, material('wool', WOOL_VS(n), WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur.mi.setInstancing(each.vb);
-      const shade = draw('shade', quad.mesh, material('shade', SHADE_VS, SHADE_FS, quad.at, { blend: true }), inner, 0.4);
+      const fur = draw('wool', strand.mesh, material('wool', cloth.WOOL_VS(n), WOOL_FS, { ...strand.at, ...each.at }, { blend: true }), inner, -0.02); fur.mi.setInstancing(each.vb);
+      const shade = draw('shade', quad.mesh, material('shade', SHADE_VS, cloth.SHADE_FS, quad.at, { blend: true }), inner, 0.4);
       // the skeleton: her pose in her own space, handed to the shaders as one list of matrices
       const list = new Float32Array(16 * n), index = Object.fromEntries(P.bones.map((b, i) => [b.name, i])), at = P.bones.map(() => new Mat4()), local = new Mat4(), home = P.bones.map(b => new Mat4().setTranslate(-b.rest[0], -b.rest[1], -b.rest[2])), out = new Mat4();
       const q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat(), pv = new Vec3(), sv = new Vec3(), none = [0, 0, 0], nodes = {};
       // something riding a bone (her eyes, a bud, an apple): a node that follows it
       const ride = (bone, size = 1) => { const k = bone + size; if (!nodes[k]) { const e = new Entity('ride'), s = new Entity('size'); s.setLocalScale(size, size, size); e.addChild(s); inner.addChild(e); nodes[k] = { e, s, i: index[bone] }; } return nodes[k].s; };
-      const eyeMat = material('eye', EYE_VS, EYE_FS, ball.at), eyes = P.eyes.map(p => ({ p, ...draw('eye', ball.mesh, eyeMat, ride(p.bone)) }));
+      const eyeMat = cloth.face ? null : material('eye', EYE_VS, EYE_FS, ball.at), eyes = cloth.face ? [] : P.eyes.map(p => ({ p, ...draw('eye', ball.mesh, eyeMat, ride(p.bone)) }));
       let asleep = 0, thick = -1; const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
+      const wear = cloth.face?.(P, { shape, draw, material, set, shade });   // a face of its own: the bunny's
       const api = {
         set(p, r, s = [1, 1, 1]) {
           // asleep, the game flattens every companion; she lies down instead, so she keeps her shape
@@ -175,15 +187,15 @@ export function feltStudio(app, camera, fov) {
         attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) { if (!(bone in index)) return false; ride(bone, P.rides).addChild(node.entity); node.local(p, r, [1, 1, 1]); return true; },
         pose(turns, chest, more = {}) {
           P.bones.forEach((b, i) => {
-            const [x, y, z] = turns[b.name] || none, t = more.shifts?.[b.name] || none, k = chest && chest[0] === b.name ? chest[1] : null;
-            qx.setFromAxisAngle(Vec3.RIGHT, x * 57.29578); qy.setFromAxisAngle(Vec3.UP, y * 57.29578); qz.setFromAxisAngle(Vec3.BACK, z * 57.29578); q.copy(qy).mul(qx).mul(qz);
+            const [x, y, z] = turns[b.name] || none, t = more.shifts?.[b.name] || none, k = chest && chest[0] === b.name ? chest[1] : more.sizes?.[b.name], turn = more.spins?.[b.name];
+            qx.setFromAxisAngle(Vec3.RIGHT, x * 57.29578); qy.setFromAxisAngle(Vec3.UP, y * 57.29578); qz.setFromAxisAngle(Vec3.BACK, z * 57.29578); if (turn) q.set(turn[0], turn[1], turn[2], turn[3]); else q.copy(qy).mul(qx).mul(qz);
             local.setTRS(pv.set(b.at[0] + t[0], b.at[1] + t[1], b.at[2] + t[2]), q, sv.set(b.scale[0] * (k ? k[0] : 1), b.scale[1] * (k ? k[1] : 1), b.scale[2] * (k ? k[2] : 1)));
             if (b.up < 0) at[i].copy(local); else at[i].mul2(at[b.up], local);
             list.set(out.mul2(at[i], home[i]).data, i * 16);
           });
           for (const k in nodes) { const { e, i } = nodes[k]; at[i].getTranslation(pv); e.setLocalPosition(pv); e.setLocalRotation(q.setFromMat4(at[i])); }
-          asleep = more.asleep || 0; const lid = more.eyes ?? 1, open = Math.max(0, (lid - 0.13) / 0.87), s = Math.max(0, 1 - open), drop = [0, -0.035 * s, 0];
-          set('uB[0]', list); set('uMouth', more.mouthWidth ?? 1); set('uOpen', open); set('uSmile', more.smile ?? 1);
+          asleep = more.asleep || 0; set('uB[0]', list); if (wear) return wear(more); const lid = more.eyes ?? 1, open = Math.max(0, (lid - 0.13) / 0.87), s = Math.max(0, 1 - open), drop = [0, -0.035 * s, 0];
+          set('uMouth', more.mouthWidth ?? 1); set('uOpen', open); set('uSmile', more.smile ?? 1);
           for (const { p, e } of eyes) { q.set(p.r[0], p.r[1], p.r[2], p.r[3]); q.transformVector(pv.set(...drop), pv); e.setLocalPosition(p.p[0] + pv.x, p.p[1] + pv.y, p.p[2] + pv.z); e.setLocalRotation(q); e.setLocalScale(0.165, 0.215 * open + 0.026 * s, 0.060 - 0.02 * s); }
           shade.e.setLocalPosition(0, 0.03, 0.12 + 0.20 * asleep); shade.e.setLocalScale(1.35 + 0.1 * asleep, 1, 1.18 + 0.22 * asleep);
         },

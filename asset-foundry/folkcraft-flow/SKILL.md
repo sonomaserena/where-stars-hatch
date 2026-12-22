@@ -58,7 +58,7 @@ Same flow, different craft. Not everything should be fluffy.
 
 | Kind | Made of | How far it's proven |
 | --- | --- | --- |
-| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl Hatchling. `wool()`, `fresh()` and `game/src/render/felt.js` are ready to share. Her frills, trims and pose in `game/src/core/felt.js` are hers alone. |
+| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl and bunny Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bunny's two files, `felt-bunny.js` in `core` and `render`: she has the drawn face. |
 | Human residents and the player | Fine smooth felt with no fuzzy halo ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Not yet. The first resident through sets the look. Check the deepest skin tone first. |
 | Button | Felt and wool bird | Not yet. Start from the companions' wool. |
 | Wisp | Gauze | Not yet. |
@@ -78,3 +78,12 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 - Outside the game first was right. The look got settled without the old model or the old rules in the way.
 - Open the expression sheet as well as the turnaround. The axolotl went in without the open mouths, wink, frowns and brows on hers, because the game's shared expressions couldn't make them.
 - Budlings and Blooms have their own approved sheets. A bigger Hatchling is a stand-in, not a finished age.
+
+## What the second one taught us
+
+- Measure the sheet first. Taking one unit as half the head's width, and reading every height and width off the turnaround, put the bunny's first shape close enough that later rounds only refined it.
+- Draw the face on patches that follow the head. Eighteen numbers make every face on an expression sheet, and any two mix. Give the patches the same bones as the felt, or a squashed pose swallows the eyes.
+- Build the body in overlapping pieces, like a sewn toy, so limbs can lift without tearing.
+- Read the small panels on the sheet before going into the game: colour pairs, marks, tails and ear patterns. The bunny's gold leaves and coloured front are only there.
+- An animal with its own gait has to undo the little bounce the game gives every hatchling (`bones.hops`).
+- A Budling can borrow its Hatchling's colours in code. Fingerprint the Budlings before and after a swap.

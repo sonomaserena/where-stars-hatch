@@ -7,6 +7,7 @@
 // and sleep. The settings are Astral Bloom's SCULPT_FAMILY, tuned against these exact files.
 import { softNormals, napLengths, roughness } from './nap.js';
 import { prepareFelt, feltPose } from './felt.js';
+import { prepareBunny, bunnyPose } from './felt-bunny.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -16,25 +17,27 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 // or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
-// The bunny, fox and bear's colours and eyes describe their models as they are, not the approved look. They have drifted
+// The fox and bear's colours and eyes describe their models as they are, not the approved look. They have drifted
 // from the approved sheets (D-075: the art leads, the model follows). Match the sheet, never the other way round.
 export const FAMILIES = {
-  bunny: { // CH-06: cream felt with pink inner ears; the middle ear joints sway, never the roots
-    file: 'hatchling-bunny.glb', sha256: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da',
+  bunny: { // CH-06, as the felt bunny Serena approved (D-079): felt-bunny.js dresses and moves her, render/felt.js draws her
+    felt: 'bunny', file: 'hatchling-bunny-felt.glb', sha256: '19f968f63713cacd2f221c602de6ed4bf1fa2533a814e20cede5710c720c1f6f',
     height: 0.62,                     // metres from floor to ear tips in the game
-    bounds: { floor: -0.952, top: 0.951 },
-    coat: { base: '#F2E7D5', belly: '#FFF5E7', inner: '#E9AAA9', tip: '#FFF8EE', nose: '#C77F85', blush: '#ED9BA2', eye: '#3b2f4a', freckle: '#B88076' },
-    tint: { base: ['A', 0.3], belly: ['B', 0.28], inner: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
+    bounds: { floor: 0.004, top: 3.1021 },
+    rides: 1.628,   // how much bigger her units are than the old models', for what they were made to hold (buds, an apple)
+    coat: { base: '#fadfc3', inner: '#f6b6a0', belly: '#fdeace' },   // her own felts at their middle; the painted model has the rest
+    tint: { base: ['A', 0.2], inner: ['B', 0.62], belly: ['B', 0.56] },   // (CH-06's colour pairs: a pale coat, then the other colour bright in the ears and down the front)
     zones: [
-      { color: 'belly', amount: 0.93, mask: [['z', 0.18, 0.38], ['-y', 0.43, 0.54], ['x', -0.3, -0.15], ['-x', -0.3, -0.15]] },
-      { color: 'inner', amount: 0.9, mask: [['ax', 0.27, 0.39], ['x', -0.68, -0.59], ['-x', -0.68, -0.59], ['y', 0.29, 0.47], ['z', -0.1, 0.035]] },
-      { color: 'tip', amount: 1, mask: [['-z', 0.65, 0.76], ['-y', 0.5, 0.66]] },
+      { color: 'belly', amount: 1, mask: [['ax', 0.33, 0.27], ['z', -0.02, 0.10], ['y', 1.0, 0.9]] },
+      { color: 'inner', amount: 1, mask: [['ell', 1.0, 0.8, [0.62, 2.50, -0.38], [0.34, 0.56, 0.34], 'ax']] },
     ],
     ornament: 'inner',                 // where each person's Venus ornament goes (earAnchors)
-    bud: [0.22, -0.47, -0.36],          // where its left wing bud grows, on the upper back below the head (mirrored for the right)
-    face: { eyes: [0.28, 0.045], seat: 1.08, cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
-    bones: { nub: 'joint_05', head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
-      legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
+    bud: [0.24, 0.62, -0.9],            // where its left wing bud grows, on the upper back below the head (mirrored for the right)
+    face: { eyes: [0.41, 1.515], cheeks: [0.66, 1.175], mouth: [0.08, 1.24], brow: 1.885 },
+    bones: { felt: 'bunny', hops: true, nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2'], unit: 4.997,   // unit: her units in a metre
+      ear: { d: [0.288, 0.929, -0.2323], u: [-0.796, 0.3671, 0.4813], n: [0.5324, 0.0463, 0.8452] },   // which way her left ear points, spreads and faces (from the model's extras)
+      sway: { left: ['ear1.L', 'ear2.L', 'ear3.L', 'ear4.L'], right: ['ear1.R', 'ear2.R', 'ear3.R', 'ear4.R'] },
+      legs: [['frontUpr.L', 1], ['frontUpr.R', 1], ['hindUpr.L', 1], ['hindUpr.R', 1]] },
   },
   fox: { // CH-04: russet felt with a cream belly, muzzle and tail tip; a seated rig with no legs, so only the ear tips sway
     file: 'hatchling-fox.glb', sha256: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
@@ -131,8 +134,9 @@ export const BUDLINGS = {
     file: 'budling-bunny.glb', sha256: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3',
     height: 0.775, bounds: { floor: 0.0003, top: 1.934 },   // (1.25 times the hatchling, floor to the crown, as on CH-28's growth line)
     // the petal buds are the felt's own, as CH-28 draws them: lavender and peach, each leaning toward its person's colour
-    coat: { budA: '#C9B3DC', budB: '#F3BF98' },
-    tint: { budA: ['A', 0.6], budB: ['B', 0.6] },
+    // (the rest is what the first bunny hatchling wore, which this model was painted from)
+    coat: { base: '#F2E7D5', belly: '#FFF5E7', inner: '#E9AAA9', tip: '#FFF8EE', nose: '#C77F85', blush: '#ED9BA2', eye: '#3b2f4a', freckle: '#B88076', budA: '#C9B3DC', budB: '#F3BF98' },
+    tint: { base: ['A', 0.3], belly: ['B', 0.28], inner: ['B', 0.3], budA: ['A', 0.6], budB: ['B', 0.6] },
     zones: [
       { color: 'belly', amount: 0.6, mask: [['ell', 1.0, 0.7, [0, 0.55, 0.42], [0.36, 0.42, 0.4]]] },
       // the inside of each ear's cup: the felt that faces forward and in, on the hanging ear, clear of the head
@@ -350,7 +354,7 @@ function ornamentPiece(C, o, size = 1) {
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
   const model = modelFor(family, stage), spec = model.spec;
-  if (spec.felt) return prepareFelt(bytes, spec, look, model.stage);
+  if (spec.felt) return (spec.felt === 'bunny' ? prepareBunny : prepareFelt)(bytes, spec, look, model.stage);
   const g = readGlb(bytes), { json } = g;
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
@@ -475,7 +479,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
 export function creaturePose(bones, s) {
-  if (bones.felt) return feltPose(bones, s);
+  if (bones.felt) return (bones.felt === 'bunny' ? bunnyPose : feltPose)(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;
   const face = targetPose('companion', s.expression || 'delighted', s.expression ? (s.intensity ?? 1) : (sleep ? 0 : s.delight || 0));
   const turns = {};
