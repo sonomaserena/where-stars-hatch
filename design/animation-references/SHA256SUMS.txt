@@ -43,3 +43,9 @@ af6c526193f6b8bdf6e63f6e7c1f2ec079abe1bc7d09a21a8edb5680289453e9  CH-20-juniper-
 37bcd970bd7d76e694c6a05fa19bd5a22368c23562eef971528ac61b929f4bae  CH-20-juniper-motion-study-r01.mp4
 1ee38b7907e15a4117c89aa7437a794c488e9f291a10074f8b4090a73d0fc42d  CH-20-juniper-motion-study-turnaround-r01.mp4
 e20696a02ab122c088c1f1e6d8484840316670f02cb1562be88e23a4cddf9711  CH-20-juniper-pencil-r01.mp4
+395784a046b09c72cd42d1cfd739c8140a65dad5a58595e9f736e7349277e4a3  CH-19-mothkeeper-dance-step-r01.mp4
+e1d82804752759a74f18cc67fa865563ff3cfefec10f1595178e917e1125fdaf  CH-19-mothkeeper-lantern-moth-r01.mp4
+bb28a79e5f576506fb706ca12ffdfb3bbb171fb216b30f1ecce78393a1dbaf30  CH-19-mothkeeper-motion-study-face-r01.mp4
+48472263cbf2924cad081f2d93f8cefa47a75917b3d3bcc56aaf65a5103fcd72  CH-19-mothkeeper-motion-study-loop-r01.mp4
+a66f436c04b9c83ffc578496e0880fbdd090e5a7aac18e0941c9570c8621f234  CH-19-mothkeeper-motion-study-r01.mp4
+0f6bb1fe560c6c7d276e168af6c023dffaa7b1ca71f5f6f0ba0fbbc6856c8e99  CH-19-mothkeeper-motion-study-turnaround-r01.mp4

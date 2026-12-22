@@ -418,6 +418,53 @@ The boots, cuffs, pencil and leaf stay on their proper sides in every take, all 
 
 No retake is needed. Juniper has no model in the game yet, so they aren't in [the looks ledger](../looks.json). The contact sheet, prompt and settings weren't in Muse's note, which says nothing was bought.
 
+## CH-19 The Mothkeeper — Motion study, six takes
+Files: [the study](CH-19-mothkeeper-motion-study-r01.mp4) (30 s), [the turnaround](CH-19-mothkeeper-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-19-mothkeeper-motion-study-face-r01.mp4) (15 s), [the loops](CH-19-mothkeeper-motion-study-loop-r01.mp4) (20 s), [the lantern and the moth](CH-19-mothkeeper-lantern-moth-r01.mp4) (15 s) and [the dance step](CH-19-mothkeeper-dance-step-r01.mp4) (10 s). Made by Serena's Muse, December 22, 2026: the first three on one account and the last three on another. 720 × 960, 24 frames a second, cream backdrop. Stored unchanged. Muse reports that Serena approved every take and that nothing was bought. Claude Code read all six from stills twice a second or closer, with the sleeves, walk, dozing, moth and dance closer still. Times are approximate. Left and right are her own.
+
+**Borrow:**
+
+- **Waiting for moths**, 17–23 seconds of the study. The arms rise in about a second and a half, stay out for about three, and come down again. She looks up and hardly moves. The open sleeves match "Stretch" on the turnaround sheet.
+- **The yawn**, 24.75–27.5 seconds of the study. The right sleeve comes up over her mouth, her eyes close, and it lasts about two seconds.
+- **The walk**, 6.3–10.3 seconds of the loops. One step a second, heel first, with small arm swings. Two steps make a clean loop.
+- **Dozing on the lantern pole**, 12–16.5 seconds of the loops. Her eyes close first, then her cheek tips onto the pole and stays there about two seconds.
+- **Turning a page**, 17.5–18.4 seconds of the loops, sitting cross-legged with both shoes on the ground.
+- **The moth**, 6.5–11 seconds of the lantern take. It comes in from the side, hangs in the air by the pole, dips under the lantern, rises between it and her face, and settles on the lantern's cap. Then it folds its wings and stays. Only her eyes follow it.
+- **Leaning in**, 12–13.4 seconds of the lantern take. A small tilt from the waist, hands still folded.
+- **The dance**, the whole take. A look to the right, a look to the left, eyes closed, arms out, one knee up, then two turns with the coat and twists swinging out behind. At 6.2 seconds both arms sweep to one side and she's in a different dance. At 7.5 she stops with her left foot up and looks at it. The foot comes down on its heel, she thinks, and the private joke arrives at 8.7.
+- **A breeze**, 1.5–3.5 seconds of the loops and 8.5–10.5 seconds of the lantern take. The coat hem and twists lift and settle while she stands still. We didn't ask for it, and it would suit an evening in Lanternwood.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Sleepy neutral | Face, 0–2 s |
+| Good morning | Face, 3–4.5 s |
+| Just about to settle | Face, 5.5–7 s |
+| Oh, you're early | Face, 8–9.5 s |
+| A private joke | Face, 10.8–11.5 s |
+| Not quite noon | Face, 12–13 s |
+| Two tonight | Face, 13.8–14.9 s |
+
+**Don't copy:**
+
+- **The cut in the study**, 15.4 seconds. She's walking to one side, and in the next frame she's back in the opening pose. Muse's note doesn't mention it. Read the two halves separately.
+- **The sleeves after they come down**, 22.5–24.5 seconds of the study. The lilac lining stays on the outside, as if they'd turned inside out. They should fall closed and show indigo.
+- **The lantern hanging still**, 5–6.5 seconds of the lantern take. It should swing a little when she lets go, then settle.
+- **The eyes and teeth in the lantern take.** Whites show beside the eyes, and the smile at 13.6 seconds has a row of teeth. Use "two tonight" from the face take.
+- **The empty hand at the edge**, 18–22 seconds of the study. Her left hand leaves the frame when the arms are widest.
+
+**What her own model will need**, from these takes and the sheets:
+
+- Sleeves with their own movement, wide enough to open at shoulder height and fall closed with the indigo outside.
+- A coat split at the back whose hem swings out on a turn, and long twists, beads and bow tails that arrive after she does.
+- Eyelids that rest half closed, close slowly and open wider for "oh, you're early".
+- A neck that tips sideways, for listening and for dozing.
+- A right hand that holds a ring overhead, and two hands that close round a pole.
+- Knees that fold to sit cross-legged, and a leg that lifts for the dance.
+- The lantern, hooked pole and notebook as separate things she can pick up and leave behind. The lantern needs its own small swing.
+
+No retake is needed. She has no model in the game yet, so she isn't in [the looks ledger](../looks.json).
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
