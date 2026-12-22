@@ -1,0 +1,39 @@
+{
+  "code": "CH-14",
+  "revision": 1,
+  "category": "wardrobe",
+  "title": "Player hair collection — Crops, lengths, protective styles and facial hair",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-14-hair-second-sheet.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    }
+  ],
+  "identity": "Match approved CH-10 player head: fine felt, round cheeks, oval dark eyes with bright highlight, tiny nose and simple mouth; all eight skin tones and skin-aware blush remain unchanged. Hair is independent of skin, face, gender and facial hair. Tactile matte textile/yarn, actual structure faithful to hairstyle. No new hair categories, measurements, or technical fit inferred. 360 waves are short scalp-hugging shallow brushed ripples, never raised ropes. Twist-out is unraveled crimped S curls, not intact twists; high-top fade tall; Bantu knots separate rooted sections. Short boxed beard includes neat moustache, retains mouth; comparison holds skin/scalp hair constant.",
+  "materials": "Fine felt skin and distinct matte yarn/wool construction.",
+  "scale": "Fixed approximate head size; no measured fitting.",
+  "states": "20 hairstyles; 9 named palette examples; five facial styles and independent comparison.",
+  "clearances": "Hair/head/garment clipping unverified; technical work separate.",
+  "variation": "All skin, hair, facial hair and colour choices independent.",
+  "sourceStatus": "Founder directed continuation; original collection and accepted CH-10 govern."
+}

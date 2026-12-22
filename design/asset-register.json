@@ -5044,6 +5044,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-11-hair.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-11-collection-r01.md"
       ]
     },
     {
@@ -5060,6 +5063,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-14-hair-second-sheet.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-14-collection-r01.md"
       ]
     },
     {

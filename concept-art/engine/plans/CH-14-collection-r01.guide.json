@@ -1,0 +1,370 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-14-collection-r01",
+  "planSha256": "2aff598087593f169fe43372b41ad03fe89daef3b00eb27d983d6770209e43eb",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "members": 8,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenSections": [
+      "lineup.silhouettes",
+      "lineup.distance",
+      "lineup.scale",
+      "lineup.materials"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "Match approved CH-10 player head: fine felt, round cheeks, oval dark eyes with bright highlight, tiny nose and simple mouth; all eight skin tones and skin-aware blush remain unchanged. Hair is independent of skin, face, gender and facial hair. Tactile matte textile/yarn, actual structure faithful to hairstyle. No new hair categories, measurements, or technical fit inferred. 360 waves are short scalp-hugging shallow brushed ripples, never raised ropes. Twist-out is unraveled crimped S curls, not intact twists; high-top fade tall; Bantu knots separate rooted sections. Short boxed beard includes neat moustache, retains mouth; comparison holds skin/scalp hair constant.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "original",
+      "path": "concept-art/wardrobe/CH-14-hair-second-sheet.png",
+      "role": "Original founder-supplied collection and membership",
+      "required": true
+    },
+    {
+      "id": "wearer",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Accepted CH-10 wearer",
+      "required": true
+    },
+    {
+      "id": "skin",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "All eight tones and current customization authority",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-14 — Player hair collection",
+    "lineup.sidebar.collection-text": "Crops, lengths, protective styles and facial hair",
+    "lineup.sidebar.shared-text": "Same CH-10 head, fine felt and wool yarn; every style and colour independent.",
+    "lineup.sidebar.differences-text": "360 waves are short scalp-hugging shallow brushed ripples, never raised ropes. Twist-out is unraveled crimped S curls, not intact twists; high-top fade tall; Bantu knots separate rooted sections. Short boxed beard includes neat moustache, retains mouth; comparison holds skin/scalp hair constant.",
+    "lineup.sidebar.sources-text": "Original collection and accepted CH-10; concept art only.",
+    "lineup.footer.status": "Concept art only.",
+    "members.header.title": "CH-14 — Collection continued",
+    "members.production-notes.text": "All named source members retained. Illustrative material and attachment; no runtime claim.",
+    "members.footer.status": "Concept art only."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Buzz cut / Crew cut",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Buzz cut and Crew cut.",
+      "purpose": "Buzz cut / Crew cut",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Short side part / Textured crop with fringe",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Short side part and Textured crop with fringe.",
+      "purpose": "Short side part / Textured crop with fringe",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Straight pixie / Swept-back short",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Straight pixie and Swept-back short.",
+      "purpose": "Straight pixie / Swept-back short",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Quiff / Middle part with curtain bangs",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Quiff and Middle part with curtain bangs.",
+      "purpose": "Quiff / Middle part with curtain bangs",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Chin-length bob with blunt fringe / Shoulder-length straight",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Chin-length bob with blunt fringe and Shoulder-length straight.",
+      "purpose": "Chin-length bob with blunt fringe / Shoulder-length straight",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Long straight with fringe / Wavy shag",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Long straight with fringe and Wavy shag.",
+      "purpose": "Long straight with fringe / Wavy shag",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Wolf cut / Low ponytail",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Wolf cut and Low ponytail.",
+      "purpose": "Wolf cut / Low ponytail",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Top knot / Half-up half-down",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Top knot and Half-up half-down.",
+      "purpose": "Top knot / Half-up half-down",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "High-top fade / 360 waves",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: High-top fade and 360 waves.",
+      "purpose": "High-top fade / 360 waves",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "Bantu knots / Two-strand twist-out",
+      "required": true,
+      "subject": "Paired portraits of distinct source styles, same scale: Bantu knots and Two-strand twist-out.",
+      "purpose": "Bantu knots / Two-strand twist-out",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Close buzz / nape gather",
+      "required": true,
+      "subject": "Pair of discrete texture detail images: Close buzz / nape gather.",
+      "purpose": "Close buzz / nape gather",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Coiled fringe / crown-height taper",
+      "required": true,
+      "subject": "Pair of discrete texture detail images: Coiled fringe / crown-height taper.",
+      "purpose": "Coiled fringe / crown-height taper",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Side part / concentric 360-wave texture",
+      "required": true,
+      "subject": "Pair of discrete texture detail images: Side part / concentric 360-wave texture.",
+      "purpose": "Side part / concentric 360-wave texture",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Blunt fringe / sectioned Bantu-knot roots",
+      "required": true,
+      "subject": "Pair of discrete texture detail images: Blunt fringe / sectioned Bantu-knot roots.",
+      "purpose": "Blunt fringe / sectioned Bantu-knot roots",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Moustache",
+      "required": true,
+      "subject": "Independent Moustache on approved CH-10 face.",
+      "purpose": "Moustache",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Goatee",
+      "required": true,
+      "subject": "Independent Goatee on approved CH-10 face.",
+      "purpose": "Goatee",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Short boxed beard",
+      "required": true,
+      "subject": "Independent Short boxed beard on approved CH-10 face.",
+      "purpose": "Short boxed beard",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Full beard",
+      "required": true,
+      "subject": "Independent Full beard on approved CH-10 face.",
+      "purpose": "Full beard",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-5": {
+      "mode": "generate",
+      "label": "Sideburns",
+      "required": true,
+      "subject": "Independent Sideburns on approved CH-10 face.",
+      "purpose": "Sideburns",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-6": {
+      "mode": "generate",
+      "label": "Clean / stubble / full beard",
+      "required": true,
+      "subject": "Three matched medium-brown CH-10 heads, same scalp hair and pose, only facial hair changes.",
+      "purpose": "Clean / stubble / full beard",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-7": {
+      "mode": "generate",
+      "label": "Facial hair regions",
+      "required": true,
+      "subject": "Front, side and rear outline diagram; illustrative mask only.",
+      "purpose": "Facial hair regions",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-8": {
+      "mode": "generate",
+      "label": "Nine colour options",
+      "required": true,
+      "subject": "Nine labeled yarn balls in exact recorded order: Natural black, Soft black-brown, Ash brown, Chestnut, Copper red, Golden blonde, Silver-grey, Lilac, Rose. No omitting a colour to fit the template.",
+      "purpose": "Nine colour options",
+      "from": "CH-14-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    }
+  },
+  "open": [
+    "full hair-cap attachment/clearance, topology, clipping, deformation, tint and device qualification remain in technical asset production. The concept plate alone cannot certify them."
+  ]
+}

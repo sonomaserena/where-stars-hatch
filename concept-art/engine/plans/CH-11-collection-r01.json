@@ -1,0 +1,39 @@
+{
+  "code": "CH-11",
+  "revision": 1,
+  "category": "wardrobe",
+  "title": "Player hair collection — Coils, braids, curls and lengths",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-11-hair.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "8905a7031a3daeff8250e35c2723cac4e0a2ab67"
+    }
+  ],
+  "identity": "Match approved CH-10 player head: fine felt, round cheeks, oval dark eyes with bright highlight, tiny nose and simple mouth; all eight skin tones and skin-aware blush remain unchanged. Hair is independent of skin, face, gender and facial hair. Tactile matte textile/yarn, actual structure faithful to hairstyle. No new hair categories, measurements, or technical fit inferred. Original two puffs are tight coils; two buns are roped yarn. Distinguish locs as matted cylindrical felted locks, box braids as interwoven plaits, twists as two-strand rope; cornrows remain rooted at scalp. Shaved head no hair cap. All colours independent.",
+  "materials": "Fine felt skin and distinct matte yarn/wool construction.",
+  "scale": "Fixed approximate head size; no measured fitting.",
+  "states": "16 hairstyles; 7 named palette examples.",
+  "clearances": "Hair/head/garment clipping unverified; technical work separate.",
+  "variation": "All skin, hair, facial hair and colour choices independent.",
+  "sourceStatus": "Founder directed continuation; original collection and accepted CH-10 govern."
+}

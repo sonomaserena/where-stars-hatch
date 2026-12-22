@@ -1,0 +1,377 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-11-collection-r01",
+  "planSha256": "c6958f217b682ce6308335a4aee8cd5439d02b80ccc229522961e7c312debbdb",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 8,
+      "members": 8,
+      "details": 4,
+      "materials": 7
+    },
+    "hiddenSections": [
+      "lineup.silhouettes",
+      "lineup.distance",
+      "lineup.scale"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "Match approved CH-10 player head: fine felt, round cheeks, oval dark eyes with bright highlight, tiny nose and simple mouth; all eight skin tones and skin-aware blush remain unchanged. Hair is independent of skin, face, gender and facial hair. Tactile matte textile/yarn, actual structure faithful to hairstyle. No new hair categories, measurements, or technical fit inferred. Original two puffs are tight coils; two buns are roped yarn. Distinguish locs as matted cylindrical felted locks, box braids as interwoven plaits, twists as two-strand rope; cornrows remain rooted at scalp. Shaved head no hair cap. All colours independent.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Black",
+      "hex": "#322D29",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Dark brown",
+      "hex": "#533727",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Auburn",
+      "hex": "#A34D29",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Honey blonde",
+      "hex": "#D49B55",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Silver",
+      "hex": "#B3B1B2",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Lilac",
+      "hex": "#A882B1",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    },
+    "lineup.materials.swatch-7": {
+      "name": "Rose",
+      "hex": "#D78C91",
+      "valueSource": "Approximate artistic guide, source yarn example governs"
+    }
+  },
+  "references": [
+    {
+      "id": "original",
+      "path": "concept-art/wardrobe/CH-11-hair.png",
+      "role": "Original founder-supplied collection and membership",
+      "required": true
+    },
+    {
+      "id": "wearer",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Accepted CH-10 wearer",
+      "required": true
+    },
+    {
+      "id": "skin",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "All eight tones and current customization authority",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-11 — Player hair collection",
+    "lineup.sidebar.collection-text": "Coils, braids, curls and lengths",
+    "lineup.sidebar.shared-text": "Same CH-10 head, fine felt and wool yarn; every style and colour independent.",
+    "lineup.sidebar.differences-text": "Original two puffs are tight coils; two buns are roped yarn. Distinguish locs as matted cylindrical felted locks, box braids as interwoven plaits, twists as two-strand rope; cornrows remain rooted at scalp. Shaved head no hair cap. All colours independent.",
+    "lineup.sidebar.sources-text": "Original collection and accepted CH-10; concept art only.",
+    "lineup.footer.status": "Concept art only.",
+    "members.header.title": "CH-11 — Collection continued",
+    "members.production-notes.text": "All named source members retained. Illustrative material and attachment; no runtime claim.",
+    "members.footer.status": "Concept art only."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Full Afro",
+      "required": true,
+      "subject": "Same CH-10 head, Full Afro matching original structure.",
+      "purpose": "Full Afro",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Afro puffs",
+      "required": true,
+      "subject": "Same CH-10 head, Afro puffs matching original structure.",
+      "purpose": "Afro puffs",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Locs",
+      "required": true,
+      "subject": "Same CH-10 head, Locs matching original structure.",
+      "purpose": "Locs",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Box braids",
+      "required": true,
+      "subject": "Same CH-10 head, Box braids matching original structure.",
+      "purpose": "Box braids",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Twists",
+      "required": true,
+      "subject": "Same CH-10 head, Twists matching original structure.",
+      "purpose": "Twists",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Cornrows",
+      "required": true,
+      "subject": "Same CH-10 head, Cornrows matching original structure.",
+      "purpose": "Cornrows",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Short coily crop",
+      "required": true,
+      "subject": "Same CH-10 head, Short coily crop matching original structure.",
+      "purpose": "Short coily crop",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Loose curls",
+      "required": true,
+      "subject": "Same CH-10 head, Loose curls matching original structure.",
+      "purpose": "Loose curls",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Bob",
+      "required": true,
+      "subject": "Same head, Bob matching original silhouette.",
+      "purpose": "Bob",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Soft waves",
+      "required": true,
+      "subject": "Same head, Soft waves matching original silhouette.",
+      "purpose": "Soft waves",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "High ponytail",
+      "required": true,
+      "subject": "Same head, High ponytail matching original silhouette.",
+      "purpose": "High ponytail",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Fade",
+      "required": true,
+      "subject": "Same head, Fade matching original silhouette.",
+      "purpose": "Fade",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-5": {
+      "mode": "generate",
+      "label": "Undercut",
+      "required": true,
+      "subject": "Same head, Undercut matching original silhouette.",
+      "purpose": "Undercut",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-6": {
+      "mode": "generate",
+      "label": "Shaved head",
+      "required": true,
+      "subject": "Same head, Shaved head matching original silhouette.",
+      "purpose": "Shaved head",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-7": {
+      "mode": "generate",
+      "label": "Long straight",
+      "required": true,
+      "subject": "Same head, Long straight matching original silhouette.",
+      "purpose": "Long straight",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-8": {
+      "mode": "generate",
+      "label": "Two buns",
+      "required": true,
+      "subject": "Same head, Two buns matching original silhouette.",
+      "purpose": "Two buns",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Coil",
+      "required": true,
+      "subject": "Macro wool fibre construction: Coil.",
+      "purpose": "Coil",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Loc",
+      "required": true,
+      "subject": "Macro wool fibre construction: Loc.",
+      "purpose": "Loc",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Three-strand braid",
+      "required": true,
+      "subject": "Macro wool fibre construction: Three-strand braid.",
+      "purpose": "Three-strand braid",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Two-strand twist",
+      "required": true,
+      "subject": "Macro wool fibre construction: Two-strand twist.",
+      "purpose": "Two-strand twist",
+      "from": "CH-11-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No changed CH-10 head, skin palette, gender lock, invented style, plastic gloss, fit or runtime claim."
+    }
+  },
+  "open": [
+    "full hair-cap attachment/clearance, topology, clipping, deformation, tint and device qualification remain in technical asset production. The concept plate alone cannot certify them."
+  ]
+}
