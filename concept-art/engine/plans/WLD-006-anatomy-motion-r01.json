@@ -1,0 +1,27 @@
+{
+  "code": "WLD-006",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Snail anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "bc8ea3f56248be344c38a33c809e6c56b1c8262c"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "bc8ea3f56248be344c38a33c809e6c56b1c8262c"
+    },
+    {
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "commit": "bc8ea3f56248be344c38a33c809e6c56b1c8262c"
+    }
+  ],
+  "identity": "Exact WLD-006 from the approved COL-023 wildlife overview: small cream-beige fuzzy wool snail, terracotta/cinnamon rounded ribbed spiral shell with a caramel rolled lip and sparse golden dash stitches. One continuous soft muscular foot tapering behind the shell; two long upper tentacles, each ending in a dark bead eye; two short lower sensory tentacles, never eyes on the face. One shell only, no legs, no wings, no clothing, no glow; preserve proportions and stitch treatment in all views. Shell stays attached and rotates only with the body, not independently as a wheel.",
+  "materials": "Needle-felt cream body, fine knitted/embroidered texture, raised rust terracotta wool spiral and golden dash stitching. Caramel shell lip, dark bead eye tips; damp moss and pond-edge reeds as contextual texture. Matte, not plastic or slimy; no luminous markings.",
+  "scale": "Small invertebrate, smaller than frog, larger than tiny insect silhouettes, beside a resident boot or pond pebble. Wander: very small recognizable shell at bank; Look Closer: clear eyes and shell. Illustrative scale, no measured thresholds.",
+  "states": "Damp mornings/evenings, suitable seasons and weather, occasional ground/pond edges; dry context absence rather than forced activity. Gentle creeping, cautious extend/retract, stationary rest. Quiet still alternative, no required audio, no harmful interactions, no magical trail.",
+  "clearances": "Continuous broad foot meets ground; soft body extends from shell opening with unobstructed upper/lower tentacles and shell lip, no separate limbs, no detached shell. Retracted head sits inside opening; contact and clearances illustrative, not measured rig geometry.",
+  "variation": "One unchanged shell and body; damp/quiet setting only.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-006-anatomy-motion-r01",
+  "planSha256": "70ef363e55726cccba8c8cc489d4195032a73bdbe087a97fbb8cdfd937ac65e8",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-006 from the approved COL-023 wildlife overview: small cream-beige fuzzy wool snail, terracotta/cinnamon rounded ribbed spiral shell with a caramel rolled lip and sparse golden dash stitches. One continuous soft muscular foot tapering behind the shell; two long upper tentacles, each ending in a dark bead eye; two short lower sensory tentacles, never eyes on the face. One shell only, no legs, no wings, no clothing, no glow; preserve proportions and stitch treatment in all views. Shell stays attached and rotates only with the body, not independently as a wheel.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Cream felt",
+      "hex": "#F4D8AB",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Cinnamon wool",
+      "hex": "#A85F39",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Terracotta",
+      "hex": "#BD754E",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Caramel lip",
+      "hex": "#D99F60",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Dark bead",
+      "hex": "#3D2924",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Canonical snail identity/scale",
+      "required": true
+    },
+    {
+      "id": "dock",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Pond habitat only",
+      "required": true
+    },
+    {
+      "id": "pond",
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "role": "Approved pond-edge ground/vegetation",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Two upper eye-stalk tips, two short lower sensory tentacles, one cream continuous foot.",
+      "purpose": "Front",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Exact rust spiral shell, cream tactile body, side of shell.",
+      "purpose": "Three-quarter",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Single spiral, clear shell lip and body taper; natural far-side tentacle occlusion.",
+      "purpose": "Side",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Shell rear and foot tail; no rear eyes.",
+      "purpose": "Rear",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny snail next to resident felt boot and pebble.",
+      "purpose": "Relative scale",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Extension and withdrawal",
+      "required": true,
+      "subject": "Extended tentacles and withdrawn head inside the shell opening; no wings.",
+      "purpose": "Extension and withdrawal",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Continuous foot",
+      "required": true,
+      "subject": "Underside schematic of one unbroken broad sole; no legs.",
+      "purpose": "Continuous foot",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Tentacle and shell clearance",
+      "required": true,
+      "subject": "Clear lip opening, distinct stalks; conceptual not measured.",
+      "purpose": "Tentacle and shell clearance",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Shortened relaxed body on damp moss.",
+      "purpose": "Rest",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Wide pond-edge landscape with tiny terracotta snail on damp bank; dry absence noted.",
+      "purpose": "Distance",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still snail beside moss and stones, no audio required.",
+      "purpose": "Quiet static",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Foot settled, head partly inside lip.",
+      "purpose": "Rest",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Extend",
+      "required": true,
+      "subject": "Upper and lower tentacles gently extend.",
+      "purpose": "Extend",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Begin creep",
+      "required": true,
+      "subject": "Continuous sole supported, head stretched forward.",
+      "purpose": "Begin creep",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Creep",
+      "required": true,
+      "subject": "Shell carried as body slides slowly; no rolling shell.",
+      "purpose": "Creep",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Pause",
+      "required": true,
+      "subject": "Head shortens and tentacles retract.",
+      "purpose": "Pause",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Broad wool foot touches damp moss.",
+      "purpose": "Contact",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Start",
+      "required": true,
+      "subject": "Subtle foot wave suggested, not segmented legs.",
+      "purpose": "Start",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Stop",
+      "required": true,
+      "subject": "Foot settles and shell remains attached.",
+      "purpose": "Stop",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Shell wool",
+      "required": true,
+      "subject": "Raised terracotta spiral with caramel lip and sparse gold dash stitches.",
+      "purpose": "Shell wool",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Body and eye",
+      "required": true,
+      "subject": "Cream plush, dark bead only at tip of long upper tentacle.",
+      "purpose": "Body and eye",
+      "from": "WLD-006-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}

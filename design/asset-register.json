@@ -3960,7 +3960,11 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "plan-approved",
+      "planPaths": [
+        "concept-art/engine/plans/WLD-006-anatomy-motion-r01.md"
+      ],
+      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
     },
     {
       "id": "CH-10-identity-turnaround",
