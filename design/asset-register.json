@@ -4438,13 +4438,14 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-04-fox-family.png"
+        "concept-art/companions/CH-04-growth-lineup-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-04-growth-lineup-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: corrected r01 is the sole active family growth lineup; original family sheet retained as historical reference. Individually accepted Hatchling, Emberheart and Cinderveil turnarounds govern exact construction; this comparison is illustrative."
     },
     {
       "id": "CH-04-hatchling-turnaround",

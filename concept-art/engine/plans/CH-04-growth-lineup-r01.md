@@ -1,6 +1,6 @@
 # CH-04 — Fox family | Growth lineup r01
 
-- Status: `draft` (deferred, not cleared to render). Serena clarified on December 21 that she requested a lineup of the remaining work, not an art sheet. This preparatory draft has not been artistically commissioned.
+- Status: `art-approved` (founder accepted corrected r01 on December 21, 2026 Pacific). The earlier deferred draft was resumed on explicit founder direction; the initial render and intermediate corrections were not accepted.
 - Assignment: `CH-04-growth-lineup`; required companion group; `collection-lineup@1`.
 - Intended output: `concept-art/companions/CH-04-growth-lineup-r01.png`; retain original and all single-stage sheets.
 - [Brief](CH-04-growth-lineup-r01.json) · [Studio guide](CH-04-growth-lineup-r01.guide.json). Pinned sources: `083c9563ec40d25752ca8d2de5a4bd7ddd243df1`.
@@ -67,3 +67,9 @@ A warm embroidered storybook reference page for one fox across three growth stag
 ## Handoff
 
 Art review and founder acceptance are separate. Preserve all accepted single-stage sources; no game changes.
+
+## Artistic acceptance — 2026-12-21 (Pacific)
+
+Founder accepted the corrected lineup after requesting restoration of the Hatchling's original appearance. Final PNG: `concept-art/companions/CH-04-growth-lineup-r01.png` (2178238 bytes, SHA-256 `049a1a64dae46e922e8990fab486baaf90b1812f214b347ba78baa8a25578157`). Momo visually checked the actual image and Selvedge separately inspected it against all three accepted turnarounds. Initial wing-detail correction restored the two linked stars on each upper rear lobe; founder-directed correction restored the rounded Hatchling face, broad seated haunches, cocoa paws, bib and hidden front tail after an overly chibi intermediate was held. Final review passed: three aligned increasing growth stages, same crescent/ear motifs, closed Budling buds, four Bloom lobes with correct butter/peach sides and stars, six material swatches, four detail studies and separate garden vignettes. Front pose hides the Hatchling's tail; oblique vignette shows it. Main growth heights remain visually approximate (not the nominal ratio precisely); insets and silhouettes are illustrative. Individual accepted turnarounds govern body construction, posture, precise shape and ornament; no measured physical dimensions, fit, animation, light strength or gameplay validated.
+
+The corrected r01 replaces the old family lineup for **this assignment**. Preserve the historical `CH-04-fox-family.png` and all independently accepted stage sheets, including expressions, without alteration. No game change.
