@@ -4657,10 +4657,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-30-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-30-expressions-r01.png",
+        "concept-art/companions/CH-30-expressions-r01-page-2.png"
+      ],
+      "note": "2026-12-22: both r01 expression pages accepted; current CH-30 turnaround governs identity; no runtime claim."
     },
     {
       "id": "CH-31-turnaround",
@@ -4692,10 +4697,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-31-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-31-expressions-r01.png",
+        "concept-art/companions/CH-31-expressions-r01-page-2.png"
+      ],
+      "note": "2026-12-22: both r01 expression pages accepted; current CH-31 turnaround governs identity; no runtime claim."
     },
     {
       "id": "CH-06-growth-lineup",

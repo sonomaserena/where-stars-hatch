@@ -1,6 +1,6 @@
 # CH-31 — Bear Bloom, The Clover Guardian | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
 - Assignment: `CH-31-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-31-expressions-r01.png` and `concept-art/companions/CH-31-expressions-r01-page-2.png`. [Brief](CH-31-expressions-r01.json) · [Studio guide](CH-31-expressions-r01.guide.json). Pinned source: `e7d5128d5978cba83631ce2367ea41252cc2069a`.
 
@@ -65,3 +65,7 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22 (Pacific)
+
+Founder accepted both pages after Momo and Selvedge inspected exact final PNGs against the accepted stage turnaround. `CH-31-expressions-r01.png` (2,712,202 bytes; SHA-256 `2fa20d8fdfe166836210e29be932fda75a62610cb9e14a116f050481587a99de`); `CH-31-expressions-r01-page-2.png` (2,768,864 bytes; SHA-256 `5d3c9fa5be3b10a1dc27054d114700f82acb8e22040adbed12ba92696122c3c1`). Both pages passed without correction: all fourteen expressions, six action poses, two still alternatives and ten strip targets. Inherited crown, crescent, gold linked diamonds, sage-left leafy wing and lavender-right scalloped wing, round pom and rose pads preserved. Curious small O, muted happy closed smile, partial wing occlusion and natural foreshortening are nonblocking. 0.25 delighted near neutral. Cream sprig-left/scallops-right, forehead crescent and honey wool preserved. Accepted turnaround governs exact construction. No rig, fit, motion, lighting or gameplay verified. Earlier art retained; no game change.

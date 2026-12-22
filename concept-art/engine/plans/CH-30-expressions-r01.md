@@ -1,6 +1,6 @@
 # CH-30 — Bear Budling, The Woodland Bear | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
 - Assignment: `CH-30-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-30-expressions-r01.png` and `concept-art/companions/CH-30-expressions-r01-page-2.png`. [Brief](CH-30-expressions-r01.json) · [Studio guide](CH-30-expressions-r01.guide.json). Pinned source: `e7d5128d5978cba83631ce2367ea41252cc2069a`.
 
@@ -64,3 +64,7 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22 (Pacific)
+
+Founder accepted both pages after Momo and Selvedge inspected exact final PNGs against the accepted stage turnaround. `CH-30-expressions-r01.png` (2,489,516 bytes; SHA-256 `60b8b3f0e7322762d62ef45258e6a788b71b93e5d587e9d527eae92b4c3e59f9`); `CH-30-expressions-r01-page-2.png` (2,646,802 bytes; SHA-256 `c9d9b2f0f1f3bad62acfae10f814b63c1a5254476184ec350eed5b6f23b10a00`). One focused correction reversed the rear-facing Buds parting panel to lavender viewer-left and sage viewer-right, retaining the front-facing sage-left/lavender-right closed buds. All fourteen expressions, five action poses, two still alternatives and ten strip targets present, matching open-eyed neutral endpoints. 0.25 delighted is near neutral, nonblocking. Cream sprig-left/scallops-right, forehead crescent and honey wool preserved. Accepted turnaround governs exact construction. No rig, fit, motion, lighting or gameplay verified. Earlier art retained; no game change.
