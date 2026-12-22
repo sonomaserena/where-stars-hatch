@@ -5003,6 +5003,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-13-hatching-r01.md"
       ]
     },
     {

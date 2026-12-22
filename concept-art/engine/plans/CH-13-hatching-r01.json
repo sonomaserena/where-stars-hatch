@@ -1,0 +1,43 @@
+{
+  "code": "CH-13",
+  "revision": 1,
+  "category": "companion",
+  "title": "The Egg & the Meeting of Two Stars — hatching",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "design/playable-slice-decisions.md",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    },
+    {
+      "path": "concept-art/studio/templates/motion-storyboard.layout.json",
+      "commit": "a4749c63a0f9b60bf2ffe35587b55ad309b5ab79"
+    }
+  ],
+  "identity": "Original CH-13 egg: eight plush spiral felt bands, alternating two chart-derived colours, rounded braided cords on all seams and pale seed stitches. Closed egg never discloses family. Eight petals fold at a low connected base; overhead diagram governs count. Example sage/butter bunny matches approved CH-06 proportions and color pair; no genetic reroll or new trait. Cottage reference is ARC-001 exterior, not temporary gameplay geometry.",
+  "materials": "Matte felt, braided cream cord, pale seed stitches, warm amber glow and chart-derived paired colours.",
+  "scale": "Illustrative body and cottage scale, no fit validation.",
+  "states": "Four closed states, one lotus, overhead and example colourways, four macros, eight storyboard beats, two static alternatives.",
+  "clearances": "Eight-petal construction is illustrative; rig and clearance unverified.",
+  "variation": "Chart-derived colours; no family cues before opening; only fictional bunny example.",
+  "sourceStatus": "Founder authorized continued concept production. Original accepted art and D-021 govern."
+}

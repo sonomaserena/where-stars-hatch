@@ -1,0 +1,356 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-13-hatching-r01",
+  "planSha256": "a24ee3336a892ce8d3ace65d70b092031cc922132970ce794201eecfeb3d3c42",
+  "family": "motion-storyboard@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "states": 6,
+      "layers": 4,
+      "beats-a": 4,
+      "beats-b": 4,
+      "alt-a": 2
+    },
+    "hiddenSections": [
+      "studies.materials",
+      "storyboard.alt-b",
+      "storyboard.timing"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "Original CH-13 egg: eight plush spiral felt bands, alternating two chart-derived colours, rounded braided cords on all seams and pale seed stitches. Closed egg never discloses family. Eight petals fold at a low connected base; overhead diagram governs count. Example sage/butter bunny matches approved CH-06 proportions and color pair; no genetic reroll or new trait. Cottage reference is ARC-001 exterior, not temporary gameplay geometry.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "egg",
+      "path": "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png",
+      "role": "Original accepted design reference; intact and unchanged",
+      "required": true
+    },
+    {
+      "id": "bunny",
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "role": "Approved hatchling identity and sage/butter sample",
+      "required": true
+    },
+    {
+      "id": "cottage",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Approved cottage exterior appearance",
+      "required": true
+    }
+  ],
+  "text": {
+    "studies.header.title": "CH-13 — The Egg & the Meeting of Two Stars",
+    "studies.header.kicker": "FELT CONSTRUCTION AND WARMING STATES · R01",
+    "studies.sidebar.motion-text": "Three warmings; eight connected petals unfold.",
+    "studies.sidebar.timing-text": "Held concept states, not validated seconds.",
+    "studies.sidebar.reduced-text": "Waiting closed egg and still reveal.",
+    "studies.sidebar.sources-text": "Original CH-13, CH-06 and ARC-001 accepted art; D-021.",
+    "studies.footer.status": "Concept target, not gameplay.",
+    "storyboard.header.title": "CH-13 — The first meeting",
+    "storyboard.footer.status": "Concept target, not gameplay."
+  },
+  "groups": {},
+  "panels": {
+    "studies.baseline.baseline": {
+      "mode": "generate",
+      "label": "Baseline",
+      "required": true,
+      "subject": "Closed opaque felt egg, no illumination.",
+      "purpose": "Baseline",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-1": {
+      "mode": "generate",
+      "label": "Warm 1",
+      "required": true,
+      "subject": "Faint inner warmth and subtle wobble; closed shell and no luminous seam.",
+      "purpose": "Warm 1",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-2": {
+      "mode": "generate",
+      "label": "Warm 2",
+      "required": true,
+      "subject": "Single stitched seam glows, same shell closed.",
+      "purpose": "Warm 2",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-3": {
+      "mode": "generate",
+      "label": "Warm 3",
+      "required": true,
+      "subject": "All seams softly illuminated just before third warming opens the shell.",
+      "purpose": "Warm 3",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-4": {
+      "mode": "generate",
+      "label": "Lotus open",
+      "required": true,
+      "subject": "Eight padded connected bands folding outward into petals, four sage and four butter, no shattering.",
+      "purpose": "Lotus open",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-5": {
+      "mode": "generate",
+      "label": "Eight-petal overhead",
+      "required": true,
+      "subject": "Direct overhead eight numbered radial alternating petals, same base and each attached; governs count.",
+      "purpose": "Eight-petal overhead",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.states.state-6": {
+      "mode": "generate",
+      "label": "Example colours",
+      "required": true,
+      "subject": "Four example paired felt colourways; same silhouette, no family cue.",
+      "purpose": "Example colours",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.layers.layer-1": {
+      "mode": "generate",
+      "label": "Felted band",
+      "required": true,
+      "subject": "Matte directional nap and felt panel seam.",
+      "purpose": "Felted band",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.layers.layer-2": {
+      "mode": "generate",
+      "label": "Braided cord",
+      "required": true,
+      "subject": "Rounded braided thread crossing seam.",
+      "purpose": "Braided cord",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.layers.layer-3": {
+      "mode": "generate",
+      "label": "Seed stitch",
+      "required": true,
+      "subject": "Pale tiny embroidery speckles in wool.",
+      "purpose": "Seed stitch",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "studies.layers.layer-4": {
+      "mode": "generate",
+      "label": "Soft glow",
+      "required": true,
+      "subject": "Subtle internal warmth through fibers.",
+      "purpose": "Soft glow",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-a.beat-1": {
+      "mode": "generate",
+      "label": "The two stars",
+      "required": true,
+      "subject": "Two stars in example sage and butter, spiraling from real sky toward cottage.",
+      "purpose": "The two stars",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-a.beat-2": {
+      "mode": "generate",
+      "label": "The egg",
+      "required": true,
+      "subject": "One egg lands on clear path in front of cottage steps, soft bounce and flash.",
+      "purpose": "The egg",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-a.beat-3": {
+      "mode": "generate",
+      "label": "First warming",
+      "required": true,
+      "subject": "Faint warmth and wiggle, no family hints.",
+      "purpose": "First warming",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-a.beat-4": {
+      "mode": "generate",
+      "label": "Second warming",
+      "required": true,
+      "subject": "One seam glows.",
+      "purpose": "Second warming",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-b.beat-1": {
+      "mode": "generate",
+      "label": "Third warming",
+      "required": true,
+      "subject": "Every seam glows immediately before opening.",
+      "purpose": "Third warming",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-b.beat-2": {
+      "mode": "generate",
+      "label": "Lotus opens",
+      "required": true,
+      "subject": "Same eight petals open, interior light, no identifiable creature yet.",
+      "purpose": "Lotus opens",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-b.beat-3": {
+      "mode": "generate",
+      "label": "Hello little one",
+      "required": true,
+      "subject": "Approved CH-06 example sage/butter bunny rises from shell only after opening; independent ornament, four paws, one tail.",
+      "purpose": "Hello little one",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.beats-b.beat-4": {
+      "mode": "generate",
+      "label": "First meeting",
+      "required": true,
+      "subject": "Same hatchling next to player shoe for illustrative scale; shell gone; name constellation suggested, not final typography.",
+      "purpose": "First meeting",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.alt-a.still-1": {
+      "mode": "generate",
+      "label": "Waiting egg",
+      "required": true,
+      "subject": "Still closed egg waiting on path; no falling motion.",
+      "purpose": "Waiting egg",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    },
+    "storyboard.alt-a.still-2": {
+      "mode": "generate",
+      "label": "Still reveal",
+      "required": true,
+      "subject": "Same bunny in opened lotus, no motion required.",
+      "purpose": "Still reveal",
+      "from": "CH-13-hatching plan §4",
+      "references": [
+        "egg",
+        "bunny",
+        "cottage"
+      ],
+      "exclude": "No invented mechanics, actual birth data, fourth warming, family cue before hatch, detached shell or new anatomy."
+    }
+  },
+  "open": [
+    "physical petal articulation, geometry, camera and effect timing, sound/readability and device tests remain downstream. Existing founder-confirmed playable step is unchanged."
+  ]
+}
