@@ -1,0 +1,31 @@
+{
+  "code": "COL-023",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Wildlife overview",
+  "references": [
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "ca7c5864f69df2170e8d01216a2eb32f4d4a017c"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "ca7c5864f69df2170e8d01216a2eb32f4d4a017c"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "ca7c5864f69df2170e8d01216a2eb32f4d4a017c"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "ca7c5864f69df2170e8d01216a2eb32f4d4a017c"
+    }
+  ],
+  "identity": "Butterfly / Moth: WLD-001 butterfly: peach and butter embroidered wings, thin clubbed antennae, folded/raised wings at rest. WLD-002 moth: plush cream/lavender body, feathery antennae, soft triangular wings like existing Lanternwood moth.\nBee / Firefly: WLD-003 bee: softly felted honey-black abdomen, six legs, small translucent fabric wings, no stinger emphasis. WLD-004 firefly: muted charcoal and sage beetle-shaped body, very small amber luminous abdominal tip, not entire body.\nFrog / Snail: WLD-005 frog: sage rounded body, four articulated limbs, round eyes and folded rear legs; dock clue retained. WLD-006 snail: warm brown spiral shell, soft beige elongated foot and two long/two short tentacles.\nOwl / Mourning dove: WLD-007 owl: small round woodland owl, soft cinnamon-cream barred felt plumage, forward-facing eyes, folded wings and talons. WLD-008 mourning dove: warm grey-brown plumage, pear-shaped body, slender beak, black wing spots and long tapered tail; gentle profile.\nSquirrel / Field mouse: WLD-009 squirrel: russet soft felt fur, four paws, long curved bushy tail. WLD-010 field mouse: little fawn-brown body, small rounded ears, long thin tapering tail, four feet, small dark eyes.\nLadybird / Dragonfly: WLD-011 ladybird: small convex rose-red elytra with dark spots, black head, six legs. WLD-012 dragonfly: slender pond-teal abdomen, four narrow translucent veined wings, six legs, large eyes.\nMoon-coloured beetle / Bat: WLD-013 fictional moon-coloured beetle: pearl-lavender elytra, small moonlike speckles, six legs; distinguish from glowing firefly. WLD-014 bat: muted charcoal/lavender soft fur, rounded ears, folded membrane wings attached to elongated fingers and body, no bird feathers.\nLuminous snail / Night sprite: WLD-015 fictional luminous snail: recognizably same ordinary snail body and spiral shell with restrained lavender/pearl glow along shell spiral, no extra limb. WLD-016 fictional night sprite: small rounded moon-pearl felt seedlike wisp with two tiny eyes and softly tapering translucent tail, original magical creature; no wings, no human resemblance. Proposed visual styling, not gameplay addition.",
+  "materials": "Handcrafted Celestial Folkcraft: fine needle-felt wool, woven translucent insect wings and membrane, subtle stitch/nap, true distinguishable species anatomy, shaped natural colours rather than identical chibi recolours. Quiet soft light. Only three fictional types receive overt magic: beetle, luminous snail, sprite. Firefly natural localized glow, no neon, no predation or frightening cues. All roster types shown; no new names/IDs. No model or code as art authority.",
+  "scale": "Illustrative common relative size; no measurements",
+  "states": "Single wide landscape comparative plate (one sheet). Eight adjacent paired slots arranged as four rows of four independently labelled creature portraits, all sixteen visible, numbered WLD-001 through WLD-016 in sequence; each individual portrait enlarged to read, NOT all actual equal size. Below: common illustrative relative scale silhouette strip, insects visibly tiny beside birds/mammals, one small context with resident as scale cue, one quiet day/night habitat/distance vignette, four material/anatomy details and six palette swatches. No hard dimensions; no exact availability schedule here (separate COL-023-availability), no demand to see all creatures simultaneously.",
+  "clearances": "No validated anatomy rig, motion, fit or runtime",
+  "variation": "Sixteen existing identities; no new IDs",
+  "sourceStatus": "Founder continuation authorizes single render; artistic acceptance pending."
+}

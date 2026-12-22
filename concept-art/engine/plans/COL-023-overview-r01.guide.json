@@ -1,0 +1,295 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-023-overview-r01",
+  "planSha256": "bfb9096fa9dabf509afbc6c515ce5fd8468409bc048c35cd3a7a1ca3e3972f02",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 8,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "Butterfly / Moth: WLD-001 butterfly: peach and butter embroidered wings, thin clubbed antennae, folded/raised wings at rest. WLD-002 moth: plush cream/lavender body, feathery antennae, soft triangular wings like existing Lanternwood moth.\nBee / Firefly: WLD-003 bee: softly felted honey-black abdomen, six legs, small translucent fabric wings, no stinger emphasis. WLD-004 firefly: muted charcoal and sage beetle-shaped body, very small amber luminous abdominal tip, not entire body.\nFrog / Snail: WLD-005 frog: sage rounded body, four articulated limbs, round eyes and folded rear legs; dock clue retained. WLD-006 snail: warm brown spiral shell, soft beige elongated foot and two long/two short tentacles.\nOwl / Mourning dove: WLD-007 owl: small round woodland owl, soft cinnamon-cream barred felt plumage, forward-facing eyes, folded wings and talons. WLD-008 mourning dove: warm grey-brown plumage, pear-shaped body, slender beak, black wing spots and long tapered tail; gentle profile.\nSquirrel / Field mouse: WLD-009 squirrel: russet soft felt fur, four paws, long curved bushy tail. WLD-010 field mouse: little fawn-brown body, small rounded ears, long thin tapering tail, four feet, small dark eyes.\nLadybird / Dragonfly: WLD-011 ladybird: small convex rose-red elytra with dark spots, black head, six legs. WLD-012 dragonfly: slender pond-teal abdomen, four narrow translucent veined wings, six legs, large eyes.\nMoon-coloured beetle / Bat: WLD-013 fictional moon-coloured beetle: pearl-lavender elytra, small moonlike speckles, six legs; distinguish from glowing firefly. WLD-014 bat: muted charcoal/lavender soft fur, rounded ears, folded membrane wings attached to elongated fingers and body, no bird feathers.\nLuminous snail / Night sprite: WLD-015 fictional luminous snail: recognizably same ordinary snail body and spiral shell with restrained lavender/pearl glow along shell spiral, no extra limb. WLD-016 fictional night sprite: small rounded moon-pearl felt seedlike wisp with two tiny eyes and softly tapering translucent tail, original magical creature; no wings, no human resemblance. Proposed visual styling, not gameplay addition.\nHandcrafted Celestial Folkcraft: fine needle-felt wool, woven translucent insect wings and membrane, subtle stitch/nap, true distinguishable species anatomy, shaped natural colours rather than identical chibi recolours. Quiet soft light. Only three fictional types receive overt magic: beetle, luminous snail, sprite. Firefly natural localized glow, no neon, no predation or frightening cues. All roster types shown; no new names/IDs. No model or code as art authority.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Pond teal",
+      "hex": "#87BDBD",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Butterfly / Moth",
+      "required": true,
+      "subject": "WLD-001 butterfly: peach and butter embroidered wings, thin clubbed antennae, folded/raised wings at rest. WLD-002 moth: plush cream/lavender body, feathery antennae, soft triangular wings like existing Lanternwood moth.",
+      "purpose": "Butterfly / Moth",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Bee / Firefly",
+      "required": true,
+      "subject": "WLD-003 bee: softly felted honey-black abdomen, six legs, small translucent fabric wings, no stinger emphasis. WLD-004 firefly: muted charcoal and sage beetle-shaped body, very small amber luminous abdominal tip, not entire body.",
+      "purpose": "Bee / Firefly",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Frog / Snail",
+      "required": true,
+      "subject": "WLD-005 frog: sage rounded body, four articulated limbs, round eyes and folded rear legs; dock clue retained. WLD-006 snail: warm brown spiral shell, soft beige elongated foot and two long/two short tentacles.",
+      "purpose": "Frog / Snail",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Owl / Mourning dove",
+      "required": true,
+      "subject": "WLD-007 owl: small round woodland owl, soft cinnamon-cream barred felt plumage, forward-facing eyes, folded wings and talons. WLD-008 mourning dove: warm grey-brown plumage, pear-shaped body, slender beak, black wing spots and long tapered tail; gentle profile.",
+      "purpose": "Owl / Mourning dove",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Squirrel / Field mouse",
+      "required": true,
+      "subject": "WLD-009 squirrel: russet soft felt fur, four paws, long curved bushy tail. WLD-010 field mouse: little fawn-brown body, small rounded ears, long thin tapering tail, four feet, small dark eyes.",
+      "purpose": "Squirrel / Field mouse",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Ladybird / Dragonfly",
+      "required": true,
+      "subject": "WLD-011 ladybird: small convex rose-red elytra with dark spots, black head, six legs. WLD-012 dragonfly: slender pond-teal abdomen, four narrow translucent veined wings, six legs, large eyes.",
+      "purpose": "Ladybird / Dragonfly",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Moon-coloured beetle / Bat",
+      "required": true,
+      "subject": "WLD-013 fictional moon-coloured beetle: pearl-lavender elytra, small moonlike speckles, six legs; distinguish from glowing firefly. WLD-014 bat: muted charcoal/lavender soft fur, rounded ears, folded membrane wings attached to elongated fingers and body, no bird feathers.",
+      "purpose": "Moon-coloured beetle / Bat",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Luminous snail / Night sprite",
+      "required": true,
+      "subject": "WLD-015 fictional luminous snail: recognizably same ordinary snail body and spiral shell with restrained lavender/pearl glow along shell spiral, no extra limb. WLD-016 fictional night sprite: small rounded moon-pearl felt seedlike wisp with two tiny eyes and softly tapering translucent tail, original magical creature; no wings, no human resemblance. Proposed visual styling, not gameplay addition.",
+      "purpose": "Luminous snail / Night sprite",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Relative scale only, insects visibly tiny compared with mammals/birds; no numerical dimensions.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At game distance",
+      "required": true,
+      "subject": "Quiet cropped day meadow and dusk pond vignette showing only a few eligible species, not all together.",
+      "purpose": "At game distance",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With resident",
+      "required": true,
+      "subject": "Accepted player-doll scale cue with dove and tiny butterfly, no measurement claim.",
+      "purpose": "With resident",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Detail 1",
+      "required": true,
+      "subject": "Textile wing veins and attachment: butterfly/moth; dragonfly has four wings.",
+      "purpose": "Detail 1",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Detail 2",
+      "required": true,
+      "subject": "Bird felt feather layering and tucked wing; bat membrane separate and finger-supported.",
+      "purpose": "Detail 2",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Detail 3",
+      "required": true,
+      "subject": "Frog folded back limb and snail foot/shell contact.",
+      "purpose": "Detail 3",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Detail 4",
+      "required": true,
+      "subject": "Natural firefly abdominal tip vs luminous snail restrained shell spiral and moon beetle matte elytra.",
+      "purpose": "Detail 4",
+      "from": "COL-023-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    }
+  },
+  "open": [
+    "Individual anatomy, motion, relative geometry, optical readability, scheduling and runtime require later focused studies and validation.",
+    "Founder artistic acceptance pending."
+  ]
+}

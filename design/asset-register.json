@@ -3840,7 +3840,10 @@
       "revision": 1,
       "status": "unverified",
       "collectionId": "COL-WLD-01",
-      "specification": "design/living-rhythm.md"
+      "specification": "design/living-rhythm.md",
+      "planPaths": [
+        "concept-art/engine/plans/COL-023-overview-r01.md"
+      ]
     },
     {
       "id": "WLD-001-anatomy-motion",
