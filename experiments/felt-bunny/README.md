@@ -2,7 +2,7 @@
 
 The Bunny Hatchling, second through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). Serena said yes to making her on December 22, 2026.
 
-**Where it stands, December 22, 2026: in the game ([D-079](../../design/decisions.md#d-079--the-felt-bunny-joins-the-game)), waiting for Serena to see her there.** About the test page she said: "She looks great! I can’t tell anything looks off to me." The game's copies are `assets/hatchlings/hatchling-bunny-felt.glb`, `game/src/core/felt-bunny.js` and `game/src/render/felt-bunny.js`.
+**Where it stands, December 22, 2026: in the game ([D-079](../../design/decisions.md#d-079--the-felt-bunny-joins-the-game)), and accepted there by Serena: "She looks great in the game and moves smoothly."** About the test page she had said: "She looks great! I can’t tell anything looks off to me." The game's copies are `assets/hatchlings/hatchling-bunny-felt.glb`, `game/src/core/felt-bunny.js` and `game/src/render/felt-bunny.js`.
 
 ![The CH-06 sheet, the model at the same size, then delighted, mischievous, bashful, hopping, napping and stretching](look.jpg)
 
