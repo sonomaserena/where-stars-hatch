@@ -1,6 +1,6 @@
 # COL-025 — Seasonal Looks | r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `COL-025-overview`; required group; `wardrobe-fitting@1`; collection COL-WAR-01.
 - Intended artwork: `concept-art/wardrobe/COL-025-overview-r01.png` and page-2 PNG. [Brief](COL-025-overview-r01.json) · [Guide](COL-025-overview-r01.guide.json). Source `eac9e5abf49c383825567328b38bcf02236c945f`.
 
@@ -52,3 +52,10 @@ Verify all eight source outfits, four seasons, no seasonal lock, same CH-10 body
 ## Open items
 
 - Non-blocking: physical garment size, attachment, cloth collision, motion, tint maps, device checks and any actual separate wardrobe asset IDs remain downstream. Existing artistic acceptances remain unchanged.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both exact pages. Momo and Selvedge independently reopened final images alongside exact CH-12, CH-15, CH-16 and CH-10 sources. Eight original outfits in spring/summer/autumn/winter; no locks or new IDs. Representative CH-12 raincoat five views and three poses, three buttons and three matching buttonholes, open hood/cuffs and cream lining, attachment/closure diagram, four material examples, shell-only tint region corrected to cream hood interior with fixed sage detail and brown closures. Minor perspective variations in hood/head and embroidery; no physical cut pattern, measured clearance, rig, clipping, drape or verified tint/runtime. Existing collection and source assignment identities preserved.
+
+- `COL-025-overview-r01.png`: 2782475 bytes; SHA-256 `6fdd9ec9ee94656257417ae0e00dd78384e6f8606b08423ca089b23f680a60d1`.
+- `COL-025-overview-r01-page-2.png`: 2498162 bytes; SHA-256 `27d6f0b6f0dafe79e34420f7f3293f256e928971ac2fda4e4bb326e296297e42`.

@@ -5146,11 +5146,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-WAR-01",
       "planPaths": [
         "concept-art/engine/plans/COL-025-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/wardrobe/COL-025-overview-r01.png",
+        "concept-art/wardrobe/COL-025-overview-r01-page-2.png"
+      ],
+      "note": "LW97: Founder accepted both exact r01 pages 2026-12-22. Eight existing CH-12/15/16 looks, four seasons without locks; representative CH-12 raincoat construction and material/tint intent. No new WAR IDs, no physical fit or runtime approval."
     },
     {
       "id": "COL-026-overview",
