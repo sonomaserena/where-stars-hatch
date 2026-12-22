@@ -1,0 +1,507 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-31-expressions-r01",
+  "planSha256": "13ae6f8666a9a45e9793debd8acec570d18af266bdbb3f3ea8754f4b3680b111",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 6,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Accepted CH-31 front: honey-tan nubby wool felt, center seam, rose round ears with cream botanical sprig viewer-left and cream scalloped stitches viewer-right, dark oval eyes, cream oval muzzle, rosy cheeks, gold forehead crescent below clover and cream blossom crown, full layered cream ruff and belly, rose toe-bean pads, short cream round pom-pom. Broad open leaf wings sage viewer-left with leafy edge, lavender viewer-right with scalloped edge; both branching veins and two interlocking rounded gold diamonds. Rear colors reversed. Soft glow only, no particles.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "identity",
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "role": "Exact accepted stage identity",
+      "required": true
+    },
+    {
+      "id": "expressions",
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01.png",
+      "role": "Bear emotion language only",
+      "required": true
+    },
+    {
+      "id": "strips",
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01-page-2.png",
+      "role": "Strip arrangement only",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-31 — Bear Bloom",
+    "expressions.header.kicker": "THE CLOVER GUARDIAN · EXPRESSION SHEET · R01",
+    "expressions.footer.status": "Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Accepted CH-31 front: honey-tan nubby wool felt, center seam, rose round ears with cream botanical sprig viewer-left and cream scalloped stitches viewer-right, dark oval eyes, cream oval muzzle, rosy cheeks, gold forehead crescent below clover and cream blossom crown, full layered cream ruff and belly, rose toe-bean pads, short cream round pom-pom. Broad open leaf wings sage viewer-left with leafy edge, lavender viewer-right with scalloped edge; both branching veins and two interlocking rounded gold diamonds. Rear colors reversed. Soft glow only, no particles.",
+    "expressions.sidebar.reading-text": "Fourteen fixed semantic states, body poses, two still alternatives.",
+    "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
+    "expressions.sidebar.sources-text": "Accepted CH-31 turnaround and CH-05 expression precedent.",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Eyes, mouth, cheeks and head carry emotion; ears move subtly. Inherited features never change. Wings fold and open independently; leaf edges, linked diamonds and colors stay fixed. Held targets, not timed frames. No sound or motion required; rig and motion unverified."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Neutral",
+      "required": true,
+      "subject": "Front head and shoulders; open dark oval eyes, small closed w smile, ears round and upright. Keep inherited identity fixed.",
+      "purpose": "Neutral",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Happy",
+      "required": true,
+      "subject": "Bright open eyes, small open smile, cheeks lifted. Keep inherited identity fixed.",
+      "purpose": "Happy",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Delighted",
+      "required": true,
+      "subject": "Closed upward arc eyes, wide open laugh, cheeks round. Keep inherited identity fixed.",
+      "purpose": "Delighted",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Curious",
+      "required": true,
+      "subject": "Wide eyes, slight smile, big head tilted. Keep inherited identity fixed.",
+      "purpose": "Curious",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Sleepy",
+      "required": true,
+      "subject": "Downward closed arcs, head lowered, tiny closed mouth. Keep inherited identity fixed.",
+      "purpose": "Sleepy",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Startled",
+      "required": true,
+      "subject": "Wide eyes, small round O mouth, head drawn back, ears pricked. Keep inherited identity fixed.",
+      "purpose": "Startled",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Content",
+      "required": true,
+      "subject": "Closed soft upward arcs, small closed smile, head settled. Keep inherited identity fixed.",
+      "purpose": "Content",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-1": {
+      "mode": "generate",
+      "label": "Affectionate",
+      "required": true,
+      "subject": "Soft round eyes, gentle smile, deeper blush, head leaning in. Keep inherited identity fixed.",
+      "purpose": "Affectionate",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-2": {
+      "mode": "generate",
+      "label": "Mischievous",
+      "required": true,
+      "subject": "One eye winking, sly half smile. Keep inherited identity fixed.",
+      "purpose": "Mischievous",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-3": {
+      "mode": "generate",
+      "label": "Determined",
+      "required": true,
+      "subject": "Upper lids angled toward nose, firm small mouth, chin down, paws planted. Keep inherited identity fixed.",
+      "purpose": "Determined",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-4": {
+      "mode": "generate",
+      "label": "Bashful",
+      "required": true,
+      "subject": "Gaze down and aside, deeper blush, broad paw near cheek. Keep inherited identity fixed.",
+      "purpose": "Bashful",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-5": {
+      "mode": "generate",
+      "label": "Confused",
+      "required": true,
+      "subject": "Head tilted other way, one round ear turned out, small wavering mouth. Keep inherited identity fixed.",
+      "purpose": "Confused",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-6": {
+      "mode": "generate",
+      "label": "Proud",
+      "required": true,
+      "subject": "Chin raised, pleased half-lidded eyes, round belly out. Keep inherited identity fixed.",
+      "purpose": "Proud",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-7": {
+      "mode": "generate",
+      "label": "Pouty",
+      "required": true,
+      "subject": "Downcast eyes, cheeks puffed, small downturned mouth, head low; gentle sulk. Keep inherited identity fixed.",
+      "purpose": "Pouty",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Sleepy stretch",
+      "required": true,
+      "subject": "Both big forepaws raised in sleepy yawn, eyes closed. Preserve all genetic traits.",
+      "purpose": "Sleepy stretch",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Broad paw pat",
+      "required": true,
+      "subject": "One broad forepaw reaches down and pats ground, head looks down. Preserve all genetic traits.",
+      "purpose": "Broad paw pat",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Slow deliberate step",
+      "required": true,
+      "subject": "Four-pawed slow deliberate step, head lifted, one back foot forward. Preserve all genetic traits.",
+      "purpose": "Slow deliberate step",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Belly sit",
+      "required": true,
+      "subject": "Seated back on rump with paws on cream belly, content. Preserve all genetic traits.",
+      "purpose": "Belly sit",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-5": {
+      "mode": "generate",
+      "label": "Gentle flight",
+      "required": true,
+      "subject": "Hover low over ground, paws tucked, distinct sage and lavender open leaf wings. Preserve all genetic traits.",
+      "purpose": "Gentle flight",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-6": {
+      "mode": "generate",
+      "label": "Sheltered sleep",
+      "required": true,
+      "subject": "Curled asleep under folded leaf wings, short pom-pom retained. Preserve all genetic traits.",
+      "purpose": "Sheltered sleep",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Happy muted",
+      "required": true,
+      "subject": "Happy, open eyes small smile, full-body pose without effects.",
+      "purpose": "Happy muted",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Gentle flight still",
+      "required": true,
+      "subject": "Hovering with both wings held open, paws tucked. No motion lines.",
+      "purpose": "Gentle flight still",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-1": {
+      "mode": "generate",
+      "label": "1.00 peak",
+      "required": true,
+      "subject": "Delighted at strongest intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "1.00 peak",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-2": {
+      "mode": "generate",
+      "label": "0.75",
+      "required": true,
+      "subject": "Delighted three-quarter intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.75",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-3": {
+      "mode": "generate",
+      "label": "0.50",
+      "required": true,
+      "subject": "Delighted half intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.50",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-4": {
+      "mode": "generate",
+      "label": "0.25",
+      "required": true,
+      "subject": "Delighted trace of emotion; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.25",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-5": {
+      "mode": "generate",
+      "label": "0.00 neutral",
+      "required": true,
+      "subject": "Same neutral portrait with open dark eyes and closed w mouth, matching both endpoints. Fixed traits.",
+      "purpose": "0.00 neutral",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-1": {
+      "mode": "generate",
+      "label": "1.00 peak",
+      "required": true,
+      "subject": "Startled at strongest intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "1.00 peak",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-2": {
+      "mode": "generate",
+      "label": "0.75",
+      "required": true,
+      "subject": "Startled three-quarter intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.75",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-3": {
+      "mode": "generate",
+      "label": "0.50",
+      "required": true,
+      "subject": "Startled half intensity; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.50",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-4": {
+      "mode": "generate",
+      "label": "0.25",
+      "required": true,
+      "subject": "Startled trace of emotion; gradual settling toward neutral. Fixed traits.",
+      "purpose": "0.25",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-5": {
+      "mode": "generate",
+      "label": "0.00 neutral",
+      "required": true,
+      "subject": "Same neutral portrait with open dark eyes and closed w mouth, matching both endpoints. Fixed traits.",
+      "purpose": "0.00 neutral",
+      "from": "CH-31 expressions r01 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    }
+  },
+  "open": [
+    "all rig, physical clearance, expressive movement, light and gameplay unverified; illustrations are not runtime evidence."
+  ]
+}

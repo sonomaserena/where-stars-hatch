@@ -1,0 +1,35 @@
+{
+  "code": "CH-31",
+  "revision": 1,
+  "category": "expression",
+  "title": "Bear Bloom (The Clover Guardian) — expression sheet",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "commit": "e7d5128d5978cba83631ce2367ea41252cc2069a"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01.png",
+      "commit": "e7d5128d5978cba83631ce2367ea41252cc2069a"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01-page-2.png",
+      "commit": "e7d5128d5978cba83631ce2367ea41252cc2069a"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-05-hatchling-expressions-r01.md",
+      "commit": "e7d5128d5978cba83631ce2367ea41252cc2069a"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "e7d5128d5978cba83631ce2367ea41252cc2069a"
+    }
+  ],
+  "identity": "Accepted CH-31 front: honey-tan nubby wool felt, center seam, rose round ears with cream botanical sprig viewer-left and cream scalloped stitches viewer-right, dark oval eyes, cream oval muzzle, rosy cheeks, gold forehead crescent below clover and cream blossom crown, full layered cream ruff and belly, rose toe-bean pads, short cream round pom-pom. Broad open leaf wings sage viewer-left with leafy edge, lavender viewer-right with scalloped edge; both branching veins and two interlocking rounded gold diamonds. Rear colors reversed. Soft glow only, no particles.",
+  "materials": "Honey nubby wool, cream felt, rose ear lining and paw pads, gold thread, sage and lavender leaf felt.",
+  "scale": "Fixed portrait camera and illustrative body scale.",
+  "states": "14 states; 6 poses, two still reads, two five-step strips.",
+  "clearances": "Illustrative only.",
+  "variation": "One fictional couple, no genetics changes.",
+  "sourceStatus": "Founder directed continuation; exact accepted turnaround governs identity."
+}

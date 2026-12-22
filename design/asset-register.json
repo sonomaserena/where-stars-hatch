@@ -4657,7 +4657,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-30-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-31-turnaround",
@@ -4689,7 +4692,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-31-expressions-r01.md"
+      ]
     },
     {
       "id": "CH-06-growth-lineup",

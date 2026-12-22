@@ -1,0 +1,80 @@
+{
+  "plan": "CH-31-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 6,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "from": "CH-31 expressions r01 plan §3",
+  "consistency": "Accepted CH-31 front: honey-tan nubby wool felt, center seam, rose round ears with cream botanical sprig viewer-left and cream scalloped stitches viewer-right, dark oval eyes, cream oval muzzle, rosy cheeks, gold forehead crescent below clover and cream blossom crown, full layered cream ruff and belly, rose toe-bean pads, short cream round pom-pom. Broad open leaf wings sage viewer-left with leafy edge, lavender viewer-right with scalloped edge; both branching veins and two interlocking rounded gold diamonds. Rear colors reversed. Soft glow only, no particles.",
+  "references": [
+    {
+      "id": "identity",
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "role": "Exact accepted stage identity",
+      "required": true
+    },
+    {
+      "id": "expressions",
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01.png",
+      "role": "Bear emotion language only",
+      "required": true
+    },
+    {
+      "id": "strips",
+      "path": "concept-art/companions/CH-05-hatchling-expressions-r01-page-2.png",
+      "role": "Strip arrangement only",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    }
+  },
+  "text": {
+    "expressions.header.title": "CH-31 — Bear Bloom",
+    "expressions.header.kicker": "THE CLOVER GUARDIAN · EXPRESSION SHEET · R01",
+    "expressions.footer.status": "Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Accepted CH-31 front: honey-tan nubby wool felt, center seam, rose round ears with cream botanical sprig viewer-left and cream scalloped stitches viewer-right, dark oval eyes, cream oval muzzle, rosy cheeks, gold forehead crescent below clover and cream blossom crown, full layered cream ruff and belly, rose toe-bean pads, short cream round pom-pom. Broad open leaf wings sage viewer-left with leafy edge, lavender viewer-right with scalloped edge; both branching veins and two interlocking rounded gold diamonds. Rear colors reversed. Soft glow only, no particles.",
+    "expressions.sidebar.reading-text": "Fourteen fixed semantic states, body poses, two still alternatives.",
+    "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
+    "expressions.sidebar.sources-text": "Accepted CH-31 turnaround and CH-05 expression precedent.",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Eyes, mouth, cheeks and head carry emotion; ears move subtly. Inherited features never change. Wings fold and open independently; leaf edges, linked diamonds and colors stay fixed. Held targets, not timed frames. No sound or motion required; rig and motion unverified."
+  },
+  "brief": {
+    "code": "CH-31",
+    "revision": 1,
+    "title": "Bear Bloom (The Clover Guardian) — expression sheet",
+    "category": "expression",
+    "sourceCommit": "e7d5128d5978cba83631ce2367ea41252cc2069a",
+    "references": [
+      "concept-art/companions/CH-31-turnaround-r01.png",
+      "concept-art/companions/CH-05-hatchling-expressions-r01.png",
+      "concept-art/companions/CH-05-hatchling-expressions-r01-page-2.png",
+      "concept-art/engine/plans/CH-05-hatchling-expressions-r01.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Honey nubby wool, cream felt, rose ear lining and paw pads, gold thread, sage and lavender leaf felt.",
+    "scale": "Fixed portrait camera and illustrative body scale.",
+    "states": "14 states; 6 poses, two still reads, two five-step strips.",
+    "clearances": "Illustrative only.",
+    "variation": "One fictional couple, no genetics changes.",
+    "sourceStatus": "Founder directed continuation; exact accepted turnaround governs identity."
+  }
+}
