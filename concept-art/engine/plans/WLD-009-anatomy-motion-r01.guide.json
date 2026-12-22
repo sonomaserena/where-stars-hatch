@@ -1,0 +1,322 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-009-anatomy-motion-r01",
+  "planSha256": "c338f4e2762e78b1dcfcffec3062bfb7b2d708b69a4907eb7d464a02b9166aab",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-009 squirrel from approved COL-023 (third row first cell): small rusty cinnamon-orange tree squirrel with large full swept upward and curled bushy auburn wool tail (one tail attached at rump), pale cream throat and chest/belly, rounded haunches, petite pointed muzzle and dark bead eye, two upright small rounded-point ears, subtle cream muzzle, short forepaws and larger hind paws. Distinct from fox hatchling and field mouse; no clothing, wings, glow, accessories or oversized expression. Same identity in all views.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Copper wool",
+      "hex": "#C97B44",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Cinnamon",
+      "hex": "#B56A3A",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Deep russet",
+      "hex": "#92502C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cream plush",
+      "hex": "#F5D9B0",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Bead dark",
+      "hex": "#302420",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact squirrel identity and relative scale",
+      "required": true
+    },
+    {
+      "id": "orchard",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Contextual orchard habitat only",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Rounded orange squirrel, cream breast, two forepaws, two hind paws, single tail behind.",
+      "purpose": "Front",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Reference face, auburn tail curl and rounded haunches.",
+      "purpose": "Three-quarter",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True side, one near bead eye, tapered muzzle, single bushy tail root and curl.",
+      "purpose": "Side",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Back and tail root, no rear face, hind paws naturally occluded.",
+      "purpose": "Rear",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Squirrel small next to resident boot and acorn.",
+      "purpose": "Relative scale",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Tail curl and extension",
+      "required": true,
+      "subject": "No wings; two versions of one bushy tail curled/extended for balance.",
+      "purpose": "Tail curl and extension",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Paw anatomy",
+      "required": true,
+      "subject": "Isolated front paw four main toes and rear paw five, distinctly labeled.",
+      "purpose": "Paw anatomy",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Tail root and limb space",
+      "required": true,
+      "subject": "Clear tail root attached to rump, separation from back and paws.",
+      "purpose": "Tail root and limb space",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Relaxed squirrel on mossy stump with its tail curled.",
+      "purpose": "Rest",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Small squirrel in wide sunny orchard or woodland tree vignette.",
+      "purpose": "Distance",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still seated shape, no required sound.",
+      "purpose": "Quiet static",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Pause",
+      "required": true,
+      "subject": "Seated on haunches, forepaws relaxed.",
+      "purpose": "Pause",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Gather",
+      "required": true,
+      "subject": "Acorn held gently with two forepaws.",
+      "purpose": "Gather",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Scamper",
+      "required": true,
+      "subject": "Low quadrupedal gait, one tail extends for balance.",
+      "purpose": "Scamper",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Climb",
+      "required": true,
+      "subject": "Four paws reach and grip bark; tail clear.",
+      "purpose": "Climb",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Settle",
+      "required": true,
+      "subject": "Small squirrel rests on low branch, paws supported.",
+      "purpose": "Settle",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Ground contact",
+      "required": true,
+      "subject": "Fore and hind paw contact with ground.",
+      "purpose": "Ground contact",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Forepaw lifts, rear supports.",
+      "purpose": "Release",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Grip",
+      "required": true,
+      "subject": "Paws grasp bark naturally.",
+      "purpose": "Grip",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Tail detail",
+      "required": true,
+      "subject": "Dense copper wool strands, darker inner curl.",
+      "purpose": "Tail detail",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Belly and face",
+      "required": true,
+      "subject": "Cream plush belly and matte bead eye.",
+      "purpose": "Belly and face",
+      "from": "WLD-009-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, tail and paw clearance, rigging, motion timing, accessibility, sound and gameplay require production validation."
+  ]
+}

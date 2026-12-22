@@ -1,0 +1,23 @@
+{
+  "code": "WLD-009",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Squirrel anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "66b6d4617cc643fa9915a36c7ffcdcff760fac2e"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "66b6d4617cc643fa9915a36c7ffcdcff760fac2e"
+    }
+  ],
+  "identity": "Exact WLD-009 squirrel from approved COL-023 (third row first cell): small rusty cinnamon-orange tree squirrel with large full swept upward and curled bushy auburn wool tail (one tail attached at rump), pale cream throat and chest/belly, rounded haunches, petite pointed muzzle and dark bead eye, two upright small rounded-point ears, subtle cream muzzle, short forepaws and larger hind paws. Distinct from fox hatchling and field mouse; no clothing, wings, glow, accessories or oversized expression. Same identity in all views.",
+  "materials": "Hand-needle-felt orange/copper wool body, fine cream wool belly and throat, dense combed/tousled auburn tail fibres with darker russet inner curl, matte black bead eye, soft brown nose and feet. Tactile fiber not plastic and not photoreal fur.",
+  "scale": "Small woodland mammal larger than bird in comparative overview, far smaller than felt resident. Illustrative boot and acorn scale; Wander tiny rust silhouette with recognizable curled tail near orchard tree; Look Closer tactile silhouette; Little Universe subtle dot only.",
+  "states": "Variable dawn/day, all seasons, woodland/orchard gathering and resting. Calm sitting, sniffing/gathering an acorn, short low scamper, simple tree climb, resting. Optional quiet static presence, no required sound, no chasing, no predation, no new currency or collection.",
+  "clearances": "Four legs only, two short forelegs and two stronger folded hindlegs, one tail from rump with clear root and space from back in extended pose. Forepaw four main toes (small reduced thumb omitted from simplified concept), hindpaw five. Correct toe pads and bark grip; natural far-side occlusion, no fingers or extra appendages. Tail balances, no floating or fused tail. Conceptual not measured rig or safety.",
+  "variation": "One unchanged squirrel; dawn/day habitat.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
