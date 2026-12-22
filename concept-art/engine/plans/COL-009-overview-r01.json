@@ -1,0 +1,63 @@
+{
+  "code": "COL-009",
+  "revision": 1,
+  "category": "material",
+  "title": "Hard materials — collection overview",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/studio/templates/surface-study.layout.json",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "asset-foundry/rendering/visual-development.md",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/wardrobe/COL-008-overview-r01.png",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    },
+    {
+      "path": "concept-art/wardrobe/COL-008-overview-r01-page-2.png",
+      "commit": "274eef3db52b3a4b0c2802aee184bf393cbd2244"
+    }
+  ],
+  "identity": "MAT-007 painted wood; MAT-008 ceramic; MAT-009 muted brass; MAT-010 stone; MAT-011 parchment.",
+  "materials": "Directional honey wood grain under sage, lavender and rose paint; lightly glazed cream ceramic with subtle botanical detail; satin aged brass; rounded matte lavender-gray/warm brown fieldstone; warm blank fibrous parchment. Brass alone metallic; no emissive surfaces.",
+  "scale": "Unitless 0–1 ruler; no measurements.",
+  "states": "Matched raking and neutral views. No weather variant required for this group.",
+  "clearances": "Appearance only, no geometry or runtime validation.",
+  "variation": "Preserve existing registered material identities and approved designs. Provisional palette and framing.",
+  "sourceStatus": "Founder continuation authorizes render; artistic acceptance pending. Pinned references visually examined."
+}

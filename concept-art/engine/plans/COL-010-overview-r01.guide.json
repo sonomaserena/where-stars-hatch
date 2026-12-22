@@ -1,0 +1,422 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-010-overview-r01",
+  "planSha256": "cf0b52b3bf5c64e47e32ec72c4e1d6aa84ac2da7564af239b94263aa207c2549",
+  "family": "surface-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "states": 3,
+      "transitions": 4,
+      "materials": 6
+    }
+  },
+  "consistency": "Dusty rose rounded overlapping shingles, earthy brown ground and fine moss-sage low cover; calm blue-teal softly reflective water, local amber reflections. Nonmetallic, nonemissive; frost on bank and roof, open water.",
+  "swatches": {
+    "surface.materials.swatch-1": {
+      "name": "Sage",
+      "hex": "#91AA78",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-2": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-3": {
+      "name": "Rose",
+      "hex": "#C96872",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-4": {
+      "name": "Amber",
+      "hex": "#E8BD77",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-5": {
+      "name": "Parchment",
+      "hex": "#FFF3DF",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-6": {
+      "name": "Pond teal",
+      "hex": "#548B8F",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    }
+  },
+  "references": [
+    {
+      "id": "cf06a",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "arc",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "dock",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "seasons",
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "soft1",
+      "path": "concept-art/wardrobe/COL-008-overview-r01.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "soft2",
+      "path": "concept-art/wardrobe/COL-008-overview-r01-page-2.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "surface.sidebar.surface-text": "Dusty rose rounded overlapping shingles, earthy brown ground and fine moss-sage low cover; calm blue-teal softly reflective water, local amber reflections. Nonmetallic, nonemissive; frost on bank and roof, open water.",
+    "surface.sidebar.use-text": "MAT-012 roofing/shingles; MAT-013 soil/grass; MAT-014 water/pond surface.",
+    "surface.sidebar.scale-text": "Relative specimen width only, unitless.",
+    "surface.sidebar.sources-text": "Pinned 274eef3db52b3a4b0c2802aee184bf393cbd2244; all attached art inspected; artistic acceptance separate.",
+    "surface.footer.status": "Concept only; no actual maps or measured fit.",
+    "surface.states.note": "Flat/oblique dry; wet roof and soil, rain ripples; frosted bank and roof with open water; daylight, dusk, moonlit night and illustrative phone context.",
+    "surface.maps.note": "Illustrative map intent; not bakes.",
+    "transitions.production-notes.text": "Flat/oblique dry; wet roof and soil, rain ripples; frosted bank and roof with open water; daylight, dusk, moonlit night and illustrative phone context. Validate actual materials and phone readability separately."
+  },
+  "groups": {},
+  "panels": {
+    "surface.repeat.flat": {
+      "mode": "generate",
+      "label": "Flat repeat",
+      "required": true,
+      "subject": "Three same-scale rows, roof soil water.",
+      "purpose": "Flat repeat",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.repeat.curved": {
+      "mode": "generate",
+      "label": "Oblique",
+      "required": true,
+      "subject": "Shingle courses, ground cover, water at bank.",
+      "purpose": "Oblique",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.repeat.edge": {
+      "mode": "generate",
+      "label": "Edge",
+      "required": true,
+      "subject": "Roof boarding and rafter; turf to path; bank with continuous waterline and shallow bed.",
+      "purpose": "Edge",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.scale.ruler": {
+      "mode": "drawn",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "0–1 unitless specimen comparison; not measured.",
+      "purpose": "Relative scale",
+      "from": "COL-010-overview plan §4",
+      "drawn": {
+        "kind": "ruler",
+        "marks": [
+          "0",
+          "0.25",
+          "0.5",
+          "0.75",
+          "1"
+        ],
+        "unit": "W"
+      }
+    },
+    "surface.light.raking": {
+      "mode": "generate",
+      "label": "Raking",
+      "required": true,
+      "subject": "Cottage shore dusk.",
+      "purpose": "Raking",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.light.neutral": {
+      "mode": "generate",
+      "label": "Neutral",
+      "required": true,
+      "subject": "Same scene daylight.",
+      "purpose": "Neutral",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.states.state-1": {
+      "mode": "generate",
+      "label": "Dry",
+      "required": true,
+      "subject": "Dry reference samples.",
+      "purpose": "Dry",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.states.state-2": {
+      "mode": "generate",
+      "label": "Wet",
+      "required": true,
+      "subject": "Wet shingles, soil, rain ripples.",
+      "purpose": "Wet",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.states.state-3": {
+      "mode": "generate",
+      "label": "Frost",
+      "required": true,
+      "subject": "Frosted roof and bank; open water.",
+      "purpose": "Frost",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.base": {
+      "mode": "generate",
+      "label": "Base colour",
+      "required": true,
+      "subject": "Illustrative colour appearance, not an albedo bake.",
+      "purpose": "Base colour",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.normal": {
+      "mode": "generate",
+      "label": "Normal cue",
+      "required": true,
+      "subject": "Illustrative directional relief, not a normal map; tangent +Y verification later.",
+      "purpose": "Normal cue",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.orm": {
+      "mode": "generate",
+      "label": "ORM",
+      "required": true,
+      "subject": "R AO, G roughness, B metalness; all exterior surface families nonmetallic.",
+      "purpose": "ORM",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.emissive": {
+      "mode": "drawn",
+      "label": "Emissive",
+      "required": true,
+      "subject": "None; lighting separate.",
+      "purpose": "Emissive",
+      "from": "COL-010-overview plan §4",
+      "drawn": {
+        "kind": "none"
+      }
+    },
+    "surface.maps.tint": {
+      "mode": "generate",
+      "label": "Tint mask",
+      "required": true,
+      "subject": "Only vegetation white; soil, roof, stone black; water illustrative.",
+      "purpose": "Tint mask",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-1": {
+      "mode": "generate",
+      "label": "Roof/eave",
+      "required": true,
+      "subject": "Overlapping staggered shingles, boarding and rafter.",
+      "purpose": "Roof/eave",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-2": {
+      "mode": "generate",
+      "label": "Soil/path",
+      "required": true,
+      "subject": "Vegetated soil to bare path and rounded stone.",
+      "purpose": "Soil/path",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-3": {
+      "mode": "generate",
+      "label": "Pond/bank",
+      "required": true,
+      "subject": "Continuous shoreline, mossy bank and shallow bed.",
+      "purpose": "Pond/bank",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-4": {
+      "mode": "generate",
+      "label": "Moonlit",
+      "required": true,
+      "subject": "Same approximate cottage and dock view at night.",
+      "purpose": "Moonlit",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.phone.phone": {
+      "mode": "generate",
+      "label": "Phone",
+      "required": true,
+      "subject": "Illustrative smaller-screen scene; not verified device rendering.",
+      "purpose": "Phone",
+      "from": "COL-010-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "dock",
+        "seasons",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    }
+  },
+  "open": [
+    "Actual maps, colour/roughness values, shader, geometry, tiling, physical dimensions and device tests remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-009-overview-r01",
+  "planSha256": "b8cbb8e4e7d191efdd2b93d142b0376d08c8b5cbdc5e6ccda796ce6896701fff",
+  "family": "surface-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "states": 1,
+      "transitions": 3,
+      "materials": 6
+    }
+  },
+  "consistency": "Directional honey wood grain under sage, lavender and rose paint; lightly glazed cream ceramic with subtle botanical detail; satin aged brass; rounded matte lavender-gray/warm brown fieldstone; warm blank fibrous parchment. Brass alone metallic; no emissive surfaces.",
+  "swatches": {
+    "surface.materials.swatch-1": {
+      "name": "Sage",
+      "hex": "#91AA78",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-2": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-3": {
+      "name": "Rose",
+      "hex": "#C96872",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-4": {
+      "name": "Amber",
+      "hex": "#E8BD77",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-5": {
+      "name": "Parchment",
+      "hex": "#FFF3DF",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    },
+    "surface.materials.swatch-6": {
+      "name": "Mulberry",
+      "hex": "#4A3F5C",
+      "valueSource": "Provisional guide anchor; not measured or sampled"
+    }
+  },
+  "references": [
+    {
+      "id": "cf06a",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "arc",
+      "path": "concept-art/places/ARC-001-exterior-r01.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "kitchen",
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "soft1",
+      "path": "concept-art/wardrobe/COL-008-overview-r01.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    },
+    {
+      "id": "soft2",
+      "path": "concept-art/wardrobe/COL-008-overview-r01-page-2.png",
+      "role": "Visually inspected approved reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "surface.sidebar.surface-text": "Directional honey wood grain under sage, lavender and rose paint; lightly glazed cream ceramic with subtle botanical detail; satin aged brass; rounded matte lavender-gray/warm brown fieldstone; warm blank fibrous parchment. Brass alone metallic; no emissive surfaces.",
+    "surface.sidebar.use-text": "MAT-007 painted wood; MAT-008 ceramic; MAT-009 muted brass; MAT-010 stone; MAT-011 parchment.",
+    "surface.sidebar.scale-text": "Relative specimen width only, unitless.",
+    "surface.sidebar.sources-text": "Pinned 274eef3db52b3a4b0c2802aee184bf393cbd2244; all attached art inspected; artistic acceptance separate.",
+    "surface.footer.status": "Concept only; no actual maps or measured fit.",
+    "surface.states.note": "Matched raking and neutral views. No weather variant required for this group.",
+    "surface.maps.note": "Illustrative map intent; not bakes.",
+    "transitions.production-notes.text": "Matched raking and neutral views. No weather variant required for this group. Validate actual materials and phone readability separately."
+  },
+  "groups": {},
+  "panels": {
+    "surface.repeat.flat": {
+      "mode": "generate",
+      "label": "Flat repeat",
+      "required": true,
+      "subject": "Five material rows with variations, in registered order.",
+      "purpose": "Flat repeat",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.repeat.curved": {
+      "mode": "generate",
+      "label": "Formed/oblique",
+      "required": true,
+      "subject": "Molding, hollow vessel, hanging ring pull, rounded stone, curled parchment.",
+      "purpose": "Formed/oblique",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.repeat.edge": {
+      "mode": "generate",
+      "label": "Edge/cross-section",
+      "required": true,
+      "subject": "Five matched edge studies: paint over wood, glaze over clay, brass rim, stone seam, fibrous paper.",
+      "purpose": "Edge/cross-section",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.scale.ruler": {
+      "mode": "drawn",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "0–1 unitless specimen comparison; not measured.",
+      "purpose": "Relative scale",
+      "from": "COL-009-overview plan §4",
+      "drawn": {
+        "kind": "ruler",
+        "marks": [
+          "0",
+          "0.25",
+          "0.5",
+          "0.75",
+          "1"
+        ],
+        "unit": "W"
+      }
+    },
+    "surface.light.raking": {
+      "mode": "generate",
+      "label": "Raking",
+      "required": true,
+      "subject": "Five materials under low-angle light.",
+      "purpose": "Raking",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.light.neutral": {
+      "mode": "generate",
+      "label": "Neutral",
+      "required": true,
+      "subject": "Same samples under neutral illumination.",
+      "purpose": "Neutral",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.states.state-1": {
+      "mode": "hidden",
+      "label": "Weather",
+      "required": false,
+      "subject": "Not applicable; exterior weather belongs to COL-010.",
+      "purpose": "Weather",
+      "from": "COL-009-overview plan §4"
+    },
+    "surface.maps.base": {
+      "mode": "generate",
+      "label": "Base colour",
+      "required": true,
+      "subject": "Illustrative colour appearance, not an albedo bake.",
+      "purpose": "Base colour",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.normal": {
+      "mode": "generate",
+      "label": "Normal cue",
+      "required": true,
+      "subject": "Illustrative directional relief, not a normal map; tangent +Y verification later.",
+      "purpose": "Normal cue",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.orm": {
+      "mode": "generate",
+      "label": "ORM",
+      "required": true,
+      "subject": "R AO, G roughness, B metalness. Only brass metallic. No measured values.",
+      "purpose": "ORM",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "surface.maps.emissive": {
+      "mode": "drawn",
+      "label": "Emissive",
+      "required": true,
+      "subject": "None; lighting separate.",
+      "purpose": "Emissive",
+      "from": "COL-009-overview plan §4",
+      "drawn": {
+        "kind": "none"
+      }
+    },
+    "surface.maps.tint": {
+      "mode": "generate",
+      "label": "Tint mask",
+      "required": true,
+      "subject": "White selected dye region; black protected material.",
+      "purpose": "Tint mask",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-1": {
+      "mode": "generate",
+      "label": "Wood/ceramic",
+      "required": true,
+      "subject": "Accepted kitchen honey worktop, sage painted cabinetry, cream sink.",
+      "purpose": "Wood/ceramic",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-2": {
+      "mode": "generate",
+      "label": "Brass/stone",
+      "required": true,
+      "subject": "Approved hanging circular brass ring pull against lavender cottage door and stone.",
+      "purpose": "Brass/stone",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.transitions.transition-3": {
+      "mode": "generate",
+      "label": "Parchment",
+      "required": true,
+      "subject": "Blank folded parchment on wooden writing desk.",
+      "purpose": "Parchment",
+      "from": "COL-009-overview plan §4",
+      "references": [
+        "cf06a",
+        "arc",
+        "kitchen",
+        "soft1",
+        "soft2"
+      ],
+      "exclude": "No new asset identities, no measured values, no unverified runtime claims."
+    },
+    "transitions.phone.phone": {
+      "mode": "hidden",
+      "label": "Phone read",
+      "required": false,
+      "subject": "Actual mobile validation deferred.",
+      "purpose": "Phone read",
+      "from": "COL-009-overview plan §4"
+    }
+  },
+  "open": [
+    "Actual maps, colour/roughness values, shader, geometry, tiling, physical dimensions and device tests remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

@@ -3256,6 +3256,11 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/COL-009-overview-r01.md",
+        "concept-art/engine/plans/COL-009-overview-r01.guide.json",
+        "concept-art/engine/plans/COL-009-overview-r01.json"
+      ],
       "collectionId": "COL-MAT-02"
     },
     {
@@ -3272,6 +3277,11 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/COL-010-overview-r01.md",
+        "concept-art/engine/plans/COL-010-overview-r01.guide.json",
+        "concept-art/engine/plans/COL-010-overview-r01.json"
+      ],
       "collectionId": "COL-MAT-03"
     },
     {
