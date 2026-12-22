@@ -1,0 +1,72 @@
+{
+  "plan": "CH-26-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-26 expression plan §4",
+  "consistency": "Exact Nettle: secluded neighbor in their sixties; short tousled taupe-brown yarn locks, matte warm tan felt, rosy cheeks, softly knit brows, dark oval bead eyes. Rose knit earmuffs over cream-rose braided band rest at neck unless listening; heavy olive coat with three honey wood buttons plus throat closure, two patch pockets, plum branch hem embroidery, plum mittens, muted purple trousers, brown boots; lavender star-quilted lining.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "role": "Approved turnaround governs identity and garments.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "role": "Original acting and standalone props.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-26 — Nettle expressions",
+    "expressions.sidebar.character-text": "Approved Nettle; no redesign.",
+    "expressions.sidebar.reading-text": "Guarded reserve, caught out, quiet enjoyment and freely offered warmth.",
+    "expressions.sidebar.controls-text": "Same felt face, wool locks and removable earmuffs.",
+    "expressions.sidebar.sources-text": "Concept only; no fit, rig or runtime validation."
+  },
+  "brief": {
+    "code": "CH-26",
+    "revision": 1,
+    "category": "expression",
+    "title": "Nettle — expressions",
+    "sourceCommit": "ae9fe92f681349944b10f401e802071dbe4d20e6",
+    "references": [
+      "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "concept-art/characters/CH-26-nettle.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Warm felt, taupe yarn, rose earmuffs, olive coat, plum knit and lavender quilt.",
+    "scale": "Matched bust crops, four full-body illustrations and two miniature studies.",
+    "states": "Afternoon; A Quiet Afternoon; Caught Out; Rather Nice; Deep Contentment; Doing Something; You Can Stay",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "No body or wardrobe variation.",
+    "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+  },
+  "panels": {}
+}

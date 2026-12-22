@@ -1,0 +1,31 @@
+{
+  "code": "CH-26",
+  "revision": 1,
+  "category": "expression",
+  "title": "Nettle — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "commit": "ae9fe92f681349944b10f401e802071dbe4d20e6"
+    },
+    {
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "commit": "ae9fe92f681349944b10f401e802071dbe4d20e6"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "ae9fe92f681349944b10f401e802071dbe4d20e6"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "ae9fe92f681349944b10f401e802071dbe4d20e6"
+    }
+  ],
+  "identity": "Exact Nettle: secluded neighbor in their sixties; short tousled taupe-brown yarn locks, matte warm tan felt, rosy cheeks, softly knit brows, dark oval bead eyes. Rose knit earmuffs over cream-rose braided band rest at neck unless listening; heavy olive coat with three honey wood buttons plus throat closure, two patch pockets, plum branch hem embroidery, plum mittens, muted purple trousers, brown boots; lavender star-quilted lining.",
+  "materials": "Warm felt, taupe yarn, rose earmuffs, olive coat, plum knit and lavender quilt.",
+  "scale": "Matched bust crops, four full-body illustrations and two miniature studies.",
+  "states": "Afternoon; A Quiet Afternoon; Caught Out; Rather Nice; Deep Contentment; Doing Something; You Can Stay",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "No body or wardrobe variation.",
+  "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+}

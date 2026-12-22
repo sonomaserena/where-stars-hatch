@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-26-expressions-r01",
+  "planSha256": "35bfcb21d07345bc7d5d17c89718c605c9bea11495263a7d2d4eb22618e845e2",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact Nettle: secluded neighbor in their sixties; short tousled taupe-brown yarn locks, matte warm tan felt, rosy cheeks, softly knit brows, dark oval bead eyes. Rose knit earmuffs over cream-rose braided band rest at neck unless listening; heavy olive coat with three honey wood buttons plus throat closure, two patch pockets, plum branch hem embroidery, plum mittens, muted purple trousers, brown boots; lavender star-quilted lining.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-26-identity-turnaround-r01.png",
+      "role": "Approved turnaround governs identity and garments.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "role": "Original acting and standalone props.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-26 — Nettle expressions",
+    "expressions.sidebar.character-text": "Approved Nettle; no redesign.",
+    "expressions.sidebar.reading-text": "Guarded reserve, caught out, quiet enjoyment and freely offered warmth.",
+    "expressions.sidebar.controls-text": "Same felt face, wool locks and removable earmuffs.",
+    "expressions.sidebar.sources-text": "Concept only; no fit, rig or runtime validation."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "Afternoon",
+      "required": true,
+      "subject": "Reserved neutral, level brows, tiny straight mouth, attentive not welcoming or hostile.",
+      "purpose": "Afternoon",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "A Quiet Afternoon",
+      "required": true,
+      "subject": "Tight frown, knit eyebrows, firm closed lips, politely guarded.",
+      "purpose": "A Quiet Afternoon",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Caught Out",
+      "required": true,
+      "subject": "Widened bead eyes, raised brows, visibly flushed cheeks and tiny surprised round mouth.",
+      "purpose": "Caught Out",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Rather Nice",
+      "required": true,
+      "subject": "Barely-there one-corner smile, soft eyes, same forehead and jaw.",
+      "purpose": "Rather Nice",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Deep Contentment",
+      "required": true,
+      "subject": "Both eyes closed in peaceful private listening, soft closed smile.",
+      "purpose": "Deep Contentment",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Doing Something",
+      "required": true,
+      "subject": "Concentrated lowered gaze, slightly pursed lips, brow angled in thought rather than anger.",
+      "purpose": "Doing Something",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "You Can Stay",
+      "required": true,
+      "subject": "Quiet invitation, gently raised brows, open attentive gaze and restrained mutual smile, not giddy.",
+      "purpose": "You Can Stay",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Having a Quiet Afternoon",
+      "required": true,
+      "subject": "Grounded turned-away pose, arms folded in front, expression reserved; give space, no aggression.",
+      "purpose": "Having a Quiet Afternoon",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Hadn't Noticed",
+      "required": true,
+      "subject": "One rose earmuff nudged up at ear by a mitten, the other stays around neck, one foot poised at the end of a tap; listening privately.",
+      "purpose": "Hadn't Noticed",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "Had One Spare",
+      "required": true,
+      "subject": "Grounded profile leaving original little wrapped parcel on wooden gatepost, mitten rests against parcel, no extra prop.",
+      "purpose": "Had One Spare",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "Kettle's Still Warm",
+      "required": true,
+      "subject": "Seated on original low stone step, cup held with both mittens, quiet contentment. No food or new game interaction.",
+      "purpose": "Kettle's Still Warm",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three thumbnails: guarded frown, caught out, barely-there smile.",
+      "purpose": "Small & Silent",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two still portraits: deep contentment and quiet invitation.",
+      "purpose": "Still Reads",
+      "from": "CH-26 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No redesign, threatening poses, invented systems or exaggerated grin.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "Game-zoom readability, model rigging, fit and timing remain unverified."
+  ]
+}
