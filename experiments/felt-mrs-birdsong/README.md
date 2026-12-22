@@ -10,7 +10,7 @@ The first resident through the [Folkcraft Flow](../../asset-foundry/folkcraft-fl
 
 ## Her page
 
-`felt-birdsong-test` on Serena's Netlify account, team `hollisaine-sonoma`, locked to her team login. Live since December 22, 2026 (deploy `6b2a9d7f0a5720c407dfbc34`). To update it, run `build.sh` and deploy a clean folder holding only `dist/index.html` and a `netlify.toml` that publishes `dist`.
+`felt-birdsong-test` on Serena's Netlify account, team `hollisaine-sonoma`, locked to her team login. Live since December 22, 2026. Its front page is now [the PlayCanvas viewer](playcanvas/README.md), which says how to update it. The three.js page described here is at `/first.html`.
 
 ## What's here
 
