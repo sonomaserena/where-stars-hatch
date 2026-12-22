@@ -608,4 +608,4 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Faces for existing moments come before new games.** They cost least and change every evening.
 - **New games reuse what's there:** trees, steps, the pond, wildlife, weather and seasons. There are no meters, prizes or prompts, and the little one never sulks at the player.
 - **Which moments made the list** is Claude's first draft. Nothing in the section is built.
-- **It's for a later pass.** Serena raised it as something to plan, not to stop and build now. Don't start it until she asks.
+- **Its place in the order:** [rollout](visual-rollout.md) steps 04B and 04C, after the fox and bear Hatchlings are remade in felt and before the Budlings. Serena asked for a place in the phases, so it's clear what comes next when something is finished.
