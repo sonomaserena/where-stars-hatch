@@ -2,6 +2,8 @@
 
 The sculpted hatchling creatures from the Astral Bloom prototype, brought in under [D-016](../../design/decisions.md). Files are kept exactly as they arrived; the game paints their felt colours and face in code.
 
+**These models are not the approved look.** The approved look is on the hatchling turnaround sheets (CH-04 to CH-07), and for the axolotl it is the felt axolotl test. All four models differ from their sheets in colour, eyes and material ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). "Accepted" below means accepted as a working build. Don't use the models, their clay views or their runtime studies as the identity for new art.
+
 | File | SHA-256 | Source |
 | --- | --- | --- |
 | `hatchling-bunny.glb` (783,488 bytes) | `808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da` | Astral Bloom archive `f29d451`, `prototype/world/models/hatchling-bunny.glb` |

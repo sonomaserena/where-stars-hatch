@@ -524,4 +524,22 @@ Not in it, because they aren't in the game yet: the Bloom stage, and bear and ax
 
 - **What was wrong.** The four hatchlings were lit in hard facets, because their surface directions broke at the seams. That was most of the clay look. The directions are now joined and slightly softened. The models themselves are unchanged.
 - **The nap.** Up to ten thin layers of fibre are drawn just off the coat, fewer from further away. They are found from the animal's own shape, so the budlings, which have no texture coordinates, wear it too. Fibres are trimmed clear of eyes, mouth, marks and ornaments, and cropped along a hatchling's middle seam so the stitches show.
-- **What it isn't.** Colours, eyes and frill shapes stay as approved. Muse's peachier pink, brown eyes and ruffled frills were not adopted. This is separate from the earlier wool texture try, which read as freckles.
+- **What it isn't.** ~~Colours, eyes and frill shapes stay as approved. Muse's peachier pink, brown eyes and ruffled frills were not adopted.~~ *Wrong, and withdrawn by [D-075](#d-075--the-art-leads-the-model-follows) the same day: the approved CH-07 sheet already has all three.* This is separate from the earlier wool texture try, which read as freckles.
+
+## D-075 · The art leads, the model follows
+
+**December 22, 2026. Founder direction.** Serena asked why the game couldn't make the axolotl in the [felt clip](animation-references/README.md) she loved, and then asked for the rules behind it to be fixed across the repository. Shown a test model built outside the game to that look, with bigger, lower eyes, rounder cheeks and plumper frills, she said: "This is what I want."
+
+**What went wrong.** Her approved [CH-07 hatchling turnaround](../concept-art/companions/CH-07-hatchling-turnaround-r01.png) shows peachy pink felt, brown eyes, ruffled frills, wavy yarn trim and curly wool. The game's model has none of them. On December 11 the expression plans named the production model as the identity anchor, and later plans drew the sheets to match the model. After that, "stay as approved" came to mean "stay as the model is". D-074 then left out the very things the approved sheet asks for, and said so only in this log.
+
+All four hatchlings have drifted, not only the axolotl ([side by side](look-check/2026-12-22-hatchlings-against-sheets.jpg)). The fox is yellow where the sheet is burnt orange, the bunny is cold white where the sheet is warm cream, and the bear is paler. All four have near-black violet eyes where the sheets have brown.
+
+**The rule.** For how anything looks: her latest word, then her approved art, then the model or code. The working form is in [AGENTS.md](../AGENTS.md#founder-testing-and-acceptance), and it overrides any older line about preserving accepted models, wherever it is written.
+
+**What this settles.**
+
+- The axolotl Hatchling's look is the felt axolotl test, with CH-07 behind it for everything the test doesn't show: frill ornaments, Moon marks, tails and colour pairs. The model `hatchling-axolotl.glb` is retired as a guide to her look. It stays in the game until her replacement is ready.
+- The fox, bear and bunny Hatchlings are to be brought to their own approved sheets.
+- Plans that call a production model the identity anchor, or ask for art that matches the model, are superseded on that point. Approved artwork made from them stands.
+
+**What it doesn't.** It doesn't replace any model in the game, spend credits, or change the charts' inherited traits, the accepted movement (D-070, D-072) or the privacy and testing rules.

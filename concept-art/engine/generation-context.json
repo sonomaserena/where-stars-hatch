@@ -21,7 +21,7 @@
     "preserve": {
       "title": "Preservation requirements",
       "sources": ["design/visual-spec.md", "concept-art/engine/README.md#build-and-use-a-brief"],
-      "text": "Match the approved identity reference exactly: silhouette, proportions, colour, materials and side-specific traits. Do not redesign, restyle, simplify or add features the plan does not ask for. Do not copy unrelated items, scenery, borders or other assets that appear in a reference image. Genetic tint, faces and accepted designs stay as approved."
+      "text": "Match the approved identity reference exactly: silhouette, proportions, colour, materials and side-specific traits. Do not redesign, restyle, simplify or add features the plan does not ask for. Do not copy unrelated items, scenery, borders or other assets that appear in a reference image. Genetic tint, faces and accepted designs follow the founder's latest approved art, not an existing game model."
     },
     "avoid": {
       "title": "Do not include",
@@ -35,7 +35,7 @@
     },
     "preserve-unreferenced": {
       "title": "Preservation requirements",
-      "text": "Do not redesign, restyle, simplify or add features the plan does not ask for. Genetic tint, faces and accepted designs stay as approved.",
+      "text": "Do not redesign, restyle, simplify or add features the plan does not ask for. Genetic tint, faces and accepted designs follow the founder's latest approved art, not an existing game model.",
       "sources": ["design/visual-spec.md", "concept-art/engine/README.md#build-and-use-a-brief"]
     }
   },

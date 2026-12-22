@@ -51,6 +51,8 @@ New founder-supplied tree turnarounds and four-season sheets, and material/fabri
 
 ## Companions, hatchlings and the egg
 
+The hatchling turnarounds (CH-04 to CH-07) are the approved looks the game's models must reach ([D-075](../design/decisions.md#d-075--the-art-leads-the-model-follows)). For the axolotl, the felt axolotl test comes first, then CH-07.
+
 - [CH-04-fox-family](companions/CH-04-fox-family.png)
 - [CH-05-bear-family](companions/CH-05-bear-family.png)
 - [CH-06-bunny-family](companions/CH-06-bunny-family.png)

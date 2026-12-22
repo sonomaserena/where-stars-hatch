@@ -2,7 +2,9 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
-> **Update, December 22, 2026: hatchling looks and the Test room. Start here.** All of this is on main and deployed to the private test page.
+> **Update, December 22, 2026, later: the art leads, the model follows ([D-075](../design/decisions.md#d-075--the-art-leads-the-model-follows)). Start here.** All four hatchlings have drifted from Serena's approved sheets ([side by side](../design/look-check/2026-12-22-hatchlings-against-sheets.jpg)). Don't read "accepted" in any note below as approval of a model's colours, eyes, shape or material. The axolotl Hatchling is being rebuilt outside the game to the felt look Serena chose; no model in the game has changed yet. Before showing her any companion work, put it beside its sheet.
+
+> **Update, December 22, 2026: hatchling looks and the Test room.** All of this is on main and deployed to the private test page.
 >
 > - **Awaiting Serena's phone check, not yet accepted:** the matte coats (`81ae3df`: PlayCanvas inverts gloss on imported models, so the felt had been near-polished), Look Closer's brighter lights (`56d744c`, `STAGE_LIGHT` in `src/render/playcanvas.js`), the hatchlings' eyes set against their cheeks (`81ea93b`, `face.seat` in `src/core/creatures.js`), and the Test room ([D-073](../design/decisions.md#d-073--the-test-room)). Record each one she accepts in the decision log.
 > - **Test room.** `src/core/tryout.js` holds the choices and makes the pretend garden. `src/app/testroom.js` is the panel. Checked in a browser at phone size with eight different gardens; the saved garden was unchanged after each. Not yet seen on a phone.

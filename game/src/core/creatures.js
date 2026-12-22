@@ -15,6 +15,8 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 // or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
+// These colours and eyes describe the models as they are, not the approved look. They have drifted from the approved
+// sheets (D-075: the art leads, the model follows). Match the sheet, never the other way round.
 export const FAMILIES = {
   bunny: { // CH-06: cream felt with pink inner ears; the middle ear joints sway, never the roots
     file: 'hatchling-bunny.glb', sha256: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da',

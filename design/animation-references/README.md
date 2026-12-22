@@ -1,7 +1,7 @@
 # Where Stars Hatch: motion references 01
 21 December 2026 · Lantern Workshop · Muse video studies supplied by Serena Sonoma
 
-**Status:** Reference only. Use these to animate approved game models, not as gameplay footage or new design canon. The original MP4s are stored here unchanged. These source files are outside the game and Studio deployment paths. Audio, reuse rights and runtime behavior were not evaluated.
+**Status:** The files are reference and never ship. Use them to animate approved characters. When Serena loves the look in one, that look becomes the target ([D-075](../decisions.md#d-075--the-art-leads-the-model-follows)); the felt axolotl below is the first. The original MP4s are stored here unchanged. These source files are outside the game and Studio deployment paths. Audio, reuse rights and runtime behavior were not evaluated.
 
 ## CH-21 Bramble — Listens to Wood
 File: [bramble-listens-to-wood.mp4](bramble-listens-to-wood.mp4). Read with the approved CH-21 Identity Turnaround, r01.
@@ -51,13 +51,13 @@ It shows the game's own hatchling model, felt, eyes and motion code, turning at 
 | About 4.5 s | The frills and tail have settled |
 
 ## CH-07 Axolotl Hatchling — The same turn in felt, by Muse
-File: [axolotl-felt-dress-rehearsal.mp4](axolotl-felt-dress-rehearsal.mp4). Made by Pilcrow, Serena's Muse, December 22, 2026, from the clip above, with the CH-07 sheet for the look. Five seconds, 24 frames a second, 720 × 1280. One take, inside the subscription. Stored unchanged. Reference only, not approved art.
+File: [axolotl-felt-dress-rehearsal.mp4](axolotl-felt-dress-rehearsal.mp4). Made by Pilcrow, Serena's Muse, December 22, 2026, from the clip above, with the CH-07 sheet for the look. Five seconds, 24 frames a second, 720 × 1280. One take, inside the subscription. Stored unchanged. **Serena loves this look, and it is what the axolotl Hatchling is being rebuilt to reach** ([D-075](../decisions.md#d-075--the-art-leads-the-model-follows)). The file itself is reference and doesn't ship.
 
 Compared frame by frame with our clip:
 
 - **Kept:** both turns start and stop within about one frame (0.04 s) of ours. Both blinks fall inside their turns. The camera holds still.
 - **Not confirmed:** how closely the frills' swing and settling match. Pilcrow reports that they survived. The swing is small in both clips, and the outlines don't show it clearly.
-- **Changed:** frills larger and more ruffled, with pale wavy trim; softer, peachier pink; brown eyes; mauve cheeks; and the figure slightly wider in the frame. Partway into the first blink, the half-closed eyes look briefly cross.
+- **Different from our model, and right:** (the approved CH-07 sheet has the ruffles, trim, peachy pink and brown eyes too) frills larger and more ruffled, with pale wavy trim; softer, peachier pink; brown eyes; mauve cheeks; and the figure slightly wider in the frame. Partway into the first blink, the half-closed eyes look briefly cross.
 
 Our clip was filmed before the eyes were set against the cheeks (`81ea93b`), so its bulging eyes are out of date.
 
