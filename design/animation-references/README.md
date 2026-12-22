@@ -222,6 +222,58 @@ The ear patterns are on opposite sides in the loops and the other takes. The cha
 
 **The two fox sheets disagree, and the clips follow the turnaround.** The turnaround has cocoa paws, a small felt bib, stitched seams and thick ear rims. The expression sheets were drawn from the old game model: cream toes, a cream belly and no bib. For the build, take the body from the turnaround, which is the ledger's target, and only the faces and ear positions from the expression sheets.
 
+## CH-02 Mrs. Birdsong — Motion study, six takes
+Files: [the study](CH-02-mrs-birdsong-motion-study-r01.mp4) (30 s), [the turnaround](CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-02-mrs-birdsong-motion-study-face-r01.mp4) (15 s), [the loops](CH-02-mrs-birdsong-motion-study-loop-r01.mp4) (25 s), [the telescope](CH-02-mrs-birdsong-telescope-r01.mp4) (10 s) and [the beret and the mend](CH-02-mrs-birdsong-beret-mend-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, cream backdrop. Stored unchanged. Pilcrow reports that Serena approved the plan and had the telescope retaken, because the eyepiece was on her nose. Claude Code read all six from stills twice a second, with the walk, hands, props, glasses and hat closer. Times are approximate.
+
+She is the first resident filmed. She walks, sits and holds things, so the notes end with what her own model will need.
+
+**Borrow:**
+
+- **The walk**, 2–5 seconds of the study. Small, unhurried steps, about one every three-quarters of a second. The opposite arm swings, and her head barely bobs. She walks nearly on the spot, so take the rhythm from here and set the distance in the game.
+- **The raised finger**, 21–22.8 seconds of the study. It goes up quickly, holds for more than a second with her mouth just open, then folds away as she blinks. That is the "raised finger slowly folds back down" of [Volume I](../narrative/Volume-I-Founding-Residents.md), though the story wants the fold slower.
+- **Over the glasses**, 3.5–6.3 seconds of the face take. Her head dips, the glasses slide down, and her eyes come up over the rims. Then one finger pushes them back up. This is the best thing in the set, and it matches the turnaround sheet.
+- **Knitting**, 10.5–14 seconds of the loops. Her left hand and needle stay nearly still while the right needle dips in and out, about once every three-quarters of a second. The piece swings a little with each stitch.
+- **Reading aloud**, 15.8–21 seconds of the loops. She turns a page, then lifts her free hand to make a point.
+- **The sip**, 22.3–24 seconds of the loops. Her eyes close before the cup arrives and stay closed after it comes down. For the loose-stitch joke, stop the cup halfway.
+- **The telescope.** She steps in, both hands go to the mount, and the eyepiece sits at her eye, in front of the lens of her glasses. She turns away to laugh, then goes back for another look.
+- **Straightening the beret**, 1.5–4 seconds of the last take. Both hands go up together. Button opens his wings to keep his balance as the hat moves under him, and folds them when it settles.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Quiet neutral | Face, 0–1.5 s |
+| Glad you came | Face, 2.5–3 s, with the head tilt |
+| About to interrupt | Study, 21.3–22.3 s. Not the face take. |
+| A good mend | Beret and mend, 7–9 s |
+| Private laugh | Face, 8–9 s. The sheet keeps her mouth closed. |
+| A doubtful alibi | The sheet. Every take lowers both lids; the sheet lifts one brow and looks sideways. |
+| Letting you finish | The sheet. The takes look tired or told off, and the plan asks for "attentive rather than chastened". |
+
+**Don't copy:**
+
+- **The eyes at 12.8–13.7 seconds of the face take.** They turn into white eyes with brown irises. Hers are plain black ovals. Pilcrow's report doesn't mention this one.
+- **The mend.** It's a small cross on the outside of her cuff, and she only strokes it. On her sheets it's a row of stitches on the inside, and she turns the cuff back to see it. The whole joke is that the work is on the reverse. Borrow the lowered head and the stroking hand, and take the cuff from the sheet.
+- **The beret going through her bun.** At about 2.6–2.8 seconds one bun shows through the knitting. The hat begins between her buns and ends covering them both.
+- **Sitting, in the study.** She looks sad and her boots hang off the floor. Use the loops, where she looks content. Set the chair height so her feet rest on the ground, as on the sheet.
+- **Two fingers at the telescope.** From 5.4 to 6.8 seconds she holds up two. She raises one.
+- **Things that come and go.** The chair slides in and out of the study. The yarn ball disappears at 14.4 seconds of the loops, the book arrives from beside the chair, and the cup appears from behind the book. In the game each needs a place to be picked up from and put down.
+- **Marks.** A brown patch sits on her sweater from 18.5 seconds of the study, and grey-brown strands run down one sleeve in several takes. Her buns turn yellower in the loops. Small lashes come and go; on the sheets they appear only when she looks over her glasses.
+- **The loops as loops.** Only the standing and the knitting repeat. The walk there stutters at about 6–6.5 seconds.
+
+**Where her sheets disagree:** on the turnaround sheet, "Four hats, worn" leaves her buns showing at the sides, and "Straightening the beret" hides them. Claude Code's reading is to keep them showing for all four hats, because the buns are her outline. Serena hasn't been asked.
+
+**What her own model will need**, from these takes and her sheet:
+
+- A pointing finger that moves apart from the rest of her mitten hand.
+- Hands that can hold two needles, a book, a cup handle and the telescope mount.
+- Glasses as a separate piece that can slide down her nose, with eyes that can look up over them.
+- A left cuff that turns back to show its inside.
+- Each hat as a separate piece that sits between the buns, with a spot on the beret where Button stands and moves with it.
+- Shoulders and sleeves loose enough for both hands to reach her head.
+
+No retake is needed. The cuff is the one gesture the clips don't show, and the sheet draws it clearly. The contact sheet, proportions, prompt, settings and allowance weren't in Pilcrow's report.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

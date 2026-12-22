@@ -18,3 +18,9 @@ ac4b5f1737a3d55306138aefd00321ad36b8c10eaeebb6934ce3566cbd22ca52  CH-07-axolotl-
 d8d8dc99f6de1979c649717e3fe1c371bfd0411fd6c36d1ccffd6e9a19679c2c  CH-07-axolotl-hatchling-motion-study-turnaround-r01.mp4
 6cc7080d55f2dafc46495f1ffca20814c1288002b579070384c089b1c3739f9c  CH-07-axolotl-hatchling-motion-study-face-r01.mp4
 9ca192bc310784efa67d71f3b6a33869e010788583d2263f04a31c69ee537331  CH-07-axolotl-hatchling-motion-study-loop-r01.mp4
+1360ecdae40bb9428d87d28adc73ef4c70afe05d94524dba4725d3e25d8f2e0e  CH-02-mrs-birdsong-beret-mend-r01.mp4
+49b059a49d48ecc5081c062cbe47f4d2203065de68636d9f17485adc931c952e  CH-02-mrs-birdsong-motion-study-face-r01.mp4
+5bd116e815cfe66e6e7b0d95446473f54f69f5b739e39404a015fe55662e06ab  CH-02-mrs-birdsong-motion-study-loop-r01.mp4
+88214cffb6d878d49134c9ea359c5dd8fe3cb20fbdac3a478945f40a3e713909  CH-02-mrs-birdsong-motion-study-r01.mp4
+acba799cf6b18c0bcfc83bbbd3d317abfb5d1666c7064dff6a3b3d2369aebd60  CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4
+75a53b550f02df2337232c1e879e81c650f6909114da13313e419a7964004624  CH-02-mrs-birdsong-telescope-r01.mp4
