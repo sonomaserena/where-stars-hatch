@@ -3327,7 +3327,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-TER-01"
+      "collectionId": "COL-TER-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-011-overview-r01.md"
+      ]
     },
     {
       "id": "COL-012-overview",
@@ -3342,7 +3345,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-TER-02"
+      "collectionId": "COL-TER-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-012-overview-r01.md"
+      ]
     },
     {
       "id": "ARC-001-exterior",
