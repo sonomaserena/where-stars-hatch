@@ -5147,7 +5147,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-WAR-01"
+      "collectionId": "COL-WAR-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-025-overview-r01.md"
+      ]
     },
     {
       "id": "COL-026-overview",

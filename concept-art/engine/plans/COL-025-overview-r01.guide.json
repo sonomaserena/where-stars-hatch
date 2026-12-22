@@ -1,0 +1,422 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-025-overview-r01",
+  "planSha256": "4da4320ee72d482c5d5e97010865bd77d2aa7e4a51ffb8f28cc93a861426b94c",
+  "family": "wardrobe-fitting@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "pieces": 8,
+      "clearance": 3,
+      "details": 2,
+      "materials": 4
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Seasonal examples combine already accepted CH-12, CH-15 and CH-16 outfits using the CH-10 doll shape, fine felt skin and independent appearance options. No new wardrobe designs or seasonal restrictions. Representative raincoat retains honey quilt, three wooden buttons, two sage embroidered pockets, hood and green wellies. Illustrative fitting and tint intent, not technically validated.",
+  "swatches": {
+    "fitting.materials.swatch-1": {
+      "name": "Sage knit",
+      "hex": "#737B51",
+      "valueSource": "Illustrative guide; accepted source material appearance governs"
+    },
+    "fitting.materials.swatch-2": {
+      "name": "Honey quilt",
+      "hex": "#D7A051",
+      "valueSource": "Illustrative guide; accepted source material appearance governs"
+    },
+    "fitting.materials.swatch-3": {
+      "name": "Navy felt",
+      "hex": "#34365F",
+      "valueSource": "Illustrative guide; accepted source material appearance governs"
+    },
+    "fitting.materials.swatch-4": {
+      "name": "Cream linen",
+      "hex": "#EBD7B4",
+      "valueSource": "Illustrative guide; accepted source material appearance governs"
+    }
+  },
+  "references": [
+    {
+      "id": "clothes",
+      "path": "concept-art/wardrobe/CH-12-collection-r01.png",
+      "role": "Accepted CH-12 outfits and raincoat",
+      "required": true
+    },
+    {
+      "id": "more",
+      "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+      "role": "Accepted additional seasonal outfits",
+      "required": true
+    },
+    {
+      "id": "capes",
+      "path": "concept-art/wardrobe/CH-16-collection-r01.png",
+      "role": "Accepted rose hooded cloak",
+      "required": true
+    },
+    {
+      "id": "wearer",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Approved wearer proportions and texture",
+      "required": true
+    }
+  ],
+  "text": {
+    "fitting.header.title": "COL-025 — Layering and material study",
+    "fitting.sidebar.garment-text": "Representative accepted honey quilted raincoat.",
+    "fitting.sidebar.wearer-text": "Accepted CH-10, same example through all views.",
+    "fitting.sidebar.fit-text": "Illustrative drape, three closures, detached hood and cuffs; no physical fit or clipping pass.",
+    "fitting.sidebar.sources-text": "Exact CH-12, CH-15 and CH-16, CH-10.",
+    "fitting.footer.status": "Concept only; fit, clipping and tint unverified.",
+    "collection.header.title": "COL-025 — Seasonal looks",
+    "collection.production-notes.text": "Eight already accepted outfits, two for each season. All options available year-round and to all players.",
+    "collection.footer.status": "Concept art only."
+  },
+  "groups": {},
+  "panels": {
+    "collection.pieces.piece-1": {
+      "mode": "generate",
+      "label": "Spring — quilted raincoat",
+      "required": true,
+      "subject": "Exact CH-12 honey hooded coat, green wellies.",
+      "purpose": "Spring — quilted raincoat",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-2": {
+      "mode": "generate",
+      "label": "Spring — gardening apron",
+      "required": true,
+      "subject": "Exact CH-15 sage apron and daisy straw hat.",
+      "purpose": "Spring — gardening apron",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-3": {
+      "mode": "generate",
+      "label": "Summer — golden pinafore",
+      "required": true,
+      "subject": "Exact CH-12 golden floral pinafore.",
+      "purpose": "Summer — golden pinafore",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-4": {
+      "mode": "generate",
+      "label": "Summer — striped tee & shorts",
+      "required": true,
+      "subject": "Exact CH-12 navy/cream stripes and blue shorts.",
+      "purpose": "Summer — striped tee & shorts",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-5": {
+      "mode": "generate",
+      "label": "Autumn — star sweater",
+      "required": true,
+      "subject": "Exact CH-12 sage knit, brown cords.",
+      "purpose": "Autumn — star sweater",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-6": {
+      "mode": "generate",
+      "label": "Autumn — plaid overshirt",
+      "required": true,
+      "subject": "Exact CH-15 rust checked jacket, blue embroidered jeans.",
+      "purpose": "Autumn — plaid overshirt",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-7": {
+      "mode": "generate",
+      "label": "Winter — winter coat",
+      "required": true,
+      "subject": "Exact CH-12 navy coat, cream scarf and pompom hat.",
+      "purpose": "Winter — winter coat",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "collection.pieces.piece-8": {
+      "mode": "generate",
+      "label": "Winter — rose hooded cloak",
+      "required": true,
+      "subject": "Exact CH-16 dusty rose hood, leaf embroidery and skirt.",
+      "purpose": "Winter — rose hooded cloak",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.on-wearer.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Same raincoat front, three wooden buttons, two sage leaf pockets and green wellies.",
+      "purpose": "Front",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.on-wearer.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same doll and garment at matched scale.",
+      "purpose": "Three-quarter",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.on-wearer.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Same hood and sleeve, side pocket visibility, no additional pocket.",
+      "purpose": "Side",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.on-wearer.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "Continuous quilted back, hood center seam.",
+      "purpose": "Back",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.detached.detached": {
+      "mode": "generate",
+      "label": "Detached open",
+      "required": true,
+      "subject": "Hollow attached hood and sleeves, open fronts, three buttons and three corresponding buttonholes.",
+      "purpose": "Detached open",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.detached.interior": {
+      "mode": "generate",
+      "label": "Interior",
+      "required": true,
+      "subject": "Detail intent of cream lining visible through detached open coat; shared whole-page panel.",
+      "purpose": "Interior",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.clearance.extreme-1": {
+      "mode": "generate",
+      "label": "Reach",
+      "required": true,
+      "subject": "Arm reach; continuous sleeve and cuff, pose target only.",
+      "purpose": "Reach",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.clearance.extreme-2": {
+      "mode": "generate",
+      "label": "Sit",
+      "required": true,
+      "subject": "Seated with both boots and hands, coat hem drape.",
+      "purpose": "Sit",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.clearance.extreme-3": {
+      "mode": "generate",
+      "label": "Open front",
+      "required": true,
+      "subject": "Same wearer, open coat over cream layer and brown trousers.",
+      "purpose": "Open front",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.attachment.attachment": {
+      "mode": "generate",
+      "label": "Attachment",
+      "required": true,
+      "subject": "Hood neckline and hollow cuff attachment diagram.",
+      "purpose": "Attachment",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.attachment.closure": {
+      "mode": "generate",
+      "label": "Closure",
+      "required": true,
+      "subject": "Three buttons/holes align with open fronts, schematic.",
+      "purpose": "Closure",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.tint.mask": {
+      "mode": "generate",
+      "label": "Tint region",
+      "required": true,
+      "subject": "Honey shell only; inner cream hood lining, sage embroidery, brown wooden closures fixed.",
+      "purpose": "Tint region",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.tint.range": {
+      "mode": "hidden",
+      "label": "Tint range",
+      "required": false,
+      "subject": "Not introducing new color variants.",
+      "purpose": "Tint range",
+      "from": "COL-025-overview plan §4"
+    },
+    "fitting.details.detail-1": {
+      "mode": "generate",
+      "label": "Hood seam",
+      "required": true,
+      "subject": "Actual cloth fold around neckline; not an attachment mesh test.",
+      "purpose": "Hood seam",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    },
+    "fitting.details.detail-2": {
+      "mode": "generate",
+      "label": "Sleeve opening",
+      "required": true,
+      "subject": "Hollow cuff and lining.",
+      "purpose": "Sleeve opening",
+      "from": "COL-025-overview plan §4",
+      "references": [
+        "clothes",
+        "more",
+        "capes",
+        "wearer"
+      ],
+      "exclude": "No new clothing designs, seasonal locks, gender rules, invented geometry claims or face changes."
+    }
+  },
+  "open": [
+    "physical garment size, attachment, cloth collision, motion, tint maps, device checks and any actual separate wardrobe asset IDs remain downstream. Existing artistic acceptances remain unchanged."
+  ]
+}

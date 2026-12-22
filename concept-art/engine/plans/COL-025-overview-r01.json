@@ -1,0 +1,47 @@
+{
+  "code": "COL-025",
+  "revision": 1,
+  "category": "wardrobe",
+  "title": "Seasonal Looks — wardrobe overview and representative fitting intent",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-12-collection-r01.png",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-15-collection-r01.png",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-16-collection-r01.png",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    },
+    {
+      "path": "concept-art/studio/templates/wardrobe-fitting.layout.json",
+      "commit": "eac9e5abf49c383825567328b38bcf02236c945f"
+    }
+  ],
+  "identity": "Seasonal examples combine already accepted CH-12, CH-15 and CH-16 outfits using the CH-10 doll shape, fine felt skin and independent appearance options. No new wardrobe designs or seasonal restrictions. Representative raincoat retains honey quilt, three wooden buttons, two sage embroidered pockets, hood and green wellies. Illustrative fitting and tint intent, not technically validated.",
+  "materials": "Sage knit, honey quilt, navy felt, cream linen, sage thread and wood closure.",
+  "scale": "Same illustrative CH-10 proportions; no measured fit.",
+  "states": "Eight existing season examples; five raincoat views with detached interior, three pose targets, attachment/closure and tint region, four materials.",
+  "clearances": "Hood and sleeves shown as conceptual apertures; fit, collision, tint and articulation unverified.",
+  "variation": "Existing styles available year-round; no new variants, IDs or restrictions.",
+  "sourceStatus": "Founder authorized continued concept production; accepted source outfits remain authoritative."
+}
