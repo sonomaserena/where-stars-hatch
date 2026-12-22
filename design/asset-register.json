@@ -5000,13 +5000,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-13-the-egg-and-the-meeting-of-two-stars.png"
+        "concept-art/companions/CH-13-hatching-r01.png",
+        "concept-art/companions/CH-13-hatching-r01-page-2.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-13-hatching-r01.md"
-      ]
+      ],
+      "note": "LW93: Founder accepted both exact r01 pages 2026-12-22. Active assignment references supersede legacy CH-13 plate for this assignment; original retained unchanged as historical design source. Eight-petal overhead governs shell construction; ARC-001 governs cottage. No technical or gameplay approval."
     },
     {
       "id": "CH-09-genetics",

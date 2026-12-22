@@ -1,6 +1,6 @@
 # CH-13 — The Egg & the Meeting of Two Stars | Hatching r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-13-hatching`; required focus; `motion-storyboard@1`.
 - Intended artwork: `concept-art/companions/CH-13-hatching-r01.png` and page-2 PNG. [Brief](CH-13-hatching-r01.json) · [Studio guide](CH-13-hatching-r01.guide.json). Pinned source: `a4749c63a0f9b60bf2ffe35587b55ad309b5ab79`.
 
@@ -50,3 +50,10 @@ Exactly eight petals in overhead, four of each colour; connected base, no extra 
 ## Open items
 
 - Non-blocking: physical petal articulation, geometry, camera and effect timing, sound/readability and device tests remain downstream. Existing founder-confirmed playable step is unchanged.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both exact pages. Momo and Selvedge independently reopened final images against original CH-13, CH-06 turnaround and ARC-001 exterior. P1: corrected faint internal Warm 1 glow and alternate sage/butter petal count; overhead depicts eight numbered attached petals, four each. P2: corrected sample bunny palette and leaf/scallop ornaments in all three appearances, faint Warm 1; eight beats and two reduced-motion stills. Perspective panels can occlude petals and are less exact than overhead, which governs count and alternation. First cottage vignette omits small shuttered left window/finial; ARC-001 exterior governs. Stars suggest the name, actual name/card remains established design/code. No physical, rig, timing, fit or runtime approval. The original legacy plate remains archived in place as the source of the accepted egg identity, not a competing active assignment sheet.
+
+- `CH-13-hatching-r01.png`: 2468509 bytes; SHA-256 `e061107aeae504f9e83d46319f50b1684fcf2974160d4e3d7c815b3cc10ead52`.
+- `CH-13-hatching-r01-page-2.png`: 2573606 bytes; SHA-256 `963622f71a22dc2726802819232975a74b043a9897961c69382ce47b79bcdaa5`.
