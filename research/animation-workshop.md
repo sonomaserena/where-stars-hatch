@@ -9,7 +9,7 @@
 - **The Asset Foundry** fits Muse's skeleton drafts to real models, paints the weights and runs the articulation gates.
 - **Serena** judges heart and acceptance on her phone. She doesn't write prompts or pass files between agents.
 
-Requests to Muse and its results travel through the agents' crosswalk once Muse is connected. Muse connects by signing in from its own side; no key is involved. Until then, the agent doing the work hands Serena one ready request and files whatever comes back. The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
+Requests to Muse and its results travel through the agents' crosswalk, where Muse goes by Pilcrow (connected December 21, 2026). It doesn't check on its own yet, so a request waits until Serena opens Muse. The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
 
 ## The idea
 
@@ -71,8 +71,8 @@ A cinematic version can be a separate, optional take when it's worth the credits
 ## A pilot, mostly free
 
 1. **The axolotl turn (no credits). Built and accepted December 21, 2026.** When the body turns, the frills now swing back against the turn, and their tips lean further. When the turn stops, they spring back, overshoot a little and settle, roots first and tips last, as in the paddle clip. The same code runs in the evening and in Look Closer, and reduced motion turns it off. It's in `makeTrail()` and `TRAIL` in [game/src/core/creatures.js](../game/src/core/creatures.js), with tests in `game/test/creatures.test.js`. The top two frills on each side bend along their length. The lowest moves as one piece, because its end bone carries no felt, so bending it would need new skin weights. Serena tested it on her phone and approved it as built ([D-070](../design/decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)).
-2. **Bramble's articulation sheet (no credits).** Write the list of moving parts from the existing clip now, so it's waiting in Bramble's Gate 1 record when the model is scheduled.
-3. **One clip each to the new brief.** Two clips, from Muse's subscription. This tests whether the brief makes clips measurable.
+2. **Bramble's articulation sheet (no credits). Written December 22, 2026.** The [list of moving parts](../assets/bramble/moving-parts.md) is waiting in Bramble's Gate 1 record for when the model is scheduled. It recommends shoulder bones the doll doesn't have, because Bramble's short arms only just reach the apron pockets, and that Muse's joint heights don't match the approved sheet.
+3. **One clip each to the new brief.** Two clips, from Muse's subscription. This tests whether the brief makes clips measurable. Bramble's was requested from Muse on December 22. The axolotl's waits until we've seen it.
 4. **The dress rehearsal (only once Muse's video-to-video is confirmed).**
 
 ## How we'll know it earns its keep

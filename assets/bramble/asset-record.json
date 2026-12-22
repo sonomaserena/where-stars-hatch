@@ -1,0 +1,100 @@
+{
+  "assetId": "CH-21-bramble",
+  "sourceRevision": "concept-art/characters/CH-21-identity-turnaround-r01.png sha256 68adc0f022f8d374b4acfad5ea2d4c863efa9bb544f274c505197de015cf308a (approved concept art)",
+  "route": "REPLACE: not chosen; no model is scheduled",
+  "intent": {
+    "requiredGaps": [
+      "beard clear of bib",
+      "apron skirt clear of trousers, open at the back",
+      "arms clear of apron",
+      "thumb opening sized to the wood",
+      "legs separate from boots to crotch",
+      "straps separate from shirt",
+      "trouser cuff separate from boot"
+    ],
+    "allowedConnections": [
+      "beard to face",
+      "cap to hair",
+      "buttons to bib",
+      "straps to bib and belt",
+      "pockets and tools to apron",
+      "crossed straps at back button"
+    ],
+    "movingParts": [
+      "16 shared doll bones: Root, Pelvis, Spine, Head, UpperArm/Forearm/Hand/Thigh/Shin/Foot L and R",
+      "Chest",
+      "Clavicle L/R",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Beard",
+      "Apron_01, Apron_02",
+      "Grip L/R (non-deforming)",
+      "face shapes: blink, look, brows, mouth"
+    ],
+    "rangeOfMotion": [
+      "elbow to about 100 degrees, wood at ear (inferred)",
+      "working bend about 40 degrees, mostly at the hips (read by eye from the sheet)",
+      "shoulder roll about 0.04 of full height (inferred from reach)",
+      "head tilt 8 to 12 degrees (Muse, inferred)",
+      "fingers curl to about 70 degrees (Muse, inferred)",
+      "doll's Sit: thigh 73, knee 57 degrees (measured)"
+    ],
+    "targetCamera": "",
+    "budgetBasis": ""
+  },
+  "gates": {
+    "preflight": {
+      "status": "pending",
+      "note": "Moving parts, attachments, gaps and expected motion are listed. Still needed: an open front/side/back reference or blockout, the route, the camera and the budget.",
+      "evidence": [
+        "assets/bramble/moving-parts.md",
+        "assets/bramble/joints-on-sheet.png"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [],
+  "failures": [],
+  "measurements": {
+    "credits": null,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-21-identity-turnaround-r01; CH-21-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}
