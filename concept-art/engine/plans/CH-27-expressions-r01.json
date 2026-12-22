@@ -1,0 +1,31 @@
+{
+  "code": "CH-27",
+  "revision": 1,
+  "category": "expression",
+  "title": "Wisp — expressions",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "commit": "5a82fd4cafc0c1ca78bad76274fd43105f6a7e4a"
+    },
+    {
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "commit": "5a82fd4cafc0c1ca78bad76274fd43105f6a7e4a"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "5a82fd4cafc0c1ca78bad76274fd43105f6a7e4a"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "5a82fd4cafc0c1ca78bad76274fd43105f6a7e4a"
+    }
+  ],
+  "identity": "Exact Wisp: floating round teardrop with warm moon-pearl felt face, dark oval bead eyes, small mouth, rosy cheek tint, continuous curled lavender flame tuft, scalloped lavender stitched gauze-look felt mantle, two small side flaps and tapered cream thread fringe. Fixed pearl-and-amber glow; no chart coloration, spoken dialogue, feet, wings, new anatomy or invented origin. Sleepy tuft tuck follows the original legacy pose.",
+  "materials": "Moon-pearl felt, lilac gauze-look felt, cream thread, soft warm amber glow.",
+  "scale": "Matched floating-form portraits only; no size claim.",
+  "states": "At Rest; Shy Wonder; Startled & Dimmed; Little Gladness; Uncertain Tilt; Quiet Attention; Sleepy Tuft",
+  "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+  "variation": "Fixed colors, no anatomy variation.",
+  "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+}

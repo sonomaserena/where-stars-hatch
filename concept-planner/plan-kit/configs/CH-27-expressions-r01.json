@@ -1,0 +1,72 @@
+{
+  "plan": "CH-27-expressions-r01",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "from": "CH-27 expression plan §4",
+  "consistency": "Exact Wisp: floating round teardrop with warm moon-pearl felt face, dark oval bead eyes, small mouth, rosy cheek tint, continuous curled lavender flame tuft, scalloped lavender stitched gauze-look felt mantle, two small side flaps and tapered cream thread fringe. Fixed pearl-and-amber glow; no chart coloration, spoken dialogue, feet, wings, new anatomy or invented origin. Sleepy tuft tuck follows the original legacy pose.",
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "role": "Accepted turnaround and visual identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "role": "Original nonverbal acting, glow and component sources.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "turn",
+        "master"
+      ],
+      "match": "expressions.neutral.neutral",
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes."
+    }
+  },
+  "swatches": {},
+  "text": {
+    "expressions.header.title": "CH-27 — Wisp expressions",
+    "expressions.sidebar.character-text": "Approved luminous being; no redesign.",
+    "expressions.sidebar.reading-text": "Shy wonder, startled dimming, gladness, sleepy tuft.",
+    "expressions.sidebar.controls-text": "Fixed pearl-and-amber light, same curl and mantle.",
+    "expressions.sidebar.sources-text": "Concept only; no runtime claim."
+  },
+  "brief": {
+    "code": "CH-27",
+    "revision": 1,
+    "category": "expression",
+    "title": "Wisp — expressions",
+    "sourceCommit": "5a82fd4cafc0c1ca78bad76274fd43105f6a7e4a",
+    "references": [
+      "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "concept-art/characters/CH-27-wisp.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Moon-pearl felt, lilac gauze-look felt, cream thread, soft warm amber glow.",
+    "scale": "Matched floating-form portraits only; no size claim.",
+    "states": "At Rest; Shy Wonder; Startled & Dimmed; Little Gladness; Uncertain Tilt; Quiet Attention; Sleepy Tuft",
+    "clearances": "Only illustrated pose and identity. No fitted clothing or runtime tests.",
+    "variation": "Fixed colors, no anatomy variation.",
+    "sourceStatus": "Turnaround accepted; founder continued the concept queue."
+  },
+  "panels": {}
+}

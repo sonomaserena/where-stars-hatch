@@ -1,0 +1,255 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-27-expressions-r01",
+  "planSha256": "21bf970dd800eb4e28279fd3e1ee6b4de2892b8a7fde513bd28e02bb116c0367",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "body": 4
+    },
+    "hiddenSections": [
+      "more",
+      "strip-b"
+    ],
+    "hiddenPages": [
+      "strip"
+    ]
+  },
+  "consistency": "Exact Wisp: floating round teardrop with warm moon-pearl felt face, dark oval bead eyes, small mouth, rosy cheek tint, continuous curled lavender flame tuft, scalloped lavender stitched gauze-look felt mantle, two small side flaps and tapered cream thread fringe. Fixed pearl-and-amber glow; no chart coloration, spoken dialogue, feet, wings, new anatomy or invented origin. Sleepy tuft tuck follows the original legacy pose.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "turn",
+      "path": "concept-art/characters/CH-27-identity-turnaround-r01.png",
+      "role": "Accepted turnaround and visual identity.",
+      "required": true
+    },
+    {
+      "id": "master",
+      "path": "concept-art/characters/CH-27-wisp.png",
+      "role": "Original nonverbal acting, glow and component sources.",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-27 — Wisp expressions",
+    "expressions.sidebar.character-text": "Approved luminous being; no redesign.",
+    "expressions.sidebar.reading-text": "Shy wonder, startled dimming, gladness, sleepy tuft.",
+    "expressions.sidebar.controls-text": "Fixed pearl-and-amber light, same curl and mantle.",
+    "expressions.sidebar.sources-text": "Concept only; no runtime claim."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "At Rest",
+      "required": true,
+      "subject": "Neutral steady face, tiny dot mouth, open dark eyes, curled tuft lifted. Gentle resting amber.",
+      "purpose": "At Rest",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "Shy Wonder",
+      "required": true,
+      "subject": "Eyes widen softly, small rounded mouth and lifted brows, slight orientation without squash.",
+      "purpose": "Shy Wonder",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "Startled & Dimmed",
+      "required": true,
+      "subject": "Small startled mouth and brows, soft dimming toward original subdued pearl/lilac, same body and fabric.",
+      "purpose": "Startled & Dimmed",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "Little Gladness",
+      "required": true,
+      "subject": "Eyes gently crescent-closed and small smile, softly brighter warm glow, not a new hue.",
+      "purpose": "Little Gladness",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "Uncertain Tilt",
+      "required": true,
+      "subject": "Whole-body gentle inclination and sideward gaze, brows softly asymmetrical, not fear.",
+      "purpose": "Uncertain Tilt",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "Quiet Attention",
+      "required": true,
+      "subject": "Slight downward gaze and still small mouth, no grin, subtle focus.",
+      "purpose": "Quiet Attention",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "Sleepy Tuft",
+      "required": true,
+      "subject": "Original tucked tuft and lowered scallop hood over closed eyes, same lilac felt and cream fringe, no changed anatomy.",
+      "purpose": "Sleepy Tuft",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "Moth Nearby",
+      "required": true,
+      "subject": "Hover at comfortable distance, whole body tilted toward one independent moth.",
+      "purpose": "Moth Nearby",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "Watching the Water",
+      "required": true,
+      "subject": "Hover above bank beside quiet water, look toward reflection; reflected face not a second Wisp.",
+      "purpose": "Watching the Water",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "A Lantern Pause",
+      "required": true,
+      "subject": "Hover gently toward a small lantern, distinct amber light sources; no touch or claim.",
+      "purpose": "A Lantern Pause",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "A Little While Together",
+      "required": true,
+      "subject": "Hover peacefully at comfortable distance from sleeping original-style bunny hatchling, not touching or owned.",
+      "purpose": "A Little While Together",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "Small & Silent",
+      "required": true,
+      "subject": "Three miniature reads: shy wonder, startled dimmed, gladness.",
+      "purpose": "Small & Silent",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "Still Reads",
+      "required": true,
+      "subject": "Two static miniature reads: resting and sleepy tuft; no motion triggers or language dictionary.",
+      "purpose": "Still Reads",
+      "from": "CH-27 expression plan §4",
+      "references": [
+        "turn",
+        "master"
+      ],
+      "exclude": "No chart colors, human limbs, language, ownership, origins or gameplay changes.",
+      "match": [
+        "expressions.neutral.neutral"
+      ]
+    }
+  },
+  "open": [
+    "Game-scale readability, light intensity, motion timing, rig, and all runtime behavior remain unverified."
+  ]
+}
