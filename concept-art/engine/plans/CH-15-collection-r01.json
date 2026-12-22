@@ -1,0 +1,39 @@
+{
+  "code": "CH-15",
+  "revision": 1,
+  "category": "wardrobe",
+  "title": "Player clothing collection — Everyday outfits, footwear and daily accessories",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-15-clothing-second-sheet.png",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "fe04d94b9d503816c549f64832ab3c2fab4b2e79"
+    }
+  ],
+  "identity": "Match approved CH-10 player body, broad round head, short limbs, fine felt skin, simple eyes and smile. All eight skin tones, independent hair and face choices preserved; no clothing or accessory locked to gender or skin. Original collection governs colour, visible layering and silhouettes. Matte tactile knit, felt, quilted textile, woven fabric, muted hardware and stitched sole, plausible seams and openings. Ten outfits, six footwear pairs and ten accessories. Paired member slots preserve both entries separately. Open shoe cavities and wearable strap topology are suggestive, not verified. Pendant necklace is complete oval loop with clasp and original gold star.",
+  "materials": "Matte textile, felt, linen, yarn, stitched leather effects and subdued hardware.",
+  "scale": "Illustrative equal doll proportions; no measured fitting.",
+  "states": "Ten outfits, six footwear pairs and ten accessories. Paired member slots preserve both entries separately. Open shoe cavities and wearable strap topology are suggestive, not verified. Pendant necklace is complete oval loop with clasp and original gold star.",
+  "clearances": "Actual rig and fit, cavities, closures and clipping unverified.",
+  "variation": "All clothing and accessories independent of gender and skin.",
+  "sourceStatus": "Founder directed continuation; original collection and accepted CH-10 govern."
+}

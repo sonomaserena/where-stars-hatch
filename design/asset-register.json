@@ -5087,6 +5087,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-12-clothing-and-accessories.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-12-collection-r01.md"
       ]
     },
     {
@@ -5103,6 +5106,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-15-clothing-second-sheet.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-15-collection-r01.md"
       ]
     },
     {

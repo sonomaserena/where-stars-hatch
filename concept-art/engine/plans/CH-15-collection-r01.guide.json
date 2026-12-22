@@ -1,0 +1,369 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-15-collection-r01",
+  "planSha256": "30e8c48d58cb82d11e1a995e2944be71ce58c08322273e0dd26398e688924dc2",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 10,
+      "members": 8,
+      "details": 4
+    },
+    "hiddenSections": [
+      "lineup.silhouettes",
+      "lineup.distance",
+      "lineup.scale",
+      "lineup.materials"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "Match approved CH-10 player body, broad round head, short limbs, fine felt skin, simple eyes and smile. All eight skin tones, independent hair and face choices preserved; no clothing or accessory locked to gender or skin. Original collection governs colour, visible layering and silhouettes. Matte tactile knit, felt, quilted textile, woven fabric, muted hardware and stitched sole, plausible seams and openings. Ten outfits, six footwear pairs and ten accessories. Paired member slots preserve both entries separately. Open shoe cavities and wearable strap topology are suggestive, not verified. Pendant necklace is complete oval loop with clasp and original gold star.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "original",
+      "path": "concept-art/wardrobe/CH-15-clothing-second-sheet.png",
+      "role": "Original founder-supplied clothes/accessory membership and design",
+      "required": true
+    },
+    {
+      "id": "wearer",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Accepted CH-10 wearer",
+      "required": true
+    },
+    {
+      "id": "skin",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Eight skin tones, customization authority",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-15 — Player clothing collection",
+    "lineup.sidebar.collection-text": "Everyday outfits, footwear and daily accessories",
+    "lineup.sidebar.shared-text": "Same CH-10 wearer; independent cloth and accessory options.",
+    "lineup.sidebar.differences-text": "Ten outfits, six footwear pairs and ten accessories. Paired member slots preserve both entries separately. Open shoe cavities and wearable strap topology are suggestive, not verified. Pendant necklace is complete oval loop with clasp and original gold star.",
+    "lineup.sidebar.sources-text": "Source collection and accepted CH-10; concept art only.",
+    "lineup.footer.status": "Concept art only.",
+    "members.header.title": "CH-15 — Collection continued",
+    "members.production-notes.text": "Independent original pieces; no fitted mesh or runtime acceptance.",
+    "members.footer.status": "Concept art only."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Star hoodie",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Star hoodie — sage hoodie, cream joggers and green sneakers.",
+      "purpose": "Star hoodie",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Plaid overshirt",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Plaid overshirt — rust check jacket, cream tee and embroidered blue jeans.",
+      "purpose": "Plaid overshirt",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Sweater vest",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Sweater vest — green knit over cream collar, brown trousers and spectacles.",
+      "purpose": "Sweater vest",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Lilac turtleneck",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Lilac turtleneck — lavender knit and brown cuff cord trousers.",
+      "purpose": "Lilac turtleneck",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Blue jumpsuit",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Blue jumpsuit — button denim-like blue jumpsuit with waist tie.",
+      "purpose": "Blue jumpsuit",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Cord pinafore",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Cord pinafore — ochre cord skirted overalls, striped tee, socks and Mary Janes.",
+      "purpose": "Cord pinafore",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "Quilted gilet",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Quilted gilet — olive vest over cream, shorts and sneakers.",
+      "purpose": "Quilted gilet",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-8": {
+      "mode": "generate",
+      "label": "Star tracksuit",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Star tracksuit — navy zip tracksuit with gold stripes.",
+      "purpose": "Star tracksuit",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-9": {
+      "mode": "generate",
+      "label": "Celestial pyjamas",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Celestial pyjamas — lavender moon/star shirt and trousers with cream bear slippers.",
+      "purpose": "Celestial pyjamas",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.lineup.member-10": {
+      "mode": "generate",
+      "label": "Gardening apron",
+      "required": true,
+      "subject": "Same-scale full-body CH-10 outfit. Gardening apron — sage apron over cream knit, seed bag, straw hat and brown boots.",
+      "purpose": "Gardening apron",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Sneakers / ankle boots",
+      "required": true,
+      "subject": "Detached original reference piece(s): Sneakers / ankle boots. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Sneakers / ankle boots",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Sandals / Mary Janes",
+      "required": true,
+      "subject": "Detached original reference piece(s): Sandals / Mary Janes. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Sandals / Mary Janes",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Wellies / loafers",
+      "required": true,
+      "subject": "Detached original reference piece(s): Wellies / loafers. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Wellies / loafers",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Bucket hat / baseball cap",
+      "required": true,
+      "subject": "Detached original reference piece(s): Bucket hat / baseball cap. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Bucket hat / baseball cap",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-5": {
+      "mode": "generate",
+      "label": "Headband / scrunchie",
+      "required": true,
+      "subject": "Detached original reference piece(s): Headband / scrunchie. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Headband / scrunchie",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-6": {
+      "mode": "generate",
+      "label": "Small hoop earrings / pendant necklace",
+      "required": true,
+      "subject": "Detached original reference piece(s): Small hoop earrings / pendant necklace. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Small hoop earrings / pendant necklace",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-7": {
+      "mode": "generate",
+      "label": "Backpack / crossbody satchel",
+      "required": true,
+      "subject": "Detached original reference piece(s): Backpack / crossbody satchel. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Backpack / crossbody satchel",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "members.members.close-8": {
+      "mode": "generate",
+      "label": "Bow tie / suspenders",
+      "required": true,
+      "subject": "Detached original reference piece(s): Bow tie / suspenders. Render distinct objects with intended openings and closures, no hidden merging.",
+      "purpose": "Bow tie / suspenders",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Lace",
+      "required": true,
+      "subject": "Tactile material or attachment macro: Lace.",
+      "purpose": "Lace",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Stitched sole",
+      "required": true,
+      "subject": "Tactile material or attachment macro: Stitched sole.",
+      "purpose": "Stitched sole",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Strap",
+      "required": true,
+      "subject": "Tactile material or attachment macro: Strap.",
+      "purpose": "Strap",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Boot opening",
+      "required": true,
+      "subject": "Tactile material or attachment macro: Boot opening.",
+      "purpose": "Boot opening",
+      "from": "CH-15-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No altered identity or skin-tone palette, gender restrictions, invented members, logos, plastic gloss, fit or runtime claim."
+    }
+  },
+  "open": [
+    "detached garment meshes, complete orthographic views, attachment, motion/clipping, tint and device qualification remain separate. This is concept artwork, not a wearable fitting pass."
+  ]
+}
