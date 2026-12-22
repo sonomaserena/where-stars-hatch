@@ -3655,7 +3655,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-PRP-01"
+      "collectionId": "COL-PRP-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-017-overview-r01.md"
+      ]
     },
     {
       "id": "COL-018-overview",
@@ -3671,7 +3674,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-PRP-02"
+      "collectionId": "COL-PRP-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-018-overview-r01.md"
+      ]
     },
     {
       "id": "COL-019-overview",

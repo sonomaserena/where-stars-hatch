@@ -1,0 +1,75 @@
+{
+  "code": "COL-018",
+  "revision": 1,
+  "category": "prop",
+  "title": "Household — collection overview",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "asset-foundry/rendering/visual-development.md",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    },
+    {
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "commit": "a82b907d10a4e4d5b670b3415a61d16adac476b8"
+    }
+  ],
+  "identity": "PRP-005 Book Ordinary cozy reading book, NOT Correspondence Book, Book of Two Stars or player UI. Match COL-033 rose/brown clothbound rounded spine, subdued gold stitched star on cover, warm cream paper, no text, no real personal data, no markings other than simple motif. Open and closed; page block and spine hinge.; PRP-006 Cookware Cottage-ready family in honey wood and cream ceramic (COL-016 plates) with muted aged brown metal for small lidded saucepan and shallow skillet, wood handle/wood spoon, cream ceramic mixing bowl. Keep cookware and lids separate, hollow food-safe-looking interiors but no safety claims; not FUR-015 stove/cake or actual cooking mechanics.; PRP-007 Ornament Ordinary domestic small ornaments, simple carved honey wooden star with fixed hanging loop and cream/dusty rose stitched soft star with small linen loop, subtle folk motifs, both nonemissive. Inspired by accepted textile/decor craft; no replacements for DEC-012 window ornaments or festive overlay, no new IDs.",
+  "materials": "Handworked matte wood, aged metal, woven willow, ceramic, fine cloth and paper as appropriate; approved cottage palette. Copper for original Gardener watering can.",
+  "scale": "Common illustrative hand-relative scale; no measured dimensions or fit.",
+  "states": "Three large functional groups: PRP-005 closed/open blank cream pages, spine hinge, underside/back and grip; PRP-006 saucepan lid off/on and hollow pot with stable underside, skillet handle clearance and underside, bowl rim/interior/foot, wood spoon representative grip; PRP-007 wooden and felt star front/back/side, both separate loop details and hanging vs resting, no emission. Small material detail strip and quiet shelf/worktop context (no full cottage redraw). No functional/safety claims.",
+  "clearances": "Visible separate handles, openings, lid/page pivots and underside, no actual reach or safety validation.",
+  "variation": "Use approved contextual designs and modest family variations; no new identities, no real data or mechanics.",
+  "sourceStatus": "Founder continuation authorizes render; pinned actual references visually inspected; artistic acceptance pending."
+}

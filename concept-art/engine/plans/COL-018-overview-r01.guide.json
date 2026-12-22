@@ -1,0 +1,305 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-018-overview-r01",
+  "planSha256": "2b8900a1672f3016e43475d31581cb9c84e3206b3c071cfd1f687e24a6735ba7",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 3,
+      "materials": 6,
+      "members": 3
+    }
+  },
+  "consistency": "Ordinary cozy reading book, NOT Correspondence Book, Book of Two Stars or player UI. Match COL-033 rose/brown clothbound rounded spine, subdued gold stitched star on cover, warm cream paper, no text, no real personal data, no markings other than simple motif. Open and closed; page block and spine hinge. Cottage-ready family in honey wood and cream ceramic (COL-016 plates) with muted aged brown metal for small lidded saucepan and shallow skillet, wood handle/wood spoon, cream ceramic mixing bowl. Keep cookware and lids separate, hollow food-safe-looking interiors but no safety claims; not FUR-015 stove/cake or actual cooking mechanics. Ordinary domestic small ornaments, simple carved honey wooden star with fixed hanging loop and cream/dusty rose stitched soft star with small linen loop, subtle folk motifs, both nonemissive. Inspired by accepted textile/decor craft; no replacements for DEC-012 window ornaments or festive overlay, no new IDs.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream",
+      "hex": "#F3E3C8",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref5",
+      "path": "concept-art/places/FUR-012-correspondence-r01.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.sidebar.collection-text": "Household",
+    "lineup.sidebar.shared-text": "Handmade tactile everyday objects; matched construction and identity.",
+    "lineup.sidebar.differences-text": "PRP-005 Book; PRP-006 Cookware; PRP-007 Ornament",
+    "lineup.sidebar.sources-text": "Pinned a82b907d10a4e4d5b670b3415a61d16adac476b8; actual art inspected. Founder artistic acceptance separate.",
+    "members.production-notes.text": "Three large functional groups: PRP-005 closed/open blank cream pages, spine hinge, underside/back and grip; PRP-006 saucepan lid off/on and hollow pot with stable underside, skillet handle clearance and underside, bowl rim/interior/foot, wood spoon representative grip; PRP-007 wooden and felt star front/back/side, both separate loop details and hanging vs resting, no emission. Small material detail strip and quiet shelf/worktop context (no full cottage redraw). No functional/safety claims."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "PRP-005 Book",
+      "required": true,
+      "subject": "Ordinary cozy reading book, NOT Correspondence Book, Book of Two Stars or player UI. Match COL-033 rose/brown clothbound rounded spine, subdued gold stitched star on cover, warm cream paper, no text, no real personal data, no markings other than simple motif. Open and closed; page block and spine hinge. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-005 Book",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "PRP-006 Cookware",
+      "required": true,
+      "subject": "Cottage-ready family in honey wood and cream ceramic (COL-016 plates) with muted aged brown metal for small lidded saucepan and shallow skillet, wood handle/wood spoon, cream ceramic mixing bowl. Keep cookware and lids separate, hollow food-safe-looking interiors but no safety claims; not FUR-015 stove/cake or actual cooking mechanics. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-006 Cookware",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "PRP-007 Ornament",
+      "required": true,
+      "subject": "Ordinary domestic small ornaments, simple carved honey wooden star with fixed hanging loop and cream/dusty rose stitched soft star with small linen loop, subtle folk motifs, both nonemissive. Inspired by accepted textile/decor craft; no replacements for DEC-012 window ornaments or festive overlay, no new IDs. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-007 Ornament",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Scale silhouettes",
+      "required": true,
+      "subject": "Representative silhouettes in common illustrative hand-relative scale; no measured size.",
+      "purpose": "Scale silhouettes",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Phone read",
+      "required": true,
+      "subject": "Illustrative small garden/shelf worktop context, no gameplay or device claims.",
+      "purpose": "Phone read",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Grip scale",
+      "required": true,
+      "subject": "Neutral mitten-hand silhouette and props; no new character design or physical fit.",
+      "purpose": "Grip scale",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Material detail 1",
+      "required": true,
+      "subject": "Ordinary cozy reading book, NOT Correspondence Book, Book of Two Stars or player UI. Match COL-033 rose/brown clothbound rounded spine, subdued gold stitched star on cover, warm cream paper, no text, no real personal data, no markings other than simple motif. Open and closed; page block and spine hinge. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 1",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Material detail 2",
+      "required": true,
+      "subject": "Cottage-ready family in honey wood and cream ceramic (COL-016 plates) with muted aged brown metal for small lidded saucepan and shallow skillet, wood handle/wood spoon, cream ceramic mixing bowl. Keep cookware and lids separate, hollow food-safe-looking interiors but no safety claims; not FUR-015 stove/cake or actual cooking mechanics. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 2",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Material detail 3",
+      "required": true,
+      "subject": "Ordinary domestic small ornaments, simple carved honey wooden star with fixed hanging loop and cream/dusty rose stitched soft star with small linen loop, subtle folk motifs, both nonemissive. Inspired by accepted textile/decor craft; no replacements for DEC-012 window ornaments or festive overlay, no new IDs. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 3",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Member close-up 1",
+      "required": true,
+      "subject": "Ordinary cozy reading book, NOT Correspondence Book, Book of Two Stars or player UI. Match COL-033 rose/brown clothbound rounded spine, subdued gold stitched star on cover, warm cream paper, no text, no real personal data, no markings other than simple motif. Open and closed; page block and spine hinge. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 1",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Member close-up 2",
+      "required": true,
+      "subject": "Cottage-ready family in honey wood and cream ceramic (COL-016 plates) with muted aged brown metal for small lidded saucepan and shallow skillet, wood handle/wood spoon, cream ceramic mixing bowl. Keep cookware and lids separate, hollow food-safe-looking interiors but no safety claims; not FUR-015 stove/cake or actual cooking mechanics. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 2",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Member close-up 3",
+      "required": true,
+      "subject": "Ordinary domestic small ornaments, simple carved honey wooden star with fixed hanging loop and cream/dusty rose stitched soft star with small linen loop, subtle folk motifs, both nonemissive. Inspired by accepted textile/decor craft; no replacements for DEC-012 window ornaments or festive overlay, no new IDs. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 3",
+      "from": "COL-018-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4",
+        "ref5"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    }
+  },
+  "open": [
+    "Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

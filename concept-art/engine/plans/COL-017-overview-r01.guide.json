@@ -1,0 +1,314 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-017-overview-r01",
+  "planSha256": "5e02f032bf64e625fbc3a54de7f820fcd700b6050d21a3378c0fd5241576aec0",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 4,
+      "details": 4,
+      "materials": 6,
+      "members": 4
+    }
+  },
+  "consistency": "Original CH-17 subdued aged copper can, cylindrical body, separate arched top carry handle, rear loop handle, long angled spout with perforated rose and small lid/fill opening. One spout, no duplicate handles, matte copper patina; consistent handing across views. Original CH-17 small rounded grey metal hand trowel with warm wooden grip and hole at handle end, moss-sage rectangular six-cell seed tray (2×3), visible separate wells, holes/soil inserts concept only. Both retained within family; not new IDs. CF-01 woven honey willow harvest basket, one arched carry handle attached at opposite rim points, cream linen cloth with embroidered rose leaf motif, empty and apple-filled context; no handle penetration. LM-06 muted dusty lavender/blue ceramic vessel with ochre leaf motif and cream/rose botanical variant. Representative open gently rounded pot with rolled rim, hollow interior, stable foot, drainage hole underside as proposed planting-pot variant (not the sealed vase PRP-012).",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream",
+      "hex": "#F3E3C8",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "Accepted cottage material anchor; illustrative not measured"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/characters/CH-17-the-gardener.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "role": "Actual inspected approved prop/context reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.sidebar.collection-text": "Garden & utility",
+    "lineup.sidebar.shared-text": "Handmade tactile everyday objects; matched construction and identity.",
+    "lineup.sidebar.differences-text": "PRP-001 Watering can; PRP-002 Garden tools; PRP-003 Basket; PRP-004 Pot",
+    "lineup.sidebar.sources-text": "Pinned a82b907d10a4e4d5b670b3415a61d16adac476b8; actual art inspected. Founder artistic acceptance separate.",
+    "members.production-notes.text": "Four large group detail cards: PRP-001 upright vs tilted watering state (droplets emerge only from perforated rose), fill opening, underside base, two grip cues; PRP-002 trowel blade/grip/end hole and tray underside, six wells empty/filled; PRP-003 empty/filled basket and open handle/underside woven foot, gripping hand clear; PRP-004 empty pot/soil-filled plus actual hollow/rim and proposed drainage hole, stable base. Small shared material macro strip, no new mechanic or mandatory garden actions. No exact volume/dimensions or hand fit."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "PRP-001 Watering can",
+      "required": true,
+      "subject": "Original CH-17 subdued aged copper can, cylindrical body, separate arched top carry handle, rear loop handle, long angled spout with perforated rose and small lid/fill opening. One spout, no duplicate handles, matte copper patina; consistent handing across views. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-001 Watering can",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "PRP-002 Garden tools",
+      "required": true,
+      "subject": "Original CH-17 small rounded grey metal hand trowel with warm wooden grip and hole at handle end, moss-sage rectangular six-cell seed tray (2×3), visible separate wells, holes/soil inserts concept only. Both retained within family; not new IDs. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-002 Garden tools",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "PRP-003 Basket",
+      "required": true,
+      "subject": "CF-01 woven honey willow harvest basket, one arched carry handle attached at opposite rim points, cream linen cloth with embroidered rose leaf motif, empty and apple-filled context; no handle penetration. Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-003 Basket",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "PRP-004 Pot",
+      "required": true,
+      "subject": "LM-06 muted dusty lavender/blue ceramic vessel with ochre leaf motif and cream/rose botanical variant. Representative open gently rounded pot with rolled rim, hollow interior, stable foot, drainage hole underside as proposed planting-pot variant (not the sealed vase PRP-012). Matched front, rear, side, three-quarter and top in grouped row.",
+      "purpose": "PRP-004 Pot",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Scale silhouettes",
+      "required": true,
+      "subject": "Representative silhouettes in common illustrative hand-relative scale; no measured size.",
+      "purpose": "Scale silhouettes",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Phone read",
+      "required": true,
+      "subject": "Illustrative small garden/shelf worktop context, no gameplay or device claims.",
+      "purpose": "Phone read",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Grip scale",
+      "required": true,
+      "subject": "Neutral mitten-hand silhouette and props; no new character design or physical fit.",
+      "purpose": "Grip scale",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Material detail 1",
+      "required": true,
+      "subject": "Original CH-17 subdued aged copper can, cylindrical body, separate arched top carry handle, rear loop handle, long angled spout with perforated rose and small lid/fill opening. One spout, no duplicate handles, matte copper patina; consistent handing across views. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 1",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Material detail 2",
+      "required": true,
+      "subject": "Original CH-17 small rounded grey metal hand trowel with warm wooden grip and hole at handle end, moss-sage rectangular six-cell seed tray (2×3), visible separate wells, holes/soil inserts concept only. Both retained within family; not new IDs. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 2",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Material detail 3",
+      "required": true,
+      "subject": "CF-01 woven honey willow harvest basket, one arched carry handle attached at opposite rim points, cream linen cloth with embroidered rose leaf motif, empty and apple-filled context; no handle penetration. Macro of actual material, seam or joint.",
+      "purpose": "Material detail 3",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Material detail 4",
+      "required": true,
+      "subject": "LM-06 muted dusty lavender/blue ceramic vessel with ochre leaf motif and cream/rose botanical variant. Representative open gently rounded pot with rolled rim, hollow interior, stable foot, drainage hole underside as proposed planting-pot variant (not the sealed vase PRP-012). Macro of actual material, seam or joint.",
+      "purpose": "Material detail 4",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Member close-up 1",
+      "required": true,
+      "subject": "Original CH-17 subdued aged copper can, cylindrical body, separate arched top carry handle, rear loop handle, long angled spout with perforated rose and small lid/fill opening. One spout, no duplicate handles, matte copper patina; consistent handing across views. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 1",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Member close-up 2",
+      "required": true,
+      "subject": "Original CH-17 small rounded grey metal hand trowel with warm wooden grip and hole at handle end, moss-sage rectangular six-cell seed tray (2×3), visible separate wells, holes/soil inserts concept only. Both retained within family; not new IDs. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 2",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Member close-up 3",
+      "required": true,
+      "subject": "CF-01 woven honey willow harvest basket, one arched carry handle attached at opposite rim points, cream linen cloth with embroidered rose leaf motif, empty and apple-filled context; no handle penetration. Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 3",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Member close-up 4",
+      "required": true,
+      "subject": "LM-06 muted dusty lavender/blue ceramic vessel with ochre leaf motif and cream/rose botanical variant. Representative open gently rounded pot with rolled rim, hollow interior, stable foot, drainage hole underside as proposed planting-pot variant (not the sealed vase PRP-012). Separate appropriate underside/foot, grip/opening, articulation/ states when relevant; static ornaments do not emit.",
+      "purpose": "Member close-up 4",
+      "from": "COL-017-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ],
+      "exclude": "No invented game/UI mechanics, no readable private text, no actual fit or safety claims."
+    }
+  },
+  "open": [
+    "Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}
