@@ -115,7 +115,7 @@ The original eight states (curious, delighted, sleepy, surprised, content, affec
 
 ### Reasons to show off
 
-**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one.
+**Approved direction: Serena asked for this section on December 22, 2026.** The moments in it are a first draft by Claude, to try in play and change. She hasn't approved them one by one. **It's planned for a later pass, and nothing here is built.** Don't start it until she asks.
 
 A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most of that never happens on an ordinary evening, because nothing in the garden asks for it. This section gives every face a reason. Something happens, the little one reacts, and there is usually something you can do back.
 
@@ -156,7 +156,7 @@ A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most 
 
 **Exploratory: whose idea of fun?** The two charts could decide which of these games it asks for most, so two gardens play differently and **See the connection** can say why. It needs a rule that holds up for someone who reads charts.
 
-**Order of work.** Faces for what already happens come first, for the bunny and the axolotl, who can already make them. The fox and bear join as they are remade. Next come the games that need nothing new in the garden: hide and seek, the step, the pebble, copycat and the pond. Puddles wait for rain, and the season games go in with their seasons. Each one goes in the Test room as it's built.
+**Order of work, when its turn comes.** Faces for what already happens come first, for the bunny and the axolotl, who can already make them. The fox and bear join as they are remade. Next come the games that need nothing new in the garden: hide and seek, the step, the pebble, copycat and the pond. Puddles wait for rain, and the season games go in with their seasons. Each one goes in the Test room as it's built.
 
 ### The egg and the hatching
 
