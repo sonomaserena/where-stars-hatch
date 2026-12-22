@@ -1,0 +1,31 @@
+{
+  "code": "COL-040",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Insect comparison",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "84dba306d9d1743c0408a160db05d8fbb3ba1f00"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "84dba306d9d1743c0408a160db05d8fbb3ba1f00"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "84dba306d9d1743c0408a160db05d8fbb3ba1f00"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "84dba306d9d1743c0408a160db05d8fbb3ba1f00"
+    }
+  ],
+  "identity": "WLD-001 Butterfly: Peach four-lobed wings with butter inset petals, fine golden embroidery, brown felt body and clubbed antennae. At rest wings raised together; open wings show two forewings and two hindwings, six small thoracic legs. Meadow and flower contact.\nWLD-002 Moth: Cream plush body, pale lavender soft triangular wings with stitched gold crescent and star, feathery golden antennae. Resting wings tented or spread softly; second view opens the two wing pairs. Lanternwood, dusk/night.\nWLD-003 Bee: Honey and charcoal striped felt body, softly woolly thorax, small thin cream translucent veined wings in two pairs (forewings larger, hindwings may overlap), six legs, bent antennae. Rest on flower; gentle flight.\nWLD-004 Firefly: Muted charcoal-brown wing covers with gold vine embroidery, sage head, six thoracic legs; tiny amber light only on rear ventral abdomen. Closed wing covers at rest; covers lifted for transparent flight wings. Compare dark/unlit vs lit abdomen in still-safe alternative.\nWLD-011 Ladybird: Rose red domed elytra with dark spots, charcoal head, short antennae, six legs. Paired elytra split at midline and open above thin hindwings, foliage contact. No glow.\nWLD-012 Dragonfly: Long slender teal abdomen with subtle gold segment seams, large blue-green compound eyes, four long individually attached clear textile wings, six legs at thorax. Rest with wings open, never fold wings into body; flight open; pond edge.\nWLD-013 Moon-coloured beetle: Fictional pearl lavender shell with the accepted crescent and golden star speckles; six legs below thorax and short antennae. Matte shell, central elytra seam, two transparent folded flight wings under covers. Moonlit woodland, distinct from amber abdominal glow of firefly.",
+  "materials": "Celestial Folkcraft handmade needle-felt and embroidered miniatures, fine felt pile, translucent woven wing membranes with credible veins, smooth wool shells, restrained celestial ornament exactly as accepted COL-023; natural silhouettes and anatomically credible wing/leg attachment, six legs at thorax, not extra arms or decorative appendages. No audible insect wingbeats/ flutter, use quiet static view. No new asset identities, gameplay, numeric dimensions, rig or motion verification.",
+  "scale": "Illustrative comparative size; no measurements",
+  "states": "One single wide landscape plate with seven clearly labeled insect cards in two spacious rows (4 top, 3 next), each large three-quarter rest pose + smaller open-wing or locomotion/flight study. Seven subjects, exact ID/name order. For butterfly/moth/bee show two wing pairs where visible, dragonfly exactly four fully separated wings. For the three beetles show paired wing covers hinged at thorax and two membranous hindwings, avoid extra wings or feet; all bodies retain accepted intermediate proportions and motifs. Lower strip: 7 recognizable black silhouettes at illustrative relative size (dragonfly longest, tiny ladybird); small accepted resident comparing tiny insects in habitat; separate cropped day meadow (butterfly/bee) and dusk pond/lanternwood (moth/firefly, spring/summer night for firefly); four anatomy/material macros, six named swatches. Keep scene text simple and readable. No exact timings, numerical size, motion or clearance claims. Footer 'Concept art only • Illustrative scale'.",
+  "clearances": "No validated rig, motion, scale or runtime",
+  "variation": "Seven existing insect identities only",
+  "sourceStatus": "Founder continuation authorizes one sheet; artistic acceptance pending."
+}

@@ -1,0 +1,281 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-040-overview-r01",
+  "planSha256": "07550c0835edbcbaa111acbdaf17208a5e8bb01727bebf64adc67efd54739cf3",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 7,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "WLD-001 Butterfly: Peach four-lobed wings with butter inset petals, fine golden embroidery, brown felt body and clubbed antennae. At rest wings raised together; open wings show two forewings and two hindwings, six small thoracic legs. Meadow and flower contact.\nWLD-002 Moth: Cream plush body, pale lavender soft triangular wings with stitched gold crescent and star, feathery golden antennae. Resting wings tented or spread softly; second view opens the two wing pairs. Lanternwood, dusk/night.\nWLD-003 Bee: Honey and charcoal striped felt body, softly woolly thorax, small thin cream translucent veined wings in two pairs (forewings larger, hindwings may overlap), six legs, bent antennae. Rest on flower; gentle flight.\nWLD-004 Firefly: Muted charcoal-brown wing covers with gold vine embroidery, sage head, six thoracic legs; tiny amber light only on rear ventral abdomen. Closed wing covers at rest; covers lifted for transparent flight wings. Compare dark/unlit vs lit abdomen in still-safe alternative.\nWLD-011 Ladybird: Rose red domed elytra with dark spots, charcoal head, short antennae, six legs. Paired elytra split at midline and open above thin hindwings, foliage contact. No glow.\nWLD-012 Dragonfly: Long slender teal abdomen with subtle gold segment seams, large blue-green compound eyes, four long individually attached clear textile wings, six legs at thorax. Rest with wings open, never fold wings into body; flight open; pond edge.\nWLD-013 Moon-coloured beetle: Fictional pearl lavender shell with the accepted crescent and golden star speckles; six legs below thorax and short antennae. Matte shell, central elytra seam, two transparent folded flight wings under covers. Moonlit woodland, distinct from amber abdominal glow of firefly.\nCelestial Folkcraft handmade needle-felt and embroidered miniatures, fine felt pile, translucent woven wing membranes with credible veins, smooth wool shells, restrained celestial ornament exactly as accepted COL-023; natural silhouettes and anatomically credible wing/leg attachment, six legs at thorax, not extra arms or decorative appendages. No audible insect wingbeats/ flutter, use quiet static view. No new asset identities, gameplay, numeric dimensions, rig or motion verification.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Apple rose",
+      "hex": "#C96872",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Pond teal",
+      "hex": "#87BDBD",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Canonical aesthetic anchor; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "WLD-001 Butterfly",
+      "required": true,
+      "subject": "Peach four-lobed wings with butter inset petals, fine golden embroidery, brown felt body and clubbed antennae. At rest wings raised together; open wings show two forewings and two hindwings, six small thoracic legs. Meadow and flower contact.",
+      "purpose": "WLD-001 Butterfly",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "WLD-002 Moth",
+      "required": true,
+      "subject": "Cream plush body, pale lavender soft triangular wings with stitched gold crescent and star, feathery golden antennae. Resting wings tented or spread softly; second view opens the two wing pairs. Lanternwood, dusk/night.",
+      "purpose": "WLD-002 Moth",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "WLD-003 Bee",
+      "required": true,
+      "subject": "Honey and charcoal striped felt body, softly woolly thorax, small thin cream translucent veined wings in two pairs (forewings larger, hindwings may overlap), six legs, bent antennae. Rest on flower; gentle flight.",
+      "purpose": "WLD-003 Bee",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "WLD-004 Firefly",
+      "required": true,
+      "subject": "Muted charcoal-brown wing covers with gold vine embroidery, sage head, six thoracic legs; tiny amber light only on rear ventral abdomen. Closed wing covers at rest; covers lifted for transparent flight wings. Compare dark/unlit vs lit abdomen in still-safe alternative.",
+      "purpose": "WLD-004 Firefly",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "WLD-011 Ladybird",
+      "required": true,
+      "subject": "Rose red domed elytra with dark spots, charcoal head, short antennae, six legs. Paired elytra split at midline and open above thin hindwings, foliage contact. No glow.",
+      "purpose": "WLD-011 Ladybird",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "WLD-012 Dragonfly",
+      "required": true,
+      "subject": "Long slender teal abdomen with subtle gold segment seams, large blue-green compound eyes, four long individually attached clear textile wings, six legs at thorax. Rest with wings open, never fold wings into body; flight open; pond edge.",
+      "purpose": "WLD-012 Dragonfly",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-7": {
+      "mode": "generate",
+      "label": "WLD-013 Moon-coloured beetle",
+      "required": true,
+      "subject": "Fictional pearl lavender shell with the accepted crescent and golden star speckles; six legs below thorax and short antennae. Matte shell, central elytra seam, two transparent folded flight wings under covers. Moonlit woodland, distinct from amber abdominal glow of firefly.",
+      "purpose": "WLD-013 Moon-coloured beetle",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Seven illustrative comparative silhouettes; no numerical dimensions.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At game distance",
+      "required": true,
+      "subject": "Quiet day and dusk/night habitat crops with only eligible insects.",
+      "purpose": "At game distance",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With resident",
+      "required": true,
+      "subject": "Accepted character or hand and leaf/flower, insects very small.",
+      "purpose": "With resident",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Detail 1",
+      "required": true,
+      "subject": "Butterfly and moth textile wing embroidery, clubbed versus feathered antennae.",
+      "purpose": "Detail 1",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Detail 2",
+      "required": true,
+      "subject": "Bee honey-black felt and delicate doubled wing membrane at thorax.",
+      "purpose": "Detail 2",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Detail 3",
+      "required": true,
+      "subject": "Ladybird and moon beetle shell seam with lifted elytra, membrane hindwings; firefly rear abdomen glow comparison.",
+      "purpose": "Detail 3",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Detail 4",
+      "required": true,
+      "subject": "Dragonfly: four translucent veined wings, two pairs rooted at thorax and slim segmented abdomen.",
+      "purpose": "Detail 4",
+      "from": "COL-040-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    }
+  },
+  "open": [
+    "Focused individual anatomy/motion sheets, production rigging, measured scale, phone read, schedule and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

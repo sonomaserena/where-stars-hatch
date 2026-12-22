@@ -6051,7 +6051,10 @@
       "revision": 1,
       "status": "unverified",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-WLD-03"
+      "collectionId": "COL-WLD-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-040-overview-r01.md"
+      ]
     },
     {
       "id": "COL-041-overview",
