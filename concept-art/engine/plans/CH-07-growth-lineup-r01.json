@@ -1,0 +1,39 @@
+{
+  "code": "CH-07",
+  "revision": 1,
+  "category": "companion",
+  "title": "Axolotl family growth lineup",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    },
+    {
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    },
+    {
+      "path": "concept-art/companions/CH-32-turnaround-r01.png",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    },
+    {
+      "path": "concept-art/companions/CH-33-turnaround-r01.png",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "d6b3094304b7547eb396572f967b8b47af33586c"
+    }
+  ],
+  "identity": "One invented couple; exact accepted front views at one seated baseline. Rose velvety plush, pearl-cream underside, stitched center seam, dark oval eyes, broad low smiling face, lavender cheek freckles. Six rose gill branches, viewer-left scallops and viewer-right waves. Hatchling round wide head, compact plump torso, stubby joined mitten paws, no buds and tail low behind. Pond Blossom has four developed mitten paws, layered petal frills, lavender closed bud viewer-left and sage right, opposing crescents, broader scalloped tail. Moonveil Dragon has six flowing translucent petal veils, separate rounded open fin-wings lavender left and sage right with inward opposing crescents, long silk veil tail and rounded webbed paws. Rear reverses colors; no horn, claws, scales, forehead star, or short/curl Mars variants. Canon length targets 100:135:165 nose-to-rump, not height or tail length. Illustrative only.",
+  "materials": "Rose short-pile plush, cream felt, embroidered rose petal veils, sage and lavender pearl organza, gold thread.",
+  "scale": "Common seated baseline; approximate nose-to-rump lengths 100:135:165, not height or tail length.",
+  "states": "Hatchling, The Pond Blossom Budling, The Moonveil Dragon Bloom.",
+  "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+  "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+  "sourceStatus": "Founder accepted corrected r01 on 2026-12-22 after independent visual review. Sole active family comparison; original preserved, individual turnarounds govern construction. Technical validation remains separate."
+}

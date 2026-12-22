@@ -4813,10 +4813,14 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/companions/CH-07-axolotl-family.png"
-      ]
+        "concept-art/companions/CH-07-growth-lineup-r01.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-07-growth-lineup-r01.md"
+      ],
+      "note": "2026-12-22: r01 is sole active axolotl family growth comparison; old family sheet preserved historically. Individually accepted Hatchling, Pond Blossom and Moonveil Dragon turnarounds govern construction."
     },
     {
       "id": "CH-07-hatchling-turnaround",

@@ -1,0 +1,227 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-07-growth-lineup-r01",
+  "planSha256": "f3531ec73dd216445e64aef7de349a2fe90ea3ca5bbaef044a350164cf9866c1",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "One invented couple; exact accepted front views at one seated baseline. Rose velvety plush, pearl-cream underside, stitched center seam, dark oval eyes, broad low smiling face, lavender cheek freckles. Six rose gill branches, viewer-left scallops and viewer-right waves. Hatchling round wide head, compact plump torso, stubby joined mitten paws, no buds and tail low behind. Pond Blossom has four developed mitten paws, layered petal frills, lavender closed bud viewer-left and sage right, opposing crescents, broader scalloped tail. Moonveil Dragon has six flowing translucent petal veils, separate rounded open fin-wings lavender left and sage right with inward opposing crescents, long silk veil tail and rounded webbed paws. Rear reverses colors; no horn, claws, scales, forehead star, or short/curl Mars variants. Canon length targets 100:135:165 nose-to-rump, not height or tail length. Illustrative only.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Marshmallow Pink",
+      "hex": "#F5D7DE",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Lotus Rose",
+      "hex": "#E7A8C7",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Pearl Cream",
+      "hex": "#FFF2EB",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Opalescent Silk",
+      "hex": "#E4DDF1",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Earth Sage",
+      "hex": "#98CC86",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Water Lavender",
+      "hex": "#AD94EA",
+      "valueSource": "Inherited CH-33 palette; illustrative not calibrated."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-07-axolotl-family.png",
+      "role": "Historical composition only; not current identity.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "role": "Exact accepted wingless axolotl hatchling.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-32-turnaround-r01.png",
+      "role": "Exact accepted CH-32 Pond Blossom.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-33-turnaround-r01.png",
+      "role": "Exact accepted CH-33 Moonveil Dragon.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-07 — Axolotl family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Hatchling",
+      "required": true,
+      "subject": "Exact accepted front: round broad head, six feathery gills, lavender freckles, compact body, tiny joined mitten paws, no wing buds.",
+      "purpose": "Hatchling",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "The Pond Blossom",
+      "required": true,
+      "subject": "Exact accepted CH-32 front, fuller pearl belly and developed paws, six frills, lavender closed bud viewer-left and sage closed bud right, opposing crescents, broad continuous pink fan tail.",
+      "purpose": "The Pond Blossom",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "The Moonveil Dragon",
+      "required": true,
+      "subject": "Exact CH-33 front, flowing halo of six rose petal veils, separate rounded fin-wings lavender left and sage right each with inward crescent and fine gold veins, pearl chest, webbed paws, sweeping pink silk tail.",
+      "purpose": "The Moonveil Dragon",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Stage silhouettes",
+      "required": true,
+      "subject": "Three brown side silhouettes at increasing nose-to-rump lengths, low long tails; no buds on Hatchling, closed bud on Budling, rounded open fin-wing on Bloom.",
+      "purpose": "Stage silhouettes",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At pond distance",
+      "required": true,
+      "subject": "Three seated scenes at matching twilight pondbank camera distance, only Bloom glows softly.",
+      "purpose": "At pond distance",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Three aligned miniatures and cloth player shoe, illustrative.",
+      "purpose": "Relative scale",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Frill stitches",
+      "required": true,
+      "subject": "Pink gills with tiny scallops viewer-left and waves viewer-right.",
+      "purpose": "Frill stitches",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing development",
+      "required": true,
+      "subject": "Rear paired closed buds and open rounded fin wings sage left lavender right, mirrored crescents facing each other, radial gold embroidery.",
+      "purpose": "Wing development",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Tail fin development",
+      "required": true,
+      "subject": "Three low long sweeping side-tail forms, graduating from simple plush to layered scalloped fan to multilayered silk veil, not different Mars variants.",
+      "purpose": "Tail fin development",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Felt and organza",
+      "required": true,
+      "subject": "Rose velvety seam, pearl plush, pink petal-veil and translucent organza with embroidery.",
+      "purpose": "Felt and organza",
+      "from": "CH-07 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors, forehead star, buds on Hatchling, open wings on Budling, claws, scales, horns, extra limbs, different Mars tail forms or lettering inside art."
+    }
+  },
+  "open": [
+    "real nose-to-rump dimensions, wing envelope, tint, glow, fit and gameplay unverified."
+  ]
+}
