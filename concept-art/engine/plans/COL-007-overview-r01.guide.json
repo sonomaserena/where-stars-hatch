@@ -1,0 +1,289 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-007-overview-r01",
+  "planSha256": "644921c607101f54a09a2f4637a64380fa0dbca83d922e6f7bd040bb72505e03",
+  "family": "object-turnaround@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "states": 1,
+      "details": 2,
+      "materials": 6,
+      "variations": 2
+    }
+  },
+  "consistency": "NAT-006 one small warm chestnut/honey brown ovoid pinecone tapered toward tip, overlapping layered natural woody scales in spiral rows with distinct stem/base, tactile rather than polished; no named new botanical species. NAT-007 low scattered cluster of separate dry fallen leaves in amber, muted ochre, russet and muted moss/sage, shapes from approved orchard and woodland canopy (rounded veined leaves and restrained lobed examples), curled thin feltlike edges, no living stems or planted flowers. Same constituent count/orientation in matched views wherever visible; natural variation constrained to sparse vs denser, not a new collection mechanic.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    },
+    "object.materials.swatch-2": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    },
+    "object.materials.swatch-3": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    },
+    "object.materials.swatch-4": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    },
+    "object.materials.swatch-5": {
+      "name": "Apple rose",
+      "hex": "#C96872",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    },
+    "object.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Canonical Celestial Folkcraft anchor; illustrative not measured"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Accepted natural-object / material reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "role": "Accepted natural-object / material reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/environment/COL-011-overview-r01-page-2.png",
+      "role": "Accepted natural-object / material reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Accepted natural-object / material reference",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
+      "role": "Accepted natural-object / material reference",
+      "required": true
+    }
+  ],
+  "text": {
+    "object.sidebar.identity-text": "NAT-006 one small warm chestnut/honey brown ovoid pinecone tapered toward tip, overlapping layered natural woody scales in spiral rows with distinct stem/base, tactile rather than polished; no named new botanical species. NAT-007 low scattered cluster of separate dry fallen leaves in amber, muted ochre, russet and muted moss/sage, shapes from approved orchard and woodland canopy (rounded veined leaves and restrained lobed examples), curled thin feltlike edges, no living stems or planted flowers. Same constituent count/orientation in matched views wherever visible; natural variation constrained to sparse vs denser, not a new collection mechanic.",
+    "object.sidebar.use-text": "Ordinary static woodland scenery. No new interactions.",
+    "object.sidebar.family-text": "NAT-006 Pinecone; NAT-007 Leaf litter",
+    "object.sidebar.sources-text": "Pinned 639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3; actual sources inspected; visual acceptance separate.",
+    "object.states.note": "Static objects only",
+    "object.scale.note": "Illustrative path-relative scale",
+    "variations.production-notes.text": "Three ovoid tapered pinecones with modest size/scale spread; Three loose low leaf-litter patches: sparse, medium, denser; palette remains woodland and geometry stays shallow No geometry or device test."
+  },
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "All NAT-006 Pinecone, NAT-007 Leaf litter shown in matching specimen identity; neutral anterior broadside.",
+      "purpose": "Front",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "All NAT-006 Pinecone, NAT-007 Leaf litter shown in matching specimen identity; opposite anterior view.",
+      "purpose": "Rear",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "All NAT-006 Pinecone, NAT-007 Leaf litter shown in matching specimen identity; orthogonal profile.",
+      "purpose": "Side",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "All NAT-006 Pinecone, NAT-007 Leaf litter shown in matching specimen identity; 45-degree oblique.",
+      "purpose": "Three-quarter",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.turnaround.top": {
+      "mode": "generate",
+      "label": "Top",
+      "required": true,
+      "subject": "All NAT-006 Pinecone, NAT-007 Leaf litter shown in matching specimen identity; orthographic plan.",
+      "purpose": "Top",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.states.state-1": {
+      "mode": "hidden",
+      "label": "Static state",
+      "required": false,
+      "subject": "No state-specific activation; environment dress is separate.",
+      "purpose": "Static state",
+      "from": "COL-007-overview plan §4"
+    },
+    "object.contact.underside": {
+      "mode": "generate",
+      "label": "Underside / contact",
+      "required": true,
+      "subject": "Actual underside/ground-contact view for each specimen, matching orientation and material; stump rooted contact, leaf patch thin contact.",
+      "purpose": "Underside / contact",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.contact.grip": {
+      "mode": "hidden",
+      "label": "Grip or seat",
+      "required": false,
+      "subject": "Not furniture, not a hand interaction; no use or gameplay assertion.",
+      "purpose": "Grip or seat",
+      "from": "COL-007-overview plan §4"
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "Path-relative scale",
+      "required": true,
+      "subject": "One accepted path slab as width P=1; pinecone much smaller; leaves small, loose low patch width comparable, keep route open. Relative scale only. Use path reference instead of resident to avoid new character art.",
+      "purpose": "Path-relative scale",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Macro detail 1",
+      "required": true,
+      "subject": "Pinecone woody overlapped scale and base",
+      "purpose": "Macro detail 1",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Macro detail 2",
+      "required": true,
+      "subject": "Leaf vein, thin curled edge and contact with soil",
+      "purpose": "Macro detail 2",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "variations.variations.variant-1": {
+      "mode": "generate",
+      "label": "Family variants 1",
+      "required": true,
+      "subject": "Three ovoid tapered pinecones with modest size/scale spread",
+      "purpose": "Family variants 1",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    },
+    "variations.variations.variant-2": {
+      "mode": "generate",
+      "label": "Family variants 2",
+      "required": true,
+      "subject": "Three loose low leaf-litter patches: sparse, medium, denser; palette remains woodland and geometry stays shallow",
+      "purpose": "Family variants 2",
+      "from": "COL-007-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ],
+      "exclude": "No additional asset IDs, player mechanics or measured fit; preserve source shapes."
+    }
+  },
+  "open": [
+    "Actual geometry, fit, collisions, texture maps, clearance, performance and phone readability remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "code": "COL-007",
+  "revision": 1,
+  "category": "natural",
+  "title": "Forest floor — collection overview",
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "governance/branches.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "design/visual-spec.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/engine/README.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/engine/coverage.json",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/studio/templates/object-turnaround.layout.json",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "asset-foundry/rendering/visual-development.md",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/environment/COL-011-overview-r01-page-2.png",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    },
+    {
+      "path": "concept-art/scenes/CF-06B-the-four-seasons.png",
+      "commit": "639d6ed3ed0cac3ea17e413bef3f9b18c15efeb3"
+    }
+  ],
+  "identity": "NAT-006 Pinecone; NAT-007 Leaf litter. NAT-006 one small warm chestnut/honey brown ovoid pinecone tapered toward tip, overlapping layered natural woody scales in spiral rows with distinct stem/base, tactile rather than polished; no named new botanical species. NAT-007 low scattered cluster of separate dry fallen leaves in amber, muted ochre, russet and muted moss/sage, shapes from approved orchard and woodland canopy (rounded veined leaves and restrained lobed examples), curled thin feltlike edges, no living stems or planted flowers. Same constituent count/orientation in matched views wherever visible; natural variation constrained to sparse vs denser, not a new collection mechanic.",
+  "materials": "NAT-006 one small warm chestnut/honey brown ovoid pinecone tapered toward tip, overlapping layered natural woody scales in spiral rows with distinct stem/base, tactile rather than polished; no named new botanical species. NAT-007 low scattered cluster of separate dry fallen leaves in amber, muted ochre, russet and muted moss/sage, shapes from approved orchard and woodland canopy (rounded veined leaves and restrained lobed examples), curled thin feltlike edges, no living stems or planted flowers. Same constituent count/orientation in matched views wherever visible; natural variation constrained to sparse vs denser, not a new collection mechanic.",
+  "scale": "One accepted path slab as width P=1; pinecone much smaller; leaves small, loose low patch width comparable, keep route open. Relative scale only.",
+  "states": "Ordinary static scenery; variation strip only, no gameplay states.",
+  "clearances": "Contact and path-relative visual composition, not measured fit or collision.",
+  "variation": "Three ovoid tapered pinecones with modest size/scale spread; Three loose low leaf-litter patches: sparse, medium, denser; palette remains woodland and geometry stays shallow",
+  "sourceStatus": "Founder continuation authorizes render; pinned actual references inspected; awaiting artistic acceptance."
+}

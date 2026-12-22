@@ -3180,7 +3180,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-NAT-01"
+      "collectionId": "COL-NAT-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-005-overview-r01.md"
+      ]
     },
     {
       "id": "COL-006-overview",
@@ -3196,7 +3199,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-NAT-02"
+      "collectionId": "COL-NAT-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-006-overview-r01.md"
+      ]
     },
     {
       "id": "COL-007-overview",
@@ -3211,7 +3217,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-NAT-03"
+      "collectionId": "COL-NAT-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-007-overview-r01.md"
+      ]
     },
     {
       "id": "COL-008-overview",
