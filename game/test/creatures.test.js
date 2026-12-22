@@ -315,3 +315,14 @@ test('every family and budling follows with its tail and blinks; reduced motion 
     for (const b of B.tail) assert.equal(still.turns[b][1], 0);
   }
 });
+test("a hatchling's two eyes match, turned out along its cheeks and close to the felt", () => {
+  const facing = ([x, y, z, w]) => [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)];
+  for (const [family, spec] of Object.entries(FAMILIES)) {
+    const file = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + spec.file, import.meta.url)));
+    const [L, R] = ['eyeL', 'eyeR'].map(n => prepareCreature(file.slice(), family).pins.find(p => p.name === n)), l = facing(L.r), r = facing(R.r);
+    assert.ok(Math.abs(l[0] + r[0]) < 0.02 && Math.abs(l[1] - r[1]) < 0.02, family + ': both eyes sit at the same angle');
+    const out = Math.asin(r[0]) * 180 / Math.PI;
+    assert.ok(out > 18 && out < 38, family + ': turned out ' + out.toFixed(1) + ' degrees');
+    assert.ok(Math.abs(L.p[2] - R.p[2]) < 0.02, family + ': level with each other');
+  }
+});

@@ -28,7 +28,7 @@ export const FAMILIES = {
     ],
     ornament: 'inner',                 // where each person's Venus ornament goes (earAnchors)
     bud: [0.22, -0.47, -0.36],          // where its left wing bud grows, on the upper back below the head (mirrored for the right)
-    face: { eyes: [0.28, 0.045], cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
+    face: { eyes: [0.28, 0.045], seat: 1.08, cheeks: [0.43, -0.14], mouth: [0.038, -0.12], nose: [0, -0.03], spots: [[0.1, 0.2, 1], [-0.12, 0.05, 0.85], [0.06, -0.08, 0.75], [-0.04, 0.28, 0.8]], brow: 0.2 },
     bones: { nub: 'joint_05', head: 'joint_24', chest: 'joint_07', tail: ['joint_06', 'joint_05'], sway: { left: ['joint_26'], right: ['joint_29'] },
       legs: [['joint_17', 1], ['joint_22', -1], ['joint_12', -1], ['joint_10', 1]] },
   },
@@ -46,7 +46,7 @@ export const FAMILIES = {
     ],
     ornament: 'inner',
     bud: [0.24, -0.38, -0.24],
-    face: { eyes: [0.25, 0.15], cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
+    face: { eyes: [0.25, 0.15], seat: 1.05, cheeks: [0.43, -0.025], mouth: [0.036, 0.015], spots: [[0.08, 0.12, 0.9], [-0.1, 0.0, 0.8], [0.04, -0.14, 0.7], [-0.03, 0.26, 0.75]], brow: 0.38 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: ['joint_14'], right: ['joint_12'] }, legs: [] },
   },
   bear: { // CH-05: honey felt with a cream belly and muzzle; the hind feet step, the ears stay still
@@ -63,7 +63,7 @@ export const FAMILIES = {
     ],
     ornament: 'inner',
     bud: [0.26, -0.34, -0.27],
-    face: { eyes: [0.27, 0.32], cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
+    face: { eyes: [0.27, 0.32], seat: 1.06, cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
   axolotl: { // CH-07: rose felt, deeper on the frills and paler on the belly; the frills sway, all four legs paddle
@@ -77,7 +77,7 @@ export const FAMILIES = {
     ],
     ornament: 'frill',
     bud: [0.16, -0.27, -0.2],
-    face: { eyes: [0.27, 0.2], cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
+    face: { eyes: [0.27, 0.2], seat: 1.12, cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
     bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
       sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
       // each frill, root to tip (makeTrail): the top two bend along their length; the lowest is one piece, its end bone carries no felt
@@ -271,8 +271,13 @@ const mat4Dir = (m, d) => v.norm([m[0] * d[0] + m[4] * d[1] + m[8] * d[2], m[1] 
 
 // small face pieces, each built round its own origin facing +z (out of the surface)
 function piece(build) { const mb = new MeshBuilder(); build(mb); return mb.finish(); }
-function facePieces(C, [ew, eh] = [1, 1]) {   // (a budling's sheet can draw its eyes larger: face.eye [width, height])
-  const eye = piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [0.075 * ew, 0.0915 * eh, 0.034], C.eye, 14); ball(mb, LOCAL, 0.02 * ew, 0.035 * eh, 0.03, 0.022 * Math.min(ew, eh), [1, 1, 1], 8); });
+// (a budling's sheet can draw its eyes larger: face.eye [width, height]. seat: a hatchling's eyes lie against the
+// curve of its cheek, so they are flatter, and wider by this much to look the same size from the front)
+const EYE = { wide: 0.075, tall: 0.0915, deep: 0.034, seated: 0.024 };
+function facePieces(C, [ew, eh] = [1, 1], seat = 0) {
+  const eye = seat
+    ? piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [EYE.wide * seat, EYE.tall, EYE.seated], C.eye, 14); ellipsoid(mb, LOCAL, [0.02, 0.035, 0.02], [0.022, 0.022, 0.013], [1, 1, 1], 8); })
+    : piece(mb => { ellipsoid(mb, LOCAL, [0, 0, 0], [EYE.wide * ew, EYE.tall * eh, EYE.deep], C.eye, 14); ball(mb, LOCAL, 0.02 * ew, 0.035 * eh, 0.03, 0.022 * Math.min(ew, eh), [1, 1, 1], 8); });
   const blush = piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.085, 0.053, 0.016], mix(C.blush, C.base, 0.25), 12));
   const mouth = piece(mb => { const pts = []; for (let i = 0; i <= 8; i++) { const a = Math.PI + i / 8 * Math.PI; pts.push([Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0]); } tube(mb, LOCAL, pts, 0.009, C.eye, 5); });
   const nose = C.nose ? piece(mb => ellipsoid(mb, LOCAL, [0, 0, 0], [0.032, 0.022, 0.016], C.nose, 10)) : null;
@@ -363,7 +368,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const skin = json.skins[0], ibm = accessor(g, skin.inverseBindMatrices);
   const headIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.head);
   if (headIndex < 0) throw new Error('the head bone ' + spec.bones.head + ' is missing');
-  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C, F.eye);
+  const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C, F.eye, F.seat);
   const pins = [];
   const place = (name, mesh, h, lift, up = [0, 1, 0], bone = spec.bones.head, m = inv) => {
     if (!h) return;
@@ -381,10 +386,26 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
     return { p: h.p, n: v.norm(n) };
   };
   const softPin = (name, mesh, x, y, lift) => place(name, mesh, soft([x, y, 3], [0, 0, -1], [1, 0, 0], [0, 1, 0]), lift);
+  // a hatchling's eyes (face.seat) lie against all the felt they cover, not one spot of it: a ring of points round
+  // each eye gives its tilt, the two sides are made to match, and the felt's bulge inside the ring sets how far
+  // out it sits. One spot could fall in the sculpted socket, and the eye's outer edge then stood off the face
+  // (founder, December 22, 2026).
+  const ring = s => {
+    const h = Array.from({ length: 12 }, (_, i) => { const a = i / 6 * Math.PI; return frontHit(positions, indices, s * (F.eyes[0] + Math.cos(a) * EYE.wide * 0.88), F.eyes[1] + Math.sin(a) * EYE.tall * 0.88)?.p; }).filter(Boolean);
+    const c = v.mul(h.reduce(v.add, [0, 0, 0]), 1 / h.length);
+    const n = v.norm(h.reduce((sum, p, i) => v.add(sum, v.cross(v.sub(p, c), v.sub(h[(i + 1) % h.length], c))), [0, 0, 0]));
+    return { c, n: n[2] < 0 ? v.mul(n, -1) : n };
+  };
+  const pinEye = (s, name) => {
+    if (!F.seat) return pin(name, P.eye, s * F.eyes[0], F.eyes[1], 0.018);
+    const { c, n: a } = ring(s), b = ring(-s).n, n = v.norm([a[0] - b[0], a[1] + b[1], a[2] + b[2]]);
+    const bulge = v.dot(v.sub(frontHit(positions, indices, s * F.eyes[0], F.eyes[1]).p, c), n);
+    place(name, P.eye, { p: c, n }, Math.max(0.002, bulge + 0.018 - EYE.seated));
+  };
   const marks = look?.markings || [], mark = kind => marks.find(m => m.kind === kind);
   const blush = mark('blush') ? markPieces(C, mark('blush')) : P.blush;
   for (const s of [-1, 1]) {
-    pin(s < 0 ? 'eyeL' : 'eyeR', P.eye, s * F.eyes[0], F.eyes[1], 0.018);
+    pinEye(s, s < 0 ? 'eyeL' : 'eyeR');
     pin('blush', blush, s * F.cheeks[0], F.cheeks[1], 0.006);
     pin('mouth', P.mouth, s * F.mouth[0], F.mouth[1], 0.008);
   }
