@@ -25,7 +25,7 @@ Serena has made Adobe's Substance 3D add-on for Blender (3.1.0) available to eve
 
 **Who does what.** Sessions can browse the library signed out, in Playwright's Chromium. Downloading needs Serena's sign-in, so give them a direct link to one chosen asset. They download it on their phone and put it in the `Adobe` Drive folder. The download hasn't been tried on their phone yet. Never ask for their Adobe password.
 
-**Cost.** The full library needs a paid Substance subscription; 156 assets are marked free ([list](https://substance3d.adobe.com/assets/allassets?free=true)). Which kind of account Serena has isn't recorded. Suggest free assets unless they say they subscribe, and never start a subscription or trial.
+**Cost.** Serena's account covers the full library (confirmed December 22, 2026), so choose the best material, free or not. Never buy anything or change the plan.
 
 **Search.** On December 22, 2026 the site's search was failing: sorting by relevance gave an error, and other sorting ignored the search word. The free list and the collections loaded.
 
