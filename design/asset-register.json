@@ -3757,11 +3757,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-FOD-01",
       "planPaths": [
         "concept-art/engine/plans/COL-020-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-020-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Four Moon-element ingredients, four Venus petals, symbolic alternative and encounter-dependent illustrative closed pouch; red/blue berries, cut sections and portions, four detail macros, six swatches, relative scale. No measured fit, food safety, pickup or gameplay validation."
     },
     {
       "id": "COL-021-overview",
@@ -3776,11 +3780,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-FOD-02",
       "planPaths": [
         "concept-art/engine/plans/COL-021-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-021-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Two-layer Bloom Day cake with two unlit twisted candles on brass stars, cut section/wedge, berry slice, croissant and lattice apple pastry; leaf mug empty/full/still/top, quiet steam, bakery vignette, four macros and six swatches. No food safety, physical fit or gameplay validation."
     },
     {
       "id": "COL-022-overview",
@@ -3794,11 +3802,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-FOD-03",
       "planPaths": [
         "concept-art/engine/plans/COL-022-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-022-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Parcel tied/open with blank tag, red and blue berries, flower, pebble, ordinary baked treat; four discovery objects, dish and offering vignette. Berry calyx and feather hue vary slightly from references, nonblocking. No transfer, pickup, privacy or gameplay validation."
     },
     {
       "id": "COL-023-overview",

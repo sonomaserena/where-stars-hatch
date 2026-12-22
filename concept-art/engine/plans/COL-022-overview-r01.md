@@ -1,6 +1,6 @@
 # COL-022 — Gifts & discoveries r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_80dbd3d012f48191976ffc7a0db15e67); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa).
 - Assignment: COL-022-overview, required food/collectible group, revision 1. No prior plan or output for this assignment.
 - Output: `concept-art/places/COL-022-overview-r01.png`.
 - Pinned source: `2929f5081ab7611abb80bb324ed8bc7919814331`.
@@ -57,4 +57,11 @@ One wide landscape sheet; FOD-006 tied gift and open parcel, cream paper and ros
 ## Open items
 
 - Non-blocking: Actual measured geometry, pickup, material, safety and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Parcel tied/open with blank tag, red and blue berries, flower, pebble, ordinary baked treat; four discovery objects, dish and offering vignette. Berry calyx and feather hue vary slightly from references, nonblocking. No transfer, pickup, privacy or gameplay validation.
+
+- File: `concept-art/places/COL-022-overview-r01.png`
+- SHA-256: `49a7fe8f8f4078e5b8c616c6d8db54a4447b5d2dc9303aa1f5079b37d9fe6987`
+- Bytes: 2541664

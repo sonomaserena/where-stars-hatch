@@ -1,6 +1,6 @@
 # COL-020 — Ingredients r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_80dbd3d012f48191976ffc7a0db15e67); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa).
 - Assignment: COL-020-overview, required food/collectible group, revision 1. No prior plan or output for this assignment.
 - Output: `concept-art/places/COL-020-overview-r01.png`.
 - Pinned source: `2929f5081ab7611abb80bb324ed8bc7919814331`.
@@ -58,4 +58,11 @@ One wide landscape sheet; two groups by registered ID. Ingredient table: four na
 ## Open items
 
 - Non-blocking: Actual measured geometry, pickup, material, safety and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Four Moon-element ingredients, four Venus petals, symbolic alternative and encounter-dependent illustrative closed pouch; red/blue berries, cut sections and portions, four detail macros, six swatches, relative scale. No measured fit, food safety, pickup or gameplay validation.
+
+- File: `concept-art/places/COL-020-overview-r01.png`
+- SHA-256: `a924a118d217925c315921c318628dcb1004cab340d701461389749b067d4fdb`
+- Bytes: 2459893

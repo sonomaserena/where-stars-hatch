@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-020-overview-r01",
-  "planSha256": "042dcf0089048a9817b9464e8f7019f922c6645e4cea89f1df8acf0750e95f36",
+  "planSha256": "bac16f3b753dd40d105d9208905cbc6132703083db2cafbfcef7277683850a49",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -220,7 +220,6 @@
     }
   },
   "open": [
-    "Actual measured geometry, pickup, material, safety and gameplay remain unverified.",
-    "Founder artistic acceptance pending."
+    "Actual measured geometry, pickup, material, safety and gameplay remain unverified."
   ]
 }

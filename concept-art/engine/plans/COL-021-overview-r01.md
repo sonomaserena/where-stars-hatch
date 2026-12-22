@@ -1,6 +1,6 @@
 # COL-021 — Bakery & drinks r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_80dbd3d012f48191976ffc7a0db15e67); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_509930f1444881919a551d62fab507fa).
 - Assignment: COL-021-overview, required food/collectible group, revision 1. No prior plan or output for this assignment.
 - Output: `concept-art/places/COL-021-overview-r01.png`.
 - Pinned source: `2929f5081ab7611abb80bb324ed8bc7919814331`.
@@ -59,4 +59,11 @@ One wide landscape sheet with three separately labeled registered groups; FOD-00
 ## Open items
 
 - Non-blocking: Actual measured geometry, pickup, material, safety and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_509930f1444881919a551d62fab507fa). Momo and independent Selvedge visually reviewed the exact final PNG after a targeted correction; PASS. Two-layer Bloom Day cake with two unlit twisted candles on brass stars, cut section/wedge, berry slice, croissant and lattice apple pastry; leaf mug empty/full/still/top, quiet steam, bakery vignette, four macros and six swatches. No food safety, physical fit or gameplay validation.
+
+- File: `concept-art/places/COL-021-overview-r01.png`
+- SHA-256: `daffda6e3ecbb511c882dc16f814df79795d600431bd189236508cb1668d1520`
+- Bytes: 2376036
