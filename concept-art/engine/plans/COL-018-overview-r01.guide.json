@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-018-overview-r01",
-  "planSha256": "2b8900a1672f3016e43475d31581cb9c84e3206b3c071cfd1f687e24a6735ba7",
+  "planSha256": "5408722bb6d0e28b3800172943bb2800d372c6d74a175190fc2a55423bb2bed0",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -299,7 +299,6 @@
     }
   },
   "open": [
-    "Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified.",
-    "Founder artistic acceptance pending."
+    "Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified."
   ]
 }

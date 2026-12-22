@@ -3654,11 +3654,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-PRP-01",
       "planPaths": [
         "concept-art/engine/plans/COL-017-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-017-overview-r01.png",
+        "concept-art/places/COL-017-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and independent Selvedge reviewed exact artwork. Five matched object rows, four member cards, six cells and six bottoms, copper lid/opening, woven basket, hollow glazed pot and drainage hole. Page 1 governs blue pot cream/honey rim and foot finish; Page 2 illustrates alternative glaze. No measured dimensions, grip fit, safety, textures or gameplay validation."
     },
     {
       "id": "COL-018-overview",
@@ -3673,11 +3678,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-PRP-02",
       "planPaths": [
         "concept-art/engine/plans/COL-018-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-018-overview-r01.png",
+        "concept-art/places/COL-018-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and independent Selvedge reviewed exact artwork. Six matched object rows, blank bound book, lidded saucepan and skillet, cream bowl and spoon, carved wood star with metal loop and stitched felt star with linen loop. Page 1 governs exact wood-star sprig; Page 2 shows hanging/resting and illustrative bowl underside. No measured fit, safety, texture or gameplay validation."
     },
     {
       "id": "COL-019-overview",

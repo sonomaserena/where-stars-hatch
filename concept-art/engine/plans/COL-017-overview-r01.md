@@ -1,6 +1,6 @@
 # COL-017 — Garden & utility overview r01
 
-- Status: `approved` for rendering under founder’s explicit continuation (2026-12-22, Sentinel_f9cbcdf3f5cc8191a0eb81e873281b0b); artistic acceptance separate.
+- Status: `art-approved` — founder accepted both pages 2026-12-22 (Sentinel_92dd63ed90508191b569c097fc32b766).
 - Assignment: COL-017-overview, category prop, required group, revision 1, no prior plan or sheet.
 - Outputs: `concept-art/places/COL-017-overview-r01.png`, `concept-art/places/COL-017-overview-r01-page-2.png`.
 - Pinned source: `a82b907d10a4e4d5b670b3415a61d16adac476b8`.
@@ -70,4 +70,12 @@ Two polished wide landscape parchment concept sheets with crisp ink lettering an
 ## Open items
 
 - Non-blocking: Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Completed: Founder artistic acceptance recorded 2026-12-22.
+
+
+## Artistic acceptance and visual QA
+
+Founder accepted both pages 2026-12-22. Momo and independent Selvedge reviewed exact artwork. Five matched object rows, four member cards, six cells and six bottoms, copper lid/opening, woven basket, hollow glazed pot and drainage hole. Page 1 governs blue pot cream/honey rim and foot finish; Page 2 illustrates alternative glaze. No measured dimensions, grip fit, safety, textures or gameplay validation.
+
+- `COL-017-overview-r01.png` — 2838654 bytes; SHA-256 `90e2afa32f11b2d0d04493f62b09487c2506784b91fead006f97b065b199c062`.
+- `COL-017-overview-r01-page-2.png` — 2575991 bytes; SHA-256 `fc5559507f5dbef4a42ff6e8135bbb6062220ff03f937358efaf36b85c66e5ca`.

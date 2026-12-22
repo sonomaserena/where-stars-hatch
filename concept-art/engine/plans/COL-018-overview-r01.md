@@ -1,6 +1,6 @@
 # COL-018 — Household overview r01
 
-- Status: `approved` for rendering under founder’s explicit continuation (2026-12-22, Sentinel_f9cbcdf3f5cc8191a0eb81e873281b0b); artistic acceptance separate.
+- Status: `art-approved` — founder accepted both pages 2026-12-22 (Sentinel_92dd63ed90508191b569c097fc32b766).
 - Assignment: COL-018-overview, category prop, required group, revision 1, no prior plan or sheet.
 - Outputs: `concept-art/places/COL-018-overview-r01.png`, `concept-art/places/COL-018-overview-r01-page-2.png`.
 - Pinned source: `a82b907d10a4e4d5b670b3415a61d16adac476b8`.
@@ -68,4 +68,12 @@ Two polished wide landscape parchment concept sheets with crisp ink lettering an
 ## Open items
 
 - Non-blocking: Actual measured geometry, grips, fit, safety, articulation, texture, device and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Completed: Founder artistic acceptance recorded 2026-12-22.
+
+
+## Artistic acceptance and visual QA
+
+Founder accepted both pages 2026-12-22. Momo and independent Selvedge reviewed exact artwork. Six matched object rows, blank bound book, lidded saucepan and skillet, cream bowl and spoon, carved wood star with metal loop and stitched felt star with linen loop. Page 1 governs exact wood-star sprig; Page 2 shows hanging/resting and illustrative bowl underside. No measured fit, safety, texture or gameplay validation.
+
+- `COL-018-overview-r01.png` — 2511100 bytes; SHA-256 `bc64b71aee2df4070b588a7bfcf0bd70bc3dcaf07606abfe985082712cabcda7`.
+- `COL-018-overview-r01-page-2.png` — 2306450 bytes; SHA-256 `61c4786dd866ecd1bf2222478e23fef40afd200a1d72a5fe8c66c00f3c3c62c6`.
