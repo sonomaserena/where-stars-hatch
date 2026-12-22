@@ -1,6 +1,6 @@
 # COL-040 — Insect comparison r01
 
-- Status: `approved` for rendering under founder's continuation (2026-12-22, Sentinel_26d3f6258cbc8191b9a0285ddcce3105); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_08a95999c0548191be41ac8bcc15eec3).
 - Assignment: COL-040-overview, required wildlife group, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-040-overview-r01.png`.
 - Pinned source: `84dba306d9d1743c0408a160db05d8fbb3ba1f00`.
@@ -76,4 +76,11 @@ Celestial Folkcraft handmade needle-felt and embroidered miniatures, fine felt p
 ## Open items
 
 - Non-blocking: Focused individual anatomy/motion sheets, production rigging, measured scale, phone read, schedule and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_08a95999c0548191be41ac8bcc15eec3). Momo and independent Selvedge opened exact PNG and four approved references; PASS for group comparison. All seven existing IDs match COL-023 colour, markings and felt texture. Rest and open-wing studies, paired elytra and membrane, relative silhouettes, habitat and resident scale, four macros and six swatches. Legs naturally occluded in some poses; firefly and moon beetle hero forward projection ambiguous (dorsal views show two antennae), resolve attachment and exact leg counts in individual anatomy sheets. No exact anatomy, rigging, motion, measurements, scheduling or runtime validation.
+
+- File: `concept-art/environment/COL-040-overview-r01.png`
+- SHA-256: `512ee5e1a1dec4672e4423d5f95392b854efc6c89c99a60dfc11bff05e42431d`
+- Bytes: 2896683

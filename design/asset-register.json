@@ -6049,12 +6049,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-03",
       "planPaths": [
         "concept-art/engine/plans/COL-040-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-040-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_08a95999c0548191be41ac8bcc15eec3). Momo and independent Selvedge opened exact PNG and four approved references; PASS for group comparison. All seven existing IDs match COL-023 colour, markings and felt texture. Rest and open-wing studies, paired elytra and membrane, relative silhouettes, habitat and resident scale, four macros and six swatches. Legs naturally occluded in some poses; firefly and moon beetle hero forward projection ambiguous (dorsal views show two antennae), resolve attachment and exact leg counts in individual anatomy sheets. No exact anatomy, rigging, motion, measurements, scheduling or runtime validation."
     },
     {
       "id": "COL-041-overview",

@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-040-overview-r01",
-  "planSha256": "07550c0835edbcbaa111acbdaf17208a5e8bb01727bebf64adc67efd54739cf3",
+  "planSha256": "f52b9f80ddd10200f3ef7ad6c54fef712281f686c30e5ca2d083b83d16b56080",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -275,7 +275,6 @@
     }
   },
   "open": [
-    "Focused individual anatomy/motion sheets, production rigging, measured scale, phone read, schedule and gameplay remain unverified.",
-    "Founder artistic acceptance pending."
+    "Focused individual anatomy/motion sheets, production rigging, measured scale, phone read, schedule and gameplay remain unverified."
   ]
 }
