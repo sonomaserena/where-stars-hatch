@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-002-anatomy-motion-r01",
+  "planSha256": "1214226e0430b7e16339bf8a91577660ff06511dc2dbd2f35c3be7de0c560eb6",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "WLD-002 Moth: exact COL-040 and COL-023 plush cream body, softly rounded triangular lavender forewings,cream scalloped plush edging, gold crescent on viewer-left forewing and star on viewer-right when facing viewer with wings spread, tiny stitched gold stars/speckles; retain same fixed anatomical side of motifs as the moth turns (do not mirror/duplicate). Pale cream smaller hindwings normally partly hidden. Two feathery golden antennae, small dark eyes, six fine articulated cocoa legs, three pairs attached to thorax only, three body segments head/thorax/abdomen; two forewing and two hindwing roots all attach thorax. No extra feelers or wings. Rest in tented/softly spread posture, quiet gentle nocturnal pollinator. Intermittent dusk/night spring-autumn in Lanternwood, flowers/lantern vicinity; no audible wingbeats, avoid direct contact with hot flame.\nFine creamy wool pile on body, lavender matte felt panels with gold crescent/star embroidery fixed to accepted wings, cream plush scalloped edge and feathered honey antennae. Underside subtly muted and unembellished, no new motifs, no shine/neon. Match COL-040 silhouette and body proportions across views.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Cream wool",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Honey thread",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cocoa legs",
+      "hex": "#58303F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Twilight indigo",
+      "hex": "#34365F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Softly spread forewings, smaller cream hindwings, two feathery antennae, crescent viewer-left and star viewer-right.",
+      "purpose": "Front",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same off-center wing motifs fixed to correct side, lobes and wool.",
+      "purpose": "Three-quarter",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True side profile, near forewing over near hindwing, far pair occluded, one visible eye, three near legs.",
+      "purpose": "Side",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "Back of head no face; fixed wing markings correspond to turn, no symmetry drift.",
+      "purpose": "Back",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny moth on hand or flower, illustrative comparison only.",
+      "purpose": "Relative scale",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Four wings open",
+      "required": true,
+      "subject": "Two larger lavender forewings and two smaller cream hindwings rooted at thorax.",
+      "purpose": "Four wings open",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral view, exactly three on either side of thorax, two feathery antennae from head.",
+      "purpose": "Six legs",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Proposed joint gap",
+      "required": true,
+      "subject": "Wing pair roots separate from legs; no measured clearance.",
+      "purpose": "Proposed joint gap",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Tented rest",
+      "required": true,
+      "subject": "Wings lowered in tent shape on branch/bark, feet contact.",
+      "purpose": "Tented rest",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Game-distance read",
+      "required": true,
+      "subject": "Very small moth outside lantern housing against twilight, no flame contact.",
+      "purpose": "Game-distance read",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Same moth resting on bark, no forced movement.",
+      "purpose": "Quiet static",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Key pose 1",
+      "required": true,
+      "subject": "Tented rest, feet grounded",
+      "purpose": "Key pose 1",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Key pose 2",
+      "required": true,
+      "subject": "Takeoff, wings rise and feet release",
+      "purpose": "Key pose 2",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Key pose 3",
+      "required": true,
+      "subject": "Wings spread in flight",
+      "purpose": "Key pose 3",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Key pose 4",
+      "required": true,
+      "subject": "Downstroke, coordinated four wings",
+      "purpose": "Key pose 4",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Key pose 5",
+      "required": true,
+      "subject": "Landing and tented rest",
+      "purpose": "Key pose 5",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Feet meet bark, all legs thorax-rooted.",
+      "purpose": "Contact",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Takeoff",
+      "required": true,
+      "subject": "Feet release as paired wings lift.",
+      "purpose": "Takeoff",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Landing",
+      "required": true,
+      "subject": "Feet on bark and wings tent.",
+      "purpose": "Landing",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Embroidery and wool",
+      "required": true,
+      "subject": "Lavender felt, gold crescent/star stitch, cream scallop edge.",
+      "purpose": "Embroidery and wool",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Antenna and root",
+      "required": true,
+      "subject": "Close feathery felt antenna and articulation roots on thorax.",
+      "purpose": "Antenna and root",
+      "from": "WLD-002-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    }
+  },
+  "open": [
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.",
+    "Founder artistic acceptance pending."
+  ]
+}

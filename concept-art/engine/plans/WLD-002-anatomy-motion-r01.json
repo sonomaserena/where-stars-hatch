@@ -1,0 +1,27 @@
+{
+  "code": "WLD-002",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Moth anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "80fe18a4d61e8a34f8d88129627ffd05351626fe"
+    },
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "80fe18a4d61e8a34f8d88129627ffd05351626fe"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "80fe18a4d61e8a34f8d88129627ffd05351626fe"
+    }
+  ],
+  "identity": "WLD-002 Moth: exact COL-040 and COL-023 plush cream body, softly rounded triangular lavender forewings,cream scalloped plush edging, gold crescent on viewer-left forewing and star on viewer-right when facing viewer with wings spread, tiny stitched gold stars/speckles; retain same fixed anatomical side of motifs as the moth turns (do not mirror/duplicate). Pale cream smaller hindwings normally partly hidden. Two feathery golden antennae, small dark eyes, six fine articulated cocoa legs, three pairs attached to thorax only, three body segments head/thorax/abdomen; two forewing and two hindwing roots all attach thorax. No extra feelers or wings. Rest in tented/softly spread posture, quiet gentle nocturnal pollinator. Intermittent dusk/night spring-autumn in Lanternwood, flowers/lantern vicinity; no audible wingbeats, avoid direct contact with hot flame.",
+  "materials": "Fine creamy wool pile on body, lavender matte felt panels with gold crescent/star embroidery fixed to accepted wings, cream plush scalloped edge and feathered honey antennae. Underside subtly muted and unembellished, no new motifs, no shine/neon. Match COL-040 silhouette and body proportions across views.",
+  "scale": "Illustrative relative size only",
+  "states": "ONE wide landscape plate combining anatomy and motion template zones. Top row: front, three-quarter, true 90-degree side (far wings hidden), back (no second face) at matched scale, small moth on the tip of resident's finger beside flower. Middle row: clear dorsal OPEN wing plan showing exactly four lobes, separate two forewings and two smaller hindwings; ventral six-legged schematic with exactly 3 clearly visible legs per side from thorax, two feathered antennae from head only; close joint gap concept, tented resting pose on bark, small moth near lantern at game distance, static equivalent resting. Lower row: 5 poses from tented rest, takeoff wings up, wings open, downstroke, landing and tented rest, identical motifs and proportions. Contact detail feet on bark, embroidered wing and fuzzy antenna/wing root close-ups. Six palette swatches. Use warm ivory rules and readable labels. No numeric dimensions, motion timing, validated clearance or gameplay. Footer 'Concept art only • Illustrative scale'.",
+  "clearances": "Concept joint gap and motion poses; no validated rig, timing or fit",
+  "variation": "Same accepted WLD-002 identity only",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
