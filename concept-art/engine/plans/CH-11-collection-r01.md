@@ -1,6 +1,6 @@
 # CH-11 — Player hair collection | r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-11-collection`; required group; `collection-lineup@1`.
 - Intended artwork: `concept-art/wardrobe/CH-11-collection-r01.png` and 1 continuation page(s). [Brief](CH-11-collection-r01.json) · [Guide](CH-11-collection-r01.guide.json). Source `8905a7031a3daeff8250e35c2723cac4e0a2ab67`.
 
@@ -53,3 +53,10 @@ Actual CH-10 face shape and material continuity; all original named styles and p
 ## Open items
 
 - Non-blocking: full hair-cap attachment/clearance, topology, clipping, deformation, tint and device qualification remain in technical asset production. The concept plate alone cannot certify them.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted all exact pages. Momo and Selvedge independently reopened final images alongside original CH-11 and CH-14 plates and both CH-10 references. All sixteen styles and seven color examples. Locs corrected to compact felt cylinders, box braids interwoven, twists and macro visibly two-strand; four construction macros. No omitted styles, labels legible and CH-10 face/material retained, options independent of gender and skin. Mostly three-quarter appearance views; no measured fitting, clearance, calibrated RGB, rig or runtime approval. Original authored collection remains archived in place as provenance, not a competing active assignment.
+
+- `CH-11-collection-r01.png`: 2641434 bytes; SHA-256 `0b4e68d068c9b080b7cf46eabebadbcfdc9889726715bceb4b3b0d4a45d8103d`.
+- `CH-11-collection-r01-page-2.png`: 2714941 bytes; SHA-256 `fa7b620495c393ed810e063428152cf3ad838a69be99e3d5495ad0f2a665162e`.

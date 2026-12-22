@@ -5041,13 +5041,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-11-hair.png"
+        "concept-art/wardrobe/CH-11-collection-r01.png",
+        "concept-art/wardrobe/CH-11-collection-r01-page-2.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-11-collection-r01.md"
-      ]
+      ],
+      "note": "LW94: Founder accepted all exact r01 pages 2026-12-22. All sixteen styles and seven color examples. Locs corrected to compact felt cylinders, box braids interwoven, twists and macro visibly two-strand; four construction macros. Original source plate retained unchanged for provenance, not a competing active assignment. Appearance only, no fitting or runtime approval."
     },
     {
       "id": "CH-14-collection",
@@ -5060,13 +5062,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-14-hair-second-sheet.png"
+        "concept-art/wardrobe/CH-14-collection-r01.png",
+        "concept-art/wardrobe/CH-14-collection-r01-page-2.png",
+        "concept-art/wardrobe/CH-14-collection-r01-page-3.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-14-collection-r01.md"
-      ]
+      ],
+      "note": "LW94: Founder accepted all exact r01 pages 2026-12-22. All twenty styles, five facial-hair styles, clean/stubble/full matched comparison, eight macros and nine named color examples. Corrected shallow 360-wave texture, released S-curl twist-out, boxed beard moustache and matched facial-hair comparison. Original source plate retained unchanged for provenance, not a competing active assignment. Appearance only, no fitting or runtime approval."
     },
     {
       "id": "CH-12-collection",

@@ -1,6 +1,6 @@
 # CH-14 — Player hair collection | r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-14-collection`; required group; `collection-lineup@1`.
 - Intended artwork: `concept-art/wardrobe/CH-14-collection-r01.png` and 2 continuation page(s). [Brief](CH-14-collection-r01.json) · [Guide](CH-14-collection-r01.guide.json). Source `8905a7031a3daeff8250e35c2723cac4e0a2ab67`.
 
@@ -55,3 +55,11 @@ Actual CH-10 face shape and material continuity; all original named styles and p
 ## Open items
 
 - Non-blocking: full hair-cap attachment/clearance, topology, clipping, deformation, tint and device qualification remain in technical asset production. The concept plate alone cannot certify them.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted all exact pages. Momo and Selvedge independently reopened final images alongside original CH-11 and CH-14 plates and both CH-10 references. All twenty styles, five facial-hair styles, clean/stubble/full matched comparison, eight macros and nine named color examples. Corrected shallow 360-wave texture, released S-curl twist-out, boxed beard moustache and matched facial-hair comparison. No omitted styles, labels legible and CH-10 face/material retained, options independent of gender and skin. Mostly three-quarter appearance views; no measured fitting, clearance, calibrated RGB, rig or runtime approval. Original authored collection remains archived in place as provenance, not a competing active assignment.
+
+- `CH-14-collection-r01.png`: 2633070 bytes; SHA-256 `4b59fe9c0817d42301ea47de6ae1d6953a351f07f59384052f48011857ad0a61`.
+- `CH-14-collection-r01-page-2.png`: 2566610 bytes; SHA-256 `97503fc9e27778e383697f54c37a534c0d6fffe776d3ae527d163c6b0c75ae2e`.
+- `CH-14-collection-r01-page-3.png`: 2428545 bytes; SHA-256 `adca1eac43fc0a0f8f30044b9ccf3bbac2392ec80736e21effb05f601527f3fe`.
