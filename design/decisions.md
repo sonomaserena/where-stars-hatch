@@ -543,3 +543,12 @@ All four hatchlings have drifted, not only the axolotl ([side by side](look-chec
 - Plans that call a production model the identity anchor, or ask for art that matches the model, are superseded on that point. Approved artwork made from them stands.
 
 **What it doesn't.** It doesn't replace any model in the game, spend credits, or change the charts' inherited traits, the accepted movement (D-070, D-072) or the privacy and testing rules.
+
+## D-076 · The motion study joins the workshop
+
+**December 22, 2026. Founder decision.** After Muse's bunny Hatchling and Budling clips, Serena wanted that format to become the way the [Animation Workshop](../research/animation-workshop.md#the-motion-study) studies every character, residents and playable characters included. Pilcrow wrote the template and its improvements. She approved it with Claude's two recommendations:
+
+- **It sits beside the short brief.** The study, about thirty seconds, is for meeting a whole character. The four-to-six-second clip is still how one movement gets timed.
+- **The backdrop is cream, not the white used for the bunnies.** Cream matches the approved sheets and the workshop's earlier readable clips. The template uses the house parchment cream, `#FFF3DF`. The bunny's own felt, `#F8DCC2`, stands out less against it than against white, so every take gets an outline check.
+
+The two bunny clips stand as made. This doesn't approve them as art, order retakes, or authorize spending beyond the subscription.

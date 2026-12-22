@@ -57,6 +57,8 @@ The frills and tail move on a clock. They don't respond to the body. When the ha
 
 A cinematic version can be a separate, optional take when it's worth the credits.
 
+This short brief is for timing one movement. To meet a whole character, ask for [the motion study](#the-motion-study) first.
+
 **Muse drafts the skeleton, Blender finishes the rig.** [The founder's first test](../design/animation-references/muse-rig-test-01/README.md) showed that Muse can do more than preview. From its own clips and the concept sheets, it produced rig sheets and a Blender script that builds both skeletons, and the skeletons' IK works. What it can't supply without a model is the part that makes a felt rig hold up: bones fitted to the real mesh, skin weights and corrective shapes. So Muse drafts the skeleton and the motion notes. The [Asset Foundry](../asset-foundry/README.md) fits, weights and checks them. For residents, the draft should keep the test doll's 16-bone skeleton under the doll's names, so shared clips like Walk and Sit carry over.
 
 **Every sheet gets checked against the real rig.** From each clip, Muse drafts an articulation sheet: the parts that move, where each one bends, how far it travels and what it follows. Each line is marked "seen in the clip" or "inferred". A small script then lists the model's bones and which of them the game already moves, which is how the frill bones above were found. A part the sheet needs that no bone can move is a rig gap, and it's caught before rigging. That makes Muse's reading testable instead of something we take on trust.
@@ -68,6 +70,52 @@ A cinematic version can be a separate, optional take when it's worth the credits
 **No new approval layer.** The clip and its articulation sheet become the evidence that [Gate 1 of the negative-space and articulation protocol](hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol) already asks for: moving parts, attachment roots and the expected range of motion. The workshop feeds the existing gates and doesn't add one.
 
 **Serena judges the heart, on a phone.** Emotional attachment comes first in this game. So every round ends with the old and new motion side by side, at game zoom, on her phone.
+
+## The motion study
+
+Approved by the founder on December 22, 2026 ([D-076](../design/decisions.md#d-076--the-motion-study-joins-the-workshop)). Pilcrow wrote the template after making the first two, for the bunny Hatchling (CH-06) and Budling (CH-28). Use it for every new character study: Hatchlings, Budlings, Blooms, residents and playable characters.
+
+The study shows how a whole character moves, for whoever models and rigs it. The short brief above times one movement. Start with the study, then ask for a short clip of any movement that needs measuring.
+
+**Every take**
+
+- Work only from the current approved turnaround and expression sheets for that age, and name their revisions in the request. Follow the design exactly.
+- Keep the sheet's needle-felted look: matte, softly fibrous, visible stitching, plush proportions. No gloss, photorealism or flat cartoon.
+- Lock the camera. No cuts, pans or zooms, and one continuous take. Keep the whole body in frame with space around it, except in the face take.
+- Use plain parchment cream, `#FFF3DF`, for the backdrop and ground in every take, so clips can be compared. Light it softly and evenly, with a gentle shadow where the body touches the ground. Pale felt sits close to this cream, so check that the whole outline reads, ears and paws included. If it doesn't, ask for a slightly stronger shadow or edge light and keep the backdrop.
+- No text, speech or music, and only the props the action needs. Sound is a soft rustle of felt at most.
+- Keep the gaps open: under the arms, between the legs, under the ears, around the tail, and under the belly in the air. Limbs, ears and tail stay visibly separate where they join.
+
+**The takes**
+
+1. **The full study**, about thirty seconds, slow, with a hold between beats:
+   1. Rest, breathing, neutral face.
+   2. Three hops for a companion, or a few walking steps for a resident or playable character. Show the push-off, the travel and the landing, with ears, tail or clothing settling after the body stops.
+   3. A turn to the opposite three-quarter view, with the loose parts trailing.
+   4. The sheet's main expressions one at a time, each held. The bunnies used curious, happy, sleepy, startled and content.
+   5. Each ear, arm or tail folding on its own, so its bend points show.
+   6. A nap: curl up, close the eyes, breathe, twitch, wake and shake out. Return to the exact starting pose and hold.
+2. **The turnaround.** Standing still, a slow turn through front, side, back and side.
+3. **The face.** Close up, the same expressions, with blinks and mouth shapes.
+4. **The loops.** Short clips that repeat cleanly: breathing at rest, the hop or walk, and the nap.
+5. **Residents and playable characters also need** picking up, holding and setting down a prop; an apron, strap or sleeve following the body; and sitting down and standing up. Playable characters also walk in several directions.
+
+**What comes back with it**
+
+- Files named `CH-XX-name-motion-study-r01.mp4`, with `-turnaround`, `-face` or `-loop-name` added before the revision for the other takes.
+- A list of beats with their timecodes, and a contact sheet.
+- Eye height and the length of ears, limbs or tail against the body, compared with the approved sheet.
+- The prompt, the settings and how much of the allowance it used.
+- A pass or fail for each check below, with anything that went wrong said plainly.
+
+**Checks before it's used**
+
+- The first and last frames match in pose, angle, size and position. If the character drifts, retake it within the allowance. Both bunny clips drifted a little in the hops and ended nearer the front than they began, and neither showed the back, by Pilcrow's own report.
+- The design matches the approved sheet.
+- Every gap and joint named above can be seen.
+- An action is trusted only when it repeats the same way. A clip can contradict itself, as the axolotl's two turns did.
+
+Pilcrow puts finished takes in the workshop's Drive folder and reports on the crosswalk. Check the allowance first, and stop if a take would cost anything beyond the subscription. A study is a motion reference. It isn't approved art, it never ships, and nobody posts it publicly. The articulation sheet, Gate 1 and Serena's acceptance work as before.
 
 ## A pilot, mostly free
 
