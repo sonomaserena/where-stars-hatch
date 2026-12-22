@@ -1,0 +1,20 @@
+"""Stills of the test page for judging a round: run(["BEAR.show(...)"], ...) then sheet(...). Build first with build.sh."""
+import os
+import base64,io
+HERE='file://'+os.path.dirname(os.path.abspath(__file__))
+from playwright.sync_api import sync_playwright
+from PIL import Image
+def run(jobs,dpr=1,w=720,h=1280):
+    r=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); pg=b.new_page(viewport={'width':w,'height':h})
+        pg.on('console',lambda m:print('LOG',m.text[:1500]) if 'Driver' not in m.text else 0); pg.on('pageerror',lambda e:print('ERR',str(e)[:900]))
+        pg.goto(HERE + '/dist/test.html'); pg.wait_for_function('window.BEAR',timeout=60000); pg.evaluate(f'BEAR.size({w},{h},{dpr})')
+        for js in jobs:
+            d=pg.evaluate(f"({js},document.getElementById('c').toDataURL('image/png'))"); r.append(Image.open(io.BytesIO(base64.b64decode(d.split(',')[1]))).convert('RGB'))
+        print(pg.evaluate('JSON.stringify(BEAR.info())')); b.close()
+    return r
+def sheet(ims,cols,box,sz,out):
+    s=Image.new('RGB',(cols*sz,-(-len(ims)//cols)*sz))
+    for i,m in enumerate(ims): s.paste(m.crop(box).resize((sz,sz),3),((i%cols)*sz,(i//cols)*sz))
+    s.save(out)
