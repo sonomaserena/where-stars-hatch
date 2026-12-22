@@ -1,6 +1,6 @@
 # WLD-006 — Snail anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_2bc705c0eae0819187a7268d6245be2d); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_5e1c0b4d89248191b4e28d2f1154bb98).
 - Assignment: WLD-006-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-006-anatomy-motion-r01.png`.
 - Pinned source: `bc8ea3f56248be344c38a33c809e6c56b1c8262c`.
@@ -82,5 +82,10 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-006-anatomy-motion-r01.png`
+- SHA-256: `f84258a7c7aa9788cd55a2eeb6b83e0758c9009ce608cd3a24bcadea3258d351`; 2904649 bytes.
+- Founder accepted 2026-12-22 (Sentinel_5e1c0b4d89248191b4e28d2f1154bb98). Momo and independent Selvedge opened exact PNG and approved references; PASS. Rust/cinnamon spiral, caramel lip, golden dash stitches and cream felt, continuous foot, two upper eye stalks and two lower sensory tentacles, no legs/wings/glow/face eyes. Four views, five locomotion poses, withdrawal/opening, underside, illustrative clearance, contact/wave/rest, quiet static, boot scale, pond-edge reeds and lily pads, and six swatches. Minor footer weather mark and body macro wool only (eye visible in head studies); distance illustrative; dry absence and quiet/no required audio retained in plan. No measured geometry, rigging, timing, accessibility or gameplay validation.

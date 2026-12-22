@@ -3960,11 +3960,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/WLD-006-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_5e1c0b4d89248191b4e28d2f1154bb98). Momo and independent Selvedge opened exact PNG and approved references; PASS. Rust/cinnamon spiral, caramel lip, golden dash stitches and cream felt, continuous foot, two upper eye stalks and two lower sensory tentacles, no legs/wings/glow/face eyes. Four views, five locomotion poses, withdrawal/opening, underside, illustrative clearance, contact/wave/rest, quiet static, boot scale, pond-edge reeds and lily pads, and six swatches. Minor footer weather mark and body macro wool only (eye visible in head studies); distance illustrative; dry absence and quiet/no required audio retained in plan. No measured geometry, rigging, timing, accessibility or gameplay validation.",
+      "referencePaths": [
+        "concept-art/environment/WLD-006-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "CH-10-identity-turnaround",
