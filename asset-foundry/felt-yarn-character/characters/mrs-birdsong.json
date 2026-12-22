@@ -1,0 +1,12 @@
+{
+  "name": "Mrs. Birdsong",
+  "locked": "Accepted by Serena, December 22, 2026: \"looks amazing now — do not change any of her texture or lighting numbers\". Rebuild her only to prove the tools still make her exactly.",
+  "labelled": "experiments/felt-mrs-birdsong/felt-mrs-birdsong.glb",
+  "out": "experiments/felt-mrs-birdsong/playcanvas",
+  "file": "mrs-birdsong",
+  "strands": "locked",
+  "headAbove": 1.12,
+  "fuzz": { "hair": { "minAbsX": 0.30, "minY": 1.42 }, "cheeks": { "x": 0.262, "y": 1.335, "rx": 0.125, "ry": 0.098, "minZ": 0.1 } },
+  "armsIn": 15.5,
+  "art": ["concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"]
+}

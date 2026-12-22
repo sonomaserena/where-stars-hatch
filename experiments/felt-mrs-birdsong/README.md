@@ -2,7 +2,7 @@
 
 The first resident through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). December 22, 2026.
 
-**Where she stands: built outside the game and waiting for Serena's first look (step 4). Nothing in `game/` has changed. Don't start on the game until she says she loves her.** Round 1 was the same body in plain colour. Serena, the same day: "she definitely doesn't look like how she should as far as textures and stuff". Round 2 is this page.
+**Where she stands: Serena accepted her look on December 22, 2026: "Mrs. Birdsong looks amazing now—do not change any of her texture or lighting numbers!" Next is the game (step 5). She isn't in it yet.** How she's made is now a skill for everyone else: [felt-yarn-character](../../asset-foundry/felt-yarn-character/SKILL.md). Round 1 was the same body in plain colour. Serena, the same day: "she definitely doesn't look like how she should as far as textures and stuff". Round 2 is this page.
 
 ![Approved art above, the model below](look.jpg)
 
@@ -22,7 +22,7 @@ A frame draws about 351,000 triangles, against about 332,000 for the bear.
 
 ## How the yarn was made, for the next resident
 
-- **Deepen the draft first** (`carve`). Meshy's knit is the right pattern but too shallow to hold a shadow. Each strand is pushed out and each groove in, measured against the same surface ironed flat. Nothing else made as much difference.
+- **Don't copy this one: deepen the draft first** (`carve`). Serena ruled it out for everyone after her, because it thickens strands. It left her hair about 4% thicker than Meshy made it and her stitches about 17%. Meshy's knit is the right pattern but too shallow to hold a shadow. Each strand is pushed out and each groove in, measured against the same surface ironed flat. Nothing else made as much difference.
 - **Find the fibre direction from the shape.** A strand bends most across itself, so the fibres run the other way, turned 16 to 24 degrees for the twist of spun yarn. Ribbing is told to run straight, because the roll of a hem confuses it.
 - **Comb noise along that direction** (`comb`). The steps must be smaller than the noise's grain, or the fibres break into dots.
 - **Decide colour a strand at a time.** Votes travel along a strand and stop at the creases, so honey meets silver where one strand ends.

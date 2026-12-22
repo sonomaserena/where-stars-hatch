@@ -609,3 +609,13 @@ It doesn't authorize spending beyond Muse's subscription.
 - **New games reuse what's there:** trees, steps, the pond, wildlife, weather and seasons. There are no meters, prizes or prompts, and the little one never sulks at the player.
 - **Which moments made the list** is Claude's first draft. Nothing in the section is built.
 - **Its place in the order:** [rollout](visual-rollout.md) steps 04B and 04C, after the fox and bear Hatchlings are remade in felt and before the Budlings. Serena asked for a place in the phases, so it's clear what comes next when something is finished.
+
+## D-082 · Mrs. Birdsong's surface is locked, and everyone gets it their own way
+
+**December 22, 2026. Founder direction.** Serena accepted Mrs. Birdsong on her test page: "Mrs. Birdsong looks amazing now—do not change any of her texture or lighting numbers!" She asked for the method to become a skill for the other residents and the playable character. It's [felt-yarn-character](../asset-foundry/felt-yarn-character/SKILL.md), with a matching copy in The Skill House.
+
+- **Her numbers are locked.** They're in `game/src/render/felt-yarn.js`, and `game/test/felt-yarn.test.js` fails if one moves.
+- **Hair is never reshaped.** Serena: preserve each character's exact strand thickness from Meshy, and size the yarn's twist to match, fine or chunky. The step that deepened Mrs. Birdsong's own strands isn't in the skill.
+- **Dark cloth follows [doll skin](doll-skin.md).** Pale fibres and glow take the cloth's own colour on deep skin and dark hair, so they never go ashy.
+- **Cheek fuzz is a change to [doll skin](doll-skin.md),** which allows no halo on skin. Serena asked for it on Mrs. Birdsong's cheeks and loves it. It's chosen character by character.
+- **Next:** Mrs. Birdsong goes into the game (step 5 of the Folkcraft Flow).

@@ -59,7 +59,7 @@ Same flow, different craft. Not everything should be fluffy.
 | Kind | Made of | How far it's proven |
 | --- | --- | --- |
 | Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl and bunny Hatchlings. Share `fresh()`, `needle()` and `spline()` from `game/src/core/felt.js`, and the studio in `game/src/render/felt.js`, where each kind brings its own cloth. Start a new one from the bunny's two files, `felt-bunny.js` in `core` and `render`. The drawn face's patches are shared, in `render/felt-face.js`. |
-| Human residents and the player | Fine smooth felt with no fuzzy halo ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Not yet. [Mrs. Birdsong](../../experiments/felt-mrs-birdsong/README.md) is waiting for Serena's first look; her page says how the yarn and knit were made. Check the deepest skin tone before the player. |
+| Human residents and the player | Fine smooth felt with no fuzzy halo ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Proven on [Mrs. Birdsong](../../experiments/felt-mrs-birdsong/README.md), outside the game. Use the [felt and yarn skill](../felt-yarn-character/SKILL.md) for everyone else. It keeps their own hair and sizes the twist to it. |
 | Button | Felt and wool bird | Not yet. Start from the companions' wool. |
 | Wisp | Gauze | Not yet. |
 | Flowers | Layered felt petals | The [Botanical Foundry](../botanical-foundry/SKILL.md) has its own proven path. |

@@ -1,0 +1,45 @@
+# A character file
+
+One JSON file for each person, in `characters/`. Paths are from the repository root.
+
+```json
+{
+  "name": "The Angler",
+  "source": "assets/angler/angler-rigged.glb",
+  "labelled": "experiments/felt-angler/angler-labelled.glb",
+  "out": "experiments/felt-angler",
+  "file": "angler",
+  "wear": [
+    { "cloth": "skin", "material": "body" },
+    { "cloth": "hair", "box": [[-1, 1.2, -1], [1, 2, 1]], "nearColour": [92, 70, 54], "within": 70 },
+    { "cloth": "knit", "box": [[-1, 0.55, -1], [1, 1.1, 1]] },
+    { "cloth": "shoe", "box": [[-1, -1, -1], [1, 0.2, 1]] }
+  ],
+  "tone": { "skin": [214, 160, 122], "hair": [92, 70, 54], "knit": [86, 104, 122], "shoe": [92, 62, 44] },
+  "headAbove": 1.12,
+  "fuzz": { "hair": {}, "cheeks": { "x": 0.26, "y": 1.33, "rx": 0.12, "ry": 0.10, "minZ": 0.1 } },
+  "blush": [{ "at": [0.26, 1.34, 0.09, 0.07], "colour": [214, 110, 88], "both": true }],
+  "face": { "eye": [0.157, 1.44], "brow": [[0.126, 1.60], [0.175, 1.59], [0.216, 1.55]], "smile": [1.32, 0.066, 0.031] },
+  "browColour": [80, 60, 48],
+  "clips": ["Idle", "Walk", "Greeting"],
+  "art": ["concept-art/characters/turnarounds/CH-01-angler-front.png", "concept-art/characters/turnarounds/CH-01-angler-side.png", "concept-art/characters/turnarounds/CH-01-angler-back.png"]
+}
+```
+
+The numbers above show the shape of a file. They aren't the Angler's.
+
+| Entry | What it does |
+| --- | --- |
+| `source` | The rigged model. Its shape is never changed. |
+| `wear` | Which part is which cloth, by material name, box or colour. Rules run in order and later ones win. Every point needs a cloth, or the build stops and says what was missed. |
+| `tone` | The colour each cloth should be on screen, sampled from the sheet. `fit.py` aims for this. |
+| `headAbove` | The height that splits head from body, so each gets its own maps. Put it at the neck. |
+| `fuzz` | Where the soft shells go. `"hair": {}` covers all of it. `minAbsX` and `minY` keep it to buns. Leave `cheeks` out for none. |
+| `face` | Eyes, brows and smile made as pieces, on the character's left side and mirrored. `glasses` takes a height. |
+| `dye` | Written by `fit.py`. Don't set it by hand. |
+| `triangles` | Thins a heavy model, and stops if any strand changes by more than 3%. |
+| `leaveOut` | Names of nodes to skip. |
+| `strands` | Leave it out. `"locked"` turns the sizing off, and only Mrs. Birdsong uses it. |
+| `locked` | Serena's words and the date. Stops anyone overwriting the character. |
+
+The cloths are `skin`, `hair`, `hair2`, `knit`, `rib`, `cloth` for trousers and other felt, and `shoe`.

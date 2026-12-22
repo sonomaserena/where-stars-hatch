@@ -1,21 +1,19 @@
 # Mrs. Birdsong in PlayCanvas
 
-December 22, 2026. Serena asked for the viewer in the game's own engine, on ordinary `StandardMaterial`, so its light and materials match the game. **A viewer only. Nothing in `game/` has changed, and she hasn't accepted the look yet.**
+December 22, 2026. Serena asked for the viewer in the game's own engine, on ordinary `StandardMaterial`, so its light and materials match the game. **Serena accepted this look on December 22, 2026. The material module is in `game/`, and she isn't yet.**
 
 ![Approved art, then this viewer from the front, side and back, then closer](look.jpg)
 
 ![Closer: cheek, white strands, knit and bun](near.jpg)
 
-**Her page:** `felt-birdsong-test` on Netlify (deploy `6b2ac198f6ca56c11b535676`), locked to Serena's team login. This viewer is at the root, and the three.js version is kept at `/first.html`. To update it, deploy a clean folder holding a `netlify.toml` that publishes `dist`, and in `dist`: `index.html`, `mrs-birdsong_mobile.glb`, `felt-grain.webp`, `draco/`, and `first.html` (the page one folder up, built). **After every deploy, check that the login covers all projects.** On December 22 the setting read "non-production only" after a deploy and had to be set back to all. Whether the page was open before that isn't known. It held after the next deploy.
+**Her page:** `felt-birdsong-test` on Netlify (deploy `6b2ac198f6ca56c11b535676`), locked to Serena's team login, with the three.js version at `/first.html`. It's the page as she accepted it. To lay out a new one, use the skill's `viewer/assemble.py`, and add `first.html` and a `netlify.toml` that publishes the folder. **After every deploy, check that the login covers all projects.** On December 22 the setting read "non-production only" after a deploy and had to be set back to all. Whether the page was open before that isn't known. It held after the next deploy.
 
 ## What's here
 
-- `index.html`: the whole viewer. PlayCanvas 2.24.2 from jsDelivr, the game's version, with the game's ACES tone curve, sRGB and `#f7efe5` behind her. `?full` loads the big file, where it's present.
-- `mrs-birdsong_mobile.glb`: what the viewer loads. 299,184 triangles, 3.5 MB, with Draco shapes and WebP pictures. Head colour is 2048 px, the other colours and normals are 1024, occlusion is 512.
+- `mrs-birdsong_mobile.glb`: what her page loads. 299,184 triangles, 3.5 MB.
 - `mrs-birdsong_textured.glb`: the full version it's made from, 20.9 MB. `mrs-birdsong.glb` is the step before, without the fine wool or the fuzz.
-- To rebuild, in order: `bake_maps.py`, `fiber_pass.py` (Blender 4.3.2, about four minutes), `slim.mjs`.
-- `yarn_fit.py`, `light_fit.py` and `dye_fit.py` compare her with the sheet. `shot.py`, `near.py` and `blink.py` take the pictures.
-- `draco/`: Google's Draco 1.5.9 unpacker (Apache-2.0), unchanged.
+- The page, the scripts and the PlayCanvas materials moved to [the skill](../../../asset-foundry/felt-yarn-character/SKILL.md) on December 22, 2026. Her settings file is `characters/mrs-birdsong.json` there, marked locked. `make.py ... --prove` rebuilds her byte for byte, and the moved page draws every compared pixel the same.
+- `yarn_fit.py`, `light_fit.py` and `dye_fit.py` are the earlier comparisons with the sheet, kept as a record.
 
 ## Serena's settings (third round, December 22)
 
