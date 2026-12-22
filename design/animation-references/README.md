@@ -274,6 +274,53 @@ She is the first resident filmed. She walks, sits and holds things, so the notes
 
 No retake is needed. The cuff is the one gesture the clips don't show, and the sheet draws it clearly. The contact sheet, proportions, prompt, settings and allowance weren't in Pilcrow's report.
 
+## CH-01 The Angler — Motion study, six takes
+Files: [the study](CH-01-angler-motion-study-r01.mp4) (30 s), [the turnaround](CH-01-angler-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-01-angler-motion-study-face-r01.mp4) (15 s), [the loops](CH-01-angler-motion-study-loop-r01.mp4) (20 s), [making room](CH-01-angler-making-room-r01.mp4) (10 s) and [the snagged line](CH-01-angler-snagged-line-r01.mp4) (12 s). Made by Pilcrow, Serena's Muse, December 22, 2026. 24 frames a second, 720 × 1280, cream backdrop. Stored unchanged. Pilcrow reports that Serena viewed each take and approved sending them, and that making room was taken twice, because the rod lay over the empty seat the first time. Claude Code read all six from stills twice a second, with the slide, the knee taps, the snag and the seated feet closer. Times are approximate. Left and right are the Angler's own.
+
+**Borrow:**
+
+- **Making room**, 3.3–5.6 seconds. The best thing in the set. The left hand goes flat on the bench first. Then the right foot steps out, the body follows and the left foot closes up, and the whole thing happens again. The hand stays planted all the way through and afterward. It takes about two seconds. The game slides them over in 1.3, in one glide with no feet, so this is worth copying even before they have their own model.
+- **The look at the empty seat**, 6.3–8 seconds. They tip their head toward it, smile, blink, and only then look away.
+- **The snag**, 0–7 seconds. Both hands work close at the button, with the head bowed so the brim hides half the face. The loop comes off at about 3.5 seconds and rides straight onto the left wrist. They hold that arm out and look at it before the right hand comes across to lift the line away. The pause is the joke.
+- **Lifting the rod tip**, 11–12.3 seconds of the loops. The forearm does it, the body leans back a little, and the cork swings and settles after the tip has stopped.
+- **The walk**, 4.8–9.5 seconds of the loops. Small steps with the opposite arm swinging. They walk on the spot, so set the distance in the game.
+- **The turn**, 7.3–9.5 seconds of the study. The ribbon tails stream out behind and drop about a second after the body stops.
+- **The brim touch**, 15.5–17 seconds of the study. Right hand, eyes closing, chin down.
+
+**Which take for each face on the sheet:**
+
+| Face | Where |
+|---|---|
+| Quiet neutral | Face, 0–0.5 s |
+| Making room | Face, 2.5–3.5 s |
+| Snagged line | Face, 4.5–5.5 s |
+| A ripple | Face, 6.5–7 s |
+| Caught humming | The sheet. The clip adds whites to the eyes and looks straight ahead. |
+| Glancing sideways | Face, 10–11.5 s |
+| At ease | The sheet. It leaves the eyes half open; the clip shuts them. |
+
+**Don't copy:**
+
+- **The end of the snag.** At about 7.3 seconds the line comes apart. One end hangs from the right hand and the cork sits on the other knee with its own short piece. It has to stay one line.
+- **The rhythm of the taps**, 15–18.5 seconds of the loops. The hand and its lift are good, but the ending doesn't read as two taps, a rest and one more. Take the count from [Volume I](../narrative/Volume-I-Founding-Residents.md). The sideways glance after it, from 19.1 seconds, is right.
+- **Hovering feet.** Seated in the study, 20.5–24.5 seconds, their shoes float just off the ground. In every other seated take they rest on it.
+- **The breathing loop**, 1–3.5 seconds. A breeze gets in, and lifts the ribbons and the open cardigan. Keep it as a reference for wind.
+- **Green cuffs.** A knit cuff shows at the sleeves from about 11.5 seconds of the study. The turnaround sheet has none.
+- **Things out of frame.** Once they've slid over, the cork, the ribbons and sometimes the right hand are cut off at the edge.
+- **The rod held upright**, in making room. It's like a walking stick there. In the game the rod is out over the water, so it has to stay clear of the empty seat from that position.
+- **The bench.** Its length and colour change from take to take. Use the turnaround sheet's.
+
+**What their own model will need**, from these takes and the sheet:
+
+- A hand that grips the rod and a hand that lies flat on the bench.
+- Arms that meet at the upper button, and a right arm that reaches the brim.
+- Legs that step sideways while seated.
+- Two ribbon tails that trail on their own, and a cardigan that hangs open and swings.
+- Eyes that can slide to the side and show a sliver of white, with lids that can stop halfway.
+- A line that can loop round a button and then a wrist, and still be one line.
+
+No retake is needed. The contact sheet, prompt and settings weren't in Pilcrow's note, which says the set stayed inside the subscription.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 

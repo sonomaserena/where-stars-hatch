@@ -18,12 +18,14 @@ What Mrs. Birdsong's clips taught us, for every request:
 - Costume details stay put. No new patches, and hats don't pass through hair.
 - Resting faces look content, not sad or tired.
 
+And from the Angler's: leave room in the frame on the side they move toward.
+
 ## The order
 
 | | Resident | Why then | Their own shorts | Watch for |
 | --- | --- | --- | --- | --- |
 | Done | Mrs. Birdsong (CH-02) | | Telescope, beret and mending | [Clip notes](../design/animation-references/README.md) |
-| 1 | The Angler (CH-01) | The first resident a player meets, still played by the shared test doll | Making room on the bench. The snagged line. | The rod and line staying whole. Ribbon tails and brim. |
+| Done | The Angler (CH-01) | The first resident a player meets, still played by the shared test doll | Making room on the bench. The snagged line. | [Clip notes](../design/animation-references/README.md) |
 | 2 | Button (CH-03) | Goes everywhere and will carry the post. The only bird, so he needs his own body. | A short flight from ground to rail. Carrying a letter by its corner and letting go. The pebble he can't find under himself. | Hops, never a walk. No gift or parcel near him when he's up to mischief. |
 | 3 | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. A run after a rolling apple. | The odd boots staying on the right feet. |
 | 4 | The Mothkeeper (CH-19) | Out in the evening, which is when the game takes place now | Hanging the lantern and watching a moth settle. One small dance step for nobody. | Sleeves are cloth, not wings. The lantern, beads and long twists all swing late. |
@@ -47,4 +49,5 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 
 | Date | Resident | Crosswalk task | State |
 | --- | --- | --- | --- |
-| December 22, 2026 | The Angler | `axdf3d` | Waiting for Muse |
+| December 22, 2026 | The Angler | `axdf3d` | Back, viewed and filed the same day. No retakes. |
+| December 22, 2026 | Button | `ru2osq` | Waiting for Muse |

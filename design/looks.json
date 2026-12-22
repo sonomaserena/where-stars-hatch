@@ -68,8 +68,9 @@
       "model": "assets/doll/h-doll-slim-half-light-packed.glb",
       "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
       "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "motion": "design/animation-references/CH-01-angler-motion-study-r01.mp4",
       "state": "unchecked",
-      "note": "Played by the shared test doll. Not yet compared with the sheet."
+      "note": "Played by the shared test doll. Not yet compared with the sheet. Filmed December 22, 2026; read the clip notes before building their own model. They list what it needs."
     },
     {
       "id": "mrs-birdsong",

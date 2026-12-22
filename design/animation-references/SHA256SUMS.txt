@@ -24,3 +24,9 @@ d8d8dc99f6de1979c649717e3fe1c371bfd0411fd6c36d1ccffd6e9a19679c2c  CH-07-axolotl-
 88214cffb6d878d49134c9ea359c5dd8fe3cb20fbdac3a478945f40a3e713909  CH-02-mrs-birdsong-motion-study-r01.mp4
 acba799cf6b18c0bcfc83bbbd3d317abfb5d1666c7064dff6a3b3d2369aebd60  CH-02-mrs-birdsong-motion-study-turnaround-r01.mp4
 75a53b550f02df2337232c1e879e81c650f6909114da13313e419a7964004624  CH-02-mrs-birdsong-telescope-r01.mp4
+e4c40a998a75a232f4575cf46e6b56626ac9bb1e379997cfbc9e4d5473e51b4c  CH-01-angler-making-room-r01.mp4
+0f743a93f067f0c69503f56f3c63bcc0174b11c7d4f0eeada93922e9ecdbddce  CH-01-angler-motion-study-face-r01.mp4
+0e8224f1446dd9e50750799809f940329ce16283cff975c6f5d35ca615234bb0  CH-01-angler-motion-study-loop-r01.mp4
+a4013ce2e17335ba9417f17e53f3ef4902a635004efab99143bf5ab5bcdb600c  CH-01-angler-motion-study-r01.mp4
+61171d2e9f6f8cc3bc829b321f62583686b9bf15f3c6f4e0efb3b4229fd81bac  CH-01-angler-motion-study-turnaround-r01.mp4
+36e82b530895e20f57f5463dceef99f8f140e5904831e6f0e9ce4a5fb8b88578  CH-01-angler-snagged-line-r01.mp4
