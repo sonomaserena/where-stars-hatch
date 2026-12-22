@@ -21,18 +21,20 @@ def part(f,lo,hi,h,tris,cut=None):
 def W(n): return np.zeros((n,len(BONES)))
 P=[]   # (verts, tris, normals, colour+ao, zone, weights)
 v,t,n=part(head,(-1.45,-.95,-.95),(1.45,.98,1.12),.028,9000); w=W(len(v)); w[:,IX['head']]=1; P.append((v+HC,t,n,np.c_[col_head(v),ao(v+HC,n)],0,w))
-v,t,n=part(body,(-1.0,-.05,-.8),(1.0,1.4,1.0),.022,9500,1.12)
+v,t,n=part(trunk,(-1.0,-.05,-.8),(1.0,1.4,1.0),.022,6900,1.12)
 x,y,z=v.T; a=np.abs(x); m=np.stack([a,y,z],-1)
 dt=np.minimum(ell(v,V(0,.52,.16),V(.48,.54,.47)),np.minimum(ell(v,V(0,.40,-.12),V(.56,.41,.50)),ell(v,V(0,.86,.26),V(.46,.34,.38))))
-df=np.minimum(cap(m,V(.44,.62,.26),V(.32,.17,.55),.290,.200),ell(m,V(.305,.12,.64),V(.215,.15,.22)))
 dh=np.minimum(ell(m,V(.40,.38,-.02),V(.36,.38,.42)),ell(m,V(.60,.11,.27),V(.20,.13,.27)))
-e=lambda d:np.exp(-np.clip(d,0,1)/.055); wt,wf,wh=e(dt)*1.1,e(df)*ss(.98,.60,y),e(dh)*ss(.80,.45,y); s=wt+wf+wh; wt,wf,wh=wt/s,wf/s,wh/s
+e=lambda d:np.exp(-np.clip(d,0,1)/.055); wt,wh=e(dt)*1.1,e(dh)*ss(.80,.45,y); s=wt+wh; wt,wh=wt/s,wh/s
 w=W(len(v)); ch=ss(.22,.72,y+.35*z); hd=.55*ss(.84,1.08,y)
 w[:,IX['chest']]=wt*ch*(1-hd); w[:,IX['head']]=wt*ch*hd; w[:,IX['hips']]=wt*(1-ch)
 for S,sd in(('L',x>=0),('R',x<0)):
-    p=ss(.40,.17,y); q=ss(.32,.13,y)*ss(-.05,.12,z)
-    w[:,IX['frontUpr.'+S]]=wf*(1-p)*sd; w[:,IX['frontPaw.'+S]]=wf*p*sd; w[:,IX['hindUpr.'+S]]=wh*(1-q)*sd; w[:,IX['hindFoot.'+S]]=wh*q*sd
-P.append((v,t,n,np.c_[col_body(v),ao(v,n)],1,w))
+    q=ss(.32,.13,y)*ss(-.05,.12,z)
+    w[:,IX['hindUpr.'+S]]=wh*(1-q)*sd; w[:,IX['hindFoot.'+S]]=wh*q*sd
+P.append((v,t,n,np.c_[col_body(v),np.maximum(ao(v,n),.60*(np.minimum(arm(v,1),arm(v,-1))<.10))],1,w))     # (not black where a lifted leg used to be)
+for S,sx in(('L',1),('R',-1)):
+    lo,hi=(-.05,-.05,-.15),(.85,1.02,.98); v,t,n=part(lambda p:arm(p,sx),lo if sx>0 else (-.85,-.05,-.15),hi if sx>0 else (.05,1.02,.98),.020,2300); y=v[:,1]
+    w=W(len(v)); p=ss(.40,.17,y); w[:,IX['frontUpr.'+S]]=1-p; w[:,IX['frontPaw.'+S]]=p; P.append((v,t,n,np.c_[col_arm(v,n,sx),np.maximum(ao(v,n),.66)],1,w))
 v,t,n=part(tail,(-.45,-.45,-1.25),(.45,.42,.42),.022,2600); vw=v+TC; w=W(len(v)); z=vw[:,2]
 k=[-.18,-.57,-.87,-1.14,-1.45]; w[:,IX['hips']]=ss(k[1]+.22,k[0],z)
 for i,b in enumerate(('tail1','tail2','tail3','tail4')):
@@ -87,6 +89,13 @@ E=[]
 for sx in(1,-1): E.append(dict(p=R(front(head,[(sx*.475,.02)],0)[0]+HC)))
 z=(E[0]['p'][2]+E[1]['p'][2])/2
 for q in E: q['p'][2]=round(z,4)
+# ---- soft patches that follow her head, for eyes and mouth to be drawn on (sag: how far the felt falls away from the eye's flat back) ----
+def patch(c0,N,xs,ys):
+    U=nrm(V(0,1,0)-N*N[1]); X=np.cross(U,N); g=np.stack(np.meshgrid(xs,ys,indexing='xy'),-1).reshape(-1,2); p=c0+g[:,:1]*X+g[:,1:]*U+N*.35
+    for _ in range(90): p=p-N*np.clip(head(p),-.04,.04)[:,None]*.9
+    return dict(p=R(p+HC),n=R(grad(head,p,.04)),uv=R(g),sag=R((c0-p)@N),nx=len(xs),ny=len(ys))
+EYE=patch(np.array(E[0]['p'])-HC,nrm(V(.37,.17,.91)),np.linspace(-.30,.30,31),np.linspace(-.30,.42,37))
+MOUTH=patch(V(0,-.120,front(head,[(0,-.120)],0)[0][2]),V(0,0,1.),np.linspace(-.34,.34,29),np.linspace(-.52,.10,27))
 # ---- write the GLB ----
 bl=b''; bv=[]; ac=[]
 def add(a,ct,ty,norm=False,target=34962,mm=False):
@@ -111,7 +120,7 @@ for nme,par,pos in BONES:
 nodes.append(dict(name='felt-axolotl',mesh=0,skin=0))
 js=dict(asset=dict(version='2.0',generator='felt axolotl build_model.py'),scene=0,scenes=[dict(nodes=[0,len(BONES)])],nodes=nodes,
  meshes=[dict(name='felt-axolotl',primitives=[dict(attributes=at,indices=ii,material=0)])],materials=[dict(name='Felt coat',pbrMetallicRoughness=dict(baseColorFactor=[1,1,1,1],metallicFactor=0,roughnessFactor=1))],
- skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],extras=dict(threads=T,eyes=E,head=HC.tolist(),frills=[dict(b=(g['b']+HC).tolist(),d=g['R'][:,0].tolist(),u=g['R'][:,1].tolist(),n=g['R'][:,2].tolist(),L=g['L']) for g in G]))
+ skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],extras=dict(threads=T,eyes=E,eye=EYE,mouth=MOUTH,head=HC.tolist(),frills=[dict(b=(g['b']+HC).tolist(),d=g['R'][:,0].tolist(),u=g['R'][:,1].tolist(),n=g['R'][:,2].tolist(),L=g['L']) for g in G]))
 while len(bl)%4: bl+=b'\0'
 js['buffers'][0]['byteLength']=len(bl); jb=json.dumps(js,separators=(',',':')).encode(); jb+=b' '*(-len(jb)%4)
 open('felt-axolotl.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(jb)+len(bl))+struct.pack('<I4s',len(jb),b'JSON')+jb+struct.pack('<I4s',len(bl),b'BIN\0')+bl)

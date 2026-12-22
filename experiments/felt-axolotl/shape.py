@@ -70,21 +70,23 @@ def gills(p):   # in head space
         for g in G:
             l=(q-g['b'])@g['R']; r=np.minimum(r,g['f'](l))
     return r
-# ---------- body ----------
-def body(p):
+# ---------- body: the trunk and back feet are one piece; each front leg is its own, so she can lift her paws ----------
+def body(p): return np.minimum(trunk(p),np.minimum(arm(p,1),arm(p,-1)))
+def lumps(q): return .014*noise(q*4.6+9)+.010*noise(q*10)+.007*noise(q*16+2)
+def arm(p,s):
+    m=p*V(s,1,1); leg=cap(m,V(.44,.62,.26),V(.32,.17,.55),.290,.200)
+    leg=smin(leg,ell(m,V(.305,.135,.62),V(.205,.150,.195)),.08)
+    for x,zz in((-.095,.70),(0,.735),(.095,.70)): leg=smin(leg,ell(m,V(.305+x*1.12,.098,zz+.005),V(.078,.098,.084)),.045)
+    return np.maximum(leg+lumps(p),-(p[...,1]-.004))
+def trunk(p):
     q=p.copy(); m=q*V(1,1,1); a=np.abs(q[...,0]); m=np.stack([a,q[...,1],q[...,2]],-1)
     t=ell(q,V(0,.52,.16),V(.48,.54,.47)); t=smin(t,ell(q,V(0,.40,-.12),V(.56,.41,.50)),.16)
     t=smin(t,ell(q,V(0,.86,.26),V(.46,.34,.38)),.12)
     h=ell(m,V(.40,.38,-.02),V(.36,.38,.42)); d=smin(t,h,.07)
-    leg=cap(m,V(.44,.62,.26),V(.32,.17,.55),.290,.200)
-    leg=smin(leg,ell(m,V(.305,.135,.62),V(.205,.150,.195)),.08)
-    for x,zz in((-.095,.70),(0,.735),(.095,.70)): leg=smin(leg,ell(m,V(.305+x*1.12,.098,zz+.005),V(.078,.098,.084)),.045)
-    d=smin(d,leg,.035)
     ft=ell(m,V(.56,.115,.22),V(.155,.115,.22)); c,s=np.cos(.45),np.sin(.45)
     for x in(-.085,0,.085): ft=smin(ft,ell(m,V(.60+x*c,.085,.385-x*s-abs(x)*.35),V(.064,.086,.080)),.04)
     d=smin(d,ft,.03)
-    d=d+.014*noise(q*4.6+9)+.010*noise(q*10)+.007*noise(q*16+2)
-    return np.maximum(d,-(q[...,1]-.004))
+    return np.maximum(d+lumps(q),-(q[...,1]-.004))
 # ---------- tail : local origin at rump ----------
 TC=V(0,.36,-.40)
 def tail(p):
@@ -133,6 +135,10 @@ def col_body(p):
     bib=ss(.30,.17,a-.10*ss(.35,.9,y))*ss(.25,.42,z); c=mix(c,C(236,194,176),bib)
     c=mix(c,C(176,120,124),ss(.27,.02,y)*ss(.05,.30,z+.25*(a>.45)))
     return c
+def col_arm(p,n,s):     # her front legs: the same felt, with a soft pale sole and little pink pads for when she lifts a paw
+    x,y,z=p.T; c=col_body(p); c=mix(c,C(236,184,174),ss(.27,.02,y)*ss(.05,.30,z)*.32); q=np.stack([x*s,0*y,z],1)
+    sole=ss(-.35,-.75,n[:,1])*(y<.10); c=mix(c,C(240,192,182),sole*.92)
+    d=np.min([np.linalg.norm((q-V(a,0,b))/V(rx,1,rz),axis=1) for a,b,rx,rz in((.305,.575,.095,.075),(.198,.715,.038,.040),(.305,.750,.038,.040),(.412,.715,.038,.040))],0); return mix(c,C(222,128,134),ss(1.12,.78,d)*sole)
 def col_tail(p):
     x,y,z=p.T; c=mix(np.tile(C(246,190,180),(len(p),1)),C(252,220,212),ss(-.45,-1.0,z)); return mix(c,C(246,206,195),ss(0,-.22,y)*.5)
 def col_gill(p,g):

@@ -3,13 +3,15 @@
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f5e7da;color:#5b3b33;font:500 15px/1.3 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
-nav{position:fixed;left:0;right:0;bottom:0;padding:0 14px calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;pointer-events:none}
+nav{position:fixed;left:0;right:0;bottom:0;padding:0 0 calc(18px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;pointer-events:none}
 nav div{display:flex;gap:8px}
-button{pointer-events:auto;font:inherit;color:inherit;min-height:46px;padding:0 18px;border-radius:23px;border:1.5px dashed #c99a8c;background:#f5e7da;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#moods{max-width:100%;overflow-x:auto;padding:2px 14px;pointer-events:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 34px),transparent)}#moods::-webkit-scrollbar{display:none}
+button{pointer-events:auto;flex:none;font:inherit;color:inherit;min-height:46px;padding:0 16px;border-radius:23px;border:1.5px dashed #c99a8c;background:#f5e7da;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button[aria-pressed=true]{background:#f3cfc6;border-style:solid;border-color:#e0aa9e}
 [data-m][aria-pressed=true]{background:#5b3b33;border-color:#5b3b33;color:#fbeee4}
 button:focus-visible{outline:3px solid #a4505e;outline-offset:2px}
 </style></head><body><canvas id="c" aria-label="A pink felt axolotl. Drag to turn her, pinch to look closer, tap to pat her."></canvas>
-<nav><div role="group" aria-label="What she does"><button data-m="sit" aria-pressed="true">Sit</button><button data-m="walk" aria-pressed="false">Walk</button><button data-m="nap" aria-pressed="false">Nap</button></div>
-<div role="group" aria-label="Her coat"><button data-c="0" aria-pressed="true">Light coat</button><button data-c="1" aria-pressed="false">Full coat</button><button id="front">Reset view</button></div></nav>
+<nav><div id="moods" role="group" aria-label="How she feels"></div>
+<div role="group" aria-label="What she does"><button data-m="sit" aria-pressed="true">Sit</button><button data-m="walk" aria-pressed="false">Walk</button><button data-m="nap" aria-pressed="false">Nap</button><button data-m="hop" aria-pressed="false">Hop</button></div>
+<div role="group" aria-label="More she does"><button data-m="rock" aria-pressed="false">Wiggle</button><button data-m="stretch" aria-pressed="false">Stretch</button><button id="front">Reset view</button></div></nav>
 <script>/*TEST*/</script><script type="module">/*BUNDLE*/</script></body></html>
