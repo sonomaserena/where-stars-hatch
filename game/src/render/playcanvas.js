@@ -219,7 +219,8 @@ export function createRenderer(canvas) {
       inner.setLocalScale(fit.scale, fit.scale, fit.scale); inner.setLocalPosition(0, fit.floor, 0);
       inner.addChild(e); holder.addChild(inner); app.root.addChild(holder);
       for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
-        const m = mi.material; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; m.update();
+        // PlayCanvas reads a GLB's gloss as roughness (glossInvert). Without turning that off, 0.12 is nearly polished.
+        const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; m.update();
       }
       const bones = {}, rest = {}, restScale = {};
       e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
