@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-001-anatomy-motion-r01",
+  "planSha256": "08f37051a69528c1b9ab2cf027aae9aba1e84bfab0ad63d0ac7e435b973cf778",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "WLD-001 Butterfly: exact COL-040 and COL-023 accepted peach/coral rounded forewings and smaller hindwings, butter-gold inset feather/leaf embroidery, cream small top petal stitch and worn golden edging, plush cocoa body, small dark eyes and exactly two curved clubbed antennae. Six small articulated cocoa legs, three pairs attach to thorax only. Three body segments head/thorax/abdomen, tapering abdomen, two pairs of wings attach thorax (not head or abdomen), larger forewings overlap smaller hindwings. No extra wings or limbs. Quiet gentle pollinator, common intermittently in spring/summer day and occasional dawn/dusk; no audible wingbeats.\nFine needle-felt plush body, matte coral wool wings, buttery embroidered leaf insets, smooth rounded edging; stitch relief follows direction of wings, subdued texture at distance. No plastic, neon, glitter, scary realism. Preserve accepted design when wing undersides are shown (simplified muted corresponding motifs, not new pattern).",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Coral felt",
+      "hex": "#C96872",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Butter gold",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Cocoa body",
+      "hex": "#58303F",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cream thread",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "role": "Actual inspected authoritative artistic reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front / 0°",
+      "required": true,
+      "subject": "Matched modestly spread wings, face, both antennae, four visible wing lobes.",
+      "purpose": "Front / 0°",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter / 45°",
+      "required": true,
+      "subject": "Same body and markings; two forewings and two hindwings overlap naturally.",
+      "purpose": "Three-quarter / 45°",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side / 90°",
+      "required": true,
+      "subject": "Same wings angle and body; correct layered overlap; three near-side thoracic legs, far side concealed.",
+      "purpose": "Side / 90°",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Back / 180°",
+      "required": true,
+      "subject": "Back of head, same wing silhouette and muted underside, no second face.",
+      "purpose": "Back / 180°",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Butterfly genuinely tiny beside flower and accepted resident hand.",
+      "purpose": "Relative scale",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Four wings open",
+      "required": true,
+      "subject": "Dorsal plan with exactly four separate roots at thorax, two larger forewings and two smaller hindwings.",
+      "purpose": "Four wings open",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral schematic, exactly six slender legs, three per side of thorax only; two antennae from head.",
+      "purpose": "Six legs",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Joint gaps",
+      "required": true,
+      "subject": "Show clean wing root separation from legs, no fused roots; no measured clearance.",
+      "purpose": "Joint gaps",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Side view on a small flower, two wings paired together upright, all feet grounded as plausible.",
+      "purpose": "Rest",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Game-distance read",
+      "required": true,
+      "subject": "Tiny butterfly against meadow, clear coral silhouette.",
+      "purpose": "Game-distance read",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Static equivalent",
+      "required": true,
+      "subject": "Same butterfly motionless perched on flower, no forced animation.",
+      "purpose": "Static equivalent",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Key pose 1",
+      "required": true,
+      "subject": "Rest upright, six feet on flower",
+      "purpose": "Key pose 1",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Key pose 2",
+      "required": true,
+      "subject": "Takeoff, raised wings and releasing feet",
+      "purpose": "Key pose 2",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Key pose 3",
+      "required": true,
+      "subject": "Mid-flight wings open/glide",
+      "purpose": "Key pose 3",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Key pose 4",
+      "required": true,
+      "subject": "Downstroke, four wings paired and legs tucked",
+      "purpose": "Key pose 4",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Key pose 5",
+      "required": true,
+      "subject": "Land / rest, feet contact and wings return upright",
+      "purpose": "Key pose 5",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Macro of feet at flower, roots remain at thorax.",
+      "purpose": "Contact",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Takeoff",
+      "required": true,
+      "subject": "Feet release from flower as wings lift.",
+      "purpose": "Takeoff",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Landing",
+      "required": true,
+      "subject": "Foot contact before stable upright rest.",
+      "purpose": "Landing",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Wing material",
+      "required": true,
+      "subject": "Macro cream petal, buttery leaf and coral felt seam.",
+      "purpose": "Wing material",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Thorax articulation",
+      "required": true,
+      "subject": "Macro rooted wing pair and thoracic articulated legs, no merged roots.",
+      "purpose": "Thorax articulation",
+      "from": "WLD-001-anatomy-motion plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2"
+      ]
+    }
+  },
+  "open": [
+    "Measured geometry, rig articulation, wing and foot clearance, timing, game-distance thresholds and actual reduced-motion behaviour require production validation.",
+    "Founder artistic acceptance pending."
+  ]
+}

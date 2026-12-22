@@ -1,0 +1,27 @@
+{
+  "code": "WLD-001",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Butterfly anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "3abb18472917d1be402c859decf0b376af8fa0a1"
+    },
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "3abb18472917d1be402c859decf0b376af8fa0a1"
+    },
+    {
+      "path": "concept-art/scenes/CF-06A-the-material-language.png",
+      "commit": "3abb18472917d1be402c859decf0b376af8fa0a1"
+    }
+  ],
+  "identity": "WLD-001 Butterfly: exact COL-040 and COL-023 accepted peach/coral rounded forewings and smaller hindwings, butter-gold inset feather/leaf embroidery, cream small top petal stitch and worn golden edging, plush cocoa body, small dark eyes and exactly two curved clubbed antennae. Six small articulated cocoa legs, three pairs attach to thorax only. Three body segments head/thorax/abdomen, tapering abdomen, two pairs of wings attach thorax (not head or abdomen), larger forewings overlap smaller hindwings. No extra wings or limbs. Quiet gentle pollinator, common intermittently in spring/summer day and occasional dawn/dusk; no audible wingbeats.",
+  "materials": "Fine needle-felt plush body, matte coral wool wings, buttery embroidered leaf insets, smooth rounded edging; stitch relief follows direction of wings, subdued texture at distance. No plastic, neon, glitter, scary realism. Preserve accepted design when wing undersides are shown (simplified muted corresponding motifs, not new pattern).",
+  "scale": "Illustrative relative size only",
+  "states": "ONE wide landscape artwork combining the wildlife-study template's anatomy and motion sections, not two outputs. Top row: matched front, three-quarter, side and back poses at common scale, all on ground line, wings half-open consistent between views; tiny butterfly beside accepted resident and flower scale. Middle row: clear dorsal four-wing spread, six-leg ventral diagram with three pairs from thorax, small side joint gap diagram showing wing roots and unobstructed leg articulation, resting upright two wings stacked on flower, small game-distance view and quiet static alternative. Lower row: five pose sequence rest wings upright on flower, takeoff wings high feet release, open mid-flight wings spread, downstroke as matched two wing pairs, then land/rest wings upright; contact/landing detail, close-up embroidered wing and thoracic attachment. Six palette chips. Large legible labels, uncluttered warm ivory, gold rules. All angles schematic and illustrative, no numeric degrees except view orientation, no rig or validated motion.",
+  "clearances": "Concept joint gap and motion poses; no validated rig, timing or fit",
+  "variation": "Same accepted WLD-001 identity only",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
