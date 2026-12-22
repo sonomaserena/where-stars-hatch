@@ -4375,7 +4375,7 @@
       "planPaths": [
         "concept-art/engine/plans/CH-27-identity-turnaround-r01.md"
       ],
-      "note": "2026-12-21: r01 is the sole turnaround and illustrated construction reference. The original retains the standalone tuft, fringe, layered mantle and dimmed/resting/brightened glow study plus legacy expressions until separately superseded."
+      "note": "2026-12-21: r01 is the sole turnaround and illustrated construction reference. The original retains the standalone tuft, fringe, layered mantle and dimmed/resting/brightened glow study. The separately accepted expression sheet governs acting."
     },
     {
       "id": "CH-27-expressions",
@@ -4388,10 +4388,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-27-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/characters/CH-27-expressions-r01.png"
+      ],
+      "note": "2026-12-21: r01 supersedes the original expression and gesture studies only. The approved turnaround and original standalone tuft, fringe, layered mantle and dimmed/resting/brightened glow study remain authoritative."
     },
     {
       "id": "COL-024-overview",

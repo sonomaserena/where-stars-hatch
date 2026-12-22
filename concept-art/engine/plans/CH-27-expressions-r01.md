@@ -57,3 +57,9 @@ Warm parchment, gold rules, navy captions, photographed handmade wool and gauze-
 ## Handoff
 
 After acceptance, r01 replaces legacy expression/gesture studies only. Preserve accepted turnaround and original standalone tuft/fringe/layers and dimmed/resting/brightened light studies as their own reference scopes. No game change.
+
+## Review and founder acceptance — December 21, 2026 Pacific
+
+- LW83: Momo and independent Selvedge opened the exact PNG against the accepted turnaround and original master. All thirteen groups, seven floating-form portraits, four vignettes and 3+2 miniature studies passed. Same curled lilac tuft, pearl felt face, scalloped layers, two flaps and tapered fringe. Shy and startled, gladness, uncertain tilt, quiet attention and sleepy tuck read through nonverbal expression; dimming preserves fixed warm pearl/amber range. Moth, lantern and sleeping bunny independent; water reflection not a second creature. Serena accepted this exact sheet through the review picker on December 21, 2026 Pacific.
+- PNG 3cda9294698fbbf37a982aa8ea879a7894575f2b1203b15776a26dabee28fe45, 2,257,129 bytes. Sole active expression and gesture reference; original master remains intact for standalone tuft, fringe, layered mantle and independent dimmed/resting/brightened light study. Accepted turnaround stays active. No change in shape or lore.
+- Minor illustrative caveats: shy wonder and startled mouth shapes are similar, differentiated by brows and light; legacy sleepy tuck is fuller than r01; tiny header mark. Glow/fringe and reflection are not measured; no fit, rig, lighting dynamics, animation, game-scale or runtime validation. No confirmed internal states, language or new gameplay claims.
