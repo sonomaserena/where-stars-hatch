@@ -4328,13 +4328,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/characters/CH-26-nettle.png"
+        "concept-art/characters/CH-26-identity-turnaround-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-26-identity-turnaround-r01.md"
-      ]
+      ],
+      "note": "2026-12-21: r01 is sole turnaround and garment-construction reference. Original retains standalone earmuffs, gate latch, teapot with cosy, and gift parcel plus legacy expressions until the separate expression sheet is accepted."
     },
     {
       "id": "CH-26-expressions",

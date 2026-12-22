@@ -69,3 +69,9 @@ Handmade Celestial Folkcraft felt and knit; warm cream parchment, gold fine rule
 ## Handoff
 
 If accepted, r01 governs turnaround and garment construction only. The original standalone earmuffs, latch, teapot with cosy, gift parcel and earlier expressions remain authoritative in their separate scopes until specifically superseded.
+
+## Review and founder acceptance — December 21, 2026 Pacific
+
+- LW80: Momo visually opened the exact PNG and Selvedge independently opened it, the original and accepted player scale reference. All 15 required picture panels and eight material swatches passed; pose continuity, original three main buttons plus small throat closure, patch pockets, back branch stitching and starred lavender lining were retained. Serena accepted this exact turnaround through the review picker on December 21, 2026 Pacific.
+- PNG 8bdc1c15aa9bb0abb4c0d6aa236a0fa8dc0a200592e158510c7339dca6530585, 2,599,634 bytes. The active reference for the turnaround and garment-construction assignment is now r01 only. The original file and manifest entry remain intact, authoritative for standalone earmuffs (especially cream inner backing), gate latch, teapot with cosy and gift parcel; legacy expressions remain distinct.
+- Relative scale is illustrative (Nettle appears shorter than the player); no canonical height claim. Undercoat fastening and lining sketches are illustrative; far supporting mitten occluded at gift, and foot tap is suggested, not measured motion. No garment fit, rigging, clearance, animation timing, gameplay or runtime validation.
