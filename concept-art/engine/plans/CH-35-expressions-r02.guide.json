@@ -1,0 +1,493 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-35-expressions-r02",
+  "planSha256": "4f0fc51f0fb7e0ea6e87ff0b3a39b3ccbd02e7b208102bc14a19bbb65b74fbd6",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 5,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Exact accepted CH-35 turnaround: burnished apricot nubbly felt, full layered cream chest mane, cream cheek tufts, cocoa paws, tall ember-rimmed ears with cream interiors, gold forehead crescent; front viewer-left ear wave and right tapered drops. Butter-yellow wings viewer-left with wave edging, peach wings right with drop edging, rounded upper lobes with two golden stars linked by fine thread per upper lobe, scalloped lower lobes, rear sides reversed. Curled cream-tipped brush with soft wick glow, no particles.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "identity",
+      "path": "concept-art/companions/CH-35-turnaround-r01.png",
+      "role": "Exact accepted individual stage identity",
+      "required": true
+    },
+    {
+      "id": "expressions",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+      "role": "Expression language only",
+      "required": true
+    },
+    {
+      "id": "strips",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02-page-2.png",
+      "role": "Strip arrangement only",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-35 — Fox Bloom",
+    "expressions.header.kicker": "THE CINDERVEIL · EXPRESSION SHEET · R02",
+    "expressions.footer.status": "Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Exact accepted CH-35 turnaround: burnished apricot nubbly felt, full layered cream chest mane, cream cheek tufts, cocoa paws, tall ember-rimmed ears with cream interiors, gold forehead crescent; front viewer-left ear wave and right tapered drops. Butter-yellow wings viewer-left with wave edging, peach wings right with drop edging, rounded upper lobes with two golden stars linked by fine thread per upper lobe, scalloped lower lobes, rear sides reversed. Curled cream-tipped brush with soft wick glow, no particles.",
+    "expressions.sidebar.reading-text": "Fourteen fixed semantic states; five body poses and two still alternatives.",
+    "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
+    "expressions.sidebar.sources-text": "Accepted CH-35 turnaround and CH-04 expression layout precedent.",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls: eyes, lids, mouth, blush, ears, wings and plume vary in expression, not inherited traits. Return to the same neutral. Static cues read without sound or motion. Illustrated targets only; rig, motion, fit and runtime unverified."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "NEUTRAL",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes open and round, brow dots level, mouth a small closed \"w\", ears upright, wings folded upright behind the shoulders, as CH-35's front view.",
+      "purpose": "NEUTRAL",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "HAPPY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, wings lifted a little apart behind the shoulders.",
+      "purpose": "HAPPY",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "DELIGHTED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, brow dots raised, ears up, wings fluttered open behind the shoulders.",
+      "purpose": "DELIGHTED",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "CURIOUS",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes looking up, brow dots raised, small smile, ears pricked forward, head tilted.",
+      "purpose": "CURIOUS",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "SLEEPY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, wings folded low and loose.",
+      "purpose": "SLEEPY",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "SURPRISED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Wide eyes, brow dots high, small round open mouth, ears up and back, wings flicked half open.",
+      "purpose": "SURPRISED",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "CONTENT",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed, wings folded softly.",
+      "purpose": "CONTENT",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-1": {
+      "mode": "generate",
+      "label": "AFFECTIONATE",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in, wings curved a little forward.",
+      "purpose": "AFFECTIONATE",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-2": {
+      "mode": "generate",
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. One eye winking, one brow dot raised, sly half-smile, ears perked.",
+      "purpose": "MISCHIEVOUS",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-3": {
+      "mode": "generate",
+      "label": "DETERMINED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Brow dots angled toward the nose, firm little mouth, ears forward, wings half-raised.",
+      "purpose": "DETERMINED",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-4": {
+      "mode": "generate",
+      "label": "BASHFUL",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, one wing drawn a little forward across the shoulder.",
+      "purpose": "BASHFUL",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-5": {
+      "mode": "generate",
+      "label": "CONFUSED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Head tilted, brow dots uneven, one ear up and one out, small wavering mouth.",
+      "purpose": "CONFUSED",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-6": {
+      "mode": "generate",
+      "label": "PROUD",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, chest mane puffed out, wings spread wide, small smile.",
+      "purpose": "PROUD",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-7": {
+      "mode": "generate",
+      "label": "UPSET / POUTY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Lowered lids, downcast eyes, brow dots tilted up in the middle, puffed cheeks, small downturned mouth, ears back, wings drooped; a gentle sulk.",
+      "purpose": "UPSET / POUTY",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "SLEEPY STRETCH",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, plume raised, eyes closed, a yawning smile, both wings stretched up and open.",
+      "purpose": "SLEEPY STRETCH",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "POUNCE",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. A playful pounce crouch, front low, rump and plume high, wings half-raised, eyes bright.",
+      "purpose": "POUNCE",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "SWEEPING PLUME",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Seated, the full cream candlewick plume swept to one side, its tip softly glowing, wings folded, a happy smile.",
+      "purpose": "SWEEPING PLUME",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "FIRST FLIGHT",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Hovering just above the ground line, both wings fully open, paws tucked, plume trailing behind, a delighted face. No trail or sparkles.",
+      "purpose": "FIRST FLIGHT",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-5": {
+      "mode": "generate",
+      "label": "SHELTERED SLEEP",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. Asleep, curled up with the plume round the body and one wing folded over it like a blanket, eyes closed, the plume's tip glowing dimly.",
+      "purpose": "SHELTERED SLEEP",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "MUTED",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, wings lifted apart, plume raised. No sparkle marks, sound marks or motion lines.",
+      "purpose": "MUTED",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "REDUCED MOTION",
+      "required": true,
+      "subject": "Full body including the wings, feet on one ground line (or hovering just above it), same figure scale in every body panel. The first flight held as a single key pose: hovering, wings held open, body still. No motion lines, trail or sparkles.",
+      "purpose": "REDUCED MOTION",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-1": {
+      "mode": "generate",
+      "label": "STEP 1",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, brow dots high, ears fully up, wings fully fluttered open.",
+      "purpose": "STEP 1",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-2": {
+      "mode": "generate",
+      "label": "STEP 2",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "purpose": "STEP 2",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-3": {
+      "mode": "generate",
+      "label": "STEP 3",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "purpose": "STEP 3",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-4": {
+      "mode": "generate",
+      "label": "STEP 4",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "purpose": "STEP 4",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-5": {
+      "mode": "generate",
+      "label": "STEP 5",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "purpose": "STEP 5",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-1": {
+      "mode": "generate",
+      "label": "STEP 1",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Startled at its strongest: eyes widest, brow dots highest, ears back, chest mane slightly puffed, wings flicked half open.",
+      "purpose": "STEP 1",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-2": {
+      "mode": "generate",
+      "label": "STEP 2",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "purpose": "STEP 2",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-3": {
+      "mode": "generate",
+      "label": "STEP 3",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "purpose": "STEP 3",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-4": {
+      "mode": "generate",
+      "label": "STEP 4",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "purpose": "STEP 4",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-5": {
+      "mode": "generate",
+      "label": "STEP 5",
+      "required": true,
+      "subject": "Front-facing head and shoulders, the top of the chest mane in frame and the upper wing lobes showing behind the shoulders, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "purpose": "STEP 5",
+      "from": "CH-35 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    }
+  },
+  "open": [
+    "all new rig poses, clearance, glow, expression interpolation, runtime and phone readability remain unverified. Prior r01 production study remains historical; this is not runtime evidence."
+  ]
+}

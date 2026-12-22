@@ -1,0 +1,35 @@
+{
+  "code": "CH-35",
+  "revision": 2,
+  "category": "expression",
+  "title": "Fox Bloom (The Cinderveil) — expression sheet",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-35-turnaround-r01.png",
+      "commit": "ffc5931f0748c2fa80846da58c28ba370c11e793"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+      "commit": "ffc5931f0748c2fa80846da58c28ba370c11e793"
+    },
+    {
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02-page-2.png",
+      "commit": "ffc5931f0748c2fa80846da58c28ba370c11e793"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-35-expressions-r01.md",
+      "commit": "ffc5931f0748c2fa80846da58c28ba370c11e793"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "ffc5931f0748c2fa80846da58c28ba370c11e793"
+    }
+  ],
+  "identity": "Exact accepted CH-35 turnaround: burnished apricot nubbly felt, full layered cream chest mane, cream cheek tufts, cocoa paws, tall ember-rimmed ears with cream interiors, gold forehead crescent; front viewer-left ear wave and right tapered drops. Butter-yellow wings viewer-left with wave edging, peach wings right with drop edging, rounded upper lobes with two golden stars linked by fine thread per upper lobe, scalloped lower lobes, rear sides reversed. Curled cream-tipped brush with soft wick glow, no particles.",
+  "materials": "Accepted apricot wool, cream felt, cocoa paws, gold embroidery, butter and peach stage traits.",
+  "scale": "Fixed portrait camera and illustrative body scale.",
+  "states": "14 states; five poses, two still reads, two five-step strips.",
+  "clearances": "Illustrative not technical clearance.",
+  "variation": "One fictional couple, no genetics changes.",
+  "sourceStatus": "Founder directed next concept studies; exact accepted current turnaround overrides stale r01 appearance. Prior r01 remains historical."
+}

@@ -1,0 +1,493 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-34-expressions-r02",
+  "planSha256": "4029643e8a3bc837cba9e7b6333914268e60da87e46657f07d123b145807a724",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 5,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "consistency": "Exact accepted CH-34 turnaround: apricot nubbly felt, cream cheek mask and layered cream ruff, large upright ember-rimmed ears, cocoa socks, gold forehead crescent; front viewer-left ear wave and right tapered drops. Two small layered folded buds, front viewer-left butter yellow, right peach; reverse in rear. Curled orange brush with cream tip, no tail glow, no full wings.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "identity",
+      "path": "concept-art/companions/CH-34-turnaround-r01.png",
+      "role": "Exact accepted individual stage identity",
+      "required": true
+    },
+    {
+      "id": "expressions",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+      "role": "Expression language only",
+      "required": true
+    },
+    {
+      "id": "strips",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02-page-2.png",
+      "role": "Strip arrangement only",
+      "required": true
+    }
+  ],
+  "text": {
+    "expressions.header.title": "CH-34 — Fox Budling",
+    "expressions.header.kicker": "EMBERHEART · EXPRESSION SHEET · R02",
+    "expressions.footer.status": "Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Exact accepted CH-34 turnaround: apricot nubbly felt, cream cheek mask and layered cream ruff, large upright ember-rimmed ears, cocoa socks, gold forehead crescent; front viewer-left ear wave and right tapered drops. Two small layered folded buds, front viewer-left butter yellow, right peach; reverse in rear. Curled orange brush with cream tip, no tail glow, no full wings.",
+    "expressions.sidebar.reading-text": "Fourteen fixed semantic states; five body poses and two still alternatives.",
+    "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
+    "expressions.sidebar.sources-text": "Accepted CH-34 turnaround and CH-04 expression layout precedent.",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls: eyes, lids, mouth, blush, ears, buds and brush vary in expression, not inherited traits. Return to the same neutral. Static cues read without sound or motion. Illustrated targets only; rig, motion, fit and runtime unverified."
+  },
+  "groups": {},
+  "panels": {
+    "expressions.neutral.neutral": {
+      "mode": "generate",
+      "label": "NEUTRAL",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes open and round, mouth a small closed \"w\", ears upright, buds folded, matching the accepted turnaround.",
+      "purpose": "NEUTRAL",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-1": {
+      "mode": "generate",
+      "label": "HAPPY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Bright open eyes, small open smile, ears relaxed, the bud tips lifted a little outward.",
+      "purpose": "HAPPY",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-2": {
+      "mode": "generate",
+      "label": "DELIGHTED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in upward arcs, mouth open in a wide laugh, ears up, cheek tufts lifted, buds raised slightly but petals remain closed behind the shoulders.",
+      "purpose": "DELIGHTED",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-3": {
+      "mode": "generate",
+      "label": "CURIOUS",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes looking up, small smile, ears pricked forward, head tilted.",
+      "purpose": "CURIOUS",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-4": {
+      "mode": "generate",
+      "label": "SLEEPY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes closed in downward arcs, head lowered, ears drooping, buds folded low.",
+      "purpose": "SLEEPY",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-5": {
+      "mode": "generate",
+      "label": "SURPRISED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Wide eyes, small round open mouth, ears up and back, ruff slightly puffed.",
+      "purpose": "SURPRISED",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.expressions.expression-6": {
+      "mode": "generate",
+      "label": "CONTENT",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes softly closed in upward arcs, small closed smile, ears relaxed.",
+      "purpose": "CONTENT",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-1": {
+      "mode": "generate",
+      "label": "AFFECTIONATE",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Soft round eyes, gentle smile, deeper blush, head leaning in.",
+      "purpose": "AFFECTIONATE",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-2": {
+      "mode": "generate",
+      "label": "MISCHIEVOUS",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. One eye winking, sly half-smile, ears perked.",
+      "purpose": "MISCHIEVOUS",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-3": {
+      "mode": "generate",
+      "label": "DETERMINED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Upper lids angled toward the nose, firm little mouth, ears forward.",
+      "purpose": "DETERMINED",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-4": {
+      "mode": "generate",
+      "label": "BASHFUL",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Eyes glancing down and aside, ears slightly back, deeper blush, a forepaw near the cheek.",
+      "purpose": "BASHFUL",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-5": {
+      "mode": "generate",
+      "label": "CONFUSED",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Head tilted, one ear up and one out, small wavering mouth.",
+      "purpose": "CONFUSED",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-6": {
+      "mode": "generate",
+      "label": "PROUD",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Chin up, pleased half-closed eyes, ruff puffed out, buds half-raised, small smile.",
+      "purpose": "PROUD",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.more.more-7": {
+      "mode": "generate",
+      "label": "UPSET / POUTY",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Lowered lids, downcast eyes, puffed cheeks, small downturned mouth, ears back, buds drooped; a gentle sulk.",
+      "purpose": "UPSET / POUTY",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-1": {
+      "mode": "generate",
+      "label": "SLEEPY STRETCH",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A sleepy stretch: forepaws stretched forward and low, rump up, brush raised, eyes closed, a yawning smile, buds lifted a little.",
+      "purpose": "SLEEPY STRETCH",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-2": {
+      "mode": "generate",
+      "label": "HEAD TILT",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, head tilted, looking up with wide curious eyes, ears forward.",
+      "purpose": "HEAD TILT",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-3": {
+      "mode": "generate",
+      "label": "POUNCE",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. A playful pounce crouch, front low, rump and brush high, eyes bright.",
+      "purpose": "POUNCE",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-4": {
+      "mode": "generate",
+      "label": "SWEEPING BRUSH",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Seated, the full cream-tipped brush swept to one side, buds raised slightly but petals remain closed, a happy smile.",
+      "purpose": "SWEEPING BRUSH",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.body.body-5": {
+      "mode": "generate",
+      "label": "CURLED ASLEEP",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. Asleep, curled up with the brush wrapped round the body, eyes closed, buds folded flat.",
+      "purpose": "CURLED ASLEEP",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.muted": {
+      "mode": "generate",
+      "label": "MUTED",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The HAPPY state as one still frame, seated: bright eyes, open smile, ears up, buds lifted, brush raised. No sparkle marks, sound marks or motion lines.",
+      "purpose": "MUTED",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "expressions.mute.reduced": {
+      "mode": "generate",
+      "label": "REDUCED MOTION",
+      "required": true,
+      "subject": "Full body, feet on one ground line, same figure scale in every body panel. The happy bud flutter held as a single key pose: seated, buds held half-open, body still. No motion lines.",
+      "purpose": "REDUCED MOTION",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-1": {
+      "mode": "generate",
+      "label": "STEP 1",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Delighted at its peak: eyes squeezed shut in arcs, mouth wide open, ears fully up, cheek tufts lifted, buds fully fluttered open.",
+      "purpose": "STEP 1",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-2": {
+      "mode": "generate",
+      "label": "STEP 2",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "purpose": "STEP 2",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-3": {
+      "mode": "generate",
+      "label": "STEP 3",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "purpose": "STEP 3",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-4": {
+      "mode": "generate",
+      "label": "STEP 4",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "purpose": "STEP 4",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip.step-5": {
+      "mode": "generate",
+      "label": "STEP 5",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "purpose": "STEP 5",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-1": {
+      "mode": "generate",
+      "label": "STEP 1",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Startled at its strongest: eyes widest, ears back, ruff and cheek tufts slightly puffed, buds flicked up.",
+      "purpose": "STEP 1",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-2": {
+      "mode": "generate",
+      "label": "STEP 2",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Three-quarters of the way from the peak to neutral.",
+      "purpose": "STEP 2",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-3": {
+      "mode": "generate",
+      "label": "STEP 3",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Halfway between the peak and neutral.",
+      "purpose": "STEP 3",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-4": {
+      "mode": "generate",
+      "label": "STEP 4",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. A quarter of the way from neutral; only a trace of the expression remains.",
+      "purpose": "STEP 4",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    },
+    "strip.strip-b.step-b-5": {
+      "mode": "generate",
+      "label": "STEP 5",
+      "required": true,
+      "subject": "Front-facing head and shoulders, forepaws just visible, the top of the ruff in frame, same head size and eye line in every face panel. Neutral, identical to the NEUTRAL panel.",
+      "purpose": "STEP 5",
+      "from": "CH-34 expressions r02 plan §3",
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    }
+  },
+  "open": [
+    "all new rig poses, clearance, glow, expression interpolation, runtime and phone readability remain unverified. Prior r01 production study remains historical; this is not runtime evidence."
+  ]
+}

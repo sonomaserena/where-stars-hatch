@@ -4515,8 +4515,11 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified"
+      "revision": 2,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-34-expressions-r02.md"
+      ]
     },
     {
       "id": "CH-35-turnaround",
@@ -4547,8 +4550,11 @@
       ],
       "approach": "focus",
       "requirement": "required",
-      "revision": 1,
-      "status": "unverified"
+      "revision": 2,
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/CH-35-expressions-r02.md"
+      ]
     },
     {
       "id": "CH-05-growth-lineup",

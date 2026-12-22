@@ -1,0 +1,80 @@
+{
+  "plan": "CH-34-expressions-r02",
+  "family": "expression-sheet@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "expressions": 6,
+      "more": 7,
+      "body": 5,
+      "strip": 5,
+      "strip-b": 5
+    },
+    "hiddenSections": [],
+    "hiddenPages": []
+  },
+  "from": "CH-34 expressions r02 plan §3",
+  "consistency": "Exact accepted CH-34 turnaround: apricot nubbly felt, cream cheek mask and layered cream ruff, large upright ember-rimmed ears, cocoa socks, gold forehead crescent; front viewer-left ear wave and right tapered drops. Two small layered folded buds, front viewer-left butter yellow, right peach; reverse in rear. Curled orange brush with cream tip, no tail glow, no full wings.",
+  "references": [
+    {
+      "id": "identity",
+      "path": "concept-art/companions/CH-34-turnaround-r01.png",
+      "role": "Exact accepted individual stage identity",
+      "required": true
+    },
+    {
+      "id": "expressions",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+      "role": "Expression language only",
+      "required": true
+    },
+    {
+      "id": "strips",
+      "path": "concept-art/companions/CH-04-hatchling-expressions-r02-page-2.png",
+      "role": "Strip arrangement only",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "identity",
+        "expressions",
+        "strips"
+      ],
+      "exclude": "No change to inherited traits, no new marks, no particles or physical/runtime claims; letters only in Studio captions."
+    }
+  },
+  "text": {
+    "expressions.header.title": "CH-34 — Fox Budling",
+    "expressions.header.kicker": "EMBERHEART · EXPRESSION SHEET · R02",
+    "expressions.footer.status": "Concept target, not gameplay.",
+    "expressions.sidebar.character-text": "Exact accepted CH-34 turnaround: apricot nubbly felt, cream cheek mask and layered cream ruff, large upright ember-rimmed ears, cocoa socks, gold forehead crescent; front viewer-left ear wave and right tapered drops. Two small layered folded buds, front viewer-left butter yellow, right peach; reverse in rear. Curled orange brush with cream tip, no tail glow, no full wings.",
+    "expressions.sidebar.reading-text": "Fourteen fixed semantic states; five body poses and two still alternatives.",
+    "expressions.sidebar.controls-text": "Illustrated targets, not verified runtime controls.",
+    "expressions.sidebar.sources-text": "Accepted CH-34 turnaround and CH-04 expression layout precedent.",
+    "strip.strip.note": "Delighted → neutral",
+    "strip.strip-b.title": "STARTLED TO NEUTRAL",
+    "strip.production-notes.text": "Shared semantic controls: eyes, lids, mouth, blush, ears, buds and brush vary in expression, not inherited traits. Return to the same neutral. Static cues read without sound or motion. Illustrated targets only; rig, motion, fit and runtime unverified."
+  },
+  "brief": {
+    "code": "CH-34",
+    "revision": 2,
+    "title": "Fox Budling (Emberheart) — expression sheet",
+    "category": "expression",
+    "sourceCommit": "ffc5931f0748c2fa80846da58c28ba370c11e793",
+    "references": [
+      "concept-art/companions/CH-34-turnaround-r01.png",
+      "concept-art/companions/CH-04-hatchling-expressions-r02.png",
+      "concept-art/companions/CH-04-hatchling-expressions-r02-page-2.png",
+      "concept-art/engine/plans/CH-34-expressions-r01.md",
+      "concept-art/studio/templates/expression-sheet.layout.json"
+    ],
+    "materials": "Accepted apricot wool, cream felt, cocoa paws, gold embroidery, butter and peach stage traits.",
+    "scale": "Fixed portrait camera and illustrative body scale.",
+    "states": "14 states; five poses, two still reads, two five-step strips.",
+    "clearances": "Illustrative not technical clearance.",
+    "variation": "One fictional couple, no genetics changes.",
+    "sourceStatus": "Founder directed next concept studies; exact accepted current turnaround overrides stale r01 appearance. Prior r01 remains historical."
+  }
+}
