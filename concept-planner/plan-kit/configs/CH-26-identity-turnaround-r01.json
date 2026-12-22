@@ -1,0 +1,118 @@
+{
+  "plan": "CH-26-identity-turnaround-r01",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "from": "CH-26 turnaround supplement §4",
+  "consistency": "Exact Nettle: secluded human neighbor in their sixties; short tousled taupe-brown wool locks, warm tan felt, rosy nose and cheeks, thick brows, dark bead eyes, restrained frown. Removable rose knit earmuffs rest around neck over braided cream-rose band. Heavy olive felt A-line coat, three visible honey wood buttons, two stitched patch pockets, plum branch embroidery at hem, lavender quilted lining with small gold stars; plum knitted mittens, muted purple trousers and brown rounded boots. No redesign or threatening poses.",
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "role": "Original approved Nettle and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "base"
+      ],
+      "match": "identity.turnaround.front",
+      "exclude": "No redesign, no props in neutral views."
+    },
+    "supplied": {
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit."
+    }
+  },
+  "panels": {
+    "identity.scale.lineup": {
+      "references": [
+        "base",
+        "player"
+      ]
+    }
+  },
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Taupe Wool",
+      "hex": "#8C6951",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#E0A06F",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Olive Heavy Felt",
+      "hex": "#5C5D39",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Plum Knit",
+      "hex": "#6C4254",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Lavender Quilt",
+      "hex": "#B997B1",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Muted Rose",
+      "hex": "#B86867",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Warm Taupe",
+      "hex": "#AB8E7A",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Brown Boot Leather",
+      "hex": "#805335",
+      "valueSource": "Median from original, illustrative not final."
+    }
+  },
+  "text": {
+    "identity.header.title": "CH-26 — Nettle",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "brief": {
+    "code": "CH-26",
+    "revision": 1,
+    "category": "people",
+    "title": "Nettle — Turnaround Supplement",
+    "sourceCommit": "c4713c4808faf24dc0b29c1cb10911d1904893ef",
+    "references": [
+      "concept-art/characters/CH-26-nettle.png",
+      "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "design/narrative/Volume-II-Wider-Community.md",
+      "concept-art/studio/templates/character-turnaround.layout.json"
+    ],
+    "materials": "Taupe Wool, Warm Tan Felt, Olive Heavy Felt, Plum Knit, Lavender Quilt, Muted Rose, Warm Taupe, Brown Boot Leather",
+    "scale": "Illustrative comparison only.",
+    "states": "Four neutral views, garment construction and three poses.",
+    "clearances": "Concept sketches only; not measured.",
+    "variation": "No redesign or new wardrobe.",
+    "sourceStatus": "Established CH-26 and Resident Bible II §10 govern. Concept only."
+  }
+}

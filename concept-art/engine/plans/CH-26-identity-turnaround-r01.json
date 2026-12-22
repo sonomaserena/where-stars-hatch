@@ -1,0 +1,31 @@
+{
+  "code": "CH-26",
+  "revision": 1,
+  "category": "people",
+  "title": "Nettle — Turnaround Supplement",
+  "references": [
+    {
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "commit": "c4713c4808faf24dc0b29c1cb10911d1904893ef"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "c4713c4808faf24dc0b29c1cb10911d1904893ef"
+    },
+    {
+      "path": "design/narrative/Volume-II-Wider-Community.md",
+      "commit": "c4713c4808faf24dc0b29c1cb10911d1904893ef"
+    },
+    {
+      "path": "concept-art/studio/templates/character-turnaround.layout.json",
+      "commit": "c4713c4808faf24dc0b29c1cb10911d1904893ef"
+    }
+  ],
+  "identity": "Exact Nettle: secluded human neighbor in their sixties; short tousled taupe-brown wool locks, warm tan felt, rosy nose and cheeks, thick brows, dark bead eyes, restrained frown. Removable rose knit earmuffs rest around neck over braided cream-rose band. Heavy olive felt A-line coat, three visible honey wood buttons, two stitched patch pockets, plum branch embroidery at hem, lavender quilted lining with small gold stars; plum knitted mittens, muted purple trousers and brown rounded boots. No redesign or threatening poses.",
+  "materials": "Taupe Wool, Warm Tan Felt, Olive Heavy Felt, Plum Knit, Lavender Quilt, Muted Rose, Warm Taupe, Brown Boot Leather",
+  "scale": "Illustrative comparison only.",
+  "states": "Four neutral views, garment construction and three poses.",
+  "clearances": "Concept sketches only; not measured.",
+  "variation": "No redesign or new wardrobe.",
+  "sourceStatus": "Established CH-26 and Resident Bible II §10 govern. Concept only."
+}

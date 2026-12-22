@@ -1,0 +1,298 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-26-identity-turnaround-r01",
+  "planSha256": "67f4c39fe82f77db4bcf83849abb15dd9a93aa3bab4f6b3f2d282a144fb52356",
+  "family": "character-turnaround@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "details": 4,
+      "materials": 8
+    },
+    "hiddenPages": [
+      "growth"
+    ]
+  },
+  "consistency": "Exact Nettle: secluded human neighbor in their sixties; short tousled taupe-brown wool locks, warm tan felt, rosy nose and cheeks, thick brows, dark bead eyes, restrained frown. Removable rose knit earmuffs rest around neck over braided cream-rose band. Heavy olive felt A-line coat, three visible honey wood buttons, two stitched patch pockets, plum branch embroidery at hem, lavender quilted lining with small gold stars; plum knitted mittens, muted purple trousers and brown rounded boots. No redesign or threatening poses.",
+  "swatches": {
+    "identity.materials.swatch-1": {
+      "name": "Taupe Wool",
+      "hex": "#8C6951",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-2": {
+      "name": "Warm Tan Felt",
+      "hex": "#E0A06F",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-3": {
+      "name": "Olive Heavy Felt",
+      "hex": "#5C5D39",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-4": {
+      "name": "Plum Knit",
+      "hex": "#6C4254",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-5": {
+      "name": "Lavender Quilt",
+      "hex": "#B997B1",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-6": {
+      "name": "Muted Rose",
+      "hex": "#B86867",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-7": {
+      "name": "Warm Taupe",
+      "hex": "#AB8E7A",
+      "valueSource": "Median from original, illustrative not final."
+    },
+    "identity.materials.swatch-8": {
+      "name": "Brown Boot Leather",
+      "hex": "#805335",
+      "valueSource": "Median from original, illustrative not final."
+    }
+  },
+  "references": [
+    {
+      "id": "base",
+      "path": "concept-art/characters/CH-26-nettle.png",
+      "role": "Original approved Nettle and standalone props.",
+      "required": true
+    },
+    {
+      "id": "player",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Relative scale only.",
+      "required": false
+    }
+  ],
+  "text": {
+    "identity.header.title": "CH-26 — Nettle",
+    "identity.header.kicker": "CELESTIAL FOLKCRAFT · CHARACTERS"
+  },
+  "groups": {},
+  "panels": {
+    "identity.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Neutral straight-on standing, exact three wooden buttons, two patch pockets, two earmuff pads resting at neck, empty mittens low and feet planted.",
+      "purpose": "Front",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views."
+    },
+    "identity.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Turn 45 degrees showing coat depth and same short silhouette; no props.",
+      "purpose": "Three-quarter",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True right-facing side with the same earmuffs resting at neck, hem, single near pocket, cuffs and boots.",
+      "purpose": "Side",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "True rear with uninterrupted olive back, plum branch embroidery across lower hem, wool locks and braided earmuff band; no front buttons/pockets.",
+      "purpose": "Back",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.scale.lineup": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Neutral Nettle and original adult player on one baseline, comparable felt doll scale only.",
+      "purpose": "Relative scale",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base",
+        "player"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.clearance.open-front": {
+      "mode": "supplied",
+      "label": "Open front",
+      "required": true,
+      "subject": "Front outer coat open to show lavender diamond quilt lining with tiny gold stars, brown inner layer, two mittens separated from torso.",
+      "purpose": "Open front",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit."
+    },
+    "identity.clearance.open-side": {
+      "mode": "supplied",
+      "label": "Open side",
+      "required": true,
+      "subject": "Side outline with one arm slightly extended and hem flare indicating unmeasured garment clearance.",
+      "purpose": "Open side",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit."
+    },
+    "identity.clearance.clothing": {
+      "mode": "supplied",
+      "label": "Clothing joins",
+      "required": true,
+      "subject": "Separate three drawings: detachable padded earmuff braided band, coat lining seam, patch pocket and button join.",
+      "purpose": "Clothing joins",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No measured fit."
+    },
+    "identity.details.detail-1": {
+      "mode": "generate",
+      "label": "Wool locks",
+      "required": true,
+      "subject": "Macro dense brown-taupe looped wool hair and warm tan felt.",
+      "purpose": "Wool locks",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-2": {
+      "mode": "generate",
+      "label": "Earmuff knit",
+      "required": true,
+      "subject": "Rose knit pads and cream-rose braided headband, separate cream backing.",
+      "purpose": "Earmuff knit",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-3": {
+      "mode": "generate",
+      "label": "Hem embroidery",
+      "required": true,
+      "subject": "Heavy olive felt, plum branch stitch and gold topstitch.",
+      "purpose": "Hem embroidery",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.details.detail-4": {
+      "mode": "generate",
+      "label": "Quilt lining",
+      "required": true,
+      "subject": "Lavender diamond quilt and restrained tiny gold star embroidery.",
+      "purpose": "Quilt lining",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-1": {
+      "mode": "generate",
+      "label": "Arms crossed",
+      "required": true,
+      "subject": "Turned-away guarded posture, mittens crossed over chest without threat, both feet grounded.",
+      "purpose": "Arms crossed",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-2": {
+      "mode": "generate",
+      "label": "Hadn't noticed",
+      "required": true,
+      "subject": "One rose earmuff nudged aside at ear, listening secretly, one foot poised for small tap.",
+      "purpose": "Hadn't noticed",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    },
+    "identity.gesture.gesture-3": {
+      "mode": "generate",
+      "label": "Had one spare",
+      "required": true,
+      "subject": "One mitten supports approved small twine-tied parcel on original gatepost, other hand steadies it.",
+      "purpose": "Had one spare",
+      "from": "CH-26 turnaround supplement §4",
+      "references": [
+        "base"
+      ],
+      "exclude": "No redesign, no props in neutral views.",
+      "match": [
+        "identity.turnaround.front"
+      ]
+    }
+  },
+  "open": [
+    "Measured scale, joint range, garment clearance and fit remain unverified."
+  ]
+}
