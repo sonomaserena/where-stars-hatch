@@ -1,0 +1,346 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "PRP-008-light-and-mount-r01",
+  "planSha256": "edc428e8e021f0bba1ccff77da91f9107d100d469a821dc19443c74578435349",
+  "family": "object-turnaround@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "states": 4,
+      "details": 5,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "variations"
+    ]
+  },
+  "consistency": "Celestial Folkcraft tactile miniature craft. Muted aged brass, amber painted glass, honey wood, woven linen, beeswax and restrained localized glow, no neon or heavy bloom. PRP-008 identity from LM-02 isolated lantern: squat four-sided brass frame, amber panes each with one large cream five-point star and small star accents, shallow pyramidal cap, single open circular ring, substantial flat foot; honey shepherd crook and rose bow. CF-05A corroborates same lantern placed on dock, suspended or on pedestal. ARC-001 exterior P2 porch variant already approved: simple tapered four-pane warm amber glass, brass top and base, ring at top attached to scroll bracket with two fasteners; retain distinct variant rather than overwrite. PRP-009 family is ordinary light sources, reuses COL-033 PRP-020 pleated honey turned-wood lamp and PRP-019 pearl crescent nightlight, COL-034 DEC-006 honeycomb beeswax chamberstick and DEC-002/003 warm bulbs and ribbed paper lanterns; show as existing reference examples, not new IDs or replacements. Do not change approved objects or cottage layout. Preserve silhouette when light toggles; soft pool, unlit amber glass readable, no glare. No actual dimensions, electrical circuitry, fire safety, fixture fit, clearance, photometry, animation, or game runtime validation.",
+  "swatches": {
+    "object.materials.swatch-1": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "object.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "object.materials.swatch-3": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "object.materials.swatch-4": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "object.materials.swatch-5": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "object.materials.swatch-6": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "object.turnaround.front": {
+      "mode": "generate",
+      "label": "front",
+      "required": true,
+      "subject": "Same canonical LM-02 square-bodied lantern, unlit, front view; consistent cap, ring and flat foot, star panes.",
+      "purpose": "front",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "three-quarter",
+      "required": true,
+      "subject": "Same canonical LM-02 square-bodied lantern, unlit, three-quarter view; consistent cap, ring and flat foot, star panes.",
+      "purpose": "three-quarter",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.turnaround.side": {
+      "mode": "generate",
+      "label": "side",
+      "required": true,
+      "subject": "Same canonical LM-02 square-bodied lantern, unlit, side view; consistent cap, ring and flat foot, star panes.",
+      "purpose": "side",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.turnaround.back": {
+      "mode": "generate",
+      "label": "back",
+      "required": true,
+      "subject": "Same canonical LM-02 square-bodied lantern, unlit, back view; consistent cap, ring and flat foot, star panes.",
+      "purpose": "back",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.turnaround.top": {
+      "mode": "generate",
+      "label": "top",
+      "required": true,
+      "subject": "Same canonical LM-02 square-bodied lantern, unlit, top view; consistent cap, ring and flat foot, star panes.",
+      "purpose": "top",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.states.state-1": {
+      "mode": "generate",
+      "label": "Off",
+      "required": true,
+      "subject": "Unlit, amber glazing and opaque stars readable.",
+      "purpose": "Off",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.states.state-2": {
+      "mode": "generate",
+      "label": "Lit dusk",
+      "required": true,
+      "subject": "Same lantern, soft warm core from glass only.",
+      "purpose": "Lit dusk",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.states.state-3": {
+      "mode": "generate",
+      "label": "Night",
+      "required": true,
+      "subject": "Same lantern in small localized warm pool, blue-violet ambient; no heavy bloom.",
+      "purpose": "Night",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.states.state-4": {
+      "mode": "generate",
+      "label": "Still alternative",
+      "required": true,
+      "subject": "Same illuminated lantern with static glow, no pulse, flashing or intensity obligation.",
+      "purpose": "Still alternative",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.contact.underside": {
+      "mode": "generate",
+      "label": "Flat base underside",
+      "required": true,
+      "subject": "Flat square foot, ring not duplicated; no new mechanism.",
+      "purpose": "Flat base underside",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.contact.grip": {
+      "mode": "generate",
+      "label": "Ring grip",
+      "required": true,
+      "subject": "Illustrative mitten holding the single ring; open loop, lantern hangs upright, no grip/fit claim.",
+      "purpose": "Ring grip",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Adult doll silhouette and garden crook post about 1.6 times adult as LM-02 illustration; no dimensions.",
+      "purpose": "Relative scale",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.details.detail-1": {
+      "mode": "generate",
+      "label": "Crook mount",
+      "required": true,
+      "subject": "Single open ring captured by crook hook, short rose bow below curve.",
+      "purpose": "Crook mount",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.details.detail-2": {
+      "mode": "generate",
+      "label": "Porch mount variant",
+      "required": true,
+      "subject": "Existing ARC-001 tapered plain four-pane lantern, two-fastener wall scroll bracket, clear of door; no exact clearance.",
+      "purpose": "Porch mount variant",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.details.detail-3": {
+      "mode": "generate",
+      "label": "Dock mount",
+      "required": true,
+      "subject": "Canonical star lantern seated on square dock post cap, full foot contact; no structural claim.",
+      "purpose": "Dock mount",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.details.detail-4": {
+      "mode": "generate",
+      "label": "Pane and rim",
+      "required": true,
+      "subject": "Amber glass with cream star and fine brass frame; no electrical or flame engineering.",
+      "purpose": "Pane and rim",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "object.details.detail-5": {
+      "mode": "generate",
+      "label": "Tree hanging",
+      "required": true,
+      "subject": "Canonical ring captured by short simple hook/branch fixture, no clipping; illustrative only.",
+      "purpose": "Tree hanging",
+      "from": "PRP-008-light-and-mount plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    }
+  },
+  "open": [
+    "Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

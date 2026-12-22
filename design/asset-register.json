@@ -3702,7 +3702,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-PRP-03"
+      "collectionId": "COL-PRP-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-019-overview-r01.md"
+      ]
     },
     {
       "id": "PRP-008-light-and-mount",
@@ -3715,7 +3718,10 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified"
+      "status": "unverified",
+      "planPaths": [
+        "concept-art/engine/plans/PRP-008-light-and-mount-r01.md"
+      ]
     },
     {
       "id": "PRP-009-light-and-mount",

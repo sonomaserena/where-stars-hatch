@@ -1,0 +1,226 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-019-overview-r01",
+  "planSha256": "748c30a15207219e8f967d5a333e44b84ac1d441e0c2ab69b0d25d44917d86ad",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 2,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "Celestial Folkcraft tactile miniature craft. Muted aged brass, amber painted glass, honey wood, woven linen, beeswax and restrained localized glow, no neon or heavy bloom. PRP-008 identity from LM-02 isolated lantern: squat four-sided brass frame, amber panes each with one large cream five-point star and small star accents, shallow pyramidal cap, single open circular ring, substantial flat foot; honey shepherd crook and rose bow. CF-05A corroborates same lantern placed on dock, suspended or on pedestal. ARC-001 exterior P2 porch variant already approved: simple tapered four-pane warm amber glass, brass top and base, ring at top attached to scroll bracket with two fasteners; retain distinct variant rather than overwrite. PRP-009 family is ordinary light sources, reuses COL-033 PRP-020 pleated honey turned-wood lamp and PRP-019 pearl crescent nightlight, COL-034 DEC-006 honeycomb beeswax chamberstick and DEC-002/003 warm bulbs and ribbed paper lanterns; show as existing reference examples, not new IDs or replacements. Do not change approved objects or cottage layout. Preserve silhouette when light toggles; soft pool, unlit amber glass readable, no glare. No actual dimensions, electrical circuitry, fire safety, fixture fit, clearance, photometry, animation, or game runtime validation.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Cream wool",
+      "hex": "#F3E3C8",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Honey wood",
+      "hex": "#ECA140",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Dusty rose",
+      "hex": "#D49A9C",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Moss sage",
+      "hex": "#918A59",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Muted brass",
+      "hex": "#C98D36",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "COL-033 and COL-034 accepted materials; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref4",
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "PRP-008 Lantern",
+      "required": true,
+      "subject": "One canonical star lantern front and three-quarter, unlit and lit, with separate mount examples small; warm amber glass, muted brass.",
+      "purpose": "PRP-008 Lantern",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "PRP-009 Practical lights",
+      "required": true,
+      "subject": "Reference examples of existing floor lamp, crescent nightlight, chamberstick and two string-light types, each off/on; labels retain existing IDs.",
+      "purpose": "PRP-009 Practical lights",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Lantern, tall floor lamp, crescent, candle, bulb and paper pendant at one relative scale, adult doll silhouette; no dimensions.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Illustrative distance",
+      "required": true,
+      "subject": "Two small quiet vignettes, garden at dusk with one visible lantern and reading corner with pleated lamp, soft localized warm halos.",
+      "purpose": "Illustrative distance",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With a resident",
+      "required": true,
+      "subject": "Illustrative neutral hand/doll silhouette without new person design; no fit or reach claim.",
+      "purpose": "With a resident",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Amber pane and brass",
+      "required": true,
+      "subject": "Macro of amber star glazing and muted brass frame.",
+      "purpose": "Amber pane and brass",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Pleated shade",
+      "required": true,
+      "subject": "Cream textile, rose/scalloped lower hem and brass bead pull.",
+      "purpose": "Pleated shade",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Wax and chamberstick",
+      "required": true,
+      "subject": "Honeycomb wax, shallow brass tray and circular loop.",
+      "purpose": "Wax and chamberstick",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Paper and wire",
+      "required": true,
+      "subject": "Fine brass wire, ribbed rose/cream matte paper and warm bulb.",
+      "purpose": "Paper and wire",
+      "from": "COL-019-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3",
+        "ref4"
+      ]
+    }
+  },
+  "open": [
+    "Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

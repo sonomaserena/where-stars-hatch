@@ -1,0 +1,35 @@
+{
+  "code": "PRP-008",
+  "revision": 1,
+  "category": "prop",
+  "title": "Lantern — light and mount",
+  "references": [
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "90ea07ce187a2cb97690992d991825ae90700aa4"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "90ea07ce187a2cb97690992d991825ae90700aa4"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01.png",
+      "commit": "90ea07ce187a2cb97690992d991825ae90700aa4"
+    },
+    {
+      "path": "concept-art/places/COL-034-overview-r01.png",
+      "commit": "90ea07ce187a2cb97690992d991825ae90700aa4"
+    },
+    {
+      "path": "concept-art/places/ARC-001-exterior-r01-page-2.png",
+      "commit": "90ea07ce187a2cb97690992d991825ae90700aa4"
+    }
+  ],
+  "identity": "Celestial Folkcraft tactile miniature craft. Muted aged brass, amber painted glass, honey wood, woven linen, beeswax and restrained localized glow, no neon or heavy bloom. PRP-008 identity from LM-02 isolated lantern: squat four-sided brass frame, amber panes each with one large cream five-point star and small star accents, shallow pyramidal cap, single open circular ring, substantial flat foot; honey shepherd crook and rose bow. CF-05A corroborates same lantern placed on dock, suspended or on pedestal. ARC-001 exterior P2 porch variant already approved: simple tapered four-pane warm amber glass, brass top and base, ring at top attached to scroll bracket with two fasteners; retain distinct variant rather than overwrite. PRP-009 family is ordinary light sources, reuses COL-033 PRP-020 pleated honey turned-wood lamp and PRP-019 pearl crescent nightlight, COL-034 DEC-006 honeycomb beeswax chamberstick and DEC-002/003 warm bulbs and ribbed paper lanterns; show as existing reference examples, not new IDs or replacements. Do not change approved objects or cottage layout. Preserve silhouette when light toggles; soft pool, unlit amber glass readable, no glare. No actual dimensions, electrical circuitry, fire safety, fixture fit, clearance, photometry, animation, or game runtime validation.",
+  "materials": "Brass, amber glass, honey wood, cream textile, honeycomb beeswax, paper",
+  "scale": "Illustrative relative scale only",
+  "states": "Unlit/lit; static light alternative; distinct mount contexts",
+  "clearances": "No measured fit or safety claims",
+  "variation": "Existing porch lantern variant, existing furnishing and decor references only",
+  "sourceStatus": "Founder continuation authorizes render; actual pinned references visually inspected; artistic acceptance pending."
+}
