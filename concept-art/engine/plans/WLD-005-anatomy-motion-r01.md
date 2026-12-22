@@ -1,6 +1,6 @@
 # WLD-005 — Frog anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_f11fb1c86fa08191b25b756473385e85); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_1b7d00d3221881918c369d4df63663c6).
 - Assignment: WLD-005-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-005-anatomy-motion-r01.png`.
 - Pinned source: `fe5f685431e306d315f515d33aec7d7256c168d5`.
@@ -83,4 +83,9 @@ Concept art only; no live model/rig authority.
 ## Open items
 
 - Non-blocking: Actual geometry, limb and toe clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-005-anatomy-motion-r01.png`
+- SHA-256: `e639ee4fe6752b0f169eb0e21b225c47c77a9260a99aaa70f8b4040ddb4b58d4`; 2570465 bytes.
+- Founder accepted 2026-12-22 (Sentinel_1b7d00d3221881918c369d4df63663c6). Momo and independent Selvedge visually inspected exact final PNG and three approved references; PASS. Olive moss felt, raised ochre spots, cream throat/belly, amber-rim dark bead eyes, four limbs/no tail. Corrected forefoot to exactly four distinct tips, hindfoot five shallow-webbed tips, reduced distance frog and clarified little frog label. Four views, fold/extension, illustrative belly clearance, scale, small dock-bank frog, quiet static, five short-hop poses, contact/release/return, three material macros, six swatches, optional croak/visual cue. Nonblocking pose-specific occlusion and simplified airborne toes; isolated digit diagram governs; belly arrow unmeasured, dock evocative. No rig, mesh, actual clearance, timing, game-distance, gameplay/audio or accessibility validation.
