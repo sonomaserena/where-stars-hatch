@@ -24,6 +24,8 @@ import { readDoll, walkInPlace, dollTriangles } from '../platform/doll.js';
 import { accountBackend } from '../platform/account.js';
 import { createBirths } from './births.js';
 import { openChart } from './chartview.js';
+import { openChoices, leaveTestRoom, setUpTestRoom } from './testroom.js';
+import { tryoutGarden, dateFor, HOUR } from '../core/tryout.js';
 import { CHART_VERSION } from '../core/chart.js';
 
 window.__wshRunning = true;
@@ -36,8 +38,12 @@ function showError() { const el = $('error'); el.hidden = false; el.textContent 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------- the garden on this device ----------
-const store = createStore(localBackend(globalThis.localStorage));
-let loaded = store.load();
+// In the test room (testroom.js) the garden is a pretend one, kept in memory only: the store below has nowhere
+// to write, the account copy is never opened, and the founder's own garden is only read, for its settings.
+const TRY = openChoices(), ownStore = createStore(localBackend(globalThis.localStorage)), own = TRY ? ownStore.load().data : null;
+const store = TRY ? createStore(null) : ownStore;
+const pretend = TRY && tryoutGarden(TRY, own?.settings);
+let loaded = TRY ? { data: pretend.garden, status: 'pretend' } : store.load();
 let garden = loaded.data;
 const audio = createAudio();
 // the account copy: each new build gets fresh page storage, so the garden is also kept with the player's
@@ -45,6 +51,7 @@ const audio = createAudio();
 let mirror = createMirror(null), started = false, mirrorHeld = false;
 const account = { status: 'checking', why: '' };
 const accountReady = (async () => {
+  if (TRY) { account.status = 'pretend'; return; }
   const { backend, why } = await accountBackend();
   account.why = why;
   mirror = createMirror(backend, { timeout: 6000 });
@@ -112,7 +119,7 @@ function confirmFresh() {
 
 // ---------- starting the evening ----------
 let R, game, trees, parts = {}, cozyLayer, festiveLayer, ambientPatch, drawCosmos;
-const visitDate = new Date();
+const visitDate = TRY ? dateFor(TRY) : new Date();
 function applyGardenDecor() {
   const layers = gardenLayers(SEASON, garden.settings, visitDate.getMonth()+1);
   cozyLayer.show(layers.cozy);
@@ -178,8 +185,9 @@ async function begin(g) {
   // the sculpted creature of the family the two charts chose (D-016, D-024), as its stage's model; if anything
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
-  const family = (localStorage.getItem('wsh-family') || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON });
+  const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking' } : {}) });
+  if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
     // Look Closer's stage (D-031): the same creature also draws on the stage layer, on its own rug
@@ -194,6 +202,13 @@ async function begin(g) {
   sceneTris = (terrain.indices.length + decor.motes.indices.length + decor.cozy.indices.length + decor.festive.indices.length) / 3 + (decor.lit.indices.length + decor.glow.indices.length + decor.water.indices.length + decor.trees.reduce((a, d) => a + d.indices.length, 0)) / 3;
   dollTris = dollTriangles(doll.bytes);
   dollInfo = doll;
+}
+// the test room's light: held where it was chosen, or let go to pass as an evening does
+let heldLight = false;
+function setTheLight() {
+  if (TRY.age === 'waking') return;   // that morning runs its own light
+  game.visit.hour = HOUR[TRY.light]; heldLight = TRY.clock === 'hold';
+  if (TRY.light === 'morning') { game.visit.morning = 1; if (!heldLight) game.visit.dayAt = 20; }
 }
 let sceneTris = 0, dollTris = 0, dollInfo = null, creatureInfo = 'placeholder';
 // The model for a family at a stage (D-036): a budling's own where one is made, else the hatchling standing
@@ -246,7 +261,7 @@ function endPreview() {
 // how much bigger than its model to draw it: 1 with its stage's own model, more while one stands in
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
-const SEASON = (() => { try { const override = localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
+const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
 const nearFull = moonTonight(visitDate).lit >= 0.995;
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -353,7 +368,8 @@ function showNight(e) {
   const fam = parts.creatureFamily, next = fam && parts.creatureStage === 'hatchling' && modelFor(fam, 'budling').stage === 'budling'
     ? readyCreature(fam, 'budling').catch(err => { errors.push('budling: ' + (err.message || err)); return null; }) : null;
   setTimeout(async () => {
-    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true });
+    game = createGame({ garden, reducedMotion: reduced(), season: SEASON, morning: true, ...(TRY ? { now: visitDate.getTime() + 864e5 } : {}) });
+    heldLight = false;
     lastAction = ''; lastSky = ''; parts.birdSeen = false; parts.carry = 0;
     audio.mode('garden');
     $('night-text').textContent = 'Morning';
@@ -480,6 +496,7 @@ function step(dt) {
   if (test) test.tick(dt, inp);
   if (spot.open) { spotTick(real); return; }   // Look Closer pauses the evening; only its stage draws
   if (indoors) { drawRoom(cottage.update(dt, inp)); if (savePending && clock > savePending) { savePending = 0; writeSave(); } return; }   // the evening waits outside (D-061)
+  if (heldLight) game.visit.hour = HOUR[TRY.light];
   const f = game.update(dt, inp);
   lastFrame = f;
   draw(f, dt);
@@ -597,7 +614,7 @@ function handleEvents() {
 // What the charts gave the little one, each part traced to what made it. The local-only wsh-look override
 // (a JSON look) is for layout and colour checks.
 function lookNow() {
-  try { const o = localStorage.getItem('wsh-look'); if (o) return JSON.parse(o); } catch {}
+  try { const o = !TRY && localStorage.getItem('wsh-look'); if (o) return JSON.parse(o); } catch {}
   // the hatchling's saved profile (D-030); before it hatches, the one its charts will give it
   return garden.hatched?.profile || (garden.charts?.a && garden.charts?.b ? lookOf(traits(garden.charts)) : null);
 }
@@ -621,7 +638,7 @@ const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser() {
-  if (!parts.creature || !garden.charts?.a || !garden.birth || spot.open || !game.act(spot.preview ? 'closer:preview' : 'closer:open')) return;
+  if (!parts.creature || !garden.charts?.a || !garden.birth || spot.open || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
   closerOffer?.remove(); closerOffer = null;
   const night = Math.min(1, Math.max(0, lastFrame?.sky?.stars ?? 0));
   const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
@@ -962,7 +979,7 @@ function openJournal() {
 let lastSaveNote = '';
 let saves = { ok: 0, failed: 0 }, lastPush = Promise.resolve();
 // reopen the page once the account copy has the latest garden (or after three seconds)
-const reopen = () => { writeSave(); Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload()); };
+const reopen = () => { writeSave(); if (TRY) leaveTestRoom(); Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]).then(() => location.reload()); };
 // a short note of each evening, kept with the garden, so the results card can show what carried over
 function noteEvening() {
   if (!game || !garden) return;
@@ -973,6 +990,7 @@ function noteEvening() {
 }
 function writeSave() {
   noteEvening();
+  if (TRY) { lastSaveNote = 'This is a pretend garden in the test room, so nothing here is kept. Your own garden is safe.'; return { ok: true }; }
   const r = store.save(garden);
   if (r.ok) saves.ok++; else saves.failed++;
   const withAccount = account.status === 'none' || account.status === 'found' || account.status === 'damaged';
@@ -1085,13 +1103,7 @@ function bindInput() {
   $('results-btn').onclick = () => { $('menu').hidden = true; showResults(); };
   $('test-btn').onclick = () => { $('menu').hidden = true; startTest(); };
   // for the founder's tests only: the Bond Book's pace takes evenings, so this lets the next habit show now
-  $('habit-btn').onclick = () => {
-    $('menu').hidden = true;
-    const kind = game.act('quirk:test'), name = garden.hatched?.name || 'Your hatchling';
-    const how = { anywhere: 'stop anywhere out in the open for a moment', 'after a cuddle': 'give it a cuddle', 'the frog at dusk': 'stand by the dock at dusk, when the frog is out',
-      'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
-    showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
-  };
+  $('habit-btn').onclick = () => { $('menu').hidden = true; showHabit(); };
   // for the founder's tests only: growing up waits on every Bond Book page; this makes it sleepy now. It is for
   // good, like real growth, so the first tap asks and the second does it
   let growArmed = 0;
@@ -1116,6 +1128,12 @@ function bindInput() {
   document.addEventListener('visibilitychange', () => { if (document.hidden) { writeSave(); audio.suspend(); } else audio.resume(); stamp = 0; });
   addEventListener('pagehide', () => writeSave());
 }
+function showHabit() {
+  const kind = game.act('quirk:test'), name = garden.hatched?.name || 'Your hatchling';
+  const how = { anywhere: 'stop anywhere out in the open for a moment', 'after a cuddle': 'give it a cuddle', 'the frog at dusk': 'stand by the dock at dusk, when the frog is out',
+    'the hilltop': 'go up to the hilltop and pause there', 'the dock bench': 'go to the dock bench and let it hop up beside the Angler', 'the pond’s edge': 'pause by the pond’s edge', 'the orchard': 'pause in the orchard' };
+  showHint(kind ? `${name} will show you its next habit: ${how[WHERE[kind]]}.` : `Every page is already in the Bond Book.`);
+}
 function pickAt(x, y) {
   const c = $('scene').getBoundingClientRect(), pose = indoors ? cottage.frame().camera : game.frame.camera;
   const ray = screenRay(pose, R.fov, c.width / c.height, (x - c.left) / c.width, (y - c.top) / c.height);
@@ -1127,7 +1145,8 @@ function openMenu() {
   $('save-status').textContent = lastSaveNote + ' ' + summary(garden).text + '.';
   for (const box of document.querySelectorAll('[data-set]')) box.checked = box.dataset.set === 'reducedMotion' ? reduced() : !!garden.settings[box.dataset.set];
   $('export-box').hidden = true; $('import-box').hidden = true; $('import-preview').innerHTML = '';
-  $('births-menu').hidden = !garden.birth; $('birth-sync').checked = !!garden.birthSync;
+  $('keep-menu').hidden = !!TRY;
+  $('births-menu').hidden = !garden.birth || !!TRY; $('birth-sync').checked = !!garden.birthSync;
   $('grow-row').hidden = !garden.hatched || (garden.hatched.stage && garden.hatched.stage !== 'hatchling') || !!game.opening;
   const own = b => parts.creatureFamily === b.dataset.budling && parts.creatureStage === 'budling';
   for (const b of $('preview-row').children) b.hidden = own(b);
@@ -1229,3 +1248,20 @@ const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debu
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
 window.__wsh = { get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+
+// ---------- the test room (play testing only) ----------
+const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };
+setUpTestRoom({
+  now: TRY, ownGarden: () => (TRY ? own : garden),
+  note: () => (pretend.missed.length ? `No two charts in the game’s own rules give all of that together, so this one differs in its ${pretend.missed.map(k => LABEL[k]).join(' and ')}.` : ''),
+  beforeLeaving: async () => { if (TRY || !garden || !started) return; writeSave(); await Promise.race([lastPush, new Promise(r => setTimeout(r, 3000))]); },
+  enter: async () => {
+    // sound waits for a touch, and this garden opens without one
+    document.addEventListener('pointerdown', () => audio.start(), { once: true });
+    try { await begin(garden); } catch (err) { leaveTestRoom(); throw err; }   // the next opening is the founder's own garden
+    // after the evening's own first hint has had its turn
+    if (TRY.habit && ['hatchling', 'budling'].includes(TRY.age)) setTimeout(showHabit, 7000);
+    if (TRY.place === 'cottage' && !['egg', 'waking'].includes(TRY.age)) enterCottage();
+    if (TRY.place === 'closer' && !['egg', 'waking'].includes(TRY.age)) setTimeout(openCloser, 600);   // once a frame has set the light
+  },
+});

@@ -2,7 +2,7 @@
 // test page: on iPhone the private host cannot serve a page's separate files, so the game code and the doll
 // travel inside it. With --host, into dist-host/ for the private Cloudflare deployment: the same page, with the
 // code and each packed asset as its own file (named by its content, so a new build never serves a stale one),
-// and no page-size ceiling.
+// and no page-size ceiling. Add --players for a build that isn't for testing: it keeps the test room shut.
 // The doll comes from assets/doll and must match its recorded SHA-256. Code and doll are gzip-compressed
 // and base85-encoded (an alphabet with no '<', so the text can never close its script element); the
 // doll's bytes are split into byte planes before gzip, which compresses its geometry better.
@@ -62,7 +62,8 @@ const manifest = { assets: {} };
 const blocks = [];
 const end = id => `<i id="${id}-end" hidden></i>`;
 const r = await build({ entryPoints: ['src/app/main.js'], bundle: true, minify: true, format: 'esm', write: false,
-  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude') } });
+  target: ['safari16'], legalComments: 'eof', define: { BUILD_ID: JSON.stringify(id), HOST: JSON.stringify(HOSTED ? 'web' : 'claude'),
+  TEST_ROOM: JSON.stringify(!process.argv.includes('--players')) } });
 const codeBytes = Buffer.from(r.outputFiles[0].contents);
 // each asset: inline as base85 text in the single page, or as its own gzip file beside the hosted page
 function asset(key, bytes, meta, shuffled) {

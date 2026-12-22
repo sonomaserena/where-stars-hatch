@@ -140,6 +140,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .bond-page button.see,.card button.see{display:block;margin:0;padding:4px 0;min-height:36px;border:0;background:none;color:var(--rose);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .spot-notes .quirk b{font-weight:800}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:1px solid var(--line)}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;border-bottom:1px solid var(--line)}
+.pick select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--paper2);border:2px solid var(--line);border-radius:10px;min-height:44px;padding:0 8px;width:58%;text-overflow:ellipsis}
+.pick:has(select:disabled){opacity:.45}
+#testroom{position:fixed;z-index:30}
+#testroom .foot{position:sticky;bottom:-18px;background:var(--paper);margin:10px -18px -18px;padding:8px 18px 14px;border-top:1px solid var(--line)}
+#testroom-note{background:var(--paper2);border-radius:10px;padding:10px}
+#testroom-btn.on{background:var(--ink);color:var(--paper2)}
 .toggle input{width:24px;height:24px;accent-color:var(--ink)}
 textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fffdf7;color:var(--ink)}
 #report{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--paper2);border-radius:10px;padding:10px;margin:0 0 10px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
@@ -256,11 +263,21 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <div id="start">
       <button class="big" id="play">Play<small id="play-sub">A new evening</small></button>
       <button class="big quiet" id="return" hidden>Return to garden<small id="return-sub" style="color:#f3e5ee"></small></button>
+      <button class="big quiet" id="testroom-title" hidden>Test room<small style="color:#f3e5ee">Try any animal, age, season or light</small></button>
     </div>
     <div id="loading" hidden><div class="bar"><i id="bar"></i></div><div id="loading-text">Unpacking…</div></div>
     <p class="note">A private test build. The boy is the test character. Your hatchling’s family, felt, markings, ear ornaments, favourite spot and quirks come from your two charts. Your garden is saved on this phone and with your account. Birth details stay on this phone unless you choose otherwise.</p>
   </div>
 </section>
+
+<div class="veil" id="testroom" hidden><div class="sheet" role="dialog" aria-label="Test room">
+  <h2 class="name">Test room</h2>
+  <p class="soft">Pick what you want to see and play it in a pretend garden. Your own garden stays just as you left it, and nothing in here is saved to it.</p>
+  <div class="row"><button type="button" id="testroom-own">Use my own hatchling’s looks</button></div>
+  <div id="testroom-list"></div>
+  <div class="foot"><p id="testroom-note" role="status" hidden></p>
+  <div class="row"><button class="primary" id="testroom-go">Play this</button><button id="testroom-leave" hidden>Back to my garden</button><button id="testroom-close">Close</button></div></div>
+</div></div>
 
 <section id="births" aria-label="Two births" hidden><div class="page" id="births-page"></div></section>
 
@@ -281,6 +298,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
   <div id="night" hidden aria-live="polite"><p class="name" id="night-text"></p></div>
   <div class="top">
     <button class="pill" id="menu-btn" aria-label="Garden menu">Garden</button>
+    <button class="pill" id="testroom-btn" hidden>Test room</button>
     <span class="grow"></span>
     <button class="pill on" id="zones-btn" hidden aria-label="Show or hide where each room's things will go">Zones</button>
     <span class="pill" id="fps" hidden>– fps</span>
@@ -337,6 +355,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
     <label class="toggle">Keep our births with my account<input type="checkbox" id="birth-sync"></label>
     <p class="soft">Off: the births stay on this phone, and a new phone or a fresh start asks for them again. On: they’re kept with your garden in your account, where only you can open them. Turning it off removes them from your account at the next save.</p>
     </div>
+    <div id="keep-menu">
     <h3>Keep a copy of your garden</h3>
     <p class="soft">Phones can clear a site’s saved data after a while. A copy keeps your garden safe. Bring it back here any time.</p>
     <div class="row"><button id="export">Save a copy</button><button id="import-btn">Bring back a copy</button></div>
@@ -347,6 +366,7 @@ textarea{width:100%;min-height:110px;font:13px/1.4 ui-monospace,Menlo,monospace;
       <textarea id="import-text" placeholder="Paste a garden here"></textarea>
       <div class="row"><button id="import-check">Check it</button></div>
       <div id="import-preview"></div>
+    </div>
     </div>
     <h3>For the founder</h3>
     <div class="row"><button id="results-btn">Results and questions</button><button id="test-btn">Run the 30-second test</button></div>

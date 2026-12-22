@@ -505,3 +505,15 @@ Pilot step 1, the axolotl's frill follow-through, is accepted ([D-070](#d-070--t
 **December 22, 2026. Founder-accepted on her phone.** Serena tested the published build (`game-3c95af46f1`, commit `5a82fd4`) on her phone and approved it. Every hatchling and both budlings blink once as a turn gets going, and the tail comes into line just after the body stops. Small shuffles don't bring a blink, and reduced motion turns both off. The settings are `TURN_BLINK` and `TAIL_TRAIL` in `game/src/core/creatures.js`, unchanged from the published build. The axolotl's frills stay as accepted in [D-070](#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted).
 
 The motion came from Muse's [readable axolotl clip](animation-references/README.md), made to the [Animation Workshop's](../research/animation-workshop.md) brief. This approval covers this motion only.
+
+## D-073 · The test room
+
+**December 22, 2026. Founder direction.** Serena asked for every hatchling, stage, season and anything else that differs between players to be selectable while the game is being built, because one garden only ever shows one slice of it. The private build now has a Test room, on the title and at the top of the garden.
+
+- It covers the animal, age, both colours, Moon marks, ear patterns, tail, favourite spot, season and December decorations, light, Moon, which evening it is, the arrival scene, the Bond Book, a habit, and where to start.
+- It plays a pretend garden held in memory. The founder's own garden is never written from it.
+- The pretend garden's two charts are invented so they really produce the chosen looks. A combination the game's rules can't produce is reported rather than faked. Two people who share a strongest element always hatch that element's animal.
+- **New work joins it.** Anything added to the game that varies by player, season, age or progress gets a choice in `game/src/core/tryout.js` in the same change.
+- `node build.mjs --players` keeps the room shut, for the day there is a build for players.
+
+Not in it, because they aren't in the game yet: the Bloom stage, and bear and axolotl budlings of their own. Those two show the hatchling made bigger, as the game does.

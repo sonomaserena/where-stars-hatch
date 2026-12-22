@@ -2,6 +2,14 @@
 
 Current integration and custody instructions are in [AGENTS.md](../AGENTS.md). The [branch register](../governance/branches.md) distinguishes current work from the dated handoffs below. Historical D-numbers here use the [playable-slice lineage](../design/playable-slice-decisions.md).
 
+> **Update, December 22, 2026: hatchling looks and the Test room. Start here.** All of this is on main and deployed to the private test page.
+>
+> - **Awaiting Serena's phone check, not yet accepted:** the matte coats (`81ae3df`: PlayCanvas inverts gloss on imported models, so the felt had been near-polished), Look Closer's brighter lights (`56d744c`, `STAGE_LIGHT` in `src/render/playcanvas.js`), the hatchlings' eyes set against their cheeks (`81ea93b`, `face.seat` in `src/core/creatures.js`), and the Test room ([D-073](../design/decisions.md#d-073--the-test-room)). Record each one she accepts in the decision log.
+> - **Test room.** `src/core/tryout.js` holds the choices and makes the pretend garden. `src/app/testroom.js` is the panel. Checked in a browser at phone size with eight different gardens; the saved garden was unchanged after each. Not yet seen on a phone.
+> - **Waiting on Muse** (Pilcrow on crosswalk, task `#ahy1be`): the axolotl's turn re-rendered in needle felt from [clip 02](../design/animation-references/README.md). Muse reads crosswalk when Serena opens it and says "check crosswalk". When the clip comes back, put both side by side for her phone. This is step 4 of the [Animation Workshop pilot](../research/animation-workshop.md).
+> - **Offered, not authorized:** a softer, finer wool texture on the coats (a first try looked like freckles on the axolotl and pale bunny, and the two budling models have no texture coordinates), and building Bramble's model. Bramble's felt maps are in `assets/bramble/materials/`.
+> - **Talking with Serena.** She is the founder and the originator of the workshop. Write to her in plain, natural prose, and don't hand her prompts to run.
+>
 > **Update, December 10, 2026: the founder approved the Bunny Budling in round 1. They asked to hold the remaining budlings, so don't start the bear (CH-30) or the axolotl (CH-32) until they ask.**
 >
 > **Update, December 10, 2026: the Bunny Budling (D-040), Gate D's first family, round 1 of at most 2, awaiting the founder's yes.** `assets/budlings/budling-bunny.glb`, SHA-256 `a491d874…186cd3`, from Meshy task `01a25d62` (20 credits, balance 825 to 805), built by `assets/budlings/bunny/scripts/build_budling.py` (two builds, identical bytes). Its petal buds are its own felt with their own bones; its lop-ear swing is capped by `bones.earIn`. 0 ear or bud crossings in twelve poses with `assets/budlings/fox/scripts/part_clearance.py`. The founder menu now has a button per budling. Record: `research/budlings/bunny-budling.md`. **Next:** on the founder's yes, the bear from CH-30, then the axolotl from CH-32, one at a time, at most two rounds each.

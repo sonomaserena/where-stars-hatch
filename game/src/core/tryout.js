@@ -1,0 +1,171 @@
+// The test room (founder direction, December 22, 2026): any hatchling, stage, season, light or evening, chosen
+// from a list and played in a pretend garden. It is for play testing only (build.mjs --players keeps it shut).
+// A pretend garden is a real garden record with two invented charts, found so that they really do give the
+// chosen looks; that way the Look Closer notes, Our chart and the Bond Book all agree with what is on screen.
+// The founder's own garden is never opened, changed or saved from here (main.js keeps it in memory only).
+// Engine-free.
+import { elements, elementOf, signOf, ELEMENTS, PLANETS, CHART_VERSION } from './chart.js';
+import { inherit, FAMILIES } from './hatching.js';
+import { traits, profileOf, MARK_OF, VENUS_SHAPE, SPOTS } from './traits.js';
+import { quirksOf, WHERE, KIND_OF } from './quirks.js';
+import { HATCHLING } from './content.js';
+import { moonAge } from './sky.js';
+import { newGarden } from './save.js';
+
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const COLOR = { fire: 'Peach', earth: 'Sage', air: 'Butter yellow', water: 'Lavender' };
+const MARK = { blush: 'Rosy blush', freckles: 'Freckles', spots: 'Spots on the crown', crescent: 'Gold crescent' };
+const EAR = { teardrop: 'Teardrops', sprig: 'Leafy sprig', scallops: 'Scallops', waves: 'Waves' };
+const SPOT = { step: 'Cottage step', jetty: 'End of the jetty', bench: 'Dock bench', hilltop: 'Hilltop', chair: 'Mrs. Birdsong’s chair', orchard: 'Orchard' };
+const HABIT = { showoff: 'Showing off', circles: 'Turning in circles', pounce: 'Pouncing', zoomies: 'Zoomies', preen: 'Preening', chatter: 'Chatting to the frog',
+  tiptoe: 'Tiptoeing', stillness: 'Sitting still', staring: 'Staring at the water', digging: 'Digging' };
+const flip = o => Object.fromEntries(Object.entries(o).map(([k, x]) => [x, k]));
+const ELEMENT_OF_MARK = flip(MARK_OF), ELEMENT_OF_SHAPE = flip(VENUS_SHAPE), ELEMENT_OF_FAMILY = flip(FAMILIES);
+
+// every choice the room offers, in order: [value, label]; the first is the default
+const list = o => Object.entries(o);
+export const CHOICES = {
+  family: ['Animal', ['axolotl', 'bunny', 'fox', 'bear'].map(f => [f, cap(f)])],
+  age: ['Age', [['hatchling', 'Hatchling'], ['budling', 'Budling'], ['egg', 'Egg, about to hatch'], ['sleepy', 'Hatchling, ready to grow up'], ['waking', 'The morning it wakes up bigger']]],
+  coatA: ['First colour', list(COLOR)], coatB: ['Second colour', [...list(COLOR)].reverse()],
+  markA: ['First Moon mark', list(MARK)], markB: ['Second Moon mark', [...list(MARK)].reverse()],
+  earA: ['Left ear pattern', list(EAR)], earB: ['Right ear pattern', [...list(EAR)].reverse()],
+  tail: ['Tail', [['curl', 'Curls up'], ['sweep', 'Long and sweeping'], ['short', 'Short and sweet']]],
+  spot: ['Favourite spot', list(SPOT)],
+  season: ['Season', [['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn'], ['winter', 'Winter'], ['festival', 'Winter, with the December decorations']]],
+  light: ['Light', [['afternoon', 'Late afternoon'], ['sunset', 'Sunset'], ['dusk', 'Dusk'], ['night', 'Night'], ['morning', 'Morning']]],
+  clock: ['Time', [['hold', 'Hold the light still'], ['pass', 'Let the evening pass']]],
+  moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
+  evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
+  arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
+  pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
+  habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage']]],
+};
+export const GROUPS = [
+  ['The little one', ['family', 'age']],
+  ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
+  ['The garden', ['season', 'light', 'clock', 'moon']],
+  ['The evening', ['evening', 'arrive', 'pages', 'habit', 'place']],
+];
+export const LOOKS = GROUPS[1][1];
+
+// anything missing or unknown falls back to the default, so an old saved choice can never break the room
+export function cleanChoices(c) {
+  return Object.fromEntries(Object.entries(CHOICES).map(([k, [, options]]) => [k, options.some(([x]) => x === c?.[k]) ? c[k] : options[0][0]]));
+}
+// Two people with the same strongest element always hatch that element's animal, so for any other animal the
+// second color gives way to the animal's own. Returns the choices as the game can really make them, and why.
+export function settle(c) {
+  const out = cleanChoices(c), own = ELEMENT_OF_FAMILY[out.family];
+  if (out.coatA !== out.coatB || out.coatA === own) return { choices: out, note: '' };
+  const kin = FAMILIES[out.coatA];
+  return { choices: { ...out, coatB: own }, note: `Two people who both bring ${COLOR[out.coatA].toLowerCase()} always hatch ${kin === 'axolotl' ? 'an' : 'a'} ${kin}, so this ${out.family} has ${COLOR[own].toLowerCase()} as its second colour.` };
+}
+// the room opens on the founder's own little one, so one thing can be changed at a time
+export function choicesFrom(garden) {
+  if (!garden?.charts?.a || !garden.charts.b) return cleanChoices(null);
+  const t = traits(garden.charts), [m, n = m] = t.markings;
+  return cleanChoices({ family: garden.hatched?.family || t.family, age: garden.hatched?.stage === 'budling' ? 'budling' : 'hatchling', coatA: t.coat.a.element, coatB: t.coat.b.element,
+    markA: m.kind, markB: n.kind, earA: t.venus[0].shape, earB: t.venus[1].shape, tail: t.tail.kind, spot: t.spot.place });
+}
+export function shuffleLooks(c, rnd = Math.random) {
+  const out = { ...c };
+  for (const k of LOOKS) { const o = CHOICES[k][1]; out[k] = o[Math.floor(rnd() * o.length)][0]; }
+  return settle(out).choices;
+}
+
+// ---------- two charts that give the chosen looks ----------
+function random(seed) { let s = seed >>> 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// what the charts must do, in the order it matters: the animal and coat before anything else
+const RULES = [['family', 40], ['coatA', 20], ['coatB', 20], ['markA', 12], ['markB', 12], ['earA', 12], ['earB', 12], ['tail', 5], ['spot', 3], ['habit', 3]];
+export function looksOf(charts) {
+  const t = traits(charts), [m, n = m] = t.markings;
+  return { family: t.family, coatA: t.coat.a.element, coatB: t.coat.b.element, markA: m.kind, markB: n.kind, earA: t.venus[0].shape, earB: t.venus[1].shape, tail: t.tail.kind, spot: t.spot.place };
+}
+export function chartsFor(choices, seed = 11, limit = 4000) {
+  const c = settle(choices).choices, rnd = random(seed), points = [...PLANETS, 'asc', 'mc'], movable = points.filter(p => p !== 'moon' && p !== 'venus');
+  const own = { a: c.coatA, b: c.coatB }, both = ELEMENT_OF_FAMILY[c.family];
+  const fixed = { a: { moon: ELEMENT_OF_MARK[c.markA], venus: ELEMENT_OF_SHAPE[c.earA] }, b: { moon: ELEMENT_OF_MARK[c.markB], venus: ELEMENT_OF_SHAPE[c.earB] } };
+  // somewhere in one of an element's three signs, clear of the sign's edges
+  const within = el => Math.round(((ELEMENTS.indexOf(el) + 4 * Math.floor(rnd() * 3)) * 30 + 0.3 + rnd() * 29.2) * 100) / 100;
+  const copy = ch => ({ a: { ...ch.a, lon: { ...ch.a.lon } }, b: { ...ch.b, lon: { ...ch.b.lon } } }), some = l => l[Math.floor(rnd() * l.length)];
+  // first the elements, which make the animal and the two colors: how far each chosen one is from leading
+  const short = (e, el) => Math.max(0, Math.max(...ELEMENTS.filter(k => k !== el).map(k => e[k])) - e[el] + 0.05);
+  const gap = ch => { const ea = elements(ch.a), eb = elements(ch.b); return short(ea, own.a) + short(eb, own.b) + short(Object.fromEntries(ELEMENTS.map(k => [k, ea[k] + eb[k]])), both); };
+  const start = () => {
+    let ch, g = Infinity;
+    for (let tries = 0; tries < 12 && g > 0; tries++) {
+      const one = who => ({ version: CHART_VERSION, offset: 0, timeKnown: true, retro: {}, uncertain: {}, lon: Object.fromEntries(points.map(p => [p, within(fixed[who][p] || (rnd() < 0.5 ? own[who] : both))])) });
+      let now = { a: one('a'), b: one('b') }, h = gap(now);
+      for (let i = 0; i < 150 && h > 0; i++) {
+        const next = copy(now);
+        for (let k = rnd() < 0.5 ? 1 : 2; k > 0; k--) { const who = some(['a', 'b']); next[who].lon[some(movable)] = within(some([own[who], both, some(ELEMENTS)])); }
+        const g2 = gap(next); if (g2 <= h) { now = next; h = g2; }
+      }
+      if (h < g) { ch = now; g = h; }
+    }
+    return ch;
+  };
+  // then the rest, by moving points only within their own element, so the animal and colors stay put
+  const missing = ch => { const got = looksOf(ch); return RULES.filter(([k]) => (k === 'habit' ? c.habit && !quirksOf(ch).some(q => q.kind === c.habit) : got[k] !== c[k])); };
+  const cost = l => l.reduce((n, [, w]) => n + w, 0);
+  let best = null, bestCost = Infinity, ch = null, h = Infinity;
+  for (let i = 0, stuck = 0; i < limit && bestCost > 0; i++) {
+    let next;
+    if (!ch || stuck++ > 350) { next = start(); stuck = 0; h = Infinity; }
+    else {
+      next = copy(ch);
+      // a short tail needs both Mars clear of everything: every contact is a multiple of 30 degrees, so gather
+      // the other points near the same degree of their signs and stand Mars half a sign away
+      if (c.tail === 'short' && rnd() < 0.3) for (const w of ['a', 'b']) for (const p of points) next[w].lon[p] = signOf(next[w].lon[p]) * 30 + (p === 'mars' ? 25 + rnd() * 3 : 7 + rnd() * 9);
+      for (let k = rnd() < 0.5 ? 1 : 3; k > 0; k--) { const w = some(['a', 'b']), p = some(points); next[w].lon[p] = within(elementOf(signOf(next[w].lon[p]))); }
+    }
+    const n = cost(missing(next));
+    if (n <= h) { if (n < h) stuck = 0; ch = next; h = n; }
+    if (n < bestCost) { best = next; bestCost = n; }
+  }
+  return { charts: best, missed: missing(best).map(([k]) => k) };
+}
+
+// ---------- the pretend garden ----------
+// a date in the chosen season (2026) whose Moon is nearest the chosen one, early in the evening
+const MONTH = { spring: 3, summer: 6, autumn: 9, winter: 0, festival: 11 }, AGE = { crescent: 4, half: 7.4, full: 14.77, none: 0 }, LUNATION = 29.530588853;
+export function dateFor(choices) {
+  const c = cleanChoices(choices), days = Array.from({ length: 30 }, (_, i) => new Date(2026, MONTH[c.season], i + 1, 18));
+  const off = d => { const x = Math.abs(moonAge(d) - AGE[c.moon]); return Math.min(x, LUNATION - x); };
+  // the Moon counts as full within hours of it, so that evening's clock is set to the moment
+  const day = days.reduce((a, b) => (off(b) < off(a) ? b : a));
+  const hours = Array.from({ length: 24 }, (_, h) => new Date(2026, MONTH[c.season], day.getDate(), h));
+  return c.moon === 'full' ? hours.reduce((a, b) => (off(b) < off(a) ? b : a)) : day;
+}
+export const HOUR = { afternoon: 17.2, sunset: 18, dusk: 18.8, night: 20.6, morning: 17.2 };
+const PLACE = { name: 'Pretend town', region: '', country: '', countryCode: '', lat: 40, lon: 0, tz: 'UTC' };
+export function tryoutGarden(choices, settings = null) {
+  const c = cleanChoices(choices), when = dateFor(c), ago = n => new Date(when.getTime() - n * 864e5).toISOString();
+  const { charts, missed } = chartsFor(c), g = newGarden(when.getTime());
+  for (const w of ['a', 'b']) charts[w].utc = '2000-01-01T12:00:00.000Z';
+  g.createdAt = ago(20); g.pretend = true;
+  g.birth = { a: { name: 'Rowan', date: '2000-01-01', time: '12:00', place: PLACE }, b: { name: 'Wren', date: '2000-01-01', time: '12:00', place: PLACE }, enteredAt: ago(20), sample: true };
+  g.charts = { ...charts, choice: 0 };
+  if (settings) g.settings = { ...g.settings, ...settings };
+  g.settings.festiveDecor = c.season === 'festival';
+  if (c.age === 'egg') return { garden: g, missed };
+  const kin = inherit(charts), quirks = quirksOf(charts);
+  if (c.habit) quirks.sort((x, y) => (y.kind === c.habit) - (x.kind === c.habit));   // the chosen one shows first
+  const H = g.hatched = { at: ago(19), name: kin.name, family: kin.family, element: kin.element, elements: kin.elements, colours: kin.colours, shownAs: kin.family, felt: true,
+    profile: { ...profileOf(traits(charts)), family: kin.family }, quirks };
+  if (c.evening !== 'first' || c.age === 'waking' || c.age === 'sleepy') {
+    g.visits = c.evening === 'snag' ? 5 : 4;   // the evening that opens is the next one: even brings the snag, odd the pause
+    g.lastVisitAt = ago(1);
+    g.hatchling.returnCursor = Math.max(0, HATCHLING.returns.findIndex(r => r.id === c.arrive));
+    g.angler.met = true; g.birdsong.met = true;
+  }
+  // one that has grown, or is about to, has found every habit; a chosen habit is left for a budling to show again
+  const grown = ['sleepy', 'waking', 'budling'].includes(c.age), found = c.age === 'budling' && c.habit ? quirks.slice(1) : grown || c.pages === 'all' ? quirks : c.pages === 'some' ? quirks.slice(-1) : [];
+  for (const [i, q] of found.entries()) g.bond.pages[q.kind] = { foundAt: ago(10 - i), visit: 2 + i, together: 600 * (i + 1) };
+  if (c.age === 'sleepy') H.growth = { sleepy: ago(1) };
+  if (c.age === 'waking') H.growth = { sleepy: ago(1), tucked: ago(0.5) };
+  if (c.age === 'budling') { H.stage = 'budling'; H.marks = { hatchling: H.at, budling: ago(3) }; H.growth = { sleepy: ago(4), tucked: ago(3.5), grew: ago(3), woke: ago(3) }; }
+  return { garden: g, missed };
+}
