@@ -1,0 +1,39 @@
+{
+  "code": "CH-16",
+  "revision": 1,
+  "category": "wardrobe",
+  "title": "Six heirloom cape designs",
+  "references": [
+    {
+      "path": "concept-art/wardrobe/CH-16-capes.png",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    },
+    {
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    },
+    {
+      "path": "design/celestial-folkcraft.md",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "e2cf2da4f8e8d5dfa402f42404fdf474217a8a57"
+    }
+  ],
+  "identity": "Original six CH-16 capes over the approved CH-10 felt doll: unchanged wearer silhouette and all independent skin/hair/face/clothing choices. Cape drapes from the shoulders, no fused limbs, true cloth folds, matte hand-knit and felt textiles, stitched motifs, muted hardware. Petal cape layers are actual fabric, not wings. No gender gate.",
+  "materials": "Sage felt, rose felt, embroidered navy, lilac knit, gold quilt and layered petal textiles; muted hardware.",
+  "scale": "Fixed illustrative CH-10 body and cape scale.",
+  "states": "Six capes, four fastenings, matching rose front/back, celestial at rest/twirl, open construction and still alternative.",
+  "clearances": "Illustrative only; fit, drape and motion untested.",
+  "variation": "All cape and clothing choices independent of gender and skin.",
+  "sourceStatus": "Founder directed continuation; original collection and accepted CH-10 govern."
+}

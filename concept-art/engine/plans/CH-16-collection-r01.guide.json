@@ -1,0 +1,285 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-16-collection-r01",
+  "planSha256": "f309b01d199b5e8d9eeb25a16f275e0c1351f80dffe0a1008cb1266b785a37f4",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 6,
+      "members": 6,
+      "details": 4
+    },
+    "hiddenSections": [
+      "lineup.silhouettes",
+      "lineup.distance",
+      "lineup.scale",
+      "lineup.materials"
+    ],
+    "hiddenPages": []
+  },
+  "consistency": "Original six CH-16 capes over the approved CH-10 felt doll: unchanged wearer silhouette and all independent skin/hair/face/clothing choices. Cape drapes from the shoulders, no fused limbs, true cloth folds, matte hand-knit and felt textiles, stitched motifs, muted hardware. Petal cape layers are actual fabric, not wings. No gender gate.",
+  "swatches": {},
+  "references": [
+    {
+      "id": "original",
+      "path": "concept-art/wardrobe/CH-16-capes.png",
+      "role": "Founder-supplied six capes and fastening / motion reference",
+      "required": true
+    },
+    {
+      "id": "wearer",
+      "path": "concept-art/wardrobe/CH-10-identity-turnaround-r01.png",
+      "role": "Accepted CH-10 wearer",
+      "required": true
+    },
+    {
+      "id": "skin",
+      "path": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "role": "Eight skin tones, customization authority",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-16 — Cape collection",
+    "lineup.sidebar.collection-text": "Six original heirloom capes.",
+    "lineup.sidebar.shared-text": "Original six CH-16 capes over the approved CH-10 felt doll: unchanged wearer silhouette and all independent skin/hair/face/clothing choices. Cape drapes from the shoulders, no fused limbs, true cloth folds, matte hand-knit and felt textiles, stitched motifs, muted hardware. Petal cape layers are actual fabric, not wings. No gender gate.",
+    "lineup.sidebar.differences-text": "Distinct shoulder coverage, hood, textiles, closure and embroidered motif.",
+    "lineup.sidebar.sources-text": "Original CH-16 and accepted CH-10; concept only.",
+    "lineup.footer.status": "Concept art only.",
+    "members.header.title": "CH-16 — Drape, fastenings and motion",
+    "members.production-notes.text": "Held drape and twirl intent only. Actual clearance and cloth dynamics unverified.",
+    "members.footer.status": "Concept art only."
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Woodland capelet",
+      "required": true,
+      "subject": "Sage short shoulder cape, cream daisies and moss ribbon bow; cream blouse and brown trousers.",
+      "purpose": "Woodland capelet",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Rose hooded cloak",
+      "required": true,
+      "subject": "Dusty rose hood-up cloak with wooden toggle, gold leaf embroidery; rose pleated skirt, cream blouse, brown shoes and glasses.",
+      "purpose": "Rose hooded cloak",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "Celestial cape",
+      "required": true,
+      "subject": "Deep navy shoulder cloak, brass star clasp, gold crescent/stars and botanical stitch; moss overalls, cream shirt and brown shoes.",
+      "purpose": "Celestial cape",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.lineup.member-4": {
+      "mode": "generate",
+      "label": "Lilac knit capelet",
+      "required": true,
+      "subject": "Lavender knit capelet with wooden button and tassel fringe, cream blouse and brown cords.",
+      "purpose": "Lilac knit capelet",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.lineup.member-5": {
+      "mode": "generate",
+      "label": "Golden quilted cape",
+      "required": true,
+      "subject": "Honey hood-up cape, quilted diamonds, two wooden buttons and floral hem, blue trousers and green boots.",
+      "purpose": "Golden quilted cape",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.lineup.member-6": {
+      "mode": "generate",
+      "label": "Petal cape",
+      "required": true,
+      "subject": "Layered rose/sage textile petals with cream daisy clasp over cream floral skirt; no wings.",
+      "purpose": "Petal cape",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Wooden toggle",
+      "required": true,
+      "subject": "Elongated wooden toggle and braided loop.",
+      "purpose": "Wooden toggle",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Brass star clasp",
+      "required": true,
+      "subject": "Star clasp on brass loop.",
+      "purpose": "Brass star clasp",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Ribbon bow",
+      "required": true,
+      "subject": "Moss textile bow with two loops and two tails.",
+      "purpose": "Ribbon bow",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Button loop",
+      "required": true,
+      "subject": "Round wooden four-hole button and braided loop.",
+      "purpose": "Button loop",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-1": {
+      "mode": "generate",
+      "label": "Rose cloak front",
+      "required": true,
+      "subject": "Same original hood, front toggle, skirt and boots.",
+      "purpose": "Rose cloak front",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-2": {
+      "mode": "generate",
+      "label": "Rose cloak back",
+      "required": true,
+      "subject": "Same hood, embroidered rear hem, rose skirt below cloak and same boots.",
+      "purpose": "Rose cloak back",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-3": {
+      "mode": "generate",
+      "label": "Celestial cape at rest",
+      "required": true,
+      "subject": "Deep-brown doll, dark coils, same navy cape/resting shawl, star clasp and green overalls.",
+      "purpose": "Celestial cape at rest",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-4": {
+      "mode": "generate",
+      "label": "Celestial cape mid-twirl",
+      "required": true,
+      "subject": "One connected cape swings outward from shoulder, two feet and two arms total, no wings.",
+      "purpose": "Celestial cape mid-twirl",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-5": {
+      "mode": "generate",
+      "label": "Open cape construction intent",
+      "required": true,
+      "subject": "Detached navy cape, open U neckline and two front edges, detached clasp.",
+      "purpose": "Open cape construction intent",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    },
+    "members.members.close-6": {
+      "mode": "generate",
+      "label": "Still alternative",
+      "required": true,
+      "subject": "Same navy wearer stopped with cape hanging and feet grounded, no movement cues.",
+      "purpose": "Still alternative",
+      "from": "CH-16-collection plan §4",
+      "references": [
+        "original",
+        "wearer",
+        "skin"
+      ],
+      "exclude": "No new styles, gender locks, changed base, fused limbs, false measured fit or gameplay claim."
+    }
+  },
+  "open": [
+    "neck opening, clasp mechanics, clearance across poses, full-body rig, drape and actual runtime motion unverified. No new game files or implementation."
+  ]
+}

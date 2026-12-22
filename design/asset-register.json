@@ -5130,6 +5130,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/wardrobe/CH-16-capes.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-16-collection-r01.md"
       ]
     },
     {
