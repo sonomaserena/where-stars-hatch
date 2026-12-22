@@ -70,3 +70,9 @@ Handmade Celestial Folkcraft; soft matte gauze-look felt and wool, warm parchmen
 ## Handoff
 
 Once accepted, r01 governs turnaround and illustrated construction only. The original retains its standalone tuft, fringe, layered mantle and dimmed/resting/brightened light study, and legacy expressions until separately replaced. No new game work.
+
+## Review and founder acceptance — December 21, 2026 Pacific
+
+- LW82: Momo and independent Selvedge visually opened the exact PNG against original Wisp and the approved player comparison. Four views, scale pair, three gesture and three construction groups, four detail groups and eight swatches passed. The character remains floating with one continuous lilac curl, pearl face, stitched mantle, small flaps, tapered cream fringe, face-free back and fixed warm amber glow. No chart coloration or new limbs. Serena accepted the exact turnaround through the review picker on December 21, 2026 Pacific.
+- PNG 92090e121ee064bfdd08b73595c85fc55fe17c6ed94b0a2517a783a1c3a334ca, 2,388,927 bytes. r01 is now sole active turnaround and illustrated construction reference. Preserve the original standalone tuft, fringe, layered mantle and all three dimmed/resting/brightened glow states plus expression scope until separately superseded. Original bytes and manifest unchanged.
+- Nonblocking differences: pearl felt macro shows texture without face detail; moth is illustrated airborne rather than resting; scale pair floor shadows are not precisely aligned and no canonical scale is established; small header ornament mark; glow macro brighter than neutral views. Original standalone studies govern. No scale, anatomy, attachment, rig, timing, lighting or game behavior validation.
