@@ -1,0 +1,39 @@
+{
+  "code": "CH-06",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bunny family growth lineup",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    },
+    {
+      "path": "concept-art/companions/CH-28-turnaround-r01.png",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    },
+    {
+      "path": "concept-art/companions/CH-29-turnaround-r01.png",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5"
+    }
+  ],
+  "identity": "One invented couple; exact accepted front views at one seated baseline. Pearl-cream felt, pink ear lining, center seam, chocolate oval eyes, tiny pink nose and w-mouth, rosy cheeks, viewer-left scallops and viewer-right tapered teardrops. Hatchling upright ears, very full round cheeks and tiny joined front paws, broad haunches and no wings; Budling longer drooping ears, plump body and two closed petal buds lavender viewer-left, peach viewer-right; Bloom floral crown and cream chest ruff, long ears, two paired dandelion-fluff fans with three connected golden star points each, lavender left and peach right. Rear reverses colors. Short pom-pom tail at all stages, no forehead crescent. Target relative heights 1:1.25:1.5; concept only.",
+  "materials": "Pearl cream plush felt, pink ears, cream flower ruff, sage crown leaves, peach and lavender wing felt with gold thread and dandelion fluff.",
+  "scale": "Aligned baseline; approximate 1 : 1.25 : 1.5 height (body including ears, excluding tails and wings).",
+  "states": "Hatchling, Bunny Budling, The Dandelion Fairy Bloom.",
+  "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+  "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+  "sourceStatus": "Existing required CH-06 growth lineup. Founder directed continuation; exact accepted individual turnarounds govern identity. Original lineup retained historically."
+}

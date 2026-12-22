@@ -1,0 +1,118 @@
+{
+  "plan": "CH-06-growth-lineup-r01",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "from": "CH-06 growth lineup plan §4",
+  "consistency": "One invented couple; exact accepted front views at one seated baseline. Pearl-cream felt, pink ear lining, center seam, chocolate oval eyes, tiny pink nose and w-mouth, rosy cheeks, viewer-left scallops and viewer-right tapered teardrops. Hatchling upright ears, very full round cheeks and tiny joined front paws, broad haunches and no wings; Budling longer drooping ears, plump body and two closed petal buds lavender viewer-left, peach viewer-right; Bloom floral crown and cream chest ruff, long ears, two paired dandelion-fluff fans with three connected golden star points each, lavender left and peach right. Rear reverses colors. Short pom-pom tail at all stages, no forehead crescent. Target relative heights 1:1.25:1.5; concept only.",
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Historical composition only; not current identity.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "role": "Exact accepted upright-ear hatchling.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-28-turnaround-r01.png",
+      "role": "Exact accepted CH-28 lop-ear Budling.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-29-turnaround-r01.png",
+      "role": "Exact accepted CH-29 Dandelion Fairy Bloom.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "supplied": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    }
+  },
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Pearl Cream",
+      "hex": "#F3E5D1",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Ear Pink",
+      "hex": "#EFB2A1",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Eye Brown",
+      "hex": "#634022",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Starlight Gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Fire Peach",
+      "hex": "#FF9F86",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Water Lavender",
+      "hex": "#AD94EA",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    }
+  },
+  "text": {
+    "lineup.header.title": "CH-06 — Bunny family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "brief": {
+    "code": "CH-06",
+    "revision": 1,
+    "title": "Bunny family growth lineup",
+    "category": "companion",
+    "sourceCommit": "bc4e68a91a95f08e8eb00db92dad8938a8de63d5",
+    "references": [
+      "concept-art/companions/CH-06-bunny-family.png",
+      "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "concept-art/companions/CH-28-turnaround-r01.png",
+      "concept-art/companions/CH-29-turnaround-r01.png",
+      "design/game-design.md",
+      "concept-art/studio/templates/collection-lineup.layout.json"
+    ],
+    "materials": "Pearl cream plush felt, pink ears, cream flower ruff, sage crown leaves, peach and lavender wing felt with gold thread and dandelion fluff.",
+    "scale": "Aligned baseline; approximate 1 : 1.25 : 1.5 height (body including ears, excluding tails and wings).",
+    "states": "Hatchling, Bunny Budling, The Dandelion Fairy Bloom.",
+    "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+    "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+    "sourceStatus": "Existing required CH-06 growth lineup. Founder directed continuation; exact accepted individual turnarounds govern identity. Original lineup retained historically."
+  }
+}

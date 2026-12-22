@@ -1,0 +1,227 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "CH-06-growth-lineup-r01",
+  "planSha256": "f1789a0160fd8fa146b6b8d15980f5c65be9d90c1aafcfa68f2b5cf43d4824d8",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "One invented couple; exact accepted front views at one seated baseline. Pearl-cream felt, pink ear lining, center seam, chocolate oval eyes, tiny pink nose and w-mouth, rosy cheeks, viewer-left scallops and viewer-right tapered teardrops. Hatchling upright ears, very full round cheeks and tiny joined front paws, broad haunches and no wings; Budling longer drooping ears, plump body and two closed petal buds lavender viewer-left, peach viewer-right; Bloom floral crown and cream chest ruff, long ears, two paired dandelion-fluff fans with three connected golden star points each, lavender left and peach right. Rear reverses colors. Short pom-pom tail at all stages, no forehead crescent. Target relative heights 1:1.25:1.5; concept only.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Pearl Cream",
+      "hex": "#F3E5D1",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Ear Pink",
+      "hex": "#EFB2A1",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Eye Brown",
+      "hex": "#634022",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Starlight Gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Fire Peach",
+      "hex": "#FF9F86",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Water Lavender",
+      "hex": "#AD94EA",
+      "valueSource": "Inherited CH-29 palette; illustrative not calibrated."
+    }
+  },
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-06-bunny-family.png",
+      "role": "Historical composition only; not current identity.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "role": "Exact accepted upright-ear hatchling.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-28-turnaround-r01.png",
+      "role": "Exact accepted CH-28 lop-ear Budling.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-29-turnaround-r01.png",
+      "role": "Exact accepted CH-29 Dandelion Fairy Bloom.",
+      "required": true
+    }
+  ],
+  "text": {
+    "lineup.header.title": "CH-06 — Bunny family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "Hatchling",
+      "required": true,
+      "subject": "Exact accepted upright-ear front turnaround: round wide cheeks, compact plump body, small joined paws, round rear feet, scallops viewer-left and teardrops right; no wings or crown or visible front tail.",
+      "purpose": "Hatchling",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "Bunny Budling",
+      "required": true,
+      "subject": "Exact accepted CH-28 front, target 1.25× height, long lop ears, wider seated paws, lavender closed bud viewer-left and peach closed bud right.",
+      "purpose": "Bunny Budling",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "The Dandelion Fairy",
+      "required": true,
+      "subject": "Exact CH-29 front, target 1.5×, floral crown, long ears, cream flower ruff, full paired fan wings edged in dandelion fluff, lavender left and peach right, each with three connected star points and gold veins; asymmetric scallop and droplet edge cues.",
+      "purpose": "The Dandelion Fairy",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "supplied",
+      "label": "Stage silhouettes",
+      "required": true,
+      "subject": "Three matte brown silhouettes at relative height on one baseline, upright ears, lop ears and buds, flower crown and open wings.",
+      "purpose": "Stage silhouettes",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At garden distance",
+      "required": true,
+      "subject": "Three individual seated views at matching twilight camera distance, only Bloom glows softly.",
+      "purpose": "At garden distance",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Three aligned miniatures and cloth player shoe, illustrative.",
+      "purpose": "Relative scale",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Ear stitches",
+      "required": true,
+      "subject": "Upright and lop pink ear interiors, viewer-left scallops and right teardrops.",
+      "purpose": "Ear stitches",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Wing development",
+      "required": true,
+      "subject": "Closed peach and lavender buds and open rear wings peach left, lavender right, paired fan shapes, dandelion fluff, gold veins and three connected stars per wing.",
+      "purpose": "Wing development",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Pom-pom tails",
+      "required": true,
+      "subject": "Three rear view rumps with low round cream pom-pom tails, no elongated form.",
+      "purpose": "Pom-pom tails",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Felt and flowers",
+      "required": true,
+      "subject": "Pearl felt seam, pink lining, cream flower crown and chest ruff with sage.",
+      "purpose": "Felt and flowers",
+      "from": "CH-06 growth lineup plan §4",
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "No redesign, swapped colors or motifs, crescent, wings/crown on Hatchling, open wings on Budling, extra limbs or lettering inside art."
+    }
+  },
+  "open": [
+    "real posed heights, wing envelope, tint, glow, fit and gameplay unverified."
+  ]
+}

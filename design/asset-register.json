@@ -4691,7 +4691,8 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-06-bunny-family.png"
-      ]
+      ],
+   "planPaths": ["concept-art/engine/plans/CH-06-growth-lineup-r01.md"]
     },
     {
       "id": "CH-06-hatchling-turnaround",
