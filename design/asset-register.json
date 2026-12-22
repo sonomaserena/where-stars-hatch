@@ -4566,6 +4566,9 @@
       "status": "reference-registered",
       "referencePaths": [
         "concept-art/companions/CH-05-bear-family.png"
+      ],
+      "planPaths": [
+        "concept-art/engine/plans/CH-05-growth-lineup-r01.md"
       ]
     },
     {

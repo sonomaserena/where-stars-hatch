@@ -1,0 +1,39 @@
+{
+  "code": "CH-05",
+  "revision": 1,
+  "category": "companion",
+  "title": "Bear family growth lineup",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    },
+    {
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    },
+    {
+      "path": "concept-art/companions/CH-30-turnaround-r01.png",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    },
+    {
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    },
+    {
+      "path": "design/game-design.md",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    },
+    {
+      "path": "concept-art/studio/templates/collection-lineup.layout.json",
+      "commit": "21eea01878f39f15e143354d6ff28382cfa4a677"
+    }
+  ],
+  "identity": "One invented couple across three bear stages, exact accepted front turnarounds at common seated baseline. Honey nubby wool, rose-lined circular ears with front viewer-left cream botanical sprig and viewer-right scalloped embroidery; gold forehead crescent on center seam, cream oval muzzle and belly, soft blush, dark oval eyes. Hatchling plump body and rounded paws with no wings or crown, tail hidden in front; Woodland Bear closed sage bud at picture-left, lavender at right, broad rose toe pads; Clover Guardian deeper chest, cream ruff, clover crown, open sage left with rounded leafy edging, lavender right with scallop edging; each carries linked rounded golden diamonds and branching gold veins. Rear view reverses colors. Short round cream pom-pom at all stages. Heights targeted 1:1.25:1.5, not measured; no redesign or gameplay claim.",
+  "materials": "Honey nubbly felt, oatmeal muzzle/belly/ruff and pom-pom, rose-lined ears, clover, earth sage and water lavender wing felt with embroidery.",
+  "scale": "Aligned baseline; approximate 1 : 1.25 : 1.5 height (body including ears, excluding tails and wings).",
+  "states": "Hatchling, The Woodland Bear Budling, The Clover Guardian Bloom; separate garden-distance views.",
+  "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+  "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+  "sourceStatus": "Existing required CH-05 growth lineup. Founder directed continuation; accepted individual turnarounds govern appearance; original lineup retained historically."
+}

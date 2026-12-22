@@ -1,0 +1,118 @@
+{
+  "plan": "CH-05-growth-lineup-r01",
+  "family": "collection-lineup@1",
+  "author": "Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "from": "CH-05 growth lineup plan §4",
+  "consistency": "One invented couple across three bear stages, exact accepted front turnarounds at common seated baseline. Honey nubby wool, rose-lined circular ears with front viewer-left cream botanical sprig and viewer-right scalloped embroidery; gold forehead crescent on center seam, cream oval muzzle and belly, soft blush, dark oval eyes. Hatchling plump body and rounded paws with no wings or crown, tail hidden in front; Woodland Bear closed sage bud at picture-left, lavender at right, broad rose toe pads; Clover Guardian deeper chest, cream ruff, clover crown, open sage left with rounded leafy edging, lavender right with scallop edging; each carries linked rounded golden diamonds and branching gold veins. Rear view reverses colors. Short round cream pom-pom at all stages. Heights targeted 1:1.25:1.5, not measured; no redesign or gameplay claim.",
+  "references": [
+    {
+      "id": "family",
+      "path": "concept-art/companions/CH-05-bear-family.png",
+      "role": "Historical composition only: superseded bushy tail and older colors are not current identity.",
+      "required": true
+    },
+    {
+      "id": "kit",
+      "path": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "role": "Exact accepted Hatchling seated proportions, face, embroidery, no buds, pom-pom.",
+      "required": true
+    },
+    {
+      "id": "bud",
+      "path": "concept-art/companions/CH-30-turnaround-r01.png",
+      "role": "Exact accepted Woodland Bear Budling.",
+      "required": true
+    },
+    {
+      "id": "bloom",
+      "path": "concept-art/companions/CH-31-turnaround-r01.png",
+      "role": "Exact accepted Clover Guardian Bloom.",
+      "required": true
+    }
+  ],
+  "defaults": {
+    "generate": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Design changes, bushy tails, swapped wing colors, crown or wings on earlier stages, sharp single diamonds, additional limbs, legible writing inside art."
+    },
+    "supplied": {
+      "references": [
+        "kit",
+        "bud",
+        "bloom"
+      ],
+      "exclude": "Artwork shading and dimensional or technical claims."
+    }
+  },
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Honey Wool",
+      "hex": "#C99B68",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Oatmeal Cream",
+      "hex": "#F1DFC4",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Clover Green",
+      "hex": "#8B9D71",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Moon Gold",
+      "hex": "#EBD6A4",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Earth Sage",
+      "hex": "#98CC86",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Water Lavender",
+      "hex": "#AD94EA",
+      "valueSource": "Inherited accepted CH-31 palette; concept color, not calibrated."
+    }
+  },
+  "text": {
+    "lineup.header.title": "CH-05 — Bear family growth lineup",
+    "lineup.header.kicker": "CELESTIAL FOLKCRAFT · COMPANIONS"
+  },
+  "brief": {
+    "code": "CH-05",
+    "revision": 1,
+    "title": "Bear family growth lineup",
+    "category": "companion",
+    "sourceCommit": "21eea01878f39f15e143354d6ff28382cfa4a677",
+    "references": [
+      "concept-art/companions/CH-05-bear-family.png",
+      "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "concept-art/companions/CH-30-turnaround-r01.png",
+      "concept-art/companions/CH-31-turnaround-r01.png",
+      "design/game-design.md",
+      "concept-art/studio/templates/collection-lineup.layout.json"
+    ],
+    "materials": "Honey nubbly felt, oatmeal muzzle/belly/ruff and pom-pom, rose-lined ears, clover, earth sage and water lavender wing felt with embroidery.",
+    "scale": "Aligned baseline; approximate 1 : 1.25 : 1.5 height (body including ears, excluding tails and wings).",
+    "states": "Hatchling, The Woodland Bear Budling, The Clover Guardian Bloom; separate garden-distance views.",
+    "clearances": "Silhouette study and relative scale only; no measured rig, wing envelope or clothing fit.",
+    "variation": "Only one fictional chart example, no redesign or inference about player charts.",
+    "sourceStatus": "Existing required CH-05 growth lineup. Founder directed continuation; accepted individual turnarounds govern appearance; original lineup retained historically."
+  }
+}
