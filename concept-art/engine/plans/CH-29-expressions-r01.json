@@ -1,0 +1,35 @@
+{
+  "code": "CH-29",
+  "revision": 1,
+  "category": "expression",
+  "title": "Bunny Bloom (The Dandelion Fairy) — expression sheet",
+  "references": [
+    {
+      "path": "concept-art/companions/CH-29-turnaround-r01.png",
+      "commit": "954fd8d18a4bf198e9d561bfae3ff096783f0de9"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-expressions-r01.png",
+      "commit": "954fd8d18a4bf198e9d561bfae3ff096783f0de9"
+    },
+    {
+      "path": "concept-art/companions/CH-06-hatchling-expressions-r01-page-2.png",
+      "commit": "954fd8d18a4bf198e9d561bfae3ff096783f0de9"
+    },
+    {
+      "path": "concept-art/engine/plans/CH-06-hatchling-expressions-r01.md",
+      "commit": "954fd8d18a4bf198e9d561bfae3ff096783f0de9"
+    },
+    {
+      "path": "concept-art/studio/templates/expression-sheet.layout.json",
+      "commit": "954fd8d18a4bf198e9d561bfae3ff096783f0de9"
+    }
+  ],
+  "identity": "Exact CH-29 accepted front: pearl-cream plush felt, center seam, dark brown oval eyes, tiny pink nose, w mouth, deeper rosy cheeks; cream blossom and sage leaf crown, cream floral chest ruff with gold pendant. Long pink-lined lop ears, cream scallops viewer-left, tapered teardrops viewer-right. Two paired rounded dandelion-fluff fans lavender viewer-left with scallop edging, peach viewer-right with teardrop edging, fine gold veins and three glowing star points joined in one triangle on each wing. Reverse in rear. Round short pom tail, no forehead crescent, no upright ears.",
+  "materials": "Pearl cream plush felt, rose ear lining, peach and lavender wing felt, cream flowers and sage leaves where Bloom, gold thread.",
+  "scale": "Fixed portrait camera and illustrative body scale.",
+  "states": "14 states; 6 poses, two still reads, two five-step strips.",
+  "clearances": "Illustrative only.",
+  "variation": "One fictional couple, no genetics changes.",
+  "sourceStatus": "Founder directed continuation; exact accepted turnaround governs identity."
+}
