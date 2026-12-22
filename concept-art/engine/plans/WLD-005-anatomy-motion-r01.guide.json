@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-005-anatomy-motion-r01",
+  "planSha256": "1f1fc964b9da29fdfe3c21851840b9f7531dc937096ab44d51e9a69d3feafe50",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-005 frog from COL-023: a squat, rounded handcrafted olive-moss green felt frog, large slightly protruding dark bead eyes in amber-gold rims (two eyes on top-front of head, never on stalks), subtle raised yellow-ochre oval spots scattered across shoulders and back, broad short head with simple natural mouth line, pale cream plush throat and belly, two tiny nostrils, four limbs only: short forelegs with four rounded digits each, powerful folded hindlegs with five rounded subtly webbed toes each. No tail, no wings, no anthropomorphic hands, no clothing, no magical glow. Same silhouette, spots, eye placement and proportions across all views. Crouched at pond edge, small and gentle.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Olive felt",
+      "hex": "#7C824D",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Ochre spots",
+      "hex": "#D8B259",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cream wool",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Dark bead",
+      "hex": "#3E302A",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Pond teal",
+      "hex": "#87BDBD",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Canonical frog identity/relative scale",
+      "required": true
+    },
+    {
+      "id": "dock",
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "role": "Twilight pond habitat, not current resident or geometry authority",
+      "required": true
+    },
+    {
+      "id": "pond",
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "role": "Accepted pond-edge plants and waterline context",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Round moss felt frog crouch, two bead eyes, cream throat, four visible limbs.",
+      "purpose": "Front",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same silhouette and back spots, fold of hind legs.",
+      "purpose": "Three-quarter",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True lateral one near eye; foreleg, folded hindleg, natural far-side occlusion.",
+      "purpose": "Side",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Back",
+      "required": true,
+      "subject": "Back spots and folded rear thighs, no rear face.",
+      "purpose": "Back",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Small frog on rock beside matte felt resident boot, lily pad nearby.",
+      "purpose": "Relative scale",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Fold and extension",
+      "required": true,
+      "subject": "Amphibian alternative: two natural hindleg fold and extension poses, no wings.",
+      "purpose": "Fold and extension",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Feet and digits",
+      "required": true,
+      "subject": "Clearly separated forefoot four rounded digits; hindfoot five shallow webbed digits.",
+      "purpose": "Feet and digits",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Proposed joint separation",
+      "required": true,
+      "subject": "Schematic belly-to-ground and limb overlap, not measured.",
+      "purpose": "Proposed joint separation",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Crouched frog on mossy rock, four limbs naturally supported.",
+      "purpose": "Rest",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Small frog near bank in wide dusk pond dock context.",
+      "purpose": "Distance",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still crouch with optional subtle visual ripple cue.",
+      "purpose": "Quiet static",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Key pose 1",
+      "required": true,
+      "subject": "Resting crouch.",
+      "purpose": "Key pose 1",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Key pose 2",
+      "required": true,
+      "subject": "Compress thighs and lower body before hop.",
+      "purpose": "Key pose 2",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Key pose 3",
+      "required": true,
+      "subject": "Push off both hind feet; forefeet lift.",
+      "purpose": "Key pose 3",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Key pose 4",
+      "required": true,
+      "subject": "Short gentle hop, hindlegs extended back.",
+      "purpose": "Key pose 4",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Key pose 5",
+      "required": true,
+      "subject": "Forefeet touch first, rear feet return and fold.",
+      "purpose": "Key pose 5",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Rounded toes naturally grounded on damp rock.",
+      "purpose": "Contact",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Rear toes release from rock at end of push.",
+      "purpose": "Release",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Forefoot landing contact followed by hindleg fold.",
+      "purpose": "Return",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Moss felt and spots",
+      "required": true,
+      "subject": "Olive wool with raised yellow-ochre spots.",
+      "purpose": "Moss felt and spots",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Cream belly and bead eye",
+      "required": true,
+      "subject": "Cream fine plush, amber rim dark bead eye.",
+      "purpose": "Cream belly and bead eye",
+      "from": "WLD-005-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "dock",
+        "pond"
+      ]
+    }
+  },
+  "open": [
+    "Actual geometry, limb and toe clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.",
+    "Founder artistic acceptance pending."
+  ]
+}

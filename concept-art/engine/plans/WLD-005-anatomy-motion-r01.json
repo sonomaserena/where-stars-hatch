@@ -1,0 +1,27 @@
+{
+  "code": "WLD-005",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Frog anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "fe5f685431e306d315f515d33aec7d7256c168d5"
+    },
+    {
+      "path": "concept-art/scenes/CF-05A-the-lantern-dock.png",
+      "commit": "fe5f685431e306d315f515d33aec7d7256c168d5"
+    },
+    {
+      "path": "concept-art/environment/COL-038-overview-r01.png",
+      "commit": "fe5f685431e306d315f515d33aec7d7256c168d5"
+    }
+  ],
+  "identity": "Exact WLD-005 frog from COL-023: a squat, rounded handcrafted olive-moss green felt frog, large slightly protruding dark bead eyes in amber-gold rims (two eyes on top-front of head, never on stalks), subtle raised yellow-ochre oval spots scattered across shoulders and back, broad short head with simple natural mouth line, pale cream plush throat and belly, two tiny nostrils, four limbs only: short forelegs with four rounded digits each, powerful folded hindlegs with five rounded subtly webbed toes each. No tail, no wings, no anthropomorphic hands, no clothing, no magical glow. Same silhouette, spots, eye placement and proportions across all views. Crouched at pond edge, small and gentle.",
+  "materials": "Moss sage and olive felt body with ochre stitched/appliqued raised spots; cream fine plush belly, pale gold eye rims, dark brown bead eyes, soft amber toes. Matte felt and wool; damp scene only suggests gentle water beads, never slimy skin/plastic. CF-05A dock pond and COL-038 lily pads/reeds are contextual reference.",
+  "scale": "Illustrative small amphibian larger than snail/insects, smaller than bird/mammal and resident. A frog fits comfortably on a lily pad or pond rock, beside a felt resident boot, not a giant pet. Wander distance a tiny green shape at bank with subtle ripple; Look Closer readable; no measured thresholds.",
+  "states": "Dusk/night and rain, sometimes day in warmer seasons or suitable weather, intermittent; retain existing dock clue and encounter. Quiet crouch, gentle short hop, land and settle, optional intermittent soft croak (not constant, no mandatory audio), still visual equivalent and no forced motion. No harmful interaction and no new encounter mechanics.",
+  "clearances": "Proposed leg fold and extension: compact forelegs are distinct from thick powerful hind thighs, knees and long folded ankles; four toes on front feet and five webbed rear toes. No duplicated limbs, no knees bending backward incorrectly; belly, feet and rock contact, toe clearances and waterline illustrative, no measured rig geometry.",
+  "variation": "Same frog throughout, consistent ochre spot pattern; damp/dry habitat only.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
