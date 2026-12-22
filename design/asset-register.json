@@ -3838,12 +3838,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-WLD-01",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/COL-023-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-023-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_3e03dc8fb23081918c0649aea6825df5). Momo and independent Selvedge opened the exact final PNG and four approved references; PASS. All 16 named identities, needle-felt materials and distinctive silhouettes; corrected both snails' eyestalks, short feelers and relative scale. Four material macros, six palette swatches and day/night habitat views. Some insect legs and far moth eye naturally occluded; no exact anatomy, motion, scale measurements, scheduling or runtime validation."
     },
     {
       "id": "WLD-001-anatomy-motion",

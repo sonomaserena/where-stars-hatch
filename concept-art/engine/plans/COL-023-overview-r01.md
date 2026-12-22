@@ -1,6 +1,6 @@
 # COL-023 — Wildlife overview r01
 
-- Status: `approved` for rendering under founder's continuation (2026-12-22, Sentinel_c092710ca34881919089caa85ef0dbee); artistic acceptance separate.
+- Status: `art-approved` (founder acceptance 2026-12-22, Sentinel_3e03dc8fb23081918c0649aea6825df5).
 - Assignment: COL-023-overview, required wildlife group, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-023-overview-r01.png`.
 - Pinned source: `ca7c5864f69df2170e8d01216a2eb32f4d4a017c`.
@@ -79,4 +79,11 @@ Handcrafted Celestial Folkcraft: fine needle-felt wool, woven translucent insect
 ## Open items
 
 - Non-blocking: Individual anatomy, motion, relative geometry, optical readability, scheduling and runtime require later focused studies and validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and visual review
+
+Founder accepted 2026-12-22 (Sentinel_3e03dc8fb23081918c0649aea6825df5). Momo and independent Selvedge opened the exact final PNG and four approved references; PASS. All 16 named identities, needle-felt materials and distinctive silhouettes; corrected both snails' eyestalks, short feelers and relative scale. Four material macros, six palette swatches and day/night habitat views. Some insect legs and far moth eye naturally occluded; no exact anatomy, motion, scale measurements, scheduling or runtime validation.
+
+- File: `concept-art/environment/COL-023-overview-r01.png`
+- SHA-256: `5fa95185be95482829d9884724ad17bf777b42f8828720ab025147f3d8d225ec`
+- Bytes: 2563545

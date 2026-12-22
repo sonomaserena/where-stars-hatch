@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-023-overview-r01",
-  "planSha256": "bfb9096fa9dabf509afbc6c515ce5fd8468409bc048c35cd3a7a1ca3e3972f02",
+  "planSha256": "ef57a588113adfbbccfbb4a0678dd5fabe856d9f921a07b21fcb34c0e246bf9c",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -289,7 +289,6 @@
     }
   },
   "open": [
-    "Individual anatomy, motion, relative geometry, optical readability, scheduling and runtime require later focused studies and validation.",
-    "Founder artistic acceptance pending."
+    "Individual anatomy, motion, relative geometry, optical readability, scheduling and runtime require later focused studies and validation."
   ]
 }
