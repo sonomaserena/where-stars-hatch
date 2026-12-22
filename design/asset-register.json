@@ -3326,11 +3326,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-TER-01",
       "planPaths": [
         "concept-art/engine/plans/COL-011-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-011-overview-r01.png",
+        "concept-art/environment/COL-011-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and Selvedge reviewed exact artwork against six terrain references. Four families, 20 matched surface/state views, six palette chips, unitless scale, four cross-sections and joins, illustrative phone read. Continuous paving distinct from isolated stepping stones. No measured geometry, tiling, texture, collision or device acceptance."
     },
     {
       "id": "COL-012-overview",
@@ -3344,11 +3349,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-TER-02",
       "planPaths": [
         "concept-art/engine/plans/COL-012-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/COL-012-overview-r01.png",
+        "concept-art/environment/COL-012-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and Selvedge reviewed exact artwork against six terrain references. Pond bank and snow edge, dry/wet/frost, open water and exposed route. Corrected snow section, map note and snowy roof. Six chips, three weather contexts and illustrative phone read. No measured geometry, tiling, texture, collision or device acceptance."
     },
     {
       "id": "ARC-001-exterior",

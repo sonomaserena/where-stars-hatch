@@ -1,6 +1,6 @@
 # COL-011 — Path kit overview r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, message Sentinel_760a8d43b6d48191b8c2342cc05d9d5f). Artistic acceptance separate.
+- Status: `art-approved` by founder on 2026-12-22; concept art only.
 - Category: terrain; assignment `COL-011-overview`; required group; revision 1, no prior sheet.
 - Intended outputs: `concept-art/environment/COL-011-overview-r01.png`, `concept-art/environment/COL-011-overview-r01-page-2.png`.
 - Pinned source: `b1e6a05bdbac306d82f7d4800da4e627cd5c8a03`.
@@ -32,7 +32,7 @@ Source images visually examined, exact Git blobs: LM-03-paths-rests-and-waymarks
 
 ## Exact Studio arrangement
 
-Page 1: Four rows TER-001 through TER-004; columns tiled top, oblique patch, dry/wet/frosted comparison (three matched thumbnails); a relative unitless 0–1 specimen ruler and four color/material swatches.
+Page 1: Four rows TER-001 through TER-004; columns tiled top, oblique patch, dry/wet/frosted comparison (three matched thumbnails); a relative unitless 0–1 specimen ruler and six color/material swatches.
 
 Page 2: Four cross-section/edge cards with plausible layers, labels and flat walking surfaces; four transition strips (dirt/turf, dirt/continuous stone, stone/stepping, sand/dirt) plus compact phone read showing contiguous path and separated stepping-stone route on turf. Small neutral/raking comparison and map-intent note. No production sizes or tested navigation.
 
@@ -69,9 +69,18 @@ Page 2: Four cross-section/edge cards with plausible layers, labels and flat wal
 
 ## Image-generation brief
 
-Render two coordinated 3:2 landscape concept sheets, parchment ground, dark mulberry ink labels, slim muted gold rules and tactile handcrafted surface imagery. Page 1: Four rows TER-001 through TER-004; columns tiled top, oblique patch, dry/wet/frosted comparison (three matched thumbnails); a relative unitless 0–1 specimen ruler and four color/material swatches. Page 2: Four cross-section/edge cards with plausible layers, labels and flat walking surfaces; four transition strips (dirt/turf, dirt/continuous stone, stone/stepping, sand/dirt) plus compact phone read showing contiguous path and separated stepping-stone route on turf. Small neutral/raking comparison and map-intent note. No production sizes or tested navigation. Dirt is compacted warm brown with fine speckle; stone path is a continuous flush tessellated irregular rounded rose-gray fieldstone surface with narrow mortar/soil joints; stepping stones are large separated low oval/irregular warm pink-gray slabs embedded in moss-sage turf, route continues between (LM-03, CF-01); sand is fine pale honey/cream matte grains with soft subtle ripples, no beach props. Match accepted COL-010 soil and pond material and LM-03 rounded stone. Each material in dry, wet and frosted state; preserve path footprint and material identity. Wet is subtly darker and muted, no mirror-gloss or deep puddles. Frost along margins with actual walking surface readable; no navigation blocker. Use the exact attached reference art as style and surface authority; no invented asset IDs, no gameplay screenshot layouts or third-party assets. Clear legible typography; scale and phone inset illustrative only. Preserve material identities and orientation between views. QA check all labels, no missing panels, continuity of surface/route and waterline, snow remains ordinary winter with exposed route, no technical acceptance. 
+Render two coordinated 3:2 landscape concept sheets, parchment ground, dark mulberry ink labels, slim muted gold rules and tactile handcrafted surface imagery. Page 1: Four rows TER-001 through TER-004; columns tiled top, oblique patch, dry/wet/frosted comparison (three matched thumbnails); a relative unitless 0–1 specimen ruler and six color/material swatches. Page 2: Four cross-section/edge cards with plausible layers, labels and flat walking surfaces; four transition strips (dirt/turf, dirt/continuous stone, stone/stepping, sand/dirt) plus compact phone read showing contiguous path and separated stepping-stone route on turf. Small neutral/raking comparison and map-intent note. No production sizes or tested navigation. Dirt is compacted warm brown with fine speckle; stone path is a continuous flush tessellated irregular rounded rose-gray fieldstone surface with narrow mortar/soil joints; stepping stones are large separated low oval/irregular warm pink-gray slabs embedded in moss-sage turf, route continues between (LM-03, CF-01); sand is fine pale honey/cream matte grains with soft subtle ripples, no beach props. Match accepted COL-010 soil and pond material and LM-03 rounded stone. Each material in dry, wet and frosted state; preserve path footprint and material identity. Wet is subtly darker and muted, no mirror-gloss or deep puddles. Frost along margins with actual walking surface readable; no navigation blocker. Use the exact attached reference art as style and surface authority; no invented asset IDs, no gameplay screenshot layouts or third-party assets. Clear legible typography; scale and phone inset illustrative only. Preserve material identities and orientation between views. QA check all labels, no missing panels, continuity of surface/route and waterline, snow remains ordinary winter with exposed route, no technical acceptance. 
 
 ## Open items
 
 - Non-blocking: Actual repeat, scale, physical construction, texture maps, shader, collision, accessibility and device testing remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Non-blocking: Founder artistic acceptance complete; technical validation separate.
+
+## Artistic acceptance and visual QA
+
+Founder accepted both pages 2026-12-22. Momo and Selvedge reviewed exact artwork against six terrain references. Four families, 20 matched surface/state views, six palette chips, unitless scale, four cross-sections and joins, illustrative phone read. Continuous paving distinct from isolated stepping stones. No measured geometry, tiling, texture, collision or device acceptance.
+
+- `concept-art/environment/COL-011-overview-r01.png`: 3260497 bytes, SHA-256 `5ed1798286db1b80fbd2da05eea4c313094e42aea95a4a83cb6b3829959aef81`.
+- `concept-art/environment/COL-011-overview-r01-page-2.png`: 3032788 bytes, SHA-256 `25dcba262ce1cfd8de423c95b70357732229c4b91d90d433950ba0a96a4387cd`.
+
+Independent Selvedge PASS. Section relief illustrative, context crop not a navigation or architecture plan, accepted cottage authority unchanged. Surface-map note refers to future validation. No new game assets or runtime change.
