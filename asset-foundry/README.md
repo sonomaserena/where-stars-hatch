@@ -4,6 +4,8 @@ Founder-approved internal toolkit (D-020). It exists to remove repetitive work d
 
 ## Start here on every new or materially revised 3D asset
 
+For anything players see, follow the [Folkcraft Flow](folkcraft-flow/SKILL.md) (D-078). It gives the order of work and when Serena looks. The steps below are the technical checks inside its steps 3 and 5.
+
 1. Verify the current assignment, source revision, tool versions, permissions, approved master and remaining credit limit. Reuse proven components first.
 2. Copy [asset-record.json](templates/asset-record.json) into the existing asset's working/record directory (not the template); fill the actual contract, allowed connections, clearances and motion. Keep paths relative to the repo root. Record a fresh evidence path and note for each pass. Before paid generation or final modeling, run the preflight record check.
 3. Make the cheapest open blockout/technical reference and save an immutable checkpoint. Inspect geometry, use the Blender report, and record additional asset-specific clearance/attachment evidence. Run the geometry record check before rigging. Repair or reject failed geometry.

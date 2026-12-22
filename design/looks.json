@@ -1,0 +1,81 @@
+{
+  "about": "What each character in the game has to look like, and whether it does. How it's used: asset-foundry/folkcraft-flow/SKILL.md. States: matches (needs Serena's own words), drifted, unchecked.",
+  "looks": [
+    {
+      "id": "axolotl-hatchling",
+      "model": "assets/hatchlings/hatchling-axolotl-felt.glb",
+      "sha256": "07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22",
+      "target": "concept-art/companions/CH-07-hatchling-turnaround-r01.png",
+      "newer": "design/animation-references/axolotl-felt-dress-rehearsal.mp4",
+      "motion": "design/animation-references/axolotl-turn-readable-01.mp4",
+      "state": "matches",
+      "note": "Serena, on her phone in the game, December 22, 2026: \"She looks so good!\" She hasn't said how smoothly Look Closer runs."
+    },
+    {
+      "id": "fox-hatchling",
+      "model": "assets/hatchlings/hatchling-fox.glb",
+      "sha256": "9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d",
+      "target": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
+      "state": "drifted",
+      "note": "Yellow where the sheet is burnt orange, smooth where it is woolly curls. Paws have no cocoa, eyes are violet-black, the ears lack their stitched rims, and the bib is a painted patch instead of a felt collar."
+    },
+    {
+      "id": "bear-hatchling",
+      "model": "assets/hatchlings/hatchling-bear.glb",
+      "sha256": "d8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277",
+      "target": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
+      "state": "drifted",
+      "note": "Pale mustard where the sheet is warm honey brown. Smooth, with no wool or stitching. Ears lack their scalloped felt lining, the muzzle is a painted patch, and it has a long tail where the sheet has a round one."
+    },
+    {
+      "id": "bunny-hatchling",
+      "model": "assets/hatchlings/hatchling-bunny.glb",
+      "sha256": "808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da",
+      "target": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
+      "motion": "design/animation-references/bunny-hatchling-motion-reference.mp4",
+      "state": "drifted",
+      "note": "Cold white where the sheet is warm cream. No wool, no stitching, small flat cheeks, violet-black eyes, and ears without their felt lining."
+    },
+    {
+      "id": "fox-budling",
+      "model": "assets/budlings/budling-fox.glb",
+      "sha256": "704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997",
+      "target": "concept-art/companions/CH-34-turnaround-r01.png",
+      "state": "drifted",
+      "note": "Paler and yellower than the sheet, with no curls. The leafy felt ruff, the cream flame on the tail and the leaf buds are simplified. Eyes are violet-black."
+    },
+    {
+      "id": "bunny-budling",
+      "model": "assets/budlings/budling-bunny.glb",
+      "sha256": "a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3",
+      "target": "concept-art/companions/CH-28-turnaround-r01.png",
+      "motion": "design/animation-references/bunny-budling-motion-reference.mp4",
+      "state": "drifted",
+      "note": "Cold white where the sheet is warm cream. No wool or stitching. The ears lack their ornaments and rosy lining, and the buds are plain petals without veins."
+    },
+    {
+      "id": "player",
+      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
+      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "target": "concept-art/wardrobe/CH-10-player-base-and-skin-tones.png",
+      "state": "unchecked",
+      "note": "The shared test doll. Not yet compared with the sheet."
+    },
+    {
+      "id": "angler",
+      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
+      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "target": "concept-art/characters/CH-01-identity-turnaround-r01.png",
+      "state": "unchecked",
+      "note": "Played by the shared test doll. Not yet compared with the sheet."
+    },
+    {
+      "id": "mrs-birdsong",
+      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
+      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "state": "unchecked",
+      "note": "Played by the shared test doll. Not yet compared with the sheet."
+    }
+  ]
+}

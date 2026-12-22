@@ -118,6 +118,15 @@ The study shows how a whole character moves, for whoever models and rigs it. The
 
 Pilcrow puts finished takes in the workshop's Drive folder and reports on the crosswalk. Check the allowance first, and stop if a take would cost anything beyond the subscription. A study is a motion reference. It isn't approved art, it never ships, and nobody posts it publicly. The articulation sheet, Gate 1 and Serena's acceptance work as before.
 
+## After the clip
+
+The Workshop is step 2 of the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) ([D-078](../design/decisions.md#d-078--the-folkcraft-flow)), which takes a character from its sheet to the game. Two things come out of every clip:
+
+- **The movement**, as described on this page.
+- **The look.** Read how the wool catches light, how soft the shape is and how the eyes sit. Tell Serena what the clip shows better than our model does. The felt axolotl began this way: she loved the look of a dress rehearsal, and it became the target. When she loves one, record it as `newer` in [design/looks.json](../design/looks.json).
+
+`asset-foundry/folkcraft-flow/tools/look.py --clip` puts a clip's stills beside the game's model.
+
 ## A pilot, mostly free
 
 1. **The axolotl turn (no credits). Built and accepted December 21, 2026.** When the body turns, the frills now swing back against the turn, and their tips lean further. When the turn stops, they spring back, overshoot a little and settle, roots first and tips last, as in the paddle clip. The same code runs in the evening and in Look Closer, and reduced motion turns it off. It's in `makeTrail()` and `TRAIL` in [game/src/core/creatures.js](../game/src/core/creatures.js), with tests in `game/test/creatures.test.js`. The top two frills on each side bend along their length. The lowest moves as one piece, because its end bone carries no felt, so bending it would need new skin weights. Serena tested it on her phone and approved it as built ([D-070](../design/decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)).

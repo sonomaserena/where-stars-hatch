@@ -555,7 +555,7 @@ The two bunny clips stand as made. This doesn't approve them as art, order retak
 
 ## D-077 · The felt axolotl joins the game
 
-**December 22, 2026. Serena said yes to putting her in the game and on the private test page. How she looks there awaits her phone check.** The axolotl Hatchling is now the [felt axolotl](../experiments/felt-axolotl/README.md), in place of `hatchling-axolotl.glb`, which stays in the repository unused.
+**December 22, 2026. Serena said yes to putting her in the game and on the private test page. She accepted the look on her phone the same day: "She looks so good!" She hasn't yet said how smoothly it runs.** The axolotl Hatchling is now the [felt axolotl](../experiments/felt-axolotl/README.md), in place of `hatchling-axolotl.glb`, which stays in the repository unused.
 
 - **Her look.** The approved shaders are used as they are, in the light coat, in the garden, Look Closer and the Bond Book. With no charts she is painted exactly as approved.
 - **Colours.** Her felt leans to her two people's colours by the same amounts as before. Where two dyes would mix to brown (sage over rose), the lost colour is given back in that person's hue. Her blush stays her own.
@@ -563,3 +563,15 @@ The two bunny clips stand as made. This doesn't approve them as art, order retak
 - **Movement.** Her accepted sit, blink, waddle and nap, with the game's expressions, pats and follow-through (D-070, D-072). On her cushion she dozes sitting up, so the blanket fits.
 - **Light.** She takes most of the garden's dimming and tint, less than everything around her, so she still reads as herself at night. The nearest lantern warms her.
 - **Known differences from the other three.** She has a soft shadow under her instead of a cast one, and trees don't shade her. The axolotl Budling is still the hatchling drawn larger with wing buds.
+
+## D-078 · The Folkcraft Flow
+
+**December 22, 2026. Founder direction.** After seeing the felt axolotl in the game, Serena asked for the way she was made to become a flow, so the other creatures, the residents and everything else in the game match her vision and Celestial Folkcraft. She added that the [Animation Workshop](../research/animation-workshop.md) is vastly important to it, because that is how the axolotl began.
+
+- **The flow.** [Seven steps](../asset-foundry/folkcraft-flow/SKILL.md): meet the art, film it, build it outside the game, show Serena, bring it in unchanged, show her again, pass on what was learned. She is needed twice. It sets the order of work and uses the Asset Foundry's checks and the Workshop's templates as they are.
+- **The Workshop comes before building, and its clips are read for the look as well as the movement.** A clip's look becomes a target only when she says she loves it.
+- **The ledger.** [looks.json](looks.json) records what each character must match and where it stands. A test fails if a companion's model changes without its entry.
+- **Where things stand.** One of six companion models matches its art. The fox, bear and bunny Hatchlings and the fox and bunny Budlings have drifted ([side by side](look-check/2026-12-22-companions-beside-art.jpg)). The player, the Angler and Mrs. Birdsong are played by the test doll and haven't been compared yet.
+- **Not everything is fluffy.** Residents keep their fine smooth felt ([doll skin](doll-skin.md)). Only the companions' plush felt is proven so far. For every other craft, the first one she accepts sets the standard.
+
+This doesn't start any rebuild, or authorize spending beyond Muse's subscription.

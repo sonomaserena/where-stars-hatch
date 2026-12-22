@@ -1,0 +1,79 @@
+---
+name: folkcraft-flow
+description: "Make or remake anything a player sees in Where Stars Hatch so it matches Serena's approved art and the Celestial Folkcraft look: companions at every age, residents, the player, animals, props and places. Use when asked to build, rebuild, fix or check how something looks in the game, or to bring a character from its sheet or its Animation Workshop clip into the game. Not for drawing concept sheets, writing player text, or flowers (use the Botanical Foundry)."
+---
+
+# The Folkcraft Flow
+
+How the felt axolotl was made, written down so everything else in the game can be made the same way. Serena loved her in a [Muse clip](../../design/animation-references/README.md) first, then as a test model, then in the game. She came out right because each step chased a picture Serena already loved.
+
+**One rule holds it together: Serena's latest word leads, then her approved art, then the model** ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). The taste behind it is [Celestial Folkcraft](../../design/celestial-folkcraft.md). This page is the order of work. It doesn't replace the [Asset Foundry](../README.md)'s checks.
+
+## The flow
+
+Work on one character or thing at a time, from start to finish.
+
+1. **Meet the art.** Open the approved sheet and look at it properly. Write down the five or six things that make this one itself, such as the fox's burnt orange, woolly curls and cocoa paws. Check [the ledger](../../design/looks.json) for where it stands and what Serena has said.
+2. **Film it.** This is the [Animation Workshop](../../research/animation-workshop.md), and it comes before any building. Ask Muse for [the motion study](../../research/animation-workshop.md#the-motion-study), or use the one on file. Read the clip twice: once for movement (what moves, where it bends, what settles late), and once for the look (how the wool catches light, how soft the cheeks are, how the eyes sit). If Serena loves how a clip looks, that look becomes the target beside the sheet. The ear patterns and colours in a clip belong to a sample couple, so don't copy them.
+3. **Build it outside the game.** Start in `experiments/`, as the [felt axolotl](../../experiments/felt-axolotl/README.md) did, so nothing in the game limits it. Go in this order: the whole shape in plain felt, then the colours, the face, the wool, and the yarn and stitching last. Put it beside the sheet and the clip every round. If the shape is wrong, rebuild the shape. Give it bones for everything the clip showed moving, and keep the gaps the [negative-space standard](../../research/hybrid-asset-production-plan.md#41-mandatory-negative-space-and-articulation-protocol) asks for.
+4. **First look, on Serena's phone.** Put it on a private web page that opens in Safari, able to turn, blink, walk and nap. Her phone can't open Claude artifacts. Don't start on the game until she loves it.
+5. **Bring it into the game unchanged.** Use the same shaders and colours, lit by the garden. Then connect what makes it a couple's own: colours, Moon marks, Venus patterns and tail. Add all fourteen expressions, the late-settling ears and tail, and the choices in the Test room. Run the pictures below, the Foundry's checks and the tests for what changed.
+6. **Second look, in the game, on her phone.** Tell her anything that was left out, in the same message. When she accepts it, put her words and the date in the ledger.
+7. **Pass it on.** Add what worked and what didn't to this page. If a movement still feels off, film it from the game and ask Muse for a dress rehearsal in felt.
+
+Steps 4 and 6 are the only times Serena is needed. Everything else is ours to do.
+
+## The pictures
+
+Run these from the repository root, after `npm ci` in `game/`. They use software rendering, so they show the look and say nothing about speed.
+
+```sh
+# the sheet's four views above, the game's below, at one size
+python3 asset-foundry/folkcraft-flow/tools/look.py fox
+python3 asset-foundry/folkcraft-flow/tools/look.py bunny --stage budling
+# a Workshop clip above, the game below
+python3 asset-foundry/folkcraft-flow/tools/look.py bunny --clip design/animation-references/bunny-hatchling-motion-reference.mp4 --at 1,10,12.5,24
+# eight moods, eight colour pairs, or four times of day
+python3 asset-foundry/folkcraft-flow/tools/look.py axolotl --set moods
+# the real game, through the Test room
+(cd game && node build.mjs) && python3 asset-foundry/folkcraft-flow/tools/garden.py axolotl
+```
+
+They cover the companions. Residents and props need their own framing the first time one goes through.
+
+![Approved art above, the game below, December 22, 2026](../../design/look-check/2026-12-22-companions-beside-art.jpg)
+
+## What Serena has loved, and what she hasn't
+
+Read this before making choices the sheet doesn't settle.
+
+- **Loved:** big low eyes, round cheeks and plump frills. Real wool standing off the surface, with loose threads at the edges. Brown stitched eyes with two soft highlights. Yarn trim and a seam down the middle that look sewn. A dozing face with curved lashless lids.
+- **Not this:** smooth clay or plastic shine. Hard facets. A wool pattern printed on, which read as freckles. Violet-black eyes. Bright white or yellow felt where the sheet is warm.
+- **Colours stay fresh.** Two people's colours can mix to brown. `fresh()` in `game/src/core/felt.js` gives the lost colour back.
+- **Night keeps its little ones readable.** They dim with the garden, a bit less than what's around them, and a lantern warms them.
+
+## What each kind of thing is made of
+
+Same flow, different craft. Not everything should be fluffy.
+
+| Kind | Made of | How far it's proven |
+| --- | --- | --- |
+| Companions | Plush felt, loose wool, yarn, stitched eyes | Proven on the axolotl Hatchling. `wool()`, `fresh()` and `game/src/render/felt.js` are ready to share. Her frills, trims and pose in `game/src/core/felt.js` are hers alone. |
+| Human residents and the player | Fine smooth felt with no fuzzy halo ([doll skin](../../design/doll-skin.md)), real knits and corduroy, yarn hair and beards | Not yet. The first resident through sets the look. Check the deepest skin tone first. |
+| Button | Felt and wool bird | Not yet. Start from the companions' wool. |
+| Wisp | Gauze | Not yet. |
+| Flowers | Layered felt petals | The [Botanical Foundry](../botanical-foundry/SKILL.md) has its own proven path. |
+| Trees, ground, cottage, furniture and props | Felt foliage, painted wood, shingles, stone, ceramic, brass, quilts | Starting recipes only, in the [material library](../materials/library.json). The first of each kind Serena accepts becomes the one the rest match. |
+
+Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on screen. Keep it for companions and for things seen up close. Scenery gets its softness from shape and surface.
+
+## The ledger
+
+[`design/looks.json`](../../design/looks.json) lists each character in the game, the art it has to match, and whether it does: `matches`, `drifted` or `unchecked`. `matches` needs Serena's own words. `game/test/looks.test.js` fails if a companion's model changes and its entry doesn't, so nobody can swap one in without going back to the art. Add an entry when anything new goes in.
+
+## What the first one taught us
+
+- The shaders carried over to PlayCanvas exactly. There was nothing to rebuild.
+- "Accepted" on an old build had come to mean "don't touch", and it was protecting models that never matched their sheets.
+- Outside the game first was right. The look got settled without the old model or the old rules in the way.
+- Budlings and Blooms have their own approved sheets. A bigger Hatchling is a stand-in, not a finished age.

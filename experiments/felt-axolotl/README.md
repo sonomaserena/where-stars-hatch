@@ -19,6 +19,8 @@ The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/d
 
 Checked December 22, 2026, in the built game through the Test room, in desktop Chromium with software rendering at phone size: afternoon, sunset, dusk, night, Look Closer by day and night, the doormat nap, the cushion and blanket, wing buds, a carried apple, a hatching, and growing up with its Bond Book portrait. All fourteen expressions were drawn in the game’s renderer. No page errors.
 
+**Serena accepted the look in the game, on her phone, December 22, 2026:** "She looks so good!" How she was made is now the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md).
+
 **Not checked:** speed on a phone, and the Foundry's measured clearance tests. Clearance was judged by eye from these pictures and the earlier test page.
 
 ## Engine check
