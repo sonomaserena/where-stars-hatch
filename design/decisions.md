@@ -500,3 +500,8 @@ Pilot step 1, the axolotl's frill follow-through, is accepted ([D-070](#d-070--t
 
 **Same day, founder direction:** Muse is a working member of the workshop, not a tool Serena operates. Its subscription is there to be used. Workshop agents write Muse's requests and send them through the agents' crosswalk once Muse is connected. They use clips within the subscription's allowance without asking her each time. Only spending beyond the subscription needs her OK. Clips remain reference only. Adoption doesn't authorize re-skinning or replacing accepted models, building Bramble's model, or deployment beyond the private test page.
 
+## D-072 · Hatchlings blink as they look round, and their tails follow late
+
+**December 22, 2026. Founder-accepted on her phone.** Serena tested the published build (`game-3c95af46f1`, commit `5a82fd4`) on her phone and approved it. Every hatchling and both budlings blink once as a turn gets going, and the tail comes into line just after the body stops. Small shuffles don't bring a blink, and reduced motion turns both off. The settings are `TURN_BLINK` and `TAIL_TRAIL` in `game/src/core/creatures.js`, unchanged from the published build. The axolotl's frills stay as accepted in [D-070](#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted).
+
+The motion came from Muse's [readable axolotl clip](animation-references/README.md), made to the [Animation Workshop's](../research/animation-workshop.md) brief. This approval covers this motion only.
