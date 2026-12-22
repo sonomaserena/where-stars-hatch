@@ -5127,13 +5127,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-16-capes.png"
+        "concept-art/wardrobe/CH-16-collection-r01.png",
+        "concept-art/wardrobe/CH-16-collection-r01-page-2.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-16-collection-r01.md"
-      ]
+      ],
+      "note": "LW96: Founder accepted both exact r01 pages 2026-12-22. Six original capes, four fastenings and six drape/connection states. Original source plate retained unchanged for provenance, not competing active assignment. Concept only; fit, attachment and motion unverified."
     },
     {
       "id": "COL-025-overview",

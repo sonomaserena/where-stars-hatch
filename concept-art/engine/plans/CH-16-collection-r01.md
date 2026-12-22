@@ -1,6 +1,6 @@
 # CH-16 — Player cape collection | r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-16-collection`; required group; `collection-lineup@1`.
 - Intended artwork: `concept-art/wardrobe/CH-16-collection-r01.png` and page-2 PNG. [Brief](CH-16-collection-r01.json) · [Guide](CH-16-collection-r01.guide.json). Source `e2cf2da4f8e8d5dfa402f42404fdf474217a8a57`.
 
@@ -44,3 +44,10 @@ Verify six exact source capes, shoulder placement and connected cloth, no abnorm
 ## Open items
 
 - Non-blocking: neck opening, clasp mechanics, clearance across poses, full-body rig, drape and actual runtime motion unverified. No new game files or implementation.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both exact pages. Momo and Selvedge independently reopened final images alongside original CH-16 and CH-10 references. Six original capes, four closures and six connection/drape studies; exact recognisable CH-10 silhouette; petal cape is overlapping fabric, not wings. On P2 the rose cloak now has consistent pleated skirt hem and footwear front/back, the still alternative shows the same wearer with the cape at rest, corrected header. Twirl retains connected shoulder cloth and plausible limbs, neckline and separate clasp visible in open-construction intent. Minor motif positioning varies with perspective; hood interior, clip/clasp mechanism, physical fit and animation remain unverified. Original plate retained unchanged as historical source, not competing active assignment.
+
+- `CH-16-collection-r01.png`: 2276102 bytes; SHA-256 `2188c17d3c4d683d12d01d97274e8c0f7b1a0e445726a31c978f2007c3403a86`.
+- `CH-16-collection-r01-page-2.png`: 2133846 bytes; SHA-256 `7d90c067997eb72c60e77ff0cdc3904a43aac332538f86206dec98e264bb3d6f`.
