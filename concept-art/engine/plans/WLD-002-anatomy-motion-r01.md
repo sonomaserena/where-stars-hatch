@@ -1,6 +1,6 @@
 # WLD-002 — Moth anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_8a7501ed2514819196358fed9e5bf165); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_dbe1b785aca481918d55a2d7b75e732a).
 - Assignment: WLD-002-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-002-anatomy-motion-r01.png`.
 - Pinned source: `80fe18a4d61e8a34f8d88129627ffd05351626fe`.
@@ -72,4 +72,9 @@ Concept art only; no live model/rig authority.
 ## Open items
 
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-002-anatomy-motion-r01.png`
+- SHA-256: `e166ad305a222271ccf25dcc0e1120dea5b91aff1bf3a8fd74a55a54430ac682`; 2661067 bytes.
+- Founder accepted 2026-12-22 (Sentinel_dbe1b785aca481918d55a2d7b75e732a). Momo and independent Selvedge visually reopened exact final PNG and approved references; PASS. Cream wool body, lavender wings, fixed crescent/star pairing, two pairs of wings, six thoracic legs, two feather antennae. Corrected back motif orientation, distance-scale moth, and no audible wingbeats note. Distinct side profile, five poses, bark contact, static alternative and six swatches. Nonblocking stylized dorsal eyes, far-side leg occlusion and sheet-view left/right conventions; visual motif pairing governs. No measured roots, clearances, topology, rig, motion timing, device or gameplay validation.

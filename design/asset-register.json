@@ -3880,10 +3880,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/WLD-002-anatomy-motion-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/WLD-002-anatomy-motion-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_dbe1b785aca481918d55a2d7b75e732a). Momo and independent Selvedge visually reopened exact final PNG and approved references; PASS. Cream wool body, lavender wings, fixed crescent/star pairing, two pairs of wings, six thoracic legs, two feather antennae. Corrected back motif orientation, distance-scale moth, and no audible wingbeats note. Distinct side profile, five poses, bark contact, static alternative and six swatches. Nonblocking stylized dorsal eyes, far-side leg occlusion and sheet-view left/right conventions; visual motif pairing governs. No measured roots, clearances, topology, rig, motion timing, device or gameplay validation."
     },
     {
       "id": "WLD-003-anatomy-motion",
