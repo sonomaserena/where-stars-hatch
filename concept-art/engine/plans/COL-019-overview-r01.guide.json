@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-019-overview-r01",
-  "planSha256": "748c30a15207219e8f967d5a333e44b84ac1d441e0c2ab69b0d25d44917d86ad",
+  "planSha256": "ff66ab68befccdb5b1282da6ecedfafcf3231bd28fa40f331ffaac5a219167fa",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -220,7 +220,6 @@
     }
   },
   "open": [
-    "Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified.",
-    "Founder artistic acceptance pending."
+    "Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified."
   ]
 }

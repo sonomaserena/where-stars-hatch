@@ -3701,11 +3701,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "collectionId": "COL-PRP-03",
       "planPaths": [
         "concept-art/engine/plans/COL-019-overview-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/COL-019-overview-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22. Momo and independent Selvedge reviewed exact artwork against LM-02, COL-033 and COL-034. Star lantern and crook; matched lit/unlit examples of approved pleated lamp, crescent, beeswax chamberstick, five round bulbs and three paper lanterns, two vignettes, four macros, six swatches. Corrected misleading numeric scale; existing identities retained. No measured fit, safety, lighting or gameplay validation."
     },
     {
       "id": "PRP-008-light-and-mount",
@@ -3718,10 +3722,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/PRP-008-light-and-mount-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/places/PRP-008-light-and-mount-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22. Momo and independent Selvedge reviewed exact artwork against LM-02, CF-05A and ARC-001 exterior. Five matched unlit views, four light states, flat foot, single ring grip, relative crook scale, crook, plain-window porch variant, dock, pane and branch mount details. Six swatches. Night and static glow are similar; concept only, no measured fit, structural safety, photometry, animation or gameplay validation."
     },
     {
       "id": "PRP-009-light-and-mount",

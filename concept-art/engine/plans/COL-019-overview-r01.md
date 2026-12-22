@@ -1,6 +1,6 @@
 # COL-019 — Practical lights r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_9ddf8fd828d08191b357586b7d19db42); artistic acceptance separate.
+- Status: `art-approved` — founder accepted both sheets 2026-12-22 (Sentinel_71d9d0229c788191b4ae399ebc805396).
 - Assignment: COL-019-overview, required prop, revision 1; no previous plan or artwork for this assignment.
 - Output: `concept-art/places/COL-019-overview-r01.png`.
 - Pinned source: `90ea07ce187a2cb97690992d991825ae90700aa4`.
@@ -56,4 +56,11 @@ One wide landscape collection sheet. Two clearly labeled main member groups PRP-
 ## Open items
 
 - Non-blocking: Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Completed: Founder artistic acceptance recorded 2026-12-22.
+
+
+## Artistic acceptance and visual QA
+
+Founder accepted 2026-12-22. Momo and independent Selvedge reviewed exact artwork against LM-02, COL-033 and COL-034. Star lantern and crook; matched lit/unlit examples of approved pleated lamp, crescent, beeswax chamberstick, five round bulbs and three paper lanterns, two vignettes, four macros, six swatches. Corrected misleading numeric scale; existing identities retained. No measured fit, safety, lighting or gameplay validation.
+
+- `COL-019-overview-r01.png` — 2473925 bytes; SHA-256 `4acf8fe9681f1256a365f065f9c2ac6e854b283edf04fb034a2e39ffe448b4d5`.

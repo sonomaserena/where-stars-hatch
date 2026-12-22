@@ -1,6 +1,6 @@
 # PRP-008 — Lantern — light and mount r01
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_9ddf8fd828d08191b357586b7d19db42); artistic acceptance separate.
+- Status: `art-approved` — founder accepted both sheets 2026-12-22 (Sentinel_71d9d0229c788191b4ae399ebc805396).
 - Assignment: PRP-008-light-and-mount, required prop, revision 1; no previous plan or artwork for this assignment.
 - Output: `concept-art/places/PRP-008-light-and-mount-r01.png`.
 - Pinned source: `90ea07ce187a2cb97690992d991825ae90700aa4`.
@@ -64,4 +64,11 @@ One wide landscape focused sheet: 5 matched unlit views on common baseline; 4 sa
 ## Open items
 
 - Non-blocking: Actual measured fixture fit, safety, materials, light behavior and gameplay remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Completed: Founder artistic acceptance recorded 2026-12-22.
+
+
+## Artistic acceptance and visual QA
+
+Founder accepted 2026-12-22. Momo and independent Selvedge reviewed exact artwork against LM-02, CF-05A and ARC-001 exterior. Five matched unlit views, four light states, flat foot, single ring grip, relative crook scale, crook, plain-window porch variant, dock, pane and branch mount details. Six swatches. Night and static glow are similar; concept only, no measured fit, structural safety, photometry, animation or gameplay validation.
+
+- `PRP-008-light-and-mount-r01.png` — 2663961 bytes; SHA-256 `159231b7d4545d087d36f2f7a1e0fd733ec87357d3e4e7b88b9237044b483c1d`.
