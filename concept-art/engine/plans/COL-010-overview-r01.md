@@ -1,6 +1,6 @@
 # COL-010 — Exterior surfaces overview r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` by founder on 2026-12-22; concept art only.
 - Assignment: `COL-010-overview`, required group, revision 1.
 - Source commit: `274eef3db52b3a4b0c2802aee184bf393cbd2244`.
 
@@ -53,4 +53,13 @@ Two coordinated rendered pages, with grouped views equivalent to the surface-stu
 ## Open items
 
 - Non-blocking: Actual maps, colour/roughness values, shader, geometry, tiling, physical dimensions and device tests remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Non-blocking: Founder artistic acceptance complete; technical validation remains separate.
+
+## Artistic acceptance and visual QA
+
+Founder accepted both pages 2026-12-22. Momo and independent Selvedge visually reviewed all files. Three exterior materials with dry/wet/frost, corrected unitless ruler and open-water captions, vegetation-only tint mask. No measured maps, shader, geometry, fit or device acceptance.
+
+- `concept-art/environment/COL-010-overview-r01.png`: 2950114 bytes, SHA-256 `03759692dcbc4ac7463f83b9aa680fd480a122b5e546e3c15546cb53a4e6b342`.
+- `concept-art/environment/COL-010-overview-r01-page-2.png`: 2666852 bytes, SHA-256 `d6c7ab8060e30b18ec9ac66644f599ef0815b091f90bbfe729a6e089503019ca`.
+
+Independent Selvedge PASS: exact final pages inspected against approved material, cottage, kitchen, dock and seasonal references. Nonblocking: sample light not experimentally matched, context scenes illustrative, and material-specific tint masks and mobile read require actual validation.

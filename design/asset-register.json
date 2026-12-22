@@ -3255,13 +3255,18 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/COL-009-overview-r01.md",
         "concept-art/engine/plans/COL-009-overview-r01.guide.json",
         "concept-art/engine/plans/COL-009-overview-r01.json"
       ],
-      "collectionId": "COL-MAT-02"
+      "collectionId": "COL-MAT-02",
+      "referencePaths": [
+        "concept-art/environment/COL-009-overview-r01.png",
+        "concept-art/environment/COL-009-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and independent Selvedge visually reviewed all files. Five hard material studies; approved brass ring pull corrected; map intent illustrative only. No measured maps, shader, geometry, fit or runtime acceptance."
     },
     {
       "id": "COL-010-overview",
@@ -3276,13 +3281,18 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/COL-010-overview-r01.md",
         "concept-art/engine/plans/COL-010-overview-r01.guide.json",
         "concept-art/engine/plans/COL-010-overview-r01.json"
       ],
-      "collectionId": "COL-MAT-03"
+      "collectionId": "COL-MAT-03",
+      "referencePaths": [
+        "concept-art/environment/COL-010-overview-r01.png",
+        "concept-art/environment/COL-010-overview-r01-page-2.png"
+      ],
+      "note": "Founder accepted both pages 2026-12-22. Momo and independent Selvedge visually reviewed all files. Three exterior materials with dry/wet/frost, corrected unitless ruler and open-water captions, vegetation-only tint mask. No measured maps, shader, geometry, fit or device acceptance."
     },
     {
       "id": "MAT-015-surface-study",

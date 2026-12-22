@@ -1,6 +1,6 @@
 # COL-009 — Hard materials overview r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` by founder on 2026-12-22; concept art only.
 - Assignment: `COL-009-overview`, required group, revision 1.
 - Source commit: `274eef3db52b3a4b0c2802aee184bf393cbd2244`.
 
@@ -49,4 +49,13 @@ Two coordinated rendered pages, with grouped views equivalent to the surface-stu
 ## Open items
 
 - Non-blocking: Actual maps, colour/roughness values, shader, geometry, tiling, physical dimensions and device tests remain unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Non-blocking: Founder artistic acceptance complete; technical validation remains separate.
+
+## Artistic acceptance and visual QA
+
+Founder accepted both pages 2026-12-22. Momo and independent Selvedge visually reviewed all files. Five hard material studies; approved brass ring pull corrected; map intent illustrative only. No measured maps, shader, geometry, fit or runtime acceptance.
+
+- `concept-art/environment/COL-009-overview-r01.png`: 2830961 bytes, SHA-256 `dc34a71edc6f9ed1577bed3ee8aff6e9272a0a2ba77e66446b0fae644e14f22d`.
+- `concept-art/environment/COL-009-overview-r01-page-2.png`: 2621897 bytes, SHA-256 `633abcdbdc2583fa4cf2e189d564bf7d003384770ac9bcd0a97737787d4f3dd2`.
+
+Independent Selvedge PASS: exact final pages inspected against approved material, cottage, kitchen, dock and seasonal references. Nonblocking: sample light not experimentally matched, context scenes illustrative, and material-specific tint masks and mobile read require actual validation.
