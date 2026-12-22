@@ -9,6 +9,7 @@ The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/d
 - `shape.py`, `build_model.py`: her shape, colours, shading, bones, and where her eyes, yarn and stitches go. They write `felt-axolotl.glb`.
 - `felt-axolotl.glb`: 32,500 triangles, 28 bones, painted felt colours. Colour alpha is the baked soft shadow. `_ZONE` marks head, body, tail and frills. Thread lines and eye positions are in `extras`.
 - `main.js`: the felt surface, the loose wool, yarn, stitches and eyes. three.js, for the test page only. `pose.js` holds the movement and has no engine in it.
+- `shot.py` and `phone.py`: stills for judging a round, and one pass of the whole page at phone size.
 - `build.sh` makes `dist/index.html`. It needs `npm install` first. Rebuilding the GLB also needs numpy, scikit-image and fast-simplification.
 
 **Weight.** The light coat draws about 260,000 triangles with 34,000 fibres, against about 1.4 million for the version she approved. The full coat has 120,000 fibres. Neither has been timed on a phone. The game thins the wool as she gets smaller on screen.

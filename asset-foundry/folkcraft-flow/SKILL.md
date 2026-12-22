@@ -76,4 +76,5 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 - The shaders carried over to PlayCanvas exactly. There was nothing to rebuild.
 - "Accepted" on an old build had come to mean "don't touch", and it was protecting models that never matched their sheets.
 - Outside the game first was right. The look got settled without the old model or the old rules in the way.
+- Open the expression sheet as well as the turnaround. The axolotl went in without the open mouths, wink, frowns and brows on hers, because the game's shared expressions couldn't make them.
 - Budlings and Blooms have their own approved sheets. A bigger Hatchling is a stand-in, not a finished age.

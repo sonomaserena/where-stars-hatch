@@ -9,7 +9,7 @@
       "newer": "design/animation-references/axolotl-felt-dress-rehearsal.mp4",
       "motion": "design/animation-references/axolotl-turn-readable-01.mp4",
       "state": "matches",
-      "note": "Serena, on her phone in the game, December 22, 2026: \"She looks so good!\" She hasn't said how smoothly Look Closer runs."
+      "note": "Serena, on her phone in the game, December 22, 2026: \"She looks so good!\" She hasn't said how smoothly Look Closer runs. Still missing from her CH-07 expression sheet: open mouths, the wink, frowns and brows."
     },
     {
       "id": "fox-hatchling",
@@ -34,7 +34,7 @@
       "target": "concept-art/companions/CH-06-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/bunny-hatchling-motion-reference.mp4",
       "state": "drifted",
-      "note": "Cold white where the sheet is warm cream. No wool, no stitching, small flat cheeks, violet-black eyes, and ears without their felt lining."
+      "note": "Cold white where the sheet is warm cream. No wool, no stitching, small flat cheeks, violet-black eyes, and ears without their felt lining. Being rebuilt: experiments/felt-bunny/README.md."
     },
     {
       "id": "fox-budling",

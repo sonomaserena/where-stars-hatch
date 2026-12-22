@@ -562,6 +562,7 @@ The two bunny clips stand as made. This doesn't approve them as art, order retak
 - **Traits.** Moon marks are embroidered. Each person's Venus pattern is stitched along her three ruffles on their side, on both faces. Without charts she keeps the cream waves. All three tails work.
 - **Movement.** Her accepted sit, blink, waddle and nap, with the game's expressions, pats and follow-through (D-070, D-072). On her cushion she dozes sitting up, so the blanket fits.
 - **Light.** She takes most of the garden's dimming and tint, less than everything around her, so she still reads as herself at night. The nearest lantern warms her.
+- **Still missing.** Her CH-07 expression sheet shows open mouths, a wink, frowns and small brows. The game's shared expressions only move the lids, the tilt, the frills and the width of the smile, so she can't make those faces yet. They come with the [felt bunny](../experiments/felt-bunny/README.md), then to her.
 - **Known differences from the other three.** She has a soft shadow under her instead of a cast one, and trees don't shade her. The axolotl Budling is still the hatchling drawn larger with wing buds.
 
 ## D-078 · The Folkcraft Flow
@@ -574,4 +575,6 @@ The two bunny clips stand as made. This doesn't approve them as art, order retak
 - **Where things stand.** One of six companion models matches its art. The fox, bear and bunny Hatchlings and the fox and bunny Budlings have drifted ([side by side](look-check/2026-12-22-companions-beside-art.jpg)). The player, the Angler and Mrs. Birdsong are played by the test doll and haven't been compared yet.
 - **Not everything is fluffy.** Residents keep their fine smooth felt ([doll skin](doll-skin.md)). Only the companions' plush felt is proven so far. For every other craft, the first one she accepts sets the standard.
 
-This doesn't start any rebuild, or authorize spending beyond Muse's subscription.
+It doesn't authorize spending beyond Muse's subscription.
+
+**Same day:** Serena said yes to the Bunny Hatchling as the next one through ([pass-off](../experiments/felt-bunny/README.md)). The others wait for her word.
