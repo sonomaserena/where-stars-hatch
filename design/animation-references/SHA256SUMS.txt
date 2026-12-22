@@ -10,3 +10,7 @@ bb6bf48ef036fe9a982c9b7b51092bf454696d7e1f6bf2680d1d6a064a3b43f7  bunny-hatchlin
 85426bc59c8aaaa4af5a7f00b6826a90e0ee88877f6ae05f7664605aaa3b3afe  CH-05-bear-hatchling-motion-study-turnaround-r01.mp4
 c77fbb11f301f21d237e2ac154c8ad09d7642e4fcc35207418b68900428514ea  CH-05-bear-hatchling-motion-study-face-r01.mp4
 32395461695042490ace07c3d7030987bd7babe8d479344e746f43b8c689b042  CH-05-bear-hatchling-motion-study-loop-r01.mp4
+fbec9611aad9236d7c59ba2e7f1eee696af0b3bda6e8c01dbdedebdc0eea271a  CH-04-fox-hatchling-motion-study-r01.mp4
+0b57dae60a96adebe61463df4fee93ea5c9481cf3f6d9af4198701cb96fb2d85  CH-04-fox-hatchling-motion-study-turnaround-r01.mp4
+f07232e86510ac197c1730563fb3f93c74b5f4608464f2d59a78702987d36b08  CH-04-fox-hatchling-motion-study-face-r01.mp4
+a4008478bd6ad0c4af2f3e17f1767644fcd19c4d15c065c17c5652b9ea842ea4  CH-04-fox-hatchling-motion-study-loop-r01.mp4

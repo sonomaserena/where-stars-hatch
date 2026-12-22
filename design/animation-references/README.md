@@ -141,6 +141,47 @@ Not seen in the stills: the tail or an ear moving on its own. The contact sheet,
 
 **The takes show two versions of the bear, because the sheets do.** The turnaround and loops follow the turnaround sheet: a small heart-shaped belly patch, cream stitching and no eyebrows. The study and face follow the expression sheets: a long belly panel with a rust-coloured seam, and small stitched eyebrows. The leaf also changes from a cream sprig to green felt, but that belongs to the charts. For the build, take the body from the turnaround sheet, which is the ledger's target, and the eyebrows from the expression sheets, because the faces need them. Show Serena that choice at the first look.
 
+## CH-04 Fox Hatchling — Motion study, four takes
+Files: [the study](CH-04-fox-hatchling-motion-study-r01.mp4) (30 s), [the turnaround](CH-04-fox-hatchling-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-04-fox-hatchling-motion-study-face-r01.mp4) (15 s) and [the loops](CH-04-fox-hatchling-motion-study-loop-r01.mp4) (15 s). Made by Pilcrow, Serena's Muse, December 22, 2026, from the approved CH-04 turnaround r01 and expression sheets r02. 24 frames a second, still camera, cream backdrop. Stored unchanged. Pilcrow reports that Serena reviewed each take and approved sending the set. Claude Code read all four from stills twice a second, with the hops, turn, tail, nap and faces closer. Times are approximate.
+
+The study:
+
+| Time | What happens |
+|---|---|
+| 0–3 s | Rest, tail wrapped round to the front |
+| 3.2–8.6 s | Three hops, nearly on the spot |
+| 9.4–11.5 s | Two small hops bring it round to the other three-quarter view, and the tail wraps again |
+| 12.5–13.5 s | Curious |
+| 14–15 s | Happy |
+| 16 s | Sleepy |
+| 17–17.5 s | Startled |
+| 18–19 s | Content |
+| 19.5–21.3 s | One paw lifts and the ear on that side folds |
+| 21.5–22 s | The tail sweeps from one side to the other |
+| 22.5–27 s | Nap, curled up with the tail round the front |
+| 27.5–30 s | Wakes, jumps up and sits |
+
+**Borrow:**
+
+- **The tail in the hop. This is the best thing here.** It hangs down behind as the body rises, streams out level as the body drops, and flicks upright just as the paws land. It sinks back over about half a second. All three hops do it, so the timing can be trusted. The hop spends a little under half a second in the air, with a blink before and another on landing.
+- **The tail in the turn.** The body goes round first. The tail streams out behind, flicks up on landing, then wraps to the front.
+- **The study's nap**, with the tail drawn round like a blanket, as on the sheet.
+- **The one-ear fold** at 19.5–22 seconds.
+- **0–4 s of the loops** for breathing. It repeats cleanly. The whole stretch from 0 to 9.3 seconds, with three hops, also comes back to nearly the same picture.
+
+**Don't copy:**
+
+- **The turnaround's tail.** From about 2 to 2.5 seconds there are two: one in front and one behind. After that it keeps changing place. From the back it lies low, where the sheet has it standing up the back. Use this take for the head, ears, body and back seam, and the sheet for the tail.
+- **The nap loop's ears.** Both fold flat from about 11 to 13 seconds as it lies down. Then they stand up again with leaves embroidered in them. The nap doesn't close cleanly either; use the study's.
+- **The sleepy face.** With the lids half down it looks cross. The sheet has closed, curved eyes and both ears drooping right down, which no take shows.
+- **The study's content face**, which is half-lidded and sly. The face take has it right, with the eyes closed in happy arcs.
+- **Small extras.** The turnaround has little brown eyebrows its sheet doesn't, and the startled face has eye whites.
+- **The study's ending.** It faces the opposite way from its opening, so it can't loop.
+
+The ear patterns are on opposite sides in the loops and the other takes. The charts set those, so it doesn't matter. The contact sheet, proportions, prompt, settings and allowance weren't in Pilcrow's report. No retake is needed.
+
+**The two fox sheets disagree, and the clips follow the turnaround.** The turnaround has cocoa paws, a small felt bib, stitched seams and thick ear rims. The expression sheets were drawn from the old game model: cream toes, a cream belly and no bib. For the build, take the body from the turnaround, which is the ledger's target, and only the faces and ear positions from the expression sheets.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
