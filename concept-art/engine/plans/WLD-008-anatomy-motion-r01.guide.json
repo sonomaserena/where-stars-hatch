@@ -1,0 +1,322 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-008-anatomy-motion-r01",
+  "planSha256": "72630eb3bf260ce8010154e9b2ad0942b84ebf196039ecab854663c77e0ffff5",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-008 Mourning Dove from approved COL-023 (second row far right): gentle small slender bird, softly rounded dusty mauve-grey head and neck, one black rounded bead eye per side, short narrow dark brown beak, warm pale blush-tan breast, tawny/cocoa layered folded wing feathers with a few distinct dark oval spots on each wing, long slim pointed tapered dusky brown-mauve tail, small rose-red feet. Two wings and two legs; no crest, no owl discs, no collar ring, no white pigeon body, no accessories. Keep same face, long pointed tail, spot pattern, and textile proportions across all views.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Dusty mauve",
+      "hex": "#B69AA4",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Blush breast",
+      "hex": "#D1AB92",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Tawny wing",
+      "hex": "#B88D6B",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Cocoa spot",
+      "hex": "#594B4D",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Rose foot",
+      "hex": "#B76E65",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Bead dark",
+      "hex": "#302727",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "wildlife",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact mourning dove identity and relative scale",
+      "required": true
+    },
+    {
+      "id": "orchard",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Approved contextual orchard habitat, not current resident or cottage geometry",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Small narrow head, blush breast, two feet, tail behind.",
+      "purpose": "Front",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same mauve head, tawny spotted wing and pointed tail.",
+      "purpose": "Three-quarter",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "True side; one bead eye, slender beak, long tapered tail.",
+      "purpose": "Side",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Both folded wings and one pointed tail, no rear face.",
+      "purpose": "Rear",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny dove relative to felt resident boot and pebble.",
+      "purpose": "Relative scale",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Wing fold and extension",
+      "required": true,
+      "subject": "Two wings attached at shoulder; compare fold and spread, layered feathers.",
+      "purpose": "Wing fold and extension",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Perch foot",
+      "required": true,
+      "subject": "One isolated top-down foot, three forward toes, one rear toe.",
+      "purpose": "Perch foot",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Wing/body/tail clearance",
+      "required": true,
+      "subject": "Illustrative feather gaps and tail separated at rest.",
+      "purpose": "Wing/body/tail clearance",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest/coo",
+      "required": true,
+      "subject": "Calm perched dove, soft chest and upward head, optional coo.",
+      "purpose": "Rest/coo",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Small bird in a wide daylight orchard vignette with cottage distant.",
+      "purpose": "Distance",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still pose on bough; visual presence without sound.",
+      "purpose": "Quiet static",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Perch",
+      "required": true,
+      "subject": "Resting with folded wings and natural grasp.",
+      "purpose": "Perch",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Walk",
+      "required": true,
+      "subject": "One foot steps forward on orchard ground.",
+      "purpose": "Walk",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Forage",
+      "required": true,
+      "subject": "Neck tilts down, gentle seed inspection.",
+      "purpose": "Forage",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Lift off",
+      "required": true,
+      "subject": "Both wings unfold, feet release and tuck.",
+      "purpose": "Lift off",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Land",
+      "required": true,
+      "subject": "Wings brake, feet reach bough.",
+      "purpose": "Land",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Rose toes grasp branch without fusion.",
+      "purpose": "Contact",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Feet uncurl as bird lifts.",
+      "purpose": "Release",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Feet grasp bough again.",
+      "purpose": "Return",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Spotted wing",
+      "required": true,
+      "subject": "Layered tawny wing feathers with dark oval appliqué spots.",
+      "purpose": "Spotted wing",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Head and breast",
+      "required": true,
+      "subject": "Dusty mauve head, warm blush body and matte wool.",
+      "purpose": "Head and breast",
+      "from": "WLD-008-anatomy-motion plan §4",
+      "references": [
+        "wildlife",
+        "orchard"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, wing and toe clearance, rigging, motion timing, accessibility, sound and gameplay require production validation."
+  ]
+}

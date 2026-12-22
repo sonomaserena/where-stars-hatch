@@ -1,0 +1,23 @@
+{
+  "code": "WLD-008",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Mourning dove anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "6d87d79337c9552e565a983db68d2fa1f5338130"
+    },
+    {
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "commit": "6d87d79337c9552e565a983db68d2fa1f5338130"
+    }
+  ],
+  "identity": "Exact WLD-008 Mourning Dove from approved COL-023 (second row far right): gentle small slender bird, softly rounded dusty mauve-grey head and neck, one black rounded bead eye per side, short narrow dark brown beak, warm pale blush-tan breast, tawny/cocoa layered folded wing feathers with a few distinct dark oval spots on each wing, long slim pointed tapered dusky brown-mauve tail, small rose-red feet. Two wings and two legs; no crest, no owl discs, no collar ring, no white pigeon body, no accessories. Keep same face, long pointed tail, spot pattern, and textile proportions across all views.",
+  "materials": "Soft needle-felt mauve head and blush breast, layered ochre-tan wool appliqué wing feathers marked with dark cocoa ovals; darker chocolate/mauve primaries and tail; matte black bead eyes, dark felt beak, dusty rose felt toes. No metallic sparkle, no plastic. Orchard CF-01 for habitat only.",
+  "scale": "Small bird, medium relative to frog and squirrel, far smaller than resident; tiny profile at Wander by cottage/orchard, readable at Look Closer, silhouette at Little Universe. Illustrative, no numeric scale.",
+  "states": "Common intermittent dawn/day, occasional dusk, all seasons; cottage/orchard. Perch, walk, forage, gentle coo, fly away and land; quiet static option, no audio requirement, no fixed timer or guaranteed appearance. No harmful interaction or mandatory discovery.",
+  "clearances": "Exactly two wings attach naturally at shoulder with layered primaries/secondaries that fold flat along flanks; tapered single tail distinct from wings. Exactly two rose feet each with normal anisodactyl bird grasp, three forward toes and one rear; isolated schematic clearly indicates direction. Wings unfold without fusion, feet grip and release, distinct legs; conceptual not rig measurements.",
+  "variation": "Same dove, all seasons, dawn/day/occasional dusk only.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
