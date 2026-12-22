@@ -1,6 +1,6 @@
 # CH-33 — Axolotl Bloom (The Moonveil Dragon) | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-33-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-33-expressions-r01.png` and `concept-art/companions/CH-33-expressions-r01-page-2.png`. [Brief](CH-33-expressions-r01.json) · [Studio guide](CH-33-expressions-r01.guide.json). Pinned source: `a7813068027bd2cb250b1333854de8fb11e71bf9`.
 
@@ -65,3 +65,10 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both exact pages. Momo and Selvedge independently reopened both final images before delivery. Wings remain distinct from head gills; single rump-rooted, left-sweeping tail with tiny far-side sliver restored. Minor page-title typo nonblocking. All required expression, body/still and strip panels present; neutral endpoints preserve the intended semantic read. Original turnaround governs actual physical geometry. No rig, runtime or gameplay approval.
+
+- `CH-33-expressions-r01.png`: 2638100 bytes; SHA-256 `f6a3d35dcf0ab7bc6413c3d5c325afc47c232d9bba27fa046844e03470912f74`.
+- `CH-33-expressions-r01-page-2.png`: 2494613 bytes; SHA-256 `08e735d38f2a761336ae3cba6a5bfa000af97cfe6a740db2bf3d807972540fad`.

@@ -1,6 +1,6 @@
 # CH-32 — Axolotl Budling (The Pond Blossom) | Expression sheet r01
 
-- Status: `approved` for rendering under founder's recurring continuation of companion concepts. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-32-expressions`; required focus; `expression-sheet@1`.
 - Intended artwork: `concept-art/companions/CH-32-expressions-r01.png` and `concept-art/companions/CH-32-expressions-r01-page-2.png`. [Brief](CH-32-expressions-r01.json) · [Studio guide](CH-32-expressions-r01.guide.json). Pinned source: `a7813068027bd2cb250b1333854de8fb11e71bf9`.
 
@@ -64,3 +64,10 @@ All states and action/still poses, ten strip targets with matching endpoints; ex
 ## Handoff
 
 Register both pages only on artistic acceptance. Preserve stage turnarounds and earlier accepted art. No game change.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted both exact pages. Momo and Selvedge independently reopened both final images before delivery. Dorsal buds attach behind shoulders, not gills; lavender-left/sage-right, duplicate tip removed, and single rump-rooted tail restored. All required expression, body/still and strip panels present; neutral endpoints preserve the intended semantic read. Original turnaround governs actual physical geometry. No rig, runtime or gameplay approval.
+
+- `CH-32-expressions-r01.png`: 2226144 bytes; SHA-256 `797cfed8de41b7bda31c4827f2187f318794150fe06d695a6c0c5072b5b0c4b5`.
+- `CH-32-expressions-r01-page-2.png`: 2457348 bytes; SHA-256 `4b5c1c654557d9d5c43106f9b25a415461015e8272cdde38b56b6f21f34ff999`.

@@ -4939,10 +4939,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-32-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-32-expressions-r01.png",
+        "concept-art/companions/CH-32-expressions-r01-page-2.png"
+      ],
+      "note": "LW92: Founder accepted both exact r01 pages on 2026-12-22. Momo and Selvedge independently inspected final artwork. Dorsal buds attach behind shoulders, not gills; lavender-left/sage-right, duplicate tip removed, and single rump-rooted tail restored. Original accepted turnaround governs geometry; no rig, fit or runtime approval."
     },
     {
       "id": "CH-33-turnaround",
@@ -4974,10 +4979,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/CH-33-expressions-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/companions/CH-33-expressions-r01.png",
+        "concept-art/companions/CH-33-expressions-r01-page-2.png"
+      ],
+      "note": "LW92: Founder accepted both exact r01 pages on 2026-12-22. Momo and Selvedge independently inspected final artwork. Wings remain distinct from head gills; single rump-rooted, left-sweeping tail with tiny far-side sliver restored. Minor page-title typo nonblocking. Original accepted turnaround governs geometry; no rig, fit or runtime approval."
     },
     {
       "id": "CH-13-hatching",
