@@ -517,3 +517,11 @@ The motion came from Muse's [readable axolotl clip](animation-references/README.
 - `node build.mjs --players` keeps the room shut, for the day there is a build for players.
 
 Not in it, because they aren't in the game yet: the Bloom stage, and bear and axolotl budlings of their own. Those two show the hatchling made bigger, as the game does.
+
+## D-074 · The companions' felt gets a nap
+
+**December 22, 2026. Founder direction; the result awaits her phone check.** Serena loved Muse's felt version of the axolotl's turn ([comparison](animation-references/README.md)) and asked for its fuzz in the game.
+
+- **What was wrong.** The four hatchlings were lit in hard facets, because their surface directions broke at the seams. That was most of the clay look. The directions are now joined and slightly softened. The models themselves are unchanged.
+- **The nap.** Up to ten thin layers of fibre are drawn just off the coat, fewer from further away. They are found from the animal's own shape, so the budlings, which have no texture coordinates, wear it too. Fibres are trimmed clear of eyes, mouth, marks and ornaments, and cropped along a hatchling's middle seam so the stitches show.
+- **What it isn't.** Colours, eyes and frill shapes stay as approved. Muse's peachier pink, brown eyes and ruffled frills were not adopted. This is separate from the earlier wool texture try, which read as freckles.

@@ -4,8 +4,9 @@
 import {
   Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, version, meshoptInitialize,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, version, meshoptInitialize,
 } from 'playcanvas';
+import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -70,6 +71,46 @@ export function createRenderer(canvas) {
       local(p, r, s) { if (p) e.setLocalPosition(p[0], p[1], p[2]); if (r) e.setLocalRotation(q.set(r[0], r[1], r[2], r[3])); if (s) e.setLocalScale(s[0], s[1], s[2]); },
       show(b) { if (e.enabled !== b) e.enabled = b; },
       brightness(k) { if (mat) { if (mat.blendType === BLEND_NORMAL && mat.opacityVertexColor) mat.opacity = k; else mat.emissiveIntensity = k; mat.update(); } },
+    };
+  }
+
+  // The nap (nap.js): the coat's loose fibres, as thin layers over the same mesh and skeleton. Drawn from the
+  // skin outward, after the solid coat, and fewer of them the further off the companion is.
+  function napParts(m, parts) {
+    for (const [name, code] of Object.entries({ ...NAP_VERTEX, ...parts })) m.getShaderChunks(SHADERLANGUAGE_GLSL).set(name, code);
+    m.shaderChunksVersion = '2.8';
+    for (const k of ['length', 'fine', 'tangle', 'tip', 'root', 'thick', 'mist']) m.setParameter('nap_' + k, NAP[k]);
+  }
+  function growNap(e) {
+    const layers = [];
+    for (const r of e.findComponents('render')) {
+      const grown = r.meshInstances.flatMap(coat => {
+        const m = coat.material.clone();
+        m.blendType = BLEND_NORMAL; m.depthWrite = false; napParts(m, NAP_LAYER); m.update();
+        return Array.from({ length: NAP.most }, (_, i) => {
+          const mi = new MeshInstance(coat.mesh, m, coat.node);
+          mi.calculateSortDistance = (d, eye, ahead) => { const c = d.aabb.center; return (c.x - eye.x) * ahead.x + (c.y - eye.y) * ahead.y + (c.z - eye.z) * ahead.z - i * 1e-4; };
+          layers.push([mi, i]); return mi;
+        });
+      });
+      const own = new Entity('nap');
+      e.addChild(own);
+      // the same root bone, so the engine moves it with the coat's own skeleton, even after it is hidden and shown again
+      own.addComponent('render', { meshInstances: grown, rootBone: r.rootBone, castShadows: false, receiveShadows: true });
+    }
+    let shown = -1;
+    const show = n => {
+      if (n === shown) return; shown = n;
+      for (const [mi, i] of layers) { mi.visible = i < n; if (i < n) mi.setParameter('nap_k', (i + 1) / n); }
+    };
+    show(NAP.most);
+    return {
+      // p: where it is; tall: how big one of the model's units is in the world
+      at(p, tall) {
+        const c = camera.getPosition(), far = Math.hypot(c.x - p[0], c.y - p[1], c.z - p[2]) / (tall * 1.9);
+        const step = k => NAP.layers.find(([d]) => far < d * k)?.[1] ?? 0;
+        if (step(1.06) !== shown && step(0.94) !== shown) show(step(1));   // a little give, so it never flickers at an edge
+      },
     };
   }
 
@@ -226,13 +267,15 @@ export function createRenderer(canvas) {
       inner.addChild(e); holder.addChild(inner); app.root.addChild(holder);
       for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
         // PlayCanvas reads a GLB's gloss as roughness (glossInvert). Without turning that off, 0.12 is nearly polished.
-        const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35; m.update();
+        const m = mi.material; m.glossInvert = false; m.gloss = 0.12; m.useSheen = true; m.sheen = new Color(0.32, 0.3, 0.28); m.sheenGloss = 0.35;
+        napParts(m, NAP_COAT); m.setParameter('nap_k', 0); m.update();
       }
+      const nap = growNap(e);
       const bones = {}, rest = {}, restScale = {};
       e.forEach(n => { if (n.name) { bones[n.name] = n; rest[n.name] = n.getLocalRotation().clone(); restScale[n.name] = n.getLocalScale().clone(); } });
       const rot = new Quat(), q = new Quat(), qx = new Quat(), qy = new Quat(), qz = new Quat();
       return {
-        set(p, r, s = [1, 1, 1]) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); holder.setLocalScale(s[0], s[1], s[2]); },
+        set(p, r, s = [1, 1, 1]) { nap.at(p, fit.scale * s[1]); holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); holder.setLocalScale(s[0], s[1], s[2]); },
         attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) { const b = bones[bone]; if (!b) return false; b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true; },
         // turns: bone -> [x, y, z] radians after the rest turn; chest: [bone, scale]
         pose(turns, chest) {

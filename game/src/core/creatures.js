@@ -5,6 +5,7 @@
 // and rig), and finds where the eyes, cheeks, mouth and nose sit on the face, in the head bone's own
 // space. Each frame, creaturePose() says how the bones turn: breathing, head and ear sway, tail, legs
 // and sleep. The settings are Astral Bloom's SCULPT_FAMILY, tuned against these exact files.
+import { softNormals, napLengths, roughness } from './nap.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -348,13 +349,23 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
   const C = feltColours(spec, look);
-  // vertex colours, appended to the binary chunk
-  const colours = coatColours(positions, spec, C, prim.attributes.NORMAL !== undefined ? accessor(g, prim.attributes.NORMAL) : null);
-  const start = g.bin.length + ((4 - g.bin.length % 4) % 4), bin = new Uint8Array(start + colours.length);
-  bin.set(g.bin); bin.set(colours, start);
+  // vertex colours, appended to the binary chunk. Their fourth channel is how long the felt's fibres are there
+  // (nap.js), filled in at the end, once the face and marks have their places. The sculpt's own normals choose
+  // the colours and seat the face; the coat is lit by softened ones, added after the colours.
+  const sculpted = prim.attributes.NORMAL !== undefined ? accessor(g, prim.attributes.NORMAL) : null;
+  const colours = coatColours(positions, spec, C, sculpted), soft3 = sculpted && softNormals(positions, sculpted, indices);
+  const start = g.bin.length + ((4 - g.bin.length % 4) % 4), bin = new Uint8Array(start + colours.length + (soft3 ? soft3.byteLength : 0));
+  bin.set(g.bin);
   json.bufferViews.push({ buffer: 0, byteOffset: start, byteLength: colours.length, target: 34962 });
   json.accessors.push({ bufferView: json.bufferViews.length - 1, componentType: 5121, normalized: true, count: positions.length / 3, type: 'VEC4' });
   prim.attributes.COLOR_0 = json.accessors.length - 1;
+  const earNormals = prim.attributes.NORMAL;
+  if (soft3) {
+    bin.set(new Uint8Array(soft3.buffer), start + colours.length);
+    json.bufferViews.push({ buffer: 0, byteOffset: start + colours.length, byteLength: soft3.byteLength, target: 34962 });
+    json.accessors.push({ bufferView: json.bufferViews.length - 1, componentType: 5126, count: positions.length / 3, type: 'VEC3' });
+    prim.attributes.NORMAL = json.accessors.length - 1;
+  }
   json.materials = [...(json.materials || []), { name: 'Felt coat', pbrMetallicRoughness: { baseColorFactor: [1, 1, 1, 1], metallicFactor: 0, roughnessFactor: 0.92 } }];
   prim.material = json.materials.length - 1;
   json.buffers[0].byteLength = bin.length;
@@ -369,12 +380,14 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   const headIndex = skin.joints.findIndex(j => json.nodes[j].name === spec.bones.head);
   if (headIndex < 0) throw new Error('the head bone ' + spec.bones.head + ' is missing');
   const inv = ibm.subarray(headIndex * 16, headIndex * 16 + 16), F = spec.face, P = facePieces(C, F.eye, F.seat);
-  const pins = [];
+  const pins = [], clear = [];
   const place = (name, mesh, h, lift, up = [0, 1, 0], bone = spec.bones.head, m = inv) => {
     if (!h) return;
     const p = mat4Point(m, v.add(h.p, v.mul(h.n, lift))), n = mat4Dir(m, h.n);
     const up0 = mat4Dir(m, up), u = v.norm(v.sub(up0, v.mul(n, v.dot(up0, n))));
     pins.push({ name, mesh, bone, p, r: basisQuat(u, n) });
+    let r = 0; for (let i = 0; i < mesh.positions.length; i += 3) r = Math.max(r, Math.hypot(mesh.positions[i], mesh.positions[i + 1]));
+    clear.push({ p: h.p, r });   // no fibres over it
   };
   const pin = (name, mesh, x, y, lift) => place(name, mesh, frontHit(positions, indices, x, y), lift);
   // the markings sit on the felt's overall curve, not on a stitched seam's groove: the normal is averaged
@@ -423,7 +436,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   }
   if (mark('crescent')) softPin('crescent', markPieces(C, mark('crescent')), 0, F.brow, 0.012);
   if (look?.venus) {   // A's on its left ear, B's on its right; each rides the bone that carries that felt
-    const A = prim.attributes, ears = earAnchors(positions, accessor(g, A.NORMAL), accessor(g, A.JOINTS_0), accessor(g, A.WEIGHTS_0), spec, indices);
+    const A = prim.attributes, ears = earAnchors(positions, accessor(g, earNormals), accessor(g, A.JOINTS_0), accessor(g, A.WEIGHTS_0), spec, indices);
     look.venus.forEach((o, i) => {
       const e = ears[i === 0 ? 'left' : 'right']; if (!e || !o) return;
       place('venus', ornamentPiece(C, o, spec.ornamentSize || 1), e, 0.009, [0, 1, 0], json.nodes[skin.joints[e.joint]].name, ibm.subarray(e.joint * 16, e.joint * 16 + 16));
@@ -444,6 +457,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
   });
   const mouth = frontHit(positions, indices, 0, F.mouth[1] - 0.05);
   const hold = mouth && { bone: spec.bones.head, p: mat4Point(inv, v.add(mouth.p, [0, -0.02, 0.1])) };
+  bin.set(napLengths(positions, colours, clear, sculpted && model.stage === 'hatchling' && roughness(positions, sculpted, indices)), start);
   const scale = spec.height / (spec.bounds.top - spec.bounds.floor);
   return { glb: writeGlb(json, bin), pins, buds, hold, scale, floor: -spec.bounds.floor * scale, bones: spec.bones, tail, colours: C, stage: model.stage };
 }
