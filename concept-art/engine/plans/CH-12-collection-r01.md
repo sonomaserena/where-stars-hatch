@@ -1,6 +1,6 @@
 # CH-12 — Player clothing collection | r01
 
-- Status: `approved` for rendering under founder's recurring continuation. Artistic acceptance separate.
+- Status: `art-approved` (founder acceptance, 2026-12-22). Concept art only.
 - Assignment: `CH-12-collection`; required group; `collection-lineup@1`.
 - Intended artwork: `concept-art/wardrobe/CH-12-collection-r01.png` and 1 continuation page(s). [Brief](CH-12-collection-r01.json) · [Guide](CH-12-collection-r01.guide.json). Source `fe04d94b9d503816c549f64832ab3c2fab4b2e79`.
 
@@ -51,3 +51,10 @@ Actual CH-10 body and facial identity; exactly original outfit and accessory mem
 ## Open items
 
 - Non-blocking: detached garment meshes, complete orthographic views, attachment, motion/clipping, tint and device qualification remain separate. This is concept artwork, not a wearable fitting pass.
+
+## Artistic acceptance — 2026-12-22
+
+Founder accepted all exact pages. Momo and Selvedge independently reopened final images alongside original CH-12 and CH-15 plates and both CH-10 references. Eight distinct source outfits, nine detachable heirloom accessories and three material/clasp details. Recognizable CH-10 body and plausible openings; all options independent. No missing outfits/accessories, legible labels, tactile textiles and complete limb silhouettes. Minor stitch motif variation; far backpack strap partly hidden and cap interiors not shown. Clip/hinge, drape, shoe cavities and fit remain visual intent; no measured clearance, rig or runtime approval. Original collection plate retained intact as provenance, not a competing active assignment.
+
+- `CH-12-collection-r01.png`: 2609367 bytes; SHA-256 `afdc982a4a98c10b1a97a2217c7089c4529d7e9cc2665268d1905718aecfec64`.
+- `CH-12-collection-r01-page-2.png`: 2672698 bytes; SHA-256 `cf6d7f636885d3967e24ff975e17952c70d58427e6452ee74db77da2fd2891e7`.

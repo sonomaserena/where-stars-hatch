@@ -5084,13 +5084,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-12-clothing-and-accessories.png"
+        "concept-art/wardrobe/CH-12-collection-r01.png",
+        "concept-art/wardrobe/CH-12-collection-r01-page-2.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-12-collection-r01.md"
-      ]
+      ],
+      "note": "LW95: Founder accepted all exact r01 pages 2026-12-22. Eight distinct source outfits, nine detachable heirloom accessories and three material/clasp details. Recognizable CH-10 body and plausible openings; all options independent. Original source plate retained unchanged for provenance, not a competing active assignment. Appearance only, no fitting or runtime approval."
     },
     {
       "id": "CH-15-collection",
@@ -5103,13 +5105,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "reference-registered",
+      "status": "art-approved",
       "referencePaths": [
-        "concept-art/wardrobe/CH-15-clothing-second-sheet.png"
+        "concept-art/wardrobe/CH-15-collection-r01.png",
+        "concept-art/wardrobe/CH-15-collection-r01-page-2.png",
+        "concept-art/wardrobe/CH-15-collection-r01-page-3.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/CH-15-collection-r01.md"
-      ]
+      ],
+      "note": "LW95: Founder accepted all exact r01 pages 2026-12-22. Ten distinct source outfits, six footwear pairs, ten accessories, four details; pendant corrected to closed oval loop and clasp with original star bail. All options independent. Original source plate retained unchanged for provenance, not a competing active assignment. Appearance only, no fitting or runtime approval."
     },
     {
       "id": "CH-16-collection",
