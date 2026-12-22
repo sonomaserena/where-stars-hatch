@@ -91,4 +91,4 @@ The patterns and colours on the sheet belong to a sample couple. In the game, th
 
 ## Her page
 
-`felt-bunny-test` on Serena's Netlify account, set up like `felt-axolotl-test`, locked to her login. To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.
+`felt-bunny-test` on Serena's Netlify account, set up like `felt-axolotl-test`, locked to her login. Live since December 22, 2026 (deploy `6b2a6536b50885b23da3ee21`); opened without her login, it answers 401. To update it, run `build.sh` and deploy a folder holding only `dist/index.html`.
