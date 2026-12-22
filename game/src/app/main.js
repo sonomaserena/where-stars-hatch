@@ -222,7 +222,7 @@ async function readyCreature(family, stage) {
 }
 function showCreature({ c, prep, b, family }, keepOld = false) {
   const old = parts.creature, eyes = [], mouths = [];
-  for (const pin of prep.pins) { const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); if (pin.name === 'mouth') mouths.push([n,pin]); }
+  for (const pin of prep.pins) { if (!pin.mesh) continue; const n = R.node(pin.mesh, 'prop'); c.attach(pin.bone, n, pin.p, pin.r); if (pin.name === 'eyeL' || pin.name === 'eyeR') eyes.push([n, pin]); if (pin.name === 'mouth') mouths.push([n,pin]); }
   // growing up (design 5): two wing buds, one in each person's colour, riding its chest from the budling on;
   // and at its mouth, the apple it carries once it can
   const coat = lookNow()?.coat || ['#e8bd77', '#a99bc9'];
@@ -329,16 +329,16 @@ function takePortrait(stage) {
   try {
     const S = standIn(stage), floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
     R.stage.show(true);
-    // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
-    P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
-    const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
-    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
-    for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, 1, 1]);
-    for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
-    drawBuds(stage !== 'hatchling', 0, 0); P.mouthApple?.show(false);
     const half = 0.44 * STAGE_SCALE.budling, tan = Math.tan(R.fov * Math.PI / 360) * Math.min(1, R.aspect), d = half / tan;
     const centre = [floor[0], floor[1] + 0.33 * STAGE_SCALE.budling, floor[2]];
     R.setCamera([centre[0], centre[1] + d * 0.12, centre[2] + d], centre, [0, 1, 0]);
+    // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
+    P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
+    const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
+    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
+    for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, 1, 1]);
+    for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
+    drawBuds(stage !== 'hatchling', 0, 0); P.mouthApple?.show(false);
     const img = R.snapshot(176, (g, n) => { const r = g.createRadialGradient(n / 2, n * 0.42, 4, n / 2, n / 2, n * 0.75); r.addColorStop(0, '#fff7e6'); r.addColorStop(0.6, '#f3e7cf'); r.addColorStop(1, '#e3d2b6'); g.fillStyle = r; g.fillRect(0, 0, n, n); });
     H.portraits = { ...(H.portraits || {}), [stage]: { img, at: new Date().toISOString() } };
     savePending = clock + 0.3;
@@ -532,8 +532,8 @@ function draw(f, dt = 1 / 60) {
     drawBuds(H.stage !== 'hatchling' && !H.hidden, H.t, H.glad);
     P.mouthApple?.show(H.holding === 'apple' && !H.hidden);
     const trail = trails.world.step(H.quat, dt, reduced() || H.hidden);   // the frills trail its turns
-    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail });
-    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+    const pose = creaturePose(P.creatureBones, { t: H.t, moving: H.moving, asleep: H.asleep, eyes: H.eyes, ears: H.ears, delight: H.glad, wiggle: H.wiggle, reduced: reduced(), tail: P.creatureTail, trail, tucked: H.mode === 'tucked' || f.cushion?.blanket > 0.02 });
+    P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
     for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
     for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
   }
@@ -561,7 +561,7 @@ function draw(f, dt = 1 / 60) {
   const c = window.__wsh.debugCam || f.camera;  // a fixed camera for local layout checks only
   R.setCamera(c.pos, c.target, c.up);
   const s = f.sky;
-  R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow });
+  R.setLight({ dir: f.lightDir, focus: f.focus, color: s.sunColor, intensity: s.sunIntensity, ambient: s.ambientColor, ambientIntensity: s.ambientIntensity, glow: s.glow, lamps: f.halos.filter(h => h.size > 0).map(h => h.pos) });
   skyCss(s);
   ambientPatch.show(!reduced() && (SEASON !== 'summer' || s.stars > 0.25));
   if (!reduced()) {
@@ -683,7 +683,7 @@ function spotTick(dt) {
   P.creature.set(floor, facing, [(1 + (1 - sq) * 0.6) * m, sq * m, (1 + (1 - sq) * 0.6) * m]); P.creature.show(true);
   drawBuds(stage !== 'hatchling', spot.t, spot.wiggle); P.mouthApple?.show(false);
   const pose = creaturePose(P.creatureBones, { t: spot.t, moving: false, asleep: false, eyes: spot.eyes, ears, delight: spot.wiggle, wiggle: spot.wiggle, reduced: still, tail: P.creatureTail, trail });
-  P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest]);
+  P.creature.pose(pose.turns, [P.creatureBones.chest, pose.chest], pose);
   for (const [n, pin] of P.creatureEyes || []) n.local(pin.p, pin.r, [1, pose.eyes, 1]);
   for (const [n,pin] of P.creatureMouths || []) n.local(pin.p,pin.r,[pose.mouthWidth,1,1]);
   // the camera: from the whole of it to its face, with the little one framed in the stage's part of the screen

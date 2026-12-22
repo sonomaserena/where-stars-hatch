@@ -16,7 +16,7 @@ export async function expressionStudy(family, stage, bytes, canvas) {
   const renderer = createRenderer(canvas);
   const actor = await renderer.loadCreature(prep.glb,prep);
   actor.set([0,0,0],[0,0,0,1]);
-  const pins = prep.pins.map(pin => {
+  const pins = prep.pins.filter(pin => pin.mesh).map(pin => {
     const node = renderer.node(pin.mesh,'prop');
     if (!actor.attach(pin.bone,node,pin.p,pin.r)) throw Error('Missing face attachment '+pin.bone);
     return {node,pin};
@@ -32,7 +32,7 @@ export async function expressionStudy(family, stage, bytes, canvas) {
   const panels = [];
   for(const expression of [...Object.keys(expressions.companion),'neutral']) {
     const pose = creaturePose(prep.bones,{expression,t:0,eyes:1,reduced:true,tail:prep.tail});
-    actor.pose(pose.turns,[prep.bones.chest,pose.chest]);
+    actor.pose(pose.turns,[prep.bones.chest,pose.chest],pose); actor.set([0,0,0],[0,0,0,1]);
     for(const {node,pin} of pins){
       if(pin.name==='eyeL' || pin.name==='eyeR') node.local(pin.p,pin.r,[1,pose.eyes,1]);
       if(pin.name==='mouth') node.local(pin.p,pin.r,[pose.mouthWidth,1,1]);

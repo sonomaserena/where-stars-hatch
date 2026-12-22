@@ -6,6 +6,7 @@
 // space. Each frame, creaturePose() says how the bones turn: breathing, head and ear sway, tail, legs
 // and sleep. The settings are Astral Bloom's SCULPT_FAMILY, tuned against these exact files.
 import { softNormals, napLengths, roughness } from './nap.js';
+import { prepareFelt, feltPose } from './felt.js';
 import { v, hex, mix, basisQuat, quatMul } from './math.js';
 import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 
@@ -15,8 +16,8 @@ import { MeshBuilder, LOCAL, ellipsoid, ball, tube } from './mesh.js';
 // or ['n', e0, e1, direction, 'ax'?] (which way the felt faces, mirrored with 'ax': the bunny budling's ears are cupped, pink only inside).
 // face: front-ray x, y for the eyes, cheeks, mouth and nose, and y for the brow (an air Moon's crescent); spots are
 // [x, z, size] for rays from above onto the crown (an earth Moon's). bones: the rig's names (nub: where a short tail shrinks).
-// These colours and eyes describe the models as they are, not the approved look. They have drifted from the approved
-// sheets (D-075: the art leads, the model follows). Match the sheet, never the other way round.
+// The bunny, fox and bear's colours and eyes describe their models as they are, not the approved look. They have drifted
+// from the approved sheets (D-075: the art leads, the model follows). Match the sheet, never the other way round.
 export const FAMILIES = {
   bunny: { // CH-06: cream felt with pink inner ears; the middle ear joints sway, never the roots
     file: 'hatchling-bunny.glb', sha256: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da',
@@ -69,23 +70,24 @@ export const FAMILIES = {
     face: { eyes: [0.27, 0.32], seat: 1.06, cheeks: [0.47, 0.17], mouth: [0.043, 0.2], spots: [[0.12, 0.2, 1], [-0.14, 0.05, 0.85], [0.06, -0.12, 0.75], [-0.05, 0.28, 0.8]], brow: 0.5 },
     bones: { nub: 'joint_05', head: 'joint_08', chest: 'joint_09', tail: ['joint_06', 'joint_05', 'joint_04'], sway: { left: [], right: [] }, legs: [['hindFoot.L', 1], ['hindFoot.R', -1]] },
   },
-  axolotl: { // CH-07: rose felt, deeper on the frills and paler on the belly; the frills sway, all four legs paddle
-    file: 'hatchling-axolotl.glb', sha256: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662',
-    height: 0.62, bounds: { floor: -0.793, top: 0.787 },
-    coat: { base: '#e98ea6', frill: '#d65b7e', belly: '#f4bfcb', blush: '#ff6f94', eye: '#3b2f4a', freckle: '#b4486a' },
-    tint: { base: ['A', 0.32], frill: ['B', 0.45], belly: ['B', 0.3] },   // how far each felt leans toward each person's colour (A, B): enough to see, never enough to lose the family
+  axolotl: { // CH-07, as the felt axolotl Serena chose (D-075): felt.js dresses and moves her, render/felt.js draws her
+    felt: true, file: 'hatchling-axolotl-felt.glb', sha256: '07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22',
+    height: 0.62, bounds: { floor: 0.004, top: 2.6135 },
+    rides: 1.68,   // how much bigger her units are than the old models', for what they were made to hold (buds, an apple)
+    coat: { base: '#eebbb3', frill: '#d47c84', belly: '#f3cdbc' },   // her own felts at their middle; the painted model has the rest
+    tint: { base: ['A', 0.32], frill: ['B', 0.45], belly: ['B', 0.3] },
     zones: [
-      { color: 'belly', amount: 0.8, mask: [['z', 0.1, 0.3], ['y', -0.18, -0.36], ['ax', 0.3, 0.14]] },
-      { color: 'frill', amount: 1, mask: [['ell', 1.0, 1.1, [0, 0.17, 0.36], [0.54, 0.46, 0.62]], ['y', -0.3, -0.18], ['ax', 0.3, 0.3]] },
+      { color: 'belly', amount: 0.9, mask: [['ax', 0.34, 0.16], ['z', 0.2, 0.42], ['y', 1.05, 0.9]] },
+      { color: 'frill', amount: 1, mask: [['ell', 1.02, 1.1, [0, 1.56, 0.6], [1.08, 1.05, 0.86]], ['y', 1.0, 1.1]] },
     ],
     ornament: 'frill',
-    bud: [0.16, -0.27, -0.2],
-    face: { eyes: [0.27, 0.2], seat: 1.12, cheeks: [0.4, 0.04], mouth: [0.032, 0.1], spots: [[0.12, 0.2, 1], [-0.14, 0.08, 0.85], [0.05, -0.05, 0.75], [-0.05, 0.28, 0.8]], brow: 0.42 },
-    bones: { nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4', 'tail_05'],
-      sway: { left: ['head_03', 'head_09', 'ear.L_01'], right: ['head_06', 'head_12', 'ear.R_01'] },
-      // each frill, root to tip (makeTrail): the top two bend along their length; the lowest is one piece, its end bone carries no felt
-      trail: [['head_03', 'head_02', 'head_01'], ['head_09', 'head_08', 'head_07'], ['ear.L_01'], ['head_06', 'head_05', 'head_04'], ['head_12', 'head_11', 'head_10'], ['ear.R_01']],
-      legs: [['frontUpr.L', 1], ['frontUpr.R', -1], ['rearLwr.L', -1], ['rearLwr.R', 1]] },
+    bud: [0.24, 0.86, -0.3],
+    face: { eyes: [0.475, 1.58], cheeks: [0.735, 1.295], mouth: [0.05, 1.425], spots: [[0.22, 0.62, 1], [-0.26, 0.42, 0.85], [0.10, 0.22, 0.75], [-0.10, 0.80, 0.8]], brow: 2.02 },
+    bones: { felt: true, nub: 'tail2', head: 'head', chest: 'chest', tail: ['tail1', 'tail2', 'tail3', 'tail4'],
+      sway: { left: ['frill1.L', 'frill2.L', 'frill3.L'], right: ['frill1.R', 'frill2.R', 'frill3.R'] },
+      trail: ['L', 'R'].flatMap(s => [1, 2, 3].map(i => [`frill${i}.${s}`, `frill${i}Tip.${s}`])),   // each frill, root to tip
+      legs: [['frontUpr.L', 1], ['frontUpr.R', -1], ['hindUpr.L', -1], ['hindUpr.R', 1]],
+      steps: [['frontUpr.L', 1, 'frontPaw.L', 0.46, 0.12], ['frontUpr.R', -1, 'frontPaw.R', 0.46, 0.12], ['hindUpr.L', -1, 'hindFoot.L', 0.34, 0.1], ['hindUpr.R', 1, 'hindFoot.R', 0.34, 0.1]] },
   },
 };
 // what its ears are called, for the lines that mention them
@@ -188,7 +190,7 @@ export function feltColours(spec, look = null) {
   return C;
 }
 const sstep = (e0, e1, x) => { if (e0 === e1) return x >= e0 ? 1 : 0; const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
-function maskAt(mask, q, nrm = null) {
+export function maskAt(mask, q, nrm = null) {
   let m = 1;
   for (const f of mask) {
     if (f[0] === 'n') {   // which way the felt faces: ['n', e0, e1, direction, 'ax'?]
@@ -347,7 +349,9 @@ function ornamentPiece(C, o, size = 1) {
 // without it the hatchling wears its family's own felt and plain face.
 // stage: which model the bytes are (modelFor): a budling's own, or the hatchling's
 export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'hatchling') {
-  const model = modelFor(family, stage), spec = model.spec, g = readGlb(bytes), { json } = g;
+  const model = modelFor(family, stage), spec = model.spec;
+  if (spec.felt) return prepareFelt(bytes, spec, look, model.stage);
+  const g = readGlb(bytes), { json } = g;
   const prim = json.meshes[0].primitives[0];
   const positions = accessor(g, prim.attributes.POSITION), indices = accessor(g, prim.indices);
   const C = feltColours(spec, look);
@@ -471,6 +475,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
 export function creaturePose(bones, s) {
+  if (bones.felt) return feltPose(bones, s);
   const t = s.t, still = !!s.reduced, wig = still ? 0 : s.wiggle || 0, sleep = !!s.asleep, moving = !!s.moving;
   const face = targetPose('companion', s.expression || 'delighted', s.expression ? (s.intensity ?? 1) : (sleep ? 0 : s.delight || 0));
   const turns = {};

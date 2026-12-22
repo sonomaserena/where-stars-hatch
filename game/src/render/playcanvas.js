@@ -7,6 +7,7 @@ import {
   SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, version, meshoptInitialize,
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
+import { feltStudio } from './felt.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -148,6 +149,8 @@ export function createRenderer(canvas) {
   app.root.addChild(roomKey); app.root.addChild(roomFill); app.root.addChild(roomFire);
   let base = worldLayers;   // what the camera draws when Look Closer's stage is down
 
+  const felt = feltStudio(app, camera, FOV);
+
   app.start();
   let dolls = [];
 
@@ -257,6 +260,7 @@ export function createRenderer(canvas) {
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame
     async loadCreature(bytes, fit) {
+      if (fit.felt) return felt.build(fit);   // the felt axolotl draws herself (felt.js)
       const url = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
       const asset = new Asset('creature', 'container', { url, filename: 'creature.glb' });
       app.assets.add(asset);
@@ -292,7 +296,8 @@ export function createRenderer(canvas) {
     },
     setCamera(p, t, up) { camera.setPosition(p[0], p[1], p[2]); camera.lookAt(new Vec3(t[0], t[1], t[2]), new Vec3(up[0], up[1], up[2])); },
     // the key light (sun or moon), the ambient light and how brightly lanterns and windows glow
-    setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow }) {
+    setLight({ dir, focus, color, intensity, ambient, ambientIntensity, glow, lamps }) {
+      felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps });
       sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
       sun.light.intensity = intensity;
       app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
@@ -307,6 +312,7 @@ export function createRenderer(canvas) {
       add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
       include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
       show(on, light = 'day') {
+        felt.stage(on, light);
         camera.camera.layers = on ? [stageLayer.id] : base;
         stageKey.enabled = stageFill.enabled = on; sun.enabled = !on && base === worldLayers;
         roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;

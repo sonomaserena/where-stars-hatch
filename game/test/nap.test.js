@@ -22,6 +22,7 @@ test('fibres are gone under what they must not cover and full length beyond the 
 
 test('every companion wears it: soft directions, a full coat, a clear face and a whole tail', () => {
   for (const [stage, specs] of [['hatchling', FAMILIES], ['budling', BUDLINGS]]) for (const family of Object.keys(specs)) {
+    if (specs[family].felt) continue;   // the felt axolotl wears her own wool (felt.test.js)
     const what = family + ' ' + stage, prep = prepareCreature(new Uint8Array(readFileSync(new URL(`../../assets/${stage}s/${stage}-${family}.glb`, import.meta.url))), family, null, stage);
     const g = readGlb(prep.glb), at = g.json.meshes[0].primitives[0].attributes;
     const view = (i, T, w) => { const a = g.json.accessors[i], b = g.json.bufferViews[a.bufferView], o = (b.byteOffset || 0) + (a.byteOffset || 0); return new T(g.bin.slice(o, o + a.count * w * T.BYTES_PER_ELEMENT).buffer); };

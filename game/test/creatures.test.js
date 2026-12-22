@@ -241,7 +241,7 @@ test('felt masks across a tilted plane, and an ellipsoid on each side', async ()
 
 // Follow-through (December 21, 2026): the axolotl's frills trail a turn, the tips furthest, then settle.
 test('the axolotl frills are chains in its rig, root to tip, and the bones that bend them carry felt', () => {
-  const ax = readGlb(new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-axolotl.glb', import.meta.url))));
+  const ax = readGlb(new Uint8Array(readFileSync(new URL('../../assets/hatchlings/' + FAMILIES.axolotl.file, import.meta.url))));
   const N = ax.json.nodes, at = Object.fromEntries(N.map((n, i) => [n.name, i])), spec = FAMILIES.axolotl.bones;
   const roots = spec.trail.map(c => c[0]);
   assert.deepEqual([...roots].sort(), [...spec.sway.left, ...spec.sway.right].sort(), 'every swaying frill trails');
@@ -277,7 +277,7 @@ test('the pose bends each frill from its root, the bend along its length reachin
     assert.ok(Math.abs(along - (rest.length ? 0.32 : 0.2)) < 1e-9, root + ' to its tip');
     assert.equal(still.turns[root][1], 0);
   }
-  assert.equal(creaturePose(B, { t: 1, eyes: 1 }).turns.head_03[1], 0, 'no trail, no change');
+  assert.equal(creaturePose(B, { t: 1, eyes: 1 }).turns['frill1.L'][1], 0, 'no trail, no change');
 });
 // a quarter turn in 0.45 s after half a second's rest, as in the readable axolotl clip
 const lookRound = (tr, fps = 60, secs = 2.6, size = Math.PI / 2, take = 0.45) => {

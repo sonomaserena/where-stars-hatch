@@ -21,7 +21,7 @@ const PLACES = { dir: new URL('../assets/places/', import.meta.url).pathname, fi
 // the four sculpted hatchling families (D-016, D-024), each checked against its recorded SHA-256
 const HATCHLINGS = { dir: new URL('../assets/hatchlings/', import.meta.url).pathname, files: {
   bunny: '808dada7949b8eac23003624af6620f1961ae4ff03f9904df5c481b691fd39da', fox: '9dfa2054433dd27fefa92ceb7bf864305ed26fdbd8e6f6db8246ace9cb8c232d',
-  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '806e15ff1bef078fdcf5d94919f72276d58b98bbfb7b59a29c727b4132da9662' } };
+  bear: 'd8904835cb6f5a3454692834a8988732f3533f4f80b49f2b3be87bca77421277', axolotl: '07dfd6f4d94ad852e7ee67f46c293b47801460d46fd32ae5f7f7525187059f22' } };
 // the budlings made so far (D-036): built in Blender from each family's hatchling (assets/budlings/<family>/)
 const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname, files: {
   fox: '704fe1afa7044411d4e7225cdaa61a4aa7a5ac2653722f217c7f6a948bd42997', bunny: 'a491d8746e62bd8248a916880c3cfc8662ff8740cf36a45b16be1d1c19186cd3' } };
@@ -90,7 +90,7 @@ const glb = readFileSync(DOLL.dir + DOLL.file), sum = sha256(glb);
 if (sum !== DOLL.sha) throw new Error(DOLL.file + ' does not match the recorded file: ' + sum);
 asset('doll', glb, { name: DOLL.file, bytes: glb.length, sha256: sum }, DOLL.shuffle);
 for (const [family, sha] of Object.entries(HATCHLINGS.files)) {
-  const file = 'hatchling-' + family + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
+  const file = 'hatchling-' + family + (family === 'axolotl' ? '-felt' : '') + '.glb', bytes = readFileSync(HATCHLINGS.dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset('hatchling-' + family, bytes, { name: file, bytes: bytes.length, sha256: got }, true);
 }

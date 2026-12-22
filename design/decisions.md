@@ -538,7 +538,7 @@ All four hatchlings have drifted, not only the axolotl ([side by side](look-chec
 
 **What this settles.**
 
-- The axolotl Hatchling's look is the [felt axolotl test](../experiments/felt-axolotl/README.md), with CH-07 behind it for everything the test doesn't show: frill ornaments, Moon marks, tails and colour pairs. The model `hatchling-axolotl.glb` is retired as a guide to her look. It stays in the game until her replacement is ready.
+- The axolotl Hatchling's look is the [felt axolotl test](../experiments/felt-axolotl/README.md), with CH-07 behind it for everything the test doesn't show: frill ornaments, Moon marks, tails and colour pairs. The model `hatchling-axolotl.glb` is retired as a guide to her look. It stayed in the game until her replacement was ready ([D-077](#d-077--the-felt-axolotl-joins-the-game)).
 - The fox, bear and bunny Hatchlings are to be brought to their own approved sheets.
 - Plans that call a production model the identity anchor, or ask for art that matches the model, are superseded on that point. Approved artwork made from them stands.
 
@@ -552,3 +552,14 @@ All four hatchlings have drifted, not only the axolotl ([side by side](look-chec
 - **The backdrop is cream, not the white used for the bunnies.** Cream matches the approved sheets and the workshop's earlier readable clips. The template uses the house parchment cream, `#FFF3DF`. The bunny's own felt, `#F8DCC2`, stands out less against it than against white, so every take gets an outline check.
 
 The two bunny clips stand as made. This doesn't approve them as art, order retakes, or authorize spending beyond the subscription.
+
+## D-077 · The felt axolotl joins the game
+
+**December 22, 2026. Serena said yes to putting her in the game and on the private test page. How she looks there awaits her phone check.** The axolotl Hatchling is now the [felt axolotl](../experiments/felt-axolotl/README.md), in place of `hatchling-axolotl.glb`, which stays in the repository unused.
+
+- **Her look.** The approved shaders are used as they are, in the light coat, in the garden, Look Closer and the Bond Book. With no charts she is painted exactly as approved.
+- **Colours.** Her felt leans to her two people's colours by the same amounts as before. Where two dyes would mix to brown (sage over rose), the lost colour is given back in that person's hue. Her blush stays her own.
+- **Traits.** Moon marks are embroidered. Each person's Venus pattern is stitched along her three ruffles on their side, on both faces. Without charts she keeps the cream waves. All three tails work.
+- **Movement.** Her accepted sit, blink, waddle and nap, with the game's expressions, pats and follow-through (D-070, D-072). On her cushion she dozes sitting up, so the blanket fits.
+- **Light.** She takes most of the garden's dimming and tint, less than everything around her, so she still reads as herself at night. The nearest lantern warms her.
+- **Known differences from the other three.** She has a soft shadow under her instead of a cast one, and trees don't shade her. The axolotl Budling is still the hatchling drawn larger with wing buds.

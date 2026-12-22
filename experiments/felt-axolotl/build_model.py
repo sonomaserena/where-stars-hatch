@@ -111,7 +111,7 @@ for nme,par,pos in BONES:
 nodes.append(dict(name='felt-axolotl',mesh=0,skin=0))
 js=dict(asset=dict(version='2.0',generator='felt axolotl build_model.py'),scene=0,scenes=[dict(nodes=[0,len(BONES)])],nodes=nodes,
  meshes=[dict(name='felt-axolotl',primitives=[dict(attributes=at,indices=ii,material=0)])],materials=[dict(name='Felt coat',pbrMetallicRoughness=dict(baseColorFactor=[1,1,1,1],metallicFactor=0,roughnessFactor=1))],
- skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],extras=dict(threads=T,eyes=E,head=HC.tolist()))
+ skins=[dict(joints=list(range(len(BONES))),inverseBindMatrices=ibm,skeleton=0)],accessors=ac,bufferViews=bv,buffers=[dict(byteLength=len(bl))],extras=dict(threads=T,eyes=E,head=HC.tolist(),frills=[dict(b=(g['b']+HC).tolist(),d=g['R'][:,0].tolist(),u=g['R'][:,1].tolist(),n=g['R'][:,2].tolist(),L=g['L']) for g in G]))
 while len(bl)%4: bl+=b'\0'
 js['buffers'][0]['byteLength']=len(bl); jb=json.dumps(js,separators=(',',':')).encode(); jb+=b' '*(-len(jb)%4)
 open('felt-axolotl.glb','wb').write(struct.pack('<4sII',b'glTF',2,28+len(jb)+len(bl))+struct.pack('<I4s',len(jb),b'JSON')+jb+struct.pack('<I4s',len(bl),b'BIN\0')+bl)

@@ -1,6 +1,6 @@
 # Felt axolotl
 
-The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). Built outside the game on December 22, 2026. Nothing in the game uses it yet.
+The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/decisions.md#d-075--the-art-leads-the-model-follows)). Built outside the game on December 22, 2026. The game uses this model and these shaders ([D-077](../../design/decisions.md#d-077--the-felt-axolotl-joins-the-game)). Its copies are `assets/hatchlings/hatchling-axolotl-felt.glb`, `game/src/core/felt.js` and `game/src/render/felt.js`.
 
 ![Sitting, blinking, walking and napping, in the light coat](look.jpg)
 
@@ -11,14 +11,15 @@ The look the axolotl Hatchling is being rebuilt to reach ([D-075](../../design/d
 - `main.js`: the felt surface, the loose wool, yarn, stitches and eyes. three.js, for the test page only. `pose.js` holds the movement and has no engine in it.
 - `build.sh` makes `dist/index.html`. It needs `npm install` first. Rebuilding the GLB also needs numpy, scikit-image and fast-simplification.
 
-**Weight.** The light coat draws about 260,000 triangles with 34,000 fibres, against about 1.4 million for the version she approved. The full coat has 120,000 fibres. Neither has been timed on a phone.
+**Weight.** The light coat draws about 260,000 triangles with 34,000 fibres, against about 1.4 million for the version she approved. The full coat has 120,000 fibres. Neither has been timed on a phone. The game thins the wool as she gets smaller on screen.
 
-**To bring her into the game**
+## In the game
 
-1. Bring the felt, wool, yarn and eye shaders into `game/src/render/` as they are. PlayCanvas draws them identically (see the engine check), and the filmic tone mapping doesn't touch them. Feed them the garden's light, so she dims at dusk and glows by a lantern with everything else.
-2. Thin the coat further when she is small on screen, and use the light coat everywhere, Look Closer included.
-3. Keep the accepted motion (D-070, D-072), and wire up expressions, inherited colours, Moon marks, frill ornaments and tails from CH-07. None of those exist here.
-4. Run the Asset Foundry's articulation and phone checks. Only the starter GLB check has been run (`validate.mjs glb`, passed).
+![Garden by day, dusk and night, Look Closer at night, carrying an apple, tucked in, four colour pairs, and her Bond Book portrait](in-game.jpg)
+
+Checked December 22, 2026, in the built game through the Test room, in desktop Chromium with software rendering at phone size: afternoon, sunset, dusk, night, Look Closer by day and night, the doormat nap, the cushion and blanket, wing buds, a carried apple, a hatching, and growing up with its Bond Book portrait. All fourteen expressions were drawn in the game’s renderer. No page errors.
+
+**Not checked:** speed on a phone, and the Foundry's measured clearance tests. Clearance was judged by eye from these pictures and the earlier test page.
 
 ## Engine check
 
