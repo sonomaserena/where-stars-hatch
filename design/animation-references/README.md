@@ -32,7 +32,7 @@ Read frame by frame, times approximate:
 | 2.5–3.0 s | The head turns back with another blink. The frills barely swing |
 | 3.6–4.5 s | The tail lifts and settles, with a third blink |
 
-Borrow: the blink during each turn, and the tail moving after the head. The game's hatchlings blink at random and don't blink because they turn.
+Borrow: the blink during each turn, and the tail moving after the head. Both are built for every family (December 22, 2026, awaiting Serena's phone check): `TURN_BLINK` and `TAIL_TRAIL` in `game/src/core/creatures.js`. In the clip only the head turns. In the game the whole body does, so the tail trails the body and comes into line about half a second after it stops.
 
 Don't copy the frill timing. The two turns disagree: a big forward swing on the first, almost none on the second. During the turns the frills don't visibly trail, though the brief asked for it. The same turn put through the game's `makeTrail()` trails during the turn, carries the tips about 17° past their place and settles about a second after the head stops. That motion was accepted on Serena's phone ([D-070](../decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)) and stays as it is.
 

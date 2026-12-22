@@ -429,7 +429,7 @@ export function prepareCreature(bytes, family = 'bunny', look = null, stage = 'h
 
 // ---------- movement ----------
 // s: { t, moving, asleep, eyes (0 closed .. 1 open), ears [left, right] flick, wiggle (0..1), reduced,
-//      tail ('curl' bends it up along its length, 'sweep' swings it wider), trail (makeTrail's { root, tip }) }
+//      tail ('curl' bends it up along its length, 'sweep' swings it wider), trail (what makeTrail returns) }
 // returns turns per bone as [x, y, z] (applied after the bone's rest turn, x then y then z), the chest's
 // breathing scale and the eyes' height scale.
 import { targetPose } from './expressions.mjs';
@@ -456,21 +456,31 @@ export function creaturePose(bones, s) {
     (turns[root] ??= [0, 0, 0])[1] += tr.root;
     for (const b of rest) (turns[b] ??= [0, 0, 0])[1] += (tr.tip - tr.root) / rest.length;
   }
+  // every family's tail follows the body round a moment late, its base first
+  if (tr?.tail) { const [base, ...rest] = bones.tail; turns[base][1] += tr.tail; for (const b of rest) turns[b][1] += (tr.tailTip - tr.tail) / rest.length; }
   bones.legs.forEach(([b, k]) => { turns[b] = [moving && !still ? Math.sin(t * 8) * 0.35 * k : 0, 0, 0]; });
   // buds that are the felt's own (the bunny's petals) lift a little with each breath, and flutter when it's happy
   (bones.buds || []).forEach((b, i) => { turns[b] = [0, 0, (i ? -1 : 1) * (still ? 0 : br * 1.5 + wig * 0.22 * (0.5 + 0.5 * Math.sin(t * 30 + i)))]; });
-  return { turns, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: face.lid * Math.max(0.14, sleep ? 0.14 : s.eyes ?? 1) };
+  return { turns, mouthWidth: 1 + face.smile * 0.15, chest: [1 + br * 0.6, 1 + br, 1 + br * 0.6], eyes: face.lid * Math.max(0.14, sleep ? 0.14 : Math.min(s.eyes ?? 1, tr?.eyes ?? 1)) };
 }
 
 // Follow-through (founder, December 21, 2026): when the body turns, the frills trail behind and the tips trail
 // furthest; when the turn stops they spring back, overshoot a little and settle, root first and tips last. This
 // is the motion of the axolotl paddle study and of Muse's rig sheet (design/animation-references). The body's
 // turning speed drives a soft spring at the root of each frill, and the root drives a softer one at the tip.
-// makeTrail() keeps that spring from frame to frame; creaturePose({ trail }) bends the frills by what it returns.
+// makeTrail() keeps that spring, the tail's and the turn's blink from frame to frame; creaturePose({ trail }) uses them.
 // gain: radians of lag per radian a second of turn; max: the most a root swings back; root, tip: [stiffness
 // (radians a second), damping]; reach: how much further than the root the tip leans in a steady turn;
 // jump: a change of facing in one frame bigger than this is a new view or place, not a turn.
 export const TRAIL = { gain: 0.07, max: 0.35, root: [10, 0.5], tip: [7, 0.3], reach: 1.6, jump: 0.6 };
+// The rest of a turn, for every family (founder, December 22, 2026), from the readable axolotl clip
+// (design/animation-references): it blinks as it starts to look round, and its tail comes round just after it
+// stops. The tail is a slower, calmer spring than the frills (gain, max, base, tip and reach as in TRAIL).
+export const TAIL_TRAIL = { gain: 0.13, max: 0.42, base: [6.5, 0.7], tip: [8, 0.6], reach: 1.35 };
+// from: how far it has to turn (radians) and how fast (radians a second) before it counts as looking round;
+// calm: slower than this, the turn is over; again: seconds before a turn may bring another blink;
+// shut, hold, open: when the eyes are closed, when they start to open and when they are open, in seconds
+export const TURN_BLINK = { from: 0.4, speed: 0.9, calm: 0.35, again: 3, shut: 0.07, hold: 0.16, open: 0.3, lid: 0.12 };
 // how far quaternion b is turned from a about a's own up (local Y), in -pi..pi
 export function yawBetween(a, b) {
   const r = quatMul([-a[0], -a[1], -a[2], a[3]], b);
@@ -480,22 +490,32 @@ export function yawBetween(a, b) {
 }
 export function makeTrail() {
   let last = null, rate = 0, r = 0, rv = 0, t = 0, tv = 0;
-  const out = { root: 0, tip: 0 };
+  let b = 0, bv = 0, e = 0, ev = 0, turned = 0, looked = false, since = Infinity;   // the tail's base and end; this turn so far; seconds since its blink
+  const out = { root: 0, tip: 0, tail: 0, tailTip: 0, eyes: 1 }, clamp = (x, m) => Math.max(-m, Math.min(m, x));
   return {
     // q: the body's facing this frame (x y z w); dt: seconds since the last; still: reduced motion or out of sight
     step(q, dt, still) {
       const prev = last; last = q.slice();
-      if (still) { rate = r = rv = t = tv = 0; out.root = out.tip = 0; return out; }
+      if (still) { rate = r = rv = t = tv = b = bv = e = ev = turned = 0; looked = false; since = Infinity; return Object.assign(out, { root: 0, tip: 0, tail: 0, tailTip: 0, eyes: 1 }); }
       if (!prev || !(dt > 0)) return out;
       const h0 = Math.min(dt, 0.1), d = yawBetween(prev, q);
       rate += ((Math.abs(d) > TRAIL.jump ? 0 : d / h0) - rate) * Math.min(1, dt * 20);   // smooths frame-to-frame jitter
-      const goal = Math.max(-TRAIL.max, Math.min(TRAIL.max, -TRAIL.gain * rate)), [wr, zr] = TRAIL.root, [wt, zt] = TRAIL.tip;
+      const goal = clamp(-TRAIL.gain * rate, TRAIL.max), [wr, zr] = TRAIL.root, [wt, zt] = TRAIL.tip;
+      const L = TAIL_TRAIL, tailGoal = clamp(-L.gain * rate, L.max), [wb, zb] = L.base, [we, ze] = L.tip;
       for (let left = h0; left > 1e-9; left -= 1 / 120) {   // small steps, so a slow frame can't throw the spring
         const h = Math.min(left, 1 / 120);
         rv += (wr * wr * (goal - r) - 2 * zr * wr * rv) * h; r += rv * h;
         tv += (wt * wt * (TRAIL.reach * r - t) - 2 * zt * wt * tv) * h; t += tv * h;
+        bv += (wb * wb * (tailGoal - b) - 2 * zb * wb * bv) * h; b += bv * h;
+        ev += (we * we * (L.reach * b - e) - 2 * ze * we * ev) * h; e += ev * h;
       }
-      out.root = r; out.tip = t; return out;
+      // one blink as a turn gets going, and no more until it has stopped and looked round again
+      const K = TURN_BLINK, speed = Math.abs(rate); since += h0;
+      if (speed < K.calm) { turned = 0; looked = false; }
+      else if (speed > K.speed) turned += Math.abs(rate) * h0;
+      if (!looked && turned > K.from) { looked = true; if (since > K.again) since = 0; }
+      const lid = since < K.hold ? 1 - Math.min(1, since / K.shut) : Math.min(1, (since - K.hold) / (K.open - K.hold));
+      out.root = r; out.tip = t; out.tail = b; out.tailTip = e; out.eyes = K.lid + (1 - K.lid) * lid; return out;
     },
   };
 }

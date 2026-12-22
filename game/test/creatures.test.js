@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { FAMILIES, prepareCreature, readGlb, creaturePose, makeTrail, TRAIL } from '../src/core/creatures.js';
+import { FAMILIES, BUDLINGS, prepareCreature, readGlb, creaturePose, makeTrail, TRAIL } from '../src/core/creatures.js';
 import { quatAxis } from '../src/core/math.js';
 
 const bytes = new Uint8Array(readFileSync(new URL('../../assets/hatchlings/hatchling-bunny.glb', import.meta.url)));
@@ -266,7 +266,7 @@ test('a turn makes the frills trail, the tips furthest; when it stops they settl
   const jumped = j.step(quatAxis([0, 1, 0], 2), dt, false);
   assert.equal(jumped.root, 0);
   const r = makeTrail(); r.step(quatAxis([0, 1, 0], 0), dt, true);
-  assert.deepEqual({ ...r.step(quatAxis([0, 1, 0], 0.03), dt, true) }, { root: 0, tip: 0 });
+  assert.deepEqual({ ...r.step(quatAxis([0, 1, 0], 0.03), dt, true) }, { root: 0, tip: 0, tail: 0, tailTip: 0, eyes: 1 });
 });
 test('the pose bends each frill from its root, the bend along its length reaching the tip', () => {
   const B = FAMILIES.axolotl.bones, trail = { root: 0.2, tip: 0.32 };
@@ -278,4 +278,40 @@ test('the pose bends each frill from its root, the bend along its length reachin
     assert.equal(still.turns[root][1], 0);
   }
   assert.equal(creaturePose(B, { t: 1, eyes: 1 }).turns.head_03[1], 0, 'no trail, no change');
+});
+// a quarter turn in 0.45 s after half a second's rest, as in the readable axolotl clip
+const lookRound = (tr, fps = 60, secs = 2.6, size = Math.PI / 2, take = 0.45) => {
+  const rows = [], ease = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+  for (let i = 0; i <= secs * fps; i++) { const t = i / fps; rows.push({ t, ...tr.step(quatAxis([0, 1, 0], size * ease((t - 0.5) / take)), 1 / fps, false) }); }
+  return rows;
+};
+test('looking round, it blinks once as the turn starts and its eyes are open again by the end', () => {
+  for (const fps of [30, 60]) {
+    const rows = lookRound(makeTrail(), fps), shut = rows.filter(p => p.eyes < 0.5);
+    assert.ok(shut.length && shut[0].t > 0.5 && shut[0].t < 0.8, fps + ' closes in the first half of the turn: ' + shut[0]?.t);
+    assert.ok(shut.at(-1).t < 0.95 && Math.min(...rows.map(p => p.eyes)) < 0.2, fps + ' open before it arrives: ' + shut.at(-1).t);
+    assert.ok(rows.filter(p => p.t > 1.1).every(p => p.eyes === 1), 'and only once');
+  }
+  const small = lookRound(makeTrail(), 60, 2, 0.15);   // a small shuffle isn't looking round
+  assert.ok(small.every(p => p.eyes === 1));
+  // turning on and on is one look, not a flutter
+  const spin = makeTrail(); let yaw = 0, blinks = 0, was = 1;
+  for (let i = 0; i < 600; i++) { yaw += 2 / 60; const e = spin.step(quatAxis([0, 1, 0], yaw), 1 / 60, false).eyes; if (e < 0.5 && was >= 0.5) blinks++; was = e; }
+  assert.equal(blinks, 1);
+});
+test('the tail comes round after the turn, base first, and settles', () => {
+  const rows = lookRound(makeTrail()), at = k => rows.reduce((a, p) => (Math.abs(p[k]) > Math.abs(a[k]) ? p : a));
+  assert.ok(at('tail').tail < -0.1 && at('tailTip').tailTip < at('tail').tail, 'it lags against the turn, the end furthest');
+  assert.ok(at('tail').t < at('tailTip').t && at('tailTip').t > 0.95, 'the end is still furthest behind just after the stop: ' + at('tailTip').t);
+  assert.ok(rows.filter(p => p.t > 2).every(p => Math.abs(p.tail) < 0.02 && Math.abs(p.tailTip) < 0.03), 'settled within about a second');
+});
+test('every family and budling follows with its tail and blinks; reduced motion does neither', () => {
+  const trail = { root: 0, tip: 0, tail: -0.2, tailTip: -0.3, eyes: 0.12 };
+  for (const { bones: B } of [...Object.values(FAMILIES), ...Object.values(BUDLINGS)]) {
+    const p = creaturePose(B, { t: 1, eyes: 1, trail }), base = creaturePose(B, { t: 1, eyes: 1 }), still = creaturePose(B, { t: 1, eyes: 1, reduced: true, trail });
+    const along = B.tail.reduce((a, b) => a + p.turns[b][1] - base.turns[b][1], 0);
+    assert.ok(Math.abs(along + 0.3) < 1e-9, B.tail[0] + ' ' + along);
+    assert.ok(p.eyes < 0.2 && base.eyes > 0.9 && still.eyes > 0.9);
+    for (const b of B.tail) assert.equal(still.turns[b][1], 0);
+  }
 });
