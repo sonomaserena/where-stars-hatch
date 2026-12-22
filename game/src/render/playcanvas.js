@@ -78,10 +78,16 @@ export function createRenderer(canvas) {
   const stageLayer = new Layer({ name: 'Stage' });
   app.scene.layers.push(stageLayer);
   const worldLayers = camera.camera.layers.slice();
+  // key and fill are bright enough that a coat shows its own colours: any dimmer and peach felt reads as
+  // terracotta (founder, December 22, 2026). Night is a little lower and cooler.
+  const STAGE_LIGHT = {
+    day: { key: 1.5, fill: 0.6, ambient: [0.8, 0.78, 0.76] },
+    night: { key: 1.35, fill: 0.55, ambient: [0.6, 0.61, 0.72] },
+  };
   const stageKey = new Entity('stageKey'), stageFill = new Entity('stageFill');
-  stageKey.addComponent('light', { type: 'directional', color: new Color(1, 0.94, 0.86), intensity: 1.15, castShadows: true, shadowResolution: 1024,
+  stageKey.addComponent('light', { type: 'directional', color: new Color(1, 0.94, 0.86), intensity: STAGE_LIGHT.day.key, castShadows: true, shadowResolution: 1024,
     shadowDistance: 4, numCascades: 1, shadowType: SHADOW_PCF3_32F, shadowBias: 0.2, normalOffsetBias: 0.05, layers: [stageLayer.id] });
-  stageFill.addComponent('light', { type: 'directional', color: new Color(0.92, 0.93, 1), intensity: 0.45, castShadows: false, layers: [stageLayer.id] });
+  stageFill.addComponent('light', { type: 'directional', color: new Color(0.92, 0.93, 1), intensity: STAGE_LIGHT.day.fill, castShadows: false, layers: [stageLayer.id] });
   stageKey.setEulerAngles(-58, 28, 0); stageFill.setEulerAngles(-20, 200, 0);
   stageKey.enabled = stageFill.enabled = false;
   app.root.addChild(stageKey); app.root.addChild(stageFill);
@@ -257,11 +263,14 @@ export function createRenderer(canvas) {
     stage: {
       add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
       include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
-      show(on, ambient = [0.62, 0.58, 0.66]) {
+      show(on, light = 'day') {
         camera.camera.layers = on ? [stageLayer.id] : base;
         stageKey.enabled = stageFill.enabled = on; sun.enabled = !on && base === worldLayers;
         roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;
-        if (on) app.scene.ambientLight = new Color(ambient[0], ambient[1], ambient[2]);
+        if (!on) return;
+        const L = STAGE_LIGHT[light];
+        stageKey.light.intensity = L.key; stageFill.light.intensity = L.fill;
+        app.scene.ambientLight = new Color(L.ambient[0], L.ambient[1], L.ambient[2]);
       },
     },
     // the cottage greybox's layer: add(handle) puts a node on it alone, include(entity) on it as well as

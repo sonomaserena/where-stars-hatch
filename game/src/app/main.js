@@ -313,7 +313,7 @@ function takePortrait(stage) {
   if (!H || !P.creature) return;
   try {
     const S = standIn(stage), floor = [SPOT.at[0], SPOT.at[1] + 0.042, SPOT.at[2]];
-    R.stage.show(true, [0.6, 0.59, 0.57]);
+    R.stage.show(true);
     // the budling turned further, so one of its buds shows; both framed alike, so the bigger one looks bigger
     P.creature.set(floor, basisQuat([0, 1, 0], v.norm(stage === 'hatchling' ? [0.32, 0, 1] : [0.85, 0, 1])), [S, S, S]); P.creature.show(true);
     const pose = creaturePose(P.creatureBones, { t: 0.4, moving: false, asleep: false, eyes: 1, ears: [0, 0], wiggle: 0, reduced: true, tail: P.creatureTail });
@@ -627,7 +627,7 @@ function openCloser() {
   const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
   $('game').style.setProperty('--spotbg', `radial-gradient(ellipse 70% 46% at 50% ${innerWidth > innerHeight ? 50 : 30}%,${c0} 0%,${c1} 58%,${c2} 100%)`);
   $('game').classList.add('spot');
-  R.stage.show(true, night > 0.5 ? [0.46, 0.47, 0.56] : [0.6, 0.59, 0.57]);
+  R.stage.show(true, night > 0.5 ? 'night' : 'day');
   Object.assign(spot, { open: true, wiggle: 0, eyes: 1, blinkAt: 2 });
   spotView('full', true);
   renderNotes();
