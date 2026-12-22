@@ -1,6 +1,6 @@
 # COL-013 — Exterior architecture kit | Collection overview r02
 
-- Status: `approved` for rendering under founder's explicit continuation (2026-12-22, Sentinel_c374331715948191a188a78a81b3e6b9); artistic acceptance separate.
+- Status: `art-approved` by founder on 2026-12-22; concept art only.
 - Assignment: COL-013-overview, required group, category architecture; collection COL-ARC-01; revision 2.
 - Outputs: `concept-art/places/COL-013-overview-r02.png` and `concept-art/places/COL-013-overview-r02-page-2.png`.
 - Replaces unapproved r01 plan for this assignment; old draft preserved as superseded planning history. COL-031 and ARC-001 accepted art remain the cottage authority; no redesign or supersession of either.
@@ -93,4 +93,13 @@ Page 1 wide landscape concept collection: ten named module cards, common scale s
 ## Open items
 
 - Non-blocking: Actual fit, structural geometry, collision, animation, clearance, accessibility, device testing and production assets unverified.
-- Non-blocking: Founder artistic acceptance pending.
+- Non-blocking: Founder artistic acceptance complete; technical validation separate.
+
+## Artistic acceptance and visual QA
+
+Founder accepted both r02 pages 2026-12-22. Momo and independent Selvedge visually reviewed exact artwork, all 10 ARC-002–011 modules, 8 swatches, relative silhouettes, 4 join macros and garden studies. Bridge route corrected to continuous exposed honey-plank deck; accent sage star shutters and rose shingles match approved cottage. Six established cottage modules retain COL-031 and ARC-001 authority; unapproved r01 draft stays superseded. No measured geometry, structural, fit, collision, animation or gameplay validation.
+
+- `concept-art/places/COL-013-overview-r02.png`: 2638496 bytes, SHA-256 `86c0a7d3b5724173d21e0d4b5d189e1f28d62829ca2fc764c9a8f7cf58722f93`.
+- `concept-art/places/COL-013-overview-r02-page-2.png`: 2569267 bytes, SHA-256 `4d1dd8009731672dbb6a6025b94c7376ab9b9e85dc7ed06061f78ec4c5eefcae`.
+
+Independent Selvedge PASS: exact ten cards and eight source artworks; fence two bays/three posts/two rails, gate fixed left hinge and swept clearance schematic, continuous proposed bridge deck and grounded abutments, separate mounted planter/trellis. Context and relative silhouette are illustrative; geometry and structural safety are not certified. No game changes.
