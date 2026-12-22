@@ -6762,12 +6762,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-009-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_6a28d0c6f78c8191b2240dd87ddfde8d). Momo and independent Selvedge opened exact final PNG and approved references COL-023 and CF-01; PASS. Cinnamon orange wool, cream throat/belly, bead eyes, small ears, single attached auburn wool tail and four limbs; isolated forepaw four main digits, hindpaw five. Corrected acorn contact strip to grounded paws, forepaw lifts and bark grip. Four views, five key poses (rest, gather, scamper, climb, settle), curled/extended tail, quiet static, orchard distance, boot/acorn and silhouette scale, textile macros and six swatches; all seasons dawn/day, variable woodland/orchard. Nonblocking: tail-root leader above actual attachment (extended silhouette governs), rear/climb pose occlusion, field mouse labeled similar but smaller silhouette; scale illustrative. No measured geometry, rig, timing, clearance, sound or gameplay validated.",
+      "referencePaths": [
+        "concept-art/environment/WLD-009-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-010-anatomy-motion",

@@ -1,6 +1,6 @@
 # WLD-009 — Squirrel anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_ccf3d320df988191b90856daef30c57c); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_6a28d0c6f78c8191b2240dd87ddfde8d).
 - Assignment: WLD-009-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-009-anatomy-motion-r01.png`.
 - Pinned source: `66b6d4617cc643fa9915a36c7ffcdcff760fac2e`.
@@ -81,5 +81,10 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, tail and paw clearance, rigging, motion timing, accessibility, sound and gameplay require production validation.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-009-anatomy-motion-r01.png`
+- SHA-256: `453273a0fec7306ac34947d713f76e9d1ec7affc500160811f8cc35944c7df14`; 2703257 bytes.
+- Founder accepted 2026-12-22 (Sentinel_6a28d0c6f78c8191b2240dd87ddfde8d). Momo and independent Selvedge opened exact final PNG and approved references COL-023 and CF-01; PASS. Cinnamon orange wool, cream throat/belly, bead eyes, small ears, single attached auburn wool tail and four limbs; isolated forepaw four main digits, hindpaw five. Corrected acorn contact strip to grounded paws, forepaw lifts and bark grip. Four views, five key poses (rest, gather, scamper, climb, settle), curled/extended tail, quiet static, orchard distance, boot/acorn and silhouette scale, textile macros and six swatches; all seasons dawn/day, variable woodland/orchard. Nonblocking: tail-root leader above actual attachment (extended silhouette governs), rear/climb pose occlusion, field mouse labeled similar but smaller silhouette; scale illustrative. No measured geometry, rig, timing, clearance, sound or gameplay validated.
