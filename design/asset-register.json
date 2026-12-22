@@ -3920,10 +3920,14 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "art-approved",
       "planPaths": [
         "concept-art/engine/plans/WLD-004-anatomy-motion-r01.md"
-      ]
+      ],
+      "referencePaths": [
+        "concept-art/environment/WLD-004-anatomy-motion-r01.png"
+      ],
+      "note": "Founder accepted 2026-12-22 (Sentinel_2579547b77f08191ba49aab9cb1ea4f3). Momo and independent Selvedge visually inspected exact final PNG and three approved references; PASS. Sage felt head, bead eyes, two head antennae, paired mulberry-gold embroidered elytra, two translucent hindwings, six thoracic legs in ventral diagram, localized terminal amber glow. Corrected assembled dorsal, single eye in true side and neutral front. Four views, felt fingertip cue, quiet steady/static alternative, dusk distance dot, five poses, contact/release/return, two macros including off/on glow, six swatches and spring/summer dusk-night/no audible wingbeats footer. Nonblocking brighter examination lighting, flank/far wing occlusion, approximate root leaders and slightly rounder glow. No measured clearance, rig, motion timing, intensity, device/audio/gameplay validation."
     },
     {
       "id": "WLD-005-anatomy-motion",

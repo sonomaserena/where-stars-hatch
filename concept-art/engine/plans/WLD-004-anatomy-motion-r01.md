@@ -1,6 +1,6 @@
 # WLD-004 — Firefly anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_eaf6062e50688191aa78beca7381745c); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22; Sentinel_2579547b77f08191ba49aab9cb1ea4f3).
 - Assignment: WLD-004-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-004-anatomy-motion-r01.png`.
 - Pinned source: `85ea80204ef116b42556c7d52a1ebffae1c57f0e`.
@@ -83,4 +83,9 @@ Concept art only; no live model/rig authority.
 ## Open items
 
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility, game-distance thresholds and gameplay require production validation.
-- Non-blocking: Founder artistic acceptance pending.
+
+## Accepted artwork and review
+
+- Path: `concept-art/environment/WLD-004-anatomy-motion-r01.png`
+- SHA-256: `4c3578a61ed90e283fc1eb238abbcd45f14eeec81a5c869600c4e815f4da4b5e`; 2484012 bytes.
+- Founder accepted 2026-12-22 (Sentinel_2579547b77f08191ba49aab9cb1ea4f3). Momo and independent Selvedge visually inspected exact final PNG and three approved references; PASS. Sage felt head, bead eyes, two head antennae, paired mulberry-gold embroidered elytra, two translucent hindwings, six thoracic legs in ventral diagram, localized terminal amber glow. Corrected assembled dorsal, single eye in true side and neutral front. Four views, felt fingertip cue, quiet steady/static alternative, dusk distance dot, five poses, contact/release/return, two macros including off/on glow, six swatches and spring/summer dusk-night/no audible wingbeats footer. Nonblocking brighter examination lighting, flank/far wing occlusion, approximate root leaders and slightly rounder glow. No measured clearance, rig, motion timing, intensity, device/audio/gameplay validation.
