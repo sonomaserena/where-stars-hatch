@@ -18,6 +18,24 @@ File: [axolotl-paddle.mp4](axolotl-paddle.mp4). Read with the approved CH-07 hat
 
 Borrow: small paddles, a tail sweep that initiates the turn, gills that follow and settle, and ripples that fade after the body stops. Keep the established white zigzag stitching shown in the concept sheet; it was not introduced by Muse. Use the approved character art for gill contour and material. The clip is a motion reference, not a redesign. Treat the pink palette as this example, not a change to game variations. Recreate the water response separately from the character animation.
 
+## CH-07 Axolotl Hatchling — Head turn, readable take
+File: [axolotl-turn-readable-01.mp4](axolotl-turn-readable-01.mp4). Added December 22, 2026. Made by Pilcrow, Serena's Muse, to the [workshop's brief](../../research/animation-workshop.md): five seconds, 720 × 1280, still camera, whole body, plain cream, no dialogue. Image-to-video from the CH-07 hatchling turnaround. Stored unchanged.
+
+Read frame by frame, times approximate:
+
+| Time | What happens |
+|---|---|
+| 0.5–0.95 s | The head turns to the other side. The eyes close as it starts and open before it arrives |
+| 1.0–1.45 s | The head has stopped. The near frills swing on forward, past their place, and hang there |
+| 1.1–1.25 s | The tail moves in behind the body, after the head has stopped |
+| About 1.6 s | The frills are back in place |
+| 2.5–3.0 s | The head turns back with another blink. The frills barely swing |
+| 3.6–4.5 s | The tail lifts and settles, with a third blink |
+
+Borrow: the blink during each turn, and the tail moving after the head. The game's hatchlings blink at random and don't blink because they turn.
+
+Don't copy the frill timing. The two turns disagree: a big forward swing on the first, almost none on the second. During the turns the frills don't visibly trail, though the brief asked for it. The same turn put through the game's `makeTrail()` trails during the turn, carries the tips about 17° past their place and settles about a second after the head stops. That motion was accepted on Serena's phone ([D-070](../decisions.md#d-070--the-axolotls-frills-trail-its-turns-the-animation-workshops-first-pilot-step-accepted)) and stays as it is.
+
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.
 
