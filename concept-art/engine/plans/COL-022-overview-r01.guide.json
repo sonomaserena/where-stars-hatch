@@ -1,0 +1,211 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-022-overview-r01",
+  "planSha256": "8af0e4d3b435db6d81d6102660b7922d71098eded09b2a99df5f4cddf2ed7a1b",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 2,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "FOD-006 Gift: Representative gift contents reuse existing berries, small gathered flower, shiny stone or baked treat (never progression ingredient unintentionally). Cream folded paper parcel tied with dusty rose ribbon, tiny blank cream tag, tied and open states, independent recipient choice. Match PRP-024 accepted parcel, no readable names or letters, no new mandatory wrapping system; COL-045 owns later specific packaging. FOD-007 Small discoveries: Exact COL-033 page 2 four objects: small polished mottled lavender/grey oval pebble, two-tone brown and cream feather (LM-08), detached hollow textured brown acorn cap (NOT whole acorn), pressed flat lavender five-petal flower with ochre center; front/three-quarter/side/top or meaningful underside, acorn cup concave, feather thin, flower flat. Reuse cream scalloped floral-rim keepsake dish as context. No replacement of PRP-015 wish jar or PRP-018 wall plate. Material language: handcrafted Celestial Folkcraft miniature game art, tactile felt-like skins, soft matte food surfaces, hand-crafted pottery, honey wood, muted earthy palette and gentle natural shadows; food remains recognizable, with plausible cut sections and portions independent of paws. No real birth data, no invented recipe measurements or new gameplay requirements; no edible material/safety, pickup clearance, texture or runtime validation. Existing accepted references govern. Representative variations not new asset IDs. Concept art only.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Apple rose",
+      "hex": "#C96872",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Game design palette anchor; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-017-overview-r01-page-2.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "FOD-006 Gift",
+      "required": true,
+      "subject": "Representative gift contents reuse existing berries, small gathered flower, shiny stone or baked treat (never progression ingredient unintentionally). Cream folded paper parcel tied with dusty rose ribbon, tiny blank cream tag, tied and open states, independent recipient choice. Match PRP-024 accepted parcel, no readable names or letters, no new mandatory wrapping system; COL-045 owns later specific packaging.",
+      "purpose": "FOD-006 Gift",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "FOD-007 Small discoveries",
+      "required": true,
+      "subject": "Exact COL-033 page 2 four objects: small polished mottled lavender/grey oval pebble, two-tone brown and cream feather (LM-08), detached hollow textured brown acorn cap (NOT whole acorn), pressed flat lavender five-petal flower with ochre center; front/three-quarter/side/top or meaningful underside, acorn cup concave, feather thin, flower flat. Reuse cream scalloped floral-rim keepsake dish as context. No replacement of PRP-015 wish jar or PRP-018 wall plate.",
+      "purpose": "FOD-007 Small discoveries",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "At one illustrative scale, no numeric dimensions.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Small object read",
+      "required": true,
+      "subject": "Two tiny optional vignettes: hand offering tied parcel at cottage table and four discoveries on cream floral keepsake dish. Relative sizes against open mitten hand, simplified pickup silhouettes. No actual transfer/privacy or inventory validation.",
+      "purpose": "Small object read",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Paw / hand portion",
+      "required": true,
+      "subject": "Two tiny optional vignettes: hand offering tied parcel at cottage table and four discoveries on cream floral keepsake dish. Relative sizes against open mitten hand, simplified pickup silhouettes. No actual transfer/privacy or inventory validation.",
+      "purpose": "Paw / hand portion",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Detail 1",
+      "required": true,
+      "subject": "Paper fold and rose ribbon, blank tag.",
+      "purpose": "Detail 1",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Detail 2",
+      "required": true,
+      "subject": "Polished pebble material and thin feather shaft.",
+      "purpose": "Detail 2",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Detail 3",
+      "required": true,
+      "subject": "Acorn cup hollow underside, textured scale pattern.",
+      "purpose": "Detail 3",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Detail 4",
+      "required": true,
+      "subject": "Pressed lavender flower, flattened petal and ochre center.",
+      "purpose": "Detail 4",
+      "from": "COL-022-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    }
+  },
+  "open": [
+    "Actual measured geometry, pickup, material, safety and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}

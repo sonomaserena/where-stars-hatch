@@ -1,0 +1,31 @@
+{
+  "code": "COL-022",
+  "revision": 1,
+  "category": "food",
+  "title": "Gifts & discoveries",
+  "references": [
+    {
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/COL-033-overview-r01-page-2.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/COL-017-overview-r01-page-2.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    }
+  ],
+  "identity": "FOD-006 Gift: Representative gift contents reuse existing berries, small gathered flower, shiny stone or baked treat (never progression ingredient unintentionally). Cream folded paper parcel tied with dusty rose ribbon, tiny blank cream tag, tied and open states, independent recipient choice. Match PRP-024 accepted parcel, no readable names or letters, no new mandatory wrapping system; COL-045 owns later specific packaging. FOD-007 Small discoveries: Exact COL-033 page 2 four objects: small polished mottled lavender/grey oval pebble, two-tone brown and cream feather (LM-08), detached hollow textured brown acorn cap (NOT whole acorn), pressed flat lavender five-petal flower with ochre center; front/three-quarter/side/top or meaningful underside, acorn cup concave, feather thin, flower flat. Reuse cream scalloped floral-rim keepsake dish as context. No replacement of PRP-015 wish jar or PRP-018 wall plate.",
+  "materials": "Material language: handcrafted Celestial Folkcraft miniature game art, tactile felt-like skins, soft matte food surfaces, hand-crafted pottery, honey wood, muted earthy palette and gentle natural shadows; food remains recognizable, with plausible cut sections and portions independent of paws. No real birth data, no invented recipe measurements or new gameplay requirements; no edible material/safety, pickup clearance, texture or runtime validation. Existing accepted references govern. Representative variations not new asset IDs. Concept art only.",
+  "scale": "Illustrative portion/paw; no measurements",
+  "states": "One wide landscape sheet; FOD-006 tied gift and open parcel, cream paper and rose ribbon, blank tag, representative distinct permitted contents (berries, flower, shiny stone, ordinary baked treat). FOD-007 four actual discoveries from accepted keepsake dish—pebble, feather, hollow acorn cup, flattened lavender five-petal flower—with front/three-quarter/side/underside or meaningful top. Show hand-sized silhouette strip, tiny gift and dish vignettes, four close-ups, six swatches. No new story or postal mechanism, no real data, no urgency or acceptance pressure.",
+  "clearances": "No fit, safety, mechanics or runtime validation",
+  "variation": "Representative family examples only; no new IDs",
+  "sourceStatus": "Founder continuation authorizes render; pinned actual references visually inspected; artistic acceptance pending."
+}

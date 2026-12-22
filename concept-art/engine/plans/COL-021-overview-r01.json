@@ -1,0 +1,31 @@
+{
+  "code": "COL-021",
+  "revision": 1,
+  "category": "food",
+  "title": "Bakery & drinks",
+  "references": [
+    {
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    },
+    {
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "commit": "2929f5081ab7611abb80bb324ed8bc7919814331"
+    }
+  ],
+  "identity": "FOD-003 Cake: Preserve FUR-015 accepted Bloom Day round two-layer sponge cake with cream icing, scalloped piped edges, scattered peach/lavender Venus petals (example) and exactly two slim twisted unlit candles in brass star holders, on cream ceramic plate. Whole front/three-quarter/top, cut section with two sponge layers and thin cream filling; removed wedge separate, both candles stay in remaining cake. Ordinary LM-08 slice with berry garnish is separate ordinary tea cake example, not Bloom Day redesign. FOD-004 Pastry: LM-06 golden miniature croissant and round apple pastry, woven-looking baked crust and apple filling; front/three-quarter/top, cross-section with layered dough and apple center, no raw ingredients as garnish unless visible reference; one portion beside paw. FOD-005 Drink: LM-08 cream ceramic mug with sage leaf motif, rounded handle, red/amber tea. Empty and filled matching mug and top view, gentle steam as optional illustration, calm still version. No spills or exaggerated steam.",
+  "materials": "Material language: handcrafted Celestial Folkcraft miniature game art, tactile felt-like skins, soft matte food surfaces, hand-crafted pottery, honey wood, muted earthy palette and gentle natural shadows; food remains recognizable, with plausible cut sections and portions independent of paws. No real birth data, no invented recipe measurements or new gameplay requirements; no edible material/safety, pickup clearance, texture or runtime validation. Existing accepted references govern. Representative variations not new asset IDs. Concept art only.",
+  "scale": "Illustrative portion/paw; no measurements",
+  "states": "One wide landscape sheet with three separately labeled registered groups; FOD-003 whole front/3q/top and cut section of accepted Bloom Day cake, two unlit twisted candles in brass stars; ordinary berry slice separate. FOD-004 croissant and round apple pastry whole/front/3q/top, cut section. FOD-005 cream leaf mug empty/full/top, quiet steam optional. Portion vs paw, silhouettes, a little bakery/tea vignette, four macro/section details, six swatches. No new mechanics or fixed chart values.",
+  "clearances": "No fit, safety, mechanics or runtime validation",
+  "variation": "Representative family examples only; no new IDs",
+  "sourceStatus": "Founder continuation authorizes render; pinned actual references visually inspected; artistic acceptance pending."
+}

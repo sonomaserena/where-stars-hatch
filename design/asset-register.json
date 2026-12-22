@@ -3758,7 +3758,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-FOD-01"
+      "collectionId": "COL-FOD-01",
+      "planPaths": [
+        "concept-art/engine/plans/COL-020-overview-r01.md"
+      ]
     },
     {
       "id": "COL-021-overview",
@@ -3774,7 +3777,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-FOD-02"
+      "collectionId": "COL-FOD-02",
+      "planPaths": [
+        "concept-art/engine/plans/COL-021-overview-r01.md"
+      ]
     },
     {
       "id": "COL-022-overview",
@@ -3789,7 +3795,10 @@
       "requirement": "required",
       "revision": 1,
       "status": "unverified",
-      "collectionId": "COL-FOD-03"
+      "collectionId": "COL-FOD-03",
+      "planPaths": [
+        "concept-art/engine/plans/COL-022-overview-r01.md"
+      ]
     },
     {
       "id": "COL-023-overview",

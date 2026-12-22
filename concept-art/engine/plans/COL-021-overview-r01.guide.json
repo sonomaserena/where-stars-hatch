@@ -1,0 +1,225 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-021-overview-r01",
+  "planSha256": "89ce2fd5385853a595dadc8eccd941ffac4ae2418f521bab3ef1b2cc7ca2d850",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "FOD-003 Cake: Preserve FUR-015 accepted Bloom Day round two-layer sponge cake with cream icing, scalloped piped edges, scattered peach/lavender Venus petals (example) and exactly two slim twisted unlit candles in brass star holders, on cream ceramic plate. Whole front/three-quarter/top, cut section with two sponge layers and thin cream filling; removed wedge separate, both candles stay in remaining cake. Ordinary LM-08 slice with berry garnish is separate ordinary tea cake example, not Bloom Day redesign. FOD-004 Pastry: LM-06 golden miniature croissant and round apple pastry, woven-looking baked crust and apple filling; front/three-quarter/top, cross-section with layered dough and apple center, no raw ingredients as garnish unless visible reference; one portion beside paw. FOD-005 Drink: LM-08 cream ceramic mug with sage leaf motif, rounded handle, red/amber tea. Empty and filled matching mug and top view, gentle steam as optional illustration, calm still version. No spills or exaggerated steam. Material language: handcrafted Celestial Folkcraft miniature game art, tactile felt-like skins, soft matte food surfaces, hand-crafted pottery, honey wood, muted earthy palette and gentle natural shadows; food remains recognizable, with plausible cut sections and portions independent of paws. No real birth data, no invented recipe measurements or new gameplay requirements; no edible material/safety, pickup clearance, texture or runtime validation. Existing accepted references govern. Representative variations not new asset IDs. Concept art only.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Apple rose",
+      "hex": "#C96872",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Dusty lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Game design palette anchor; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Mulberry ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Game design palette anchor; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "ref0",
+      "path": "concept-art/places/LM-06-little-bakery.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref1",
+      "path": "concept-art/places/LM-08-wayside-objects-and-small-mysteries.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref2",
+      "path": "concept-art/places/FUR-015-hearth-and-cake-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    },
+    {
+      "id": "ref3",
+      "path": "concept-art/places/COL-016-overview-r01.png",
+      "role": "Actual inspected authoritative art reference",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "FOD-003 Cake",
+      "required": true,
+      "subject": "Preserve FUR-015 accepted Bloom Day round two-layer sponge cake with cream icing, scalloped piped edges, scattered peach/lavender Venus petals (example) and exactly two slim twisted unlit candles in brass star holders, on cream ceramic plate. Whole front/three-quarter/top, cut section with two sponge layers and thin cream filling; removed wedge separate, both candles stay in remaining cake. Ordinary LM-08 slice with berry garnish is separate ordinary tea cake example, not Bloom Day redesign.",
+      "purpose": "FOD-003 Cake",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "FOD-004 Pastry",
+      "required": true,
+      "subject": "LM-06 golden miniature croissant and round apple pastry, woven-looking baked crust and apple filling; front/three-quarter/top, cross-section with layered dough and apple center, no raw ingredients as garnish unless visible reference; one portion beside paw.",
+      "purpose": "FOD-004 Pastry",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "FOD-005 Drink",
+      "required": true,
+      "subject": "LM-08 cream ceramic mug with sage leaf motif, rounded handle, red/amber tea. Empty and filled matching mug and top view, gentle steam as optional illustration, calm still version. No spills or exaggerated steam.",
+      "purpose": "FOD-005 Drink",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "At one illustrative scale, no numeric dimensions.",
+      "purpose": "Relative silhouettes",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "Small object read",
+      "required": true,
+      "subject": "Quiet bakery counter and two mugs with ordinary berry cake slice at absent-guest table, no actual gameplay layout. Relative silhouette strip and paw beside one pastry; no consumption requirement.",
+      "purpose": "Small object read",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "Paw / hand portion",
+      "required": true,
+      "subject": "Quiet bakery counter and two mugs with ordinary berry cake slice at absent-guest table, no actual gameplay layout. Relative silhouette strip and paw beside one pastry; no consumption requirement.",
+      "purpose": "Paw / hand portion",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Detail 1",
+      "required": true,
+      "subject": "Bloom Day cake section: exactly two layers and cream filling; separate candles and little brass star bases.",
+      "purpose": "Detail 1",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Detail 2",
+      "required": true,
+      "subject": "Apple pastry cut: baked golden crust, soft apple center.",
+      "purpose": "Detail 2",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Detail 3",
+      "required": true,
+      "subject": "Croissant section: curved laminated interior, golden crust.",
+      "purpose": "Detail 3",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Detail 4",
+      "required": true,
+      "subject": "Tea in cream ceramic leaf mug; rim, hollow interior, amber/rose liquid surface.",
+      "purpose": "Detail 4",
+      "from": "COL-021-overview plan §4",
+      "references": [
+        "ref0",
+        "ref1",
+        "ref2",
+        "ref3"
+      ]
+    }
+  },
+  "open": [
+    "Actual measured geometry, pickup, material, safety and gameplay remain unverified.",
+    "Founder artistic acceptance pending."
+  ]
+}
