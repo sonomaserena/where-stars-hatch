@@ -1,6 +1,6 @@
 # CH-06 — Bunny family | Growth lineup r01
 
-- Status: `approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and founder direction to redraw companion growth sheets. Drafted by Momo 2026-12-21 Pacific at founder request ("Continue"). Plan approval is not art acceptance or fit validation.
+- Status: `art-approved` under [D-066](../../../design/decisions.md#d-066--cottage-concept-plans-are-pre-approved) and founder direction to redraw companion growth sheets. Drafted by Momo 2026-12-21 Pacific at founder request ("Continue"). Plan approval is not art acceptance or fit validation.
 - Assignment: `CH-06-growth-lineup`; required companion group; `collection-lineup@1`.
 - Intended output: `concept-art/companions/CH-06-growth-lineup-r01.png`; original and single-stage art remain intact.
 - [Brief](CH-06-growth-lineup-r01.json) · [Studio guide](CH-06-growth-lineup-r01.guide.json). Pinned source: `bc4e68a91a95f08e8eb00db92dad8938a8de63d5`.
@@ -67,3 +67,7 @@ Warm handmade felt bunny growth comparison, exact accepted front anchors; uprigh
 ## Handoff
 
 Use new lineup as sole active family comparison only when founder accepts. Preserve previous family and stage sources. No game change.
+
+## Artistic acceptance — 2026-12-21 (Pacific)
+
+Founder accepted after Momo's visual review and Selvedge's independent inspection of the exact corrected PNG against all three accepted stage turnarounds. Final file `concept-art/companions/CH-06-growth-lineup-r01.png`, 2,278,967 bytes, SHA-256 `2b9c8b973a3cb1b051f31a2a6ce19214ffdcc65fb33778b0a1d6191faa195b3a`. First render had incorrect upright ears on the Bloom silhouette and no visible Budling buds in its silhouette; one focused edit corrected both and improved the relative scale. Main poses retain upright baby ears, broad haunches, tiny paws, distinct ear embroidery, rosy cheeks, lop ears and closed lavender-left/peach-right buds, Bloom floral crown and ruff, paired fluffy fans with three connected golden points on each, correctly reversed rear wing detail, and round pom-pom tails. All required panels present. Main heights read approximately 1:1.18:1.46 including ears/crown; illustrative, not measured. Existing accepted turnarounds govern construction, not miniatures. No technical fit, mesh, motion, lighting or gameplay verification. Supersedes old family sheet for this assignment only; all earlier artwork preserved. No game changes.
