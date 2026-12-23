@@ -352,7 +352,7 @@ A working tabletop model in the cottage reading nook, with two independently rot
 **Exploratory.** Each to be prototyped and kept only if it earns its place.
 
 - **Our Song.** Each chart gets a short musical phrase; the two braid together over the egg and play in full at the Bloom party. Hard aspects sound different, never worse. (See 10 for where it recurs.)
-- **Photo Mode.** Hides the interface, offers a few original frames, saves chosen pictures to the books. Reduced-motion safe.
+- **Photo Mode.** Now planned in full as [Photographs and little films](#photographs-and-little-films) (D-089). Chosen pictures can still be saved to the books.
 - **A second layer of the field journal.** A rainbow snail in the rain, a mirror pond at the real full moon, the whispering tree on breezy days, a music box in the orchard.
 
 ## 9 · Home, wardrobe and keepsakes
@@ -427,6 +427,40 @@ Our Chart is a celestial atlas, the bond book a hand-bound scrapbook, the field 
 - **Little Universe**, the whole live planet framed against the cosmos with a thin atmospheric halo and its landmarks visible, gently turnable, and good for photographs.
 
 Trees and roofs that block the view fade selectively, the camera adjusts modestly, and paths stay clear.
+
+### Talking, with their face still in view
+
+Serena, December 22, 2026: "The speech boxes do tend to take up the whole screen when speaking." On her phone, a card with four questions covered over half the game and hid Mrs. Birdsong completely (D-089).
+
+When someone speaks, the walking controls and the menu at the bottom slip away, because nobody is walking. The speech card takes their place. **It never rises above the bottom third of the screen,** and the rest belongs to the person talking.
+
+- **Two short lines at a time.** A longer thought turns like a page: tap, and she goes on. Her face and hands change with each page, so a story has beats.
+- **She finishes, then you answer.** The questions don't arrive with her line. They take its place in the same card, up to three at once, each short enough for one line, with a small "Just visiting" to leave.
+- **The camera makes room.** You stand to one side, never in front of the speaker's face, and whoever is with them stays in the picture.
+- **One voice at a time.** Narration waits until the card has gone. It never lies across the buttons at the top.
+- **A passing remark needs no card.** A single line you didn't ask for, said while you walk by, appears as a small stitched label beside the speaker and fades.
+- **Large text still works.** If the player's text size is bigger, there are more pages, not a taller card.
+
+### The camera keeps hold of someone
+
+Serena, December 22, 2026: "The camera motion can be a bit hard to control." She suggested fixing it on whatever you tap (D-089).
+
+- **Tap someone and the view holds on to them.** They stay in the picture while you walk, and dragging circles them instead of swinging away over the grass. A small stitched ring under their feet shows who's held. Tap the ground, or walk well away, and it lets go. It works for people, companions, Button, the telescope and flowers.
+- **A steadier hand when nobody is held.** Turning is slower and eases to a stop. Tilting has gentle limits, so you don't end up staring at the ground or the back of your own head. Walk on for a moment and the view drifts back behind you.
+- **Nothing blocks the one you're looking at.** The player, a tree or a chair in the way fades, or the view steps to the clear side.
+- **Motion reduced:** the view cuts gently to its new place instead of gliding.
+
+### Photographs and little films
+
+Good pictures are how other people will find the game, so taking one should be easy from anywhere. This replaces the short Photo Mode idea in section 8.
+
+- **A small camera button** clears the screen of everything but the garden. The moment waits for you: a yawn or a landing can be held still or let run.
+- **Hold on to your subject,** with the same tap as in play. Then circle, come closer, go down to a hatchling's height or up over the treetops.
+- **Put the camera down.** It stays where you leave it and counts to three, so you can walk into your own picture and sit beside your companion.
+- **Ask them to look.** Whoever is held glances at the camera in their own way. Mrs. Birdsong looks over her glasses. Button gives you one eye.
+- **Shapes for sharing:** tall for stories, square, and wide. A few stitched frames. No filter that changes the felt.
+- **A little film.** The view makes one slow turn around the subject for about six seconds, with the garden's sound if you like. It saves to the phone. This needs trying on a real iPhone first.
+- **Private by itself.** Pictures carry no names, birth details, letters or chart unless the player adds them. A small "Where Stars Hatch" in the corner can be turned off.
 
 ### The Midnight Railway
 

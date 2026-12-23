@@ -85,7 +85,7 @@ The current game design lives in [design/](design/README.md). For visual and con
 
 - **The Folkcraft Flow (D-078):** To make, remake or check how anything looks in the game, start at [asset-foundry/folkcraft-flow/SKILL.md](asset-foundry/folkcraft-flow/SKILL.md). It's the order of work that made the felt axolotl: meet the art, film it in the Animation Workshop, build it outside the game, show Serena, bring it in unchanged, show her again. [design/looks.json](design/looks.json) says what each character must match and whether it does. Update it whenever a model changes; a test checks.
 
-- **Felt and yarn characters (D-082):** To give a resident or the playable character Mrs. Birdsong's surface, use [asset-foundry/felt-yarn-character/SKILL.md](asset-foundry/felt-yarn-character/SKILL.md). Her numbers are locked, and nobody's hair is ever reshaped.
+- **Felt and yarn characters (D-082):** To give a resident or the playable character Mrs. Birdsong's surface, use [asset-foundry/felt-yarn-character/SKILL.md](asset-foundry/felt-yarn-character/SKILL.md). Her numbers are locked, except her skin and face, which now aim for the axolotl's felt (D-089, [doll skin](design/doll-skin.md)). Nobody's hair is ever reshaped.
 
 - **Animation Workshop (D-071):** For a character's motion, or before rigging a new character, start at [research/animation-workshop.md](research/animation-workshop.md). Muse is a working member of the workshop: write its requests yourself and use its subscription as the work needs. Only spending beyond the subscription needs founder OK. Read its clips and sheets against the real rig, and never ship the files themselves. When the founder loves the look in one, that look is the target (D-075).
 

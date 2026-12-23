@@ -2,6 +2,20 @@
 
 Founder approval: December 11, 2026 (D-042). The material that the faces, necks and mitten hands of the player and every human resident are made of. It sits in Soft textiles (COL-MAT-01) beside felt, knit, yarn, linen, woven fabric and embroidery. Its concept sheet is [MAT-015-surface-study](../concept-art/engine/plans/MAT-015-surface-study-r01.md).
 
+> **Changed by Serena, December 22, 2026 (D-089).** Of the felt axolotl: "It has the perfect amount of the hand crafted Celestial Folkcraft look." Of the people: "the residents still aren't there yet when looking at Mrs. Birdsong, moreso just her skin really." She wants their eyes and faces to look handmade, "not sharp like a drawn marker."
+>
+> The target for people's skin and faces is now the hatchlings' cloth. That replaces the lines below that call for a finer, flatter felt with a barely visible grain and no fuzzy halo. Everything about tones still holds: one felt for all eight, only the dye changes, and deep skin stays rich, never ashy. So do the blush, freckles and seams.
+>
+> **What to bring over from the axolotl:**
+>
+> - Long, loose, tousled fibres lying across the skin, a little lighter and a little darker than it, and a soft fringe where the head meets the sky.
+> - Slight unevenness in the dye, as hand-felted wool has, and cheeks that look brushed on.
+> - Eyes sewn in dark brown thread running out from the middle, with a soft uneven rim, and a stitched glint. No flat black.
+> - The mouth as one strand of twisted yarn laid on the felt. Lashes, brows and closed eyes as single threads.
+> - Glasses that look like wrapped wire or waxed thread, thinner than a marker line.
+>
+> The shape of the face, hair, clothes and light stay as they are. The plan and its order are in the [rollout](visual-rollout.md), step 04P.
+
 ## What it is
 
 A fine, dense wool felt, needle-finished smooth: the skin the approved [CH-10 player base](../concept-art/wardrobe/CH-10-player-base-and-skin-tones.png) already shows. It is matte, with a faint fibre grain you notice in Look Closer and lose at Wander distance, where it reads as soft, warm and unshiny. It is finer and flatter than the hatchlings' plush felt with its short even nap, so the residents look sewn and the hatchlings look stuffed.

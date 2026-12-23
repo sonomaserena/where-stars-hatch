@@ -691,3 +691,14 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Motion reduced:** he stays on her and doesn't fly.
 - **To see any of it:** Test room, "Button", with Start set to the hill.
 - **Not made yet:** his questions ("What did you find?"), the drip on the rail, the dock and orchard, the Angler's bench, his page in Look Closer, and carrying gifts between players, which waits for shared gardens.
+
+## D-089 · Faces first: smaller speech, a steadier camera, and people in the hatchlings' felt
+
+**December 22, 2026. Founder direction,** after Serena saw Button in the game: "He looks great." She caught him on the hat just before he flew to the chair, and raised three things for the blueprint, to be built after Button and Mrs. Birdsong are finished.
+
+- **Speech takes up the screen.** On her phone the four-question card covered over half the game. The [new card](game-design.md#talking-with-their-face-still-in-view) stays in the bottom third, where the walking controls were.
+- **The camera is hard to control,** and players need good pictures and videos to share. Tapping someone will [hold the view on them](game-design.md#the-camera-keeps-hold-of-someone), as she suggested, and [photographs and little films](game-design.md#photographs-and-little-films) build on that.
+- **People should look as handmade as the hatchlings.** This opens up Mrs. Birdsong's skin and face, which D-082 locked. Her hair, knitwear, other clothes and lighting stay locked. It also replaces the finer, flatter felt of [doll skin](doll-skin.md) (D-042).
+- **Order:** the [rollout](visual-rollout.md), steps 04N to 04F.
+
+**What the research gave.** Subtitle advice for phones is two lines at most and about 38 characters a line ([GameAnalytics](https://gameanalytics.com/?p=12198)). Restless keeps its bubbles short and puts about three choices directly under the talk, where the eye already is ([Game Developer](https://www.gamedeveloper.com/design/restless-making-a-new-conversation-ui)). Animal Crossing: New Horizons lets you turn someone to face the camera and, later, stand the camera on a tripod and walk into the shot ([Digital Trends](https://digitaltrends.com/?p=2489565)). Saved angles and framing guides help people who aren't photographers ([Game Developer](https://gamedeveloper.com/art/how-to-help-players-shoot-better-in-game-photos-for-no-cost)). No source was found that measures Animal Crossing's own speech box, so nothing here rests on it. A double tap to reset the camera was left out, because it gets in the way of single taps.

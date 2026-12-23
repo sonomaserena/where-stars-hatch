@@ -11,12 +11,18 @@ All six stages required. This is an implementation sequence, not a list of optio
 | 05 | Natural sky, symbolic personalized cosmos, deterministic derived identity, celestial event scheduling, accessibility and tests | [Versioned symbolic sky and recurring events](../asset-foundry/runtime/sky.md); deterministic, privacy and recurrence tests passed. Camera integration and art/device checks tracked below |
 | 06 | Asset Foundry integration, garden benchmark, game-branch handoff and actual runtime/mobile validation; expand assets during normal production | [Isolated playable candidate and verification](../asset-foundry/integration/README.md). Integrated in game/ on main; desktop runtime exercised. Remaining production assets and physical iPhone review open. |
 
-**Stage 04 for the Hatchlings, in order.** Finish one step, then go to the next.
+**Stage 04, in order.** Finish one step, then go to the next. Serena, December 22, 2026: "I want Button and Mrs. Birdsong finish before we move on to anything else."
 
 | Step | What | Comes after | Status |
 | --- | --- | --- | --- |
-| 04A | All four Hatchlings remade in felt with their drawn faces, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) | Their approved sheets and motion studies | **Now.** Bunny done (D-079). Axolotl in the game, waiting for Serena's look there (D-080). Bear built outside the game, waiting for Serena's first look ([notes](../experiments/felt-bear/README.md)). Then the fox |
-| 04B | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for moments already in the game (D-081) | 04A, so all four get them together | Planned |
+| 04N | Button finished: his questions, the drip on the rail, his Look Closer page (D-088) | On the hill | **Now.** Dock, orchard and bench visits come with the residents they need. Carrying gifts waits for shared gardens |
+| 04P | Mrs. Birdsong finished: [felt skin and a sewn face](doll-skin.md) like the axolotl's (D-089), then her rose felt spring hat and straw summer hat. She's the trial for every person | 04N | Next. Test page first, beside the axolotl, then the game |
+| 04A | All four Hatchlings remade in felt with their drawn faces, through the [Folkcraft Flow](../asset-foundry/folkcraft-flow/SKILL.md) | 04P, and their approved sheets and motion studies | After 04P. Bunny done (D-079). Axolotl in the game, waiting for Serena's look there (D-080). Bear built outside the game, waiting for Serena's first look ([notes](../experiments/felt-bear/README.md)). Then the fox |
+| 04T | [Talking, with their face still in view](game-design.md#talking-with-their-face-still-in-view): the small speech card (D-089) | 04A, before 04B, so nobody's new face is hidden behind a card | Planned |
+| 04V | [The camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone) (D-089) | 04T, which already moves the camera for talking | Planned |
+| 04S | The player and the Angler in the skin and sewn face Serena accepts on Mrs. Birdsong (D-089) | 04P and 04V. The player stands in nearly every picture, so before photographs | Planned |
+| 04F | [Photographs and little films](game-design.md#photographs-and-little-films) (D-089) | 04V and 04S | Planned |
+| 04B | [Reasons to show off](game-design.md#reasons-to-show-off), part one: faces for moments already in the game (D-081) | 04A, so all four get them together, and 04F, so they can be photographed | Planned |
 | 04C | Reasons to show off, part two: hide and seek, the step that's too tall, the pebble, copycat and the pond (D-081) | 04B | Planned |
 | 04D | The Budlings remade in felt with their own faces, and the same games grown up with them | 04C | Planned. Fox and bunny Budlings are in the game but have drifted from their sheets. Bear and axolotl aren't built |
 
