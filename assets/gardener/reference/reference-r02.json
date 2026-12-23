@@ -1,0 +1,23 @@
+{
+ "source": "concept-art/characters/CH-17-identity-turnaround-r01.png",
+ "source_sha256": "2b73692ac34ff8c54e35803b650b68e8c9a6548c3bbcb0c9c86c5f15fa7517c5",
+ "edits": "cut square, paper evened, floor wash and label removed, legs moved apart, enlarged",
+ "views": {
+  "front": {
+   "file": "assets/gardener/reference/CH-17-r02-front.png",
+   "sha256": "b81367c1c625d34ae8ff4d8226ff7b110d4853f36aa8b0dc651b9aaec2b17e69"
+  },
+  "threequarter": {
+   "file": "assets/gardener/reference/CH-17-r02-threequarter.png",
+   "sha256": "64dfb8ddb5cda51ced8dd33e59a359955fd7637bdb1ceb4b1879dcce97181617"
+  },
+  "side": {
+   "file": "assets/gardener/reference/CH-17-r02-side.png",
+   "sha256": "da61b35815c63e9530bf0192dc4b7494e7b5d0d80df868c5942499a2d34a0c9e"
+  },
+  "back": {
+   "file": "assets/gardener/reference/CH-17-r02-back.png",
+   "sha256": "313bde5d7bc04985dd411ac06692bdafa9c257eff8468334148f597c5ce64a38"
+  }
+ }
+}
