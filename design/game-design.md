@@ -68,7 +68,7 @@ Working names for the plants: cloudblossom trees (billowing pink and cream), lan
 
 ### The first evening at the dock
 
-This scene is the first thing to make playable, because it holds the whole game in miniature. The player crests a rise and a little light on the dock draws them to the water. The Angler is fishing and untangling their line. Tap them at dusk and they pause: *"Hear that? Little fellow under the dock. He always starts before I've packed up."* The player can go and find the frog and make a field-journal discovery. The Angler shifts along the bench to make room for the hatchling. The test question is simple: would you walk back tomorrow to see what the Angler is doing?
+This scene is the first thing to make playable, because it holds the whole game in miniature. The player crests a rise and a little light on the dock draws them to the water. The Angler is fishing and untangling their line. Tap them at dusk and they pause: *"Hear that? Little fellow under the dock. It always starts before I've packed up."* The player can go and find the frog and make a field-journal discovery. The Angler shifts along the bench to make room for the hatchling. The test question is simple: would you walk back tomorrow to see what the Angler is doing?
 
 ### More places
 
@@ -155,9 +155,18 @@ A Hatchling can now wink, pout, blush behind a paw and burst with delight. Most 
 
 **As it grows,** the same games grow with it. A Budling carries the pebble over, tries to flutter over the puddle and doesn't quite make it. A Bloom plays hide and seek from up in the tree.
 
-**Exploratory: whose idea of fun?** The two charts could decide which of these games it asks for most, so two gardens play differently and **See the connection** can say why. It needs a rule that holds up for someone who reads charts.
+**Playing on the rug: approved direction (Serena, December 23, 2026, [D-102](decisions.md#d-102--they-games-from-your-charts-and-people-who-look-back)).** For an evening when you'd rather play than do anything useful. You sit down on the rug with the little one, in the same close view as Look Closer, and it picks the game. What it picks comes from where your two charts really touch, so two gardens play differently, and **See the connection** shows why.
 
-**When it gets built.** Its place is in the [rollout](visual-rollout.md), Stage 04. Faces for what already happens are step 04B, after all four Hatchlings are remade in felt. The games that need nothing new in the garden are step 04C, right after. The season games follow the season kits. The nose, the puddles and the music follow the Living Rhythm. Each one goes in the Test room as it's built.
+- **Mercury: copycat.** You tap a rhythm and it taps it back, wrong on purpose.
+- **Mars: tug-of-war** with a strand of yarn.
+- **Venus: presents.** It brings you things from around the garden, one at a time, and watches your face.
+- **A difficult aspect** is the game where it cheats.
+
+There's no score and nothing to finish. It ends when somebody falls asleep. It never asks you over, and you can get up whenever you like. Everything under "What keeps it gentle" applies here too. The copycat out in the garden stays as well: there it copies how you move, and here it copies a rhythm.
+
+Still to settle: which contact wins when a pair has several, in a way that holds up for someone who reads charts; what a pair plays if none of these three planets touch; and games for the Moon and the rest.
+
+**When it gets built.** Its place is in the [rollout](visual-rollout.md), Stage 04. Faces for what already happens are step 04B, after all four Hatchlings are remade in felt. The games that need nothing new in the garden are step 04C, right after. Playing on the rug comes after 04C, starting with one game. The season games follow the season kits. The nose, the puddles and the music follow the Living Rhythm. Each one goes in the Test room as it's built.
 
 ### The egg and the hatching
 
@@ -280,7 +289,7 @@ Each garden has a celestial emblem of two star marks in the players' colours, ma
 
 The community grows to about twelve to fifteen recurring residents, introduced gradually: **the Gardener** (the Moon Garden), **the Cartographer** (mapping the trails), **the Mothkeeper** (a nocturnal naturalist), **Juniper** (a cheerful, disorganised orchard keeper), **Bramble** (an elderly woodland woodworker), **Mallow** (a quiet, experimental baker), **Clover** (a young naturalist of about ten), **Peregrine** (a travelling musician collecting melodies), **Fern** (a peculiar mushroom enthusiast), **Nettle** (a prickly, lovable, secluded neighbour) and **Wisp** (a mysterious luminous being from the far side). The Gardener, Cartographer and Mothkeeper are known by their titles, as the Angler is.
 
-No resident is assigned a gender, pronouns or romantic status by design. Pronouns are a writing choice, and nothing is inferred from a name or a look. Their approved looks are on the concept sheets in [concept-art](../concept-art/README.md).
+No resident is assigned a gender or romantic status by design, and nothing is inferred from a name or a look. Every resident is "they", and the game never remarks on it. The Birdsong household is the one exception: Mrs. Birdsong is "she", Mr. Birdsong and Button are "he". The frog and all other wildlife are "it" ([D-102](decisions.md#d-102--they-games-from-your-charts-and-people-who-look-back)). Their approved looks are on the concept sheets in [concept-art](../concept-art/README.md).
 
 ### A world that goes on without you
 
@@ -388,6 +397,10 @@ One small lit stage, used two ways. The busy world softly dims and pauses, and a
 - **Look Closer** is for simply admiring someone: the hatchling, the player, any resident, or the other player in a shared garden. A "Look closer" link on tap bubbles and speech cards, or press-and-hold on any character, opens it. Beside the character sits a page in the style of the naturalist's notebook. The hatchling's page has its name, family, stage, hatch date, its coat colours, markings and tail, each with a warm line about what in the charts made it and **See the connection**, plus its quirks, favourite spot, current mood, silhouettes of future stages, pronouns and renaming. A resident's page is a portrait in their own voice that fills in as you get to know them. A player's page shows appearance only, never anything private.
 
 The Astral Bloom prototype's **Field notes** page, opened by tapping the creature and zooming in, is the founder-favoured reference for the hatchling's page and is being brought over ([D-016](decisions.md)).
+
+**Every resident gets a page like Button's** (Serena, December 23, 2026, [D-102](decisions.md#d-102--they-games-from-your-charts-and-people-who-look-back)), made along with their own body.
+
+**Telling a resident from the wildlife.** People look back. A frog carries on being a frog when you walk up. A resident stops what they're doing, in their own way, and looks right at you: Button tilts his head, Mrs. Birdsong looks over her glasses. The first time only, their name appears beneath them in small gold running stitch, then fades. After that, the look is enough. There are no arrows and no floating markers. With reduced motion the look and the name both stay, and the name is real text a screen reader can read.
 
 Look Closer has no stats, numbers, ratings or rarity. It's a place to enjoy someone, not to score them. Later it can supply the certificate portrait and a starting frame for Photo Mode.
 

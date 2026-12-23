@@ -838,3 +838,15 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 **3. Nobody else gets a house.** Bramble's workshop and Mallow's bakery keep their open fronts and still can't be entered. Nettle's gate stays shut. This replaces "No resident has a house" with one exception.
 
 **Before building.** The Nest needs a concept sheet approved by Serena first (D-075), and gets its register number with that sheet. The Angler needs a winter look and a way of working the line in his lap. Still to settle in the build: exact hours, how often she invites you in, whether the hatchling goes in too, and what someone sees if their very first visit is late at night.
+
+## D-102 · They, games from your charts, and people who look back
+
+**December 23, 2026. Founder direction.** Serena approved all three: "Pronouns, playing and whose a resident idea are also approved for plan."
+
+**1. Pronouns.** Every resident is "they", and nobody in the game remarks on it. The Birdsong household keeps theirs: Mrs. Birdsong is "she", Mr. Birdsong and Button are "he". In Serena's words, "they can be the only trio with pronouns but the frog and other wildlife should be 'it'". The hatchling is unchanged: "it" until the player chooses. This covers what players read. Volume II's notes call the Mothkeeper "she", and those notes stand, but her lines in the game will say "they". The Angler's line about the frog, quoted in D-101, becomes "It always starts before I've packed up."
+
+**2. Playing on the rug.** Serena wanted more to do with the hatchlings "when not wanting to do 'task' type work and just play around", close up and tied to synastry. You sit on the rug, the little one picks the game, and the pick comes from a real contact between the two charts. There's no score, and it ends when somebody falls asleep. [The section](game-design.md#reasons-to-show-off) has the first four games and what's still open. It replaces the exploratory note "whose idea of fun?".
+
+**3. People look back.** Serena saw that Button could be mistaken for wildlife "if no one thinks to tap him", and asked for a soft hint, "like an arrow but less noisy". Wildlife ignores you. A resident stops and looks at you, and the first time their name appears beneath them in gold running stitch and fades. Every resident also gets [a Look Closer page](game-design.md#the-spotlight-stage) like Button's.
+
+**Order.** The frog's wording changes now. Looking back comes with each resident's own body and page, with Button, the Angler and Mrs. Birdsong first. The rug comes after rollout step 04C. The rug and the looking back aren't built yet.

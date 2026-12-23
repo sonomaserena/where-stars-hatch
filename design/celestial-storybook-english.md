@@ -609,7 +609,7 @@ Displayed dates and times follow the device’s locale. No sentence depends on a
 
 ### People and pronouns
 
-Players are addressed as “you” and are never gendered. The two people are always named as entered, never as “partner” or “your love.” The hatchling is “it,” as in the canon, until the player chooses pronouns on its Look Closer page. After that, it gets the chosen pronouns everywhere. Residents have no gender by design. Pronouns follow the Volumes as written.
+Players are addressed as “you” and are never gendered. The two people are always named as entered, never as “partner” or “your love.” The hatchling is “it,” as in the canon, until the player chooses pronouns on its Look Closer page. After that, it gets the chosen pronouns everywhere. Residents have no gender by design. Every resident is “they,” with no remark made about it, except the Birdsong household: Mrs. Birdsong is “she,” Mr. Birdsong and Button are “he.” The frog and all other wildlife are “it” ([D-102](decisions.md#d-102--they-games-from-your-charts-and-people-who-look-back)). Where a Volume's own notes say otherwise, as they do for the Mothkeeper, this rule decides what players read. Relatives and story characters that residents talk about keep the pronouns the Volumes give them.
 
 ### Titles (amended A4)
 

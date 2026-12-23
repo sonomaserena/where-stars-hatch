@@ -43,7 +43,7 @@ Woodland: BOT-027 broad fern with curled fiddlehead state, BOT-028 ivy, BOT-029 
 
 ## 3. Wildlife roster and availability
 
-Six original wildlife IDs remain. Ten additions close the gap between blueprint and register. The table is the initial gameplay schedule; preferred windows permit variation within them. Absence outside the intended window and intermittent presence within it are meaningful. Weather and habitat affect selection, never a real-world wildlife prediction. All animals are gentle.
+Six original wildlife IDs remain. Ten additions close the gap between blueprint and register. The table is the initial gameplay schedule; preferred windows permit variation within them. Absence outside the intended window and intermittent presence within it are meaningful. Weather and habitat affect selection, never a real-world wildlife prediction. All animals are gentle. Wildlife is always "it", and never stops to look back at you the way a resident does ([D-102](decisions.md#d-102--they-games-from-your-charts-and-people-who-look-back)).
 
 | ID | Creature | Preferred time | Seasons | Initial frequency / habitat |
 | --- | --- | --- | --- | --- |

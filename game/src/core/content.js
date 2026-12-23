@@ -18,11 +18,11 @@ export const ANGLER = {
     { text: 'I like when you stop here.' },
   ],
   // at dusk, when the frog is on the pink lily (design 3, "The first evening at the dock")
-  frog: 'Hear that? Little fellow under the dock. He always starts before I’ve packed up.',
-  frogAgain: 'He’s on his lily again. Keeps better time than I do.',
+  frog: 'Hear that? Little fellow under the dock. It always starts before I’ve packed up.',
+  frogAgain: 'It’s on its lily again. Keeps better time than I do.',
   lookAction: 'Look by the lily pad',
   // the frog has gone in before the player looked (Volume I, H: the empty-pad fallback)
-  emptyPad: 'Gone under. He’ll be back up by the time I’ve rebaited.',
+  emptyPad: 'Gone under. It’ll be back up by the time I’ve rebaited.',
   makeRoom: 'The Angler shifts along the bench, making room.',
   ambient: ['Other sleeve now.', 'The float bobs, and settles.', 'Their free hand keeps time against a knee.'],
   voice: 'low',
@@ -51,8 +51,8 @@ export const JOURNAL = {
     title: 'Pond frog',
     place: 'The fishing dock, on the pink lily',
     when: 'Dusk and after',
-    note: 'A small green frog who keeps to one pink lily by the jetty. He starts singing at dusk, before the Angler has packed up, and goes quiet if you lean too close.',
-    angler: 'The Angler knows him by the pad he uses.',
+    note: 'A small green frog that keeps to one pink lily by the jetty. It starts singing at dusk, before the Angler has packed up, and goes quiet if you lean too close.',
+    angler: 'The Angler knows it by the pad it uses.',
   },
 };
 
@@ -208,9 +208,9 @@ export const HERBAL = {
 };
 
 export const FROG = {
-  first: 'A small frog sits on the pink lily, throat puffing. He holds very still while you look.',
-  again: 'The pond frog, on his pink lily. He looks back at you, unbothered.',
-  notYet: 'Just the pink lily. Nobody on it yet.',
+  first: 'A small frog sits on the pink lily, throat puffing. It holds very still while you look.',
+  again: 'The pond frog, on its pink lily. It carries on, unbothered.',
+  notYet: 'Just the pink lily. Nothing on it yet.',
   croak: 'A small croak from under the dock.',
 };
 
@@ -244,7 +244,7 @@ export const HATCHLING = {
   // short lines in its own voice, one waiting for you on each return (design 8, "What it did while you were gone")
   diary: [
     'Today I sat in the Angler’s spot. It was still warm.',
-    'I listened for the frog. I think he was listening for me.',
+    'I listened for the frog. I think it was listening for me.',
     'I tried to carry the lantern light home in my paws. It got out on the way.',
     'The pond had the whole sky in it. I only drank a little.',
   ],
@@ -320,7 +320,7 @@ export const ORCHARD_TEXT = {
 export const EVENING_END = {
   title: 'Goodnight',
   lines: (s) => [
-    s.frogFound ? 'The pond frog is in your field journal.' : 'The frog will be on his lily again at dusk.',
+    s.frogFound ? 'The pond frog is in your field journal.' : 'The frog will be on its lily again at dusk.',
     s.satTogether ? 'You watched the light go from the Angler’s bench.' : 'The Angler’s bench has room, when you want it.',
     s.looked ? 'You looked through Mrs. Birdsong’s telescope.' : s.metBirdsong ? 'Mrs. Birdsong was up on the hill with her telescope.' : null,
     s.apple ? 'Your hatchling had an apple in the orchard.' : null,
@@ -507,7 +507,7 @@ export const BOND = {
       square: 'home takes a little arranging first, so {n} turns round until the spot is right.',
       opposition: '{n} is pulled towards here and towards somewhere else, so it turns until the two agree.' },
     chatter: { title: 'It answers back',
-      observe: 'The frog croaks. {n} trills straight back at him. The frog croaks again. So does {n}.',
+      observe: 'The frog croaks. {n} trills straight back at it. The frog croaks again. So does {n}.',
       respond: 'Listen',
       resolve: 'You stay and listen. Croak, trill, croak, trill, then a long pause, as if they’ve both said exactly what they meant.',
       does: 'If something talks, it talks back: the frog, the kettle, the wind in the telescope. It likes the last word, and it’s very polite about it.',

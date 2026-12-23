@@ -27,6 +27,8 @@ All six stages required. This is an implementation sequence, not a list of optio
 | 04C | Reasons to show off, part two: hide and seek, the step that's too tall, the pebble, copycat and the pond (D-081) | 04B | Planned |
 | 04D | The Budlings remade in felt with their own faces, and the same games grown up with them | 04C | Planned. Fox and bunny Budlings are in the game but have drifted from their sheets. Bear and axolotl aren't built |
 
+[Playing on the rug](game-design.md#reasons-to-show-off) (D-102) follows 04C, one game first. Residents who look back when you come near, with their name in gold stitch the first time, arrive with each resident's own body and Look Closer page, starting with Button, the Angler and Mrs. Birdsong (D-102).
+
 The rest of Reasons to show off waits for the things it needs. The four season games come after the season kits (Stage 03). Something on its nose, puddles and music come after the wildlife, rain and visiting musicians of the Living Rhythm (Stage 06). The Bloom's version comes with the Blooms.
 
 **Cottage production (D-027):** [Approved architecture/gameplay brief](cottage-spec.md) and Master Asset Register assignments established. All cottage features are required scope, staged in normal production. Empty blueprint and scaled blockout precede furniture, exterior/shell, furnished, synastry and atmosphere acceptance. A walkable [greybox blockout](cottage-greybox.md) of the inside is on the private test page (D-061), awaiting Serena's walk-through. Current stand-in exterior, outdoor growth bed, final dimensions and migration remain open. This is design work only; no interruption of active M3 Studio or game assignments.
