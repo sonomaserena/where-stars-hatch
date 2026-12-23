@@ -59,3 +59,5 @@ af95e3527083d45b3af63041dafe36356669e87849f10082dfd9e21e3de3cdb2  CH-21-bramble-
 87dd5216a2b8ebb9755727766f0cd3a3ca00e85558e408baa0db1f420393177f  CH-21-bramble-motion-study-loop-r01.mp4
 c4c4df554afb38650e947d12710706e1944c9b5db40d7fd6e7884d41c9901106  CH-21-bramble-motion-study-r01.mp4
 823230ded7c60b8cc9f0ea6b859f797babf181d2ad501f9c715cd82c239a064a  CH-21-bramble-motion-study-turnaround-r01.mp4
+ee23792c44e36fbf3ee8a1659e6d4eb1d6b91fa73fe0bb285d4c72cab48a8012  CH-21-bramble-missing-chisel-r01.mp4
+ec6912086a508853cb1d9d3bcef521710eead93211b60b98a8843177e19835b6  CH-21-bramble-making-room-r01.mp4

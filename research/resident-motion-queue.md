@@ -7,7 +7,7 @@
 - **One resident at a time.** The next request goes out once the last set is viewed and filed.
 - **Small flaws get a note, not a retake.** Ask again only when a flaw hides the thing we needed to see, or changes who the character is.
 - **Everyone gets the same four takes:** the study (30 s), the turnaround (10 s), the face (15 s) and the loops (about 20 s). Then two or three shorts of the things only they do.
-- **Muse first, then Google Flow.** When Muse's video limit stops a resident partway, Serena finishes it in Flow on her Google AI Plus plan (founder direction, December 23, 2026). She uploads pictures and short clips, then sends one prompt per clip. What to upload and paste is in [google-flow](google-flow/README.md).
+- **Muse first, then Google Flow.** When Muse's video limit stops a resident partway, Serena finishes it in Flow on her Google AI Plus plan (founder direction, December 23, 2026). She uploads pictures, then sends one prompt per clip. What to upload and paste is in [google-flow](google-flow/README.md).
 - **Reread first.** Before writing a request, open that resident's chapter in the [Character Bible](../design/narrative/README.md) and both approved sheets. The notes below are a plan, not a finished brief.
 
 What Mrs. Birdsong's clips taught us, for every request:
@@ -37,8 +37,8 @@ And from the Gardener's: when one feeling turns into another, say how many secon
 | Done | Juniper (CH-20) | The orchard is already in the game, with nobody in it | Losing count of the apples. Hunting every pocket for the pencil in their hair. The run goes in the loops. | [Clip notes](../design/animation-references/README.md) |
 | Done | The Mothkeeper (CH-19) | Out in the evening, which is when the game takes place now | Hanging the lantern and watching a moth settle. One small dance step for nobody. | [Clip notes](../design/animation-references/README.md) |
 | Done | The Gardener (CH-17) | The Moon Garden is beside the cottage | Kneeling to a seedling and getting up again. Leaning to see two colours from a better angle. Watering goes in the loops. | [Clip notes](../design/animation-references/README.md) |
-| 6 | Bramble (CH-21) | Already has [a listening clip](../design/animation-references/bramble-listens-readable-01.mp4) and [a list of moving parts](../assets/bramble/moving-parts.md) | The missing chisel. Sliding a stool over for company. Sanding goes in the loops. | Short arms that only just reach the apron pockets. |
-| 7 | Mallow (CH-22) | The bakery follows the orchard's apples | Offering the tray while looking away. Rubbing off flour and making it worse. Kneading goes in the loops. | Six pastries staying six. The tray staying level. |
+| Done | Bramble (CH-21) | Already has [a listening clip](../design/animation-references/bramble-listens-readable-01.mp4) and [a list of moving parts](../assets/bramble/moving-parts.md) | The missing chisel. Sliding a stool over for company. Sanding goes in the loops. | [Clip notes](../design/animation-references/README.md) |
+| Next | Mallow (CH-22) | The bakery follows the orchard's apples | Offering the tray while looking away. Rubbing off flour and making it worse. Rolling dough is the loop, since the sheet has a picture of it. | Six pastries staying six. The tray staying level. |
 | 8 | Clover (CH-23) | About ten years old, so quicker than everyone else | Skidding to a stop to lean in with a question. Crouching to watch a beetle and leaving it be. | A child's weight and speed. The satchel bouncing late. |
 | 9 | Peregrine (CH-24) | Comes and goes, sometimes for days | Tuning a peg, then playing. Stopping mid-step for a bird's tune. | Which hand is on the neck and which on the strings. The bell braid. |
 | 10 | Fern (CH-25) | Mushroom Hollow | Kneeling to greet a mushroom. The dramatic recoil, then the solemn apology. | A person in a hat, not a mushroom. The wide cap clearing the ground. |
@@ -61,4 +61,5 @@ Serena named these for after the residents: the hatchlings' older ages and proba
 | December 22, 2026 | Juniper | `wktu58` | Back, viewed and filed the same day. No retakes. |
 | December 22, 2026 | The Mothkeeper | `ypfl10` | Back, viewed and filed the same day. No retakes. |
 | December 22, 2026 | The Gardener | `lbvj04` | Back, viewed and filed December 23. No retakes. |
-| December 23, 2026 | Bramble | `rln503` | Four of six back, viewed and filed the same day. No retakes. The missing chisel and making room are [left for Google Flow](google-flow/CH-21-bramble.md). |
+| December 23, 2026 | Bramble | `rln503` | Four of six from Muse, and the last two from Serena in Google Flow. All viewed and filed the same day. No retakes. |
+| December 23, 2026 | Mallow | None. [Six prompts for Flow](google-flow/CH-22-mallow.md) | Ready for Serena |

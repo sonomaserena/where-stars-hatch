@@ -1,22 +1,22 @@
-# Finishing a resident in Google Flow
+# Making a resident's clips in Google Flow
 
-**Status:** Founder direction, December 23, 2026. When Muse's video limit stops a resident partway, Serena finishes the remaining clips in Google Flow on her Google AI Plus plan. Not tried yet.
+**Status:** Working. Serena made Bramble's last two clips here on December 23, 2026, on her Google AI Plus plan, and both were kept. Founder direction, the same day: Flow takes over when Muse's video limit runs out, and later residents can be made here from the start.
 
-Flow can't see this repository, Drive or crosswalk. So it works by hand: Serena uploads a few pictures and short clips of the resident, then sends one prompt for each clip that's left.
+Flow can't see this repository, Drive or crosswalk. Serena uploads pictures of the resident, then sends one prompt for each clip.
 
-**What Claude prepares for each resident**, in their folder inside [Google Flow kit](https://drive.google.com/drive/folders/1bjV9WukjwtZEqvaKINQVYb-xVjibLZM9):
+**What Claude prepares**, in the resident's folder inside [Google Flow kit](https://drive.google.com/drive/folders/1bjV9WukjwtZEqvaKINQVYb-xVjibLZM9): clean pictures with no lettering on them, and one page of prompts that can be pasted whole.
 
-- A folder called "Upload these to Flow", holding clean pictures with no lettering on them and one or two short pieces of the clips Muse already finished.
-- One page with a prompt for each remaining clip. Flow knows nothing about the game, so every prompt says who the person is, how they look, what they do and how it should be filmed. None of them relies on settings, saved characters or an earlier prompt.
+**What we learned from Bramble:**
 
-**Don't write click-by-click steps for Flow.** The first version of this page did, from Google's help pages, and Serena found they don't match the real screen. Describe only what to upload and what to paste, unless she shows us the layout.
+- **Pictures only.** Serena found that Flow won't use video clips as material for a new video.
+- **Ask the agent.** With the length set to 15 seconds on the settings panel, one clip still came out at 5. Asking Flow's agent worked. So each prompt opens with the length, shape, quality and number of versions.
+- **Ingredients, 360p, one version** are the settings. Ten seconds costs 10 credits and fifteen costs 20. The plan gives 50 a day, plus 200 a month.
+- **Save the resident as a character** from the front and back pictures. Serena did this for Bramble.
+- **Turn the head, not the eyes.** Asked that way, Bramble's eyes stayed solid, which Muse's side-eye didn't manage.
+- **Furniture tips when it's pushed.** Bramble's stool rocked instead of sliding. Keep the pushing small, or do without it.
 
-**Writing the prompts:**
+**Don't write click-by-click steps.** The first version of this page did, from Google's help pages, and they didn't match the real screen.
 
-- Say "the hand on the left of the picture" when they face us. Our notes can translate afterwards.
-- Name every object in the first frame, and say what isn't there.
-- Give long feelings a number of seconds.
-- For a sideways look, ask the head to turn. Eyes that slide sideways alone grow whites, as Bramble's did.
-- Mark one part that can be left out, in case the clip has to be shorter.
+**Writing the prompts:** say who the person is and how they look every time. Say "the hand on the left of the picture" when they face us. Name every object in the first frame. Give long feelings a number of seconds.
 
-Finished clips go in the [workshop folder](https://drive.google.com/drive/folders/1ohJPS1U02rJulEjfcgJpmsSfAX7GjJ2s) under any name. Claude watches, names and files them.
+Finished clips go in Drive under any name. Claude watches, names and files them.

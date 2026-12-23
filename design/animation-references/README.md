@@ -514,7 +514,7 @@ Files: [the study](CH-17-gardener-motion-study-r01.mp4) (30 s), [the turnaround]
 No retake is needed. They have no model in the game yet, so they aren't in [the looks ledger](../looks.json).
 
 ## CH-21 Bramble — Motion study, first four takes
-Files: [the study](CH-21-bramble-motion-study-r01.mp4) (30 s), [the turnaround](CH-21-bramble-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-21-bramble-motion-study-face-r01.mp4) (15 s) and [the loops](CH-21-bramble-motion-study-loop-r01.mp4) (20 s). Made by Serena's Muse, December 23, 2026. 720 × 960, 24 frames a second, cream backdrop. Stored unchanged. Muse reports that Serena approved each one, that none was remade and that nothing was bought. Its video limit stopped the last two takes, the missing chisel and making room, so [those go to Google Flow](../../research/google-flow/CH-21-bramble.md). Claude Code read all four from stills (once a second for the study, about three every two seconds for the rest), with the pockets, back, side-eye, walk and sanding closer still. The only cuts seen are between the loops. Times are approximate. Left and right are their own.
+Files: [the study](CH-21-bramble-motion-study-r01.mp4) (30 s), [the turnaround](CH-21-bramble-motion-study-turnaround-r01.mp4) (10 s), [the face](CH-21-bramble-motion-study-face-r01.mp4) (15 s) and [the loops](CH-21-bramble-motion-study-loop-r01.mp4) (20 s). Made by Serena's Muse, December 23, 2026. 720 × 960, 24 frames a second, cream backdrop. Stored unchanged. Muse reports that Serena approved each one, that none was remade and that nothing was bought. Its video limit stopped the last two takes, the missing chisel and making room, so [those were made in Google Flow](#ch-21-bramble--their-own-two-scenes-from-google-flow). Claude Code read all four from stills (once a second for the study, about three every two seconds for the rest), with the pockets, back, side-eye, walk and sanding closer still. The only cuts seen are between the loops. Times are approximate. Left and right are their own.
 
 **Borrow:**
 
@@ -556,6 +556,27 @@ Files: [the study](CH-21-bramble-motion-study-r01.mp4) (30 s), [the turnaround](
 - Tool handles fixed in the pockets.
 
 No retake is needed. Bramble has no model in the game yet, so they aren't in [the looks ledger](../looks.json).
+
+## CH-21 Bramble — Their own two scenes, from Google Flow
+Files: [the missing chisel](CH-21-bramble-missing-chisel-r01.mp4) (15 s) and [making room](CH-21-bramble-making-room-r01.mp4) (15 s). Made by Serena in Google Flow, December 23, 2026, from pictures and [one prompt each](../../research/google-flow/CH-21-bramble.md). 1280 × 720, 24 frames a second, cream backdrop, with sound we don't use. Stored unchanged. Claude Code read both from stills twice a second, with the hands, the faces and the stool closer still, and found no cuts. Times are approximate. Left and right are their own.
+
+**Borrow:**
+
+- **Reaching for what isn't there**, 2.5–7 seconds of the missing chisel. The left arm goes out, the hand pats the bare bench, lifts, pats again and stops. The head turns to look a moment after the hand has given up.
+- **Who took it?**, 9.5–13.5 seconds of the missing chisel. The chin comes up, the head tips to one side, one brow lifts and one corner of the mouth follows. They hold it for about three seconds. The eyes stay solid because the head does the turning, so use this and not the side-eye in the face take.
+- **Noticing a friend**, 1.5–3 seconds of making room. Eyes closed and chin down, then the head lifts and the brows go up with it.
+- **Come and sit**, 7.8–10.5 seconds of making room. The left hand lifts off the stool, pats the seat, pats it again and comes home to the knee.
+- **The smile at the end**, 13.3–15 seconds of making room. The eyes close into two small curves and the shoulders settle.
+
+**Don't copy:**
+
+- **The stool tipping**, 6–7.3 seconds of making room. The near legs lift off the floor and it lands almost where it started. In the game it should slide a short way with every leg down.
+- **The pocket pat in the missing chisel**, 7.5–8.7 seconds. The hand lands on the front of the apron, above the pocket. Use the study.
+- **The thumb on the wood**, 0.5–2 seconds of the missing chisel. It's over too quickly, and Bramble stands too straight. The sanding loop has the right bend.
+- **The bench**. It's paler and smoother than the one on the sheet, and the plank hangs over its end.
+- **The tool handles coming and going** in making room. They stay put on the sheet.
+
+No retake is needed. That completes Bramble's six.
 
 ## First implementation check
 Prototype one small loop, starting with Bramble's lift and listening pause. Compare silhouette and timing at normal game zoom and on a phone before calling it ready. No new game assets were created by this handoff.

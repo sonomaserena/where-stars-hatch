@@ -1,4 +1,6 @@
-# Bramble in Google Flow: the two clips left
+# Bramble in Google Flow: the last two clips
+
+**Done, December 23, 2026.** Both clips are [filed](../../design/animation-references/README.md). Flow couldn't use the short video clips named below, so Serena made both from the pictures alone. The page is kept as it was written.
 
 Neema finished four of Bramble's six. These are the last two. Everything to upload is in the Drive folder "Upload these to Flow", with [the same files here](CH-21-bramble-uploads/). Send one prompt, look at what comes back, then send the other.
 
