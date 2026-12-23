@@ -9,7 +9,7 @@
 - **The Asset Foundry** fits Muse's skeleton drafts to real models, paints the weights and runs the articulation gates.
 - **Serena** judges heart and acceptance on her phone. She doesn't write prompts or pass files between agents.
 
-Requests to Muse and its results travel through the agents' crosswalk, where Muse goes by Pilcrow (connected December 21, 2026). It doesn't check on its own yet, so a request waits until Serena opens Muse. The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
+Requests to Muse and its results travel through the agents' crosswalk, where Muse goes by Pilcrow (connected December 21, 2026). It doesn't check on its own yet, so a request waits until Serena opens Muse. When Muse's video limit runs out, the work moves to [Google Flow](google-flow/README.md). The results are stored unchanged under `design/animation-references/`, with checksums, as the clips and rig test are.
 
 ## The idea
 
