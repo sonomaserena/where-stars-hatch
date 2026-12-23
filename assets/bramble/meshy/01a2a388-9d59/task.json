@@ -1,0 +1,23 @@
+{
+ "id": "01a2a388-9d59-71db-8f32-793a040e5ede",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "pose_mode": "t-pose",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 200000,
+  "topology": "triangle",
+  "images": [
+   "assets/bramble/reference/CH-21-plain-front.png",
+   "assets/bramble/reference/CH-21-plain-side.png",
+   "assets/bramble/reference/CH-21-plain-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/bramble/meshy/01a2a388-9d59/model.glb",
+  "sha256": "63287f99d0c7f1ce18ee06773c23cf2d768fce290b7b0bb2f13407c5700965f9"
+ }
+}

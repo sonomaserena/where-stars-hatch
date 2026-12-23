@@ -1,0 +1,99 @@
+{
+  "assetId": "CH-19-mothkeeper",
+  "sourceRevision": "concept-art/characters/CH-19-identity-turnaround-r01.png sha256 4158b684a8ad834f61e64ee0086c724f4e30ce45409a8875dd515bdda635d16a (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "coat clear of legs and torso",
+      "sleeves open and clear of wrists",
+      "legs separate to crotch",
+      "twists and bow clear of coat"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "coat hem, split at the back",
+      "sleeves",
+      "twists, beads and bow tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-19, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/mothkeeper/reference/reference.json",
+        "assets/mothkeeper/reference/CH-19-plain-front.png",
+        "assets/mothkeeper/reference/CH-19-plain-side.png",
+        "assets/mothkeeper/reference/CH-19-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Legs part to about 16%. The coat skirt is a hollow layer, clear of the legs, from the hem to about 34%. Sleeves hang open. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "evidence": [
+        "assets/mothkeeper/evidence/clay-01a2a388-73a3.jpg",
+        "assets/mothkeeper/meshy/01a2a388-73a3/gaps.txt"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/mothkeeper/meshy/01a2a388-73a3/model.glb",
+      "sha256": "42f4dac6e6bc1b5d424699e6e2f4bfd38d55b4384e435d0ab18c2c6749f8ab54"
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "credits": 20,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-19-identity-turnaround-r01; CH-19-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

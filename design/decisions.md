@@ -784,3 +784,12 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Not done.** His faces aren't written into captions. An older fox is still the CH-34 Budling, exactly as before. The Foundry's measured clearance tests weren't run.
 - **To see him:** Test room, "Animal", then "Movement" for his four moves and "Face" for all fourteen.
 - **Weight.** About 336,000 triangles up close, against the bear's 332,000, thinned from further away. Not timed on a phone.
+
+## D-098 · The residents' own bodies, and Meshy while it lasts
+
+**December 23, 2026. Founder direction.** (D-097 is the felt fox's colours, on its own branch when this was written.) The plan is [How the residents get their bodies](../research/resident-rigging-plan.md).
+
+- **Meshy may be used freely** until the subscription ends on December 28: "no more Meshy restrictions". This covers the credits she already has. Buying more, or renewing, still needs her OK.
+- **The Angler gets their own body** at step 04S, not new skin on the test doll that plays them now.
+- **Mrs. Birdsong's wool may be changed to cure her lag,** as long as she doesn't look different. Serena felt "a very slight lag" walking up to her. Compare her side by side with the accepted version first.
+- **Filmed people are sculpted first:** the Angler, Juniper, the Mothkeeper, the Gardener, Bramble and Mallow. The rest wait for their clips until December 27.

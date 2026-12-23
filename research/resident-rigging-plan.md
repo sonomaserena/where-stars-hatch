@@ -1,6 +1,6 @@
 # How the residents get their bodies
 
-**Status:** Approved by Serena, December 23, 2026, and **on hold until she says go.** Other work is under way, and she asked that nothing here start before it's finished. Nothing has been built or bought. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
+**Status:** Approved by Serena, December 23, 2026, and under way since that afternoon. **Six people have a first sculpt** ([side by side with the art](../experiments/resident-sculpts/six-sculpts.jpg)), waiting for Serena's eye. Nobody new is in the game. Claude and Gemini worked it out over two rounds on crosswalk, starting from her NPC rigging brainstorm. Gemini can't open the repository, so Claude checked every claim about the files.
 
 ## The plan in short
 
@@ -17,14 +17,14 @@ December 23, 2026:
 3. **Meshy:** use it freely. Her subscription ends on December 28. "we need to go all out using Meshy to not waste the credits", and "no more Meshy restrictions". This replaces asking her before each Meshy generation. It covers the credits she already has (785 that day). It doesn't cover buying more or renewing.
 4. **Mrs. Birdsong's wool:** she causes "a very slight lag when I approach her in game so whatever you need to do is fine as long as she doesn't look messed up since we finally moved to a texture I like on her skin". Her numbers may change to fix the lag. How she looks may not, her skin least of all. Compare her side by side with the accepted version before it goes in.
 
-**When she says go,** record 2, 3 and 4 in [the decisions](../design/decisions.md) and update the rules that still say to ask before using Meshy. They were left alone for now because someone else is working.
+Recorded as [D-098](../design/decisions.md#d-098--the-residents-own-bodies-and-meshy-while-it-lasts). She then set the order: the people she has filmed first. The other six wait for her clips until December 27, and anyone still unfilmed is then sculpted from their sheet.
 
 ## Meshy before December 28
 
-This comes first once she says go, because it has a deadline and nothing else here does. Treat December 27 as the last day.
+This comes first, because it has a deadline and nothing else here does. Treat December 27 as the last day.
 
 - **Check the balance first.** Whatever is being worked on now may be spending from it too.
-- **Drawings before sculpts.** Every sculpt still needs a reference with the arms and legs open and nothing hidden, or the credits buy fused limbs. Preparing those is the slow part.
+- **Pictures before sculpts.** Part the legs in the picture, with a wider gap than looks necessary. Meshy's t-pose setting opens the arms by itself; its a-pose setting doesn't open them enough. Then slice every sculpt, because fused legs look separate from the front. [How it's done](../experiments/resident-sculpts/README.md).
 - **Spend in this order,** at 20 credits for a plain sculpt:
   1. Bodies for all eleven people, about 220.
   2. Coats, cardigans, aprons and ponchos as their own pieces, about 160 for eight. Real sculpted stitches also settle the worry about knitting [below](#the-order).

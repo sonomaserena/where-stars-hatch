@@ -1,0 +1,23 @@
+{
+ "id": "01a2a388-b0fd-7541-8db7-115717f0c78d",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "pose_mode": "t-pose",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 200000,
+  "topology": "triangle",
+  "images": [
+   "assets/mallow/reference/CH-22-plain-front.png",
+   "assets/mallow/reference/CH-22-plain-side.png",
+   "assets/mallow/reference/CH-22-plain-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/mallow/meshy/01a2a388-b0fd/model.glb",
+  "sha256": "d7cff172a0274499b3755779336c5985ad1ffa70465d4d5a640d26dc2658f58b"
+ }
+}

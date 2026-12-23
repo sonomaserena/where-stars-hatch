@@ -1,0 +1,98 @@
+{
+  "assetId": "CH-17-gardener",
+  "sourceRevision": "concept-art/characters/CH-17-identity-turnaround-r01.png sha256 2b73692ac34ff8c54e35803b650b68e8c9a6548c3bbcb0c9c86c5f15fa7517c5 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of apron",
+      "legs separate to crotch",
+      "apron skirt clear of trousers all round",
+      "thumb clear for the can"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "apron skirt, gathered by the left hand",
+      "wrap tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-17, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/gardener/reference/reference.json",
+        "assets/gardener/reference/CH-17-plain-front.png",
+        "assets/gardener/reference/CH-17-plain-side.png",
+        "assets/gardener/reference/CH-17-plain-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Arms clear. The trouser legs are joined at about 14% of height, and the apron skirt is solid with no legs inside: this can't kneel yet. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "evidence": [
+        "assets/gardener/evidence/clay-01a2a388-5bda.jpg",
+        "assets/gardener/meshy/01a2a388-5bda/gaps.txt"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/gardener/meshy/01a2a388-5bda/model.glb",
+      "sha256": "a98f041ec0f74a53dbc6401e692d799388099d52c5a5c69048643c32f0ded749"
+    }
+  ],
+  "failures": [],
+  "measurements": {
+    "credits": 20,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-17-identity-turnaround-r01; CH-17-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

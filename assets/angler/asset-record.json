@@ -1,0 +1,100 @@
+{
+  "assetId": "CH-01-angler",
+  "sourceRevision": "concept-art/characters/CH-01-identity-turnaround-r01.png sha256 4326f17168bd74203f9c0d04056cd3a9de22eb2922da6bb7a0c326b40add7042 (approved concept art)",
+  "route": "Hybrid: one untextured Meshy sculpt from the approved front, side and back, arms opened by Meshy's t-pose, then Blender and the felt-yarn-character skill.",
+  "intent": {
+    "requiredGaps": [
+      "arms clear of cardigan",
+      "legs separate from shoes to crotch",
+      "thumb clear for the rod",
+      "cardigan clear of sweater and trousers"
+    ],
+    "allowedConnections": [
+      "hair or hat to head",
+      "collar to neck",
+      "cuffs to wrists",
+      "straps and buttons to garment"
+    ],
+    "movingParts": [
+      "16 shared doll bones",
+      "Thumb L/R",
+      "Fingers L/R",
+      "Grip L/R (non-deforming)",
+      "cardigan fronts",
+      "ribbon tails"
+    ],
+    "rangeOfMotion": [
+      "see \"What their own model will need\", CH-01, design/animation-references/README.md"
+    ],
+    "targetCamera": "Wander distance, and Look Closer",
+    "budgetBasis": "No phone budget yet (research/resident-rigging-plan.md). Kept dense as a sculpt; the game copy is reduced later."
+  },
+  "gates": {
+    "preflight": {
+      "status": "pass",
+      "note": "December 23, 2026. Views cut from the approved sheet with the legs parted. The clip notes were read first. Serena approved Meshy use for all residents the same day (D-098).",
+      "evidence": [
+        "assets/angler/reference/reference.json",
+        "assets/angler/reference/CH-01-parted-front.png",
+        "assets/angler/reference/CH-01-plain-side.png",
+        "assets/angler/reference/CH-01-parted-back.png",
+        "design/animation-references/README.md"
+      ]
+    },
+    "geometry": {
+      "status": "pending",
+      "note": "Legs part to about 24% of height; arms clear below the shoulder. The cardigan is one solid with the sweater. Meshy added a third button and lost the sleeves' flare. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "evidence": [
+        "assets/angler/evidence/clay-01a2a386.jpg",
+        "assets/angler/meshy/01a2a386/gaps.txt"
+      ]
+    },
+    "articulation": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "runtime": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  },
+  "artifacts": {
+    "master": {
+      "path": "",
+      "sha256": ""
+    },
+    "runtime": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "checkpoints": [
+    {
+      "path": "assets/angler/meshy/01a2a386/model.glb",
+      "sha256": "91e6d1d7b5c22ba1dcd75c71f7de7dec1daf762d91e7c0367dc98bbdac23a97e"
+    }
+  ],
+  "failures": [
+    "First sculpt (01a2a381, a-pose, legs not parted): trousers fused from the ankles, sleeves fused to the cardigan. Not for building."
+  ],
+  "measurements": {
+    "credits": 40,
+    "elapsedMinutes": null,
+    "repairAttempts": null
+  },
+  "visual": {
+    "status": "pending",
+    "conceptRevision": "CH-01-identity-turnaround-r01; CH-01-expressions-r01",
+    "materialRecipes": [],
+    "textureMaps": [],
+    "uvScale": "",
+    "bakeSettings": {},
+    "seasonVariants": [],
+    "tintContract": "",
+    "lightingProfile": "",
+    "comparisonEvidence": [],
+    "deviceMeasurements": null
+  }
+}

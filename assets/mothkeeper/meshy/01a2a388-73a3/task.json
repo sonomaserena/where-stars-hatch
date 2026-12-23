@@ -1,0 +1,23 @@
+{
+ "id": "01a2a388-73a3-756f-b8a0-cd1dddaa3a5d",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "pose_mode": "t-pose",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 200000,
+  "topology": "triangle",
+  "images": [
+   "assets/mothkeeper/reference/CH-19-plain-front.png",
+   "assets/mothkeeper/reference/CH-19-plain-side.png",
+   "assets/mothkeeper/reference/CH-19-plain-back.png"
+  ]
+ },
+ "output": {
+  "file": "assets/mothkeeper/meshy/01a2a388-73a3/model.glb",
+  "sha256": "42f4dac6e6bc1b5d424699e6e2f4bfd38d55b4384e435d0ab18c2c6749f8ab54"
+ }
+}
