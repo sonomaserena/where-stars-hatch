@@ -6,6 +6,8 @@ The Bear Hatchling, third through the [Folkcraft Flow](../../asset-foundry/folkc
 
 In the game he's drawn by `game/src/render/felt-bear.js` and dressed and moved by `game/src/core/felt-bear.js`. His poses there were copied from `pose.js`, except the walk, which is new and quicker. Change the game's files, not these, unless the model itself changes.
 
+His colours in the game changed on December 23, 2026, with Serena's yes ([D-097](../../design/decisions.md#d-097--both-peoples-colours-show-on-the-felt-fox)), so both people show on him: [the new colours](both-colours.jpg). This page and `in-game.jpg` show the earlier ones.
+
 ![The sheet's colour pairs above his own, then him in the garden](in-game.jpg)
 
 ![The CH-05 turnaround on the left, the model on the right](look.jpg)

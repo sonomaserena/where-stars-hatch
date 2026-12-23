@@ -31,6 +31,14 @@ test('every pair stays a honey bear: one person leans his coat, the other fills 
   assert.ok(blue(P) > blue(was) + 20, `lavender wool on his front: ${blue(P)}, cream ${blue(was)}`);
 });
 
+test('you can see both people in him: the first person’s own colour runs through his curls and tints their lace (D-097)', () => {
+  const blue = (c, i) => c[i * 4 + 2] > c[i * 4 + 1] + 15, moon = c => ({ markings: [{ kind: 'crescent', colour: c }], venus: [{ shape: 'sprig', colour: c }, { shape: 'scallops', colour: PEACH }] });
+  const part = c => { const P = prepareCreature(bytes(), 'bear', look(c, PEACH, moon(c))).felt(), W = curls(P); let n = 0; for (let i = 0; i < W.count; i++) if (blue(W.tone, i)) n++; return [P, n / W.count]; };
+  const [P, much] = part(LAV), [, none] = part(BUTTER); assert.ok(much > 0.2 && much < 0.5, 'lavender curls: ' + much); assert.ok(none < 0.01, 'and none in a butter bear: ' + none);
+  const Y = stitches(P); let left = 0, right = 0; for (let i = 0; i < Y.twist.length; i++) if (blue(Y.col, i) && Y.pos[i * 3 + 1] > 1.7) { if (Y.pos[i * 3] > 0.2) left++; if (Y.pos[i * 3] < -0.2) right++; }
+  assert.ok(left > 60 && !right, `a lavender sprig in the first person’s ear only: ${left}, ${right}`);
+});
+
 test('his three tails: a pom-pom sitting short, on an upward curl, or at the end of a long sweep', () => {
   const pom = tail => { const { coat: c } = prepareCreature(bytes(), 'bear', look(PEACH, SAGE, { tail })).felt(), p = [0, 0, 0]; let n = 0; for (let i = 0; i < c.zone.length; i++) if (c.zone[i] === 2) { for (let j = 0; j < 3; j++) p[j] += c.pos[i * 3 + j]; n++; } return { at: p.map(x => x / n), zones: new Set([...c.idx].map(i => c.zone[i])) }; };
   const short = pom('short'), curl = pom('curl'), sweep = pom('sweep');

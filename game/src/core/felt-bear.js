@@ -8,7 +8,10 @@ import { v, mix as blend, basisQuat, quatAxis, quatMul, smooth, clamp } from './
 
 const c255 = (...a) => a.map(x => x / 255), IVORY = c255(255, 236, 204), GOLD = c255(250, 200, 122), PETAL = c255(255, 222, 164), FRECKLE = c255(92, 46, 20);
 export const CREAM = [252, 216, 172];
-const LEAN = 0.3;    // how far an ear pattern's ivory leans to the person whose Venus shaped it, so it still shows on the lining
+// How each star colour dyes his coat (red, green, blue), matched to CH-05's colour pairs so he stays a honey bear (D-097).
+const DYE = { '#ff9f86': [0.98, 0.95, 1.10], '#98cc86': [0.93, 1.08, 1.34], '#ffd866': [1.00, 1.06, 1.00], '#ad94ea': [0.99, 1.04, 1.50] };
+const STRANDS = 0.45, SOAK = 0.25;   // and how many of his curls are that person's own colour, felted in, and how much honey those soak up
+const THREAD = 0.62;                // an ear pattern is ivory lace, dyed this far to the colour of the person whose Venus shaped it
 const BOTH = 1.18;   // a mark both people's Moons gave him is a little bigger
 export const SAMPLE = [{ shape: 'scallops' }, { shape: 'sprig' }];   // the sheet's couple, worn until there are charts
 const MARK = { crescent: 'crescent', spots: 'petals', freckles: 'freckles' };   // the game's names for his marks, and the model's
@@ -28,11 +31,11 @@ export function prepareBear(bytes, spec, look, stage) {
   const g = readGlb(bytes), { json } = g, at = json.meshes[0].primitives[0].attributes, X = json.extras, F = spec.face;
   const pos = read(g, at.POSITION, 3), col = read(g, at.COLOR_0, 4), zone = read(g, at._ZONE, 1), nor = read(g, at.NORMAL, 3), all = read(g, json.meshes[0].primitives[0].indices, 1), jnt = read(g, at.JOINTS_0, 4), wgt = read(g, at.WEIGHTS_0, 4);
   const bones = json.skins[0].joints.map(i => json.nodes[i]), index = n => bones.findIndex(b => b.name === n);
-  // One person's colour leans his whole coat, which stays a honey bear's; the other's fills his ears and his front. His
-  // muzzle, paw pads and nose are always his own. (He doesn't need fresh(): his honey never mixes to
-  // brown, plain mixing lands on the sheet's own colour pairs, and freshened, a lavender bear went candy pink.)
+  // One person's colour dyes his whole coat, which stays a honey bear's, and runs through it in curls of its own; the other's
+  // fills his ears and his front. His muzzle, paw pads and nose are always his own. (He doesn't need fresh(): it turned a
+  // lavender bear candy pink.)
   const plain = feltColours(spec), C = feltColours(spec, look), lean = k => C[k].map((x, i) => (x / Math.max(plain[k][i], 0.01)) ** (1 / 2.2));
-  const by = { base: lean('base'), inner: lean('inner'), belly: lean('belly') };
+  const by = { base: DYE[look?.coat?.[0]?.toLowerCase()] || [1, 1, 1], inner: lean('inner'), belly: lean('belly') };
   const marks = look?.markings || [], mark = k => marks.find(m => m.kind === k), rosy = mark('blush'), rose = rosy && blend(c255(246, 112, 79), own(rosy.colour), 0.12);
   if (look?.coat) for (let i = 0; i < zone.length; i++) {
     const z = zone[i]; if (z === 5 || z === 8) continue;
@@ -105,10 +108,11 @@ export function onHead({ pos, zone, nor }, p) {
 const GROW = [{ d: 1, len: 0.115, st: 0.016 }, { d: 1, len: 0.105, st: 0.016 }, { d: 0.55, len: 0.050, st: 0.02, pale: [255, 244, 224] }, { d: 0.95, len: 0.080, st: 0.012 }, { d: 0.7, len: 0.070, st: 0, pale: [244, 172, 136] }, { d: 0 },
   { d: 1, len: 0.10, st: 0.03 }, { d: 1, len: 0.10, st: 0.03 }, { d: 0.45, len: 0.050, st: 0, pale: [255, 238, 212] }, { d: 1.2, len: 0.105, st: 0.025 }, { d: 1.8, len: 0.105, st: 0.025 }];
 export const CURLS = 24500;
-export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, sewn }, count = CURLS) {
+export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, look, sewn }, count = CURLS) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, [ex, ey] = X.eyeAt, [bx, by] = X.blush;
   const spots = sewn.flatMap(m => m.p.map(q => [...q, m.r + 0.022])), tint = (rgb, k, much = 1) => rgb.map((c, j) => c * (1 + (k[j] - 1) * much));   // loose wool keeps clear of his Moon marks
   const CREAMS = GROW.map((_, z) => (z === 1 ? tint(CREAM, lean.belly) : CREAM)), PALE = GROW.map((G, z) => (G.pale ? tint(G.pale, z === 4 ? lean.inner : lean.base, z === 4 ? 0.85 : z === 2 ? 0.25 : 0) : tint([254, 192, 108], lean.base))), TIPS = GROW.map((_, z) => (z === 1 ? tint([255, 238, 208], lean.belly, 0.7) : [255, 238, 208]));
+  const mine = look?.coat && own(look.coat[0]).map(x => x * 255); let deal = 11; const draw = () => (deal = (deal * 16807) % 2147483647) / 2147483647;   // (dealt separately, so no curl moves)
   const F = idx.length / 3, sum = new Float32Array(F); let total = 0;
   for (let f = 0; f < F; f++) { const [a, b, c] = [0, 1, 2].map(k => idx[f * 3 + k] * 3), e = [0, 1, 2].map(k => pos[b + k] - pos[a + k]), q = [0, 1, 2].map(k => pos[c + k] - pos[a + k]); total += v.len(v.cross(e, q)) * GROW[zone[idx[f * 3]]].d; sum[f] = total; }
   const root = new Float32Array(count * 3), shape = new Float32Array(count * 4), way = new Int8Array(count * 4), lie = new Int8Array(count * 4), tone = new Uint8Array(count * 4), bone = new Uint8Array(count * 4), hold = new Uint8Array(count * 4);
@@ -131,6 +135,7 @@ export function curls({ coat: { pos, nor, col, jnt, wgt, zone, idx }, X, lean, s
     const turn = rnd() * 6.283, q = rnd() * 2 - 1, s1 = Math.sqrt(1 - q * q); lie.set([s1 * Math.cos(turn) * 127, s1 * Math.sin(turn) * 127, q * 127, rnd() * 127], n * 4);
     const stray = rnd() < G.st, luck = rnd(), pale = (luck < 0.62 ? 0.30 + 0.60 * rnd() : 0) * mute, dark = luck > 0.80 ? (cream ? [0.955, 0.880, 0.780] : [0.900, 0.780, 0.600]) : [1, 1, 1], tip = G.pale || !cream ? PALE[z] : TIPS[z];
     for (let j = 0; j < 3; j++) { const base = cream && z !== 8 && z !== 2 ? CREAMS[z][j] : at(col, 4, j); tone[n * 4 + j] = Math.min(255, (base * (1 - pale) + tip[j] * pale) * dark[j]); } tone[n * 4 + 3] = 255;
+    if (mine && !cream && z !== 4 && draw() < STRANDS) { const l = 0.84 + 0.22 * draw(); for (let j = 0; j < 3; j++) tone[n * 4 + j] = Math.min(255, (mine[j] * (1 - SOAK) + tone[n * 4 + j] * SOAK) * l); }
     const big = w > a ? (w > b ? i0 : i2) : a > b ? i1 : i2; for (let j = 0; j < 4; j++) { bone[n * 4 + j] = jnt[big * 4 + j]; hold[n * 4 + j] = wgt[big * 4 + j]; }
     shape.set([(stray ? G.len * (1 + rnd() * 0.7) : G.len * (0.70 + rnd())) * near, stray ? 0.08 + rnd() * 0.16 : 0.03 + rnd() * 0.10, (rnd() < 0.5 ? -1 : 1) * (stray ? 1 + rnd() * 2 : 1.9 + rnd() * 2), rnd() * 6.283], n * 4); n++;
   }
@@ -162,7 +167,7 @@ export function stitches({ coat, X, look, sewn }) {
     }
   }
   // each person's Venus, in the ear on their side: the first person on his own left
-  (look?.venus || SAMPLE).forEach((V, w) => { const rgb = V.colour ? blend(IVORY, own(V.colour), LEAN) : IVORY;
+  (look?.venus || SAMPLE).forEach((V, w) => { const rgb = V.colour ? blend(IVORY, own(V.colour), THREAD) : IVORY;
     for (const { k, p, r, z } of X.venus[V.shape] || X.venus.waves) { const L = line(w ? p.map(q => [-q[0], q[1], q[2]]) : p);
       if (k === 'scallop') tube(L.points(16), 0.0135, rgb, 0, 0.96, z, 0.35); if (k === 'cord') tube(L.points(60), r ? () => r : 0.0145, rgb, 0, 0.96, z, 0.35); if (k === 'stem') tube(L.points(10), 0.0115, rgb, 0, 0.96, z, 0.35);
       if (k === 'leaf') tube(L.points(18), leaf(r), rgb, 0, 0.98, z, 0.35, 0.40); if (k === 'wave') tube(L.points(40), s => r * (0.42 + 0.58 * Math.max(0, S(PI * s)) ** 0.6), rgb, 0, 0.96, z, 0.35); } });

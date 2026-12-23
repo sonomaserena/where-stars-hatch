@@ -793,4 +793,5 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Half his orange curls are the first person's own colour,** felted in among the rest. The sheet doesn't show this. Its lavender fox is a dusty rose, and Serena asked to see lavender.
 - **Each ear is stitched in the colour of the person whose Venus it is.** Before, both were nearly the same orange, as the sheet draws them.
 - Without charts he is still the fox she accepted, to the byte. No curl moved. His mask, socks, nose and the end of his tail stay his own.
-- **The bear is nearly as shy with the first person's colour.** Serena accepted him as he is, so he is unchanged unless she asks. The bunny and the axolotl show both colours plainly.
+- **The bear, the same day, with Serena's yes.** He hid the first person's colour almost as well as the fox did. His coat is now dyed to CH-05's painted pairs and stays honey, and just under half his curls are the first person's own colour. His ears keep their pale lace, now tinted with the colour of the person whose Venus it is. Without charts he is the bear she accepted. She hasn't seen this yet.
+- The bunny and the axolotl already show both colours plainly, and are unchanged.
