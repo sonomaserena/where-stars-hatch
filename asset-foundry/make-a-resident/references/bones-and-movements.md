@@ -59,3 +59,11 @@ On a person about 1.9 units tall:
 | Hardest pose | Drawn from the front, side and back |
 
 The numbers can all pass while the pose looks wrong. Open the pictures.
+
+## What Mrs. Birdsong taught
+
+- **Look from the front at hands that share something.** Every measurement passed while her two hands met in one lump and hid her needles. Holding them a third of the way up, nearer the knobs, parted them.
+- **A page turns toward the reader.** It goes from their right to their left across the inside of the book, with the right hand behind it.
+- **The shared Walk moves the body forward.** Take that out, so the game does the travelling. Then set the pace in the garden to the speed of a planted boot, or the feet slide.
+- **Check hands from underneath** for a second thumb.
+- **Keep one set of numbers.** The needles, book and knob are placed by the game at the spots the hands were animated to, and a test compares the two files.

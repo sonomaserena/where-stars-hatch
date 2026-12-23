@@ -868,6 +868,17 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 - The new one weighs no more than the Angler, about 336,000 triangles. The present one is about 430,000.
 - Her hair and hats are made for the new body. This takes in the later pass planned in D-093.
 
+**Built the same day, and waiting for Serena to see it.** Serena: "you can work through Mrs. Birdsong without stopping to ask." In the test room, under The evening, "Which Mrs. Birdsong" offers the new one. Everyone's own garden still has the first one.
+
+- **Weight:** 301,957 triangles, and 335,841 with the winter hat, her heaviest. The Angler is 335,877 and the first Mrs. Birdsong 429,544.
+- **Movements of her own:** she sits down, knits with two needles, turns a page, puts her eye to the telescope with a hand on its brass knob, straightens her hat when she has nothing to do, and waves. She keeps all nine faces and six gestures.
+- **Changed around her:** her walk is slower (.42 a second, where the first has .75) so her boots don't slide, the seat of her chair starts further back, and the telescope has a brass knob on a soft cable. All three come only with the new one.
+- **Hair and hats:** her hair is her sculpt's own, and no strand moved in the felting. All four hats were made for it.
+- **Cost:** 40 Meshy credits. 165 are left.
+- **Not known:** speed and memory on a phone, and Safari. She's only been seen in a desktop browser drawing in software.
+
+Which movement plays when, and where her things are: `game/src/core/birdsong.js`. How her hands were set: `experiments/resident-rigs/birdsong_moves.py`. A test holds the two to the same numbers.
+
 **2. The player keeps the test doll's shape and gets everything on top of it made again.** This comes after Mrs. Birdsong.
 
 - The residents' felt and yarn, in place of the old materials.

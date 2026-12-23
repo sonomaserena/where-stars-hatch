@@ -81,6 +81,15 @@
       "note": "Serena, after playing with him in the game, December 23, 2026: “He looks great”, “he's perfect, you did well.” His rod is straight where the sheet's bends."
     },
     {
+      "id": "mrs-birdsong-r02",
+      "model": "assets/residents/mrs-birdsong-r02.glb",
+      "sha256": "26ab26c61f0d30a17891e4ace76775b7b73b29d115df06de58617c0520fb387a",
+      "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
+      "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
+      "state": "unchecked",
+      "note": "Her second body (D-103), made from her sheet the way the Angler was. In the test room only, beside the one below. Serena hasn't seen it yet. Known differences from the sheet: her cuff turns back wider than drawn, and her winter hat is a paler blue than the first body's."
+    },
+    {
       "id": "mrs-birdsong",
       "model": "assets/residents/mrs-birdsong.glb",
       "sha256": "7fff9fe04a9f5196a9705f8a2166ccb495430160983902177abd2496e36982d4",

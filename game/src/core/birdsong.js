@@ -48,7 +48,7 @@ export function createMoves(durations) {
 // ---------- her two needles, the piece between them, and her book ----------
 export const KNIT = [0, 0.655, 0.235], NEEDLE = { L: [[0.205, -0.135, 0.030], [-0.055, 0.125, 0.024]], R: [[-0.205, -0.135, 0.030], [0.055, 0.125, 0]] };
 export const BOOK = [0, 0.735, 0.290], LEAN = -24, OPEN = 20, WIDE = 0.165, TALL = 0.19, BEAT = 0.75;
-const deg = Math.PI / 180, LEANS = quatAxis(X, LEAN * deg), FLAT = [0, 0, 0, 1], LAID = { knit: { p: [0, 0.665, 0.10], q: quatAxis(X, -68 * deg) }, book: { p: [0, 0.650, 0.13], q: quatAxis(X, -78 * deg) } };
+const deg = Math.PI / 180, LEANS = quatAxis(X, LEAN * deg), FLAT = [0, 0, 0, 1], LAID = { knit: { p: [0, 0.695, 0.245], q: quatAxis(X, -42 * deg) }, book: { p: [0, 0.650, 0.13], q: quatAxis(X, -78 * deg) } };
 export const leafAt = t => ramp(t, 4.95, 5.85);            // 0 on her right, 1 over on her left: the way an English page turns
 export const leafTurn = over => (-OPEN - (180 - 2 * OPEN) * over) * deg;
 // one needle, knob and tip from the middle of the work. The right one dips in and out and tips a little

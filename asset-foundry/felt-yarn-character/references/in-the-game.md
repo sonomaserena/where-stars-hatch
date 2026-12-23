@@ -38,7 +38,8 @@ Then `feltSkin` in `game/src/render/felt-skin.js` lays the wool and sewn face ov
 `make.py CHARACTER.json --act` takes the finished character and adds what they need to act: brows, lids and a mouth that move, a pointing hand, and a cuff that turns back with a mend inside. It writes the game's file to `assets/residents/`. It's for characters whose eyes, brows and smile were made as pieces ("face" in the character file, or an accepted model like Mrs. Birdsong's). "acting" in the character file says where the finger and cuff go. Leave either out if they don't need it.
 
 - `game/src/core/acting.js` says what to do and when. `game/src/render/acting.js` moves the pieces. Take the faces from the character's own expression sheet.
-- **A pointing hand needs its thumb and curled fingers.** One finger rising from the middle of a mitten looks like a rude gesture.
+- **A pointing hand needs its thumb and curled fingers.** One finger rising from the middle of a mitten looks like a rude gesture. If the curled ones come out wider than this person's fist, set `fistSize` under `acting.finger`, for example .84.
+- **A movement can change without a new bake.** Run the script that makes the movements, then `experiments/resident-rigs/swap_clips.py RIGGED LABELLED TEXTURED`, then `--act`.
 - **Lowered eyes turn cross easily.** Keep the lid's curve shallow and lift the inner ends of the brows.
 - **Check every gesture with its speech card up,** at a phone's size. The card covered the cuff while Mrs. Birdsong explained it.
 - **Look at a turned cuff from the side.** From the hand's end it's a doily.

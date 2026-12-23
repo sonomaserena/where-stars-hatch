@@ -36,9 +36,12 @@ The numbers above show the shape of a file. They aren't the Angler's.
 | `tone` | The colour each cloth should be on screen, sampled from the sheet. `fit.py` aims for this. |
 | `skin` | For the felt skin ([skin.md](skin.md)). `tone` is written by `skin.py --fit`. `plain` leaves out a painted face. `at` is a clear patch of forehead to measure. |
 | `headAbove` | The height that splits head from body, so each gets its own maps. Put it at the neck. |
-| `fuzz` | Where the soft shells go. `"hair": {}` covers all of it. `minAbsX` and `minY` keep it to buns. Leave `cheeks` out for none. |
+| `fuzz` | Where the soft shells go. `"hair": {}` covers all of it. `minAbsX` and `minY` keep it to buns. Leave `cheeks` out for none. `outer` names the cloths that get the second, longer layer. Leaving some out makes a lighter model. |
 | `face` | Eyes, brows and smile made as pieces, on the character's left side and mirrored. `glasses` takes a height. Three more if the sheet differs from Mrs. Birdsong's face: `lashes: false`, `browThick` (1 is hers) and `eyeSize` (`[1, 1]` is hers). |
 | `blush` | Soft colour on the skin: where, how wide and high, its colour, and `strength`. `both` mirrors it. A plain head needs one for the nose. |
+| `ask` | Optional. What `fit.py` should aim for when a cloth lands off the sheet although `tone` is right. Fit once, measure the finished picture against the drawing, and set the colour here. Boots with bright stitching need it, because the stitches count too. |
+| `grooves` | Optional, for a sculpt with shallow stitches. How much darker the low lines of a cloth get, 0 to 1. Mrs. Birdsong's second body has knit .85, ribbing .8 and hair .35. It changes shade only, never shape. |
+| `melt` | Optional. Lets the second hair colour run into the first along the same strands: `far` is how wide, and `behind` and `above` limit where. |
 | `dye` | Written by `fit.py`. Don't set it by hand. |
 | `triangles` | Thins a heavy model, and stops if any strand changes by more than 3%. |
 | `leaveOut` | Names of nodes to skip. |

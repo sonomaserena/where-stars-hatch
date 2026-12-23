@@ -39,7 +39,7 @@ def reach(T, root, k, *a, give=0., **q):          # give: how much further her s
     e = m.reach(T, root, k, *a, **q); r.J.update({b + k: p for b, p in J0.items()}); MISS.setdefault(NOW, []).append(e[1]); return s
 
 # ---- what she holds, measured from the middle of her two hands' work: x to her left, y up, z away from her
-KNIT = np.array([0, .655, .235]); NEEDLE = {k: (np.array([s * .205, -.135, .030]), np.array([s * -.055, .125, .012 + s * .012])) for k, s in (('.L', 1), ('.R', -1))}; AT = .56          # knob, tip; how far up the needle her hand is
+KNIT = np.array([0, .655, .235]); NEEDLE = {k: (np.array([s * .205, -.135, .030]), np.array([s * -.055, .125, .012 + s * .012])) for k, s in (('.L', 1), ('.R', -1))}; AT = .34          # knob, tip; how far up the needle her hand is
 BOOK = np.array([0, .735, .290]); OPEN = 20.; WIDE, TALL = .165, .19
 def needle(k, sway=0., dip=0.):          # the right one dips in and out along its length and tips a little
     a, b = NEEDLE[k]; d = unit(b - a); s = 1 if k == '.L' else -1; off = np.array([s * .004 * sway, .003 * sway, 0]) - d * .034 * dip; Q = turn(z=s * 7 * dip); mid = (a + b) / 2; return KNIT + off + mid + Q.apply(a - mid), KNIT + off + mid + Q.apply(b - mid)
