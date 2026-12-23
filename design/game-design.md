@@ -62,7 +62,7 @@ The planet's size, movement, camera, layout and technical construction are open 
 
 The first four places form a loop: **cottage, fishing dock, stargazing hill, orchard, and home again.** The dock lantern appears as the player nears the pond. The telescope's silhouette draws them uphill. The orchard's rows make a recognisable way back.
 
-Each place has its own composition. The cottage has flowering trees, curved stone paths, painted shutters, climbing vines, a lantern, a doormat, pots and the pair's star emblem on the door. Its window glows warm, and sometimes a small silhouette shows inside, especially in rain or winter. The dock has reeds, lilies, weathered timber and reflected sky. The hill has open grass, wildflowers and the telescope against the sky. The orchard is cultivated abundance: four apple trees in two rows with wide, low crowns and stemmed apples, a woven basket, a modest bench, a few short fence pieces, clover, and a reserved spot for a music box. Between them are woodland, moss, mushroom clusters and clearings.
+Each place has its own composition. The cottage has flowering trees, curved stone paths, painted shutters, climbing vines, a lantern, a doormat, pots and the pair's star emblem on the door. Its window glows warm, and sometimes a small silhouette shows inside, especially in rain or winter. The dock has reeds, lilies, weathered timber and reflected sky. The hill has open grass, wildflowers, the telescope against the sky and the Nest tucked low behind the chairs (D-101). The orchard is cultivated abundance: four apple trees in two rows with wide, low crowns and stemmed apples, a woven basket, a modest bench, a few short fence pieces, clover, and a reserved spot for a music box. Between them are woodland, moss, mushroom clusters and clearings.
 
 Working names for the plants: cloudblossom trees (billowing pink and cream), lantern willows (drooping lavender by water), orchard apples, taller woodland trees, moonleaf shrubs with pale undersides. Ferns, clover, fungi, small flower colonies and mossy stones sit in composed clusters. **Required (D-029):** [The Living Rhythm](living-rhythm.md) expands the botanical library to twelve named flowers, six fungi, distinct woodland and aquatic plants, layered habitat compositions and the Mushroom Hollow fairy ring. Preserve the named cake ingredients, seasonal changes and clear walking routes.
 
@@ -76,8 +76,9 @@ This scene is the first thing to make playable, because it holds the whole game 
 
 Settled rulings for these places:
 
-- Only two new buildings, the workshop and the bakery. Both are open-fronted, so residents can be seen working inside shallow alcoves, and neither can be entered. The cottage is the only interior in the game.
-- No resident has a house. Nettle's place is a gate, a hedge, a garden and one glimpsed wall with a window box.
+- Three new buildings: the workshop, the bakery and the Nest. The workshop and the bakery are open-fronted, so residents can be seen working inside shallow alcoves, and neither can be entered. The cottage is the only interior in the game.
+- **The Nest** (D-101) is Mrs. Birdsong's house on the hill, small and round, tucked low behind the chairs so the telescope keeps its sky. The slippers stand on its doorstep. When it rains she reads inside with the window lit, and she's out again by dusk. Some evenings she asks you in: your character goes through the door, it closes, and you stay outside with the lit window, the kettle and the muffled talk until they come out again. No room is ever shown. [What it must never give away](decisions.md#d-101--the-nest-and-where-the-angler-goes).
+- No other resident has a house. Nettle's place is a gate, a hedge, a garden and one glimpsed wall with a window box.
 - The Moon Garden is a round bed of twelve plots that echoes the round cottage. It carries no zodiac glyphs, and the plots are visual only, with no planting limit.
 - Moonmirror Clearing's "mirror" is a ring of pale, moon-catching stones, not new water.
 - The whispering tree has no face. It leans sideways toward the light.
@@ -287,7 +288,7 @@ Residents have days of their own, shaped by time, weather, season, personality a
 
 The returning-player rule: the world looks as though it carried on, without the game pretending it simulated every minute while closed.
 
-**Comings and goings: approved required direction (D-029, December 10, 2026).** [The Living Rhythm](living-rhythm.md#5-residents-comings-and-goings) gives each resident an individual schedule: engageable, busy, traveling and away. Away means absent from the whole planet without simulating an off-world location or adding resident houses. They leave naturally, may leave notes or traces, and return with stories or souvenirs. Keep dependable residents such as the Angler comparatively available; other residents may be gone for hours or days. Exact timing is tuned through playtesting. Missed guidance recurs or has a reliable alternative. No absence blocks necessary gameplay.
+**Comings and goings: approved required direction (D-029, December 10, 2026).** [The Living Rhythm](living-rhythm.md#5-residents-comings-and-goings) gives each resident an individual schedule: engageable, busy, traveling and away. Away means absent from the whole planet without simulating an off-world location or adding resident houses. Mrs. Birdsong's Nest is the one exception (D-101): she can be at home. They leave naturally, may leave notes or traces, and return with stories or souvenirs. Keep dependable residents such as the Angler comparatively available (his day and his winter are set in [D-101](decisions.md#d-101--the-nest-and-where-the-angler-goes)); other residents may be gone for hours or days. Exact timing is tuned through playtesting. Missed guidance recurs or has a reliable alternative. No absence blocks necessary gameplay.
 
 ### Conversational Curiosity
 

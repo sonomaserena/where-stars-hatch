@@ -74,13 +74,13 @@ Use habitat-specific quotas, spatial exclusion and low-frequency arrivals/depart
 
 ## 5. Residents: Comings and goings
 
-Upgrade the December 8 exploratory idea to required scope. Individual routines include present/engageable, present/busy (short acknowledgement and later opportunity), traveling, and away/off-world. Away is a rabbit-hole-like state: no model on any visible part of the planet and no simulation of a hidden house, town or off-world route. Residents can walk behind Nettle's gate, leave over the horizon or otherwise depart believably; a return may bring a new authored story, news or a souvenir. Leave contextual traces (note, teacup, empty telescope chair, apple basket, Button's report) when appropriate, without making every absence an event. Existing dialogue cooldowns, authored conversations and consent boundaries remain. No player-facing exhaustive schedule grid or friendship score; natural hints and reliable alternatives for important guidance.
+Upgrade the December 8 exploratory idea to required scope. Individual routines include present/engageable, present/busy (short acknowledgement and later opportunity), traveling, and away/off-world. Away is a rabbit-hole-like state: no model on any visible part of the planet and no simulation of a hidden house, town or off-world route. Mrs. Birdsong's Nest is the only resident house, and being at home in it is its own state: she's out of sight but the lit window says where she is (D-101). Residents can walk behind Nettle's gate, leave over the horizon or otherwise depart believably; a return may bring a new authored story, news or a souvenir. Leave contextual traces (note, teacup, empty telescope chair, apple basket, Button's report) when appropriate, without making every absence an event. Existing dialogue cooldowns, authored conversations and consent boundaries remain. No player-facing exhaustive schedule grid or friendship score; natural hints and reliable alternatives for important guidance.
 
 Initial character rhythms (exact hours and away lengths are tuning targets, all residents get an individual policy):
 | Resident | Rhythm |
 | --- | --- |
-| The Angler | Dependable dock presence, occasional brief absence; frog clue remains available |
-| Mrs. Birdsong | Morning tea, afternoon knitting/garden, dusk telescope, rain reading, orchard visits and occasional trips |
+| The Angler | Spring to autumn: fishes in the morning and at dusk, rests in the afternoon, packs up after dark. Winter: no rod; bundled up on the same bench with a tangle of line in his lap, or up the hill with Mrs. Birdsong. Occasional brief absence; frog clue remains available, and the frog's own croaking leads to it when he's away (D-101) |
+| Mrs. Birdsong | Morning tea, afternoon knitting/garden, dusk telescope, orchard visits and occasional trips. Reads inside the Nest when it rains, with the window lit. Some evenings she invites the player in (D-101) |
 | Button | Roaming independently, perching, occasional absence; never steals player gifts |
 | The Gardener | Garden and planting routines, shelter/rest in poor weather |
 | The Cartographer | Walking/mapping routes, occasional off-world trips |
@@ -96,7 +96,7 @@ Initial character rhythms (exact hours and away lengths are tuning targets, all 
 
 [Starpost](starpost.md) (D-030) adds a distinct postal availability policy using these same schedules: busy or resting residents reply later, traveling or away residents may write remotely. No physical return is needed for a reply, and essential progress never waits on mail.
 
-These are behavioral specifications, not new resident IDs or houses. Never simulate an invited real person as an NPC. Preserve asynchronous gifts, existing accepted resident identities and gameplay.
+These are behavioral specifications, not new resident IDs or houses, the Nest excepted. Never simulate an invited real person as an NPC. Preserve asynchronous gifts, existing accepted resident identities and gameplay.
 
 ## 6. Discovery, accessibility and sound
 

@@ -261,7 +261,7 @@ Morning overlap: Juniper: “I've got an enormous amount to do today!” Mothkee
 | Spring | Returning growth, actual blossoms. Juniper: “There they are!” Gardener: “Oh, those are particularly lovely.” Juniper: “That tree's always the first one I look at.” |
 | Summer | Developing fruit, shade and leisurely outings. Cartographer: “I thought I'd go considerably farther today.” Mallow: “It's quite nice here.” Cartographer: “Yes. I was just thinking that.” |
 | Autumn | Ripe apples, pastries, changing colours, approved seasonal clothing. Bramble: “Good colour on the trees.” Gardener: “I've been looking forward to that particular shade.” Bramble: “Won't be there long.” Gardener: “I've been making the most of it.” |
-| Winter | Bare orchard, stored fruit, alternative woodland interests; mushrooms hidden by current implementation. Fern: “I've been examining this stump.” Bramble: “Anything wrong with it?” Fern: “Oh, no. It's had a remarkably interesting life.” Bramble: “Good bit of wood.” |
+| Winter | Bare orchard, stored fruit, alternative woodland interests; mushrooms hidden by current implementation. Fern: “I've been examining this stump.” Bramble: “Anything wrong with it?” Fern: “Oh, no. It's had a remarkably interesting life.” Bramble: “Good bit of wood.” The Angler leaves the rod at home and works at a tangle of line on the bench, or visits Mrs. Birdsong on the hill ([D-101](../decisions.md#d-101--the-nest-and-where-the-angler-goes)). |
 
 Use actual blossoms, developing or ripe fruit, stored fruit, genuine visible wildlife/tracks and scenery. Frost and falling snow differ. No winter fungi expansion, heat system, new seasonal calendar or expired opportunity. Seasons never limit growth ingredient access.
 

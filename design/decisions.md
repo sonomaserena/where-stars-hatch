@@ -820,3 +820,21 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Not in yet:** his walk, wave and brim touch, because he never stands up; the line looping onto his wrist; the knee taps; a Look Closer page.
 - **What players read is unchanged.** Those lines already call the Angler "they". Serena wondered on December 23 about "they" for every resident. That's hers to decide.
 - **Weight:** about 336,000 triangles, against Mrs. Birdsong's 430,000. Checked only in a desktop browser drawing in software, so speed on her phone is unknown.
+
+## D-101 · The Nest, and where the Angler goes
+
+**December 23, 2026. Founder direction.** Serena disliked that Mrs. Birdsong has no home, only chairs and a telescope on a bare hill, and suggested a house called the Nest. She also found the Angler fishing at every hour and all winter "off". She approved these three together: "Yes go ahead and write those three into the plans." Nothing here is built yet.
+
+**1. Mrs. Birdsong gets the Nest.** It's small and round, tucked low behind the chairs so the telescope keeps its sky. The slippers move from the grass to the doorstep. When it rains she reads inside with the window lit, and she's out again by dusk. Some evenings she asks you in. Your character goes through the door and it closes. You stay outside with the glowing window, the kettle and the muffled talk, until they come out with marmalade on their sleeve. The game never shows the room, so the cottage is still its only interior.
+
+The house can't solve Mr. Birdsong. There's never a second shadow in the window, a third voice inside, or a light on while she's out. His slippers stay unlabelled on the step.
+
+**2. The Angler keeps his bench all year, but not the rod.** He isn't seasonal, because he's the first person most players meet and he points them to the frog.
+
+- Spring to autumn, he fishes in the morning and at dusk and packs up after dark, as his own line has always said: "He always starts before I've packed up."
+- In winter the rod stays home. He's bundled up on the bench with a tangle of line in his lap, getting it ready for spring, or he's up the hill arguing with Mrs. Birdsong about whether fish like the stars.
+- When he's gone, the frog's own croaking can lead a player to it.
+
+**3. Nobody else gets a house.** Bramble's workshop and Mallow's bakery keep their open fronts and still can't be entered. Nettle's gate stays shut. This replaces "No resident has a house" with one exception.
+
+**Before building.** The Nest needs a concept sheet approved by Serena first (D-075), and gets its register number with that sheet. The Angler needs a winter look and a way of working the line in his lap. Still to settle in the build: exact hours, how often she invites you in, whether the hatchling goes in too, and what someone sees if their very first visit is late at night.
