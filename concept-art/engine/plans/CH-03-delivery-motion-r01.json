@@ -1,0 +1,35 @@
+{
+  "code": "CH-03",
+  "revision": 1,
+  "category": "people",
+  "title": "Button Delivery Motion",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/characters/CH-03-identity-turnaround-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Existing CH-03 Button russet felt, cream breast, lavender wing stitching, bead eyes, gold feet/beak and tuft; one lightweight beak-carried item, perch/takeoff/flight/landing, gentle drop/retrieve and quiet still alternative. No new plumage or scale.",
+  "materials": "Preserve the accepted CH-03 character materials; envelope paper, plant stem and twine parcel grip.",
+  "scale": "Illustrative mailbox slot/beak width and in-hand scale, no actual dimensions or flight/contact tests.",
+  "states": "Letter/flower/parcel grip; perch, crouch launch, takeoff, cruise, approach/perch; wing/tuft/feet clearance; drop/retrieve; still perch; no stealing; absence does not delay mail.",
+  "clearances": "Beak only, one item, wings/tuft/feet clear, no clipping/double item, no forced pickup, no stealing or waiting required for mail. No hand ride.",
+  "variation": "Letter, single stem or light loop-gripped parcel, separate courier animation from logical mail, static equivalent.",
+  "sourceStatus": "art-approved"
+}

@@ -1,0 +1,31 @@
+{
+  "code": "COL-046",
+  "revision": 1,
+  "category": "prop",
+  "title": "Resident Postcards & Stationery",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Fourteen resident-authored postcard fronts (Birdsong, Angler, Button, Gardener, Cartographer, Mothkeeper, Juniper, Bramble, Mallow, Clover, Peregrine, Fern, Nettle, Wisp), warm handcrafted miniature scenery; unique paper/motif/signature and seals; tied bundles/keepsake storage.",
+  "materials": "Warm cream, sage linen, indigo night and rose paper; wax, twine, pressed botanical accents.",
+  "scale": "Illustrative 6×4 inch postcard/hand reference; use actual doll scale, mailbox and display dimensions.",
+  "states": "14 scenic fronts, front/back anatomy, paper/envelopes/seals, author marks, stack/bundle/storage, carry and free choice.",
+  "clearances": "Only fictional/synthetic messages and no real-world contact/address fields; scenic travel not new playable regions; private consent for displays, stored bundles not auto-send.",
+  "variation": "Resident-specific motifs following D-030 authored directions, free player paper and seals.",
+  "sourceStatus": "art-approved"
+}

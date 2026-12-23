@@ -237,3 +237,7 @@ The founder accepted Pilcrow's six BRD assignments (ten original PNG pages). See
 ## Book of Two Stars concepts — December 23, 2026
 
 Five founder-accepted onboarding/interface assignments from Pilcrow (eight original pages): [current onboarding specification](../design/book-of-two-stars.md), [Asset Register](../design/asset-register.json), [manifest](manifest.tsv). Retrospective first plans record art approval and page-specific production caveats. No actual UI or code change.
+
+## Starpost focused concepts — December 23, 2026
+
+Nine additional founder-accepted Pilcrow assignments, ten original pages, complete all eleven Starpost concept assignments alongside the previously accepted display and system studies. See [Starpost](../design/starpost.md), [Asset Register](../design/asset-register.json) and [manifest](manifest.tsv). Retrospective first records identify production caveats; no game-ready assets or runtime validation claimed.

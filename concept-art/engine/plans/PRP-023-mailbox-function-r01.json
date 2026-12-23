@@ -1,0 +1,31 @@
+{
+  "code": "PRP-023",
+  "revision": 1,
+  "category": "prop",
+  "title": "Starpost Mailbox",
+  "references": [
+    {
+      "path": "design/starpost.md",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "design/asset-register.json",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/PRP-024-starpost-system-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    },
+    {
+      "path": "concept-art/places/COL-047-overview-r01.png",
+      "commit": "f20f0b826aeca199c60c767459ee3e3795bd7b73"
+    }
+  ],
+  "identity": "Indigo painted-wood mailbox with curved roof, raised brass star, ring handle, red star flag, post, mossy stone footing; one cottage entry anchor. Detailed accepted focused sheet governs mailbox appearance over simplified context views.",
+  "materials": "Painted wood with wear, matte aged brass, felt-lined roof edge, honey wood post and red flag.",
+  "scale": "Four views with provisional ~85 cm roof peak and 18 cm doll, nominal door swing 110°, illustrative reach and mounting.",
+  "states": "Front/side/back/three-quarter; flag up/down, door closed/open, letter insertion, parcel fit, mounting, night.",
+  "clearances": "Keep open approach outside ARC-001 entry sweep, reachable slot/door, no mandatory physical collection.",
+  "variation": "Quiet indicator and accessible remote book; no urgency or duplicates.",
+  "sourceStatus": "art-approved"
+}
