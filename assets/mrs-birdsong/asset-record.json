@@ -58,12 +58,14 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Draft: one closed piece, 200,000 triangles, no open or non-manifold edges. By eye, arms, legs, buns and curls are clear of what they should be clear of. No scripted clearance check yet, and the hands have no separate thumb or finger, so this gate stays open. December 23, 2026, second body (D-103): one closed piece, 200,000 triangles, 20 credits. Sliced: legs separate from the soles to the sweater hem, about twice as far apart as the first; arms straight out and clear; a thumb on each hand. Still one solid. Hair strands are broader and smoother than drawn, as they were on the first. The smile is only a dent, and her smile and eyes are made as pieces anyway. Not seen by Serena yet when this was written. No bones or handwork.",
+      "note": "Draft: one closed piece, 200,000 triangles, no open or non-manifold edges. By eye, arms, legs, buns and curls are clear of what they should be clear of. No scripted clearance check yet, and the hands have no separate thumb or finger, so this gate stays open. December 23, 2026, second body (D-103): one closed piece, 200,000 triangles, 20 credits. Sliced: legs separate from the soles to the sweater hem, about twice as far apart as the first; arms straight out and clear; a thumb on each hand. Still one solid. Hair strands are broader and smoother than drawn, as they were on the first. The smile is only a dent, and her smile and eyes are made as pieces anyway. Not seen by Serena yet when this was written. No bones or handwork. Same day, her head alone, one closed piece, 300,000 triangles, 20 credits, for its hair: strands narrower and deeper cut than on the body sculpt, still smoother than drawn. Two faults: a soft dent across the face where the glasses were painted out, and shallower front to back than the art (about .68 of its width, against .85 drawn and .75 on the second body; rough measurements). Proposed, not decided: hair from this, face and body from 01a2a45f.",
       "evidence": [
         "assets/mrs-birdsong/evidence/draft-clay.jpg",
         "assets/mrs-birdsong/evidence/CH-02-second-sculpt-beside-art.jpg",
         "assets/mrs-birdsong/evidence/clay-01a2a45f.jpg",
-        "assets/mrs-birdsong/meshy/01a2a45f/gaps.txt"
+        "assets/mrs-birdsong/meshy/01a2a45f/gaps.txt",
+        "assets/mrs-birdsong/evidence/CH-02-head-beside-art.jpg",
+        "assets/mrs-birdsong/evidence/clay-01a2a464-head.jpg"
       ]
     },
     "articulation": {
@@ -99,6 +101,10 @@
     {
       "path": "assets/mrs-birdsong/meshy/01a2a45f/model.glb",
       "sha256": "28ea7b9d9d900e97219e025994529dd78b3fec9ae1fa739a24f17a9f33325a10"
+    },
+    {
+      "path": "assets/mrs-birdsong/meshy/01a2a464-head/model.glb",
+      "sha256": "ea6384192d653a1943b3bf2ceeb7017d394af9bc049e53c73d7bf2412a3c2265"
     }
   ],
   "failures": [

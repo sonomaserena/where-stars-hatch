@@ -78,7 +78,11 @@ Nobody has been moved yet. Serena has been sent the four joined models and hasn'
 
 ![Your art, the new sculpt, and its head close up](../../assets/mrs-birdsong/evidence/CH-02-second-sculpt-beside-art.jpg)
 
-`01a2a45f`, December 23, 2026, 20 credits, 185 left. For her rebuild (D-103); the one in the game is untouched. Her pictures come from `birdsong_views.py`: the legs are taken whole from the art and leaned apart, because cutting the gap had sliced the inside off both boots. Her legs, arms and thumbs are free. Her hair strands are broader and smoother than drawn, as on her first sculpt. If Serena wants them closer to the art, a sculpt of her head alone is the next thing to try. Waiting for her eye.
+`01a2a45f`, December 23, 2026, 20 credits, 185 left. For her rebuild (D-103); the one in the game is untouched. Her pictures come from `birdsong_views.py`: the legs are taken whole from the art and leaned apart, because cutting the gap had sliced the inside off both boots. Her legs, arms and thumbs are free. Her hair strands are broader and smoother than drawn, as on her first sculpt. Serena asked for a sculpt of her head alone, to get closer.
+
+![Her art, the hair from the body sculpt, and her head alone](../../assets/mrs-birdsong/evidence/CH-02-head-beside-art.jpg)
+
+`01a2a464-head`, 20 credits, 165 left. The strands are narrower and cut deeper, and the buns read as wound yarn. They are still smoother than drawn. Its face has a soft dent where the glasses were painted out, and the head is flatter front to back than the art. Proposed: hair from this one, face and body from `01a2a45f`, with the depth put right as the whole head of hair is fitted. Waiting for her eye.
 
 ## How to make the next one
 
