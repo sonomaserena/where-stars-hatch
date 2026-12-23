@@ -8,5 +8,9 @@
   "headAbove": 1.12,
   "fuzz": { "hair": { "minAbsX": 0.30, "minY": 1.42 }, "cheeks": { "x": 0.262, "y": 1.335, "rx": 0.125, "ry": 0.098, "minZ": 0.1 } },
   "armsIn": 15.5,
-  "art": ["concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"]
+  "art": ["concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"],
+  "acting": {
+    "finger": { "bone": "Hand.L", "at": [-0.008, 0.112, -0.045], "fist": [-0.015, 0, 0.005], "palm": [-0.869, 0, -0.491], "length": 0.195, "radius": 0.034, "wool": [252, 214, 180] },
+    "cuff": { "bone": "Hand.L", "profile": [[0.082, 0.106, -0.004, 0.014], [0.052, 0.146, -0.006, 0.028], [0.005, 0.172, -0.006, 0.038], [-0.050, 0.184, -0.006, 0.046]], "rows": 5, "stitches": 26, "ribs": 36, "roll": 0.032, "mendAt": 1.12, "mendSpan": 1.15 }
+  }
 }

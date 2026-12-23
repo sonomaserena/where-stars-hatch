@@ -630,3 +630,16 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Her hands meet in her lap,** as on CH-02, round coral knitting or an olive book. Both are new and made in code (`LAP` in `game/src/core/props.js`). Her chair is deeper, because its back came through her sweater.
 - **No hat yet.** The seasonal hats were cut for the doll's head and would hide her buns. They need knitting for her.
 - **To find her fast:** Test room, Start, "Up the hill with Mrs. Birdsong".
+
+## D-084 · Mrs. Birdsong's face, finger and cuff
+
+**December 22, 2026. Founder direction.** After she went into the game Serena said, "She's pretty good actually!" and asked for the mended cuff, the expressions and the raised finger next.
+
+- **Seven faces, from [CH-02 expressions](../concept-art/characters/CH-02-expressions-r01.png).** Her lines name how she says them (`face` and `gesture` in `content.js`), and her mouth moves a little while she speaks. The timing is in `game/src/core/acting.js`.
+- **The raised finger.** It goes up fast when she interrupts herself. When she lets someone finish, it folds back down slowly, as Volume I has it. It sits at the thumb side with the thumb across and the other fingers curled, as on the sheet. A lone finger from the middle of a mitten looked like a rude gesture, so don't simplify it back to that.
+- **The mend is on the inside.** She turns her left cuff back to look at it, and folds it away again. After she has explained why, she wears it facing out for one evening.
+- **Listening over her glasses** when she has asked you something.
+- **Nothing on her was redrawn.** Her brows and smile are the same points, lifted out so they can move. At rest she matches the accepted file except for scattered pixels along the edges of those two. `act.py` adds the new pieces and works for any resident with an `acting` part in their character file.
+- **Motion reduced:** the faces still change, and her hands stay in her lap.
+- **To see any of it:** Test room, "Mrs. Birdsong".
+- **Still missing:** her four hats and Button.

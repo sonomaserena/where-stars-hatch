@@ -1,0 +1,52 @@
+// How Mrs. Birdsong's face and hands act (CH-02 expressions sheet; Volume I). What to do and when, as plain numbers:
+// render/acting.js moves her with them. Engine-independent.
+import { smooth } from './math.js';
+
+// the seven faces on the sheet. up/down/worry/flat are brows, half/mend/laugh are lids, side/up are where she looks.
+// pitch, yaw and roll are degrees of the head
+export const FACES = {
+  neutral: {},
+  glad: { browUp: 0.4, wide: 0.8, roll: 5 },
+  doubt: { browUpL: 1, browDownR: 0.6, browWorryR: 0.6, half: 1, side: 1, level: 1, yaw: 7, roll: 3 },
+  interrupt: { browUp: 0.75, browWorry: 0.4, open: 1, yaw: 3 },
+  finish: { browDown: 0.3, browFlat: 0.8, half: 0.75, level: 1 },
+  mend: { browFlat: 0.5, browWorry: 0.5, mend: 1, small: 1, pitch: 13, yaw: 9 },
+  laugh: { browUp: 0.8, laugh: 1, wide: 1, roll: -3 },
+};
+
+// 0 before a, 1 from b, eased between
+const ramp = (t, a, b) => smooth(Math.max(0, Math.min(1, (t - a) / (b - a))));
+const between = (t, a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d));
+
+// the gestures. `face(t)` names the face at t seconds; `hands(t)` says what the rest does:
+// point: left arm up. finger: out of the fist. curl: 0 straight to 3 folded. fix: both hands to the cuff. cuff: turned back. lens: glasses down her nose
+export const GESTURES = {
+  // up quickly, held, then away
+  interrupt: { seconds: 3.2, face: t => (t < 2.3 ? 'interrupt' : 'neutral'), hands: t => ({ point: between(t, 0, 0.32, 2.4, 3.1), finger: between(t, 0.05, 0.25, 2.3, 2.6), curl: 3 * (1 - between(t, 0.08, 0.34, 2.1, 2.5)) }) },
+  // the same finger, and then she lets you finish: it folds back down slowly (Volume I)
+  letFinish: { seconds: 5.6, face: t => (t < 1.5 ? 'interrupt' : t < 5 ? 'finish' : 'neutral'), hands: t => ({ point: between(t, 0, 0.32, 4, 5.2), finger: between(t, 0.05, 0.25, 3.7, 4.2), curl: 3 * (1 - between(t, 0.08, 0.34, 1.6, 3.7)) }) },
+  // one finger for a thought worth having
+  thought: { seconds: 3.4, face: () => 'glad', hands: t => ({ point: between(t, 0.2, 0.7, 2.5, 3.3), finger: between(t, 0.3, 0.55, 2.4, 2.8), curl: 3 * (1 - between(t, 0.32, 0.7, 2.1, 2.7)) }) },
+  // she turns the cuff over to look at the repair, and turns it back
+  mend: { seconds: 6.4, face: t => (t > 0.3 && t < 5.4 ? 'mend' : 'neutral'), hands: t => ({ fix: between(t, 0, 0.8, 5.4, 6.3), cuff: between(t, 0.7, 1.4, 4.7, 5.3) }) },
+  // head down a little, eyes up over the rims
+  listen: { seconds: 6, face: () => 'neutral', hands: t => ({ lens: between(t, 0, 0.6, 5.2, 6) }) },
+  // reading to herself, doing the voices
+  aloud: { seconds: 5.5, face: t => (t > 3.6 && t < 4.8 ? 'doubt' : 'neutral'), hands: () => ({}), talks: true },
+};
+
+const PAIRS = { browUp: 1, browDown: 1, browWorry: 1, browFlat: 1 };
+// everything render/acting.js needs for this moment. act: { face, gesture, t, talk } (talk: seconds of speech left).
+// lively: false when motion is reduced: the faces still change, the hands stay in her lap (Volume I)
+export function pose({ face = 'neutral', gesture = null, t = 0, talk = 0 } = {}, { lively = true, cuffOut = false } = {}) {
+  const g = lively && GESTURES[gesture], still = !g && GESTURES[gesture] ? GESTURES[gesture].face(1) : face;
+  const out = { point: 0, finger: 0, curl: 3, fix: 0, cuff: 0, lens: 0, open: 0, ah: 0, pitch: 0, yaw: 0, roll: 0, ...(g ? g.hands(t) : {}) };
+  for (const [k, v] of Object.entries(FACES[g ? g.face(t) : still] || {})) if (PAIRS[k]) { out[k + 'L'] = v; out[k + 'R'] = v; } else out[k] = v;
+  if (cuffOut) out.cuff = 1;
+  out.pitch += 11.5 * out.lens; if (out.lens) out.up = Math.max(out.up || 0, out.lens);
+  // small mouth shapes while she speaks, with rests between words
+  if (lively && (talk > 0 || g && g.talks && t < 5)) { const w = Math.sin(t * 13) * 0.5 + Math.sin(t * 7.3 + 1) * 0.6; out.open = Math.max(out.open, Math.min(1, Math.max(0, w))); }
+  return out;
+}
+// how long a face stays after a line of this many letters
+export const faceTime = text => Math.max(3, Math.min(8, text.length * 0.06));

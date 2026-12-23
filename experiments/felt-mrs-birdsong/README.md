@@ -38,7 +38,7 @@ A frame draws about 351,000 triangles, against about 332,000 for the bear.
 - On the back of her head, silver and honey still blend into each other in a few places.
 - Mitten hands only: no raised finger, thumb or grip. No knitting, book, cup, chair or telescope.
 - Her face can blink and look over her glasses. The seven faces on her expression sheet aren't made. Her smile doesn't move.
-- No turned-back cuff with the mend, no hats, no Button.
+- No hats, no Button. The mended cuff, the raised finger and her expressions were added for the game ([D-084](../../design/decisions.md#d-084--mrs-birdsongs-face-finger-and-cuff)); this folder's file doesn't have them.
 - Walk and wave are the doll's, with her arms brought in 15 degrees when she isn't waving. Her own walk is in the [clip notes](../../design/animation-references/README.md#ch-02-mrs-birdsong--motion-study-six-takes).
 
 ## Checked

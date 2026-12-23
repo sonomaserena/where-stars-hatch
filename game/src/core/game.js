@@ -1213,7 +1213,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     if (h.mode === 'knitting') {
       const chair = HILL.at(HILL.chair[0], HILL.chair[1]), spot = HILL.at(HILL.chair[0] + 0.05, HILL.chair[1] - 0.42);
       if (!h.visitT && dist(h.w.n, spot) > 0.12) { stepToward(spot, 1.2, dt); return; }
-      if (!h.visitT) { caption(BIRDSONG_LOOK.look); emit('sound', { name: 'trill' }); }
+      if (!h.visitT) { caption(BIRDSONG_LOOK.look); birdsong.perform({ face: 'glad', seconds: 5 }); emit('sound', { name: 'trill' }); }
       h.visitT += dt; h.speed = 0; h.hop = 0; h.lift = 0;
       turnToward(h.w, toward(h.w, chair), dt * 4);
       if (h.visitT > 4.5) { caption(BIRDSONG_LOOK.done); h.mode = 'follow'; }

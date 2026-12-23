@@ -9,6 +9,7 @@ import {
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
 import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
+import { actor } from './acting.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -295,8 +296,9 @@ export function createRenderer(canvas) {
       return dolls;
     },
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
-    // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting
-    async loadResident({ model, grain, js, wasm }, { name, armsIn = 0, free = [], lap = null }) {
+    // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
+    // poses: how they're held for a gesture (core/props.js)
+    async loadResident({ model, grain, js, wasm }, { name, armsIn = 0, free = [], lap = null, poses = {} }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
@@ -311,21 +313,24 @@ export function createRenderer(canvas) {
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
-      const doll = puppet(holder, e, durations);
+      const doll = puppet(holder, e, durations), acts = actor(e, { Quat });
       const fore = [e.findByName('Forearm.L'), e.findByName('Forearm.R')];
       // once a frame, after the clip: arms where the sheet rests them or round what's in her lap, small working
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
-      doll.live = (dt, { lively = true, knitting = false } = {}) => {
+      doll.live = (dt, { lively = true, knitting = false, act = null } = {}) => {
         if (!holder.enabled) { lapK = null; return; }
+        const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0);
         const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
         if (lapK > 0) doll.hold(lap, lapK * lapK * (3 - 2 * lapK));
-        if (lapK === 1 && knitting && lively) { busy += dt; const on = Math.min(1, Math.max(0, Math.sin(busy * 0.45) * 3 + 1.6)); fore.forEach((b, i) => b.setLocalRotation(b.getLocalRotation().mul(turn.setFromAxisAngle(Vec3.RIGHT, on * 3.2 * Math.sin(busy * 7 + i * Math.PI))))); }
+        if (lapK === 1 && knitting && lively && !away) { busy += dt; const on = Math.min(1, Math.max(0, Math.sin(busy * 0.45) * 3 + 1.6)); fore.forEach((b, i) => b.setLocalRotation(b.getLocalRotation().mul(turn.setFromAxisAngle(Vec3.RIGHT, on * 3.2 * Math.sin(busy * 7 + i * Math.PI))))); }
+        if (now.fix) doll.hold(poses.mend, now.fix); if (now.point) doll.hold(poses.point, now.point);
         const to = free.includes(doll.state.current) ? 0 : 1; ease += Math.max(-dt * 3, Math.min(dt * 3, to - ease)); const k = armsIn * ease * ease * (3 - 2 * ease);
         for (const [b, s] of [[arm.L, -1], [arm.R, 1]]) if (b && k) b.setLocalRotation(turn.setFromAxisAngle(Vec3.BACK, s * k).mul(b.getLocalRotation()));
         if (lively && (blinkAt -= dt) < 0) { shut = 1; blinkAt = 2.4 + Math.random() * 3.2; }
-        shut = Math.max(0, shut - dt / 0.24); who.blink(Math.sin(Math.PI * shut) ** 2);
+        shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
+        if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
       };
-      doll.blink = who.blink;
+      doll.now = acts?.now || {};
       return doll;
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame

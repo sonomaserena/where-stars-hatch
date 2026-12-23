@@ -75,11 +75,11 @@
     {
       "id": "mrs-birdsong",
       "model": "assets/residents/mrs-birdsong.glb",
-      "sha256": "1d09df772bb238faaf3455a258db1c62e4844b81148b0638611ad266ed70a4f0",
+      "sha256": "67a0d4a8831410c3a0b37ddc4f3befa6b4b2feef87caf7207cd102a008ee377d",
       "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
       "state": "unchecked",
-      "note": "Her own body, in felt and yarn (D-082), in the hosted game since December 22, 2026 (D-083). Serena accepted this same file on its test page that day: 'looks amazing now'. She hasn't seen it in the game yet, and her words there decide this entry. Missing against the sheet: her four hats, the mended cuff, the raised finger and her expressions. The single-page build is too small to hold her and still shows the tinted doll."
+      "note": "Her own body, in felt and yarn (D-082), in the hosted game since December 22, 2026 (D-083). Serena, that evening, after it went in: 'She’s pretty good actually!' She then asked for the mended cuff, the expressions and the raised finger, which are in (D-084) and which she hasn’t seen yet. Still missing against the sheet: her four hats and Button. The single-page build is too small to hold her and still shows the tinted doll."
     }
   ]
 }

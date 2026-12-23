@@ -47,6 +47,10 @@ Run these from the repository root.
 - **The back of the head:** as bright as the front.
 - **The blink:** eyes, glints and lashes close together, and the lashes sweep down.
 
+## Let them act
+
+For expressions, a raised finger or a cuff that turns back, run `make.py CHARACTER.json --act` on a finished character. It adds pieces and redraws nothing, so it's allowed on a locked one. See [references/in-the-game.md](references/in-the-game.md#give-them-a-face-that-can-act).
+
 ## Put one in the game
 
 Read [references/in-the-game.md](references/in-the-game.md). `game/src/render/felt-yarn.js` holds the materials, the warm shadows, the back light and the blink. The test page runs the same file, so what Serena approved is what the game draws.

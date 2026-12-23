@@ -31,6 +31,16 @@ her.tint('skin', [0.12, 0.05, 0.03]);                     // a new dye, in linea
 - **She draws about 300,000 triangles.** Measure on Serena's phone before a second person joins her.
 - **Lock her in the ledger.** Put her files in `assets/residents/`, add their hashes to `RESIDENTS` in `game/build.mjs`, and update her entry in `design/looks.json`. A test compares the two.
 
+## Give them a face that can act
+
+`make.py CHARACTER.json --act` takes the finished character and adds what they need to act: brows, lids and a mouth that move, a pointing hand, and a cuff that turns back with a mend inside. It writes the game's file to `assets/residents/`. It's for characters whose eyes, brows and smile were made as pieces ("face" in the character file, or an accepted model like Mrs. Birdsong's). "acting" in the character file says where the finger and cuff go. Leave either out if they don't need it.
+
+- `game/src/core/acting.js` says what to do and when. `game/src/render/acting.js` moves the pieces. Take the faces from the character's own expression sheet.
+- **A pointing hand needs its thumb and curled fingers.** One finger rising from the middle of a mitten looks like a rude gesture.
+- **Lowered eyes turn cross easily.** Keep the lid's curve shallow and lift the inner ends of the brows.
+- **Look at a turned cuff from the side.** From the hand's end it's a doily.
+- The pieces with moving shapes can't be Draco-packed, because PlayCanvas drops the shapes. `weld.py` keeps them small.
+
 ## Checked so far
 
-The test page draws Mrs. Birdsong through this module with every compared pixel the same as the page Serena approved. In her own layer, a ball standing beside her isn't touched by her back light. She has been in the hosted game since December 22, 2026 (D-083), checked in a desktop browser at five times of day. Serena hasn't seen her there yet, a real phone's speed is unknown, and nobody has judged the tint.
+The test page draws Mrs. Birdsong through this module with every compared pixel the same as the page Serena approved. In her own layer, a ball standing beside her isn't touched by her back light. She has been in the hosted game since December 22, 2026 (D-083), checked in a desktop browser at five times of day. Serena, in the game: "She's pretty good actually!" The faces, finger and cuff (D-084) are waiting for her look. A real phone's speed is unknown, and nobody has judged the tint.

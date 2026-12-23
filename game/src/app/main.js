@@ -1,5 +1,6 @@
 // The page: title screen, input, cards and sheets, saves and timing. It connects the engine-independent
 // core (src/core) to the drawing layer (src/render) and the browser (src/platform).
+import { GESTURES, pose as birdPose } from '../core/acting.js';
 import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
@@ -184,7 +185,7 @@ async function begin(g) {
   const herself = birdReady.then(async files => {
     if (!files) return;
     try {
-      const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones });
+      const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
       parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
       for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
       standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
@@ -533,7 +534,13 @@ function draw(f, dt = 1 / 60) {
   P.bird.show(Bd.show);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
   if (Bd.show) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
-  P.bird.live?.(dt, { lively: !reduced(), knitting: Bd.held === 'knit' });
+  if (P.bird.live) {
+    const lively = !reduced(), shown = TRY?.bird ? birdTry(performance.now() / 1000) : { act: Bd.act, cuffOut: Bd.cuffOut };
+    P.bird.live(dt, { lively, knitting: Bd.held === 'knit', act: birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut }) });
+    // her knitting or her book rests on her knees while both hands are at the cuff
+    const k = P.bird.now.fix || 0, m = i => LAP.at.p[i] + (LAP.down.p[i] - LAP.at.p[i]) * k, r = i => LAP.at.q[i] + (LAP.down.q[i] - LAP.at.q[i]) * k, l = Math.hypot(r(0), r(1), r(2), r(3));
+    for (const n of [P.knitting, P.book]) n.local([m(0), m(1), m(2)], [r(0) / l, r(1) / l, r(2) / l, r(3) / l]);
+  }
   P.birdSeen = Bd.show;
   P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);
@@ -654,6 +661,13 @@ addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(
 // and its field notes sit beside it. The stage stands well away from the planet, on its own layer.
 const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
+// the test room's choice for Mrs. Birdsong: a face held, or a gesture over and over with a rest between
+let birdHeld = null;   // local checks stop her at one moment: __wsh.tryBird('mend', 3)
+function birdTry(t) {
+  const c = birdHeld?.[0] ?? TRY.bird, g = GESTURES[c]; if (c === 'cuffOut') return { act: null, cuffOut: true };
+  if (!g) return { act: { face: c } };
+  const at = birdHeld?.[1] ?? t % (g.seconds + 2); return { act: at < g.seconds ? { gesture: c, t: at } : null };
+}
 // a feeling or a move chosen in the test room, held or played over and over
 function chosen(t) {
   if (!TRY) return null;
@@ -1270,7 +1284,7 @@ function birthsLine() {
 const lookAtDock = (x, y, z, tx = -0.4, ty = 0.4, tz = 0) => { window.__wsh.debugCam = { pos: place(DOCK.frame, x, y, z), target: place(DOCK.frame, tx, ty, tz), up: DOCK.frame.u }; };
 // and __wsh.lookAtCottage(x, y, z, tx, ty, tz) the cottage door, its doorframe and the cushion
 const lookAtCottage = (x, y, z, tx = -0.5, ty = 0.9, tz = 1.7) => { window.__wsh.debugCam = { pos: place(COTTAGE_FRAME, x, y, z), target: place(COTTAGE_FRAME, tx, ty, tz), up: COTTAGE_FRAME.u }; };
-window.__wsh = { get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
+window.__wsh = { tryBird: (name, t) => { birdHeld = [name, t]; }, get parts() { return parts; }, audio, enterCottage: () => enterCottage(), leaveCottage: () => leaveCottage(), cottage, dock: DOCK, favourite: FAVOURITE, hill: PLACES.hill, orchard: ORCHARD, lookAtDock, lookAtCottage, debugCam: null, get game() { return game; }, showResults, startTest, frames, T, store, account, get mirror() { return mirror; }, get garden() { return garden; } };
 
 // ---------- the test room (play testing only) ----------
 const LABEL = { family: 'animal', coatA: 'first colour', coatB: 'second colour', markA: 'first Moon mark', markB: 'second Moon mark', earA: 'left ear', earB: 'right ear', tail: 'tail', spot: 'favourite spot', habit: 'habit' };

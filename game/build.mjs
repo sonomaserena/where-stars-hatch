@@ -33,7 +33,7 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
 // the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. Hosted build only, like
 // the recordings: the single page has no room for them and keeps the stand-in doll.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
-  'resident-birdsong': ['mrs-birdsong.glb', '1d09df772bb238faaf3455a258db1c62e4844b81148b0638611ad266ed70a4f0'],
+  'resident-birdsong': ['mrs-birdsong.glb', '67a0d4a8831410c3a0b37ddc4f3befa6b4b2feef87caf7207cd102a008ee377d'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
   'draco-js': ['draco/draco_decoder_gltf.js', '9927d2886d34906aec5258d091a162f3d9f59ab7e84fd6a81961987bca3c363f'],
   'draco-wasm': ['draco/draco_decoder_gltf.wasm', '39b78cec9398af525d76f7eecf336ccf829891cec9524905e55fe686499834bf'] } };
