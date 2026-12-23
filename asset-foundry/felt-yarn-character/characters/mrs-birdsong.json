@@ -11,6 +11,11 @@
   "art": ["concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"],
   "acting": {
     "finger": { "bone": "Hand.L", "at": [-0.008, 0.112, -0.045], "fist": [-0.015, 0, 0.005], "palm": [-0.869, 0, -0.491], "length": 0.195, "radius": 0.034, "wool": [252, 214, 180] },
-    "cuff": { "bone": "Hand.L", "profile": [[0.082, 0.106, -0.004, 0.014], [0.052, 0.146, -0.006, 0.028], [0.005, 0.172, -0.006, 0.038], [-0.050, 0.184, -0.006, 0.046]], "rows": 5, "stitches": 26, "ribs": 36, "roll": 0.032, "mendAt": 1.12, "mendSpan": 1.15 }
+    "cuff": { "bone": "Hand.L", "profile": [[0.082, 0.106, -0.004, 0.014], [0.052, 0.146, -0.006, 0.028], [0.005, 0.172, -0.006, 0.038], [-0.050, 0.184, -0.006, 0.046]], "rows": 5, "stitches": 26, "ribs": 36, "roll": 0.032, "mendAt": 1.12, "mendSpan": 1.15 },
+    "hats": {
+      "winter": { "wide": 0.340, "deep": 0.255, "middle": 0.080, "back": -0.03, "lift": 0.004, "top": 2.095, "full": 0.80, "tuck": 0.13, "columns": 15, "rows": 4, "colour": [0.066, 0.113, 0.212], "wool": 420, "woolColour": [116, 130, 160],
+        "brim": { "to": 0.36, "thick": 0.050, "ribs": 34, "rows": 4 },
+        "pompom": { "radius": 0.135, "ends": 210, "colour": [1.0, 0.80, 0.56], "wool": [252, 234, 204] } }
+    }
   }
 }

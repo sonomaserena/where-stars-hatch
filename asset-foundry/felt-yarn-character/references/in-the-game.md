@@ -42,6 +42,10 @@ her.tint('skin', [0.12, 0.05, 0.03]);                     // a new dye, in linea
 - **Look at a turned cuff from the side.** From the hand's end it's a doily.
 - The pieces with moving shapes can't be Draco-packed, because PlayCanvas drops the shapes. `weld.py` keeps them small.
 
+## Hats
+
+`hats` under "acting" in the character file, one for each season, named for it. `act.py` finds the top of their hair and knits a dome over it in their own yarn: `wide`, `deep` and `middle` place it, `top` and `full` shape it, `tuck` draws the crown in above the brim. The hair is measured and never moved. Look from behind and above for hair coming through. A turned-up brim needs ribs that wrap over both edges, or it looks like fringe.
+
 ## Checked so far
 
 The test page draws Mrs. Birdsong through this module with every compared pixel the same as the page Serena approved. In her own layer, a ball standing beside her isn't touched by her back light. She has been in the hosted game since December 22, 2026 (D-083), checked in a desktop browser at five times of day. Serena, in the game: "She's pretty good actually!" Of the faces, finger and cuff (D-084): "She comes out well and the expressions and movements are noticeable." A real phone's speed is unknown, and nobody has judged the tint.

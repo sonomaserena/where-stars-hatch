@@ -2,18 +2,32 @@
 // and glasses that slide. What to do comes from core/acting.js. Their cloth and its numbers stay in felt-yarn.js.
 const LIDS = /^(Eye|Glint|Lashes|Lid)\.([LR])$/, BROW = /^Brow(?: thread)?\.([LR])$/, HANDS = { point: 4, finger: 5, curl: 11, fix: 2.2, knob: 1.6, cuff: 2.2, lens: 2.5 };
 
-export function actor(entity, { Quat }) {
+export function actor(entity, { Quat, Vec3 }) {
   const parts = {}; for (const r of entity.findComponents('render')) (parts[r.entity.name] ??= { e: r.entity, morphs: [] }).morphs.push(...r.meshInstances.filter(mi => mi.morphInstance).map(mi => ({ m: mi.morphInstance, has: new Set(mi.morphInstance.morph.targets.map(t => t.name)) })));
   if (!parts.Smile || !parts.Mouth) return null;   // a resident without the pieces keeps the face they have
   const set = (name, w) => { for (const { m, has } of parts[name].morphs) for (const k in w) if (has.has(k)) m.setWeight(k, w[k]); };
   const show = (name, on) => { const e = parts[name]?.e; if (e && e.enabled !== on) e.enabled = on; };
   const lids = Object.keys(parts).filter(n => LIDS.test(n)), brows = Object.keys(parts).filter(n => BROW.test(n)), finger = ['Finger', 'Finger wool', 'Curled fingers'], cuff = ['Turned cuff', 'Cuff wool', 'Mend'];
   const head = entity.findByName('Head'), glasses = entity.findByName('Glasses'), rest = glasses?.getLocalPosition().clone(), q = new Quat(), now = {};
-  for (const n of [...finger, ...cuff, 'Mouth', 'Lid.L', 'Lid.R']) show(n, false);
+  const hats = Object.keys(parts).filter(n => /^(Hat|Hat wool|Pompom) \w+$/.test(n));
+  for (const n of [...finger, ...cuff, ...hats, 'Mouth', 'Lid.L', 'Lid.R']) show(n, false);
+  // the pompom leans back when she moves off and settles a moment after she stops: a soft spring at its stalk
+  let pompom = null; const bob = { x: 0, z: 0, vx: 0, vz: 0, was: null, vel: null }, turned = new Quat();
+  function wobble(dt) {
+    const h = Math.max(dt, 1 / 240), p = head.getWorldTransform().transformPoint(new Vec3(0, 0.6, 0));
+    const vel = bob.was ? p.clone().sub(bob.was).mulScalar(1 / h) : new Vec3(); bob.was = p;
+    if (vel.length() > 6) { bob.vel = null; return; }   // she was put somewhere else, not walked there
+    const push = bob.vel ? vel.clone().sub(bob.vel).mulScalar(1 / h) : new Vec3(); bob.vel = vel; if (push.length() > 12) push.normalize().mulScalar(12);
+    for (const [k, v, axis, s] of [['x', 'vx', head.forward, 1], ['z', 'vz', head.right, 1]]) { bob[v] += (-150 * bob[k] - 9 * bob[v] + s * push.dot(axis) * 9) * Math.min(dt, 1 / 30); bob[k] = Math.max(-0.3, Math.min(0.3, bob[k] + bob[v] * Math.min(dt, 1 / 30))); }
+    parts[pompom].e.setLocalRotation(turned.setFromEulerAngles(bob.x * 57.3, 0, bob.z * 57.3));
+  }
   return {
     now,
+    // which season's hat: the ones in the model are named for it. Bareheaded if there isn't one yet
+    wear(season) { for (const n of hats) show(n, n.endsWith(' ' + season)); pompom = parts['Pompom ' + season] ? 'Pompom ' + season : null; return !!parts['Hat ' + season]; },
     // to: from pose(). shut: how far through a blink. snap: go straight there
     move(to, dt, shut = 0, snap = false) {
+      if (pompom && !snap && dt > 0) wobble(dt);
       for (const k of new Set([...Object.keys(now), ...Object.keys(to)])) {
         const a = now[k] ?? (k === 'curl' ? 3 : 0), b = to[k] ?? 0;
         now[k] = snap ? b : HANDS[k] ? a + Math.max(-HANDS[k] * dt, Math.min(HANDS[k] * dt, b - a)) : a + (b - a) * (1 - Math.exp(-dt * (k === 'open' ? 22 : 9)));

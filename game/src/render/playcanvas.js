@@ -313,7 +313,7 @@ export function createRenderer(canvas) {
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
-      const doll = puppet(holder, e, durations), acts = actor(e, { Quat });
+      const doll = puppet(holder, e, durations), acts = actor(e, { Quat, Vec3 });
       const fore = [e.findByName('Forearm.L'), e.findByName('Forearm.R')];
       // once a frame, after the clip: arms where the sheet rests them or round what's in her lap, small working
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
@@ -331,7 +331,7 @@ export function createRenderer(canvas) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
       };
-      doll.now = acts?.now || {};
+      doll.now = acts?.now || {}; doll.wear = season => acts?.wear(season);
       return doll;
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame

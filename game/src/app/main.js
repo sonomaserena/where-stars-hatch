@@ -181,14 +181,14 @@ async function begin(g) {
   bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
   bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
   // Mrs. Birdsong herself (CH-02), in felt and yarn (D-082). She waits a little for her model and otherwise walks on when it
-  // comes. No hat yet: the ones in props.js are cut for the doll's head and would hide her buns.
+  // comes. Her hats are knitted into her own model, one to a season; the ones in props.js are cut for the doll's head.
   const herself = birdReady.then(async files => {
     if (!files) return;
     try {
       const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
       parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
       for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
-      standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
+      her.wear(SEASON); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
   });
   await Promise.race([herself, new Promise(r => setTimeout(r, 6000))]);

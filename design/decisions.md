@@ -645,3 +645,12 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Accepted in the game, December 22, 2026.** Serena, on her phone: "She comes out well and the expressions and movements are noticeable."
 - **From her screenshots, fixed after:** the speech card covered the cuff while she explained it. Now the camera looks past the player at her while she talks, with her hands above the card, and the player stands on the side away from the cuff. A card with several questions on it still covers all but the top of her head. At the telescope one hand goes up to the brass, as the caption says it does. Serena hasn't seen these two yet.
 - **Still missing:** her four hats and Button.
+
+## D-085 · Mrs. Birdsong's winter hat
+
+**December 22, 2026.** Serena said yes to starting her four hats with the pompom.
+
+- **From CH-02, "Four hats, worn":** slate-blue knit, a deep ribbed brim turned up over her fringe, a crown that gathers under a cream pompom. It sits between her buns, which stay showing. The model is built stitch by stitch in her own yarn, and her hair isn't touched.
+- **She wears it all winter.** Until the other three are made she goes bareheaded in spring, summer and autumn. To see it, choose Winter in the Test room.
+- **The pompom wobbles** when she walks and settles when she stops. It stays still with motion reduced.
+- **For the next hats:** `hats` in her character file. The knitted dome in `act.py` will do for the beret. The rose felt and the straw need a brim and a weave of their own. Button stands on the beret.
