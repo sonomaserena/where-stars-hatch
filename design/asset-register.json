@@ -6122,9 +6122,13 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "unverified",
+      "status": "plan-approved",
       "specification": "design/living-rhythm.md",
-      "collectionId": "COL-WLD-04"
+      "collectionId": "COL-WLD-04",
+      "planPaths": [
+        "concept-art/engine/plans/COL-041-overview-r01.md"
+      ],
+      "note": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
     },
     {
       "id": "COL-042-overview",

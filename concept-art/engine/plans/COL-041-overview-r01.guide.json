@@ -1,0 +1,257 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-041-overview-r01",
+  "planSha256": "3349679fa13e265ac832df3cf6676c35c54fb8b14eb49e96d801212a6babda2d",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "WLD-009 Squirrel: cinnamon orange wool with cream throat/belly, black bead eyes, small ears (not exaggerated), one attached large curled auburn wool tail, four limbs. Four main forepaw digits and five hindpaw digits per accepted diagrams. Rest on haunches, hold acorn, scamper, climb, rest. All seasons dawn/day, variable woodland/orchard gathering/resting.\nWLD-010 Field mouse: tiny golden cinnamon wool, cream underside, rounded pink-lined ears, black bead eyes, fine whiskers, one thin attached tapering pink tail, four limbs. Four main forepaw digits, five hindpaw digits. Pause, sniff, scurry, shelter under leaf, settle. All seasons dawn/dusk/night, occasional grass/woodland shelter.\nWLD-014 Bat: plum cocoa felt, rose-lined tall round ears, black bead eyes, two mauve textile membrane wings as forelimbs, each thumb at wrist and four elongate finger rays; two five-toed hind feet. Folded inverted hang, release, gentle flight and return. Dusk/night, suitable warmer seasons, intermittent above trees. No extra arms, no frightening swoop.\nFine needle-felt fibres, layered tufted squirrel tail, matte rose felt mouse ears, dark bead eyes, woven mauve bat membranes with cocoa ribs. Preserve exact individual studies, no ornaments, extra appendages or redesign.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Copper Wool",
+      "hex": "#C97B44",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Golden Wool",
+      "hex": "#B98650",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Cream Plush",
+      "hex": "#F5D9B0",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Rose Lining",
+      "hex": "#DB8D88",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Plum Wool",
+      "hex": "#624B62",
+      "valueSource": "Matched accepted species reference; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Dusty Mauve",
+      "hex": "#98788F",
+      "valueSource": "Matched accepted species reference; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "squirrel",
+      "path": "concept-art/environment/WLD-009-anatomy-motion-r01.png",
+      "role": "Accepted squirrel identity and motion",
+      "required": true
+    },
+    {
+      "id": "mouse",
+      "path": "concept-art/environment/WLD-010-anatomy-motion-r01.png",
+      "role": "Accepted field mouse identity and motion",
+      "required": true
+    },
+    {
+      "id": "bat",
+      "path": "concept-art/environment/WLD-014-anatomy-motion-r01.png",
+      "role": "Accepted bat identity and wing/foot anatomy",
+      "required": true
+    },
+    {
+      "id": "birds",
+      "path": "concept-art/environment/COL-039-overview-r01.png",
+      "role": "Group plate composition only",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Night woodland atmosphere",
+      "required": true
+    },
+    {
+      "id": "orchard",
+      "path": "concept-art/scenes/CF-01-orchard-approach.png",
+      "role": "Day orchard atmosphere and scale",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "WLD-009 Squirrel",
+      "required": true,
+      "subject": "WLD-009 Squirrel: cinnamon orange wool with cream throat/belly, black bead eyes, small ears (not exaggerated), one attached large curled auburn wool tail, four limbs. Four main forepaw digits and five hindpaw digits per accepted diagrams. Rest on haunches, hold acorn, scamper, climb, rest. All seasons dawn/day, variable woodland/orchard gathering/resting.",
+      "purpose": "WLD-009 Squirrel",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "WLD-010 Field Mouse",
+      "required": true,
+      "subject": "WLD-010 Field mouse: tiny golden cinnamon wool, cream underside, rounded pink-lined ears, black bead eyes, fine whiskers, one thin attached tapering pink tail, four limbs. Four main forepaw digits, five hindpaw digits. Pause, sniff, scurry, shelter under leaf, settle. All seasons dawn/dusk/night, occasional grass/woodland shelter.",
+      "purpose": "WLD-010 Field Mouse",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "WLD-014 Bat",
+      "required": true,
+      "subject": "WLD-014 Bat: plum cocoa felt, rose-lined tall round ears, black bead eyes, two mauve textile membrane wings as forelimbs, each thumb at wrist and four elongate finger rays; two five-toed hind feet. Folded inverted hang, release, gentle flight and return. Dusk/night, suitable warmer seasons, intermittent above trees. No extra arms, no frightening swoop.",
+      "purpose": "WLD-014 Bat",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Squirrel large bushy tail, tiny mouse round ears thin tail, bat with broad wing span at illustrative common scale",
+      "purpose": "Relative silhouettes",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At game distance",
+      "required": true,
+      "subject": "Tiny animals in day orchard, dusk grass woodland and warmer-season night canopy, quiet static equivalent",
+      "purpose": "At game distance",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With resident",
+      "required": true,
+      "subject": "Three mammals small beside same resident, illustrative common scale",
+      "purpose": "With resident",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Squirrel wool",
+      "required": true,
+      "subject": "Dense auburn tufted tail and cream wool breast",
+      "purpose": "Squirrel wool",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Mouse ear",
+      "required": true,
+      "subject": "Pink lined ear and tapering pink tail",
+      "purpose": "Mouse ear",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Bat wing membrane",
+      "required": true,
+      "subject": "Mauve woven membrane, cocoa pink ribs, thumb at wrist and four rays",
+      "purpose": "Bat wing membrane",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Bat hind foot",
+      "required": true,
+      "subject": "Five toes on attached hind foot, isolated diagram",
+      "purpose": "Bat hind foot",
+      "from": "COL-041-overview plan §4",
+      "references": [
+        "squirrel",
+        "mouse",
+        "bat",
+        "birds",
+        "woodland",
+        "orchard"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation."
+  ]
+}
