@@ -43,12 +43,14 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion.",
+      "note": "Use 01a2a386 for the body and 01a2a392-9fca for the cardigan: hollow, open at the front and sleeves, two buttons, flared. It was sculpted arms-down, so it has to be posed to the body. The body's own cardigan still has to come off, leaving the sweater. Neither is done, so the fit is untested. Closed surfaces, sliced at twelve heights, not tested in motion. Rod: 01a2a3a0-b0a1, sculpted at a third of its length, so stretch it by 3 along its length; the line is still to make. Cork float: 01a2a3a0-bd1b.",
       "evidence": [
         "assets/angler/evidence/clay-01a2a386.jpg",
         "assets/angler/meshy/01a2a386/gaps.txt",
         "assets/angler/evidence/clay-01a2a392-9fca.jpg",
-        "assets/angler/meshy/01a2a392-9fca/gaps.txt"
+        "assets/angler/meshy/01a2a392-9fca/gaps.txt",
+        "assets/angler/evidence/clay-01a2a3a0-b0a1.jpg",
+        "assets/angler/evidence/clay-01a2a3a0-bd1b.jpg"
       ]
     },
     "articulation": {
@@ -80,13 +82,21 @@
     {
       "path": "assets/angler/meshy/01a2a392-9fca/model.glb",
       "sha256": "3d36db09a9eb718f0af0fc5edefe11de9f3b005c9ebf8d30f0f432aa942e9fee"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a3a0-b0a1/model.glb",
+      "sha256": "31d5b3ff9dc1fbb0e57c55ccca066b6a08d524b7db689692b12933f79fb07bd8"
+    },
+    {
+      "path": "assets/angler/meshy/01a2a3a0-bd1b/model.glb",
+      "sha256": "3f4f50e457d761e45472b91644504b017ed00b14b4b0718a6653aa82785cf975"
     }
   ],
   "failures": [
     "First sculpt (01a2a381, a-pose, legs not parted): trousers fused from the ankles, sleeves fused to the cardigan. Not for building."
   ],
   "measurements": {
-    "credits": 60,
+    "credits": 100,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

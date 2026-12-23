@@ -792,4 +792,5 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Meshy may be used freely** until the subscription ends on December 28: "no more Meshy restrictions". This covers the credits she already has. Buying more, or renewing, still needs her OK.
 - **The Angler gets their own body** at step 04S, not new skin on the test doll that plays them now.
 - **Mrs. Birdsong's wool may be changed to cure her lag,** as long as she doesn't look different. Serena felt "a very slight lag" walking up to her. Compare her side by side with the accepted version first.
+- **The Gardener has curls on the crown,** above the wrap, as the side view shows. The turnaround's back view shows cloth there and is wrong on this point.
 - **Filmed people are sculpted first:** the Angler, Juniper, the Mothkeeper, the Gardener, Bramble and Mallow. The rest wait for their clips until December 27.

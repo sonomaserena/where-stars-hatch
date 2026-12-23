@@ -44,14 +44,16 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Use the head and hair of 01a2a396-b501 on the body of 01a2a388-73a3. That body has a hollow coat clear of the legs, open sleeves and shaped hands; 01a2a391-7a94 has better twists than it but ball hands. Still to do: join them, clear six tiny scraps from the head sculpt, and take off the two small side bows, which come from the ends of the one big bow showing in the front view. Closed surfaces, sliced at twelve heights, not tested in motion.",
+      "note": "Use the head and hair of 01a2a396-b501 on the body of 01a2a388-73a3. That body has a hollow coat clear of the legs, open sleeves and shaped hands; 01a2a391-7a94 has better twists than it but ball hands. Still to do: join them, clear six tiny scraps from the head sculpt, and take off the two small side bows, which come from the ends of the one big bow showing in the front view. Closed surfaces, sliced at twelve heights, not tested in motion. Lantern: 01a2a3a0-95ef; the leading is neat at the front and wanders at the sides, so repeat the front panel round. Pole: 01a2a3a0-a36b, no lantern on it, hook open.",
       "evidence": [
         "assets/mothkeeper/evidence/clay-01a2a388-73a3.jpg",
         "assets/mothkeeper/meshy/01a2a388-73a3/gaps.txt",
         "assets/mothkeeper/evidence/clay-01a2a391-7a94.jpg",
         "assets/mothkeeper/meshy/01a2a391-7a94/gaps.txt",
         "assets/mothkeeper/evidence/clay-01a2a396-b501.jpg",
-        "assets/mothkeeper/meshy/01a2a396-b501/gaps.txt"
+        "assets/mothkeeper/meshy/01a2a396-b501/gaps.txt",
+        "assets/mothkeeper/evidence/clay-01a2a3a0-95ef.jpg",
+        "assets/mothkeeper/evidence/clay-01a2a3a0-a36b.jpg"
       ]
     },
     "articulation": {
@@ -87,13 +89,21 @@
     {
       "path": "assets/mothkeeper/meshy/01a2a396-b501/model.glb",
       "sha256": "7d87d7ba243108d9ddb4165c944aa614272b6376b951853f097e66baf4532502"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a3a0-95ef/model.glb",
+      "sha256": "155bb774894ebbcd360870c8c884768eb96e5e18603d2b4a5d2162bce4427f71"
+    },
+    {
+      "path": "assets/mothkeeper/meshy/01a2a3a0-a36b/model.glb",
+      "sha256": "a7487a6ba0acc738560533cac326b11f03417a6eeb8d5b0463faf8a9fba14991"
     }
   ],
   "failures": [
     "Second sculpt (01a2a391-7a94): hands came out as balls."
   ],
   "measurements": {
-    "credits": 60,
+    "credits": 100,
     "elapsedMinutes": null,
     "repairAttempts": null
   },

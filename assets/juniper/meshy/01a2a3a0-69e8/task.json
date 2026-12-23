@@ -1,0 +1,22 @@
+{
+ "id": "01a2a3a0-69e8-71b1-85e0-53f4f58d4e1c",
+ "type": "multi-image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 100000,
+  "topology": "triangle",
+  "images": [
+   "assets/juniper/reference/CH-20-basket-front.png",
+   "assets/juniper/reference/CH-20-basket-tilted.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/juniper/meshy/01a2a3a0-69e8/model.glb",
+  "sha256": "5133c677da4dac909fa33b31f3d75a1951ff272a118dceb176d063d0562c3d7d"
+ }
+}

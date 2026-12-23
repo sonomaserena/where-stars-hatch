@@ -1,0 +1,21 @@
+{
+ "id": "01a2a3a0-b0a1-7159-8ddc-1fe71328870a",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 40000,
+  "topology": "triangle",
+  "images": [
+   "assets/angler/reference/CH-01-rod-third-length.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/angler/meshy/01a2a3a0-b0a1/model.glb",
+  "sha256": "31d5b3ff9dc1fbb0e57c55ccca066b6a08d524b7db689692b12933f79fb07bd8"
+ }
+}

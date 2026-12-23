@@ -1,0 +1,21 @@
+{
+ "id": "01a2a3a0-bd1b-7214-9afd-e08085dff13e",
+ "type": "image-to-3d",
+ "status": "SUCCEEDED",
+ "credits": 20,
+ "input": {
+  "ai_model": "meshy-7.5",
+  "should_texture": false,
+  "should_remesh": true,
+  "target_polycount": 40000,
+  "topology": "triangle",
+  "images": [
+   "assets/angler/reference/CH-01-cork.png"
+  ],
+  "images_at_commit": "db65b3e544a6c36cb38ecc67abf1c7c443d574e0"
+ },
+ "output": {
+  "file": "assets/angler/meshy/01a2a3a0-bd1b/model.glb",
+  "sha256": "3f4f50e457d761e45472b91644504b017ed00b14b4b0718a6653aa82785cf975"
+ }
+}

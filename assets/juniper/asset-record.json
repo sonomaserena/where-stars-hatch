@@ -42,10 +42,11 @@
     },
     "geometry": {
       "status": "pending",
-      "note": "Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it.",
+      "note": "Legs part to about 24%; arms clear. A 55-vertex loose scrap needs removing. The nose is longer than drawn. One closed surface, 200,000 triangles. Sliced at twelve heights, not yet tested in motion. Serena hasn't seen it. Basket: 01a2a3a0-69e8, hollow, handle open.",
       "evidence": [
         "assets/juniper/evidence/clay-01a2a388-885d.jpg",
-        "assets/juniper/meshy/01a2a388-885d/gaps.txt"
+        "assets/juniper/meshy/01a2a388-885d/gaps.txt",
+        "assets/juniper/evidence/clay-01a2a3a0-69e8.jpg"
       ]
     },
     "articulation": {
@@ -73,11 +74,15 @@
     {
       "path": "assets/juniper/meshy/01a2a388-885d/model.glb",
       "sha256": "efb86624f1fd1f2bd754fb0aa1a3f3cbca461ceca31399e63e1a321e4f353d41"
+    },
+    {
+      "path": "assets/juniper/meshy/01a2a3a0-69e8/model.glb",
+      "sha256": "5133c677da4dac909fa33b31f3d75a1951ff272a118dceb176d063d0562c3d7d"
     }
   ],
   "failures": [],
   "measurements": {
-    "credits": 20,
+    "credits": 40,
     "elapsedMinutes": null,
     "repairAttempts": null
   },
