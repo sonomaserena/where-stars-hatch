@@ -132,10 +132,12 @@ const white = ({ color, intensity, ambient, ambientIntensity }) => [0, 1, 2].map
 const DAY = 0.885, KEEP = 0.82;   // KEEP: how much of the garden's dimming she takes, so she still reads as pink at night
 export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 
-export function feltStudio(app, camera, fov) {
+// more: cloths from outside, each made the way bunnyCloth is
+export function feltStudio(app, camera, fov, more = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7, SEMANTIC_ATTR8];
   const world = { sky: [1, 1, 1], sun: [-0.3, 0.86, 0.5], lamps: [], glow: 0 }; let stage = null, quad = null; const tiles = {}, strandOf = {};
   const CLOTH = { axolotl: { bends: 3, wool, yarn, COAT_VS, COAT_FS: () => COAT_FS, WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 }, face: axolotlFace }, bunny: bunnyCloth({ VERT, skin, air }) };
+  for (const k in more) CLOTH[k] = more[k]({ VERT, skin, air });
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   // streams: [[name, array, components, normalised]]
   function buffer(streams, count, first = 0) {

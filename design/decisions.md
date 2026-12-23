@@ -665,3 +665,12 @@ It doesn't authorize spending beyond Muse's subscription.
 - **His size is a starting point.** His two drawings on the beret give about 0.25 to 0.30. The "Relative size" panel gives nearer 0.40 and says it's approximate. Settle it when he's made.
 - **Where he can stand** is `perch` under each hat in her character file, measured from her head bone. In winter the pompom has his spot, so he gets the turned-up brim or the top of a bun.
 - **She wears the beret in autumn.** To see it now, choose Autumn in the Test room.
+
+## D-087 · Button, made in felt
+
+**December 22, 2026.** Serena said yes to starting on Button and asked that his animation clips be watched too.
+
+- **He's built outside the game** in [experiments/felt-button](../experiments/felt-button/README.md), without Meshy credits. His sheet is CH-03, and his movement comes from his seven clips.
+- **He's drawn by the game's own felt studio,** which now accepts a cloth from outside (`more` in `feltStudio`). His test page shows him as the game would.
+- **Six of his seven faces have a button or a movement of their own,** and he stands in the seventh. He hops, flies on the spot and naps with his wings wrapped round him.
+- **Not in the game yet.** Serena has his test page. Wait until she loves him.

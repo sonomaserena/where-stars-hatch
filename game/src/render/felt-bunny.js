@@ -97,7 +97,7 @@ void main(){float open=uF[10],wide=uF[11],cu=uF[12],oo=uF[13],sq=uF[14],sh=uF[15
   const SHADE_FS = `uniform vec3 uSky;\nuniform float uAir;\nvarying vec2 v;void main(){float r=length(v),A=1.-uAir*.9;float a=pow(max(0.,1.-r),1.15)*.40+smoothstep(.66,.18,r)*.24*A;gl_FragColor=vec4(vec3(.36,.26,.20)*uSky,a*mix(.45,.85,A));}`;
 
   return {
-    tile: draw, bends: 4, wool: curls, yarn: stitches, COAT_VS, COAT_FS: P => COAT_FS(P.X.blush), WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 },
+    AIR, tile: draw, bends: 4, wool: curls, yarn: stitches, COAT_VS, COAT_FS: P => COAT_FS(P.X.blush), WOOL_VS, YARN_VS, YARN_FS, SHADE_FS, start: { uAir: 0 },
     // her face, carried by the head bone exactly as her felt is, squash and all; returns what to do with each new pose
     face(P, kit) {
       const { set, shade } = kit; facePatches(P, kit, { vert: FACE_VS(P.bones.length, P.bones.findIndex(b => b.name === 'head')), eye: EYE_FS, mouth: MOUTH_FS });
