@@ -1,6 +1,6 @@
 # WLD-010 — Field Mouse anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_c15fe40a191c8191bba37692fe1e3ec3); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_121c4bf30c9c8191a6433e2410485831); production validation separate.
 - Assignment: WLD-010-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-010-anatomy-motion-r01.png`.
 - Pinned source: `b3e5a9a197e18061aaf2db4bbc0cea2b73b4e599`.
@@ -81,5 +81,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, tail and paw clearance, rigging, motion timing, accessibility, sound and gameplay require production validation.
+
+## Artistic acceptance
+
+Founder accepted 2026-12-22 (Sentinel_121c4bf30c9c8191a6433e2410485831). Momo and independent Selvedge inspected exact final PNG and approved COL-023 and LM-02 references; PASS after two focused corrections (woodland habitat and four main forepaw digits; five hindpaw digits). Golden cinnamon felt, cream underside, round pink-lined ears, bead eyes, thin single attached pink tail, five poses, dawn/dusk/night, occasional grass/woodland shelter, quiet static. Acorn/mouse scale ratio varies illustratively. No geometry, clearance, rig, motion timing, accessibility, sound or gameplay validated.
+
+- Accepted artwork: `concept-art/environment/WLD-010-anatomy-motion-r01.png`
+- SHA-256: `a65a4d7a55275e983f8eaa95dc991cb4a4e05094702c623845c7ae83e7b608fe`
+- Bytes: 2428437

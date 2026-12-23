@@ -6783,12 +6783,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-010-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_121c4bf30c9c8191a6433e2410485831). Momo and independent Selvedge inspected exact final PNG and approved COL-023 and LM-02 references; PASS after two focused corrections (woodland habitat and four main forepaw digits; five hindpaw digits). Golden cinnamon felt, cream underside, round pink-lined ears, bead eyes, thin single attached pink tail, five poses, dawn/dusk/night, occasional grass/woodland shelter, quiet static. Acorn/mouse scale ratio varies illustratively. No geometry, clearance, rig, motion timing, accessibility, sound or gameplay validated.",
+      "referencePaths": [
+        "concept-art/environment/WLD-010-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-011-anatomy-motion",
