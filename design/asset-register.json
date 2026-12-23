@@ -34,7 +34,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T01-species-turnaround-r01.png"
       ]
     },
     {
@@ -44,7 +44,8 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T02-species-turnaround-r01-corrected.png",
+        "concept-art/environment/T02-species-turnaround-r01-branch-and-palette.png"
       ]
     },
     {
@@ -54,7 +55,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T03-species-turnaround-r01.png"
       ]
     },
     {
@@ -64,7 +65,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T04-species-turnaround-r01.png"
       ]
     },
     {
@@ -74,7 +75,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T05-species-turnaround-r01.png"
       ]
     },
     {
@@ -84,7 +85,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/T06-species-turnaround-r01.png"
       ]
     },
     {
@@ -94,7 +95,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G01-patch-study-r01.png"
       ]
     },
     {
@@ -104,7 +105,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G02-patch-study-r01.png"
       ]
     },
     {
@@ -114,7 +115,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G03-patch-study-r01.png"
       ]
     },
     {
@@ -124,7 +125,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G04-patch-study-r01.png"
       ]
     },
     {
@@ -134,7 +135,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G05-patch-study-r01.png"
       ]
     },
     {
@@ -144,7 +145,7 @@
       "kind": "asset",
       "identityStatus": "legacy",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/G06-patch-study-r01.png"
       ]
     },
     {
@@ -2179,7 +2180,7 @@
       ],
       "planCode": "COL-001",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/COL-001-overview-r01.png"
       ],
       "additionalCategories": [
         "ground"
@@ -2851,15 +2852,15 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "collectionId": "COL-TREES-GROUND",
       "referencePaths": [
-        "concept-art/environment/trees-and-ground-cover.png"
+        "concept-art/environment/COL-001-overview-r01.png"
       ],
       "planPaths": [
         "concept-art/engine/plans/COL-001-overview-r01.md"
       ],
-      "note": "Founder continuation authorizes one refreshed overview; artistic acceptance pending. Original registered overview retained pending supersession."
+      "note": "Founder accepted 2026-12-23 (Sentinel_eaa73c9c9fac81919686fe8213e1ca0e). Momo and independent Selvedge visually inspected exact final PNG and all 14 source hashes; PASS. Six tree identities, six enlarged ground patches, six silhouettes, open path with cloth doll/tree, four material details and six illustrative swatches. Corrected signature-state labels (blossom, full foliage, fruiting) and enlarged scale cue; no inherent tree/grass glow. Minor illustrative two greens instead of separate bark brown swatch; focused palettes govern. Supersedes original trees-and-ground-cover.png as active overview only; historical master preserved, accepted focused sheets remain authoritative. No measured scale, geometry, tiling, fit, season or runtime validation."
     },
     {
       "id": "T01-species-turnaround",
@@ -7602,6 +7603,12 @@
       "code": "CF-06B",
       "name": "Four seasons",
       "path": "concept-art/scenes/CF-06B-the-four-seasons.png"
+    },
+    {
+      "code": "COL-001",
+      "name": "Trees & Ground Cover (original overview)",
+      "path": "concept-art/environment/trees-and-ground-cover.png",
+      "note": "Historical: superseded as active overview by concept-art/environment/COL-001-overview-r01.png. Retained as original master and provenance; accepted focused references govern individual identities."
     }
   ]
 }

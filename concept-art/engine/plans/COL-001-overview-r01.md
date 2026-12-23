@@ -1,8 +1,8 @@
 # COL-001 — Trees & Ground Cover | Collection overview r01
 
-- Status: `approved` for rendering, founder continuation 2026-12-23 (Sentinel_02381558c7108191a6f9fc75a8eccf43).
-- Lantern Workshop LW-127 · required group overview; final artistic acceptance pending.
-- Output: `concept-art/environment/COL-001-overview-r01.png`. Existing original master remains historical identity evidence; this comparison consolidates the current accepted focused sheets without redesign. On acceptance replace overview's active reference, preserving the original file and focused studies.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_eaa73c9c9fac81919686fe8213e1ca0e).
+- Lantern Workshop LW-127 · required group overview; founder accepted.
+- Output: `concept-art/environment/COL-001-overview-r01.png`. Existing original master remains historical identity evidence; this comparison consolidates the current accepted focused sheets without redesign. The overview's active reference is replaced; the original file and accepted focused studies remain preserved.
 - Sources pinned to f92d2aae2bcecfee5eb1c52e0e44f4279449bad1.
 
 ## Production specification
@@ -87,5 +87,12 @@ Bark grain, layered matte felt foliage, blossom stitch texture and leaf face/und
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual relative measurements, materials, geometry, patch tiling, clearance, seasons and runtime validation remain production work.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_eaa73c9c9fac81919686fe8213e1ca0e). Momo and independent Selvedge visually inspected exact final PNG and all 14 source hashes; PASS. Six tree identities, six enlarged ground patches, six silhouettes, open path with cloth doll/tree, four material details and six illustrative swatches. Corrected signature-state labels (blossom, full foliage, fruiting) and enlarged scale cue; no inherent tree/grass glow. Minor illustrative two greens instead of separate bark brown swatch; focused palettes govern. Supersedes original trees-and-ground-cover.png as active overview only; historical master preserved, accepted focused sheets remain authoritative. No measured scale, geometry, tiling, fit, season or runtime validation.
+
+- Artwork: `concept-art/environment/COL-001-overview-r01.png`
+- SHA-256: `8b4f7290ee4efd3fb0e703fe5922fd00932d8c93abd84cfc14e0898f80ad9a6c`
+- Bytes: 2965640

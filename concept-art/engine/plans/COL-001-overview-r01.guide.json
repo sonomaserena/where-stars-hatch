@@ -2,7 +2,7 @@
   "format": "wsh-studio-panel-guide",
   "version": 1,
   "plan": "COL-001-overview-r01",
-  "planSha256": "efd572850736446cdd7fd394dd44c6f5caaeadde8e15dc952c37642f1dd9ca25",
+  "planSha256": "a5efb2ab8acefb3a94da24415ad378ec670a945f55d320ce4c3d9da3dac2b89b",
   "family": "collection-lineup@1",
   "author": "Lantern Workshop / Momo",
   "layout": {
@@ -451,7 +451,6 @@
     }
   },
   "open": [
-    "Founder artistic acceptance pending.",
     "Actual relative measurements, materials, geometry, patch tiling, clearance, seasons and runtime validation remain production work."
   ]
 }
