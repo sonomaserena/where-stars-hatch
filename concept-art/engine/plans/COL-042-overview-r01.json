@@ -1,0 +1,35 @@
+{
+  "code": "COL-042",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Magical wildlife comparison",
+  "references": [
+    {
+      "path": "concept-art/environment/WLD-013-anatomy-motion-r01.png",
+      "commit": "08ba7714258762edfb32cd1f179a5774d47aea94"
+    },
+    {
+      "path": "concept-art/environment/WLD-015-anatomy-motion-r01.png",
+      "commit": "08ba7714258762edfb32cd1f179a5774d47aea94"
+    },
+    {
+      "path": "concept-art/environment/WLD-016-anatomy-motion-r01.png",
+      "commit": "08ba7714258762edfb32cd1f179a5774d47aea94"
+    },
+    {
+      "path": "concept-art/environment/COL-041-overview-r01.png",
+      "commit": "08ba7714258762edfb32cd1f179a5774d47aea94"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "08ba7714258762edfb32cd1f179a5774d47aea94"
+    }
+  ],
+  "identity": "WLD-013 Moon-coloured beetle: small cocoa felt body, two black bead eyes, two antennae, six thoracic legs; two lavender elytra each with stitched honey crescent and stars, honey edge stitching, two cream translucent hindwings beneath covers. Embroidery is matte and never luminous. Selected nights, suitable conditions, uncommon moonlit woodland.\nWLD-015 Luminous snail: cream wool continuous muscular foot, one attached dusty lavender raised spiral shell with soft golden luminous spiral and sparse stitches, caramel lip. Two upper long eye stalks ending in black beads and two lower short sensory tentacles, no face eyes, no legs. Damp/misty evening/night, suitable conditions, uncommon woodland/pond.\nWLD-016 Night sprite: compact round dusty lavender needle-felt spirit, diffuse warm cream face with two inset black bead eyes, one continuous upward-swept tapering wisp, sparse golden light accents. No mouth, nose, limbs, wings, antennae, or separate tail. Special night conditions, suitable conditions, rare recurring encounter in magical clearings.",
+  "materials": "Handmade tactile felt, fine embroidered gold thread and cream translucent woven beetle wing membranes. Distinguish matte beetle embroidery from snail shell seam light and sprite diffused face-centre illumination. Restrained no bloom, neon, trails or flashing.",
+  "scale": "Common illustrative scale: beetle very tiny, snail small, sprite small floating body; all diminutive beside a resident boot/hand. Wander small recognizable forms or points in habitat; Look Closer textile details; Little Universe subtle.",
+  "states": "Selected suitable nights: uncommon beetle; damp/misty evening/night: uncommon snail; special suitable night: rare recurring sprite. Ordinary absences, no guaranteed encounter, no forced animation or sound, quiet static alternatives. Beetle walks and opens wings; snail creeps/withdraws; sprite drifts/settles hovering.",
+  "clearances": "Six thoracic legs and paired elytra plus two membranes on beetle; snail continuous foot and attached shell; sprite limbless hover gap. Preserve accepted individual diagrams and no invented anatomy. No measured geometry or technical validation.",
+  "variation": "Exactly three existing approved magical wildlife identities.",
+  "sourceStatus": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
+}

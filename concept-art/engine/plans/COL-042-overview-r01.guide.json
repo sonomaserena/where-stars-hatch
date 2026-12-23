@@ -1,0 +1,241 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "COL-042-overview-r01",
+  "planSha256": "88c8acaeb698a0bb6b18815099df169015e48f2e4a124e969521a0405408abfa",
+  "family": "collection-lineup@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "lineup": 3,
+      "details": 4,
+      "materials": 6
+    },
+    "hiddenPages": [
+      "members"
+    ]
+  },
+  "consistency": "WLD-013 Moon-coloured beetle: small cocoa felt body, two black bead eyes, two antennae, six thoracic legs; two lavender elytra each with stitched honey crescent and stars, honey edge stitching, two cream translucent hindwings beneath covers. Embroidery is matte and never luminous. Selected nights, suitable conditions, uncommon moonlit woodland.\nWLD-015 Luminous snail: cream wool continuous muscular foot, one attached dusty lavender raised spiral shell with soft golden luminous spiral and sparse stitches, caramel lip. Two upper long eye stalks ending in black beads and two lower short sensory tentacles, no face eyes, no legs. Damp/misty evening/night, suitable conditions, uncommon woodland/pond.\nWLD-016 Night sprite: compact round dusty lavender needle-felt spirit, diffuse warm cream face with two inset black bead eyes, one continuous upward-swept tapering wisp, sparse golden light accents. No mouth, nose, limbs, wings, antennae, or separate tail. Special night conditions, suitable conditions, rare recurring encounter in magical clearings.\nHandmade tactile felt, fine embroidered gold thread and cream translucent woven beetle wing membranes. Distinguish matte beetle embroidery from snail shell seam light and sprite diffused face-centre illumination. Restrained no bloom, neon, trails or flashing.",
+  "swatches": {
+    "lineup.materials.swatch-1": {
+      "name": "Dusty Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    },
+    "lineup.materials.swatch-2": {
+      "name": "Cream Felt",
+      "hex": "#F4D8AB",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    },
+    "lineup.materials.swatch-3": {
+      "name": "Honey Amber",
+      "hex": "#E8BD77",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    },
+    "lineup.materials.swatch-4": {
+      "name": "Mulberry Ink",
+      "hex": "#4A3F5C",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    },
+    "lineup.materials.swatch-5": {
+      "name": "Moon Pearl",
+      "hex": "#E8E4F5",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    },
+    "lineup.materials.swatch-6": {
+      "name": "Twilight Indigo",
+      "hex": "#34365F",
+      "valueSource": "Accepted art direction and species anchors; illustrative"
+    }
+  },
+  "references": [
+    {
+      "id": "beetle",
+      "path": "concept-art/environment/WLD-013-anatomy-motion-r01.png",
+      "role": "Accepted beetle identity and motion",
+      "required": true
+    },
+    {
+      "id": "snail",
+      "path": "concept-art/environment/WLD-015-anatomy-motion-r01.png",
+      "role": "Accepted luminous snail identity",
+      "required": true
+    },
+    {
+      "id": "sprite",
+      "path": "concept-art/environment/WLD-016-anatomy-motion-r01.png",
+      "role": "Accepted sprite identity",
+      "required": true
+    },
+    {
+      "id": "mammals",
+      "path": "concept-art/environment/COL-041-overview-r01.png",
+      "role": "Group plate layout only",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Night woodland and magical clearing atmosphere",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "lineup.lineup.member-1": {
+      "mode": "generate",
+      "label": "WLD-013 Moon-coloured Beetle",
+      "required": true,
+      "subject": "WLD-013 Moon-coloured beetle: small cocoa felt body, two black bead eyes, two antennae, six thoracic legs; two lavender elytra each with stitched honey crescent and stars, honey edge stitching, two cream translucent hindwings beneath covers. Embroidery is matte and never luminous. Selected nights, suitable conditions, uncommon moonlit woodland.",
+      "purpose": "WLD-013 Moon-coloured Beetle",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.lineup.member-2": {
+      "mode": "generate",
+      "label": "WLD-015 Luminous Snail",
+      "required": true,
+      "subject": "WLD-015 Luminous snail: cream wool continuous muscular foot, one attached dusty lavender raised spiral shell with soft golden luminous spiral and sparse stitches, caramel lip. Two upper long eye stalks ending in black beads and two lower short sensory tentacles, no face eyes, no legs. Damp/misty evening/night, suitable conditions, uncommon woodland/pond.",
+      "purpose": "WLD-015 Luminous Snail",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.lineup.member-3": {
+      "mode": "generate",
+      "label": "WLD-016 Night Sprite",
+      "required": true,
+      "subject": "WLD-016 Night sprite: compact round dusty lavender needle-felt spirit, diffuse warm cream face with two inset black bead eyes, one continuous upward-swept tapering wisp, sparse golden light accents. No mouth, nose, limbs, wings, antennae, or separate tail. Special night conditions, suitable conditions, rare recurring encounter in magical clearings.",
+      "purpose": "WLD-016 Night Sprite",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.silhouettes.silhouettes": {
+      "mode": "generate",
+      "label": "Relative silhouettes",
+      "required": true,
+      "subject": "Very small six leg beetle, raised spiral shell snail, small round wisp with no appendages",
+      "purpose": "Relative silhouettes",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.distance.distance": {
+      "mode": "generate",
+      "label": "At game distance",
+      "required": true,
+      "subject": "Selected night woodland, damp/misty pond, special night clearing. Quiet static; ordinary absence possible",
+      "purpose": "At game distance",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.scale.with-resident": {
+      "mode": "generate",
+      "label": "With resident",
+      "required": true,
+      "subject": "Tiny beetle, small snail, hovering sprite relative to same resident boot",
+      "purpose": "With resident",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.details.detail-1": {
+      "mode": "generate",
+      "label": "Beetle embroidery",
+      "required": true,
+      "subject": "Matte honey crescent/stars on both lavender elytra, not emissive",
+      "purpose": "Beetle embroidery",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.details.detail-2": {
+      "mode": "generate",
+      "label": "Beetle membrane",
+      "required": true,
+      "subject": "Cream woven membrane, delicate honey veins",
+      "purpose": "Beetle membrane",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.details.detail-3": {
+      "mode": "generate",
+      "label": "Snail shell and foot",
+      "required": true,
+      "subject": "Soft golden spiral seam and continuous cream wool foot",
+      "purpose": "Snail shell and foot",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    },
+    "lineup.details.detail-4": {
+      "mode": "generate",
+      "label": "Sprite fibre and light",
+      "required": true,
+      "subject": "Warm cream face diffuse light through lavender fibres, joined taper",
+      "purpose": "Sprite fibre and light",
+      "from": "COL-042-overview plan §4",
+      "references": [
+        "beetle",
+        "snail",
+        "sprite",
+        "mammals",
+        "woodland"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation."
+  ]
+}
