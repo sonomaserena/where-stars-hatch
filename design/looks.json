@@ -17,8 +17,8 @@
       "sha256": "ebbf0fbcca82a2f885ac5e77b81f80fe72ec3931386e6fb9b8ee036fd65e0c08",
       "target": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/CH-04-fox-hatchling-motion-study-r01.mp4",
-      "state": "unchecked",
-      "note": "The felt fox (D-096) is in the game from December 23, 2026. Serena there, the same day: \"my only issue is it doesn't seem the colors are on the fox hatchling the way it should be? I see no lavender for example.\" Fixed (D-097), waiting for her look. On his test page the same day: \"He looks great!\" The two sheets draw different foxes: his body follows the turnaround, his faces the expression sheets. His far ear is nearly edge-on from the side, where the sheet turns both toward us. His eyes are a little larger than drawn, and his chin a little darker. The mask keeps his own cream, as the painted pairs show, where the plan asks for the second person's colour on it."
+      "state": "matches",
+      "note": "The felt fox (D-096) is in the game from December 23, 2026. Serena there, the same day: \"my only issue is it doesn't seem the colors are on the fox hatchling the way it should be? I see no lavender for example.\" Fixed (D-097), and accepted with the bear by Serena, December 23, 2026: \"GIRL MARK THEM AS ACCEPTED TOO OMG\". On his test page the same day: \"He looks great!\" The two sheets draw different foxes: his body follows the turnaround, his faces the expression sheets. His far ear is nearly edge-on from the side, where the sheet turns both toward us. His eyes are a little larger than drawn, and his chin a little darker. The mask keeps his own cream, as the painted pairs show, where the plan asks for the second person's colour on it."
     },
     {
       "id": "bear-hatchling",
@@ -27,7 +27,7 @@
       "target": "concept-art/companions/CH-05-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/CH-05-bear-hatchling-motion-study-r01.mp4",
       "state": "matches",
-      "note": "Serena, in the game, December 23, 2026: \"He's adorable and looks great in game! I love his walk.\" With her yes, both people's colours were made to show on him the same day (D-097), waiting for her look. His ears are nearly edge-on from the side, where the sheet turns both toward us. The two sheets draw slightly different bears: his body and stitching follow the turnaround, his eyebrows the expression sheet. His ear linings take the second person's colour, as the sheet's plan says, where its painted colour pairs show the first's. No bear Budling exists, so he is drawn larger with wing buds."
+      "note": "Serena, in the game, December 23, 2026: \"He's adorable and looks great in game! I love his walk.\" With her yes, both people's colours were made to show on him the same day (D-097), and accepted with the fox's: \"GIRL MARK THEM AS ACCEPTED TOO OMG\". His ears are nearly edge-on from the side, where the sheet turns both toward us. The two sheets draw slightly different bears: his body and stitching follow the turnaround, his eyebrows the expression sheet. His ear linings take the second person's colour, as the sheet's plan says, where its painted colour pairs show the first's. No bear Budling exists, so he is drawn larger with wing buds."
     },
     {
       "id": "bunny-hatchling",

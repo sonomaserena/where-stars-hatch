@@ -773,7 +773,7 @@ It doesn't authorize spending beyond Muse's subscription.
 
 ## D-096 · The felt fox joins the game
 
-**December 23, 2026.** Serena accepted the [felt fox](../experiments/felt-fox/README.md) on his test page: "He looks great!" The fox Hatchling is now that model, in place of `hatchling-fox.glb`, which stays in the repository unused. **She hasn't seen him in the game yet.** [His colours, his moves, and him in the garden](../experiments/felt-fox/in-game.jpg).
+**December 23, 2026.** Serena accepted the [felt fox](../experiments/felt-fox/README.md) on his test page: "He looks great!" The fox Hatchling is now that model, in place of `hatchling-fox.glb`, which stays in the repository unused. **Accepted in the game the same day,** once both people's colours showed (D-097). [His colours, his moves, and him in the garden](../experiments/felt-fox/in-game.jpg).
 
 - **His look.** The accepted model and shaders, unchanged. With no charts he is painted as accepted, with the sheet's crescent, wave and fan of drops.
 - **Colours, measured from CH-04's colour pairs.** The first person's colour leans his coat, and he's always an orange fox. The second's fills his ears and his bib. Lavender turned him bubblegum pink at first, because his orange has almost no blue in it, so whatever a dye adds to his coat is eased off. **The [approved plan](../concept-art/engine/plans/CH-04-hatchling-turnaround-r01.md) asks for the second person's colour on his muzzle too.** The painted pairs leave the mask his own cream, and so does the game.
@@ -787,13 +787,13 @@ It doesn't authorize spending beyond Muse's subscription.
 
 ## D-097 · Both people's colours show on the felt fox
 
-**December 23, 2026.** Serena, testing him in the game with Rowan's lavender and Wren's peach: "it doesn't seem the colors are on the fox hatchling the way it should be? I see no lavender for example." She was right. The charts were read correctly, but the first person's colour only leaned his coat, and D-096 had eased that lean until it couldn't be seen. **She hasn't seen the fix yet.**
+**December 23, 2026.** Serena, testing him in the game with Rowan's lavender and Wren's peach: "it doesn't seem the colors are on the fox hatchling the way it should be? I see no lavender for example." She was right. The charts were read correctly, but the first person's colour only leaned his coat, and D-096 had eased that lean until it couldn't be seen. **Accepted for the fox and the bear, the same day:** "GIRL MARK THEM AS ACCEPTED TOO OMG".
 
 - **His coat is dyed as deeply as CH-04's painted colour pairs,** measured from the sheet for sage and lavender, and matched to them by eye for peach and butter.
 - **Half his orange curls are the first person's own colour,** felted in among the rest. The sheet doesn't show this. Its lavender fox is a dusty rose, and Serena asked to see lavender.
 - **Each ear is stitched in the colour of the person whose Venus it is.** Before, both were nearly the same orange, as the sheet draws them.
 - Without charts he is still the fox she accepted, to the byte. No curl moved. His mask, socks, nose and the end of his tail stay his own.
-- **The bear, the same day, with Serena's yes.** He hid the first person's colour almost as well as the fox did. His coat is now dyed to CH-05's painted pairs and stays honey, and just under half his curls are the first person's own colour. His ears keep their pale lace, now tinted with the colour of the person whose Venus it is. Without charts he is the bear she accepted. She hasn't seen this yet.
+- **The bear, the same day, with Serena's yes.** He hid the first person's colour almost as well as the fox did. His coat is now dyed to CH-05's painted pairs and stays honey, and just under half his curls are the first person's own colour. His ears keep their pale lace, now tinted with the colour of the person whose Venus it is. Without charts he is the bear she accepted.
 - The bunny and the axolotl already show both colours plainly, and are unchanged.
 
 ## D-098 · The residents' own bodies, and Meshy while it lasts
