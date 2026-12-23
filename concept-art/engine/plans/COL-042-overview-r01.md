@@ -1,6 +1,6 @@
 # COL-042 — Magical wildlife comparison r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-23, Sentinel_595ae234883481918eb0c1909d41297f); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-23, Sentinel_137b750e16108191bfb8ca3b299555f0).
 - Assignment: COL-042-overview, required wildlife group, revision 1. No prior plan.
 - Output: `concept-art/environment/COL-042-overview-r01.png`.
 - Pinned source: `08ba7714258762edfb32cd1f179a5774d47aea94`.
@@ -75,5 +75,12 @@ Six thoracic legs and paired elytra plus two membranes on beetle; snail continuo
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, clearance, rigging, motion timing, schedule, accessibility and gameplay require production validation.
+
+## Acceptance
+
+Founder accepted 2026-12-23 (Sentinel_137b750e16108191bfb8ca3b299555f0). Momo and independent Selvedge inspected exact PNG and five accepted references; PASS. Moon-coloured beetle cocoa body, paired lavender crescent/star covers and paired membranes, two antennae and matte stitching; luminous snail continuous cream foot, spiral seam glow with caramel lip, two upper bead eyes and lower sensory pair, withdrawn rest; night sprite two inset bead eyes in diffuse cream centre, continuous tapered lavender wisp, clear hover gap and no limbs. All two-state cards, scale and silhouettes, three habitats with correct availability, quiet static/no guaranteed sighting, four detail groups and six swatches. Nonblocking: four dangling legs visible on open beetle, remaining pair obscured; individual six-leg ventral diagram governs. Scale silhouettes and habitat foregrounding illustrative. Concept art only; no measured geometry, clearance, rig, glow, schedule, accessibility or runtime validation.
+
+- Artwork: `concept-art/environment/COL-042-overview-r01.png`
+- SHA-256: `24e8d64ef35287c3ddf86aedc9d2ba5a4aefe8cf23c77fdbb6f6a64d9bd33951`
+- Bytes: 2770316

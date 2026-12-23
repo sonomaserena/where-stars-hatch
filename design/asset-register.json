@@ -6146,13 +6146,16 @@
       "approach": "group",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "collectionId": "COL-WLD-05",
       "planPaths": [
         "concept-art/engine/plans/COL-042-overview-r01.md"
       ],
-      "note": "Founder continuation authorizes one group comparison plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-23 (Sentinel_137b750e16108191bfb8ca3b299555f0). Momo and independent Selvedge inspected exact PNG and five accepted references; PASS. Moon-coloured beetle cocoa body, paired lavender crescent/star covers and paired membranes, two antennae and matte stitching; luminous snail continuous cream foot, spiral seam glow with caramel lip, two upper bead eyes and lower sensory pair, withdrawn rest; night sprite two inset bead eyes in diffuse cream centre, continuous tapered lavender wisp, clear hover gap and no limbs. All two-state cards, scale and silhouettes, three habitats with correct availability, quiet static/no guaranteed sighting, four detail groups and six swatches. Nonblocking: four dangling legs visible on open beetle, remaining pair obscured; individual six-leg ventral diagram governs. Scale silhouettes and habitat foregrounding illustrative. Concept art only; no measured geometry, clearance, rig, glow, schedule, accessibility or runtime validation.",
+      "referencePaths": [
+        "concept-art/environment/COL-042-overview-r01.png"
+      ]
     },
     {
       "id": "BOT-009-species-study",
