@@ -935,12 +935,11 @@ Dragging to turn, pinching closer and tapping already work, so this mostly takes
 **Decided**
 
 - While you're sitting, you can turn the view, including all the way round to face the two of you.
-
-**Suggested by Claude, not decided**
-
 - **Dragging turns the view and pinching comes closer,** the same as when you're standing. The view still opens behind you, looking at the water, because that's what you sat down for.
 - **The stick turns the view too, while you're sitting.** Only the "Stand up" button gets you up, so nobody leaves the bench by accident.
 - **The bench, the reeds and the rod stay out of the way** of the two faces, and the view never dips into the pond.
 - **It works the same for every seat** that comes later, starting with the Nest.
+
+The last four were Claude's suggestions. Serena, the same day: "Those suggestions are all approved for the plan."
 
 **Where it goes.** With [the camera keeps hold of someone](game-design.md#the-camera-keeps-hold-of-someone), step 04V.

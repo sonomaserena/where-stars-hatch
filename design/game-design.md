@@ -463,7 +463,7 @@ Serena, December 22, 2026: "The camera motion can be a bit hard to control." She
 - **A steadier hand when nobody is held.** Turning is slower and eases to a stop. Tilting has gentle limits, so you don't end up staring at the ground or the back of your own head. Walk on for a moment and the view drifts back behind you.
 - **Nothing blocks the one you're looking at.** The player, a tree or a chair in the way fades, or the view steps to the clear side.
 - **Motion reduced:** the view cuts gently to its new place instead of gliding.
-- **On the bench, you can look around (D-106).** Dragging circles the two of you while you stay sitting, all the way round to the pond side, where you can see both faces and the rod going out toward you.
+- **On the bench, you can look around (D-106).** Dragging circles the two of you while you stay sitting, all the way round to the pond side, where you can see both faces and the rod going out toward you. The view opens behind you, looking at the water. The stick turns the view too, and only "Stand up" gets you off the bench. Every later seat works the same way.
 
 ### Photographs and little films
 
