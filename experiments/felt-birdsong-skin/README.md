@@ -1,0 +1,19 @@
+# Mrs. Birdsong in the hatchlings' felt
+
+Rollout step 04P ([D-089](../../design/decisions.md)). December 23, 2026. **Waiting for Serena's first look.** Not in the game yet.
+
+She asked for the residents' skin to be as handmade as the felt axolotl's, with eyes and faces that aren't "sharp like a drawn marker." This is Mrs. Birdsong with that done, beside how she was and beside the axolotl.
+
+![Before, now, the axolotl; whole, close, laughing](look.jpg)
+
+- **What changed:** the felt on her face and hands, her eyes, glints, lashes, smile, open mouth and glasses. All of it is in [`game/src/render/felt-skin.js`](../../game/src/render/felt-skin.js), which goes on over her when she's loaded. Her model file is untouched.
+- **What didn't:** the shape of her face, her hair, knitting, trousers, boots, hats and the light on them. `felt-yarn.js` is unchanged.
+- **How:** 15,000 loose fibres in the axolotl's drawing, scaled to her head (`K`), over the axolotl's matted wool. Her blush and nose come from her own picture, smoothed (`soften`). `tone` is her skin as seen in daylight. The wool takes its pale fibres from the skin's own colour, for deep tones later. No deep tone has been tried yet.
+- **Different from the sheet:** her nose is softer edged than drawn, and her glasses are twisted waxed thread where the sheet has smooth brass wire.
+- **Still to do for the game:** the garden's light at dusk and night (`light()`), her own layer and Look Closer's stage, a phone's speed, a test.
+
+## Her page
+
+`felt-birdsong-test` on Serena's Netlify account, team `hollisaine-sonoma`, site `24d74faa-f673-4d6f-a20b-980e7d702da9`, locked to her team login. Run `build.sh`, then publish `dist/` without `test.html`. It replaced the earlier viewer, whose files are in [felt-mrs-birdsong](../felt-mrs-birdsong/README.md).
+
+`round.py` takes pictures. `phone.py` presses every button at phone size.

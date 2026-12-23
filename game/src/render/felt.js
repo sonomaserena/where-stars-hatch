@@ -12,7 +12,7 @@ import { buttonCloth } from './felt-button.js';
 import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
-function woolTile(S, draw = strands) {
+export function woolTile(S, draw = strands) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,S,S);g.lineCap='round';
@@ -31,9 +31,9 @@ function strands(g,S,rnd,wrap){
     const pts=[[0,0]];let px=0,py=0;for(let j=0;j<n;j++){an+=k+(rnd()-.5)*.5;px+=Math.cos(an)*st;py+=Math.sin(an)*st;pts.push([px,py])}
     wrap(x,y,L,()=>{g.strokeStyle=`rgba(${l|0},${l|0},${l|0},${a})`;g.lineWidth=w;g.beginPath();g.moveTo(0,0);for(let j=1;j<n;j++){const p=pts[j],q=pts[j+1];g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}g.stroke()})}
 }
-const VERT = `uniform mat4 matrix_model;\nuniform mat4 matrix_viewProjection;\nuniform vec3 view_position;\n`;
+export const VERT = `uniform mat4 matrix_model;\nuniform mat4 matrix_viewProjection;\nuniform vec3 view_position;\n`;
 // how one cloth takes the light: its shaded and lit sides, its underside, its creases and the glow round its edge
-const air = ({ dim, bright, under, crease, rim, edge }) => `uniform vec3 uUp;\nuniform vec3 uLight;\nuniform vec3 uSky;\nuniform vec4 uLamp;\n
+export const air = ({ dim, bright, under, crease, rim, edge }) => `uniform vec3 uUp;\nuniform vec3 uLight;\nuniform vec3 uSky;\nuniform vec4 uLamp;\n
 vec3 air(vec3 w) { float d = distance(w, uLamp.xyz); return min(uSky + vec3(.32, .20, .09) * uLamp.w * (1. - smoothstep(.5, 2.6, d)), vec3(1.06)); }
 vec3 lit(vec3 c, vec3 n, float ao, vec3 v) {
   float w=.5+.5*dot(n,uLight), nu=dot(n,uUp); w=w*w*(3.-2.*w);
@@ -128,9 +128,9 @@ const SHADE_FS = `uniform vec3 uSky;\nuniform float uAir;\nvarying vec2 v;void m
 
 // How bright and what colour a white felt would look out there, against the late-afternoon light her colours were
 // chosen in. The same sums the engine does for everything else, filmic curve included, so she dims with the garden.
-const film = x => Math.max(0, Math.min(1, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14))) ** (1 / 2.2);
-const white = ({ color, intensity, ambient, ambientIntensity }) => [0, 1, 2].map(i => film(color[i] * intensity * 0.65 + ambient[i] * ambientIntensity ** 2.2));
-const DAY = 0.885, KEEP = 0.82;   // KEEP: how much of the garden's dimming she takes, so she still reads as pink at night
+export const film = x => Math.max(0, Math.min(1, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14))) ** (1 / 2.2);
+export const white = ({ color, intensity, ambient, ambientIntensity }) => [0, 1, 2].map(i => film(color[i] * intensity * 0.65 + ambient[i] * ambientIntensity ** 2.2));
+export const DAY = 0.885, KEEP = 0.82;   // KEEP: how much of the garden's dimming she takes, so she still reads as pink at night
 export const STAGE = { day: [1, 1, 1], night: [0.86, 0.84, 0.94] };
 
 export function feltStudio(app, camera, fov) {
