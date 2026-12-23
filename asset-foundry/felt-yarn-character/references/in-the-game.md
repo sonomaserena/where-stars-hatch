@@ -44,7 +44,7 @@ her.tint('skin', [0.12, 0.05, 0.03]);                     // a new dye, in linea
 
 ## Hats
 
-`hats` under "acting" in the character file, one for each season, named for it. `act.py` finds the top of their hair and knits a dome over it in their own yarn: `wide`, `deep` and `middle` place it, `top` and `full` shape it, `tuck` draws the crown in above the brim. The hair is measured and never moved. Look from behind and above for hair coming through. A turned-up brim needs ribs that wrap over both edges, or it looks like fringe.
+`hats` under "acting" in the character file, one for each season, named for it. `act.py` finds the top of their hair and knits a dome over it in their own yarn: `wide`, `deep` and `middle` place it, `top` and `full` shape it, `tuck` draws the crown in above the brim. The hair is measured and never moved. A shape the dome can't make takes a `profile` instead, and `drop` ends columns partway in on a broad crown. `perch` is where somebody small can stand, from the head bone. Try a stand-in of the right size on it before calling it done, with the head bowed too. Look from behind and above for hair coming through. A turned-up brim needs ribs that wrap over both edges, or it looks like fringe.
 
 ## Checked so far
 

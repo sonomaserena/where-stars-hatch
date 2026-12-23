@@ -654,3 +654,14 @@ It doesn't authorize spending beyond Muse's subscription.
 - **She wears it all winter.** Until the other three are made she goes bareheaded in spring, summer and autumn. To see it, choose Winter in the Test room.
 - **The pompom wobbles** when she walks and settles when she stops. It stays still with motion reduced.
 - **For the next hats:** `hats` in her character file. The knitted dome in `act.py` will do for the beret. The rose felt and the straw need a brim and a weave of their own. Button stands on the beret.
+
+## D-086 · The beret, and Button on his own
+
+**December 22, 2026. Founder direction.** Serena said yes to the beret with her buns showing. She worried it would all fit together awkwardly with Button on top, and asked whether he should be made on his own. He should.
+
+- **Button is his own character,** with his own model, sheet (CH-03), clips and ledger entry. He's never part of Mrs. Birdsong's model or her hats, so he can hop down, fly and carry letters.
+- **Her buns show under every hat.** This settles the two panels on CH-02 that disagreed.
+- **The beret is shaped for him.** Low, broad and level where he stands, with the stalk behind. A rough stand-in bird was tried on it, 0.30 tall with his tuft, a little under half a bunny hatchling. He sat clear of the stalk and stayed put when she bowed her head. The stand-in isn't in the game.
+- **His size is a starting point.** His two drawings on the beret give about 0.25 to 0.30. The "Relative size" panel gives nearer 0.40 and says it's approximate. Settle it when he's made.
+- **Where he can stand** is `perch` under each hat in her character file, measured from her head bone. In winter the pompom has his spot, so he gets the turned-up brim or the top of a bun.
+- **She wears the beret in autumn.** To see it now, choose Autumn in the Test room.

@@ -159,22 +159,32 @@ for hat, A in ACT.get('hats', {}).items():
     # a knitted dome over her crown, in the model's own space. t: from the rim (0) to the top (1). a: round her head, 0 at her left, a quarter turn at her brow
     hair = np.concatenate([acc(p['attributes']['POSITION'])[np.unique(acc(p['indices']))] for p in mesh['Head']['primitives'] if 'yarn' in G['materials'][p['material']]['name']]); ax, bz, zc, top = A['wide'], A['deep'], A['middle'], A['top']; ang = np.linspace(0, 2 * np.pi, 97)[:-1]; foot = np.stack([ax * np.cos(ang), zc + bz * np.sin(ang)], 1); d_ = cKDTree(hair[:, [0, 2]]).query_ball_point(foot, .035)
     rim = np.array([np.percentile(hair[q, 1], 92) if len(q) else np.nan for q in d_]); rim[(np.sin(ang) < -.15) & (np.abs(foot[:, 0]) > .10)] = np.nan; ok = ~np.isnan(rim); rim = np.interp(ang, ang[ok], rim[ok], period=2 * np.pi); w = np.exp(-np.arange(-10, 11) ** 2 / 26.); rim = np.convolve(np.r_[rim[-10:], rim, rim[:10]], w / w.sum(), 'valid'); rim = (rim + rim[(48 - np.arange(96)) % 96]) / 2 + A['lift']
+    shape = np.array(A['profile'], float) if 'profile' in A else None          # or the outline itself, from the rim up: how wide, how high, both out of 1
+    if shape is not None:
+        kn = np.r_[0, np.cumsum(np.hypot(np.diff(shape[:, 0]) * (ax + bz) / 2, np.diff(shape[:, 1]) * (top - rim.mean())))]; kn /= kn[-1]; fine = np.linspace(0, 1, 201); sm = np.stack([np.interp(fine, kn, shape[:, k]) for k in (0, 1)], 1); w2 = np.exp(-np.arange(-9, 10) ** 2 / 30.); w2 /= w2.sum(); pad_ = np.r_[2 * sm[0] - sm[9:0:-1], sm, sm[-2:-11:-1] * [-1, 1]]; sm = np.stack([np.convolve(pad_[:, k], w2, 'valid') for k in (0, 1)], 1); sm[-1] = [0, sm[-1, 1]]
     def dome(t, a):
+        if shape is not None:
+            t = np.asarray(t, float); y0 = np.interp(np.mod(a, 2 * np.pi), np.r_[ang, 2 * np.pi], np.r_[rim, rim[0]]); c_, h = (np.interp(t, fine, sm[:, k]) for k in (0, 1)); h = h + np.minimum(t, 0) * .8; even = bump(np.clip(h * 1.15, 0, 1)); y1 = y0 + (rim.mean() - y0) * even; return np.stack([ax * c_ * np.cos(a), y1 + (top - y1) * h, zc + bz * np.sin(a) * c_ + A['back'] * h.clip(0)], -1)          # level on top, however the rim dips
         q = np.clip(t, -.2, 1) * np.pi / 2; c_ = np.cos(q).clip(0) ** A['full']; y0 = np.interp(np.mod(a, 2 * np.pi), np.r_[ang, 2 * np.pi], np.r_[rim, rim[0]]); c_ = c_ * (1 - A['tuck'] * bump(np.clip((t - A['brim']['to'] * .55) / (A['brim']['to'] * .45), 0, 1)) * (1 - np.clip(t, 0, 1)) ** .5); return np.stack([ax * c_ * np.cos(a), y0 + (top - y0) * np.sin(q), zc + (bz * np.sin(a)) * c_ + A['back'] * np.sin(q).clip(0)], -1)
     def skin_(t, a, up=0.):
         t, a = np.broadcast_arrays(np.asarray(t, float), np.asarray(a, float)); e = .012; du = dome(np.minimum(t + e, .995), a) - dome(np.minimum(t, .975) - e, a); da_ = dome(np.minimum(t, .985), a + e) - dome(np.minimum(t, .985), a - e); n = np.cross(du, da_); n /= np.linalg.norm(n, axis=-1)[..., None] + 1e-9; o = np.sign(np.einsum('...i,...i->...', n, dome(np.minimum(t, .98), a) - [0, 1.6, zc]))[..., None]; n = n * o; return dome(t, a) + n * np.asarray(up)[..., None], n
-    c0, pr, per, _ = patch('Body', 'Ribbing', A.get('from', 'Hand.L'), lambda q, v: (np.hypot(q[:, 0], q[:, 2]) < .24) & (np.abs(q[:, 1]) < .1) & (v[:, 0] > .4)); cloth, fluff = dye('Knit', A['colour']), dye('Silver yarn', A['pompom']['colour']); parts = []
+    c0, pr, per, _ = patch('Body', 'Ribbing', A.get('from', 'Hand.L'), lambda q, v: (np.hypot(q[:, 0], q[:, 2]) < .24) & (np.abs(q[:, 1]) < .1) & (v[:, 0] > .4)); cloth = dye('Knit', A['colour']); fluff = dye('Silver yarn', A['pompom']['colour']) if 'pompom' in A else None; parts = []
     def sheet(ts, ups, m_=72):                    # solid cloth behind the stitches, so nothing shows between them
         T, U = np.array(ts), np.array(ups); t, a = np.meshgrid(np.arange(len(T)), np.linspace(0, 2 * np.pi, m_ + 1), indexing='ij'); v, n = skin_(T[t.ravel()], a.ravel(), U[t.ravel()]); f = np.array([[i * (m_ + 1) + j + d for d in e] for i in range(len(T) - 1) for j in range(m_) for e in ((0, 1, m_ + 1), (1, m_ + 2, m_ + 1))]); parts.append((v, n, c0 + pr * np.c_[(np.abs(a.ravel() / np.pi - 1) - .5) * .8, (np.linspace(0, 1, len(T))[t.ravel()] - .5) * .8], outward(v, n, f)))
     girth = lambda t: np.linalg.norm(np.diff(dome(np.full(97, t), np.linspace(0, 2 * np.pi, 97)), axis=0), axis=1)
-    def column(j, cols, t0, t1, rows, up, lean, fat):
+    def column(j, cols, t0, t1, rows, up, lean, fat, sides=7):
         a = (j + .5) / cols * 2 * np.pi; half = np.pi / cols
         for i in range(rows):
             for g in (-1, 1):
-                k = np.array([0, .18, .42, .68, .88, 1.]); t = t0 + (t1 - t0) * (i + 1.42 * k - .20) / rows; g_ = np.interp(np.mod(a, 2 * np.pi), np.linspace(0, 2 * np.pi, 97)[:-1] + .03, girth(float(np.clip(t.mean(), 0, .97)))) * 96 / cols; wob = rng.normal(0, .035, 2)
-                c, n = skin_(t.clip(-.1, .985), a + g * half * (lean[0] + (lean[1] - lean[0]) * k ** .8) + half * wob[0], up + g_ * (.06 + .13 * np.sin(k * np.pi))); parts.append(yarn(c, n, g_ * fat * (1 + wob[1]) * np.array([.45, .85, 1.05, 1.02, .80, .35]), 7))
+                k = np.array([0, .18, .42, .68, .88, 1.]) if sides < 8 else np.array([0, .06, .18, .32, .5, .68, .84, .95, 1.]); t = t0 + (t1 - t0) * (i + 1.42 * k - .20) / rows; g_ = np.interp(np.mod(a, 2 * np.pi), np.linspace(0, 2 * np.pi, 97)[:-1] + .03, girth(float(np.clip(t.mean(), 0, .97)))) * 96 / cols; wob = rng.normal(0, .035, 2)
+                c, n = skin_(t.clip(-.1, A.get('close', .985)), a + g * half * (lean[0] + (lean[1] - lean[0]) * k ** .8) + half * wob[0], up + g_ * (.06 + .13 * np.sin(k * np.pi))); parts.append(yarn(c, n, g_ * fat * (1 + wob[1]) * (np.array([.45, .85, 1.05, 1.02, .80, .35]) if sides < 8 else np.array([.10, .55, .88, 1.04, 1.08, 1.02, .84, .52, .10])), sides))
     B = A['brim']; sheet(np.linspace(0, .985, 14), np.full(14, 0.))
-    for j in range(A['columns']): column(j, A['columns'], B['to'] - .05, .97, A['rows'], .004, (.74, .14), .25)
+    if 'drop' not in A:
+        for j in range(A['columns']): column(j, A['columns'], B['to'] - .05, A.get('close', .97), A['rows'], .004, (.74, .14), .25)
+    else:                                         # a broad flat crown: every V opens upward, and columns end partway in, as a knitter would decrease
+        D_ = A['drop']
+        for t0_, t1_, div in ((B['to'] - .085, D_[0], 1), (D_[0] - .02, D_[1], 2), (D_[1] - .02, A['close'], 4)):
+            for j in range(A['columns'] // div): column(j, A['columns'] // div, t0_, t1_, max(1, round(A['rows'] * (t1_ - t0_))), .004, (.10, .66), .225, 8)
     th = B['thick']; k = np.linspace(0, 2 * np.pi, 15); mid_t = B['to'] / 2; sheet(mid_t + (mid_t + .012) * -np.cos(k), th * .5 + th * .55 * np.sin(k), 96)          # the turned-up band, padded all round
     # its ribs: two strands to a rib, running up from inside the fold, over the front in a chain, and over the top edge
     n_ = 5 * B['rows'] + 9; ks = np.linspace(-.42, 1.40, n_) * np.pi; tall = mid_t + .004
@@ -183,17 +193,22 @@ for hat, A in ACT.get('hats', {}).items():
         for g in (-1, 1):
             face_y = -np.cos(ks.clip(0, np.pi)); chain = np.where((ks > 0) & (ks < np.pi), (face_y + 1) / 2 * B['rows'], np.where(ks <= 0, 0, B['rows'])); z = chain % 1; tt = mid_t - tall * np.cos(ks); up = th * .45 + th * .62 * np.sin(ks); front = np.sin(ks).clip(0) ** .5
             c, n = skin_(tt, a + g * half * (.42 + .20 * front * (.5 - z)) + half * ph * .12, up + g_ * .05 * front * np.sin(z * np.pi)); n = n * np.sin(ks)[:, None] + (np.array([0, 1., 0]) * -np.cos(ks)[:, None]); n /= np.linalg.norm(n, axis=1)[:, None]; parts.append(yarn(c, n, g_ * .262 * (1 - .24 * front * (1 - np.sin(z * np.pi)) ** 2), 6))
+    if 'stalk' in A:                              # the little tail in the middle of a beret: two strands twisted round each other
+        S_ = A['stalk']; k = np.linspace(0, 1, 15); c = np.array(S_['at']) + np.stack([S_['lean'][0] * k ** 1.6, S_['tall'] * np.sin(k * 1.9) / np.sin(1.571), S_['lean'][1] * k ** 1.6], 1) - [0, .012, 0]
+        for g in (0, np.pi): w3 = k * 11 + g; parts.append(yarn(c + S_['thick'] * .42 * np.stack([np.cos(w3), 0 * k, np.sin(w3)], 1), np.stack([np.cos(w3), 0 * k + .01, np.sin(w3)], 1), S_['thick'] * .72 * np.r_[1.25, 1.1, np.ones(10), .95, .75, .08], 8))
     v, n, uv, f = join(parts); f = outward(v, n, f); piece(f'Hat {hat}', 'Head', v, n, f, cloth, [0, rim.mean(), zc], uv=uv); print(f'hat {hat}', len(f), 'triangles; rim', rim.min().round(3), 'to', rim.max().round(3))
-    # the pompom: short fat ends of yarn, all from one middle, trimmed round by hand and not quite evenly
-    Q_ = A['pompom']; R_ = Q_['radius']; base = dome(np.array(1.), np.array(0.)); mid_ = base + [0, R_ * .62, 0]; m_ = Q_['ends']; i = np.arange(m_) + .5; ph, go_ = np.arccos(1 - 2 * i / m_), np.pi * (1 + 5 ** .5) * i; dr_ = np.stack([np.sin(ph) * np.cos(go_), np.cos(ph), np.sin(ph) * np.sin(go_)], 1) + rng.normal(0, .07, (m_, 3)); dr_ /= np.linalg.norm(dr_, axis=1)[:, None]; dr_ = dr_[dr_[:, 1] > -.80]; parts = []; r0 = R_ * np.sqrt(4 * np.pi / m_) * .56
-    for q in dr_:
-        side_ = np.cross(q, rng.normal(size=3)); side_ /= np.linalg.norm(side_); L_ = R_ * rng.uniform(.93, 1.05); k = np.array([.35, .62, .84, .96, 1.]); c = mid_ + q * (L_ * k)[:, None] + side_ * (R_ * .10 * rng.uniform(-1, 1) * k ** 2)[:, None]; parts.append(yarn(c, np.tile(side_, (5, 1)), r0 * rng.uniform(.9, 1.12) * np.array([.7, .95, 1.05, .78, .06]), 7))
-    v, n, uv, f = join(parts); n = n * .55 + (v - mid_) / R_ * .75; n /= np.linalg.norm(n, axis=1)[:, None]; f = outward(v, n, f); piece(f'Pompom {hat}', 'Head', v, n, f, fluff, base, uv=uv); print('pompom', len(f), 'triangles')
-    m_ = A['wool']; ball_ = rng.random(m_) < .45; t_, a_ = np.where(rng.random(m_) < .55, rng.uniform(0, B['to'], m_), rng.uniform(B['to'], .95, m_)), rng.uniform(0, 2 * np.pi, m_); ln, wd, tw = rng.uniform(.018, .042, m_), rng.uniform(.0003, .0006, m_), rng.uniform(0, 2 * np.pi, m_); q0 = rng.normal(size=(m_, 3)); q0 /= np.linalg.norm(q0, axis=1)[:, None]; q0[:, 1] = np.abs(q0[:, 1]); cx = np.cross(q0, rng.normal(size=(m_, 3))); cx /= np.linalg.norm(cx, axis=1)[:, None]; P, N_ = [], []
+    Q_ = A.get('pompom'); R_ = Q_['radius'] if Q_ else 1.; mid_ = np.zeros(3)
+    if Q_:
+        # the pompom: short fat ends of yarn, all from one middle, trimmed round by hand and not quite evenly
+        base = dome(np.array(1.), np.array(0.)); mid_ = base + [0, R_ * .62, 0]; m_ = Q_['ends']; i = np.arange(m_) + .5; ph, go_ = np.arccos(1 - 2 * i / m_), np.pi * (1 + 5 ** .5) * i; dr_ = np.stack([np.sin(ph) * np.cos(go_), np.cos(ph), np.sin(ph) * np.sin(go_)], 1) + rng.normal(0, .07, (m_, 3)); dr_ /= np.linalg.norm(dr_, axis=1)[:, None]; dr_ = dr_[dr_[:, 1] > -.80]; parts = []; r0 = R_ * np.sqrt(4 * np.pi / m_) * .56
+        for q in dr_:
+            side_ = np.cross(q, rng.normal(size=3)); side_ /= np.linalg.norm(side_); L_ = R_ * rng.uniform(.93, 1.05); k = np.array([.35, .62, .84, .96, 1.]); c = mid_ + q * (L_ * k)[:, None] + side_ * (R_ * .10 * rng.uniform(-1, 1) * k ** 2)[:, None]; parts.append(yarn(c, np.tile(side_, (5, 1)), r0 * rng.uniform(.9, 1.12) * np.array([.7, .95, 1.05, .78, .06]), 7))
+        v, n, uv, f = join(parts); n = n * .55 + (v - mid_) / R_ * .75; n /= np.linalg.norm(n, axis=1)[:, None]; f = outward(v, n, f); piece(f'Pompom {hat}', 'Head', v, n, f, fluff, base, uv=uv); print('pompom', len(f), 'triangles')
+    m_ = A['wool']; ball_ = rng.random(m_) < (.45 if Q_ else 0); t_, a_ = np.where(rng.random(m_) < .55, rng.uniform(0, B['to'], m_), rng.uniform(B['to'], .95, m_)), rng.uniform(0, 2 * np.pi, m_); ln, wd, tw = rng.uniform(.018, .042, m_), rng.uniform(.0003, .0006, m_), rng.uniform(0, 2 * np.pi, m_); q0 = rng.normal(size=(m_, 3)); q0 /= np.linalg.norm(q0, axis=1)[:, None]; q0[:, 1] = np.abs(q0[:, 1]); cx = np.cross(q0, rng.normal(size=(m_, 3))); cx /= np.linalg.norm(cx, axis=1)[:, None]; P, N_ = [], []
     for i in range(5):
         z = i / 4; up = np.where(t_ < B['to'], th * 1.25, .012) + .008 + .012 * np.sin(z * 2.2); c, n = skin_((t_ + np.cos(tw) * ln * z * 2.4).clip(0, .97), a_ + np.sin(tw) * ln * z / .3, up); e = q0 + cx * (ln * z / R_)[:, None]; e /= np.linalg.norm(e, axis=1)[:, None]; c = np.where(ball_[:, None], mid_ + e * (R_ * 1.03 + .014 * np.sin(z * 2.4)), c); n = np.where(ball_[:, None], e, n); sd = np.cross(n, cx)
         for g in (-1, 1): P.append(c + sd * (wd * g * (1 - .7 * z))[:, None]); N_.append(n)
-    P, N_ = np.stack(P, 1).reshape(-1, 3), np.stack(N_, 1).reshape(-1, 3); I = (np.arange(m_)[:, None, None] * 10 + np.array([[2 * i + e for e in t] for i in range(4) for t in ((0, 1, 2), (1, 3, 2))])[None]).reshape(-1, 3); piece(f'Hat wool {hat}', 'Head', P, N_, I, 'Loose wool', col=np.repeat(np.where(ball_[:, None], lin(Q_['wool']), lin(A['woolColour'])) * rng.uniform(.85, 1.08, m_)[:, None], 10, 0))
+    P, N_ = np.stack(P, 1).reshape(-1, 3), np.stack(N_, 1).reshape(-1, 3); I = (np.arange(m_)[:, None, None] * 10 + np.array([[2 * i + e for e in t] for i in range(4) for t in ((0, 1, 2), (1, 3, 2))])[None]).reshape(-1, 3); piece(f'Hat wool {hat}', 'Head', P, N_, I, 'Loose wool', col=np.repeat(np.where(ball_[:, None], lin(Q_['wool'] if Q_ else A['woolColour']), lin(A['woolColour'])) * rng.uniform(.85, 1.08, m_)[:, None], 10, 0))
 
 while len(blob) % 4: blob.append(0)
 G['buffers'][0]['byteLength'] = len(blob); js = json.dumps(G, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)

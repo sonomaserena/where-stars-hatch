@@ -75,11 +75,11 @@
     {
       "id": "mrs-birdsong",
       "model": "assets/residents/mrs-birdsong.glb",
-      "sha256": "0a7a76e519c27e5bf03798364ab3e8a5b976d67456821703f2dcb5b6b16af948",
+      "sha256": "7fff9fe04a9f5196a9705f8a2166ccb495430160983902177abd2496e36982d4",
       "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
       "state": "matches",
-      "note": "Serena, on her phone in the game, December 22, 2026: “She comes out well and the expressions and movements are noticeable.” Earlier that evening, before her faces: “She’s pretty good actually!” Her body is D-082 and D-083, her faces, finger and cuff D-084. Her winter hat (D-085) came after, and Serena hasn't seen it yet. Still missing against the sheet: the rose felt hat, the straw hat, the beret and Button. The single-page build is too small to hold her and still shows the tinted doll."
+      "note": "Serena, on her phone in the game, December 22, 2026: “She comes out well and the expressions and movements are noticeable.” Earlier that evening, before her faces: “She’s pretty good actually!” Her body is D-082 and D-083, her faces, finger and cuff D-084. Her winter hat (D-085) and beret (D-086) came after, and Serena hasn't said how they look yet. Still missing against the sheet: the rose felt hat and the straw hat. Button gets a model of his own. The single-page build is too small to hold her and still shows the tinted doll."
     }
   ]
 }
