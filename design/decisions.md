@@ -735,4 +735,15 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Made in the same loose wool as her skin,** since they're felt and straw and not knitting (`experiments/felt-birdsong-skin/hats.py`, no Meshy credits). They come as two small files, and a phone fetches only the one in season (200 KB or 548 KB). Her own model is unchanged.
 - **Different from the sheet:** the brims pass in front of her buns and touch them at the sides. They cast no shadow on her hair.
 - **To see them:** Test room, "Season".
-- **Waiting for Serena's look in the game.** With that, she's finished. Not checked on a phone.
+- **Accepted.** Serena, in the game, December 23, 2026: "She looks good."
+
+## D-093 · Her hair and hats get a later pass
+
+**December 23, 2026. Founder direction.** Serena, of Mrs. Birdsong: "I kind of want to focus on the quality of the hats (particularly the winter one) and her hair because something about them seem to contrast too harshly with her skin like they don't belong together." It isn't urgent, and it's to be circled back to. It's step 04R in the [rollout](visual-rollout.md), before anyone else is given hair or knitting.
+
+- **Why they clash.** Her skin is thousands of loose fibres. Her hair, beret and winter hat are smooth shapes with a picture of yarn on them, so they catch the light like clay beside wool. CH-02 draws everything in one hand: the same fine pale fibres run over the skin, the hair and the hats. [The sheet above, the game below](../experiments/felt-birdsong-skin/hair-and-hats-before.jpg).
+- **Winter hat, first.** The ribs are big and bare. The sheet has rows of small stitches with pale wool showing in them, a greyer slate blue, and a smaller hat sitting between the buns with a soft edge. Ours is wide, and its edge is jagged.
+- **Beret.** The same bareness and jagged edge, and a stronger purple than the sheet's dusty plum.
+- **Hair.** The sheet has fine strands drawn all along each lock. Ours has lost most of them and reads as smooth ribbons, with dark lines between.
+- **How.** Lay the same loose wool along each lock and stitch, and bring the colours and shading to the sheet. Remake the two knitted hats the way the spring and summer ones were made. Then check all four hats and the hair against her skin together, by day, dusk and night.
+- **What stays.** The shape of her hair never changes. Her skin, face, sweater and trousers stay as accepted. This reopens the locked numbers for her hair and knitted hats only, and only at that step.
