@@ -870,7 +870,7 @@ The house can't solve Mr. Birdsong. There's never a second shadow in the window,
 
 **Built the same day, and waiting for Serena to see it.** Serena: "you can work through Mrs. Birdsong without stopping to ask." In the test room, under The evening, "Which Mrs. Birdsong" offers the new one. Everyone's own garden still has the first one.
 
-- **Weight:** 301,957 triangles, and 335,841 with the winter hat, her heaviest. The Angler is 335,877 and the first Mrs. Birdsong 429,544.
+- **Weight:** 301,957 triangles, and 333,029 with the summer hat, her heaviest. The Angler is 335,877 and the first Mrs. Birdsong 429,544.
 - **Movements of her own:** she sits down, knits with two needles, turns a page, puts her eye to the telescope with a hand on its brass knob, straightens her hat when she has nothing to do, and waves. She keeps all nine faces and six gestures.
 - **Changed around her:** her walk is slower (.42 a second, where the first has .75) so her boots don't slide, the seat of her chair starts further back, and the telescope has a brass knob on a soft cable. All three come only with the new one.
 - **Hair and hats:** her hair is her sculpt's own, and no strand moved in the felting. All four hats were made for it.

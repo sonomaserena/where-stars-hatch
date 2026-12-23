@@ -29,6 +29,14 @@ def knit(h, at, rows, N, size, col, rng, wool=.9, lean=.42, fat=1., halve=.030):
                 d = u(up * np.cos(lean) + ro * s * np.sin(lean)); c = p + ro * s * w * .46 + out * .003 * rng.normal(); tone = col * (1 + rng.normal(0, .035))
                 leaf(h, c, d, out, size * 1.42, w * .60 * fat, min(w * .62, .020) * fat, tone, .97, wool)
 
+def ribs(h, at, lo, hi, N, size, col, rng, wool=.9):
+    """a band's upright ribs, as drawn: plump cords side by side from one edge to the other, each a little uneven, like spun yarn"""
+    t = np.linspace(lo, hi, 8)
+    k = np.tile(.42 + .66 * ease(.05, .85, np.sin(np.linspace(0, 2 * np.pi, 8, False))), 8)
+    for j in range(N):
+        a = 2 * np.pi * (j + .5) / N; P = [at(float(x), a) for x in t]; w = np.linalg.norm(at(.5 * (lo + hi), a + np.pi / N)[0] - at(.5 * (lo + hi), a - np.pi / N)[0])
+        r = np.minimum(size, w * .60) * np.array([.62, .93, 1, 1, 1, 1, .93, .62]) * (1 + .07 * np.sin(np.arange(8) * 2.4 + j * 1.9)); h.add(*tube(np.array([x[0] - x[1] * .004 for x in P]), r, 8, face=np.array([x[1] for x in P])), (col * (1 + rng.normal(0, .04)))[None] * k[:, None], .25 + .74 * k, wool)          # darker where two cords meet
+
 def surface(point):
     """a hat's outline as at(t, a)"""
     def at(t, a, e=.004):
@@ -41,7 +49,7 @@ def under(h, rings, col):
 
 def winter():
     """slate blue, a folded brim of small ribs, and a cream pompom; it sits down between her buns"""
-    rng = np.random.default_rng(11); h = Hat(); s = Seat(.318, .250, .118, 1.782, 1.826, 2.062, .74, .02, .004); a = np.linspace(0, 2 * np.pi, 64, False); BLUE = rgb('#6f7a97'); PALE_ = rgb('#8f99b2')
+    rng = np.random.default_rng(11); h = Hat(); s = Seat(.318, .250, .118, 1.782, 1.826, 2.062, .74, .02, .004); a = np.linspace(0, 2 * np.pi, 64, False); BLUE = rgb('#636b84'); PALE_ = rgb('#7d859c')
     crown = lambda t, w: s.crown(t, w); at = surface(crown); shell(h, [s.crown(t, a) - (s.crown(t, a) - [0, 1.80, s.m]) * .045 for t in (.9999, .97, .85, .7, .55, .4, .25, .1, .0)], BLUE * .55, .55)
     knit(h, at, np.r_[np.linspace(.37, .93, 9)], 36, .0215, BLUE, rng)
     # the folded brim: a fat band standing off the crown, rounded at its fold and at its edge
@@ -49,7 +57,7 @@ def winter():
     def band(q, w):
         b = s.edge(0 * np.asarray(w, float), w); e = np.stack([np.cos(w), 0 * np.asarray(w), np.sin(w)], -1); k = s.crown(.37 * np.clip(q, 0, 1), w); return np.stack([k[..., 0], b[..., 1] + np.maximum(H_, s.crown(.43, w)[..., 1] - b[..., 1]) * (q - .06), k[..., 2]], -1) + e * np.asarray(bulge(q))
     shell(h, [band(q, a) - np.stack([np.cos(a), 0 * a, np.sin(a)], 1) * .010 for q in (1.0, .92, .7, .5, .3, .1, 0.)], BLUE * .52, .55); under(h, [band(0., a), s.edge(0 * a, a) * [.93, 1, .93] + [0, .012, .009], s.crown(.3, a) * [.90, 1, .90] + [0, 0, .012]], BLUE * .5)
-    knit(h, surface(band), np.linspace(.08, .90, 5), 44, .0150, BLUE * 1.03, rng, lean=.26, fat=1.06, halve=.01)
+    ribs(h, surface(band), .015, .955, 46, .0235, BLUE * 1.03, rng)
     k = np.linspace(0, 2 * np.pi, 145); q = band(.985, k)
     for g in (0, np.pi): h.add(*tube(q + np.stack([np.cos(k), 0 * k, np.sin(k)], 1) * (.004 + .004 * np.cos(k * 40 + g))[:, None] + UP * (.004 * np.sin(k * 40 + g))[:, None], .0066, 5, face=np.tile(UP, (145, 1))), PALE_, 1., .6)
     # the pompom: ends of cream yarn all round a ball. It has its own small bone at the stalk, so it can bob
@@ -64,12 +72,12 @@ def winter():
 
 def autumn():
     """a plum beret, full over its band, its stitches running in to a little stalk"""
-    rng = np.random.default_rng(12); h = Hat(); s = Seat(.330, .262, .118, 1.780, 1.830, 2.030, .8, .02, .004); a = np.linspace(0, 2 * np.pi, 64, False); PLUM = rgb('#8c4a62')
+    rng = np.random.default_rng(12); h = Hat(); s = Seat(.330, .262, .118, 1.780, 1.830, 2.030, .8, .02, .004); a = np.linspace(0, 2 * np.pi, 64, False); PLUM = rgb('#83455b')
     X = np.array([[.93, -.02], [.95, .07], [.985, .15], [1.075, .27], [1.10, .40], [1.04, .56], [.90, .72], [.70, .85], [.47, .935], [.22, .985], [.0, 1.]]); L = np.r_[0, np.cumsum(np.hypot(*(np.diff(X, axis=0) * [.33, .24]).T))]; L /= L[-1]; fine = np.linspace(0, 1, 201); G = np.stack([gaussian_filter1d(np.interp(fine, L, X[:, i]), 5, mode='nearest') for i in (0, 1)], 1); G[-1, 0] = 0.
     def body(t, w):
         w = np.asarray(w, float); g = np.interp(t, fine, G[:, 0]); y = np.interp(t, fine, G[:, 1]); b = s.edge(0 * w, w)[..., 1]; return np.stack([s.w * g * np.cos(w), b + (s.top - b) * y, s.m + s.d * g * np.sin(w)], -1)
     at = surface(body); shell(h, [body(t, a) - (body(t, a) - [0, 1.80, s.m]) * .045 for t in (.9999, .95, .86, .76, .66, .56, .46, .36, .27, .19, .12, .05, 0.)], PLUM * .50, .5); under(h, [body(0., a), body(0., a) * [.92, 1, .92] + [0, .014, .009], s.crown(.35, a) * [.88, 1, .88] + [0, 0, .014]], PLUM * .45)
-    knit(h, at, [.018, .064, .110, .156], 46, .0140, PLUM * .92, rng, lean=.22, fat=1.04, halve=.01); knit(h, at, np.linspace(.215, .955, 14), 40, .0215, PLUM, rng)
+    ribs(h, at, .004, .185, 52, .0205, PLUM * .92, rng); knit(h, at, np.linspace(.215, .955, 14), 40, .0215, PLUM, rng)
     # her stalk, leaning toward her left as drawn
     q = np.linspace(0, 1, 9); c = np.array([0, s.top - .012, s.m]) + np.stack([.062 * q ** 1.5, .098 * q, -.012 * q], 1); r = .0205 * np.interp(q, [0, .12, .6, .9, 1], [1.5, 1.05, .95, 1.12, .55])
     for g in (0, np.pi): h.add(*tube(c + np.stack([np.cos(q * 9 + g), 0 * q, np.sin(q * 9 + g)], 1) * .0085, r * .80, 7), PLUM * 1.02, 1., .9)
