@@ -331,6 +331,8 @@ export function createRenderer(canvas) {
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;
         if (acts && act) acts.move(act, dt, lid, fresh || !lively); else who.blink(lid);
       };
+      // a spot measured from her head bone, and which way her face is turned: where Button stands
+      const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
       doll.now = acts?.now || {}; doll.wear = season => acts?.wear(season);
       return doll;
     },

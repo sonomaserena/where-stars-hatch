@@ -676,3 +676,18 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Serena, on seeing him, December 22, 2026:** "He's adorable so far." His look is unchanged since.
 - **Then his missing movements were made:** the pebble, the letter, perching with one foot tucked, turning in hops, looking back, shaking off a drip, take-off and landing. She hasn't seen these yet.
 - **Not in the game yet.** Standing on the beret and flying from place to place come with that.
+
+## D-088 · Button joins the hill
+
+**December 22, 2026.** Serena: "He's good to go. Yes proceed."
+
+- **He's in the hosted game with Mrs. Birdsong,** unchanged from his test page. He's 0.30 tall. The single-page build has neither of them.
+- **He rides on her:** on the beret in autumn, on the turned-up brim in winter, and on her bun while she's bareheaded in spring and summer. He stays level when she bows, and holds his wings out when she walks.
+- **He has an evening of his own** (`game/src/core/songbird.js`). He looks about, tucks up a foot, dozes, and now and then flies to his pebble by the table or the back of the empty chair. When she gets up for the telescope he moves to the chair. After dark he mostly sleeps. He won't leave in the middle of her sentence.
+- **He knows her habits,** from Volume I. When her finger goes up he puffs and chirps once. When she lets someone finish, he settles lower. When she studies her cuff, he tips his head with her.
+- **Say hello by tapping him.** The camera leans round so you can see him. He answers once at a time: a look with one eye, one eye opened from sleep, or a foot lifted off the pebble. Each line shows once an evening. All but two are canon.
+- **While Mrs. Birdsong talks, the camera stands a little further back,** so he's in the picture too.
+- **His pebble is his own prop.** He never touches anything a player left.
+- **Motion reduced:** he stays on her and doesn't fly.
+- **To see any of it:** Test room, "Button", with Start set to the hill.
+- **Not made yet:** his questions ("What did you find?"), the drip on the rail, the dock and orchard, the Angler's bench, his page in Look Closer, and carrying gifts between players, which waits for shared gardens.

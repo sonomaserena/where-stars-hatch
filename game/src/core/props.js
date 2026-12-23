@@ -218,6 +218,11 @@ export function appleMesh(colour = '#cf6f78') {
   ellipsoid(mb, LOCAL, [0.035, 0.13, 0], [0.04, 0.008, 0.02], hex('#6e9a5e'), 6);
   return mb.finish();
 }
+// Button's pebble, as big as he is wide apart in the feet: dull, with one pale fleck on its side. s: his own size
+export function pebbleMesh(s) {
+  const mb = new MeshBuilder(); ellipsoid(mb, LOCAL, [0, 0.15 * s, 0], [0.44 * s, 0.17 * s, 0.33 * s], hex('#8f8a83'), 16);
+  ellipsoid(mb, LOCAL, [0.20 * s, 0.20 * s, 0.20 * s], [0.09 * s, 0.05 * s, 0.09 * s], hex('#e9dfc8'), 8); return mb.finish();
+}
 // something a shaken tree lets go of: a blossom petal or a leaf, flat in its own xz plane
 export function flakeMesh(colour, size = 0.035) {
   const mb = new MeshBuilder();

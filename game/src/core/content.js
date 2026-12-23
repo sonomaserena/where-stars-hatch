@@ -330,6 +330,17 @@ export const EVENING_END = {
   ].filter(Boolean),
 };
 
+// Button, her songbird. He's described and never translated (Volume I, "Button", section B). Each line shows at most once
+// an evening, and only when you say hello to him. All canon but `first` and `asleepLate`.
+export const BUTTON = {
+  first: 'This is Button, Mrs. Birdsong’s songbird. He looks you over with one eye.',
+  tucked: 'Button glances up. One foot stays tucked.',
+  asleep: 'One eye opens. The other gets the afternoon off.',
+  asleepLate: 'One eye opens. The other has already gone to bed.',
+  pebble: 'He takes his foot off it, just long enough for you to see.',
+  beside: 'The pebble lies still. Button settles beside you.',
+};
+
 // Mrs. Birdsong on the stargazing hill. Lines are canon from Volume I ("Mrs. Birdsong", sections B–E and
 // the household mystery) unless marked new; new lines follow her voice rules. Her ordinary pool keeps
 // her rough 70/30 everyday-to-guidance rhythm. The chart question (D-022) is always on offer once there are charts.

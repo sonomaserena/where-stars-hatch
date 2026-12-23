@@ -1,15 +1,14 @@
 // Button's test page: drawn by the game's own engine and felt studio, so what's seen here is what the game will draw.
 import { Application, Entity, Color, TONEMAP_NONE, GAMMA_NONE, RESOLUTION_AUTO, FILLMODE_FILL_WINDOW } from 'playcanvas';
 import { feltStudio } from '../../game/src/render/felt.js';
-import { buttonCloth } from './cloth.js';
-import { buttonParts, rig, FACES, HOP, PEBBLE, hop, fly, nap, idle, between, turning, back as lookBack, shiver, perched, pebbling, posting, letterAt } from './button.js';
+import { buttonParts, rig, FACES, HOP, PEBBLE, hop, fly, nap, idle, between, turning, back as lookBack, shiver, perched, pebbling, posting, letterAt } from '../../game/src/core/felt-button.js';
 import { pebble, rail, letter } from './props.js';
 import b64 from './felt-button.b64';
 
 const canvas = document.getElementById('c'), FOV = 24, app = new Application(canvas, { graphicsDeviceOptions: { antialias: true, alpha: false, powerPreference: 'high-performance' } });
 app.graphicsDevice.maxPixelRatio = Math.min(2, window.devicePixelRatio || 1); app.setCanvasFillMode(FILLMODE_FILL_WINDOW); app.setCanvasResolution(RESOLUTION_AUTO);
 const cam = new Entity('camera'); cam.addComponent('camera', { clearColor: new Color(253 / 255, 238 / 255, 220 / 255), fov: FOV, nearClip: 0.1, farClip: 60, toneMapping: TONEMAP_NONE, gammaCorrection: GAMMA_NONE }); app.root.addChild(cam);
-const P = buttonParts(Uint8Array.from(atob(b64), c => c.charCodeAt(0))), studio = feltStudio(app, cam, FOV, { button: buttonCloth }); studio.stage(true, 'day');
+const P = buttonParts(Uint8Array.from(atob(b64), c => c.charCodeAt(0))), studio = feltStudio(app, cam, FOV); studio.stage(true, 'day');
 const me = studio.build({ felt: () => P, scale: 1, floor: 0 });
 let yaw = 0.42, pitch = 0.10, zoom = 1, spin = 0, back = 1;
 function view() {

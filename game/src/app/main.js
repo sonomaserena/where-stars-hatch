@@ -5,13 +5,15 @@ import { v, basisQuat, quatAxis, quatMul, tangent } from '../core/math.js';
 import { RADIUS, buildPlanet, buildDecor, DECOR_COUNTS, DOCK, PLACES, ORCHARD, TREES, COTTAGE_FRAME } from '../core/world.js';
 import { place } from '../core/mesh.js';
 import { createGame, FAVOURITE } from '../core/game.js';
+import { SIZE, along, perchFor, STITCH } from '../core/songbird.js';
+import { buttonParts, rig } from '../core/felt-button.js';
 import { screenRay, pick } from '../core/movement.js';
 import { prepareCreature, creaturePose, modelFor, BUDLINGS, makeTrail } from '../core/creatures.js';
 import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL, BOND, GROWTH } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -94,6 +96,8 @@ const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; }
 // Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
 const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm'].map(k => window.__asset(k)))
   .then(([model, grain, js, wasm]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes })).catch(err => { console.error(err); return null; });
+// and Button, who is small enough to come along with her
+const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
 mark('titleShown');
 
 // the births come first: a new garden starts from them, and a garden from before the charts is asked
@@ -191,6 +195,12 @@ async function begin(g) {
       her.wear(SEASON); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
   });
+  // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
+  herself.then(() => buttonReady).then(async bytes => {
+    if (!bytes || !parts.bird.live) return;
+    try { const P = buttonParts(bytes); parts.button = await R.loadCreature(null, { felt: () => P, scale: SIZE, floor: 0 }); parts.buttonX = P.X; parts.button.show(false); parts.pebble = R.node(pebbleMesh(SIZE), 'prop'); parts.pebble.show(false); mark('buttonReady'); }
+    catch (err) { console.error(err); errors.push('Button: ' + (err.message || err)); }
+  });
   await Promise.race([herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
@@ -203,7 +213,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place, button: TRY.button } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -542,6 +552,7 @@ function draw(f, dt = 1 / 60) {
     for (const n of [P.knitting, P.book]) n.local([m(0), m(1), m(2)], [r(0) / l, r(1) / l, r(2) / l, r(3) / l]);
   }
   P.birdSeen = Bd.show;
+  if (P.button) drawButton(f.button);
   P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);
   // hatchling: the group carries position, turn and squash; ears and eyes move inside it
@@ -661,6 +672,16 @@ addEventListener('pointerdown', e => { if (closerOffer && !closerOffer.contains(
 // and its field notes sit beside it. The stage stands well away from the planet, on its own layer.
 const SPOT = { at: [0, 40, 0] };
 const spot = { open: false, yaw: 0, tYaw: 0, zoom: 0, tZoom: 0, t: 0, wiggle: 0, eyes: 1, blinkAt: 0, ears: [0, 0], earT: [0, 0], pointers: new Map(), pinch: 0, moved: 0 };
+// Button, on her hat, at one of his spots or in the air between them. Only the picture knows where her hat is just now:
+// he stands level on it whichever way she bows, and turns with her.
+function drawButton(b) {
+  const P = parts; P.button.show(b.show); P.pebble.show(b.show); if (!b.show) return;
+  P.pebble.set(b.pebble.pos, b.pebble.quat);
+  const place = a => { if (a !== 'hat') return a; const { pos, ahead } = P.bird.crown(perchFor(SEASON)), n = v.norm(pos); return { pos: v.add(pos, v.mul(n, STITCH(SEASON))), quat: basisQuat(n, tangent(ahead, n)) }; };
+  const a = place(b.from), at = b.to ? along(a, place(b.to), b.k) : a, { turns, chest, more } = rig(P.buttonX, b.pose);
+  more.shade = b.shade; P.button.pose(turns, chest, more); P.button.set(at.pos, at.quat);
+  game.button.seen(v.add(at.pos, v.mul(v.norm(at.pos), 0.13)));
+}
 // the test room's choice for Mrs. Birdsong: a face held, or a gesture over and over with a rest between
 let birdHeld = null;   // local checks stop her at one moment: __wsh.tryBird('mend', 3)
 function birdTry(t) {

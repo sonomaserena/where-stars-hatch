@@ -183,6 +183,8 @@ export function createAudio() {
     angler: () => { const n = 4 + (Math.random() * 3 | 0); for (let i = 0; i < n; i++) voice(140 + Math.random() * 70, { type: 'sine', attack: 0.02, hold: 0.03, release: 0.12, gain: 0.11, bus: voiceBus, cutoff: 900, when: i * 0.13, glide: 120 + Math.random() * 80 }); },
     // brief rising whistles for Mrs. Birdsong: two or three soft notes, each gliding up
     birdsong: () => { const n = 2 + (Math.random() * 2 | 0); for (let i = 0; i < n; i++) { const f = 620 + Math.random() * 120 + i * 40; voice(f, { type: 'sine', attack: 0.03, hold: 0.05, release: 0.16, gain: 0.05, bus: voiceBus, cutoff: 2600, when: i * 0.2, glide: f * 1.32 }); } },
+    // one or two quick high notes for Button
+    button: () => { const n = 1 + (Math.random() * 2 | 0), f0 = 1900 + Math.random() * 350; for (let i = 0; i < n; i++) voice(f0 + i * 180, { type: 'sine', attack: 0.006, hold: 0.015, release: 0.09, gain: 0.04, bus: voiceBus, cutoff: 5000, when: i * 0.12, glide: f0 * 1.4 }); },
     trill: () => { for (let i = 0; i < 5; i++) voice(980 + (i % 2) * 160, { type: 'sine', attack: 0.01, release: 0.07, gain: 0.035, bus: voiceBus, when: i * 0.055 }); },
   };
 

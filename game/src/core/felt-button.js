@@ -1,9 +1,9 @@
 // Button (CH-03), Mrs. Birdsong's songbird: his marking, his wool and rope, his faces, and how he moves. No engine in
-// here; cloth.js draws him, in the game's own felt studio (game/src/render/felt.js). The art leads: match CH-03, not
-// this file. He stands on y = 0, faces +z, and his own left is +x.
-import { readGlb } from '../../game/src/core/creatures.js';
-import { read, needle, measure, spline } from '../../game/src/core/felt.js';
-import { v, basisQuat, quatAxis, quatMul, smooth, clamp } from '../../game/src/core/math.js';
+// here; src/render/felt-button.js draws him, in the studio in felt.js. Where he is and why is in songbird.js. Made in
+// experiments/felt-button, whose test page uses these same two files. The art leads: match CH-03, not this file. He stands on y = 0, faces +z, and his own left is +x.
+import { readGlb } from './creatures.js';
+import { read, needle, measure, spline } from './felt.js';
+import { v, basisQuat, quatAxis, quatMul, smooth, clamp } from './math.js';
 
 export const NF = 12, HEIGHT = 3.5;
 const c255 = (...a) => a.map(x => x / 255);
@@ -17,7 +17,7 @@ export function buttonParts(bytes) {
 }
 
 // ---------- his marking: two round cream cheeks meeting in a V over the beak, and a cream breast ----------
-// How far inside the cream a point is, in his own units. cloth.js has the same sum for the felt underneath.
+// How far inside the cream a point is, in his own units. src/render/felt-button.js has the same sum for the felt underneath.
 export const DISC = [0.62, 1.93, 0.64, 0.47], EDGE = [[0.20, 3.3], [0.33, 2.05], [0.50, 1.55], [0.75, 1.24], [1.2, 1.08], [1.55, 1.18], [1.9, 1.22]];
 export function cream(x, y, z) {
   const th = Math.atan2(Math.abs(x), z), disc = (1 - Math.hypot((th - DISC[0]) / DISC[2], (y - DISC[1]) / DISC[3])) * 0.5;
@@ -80,9 +80,9 @@ export function buttonYarn({ coat, X }) {
 //   y lift, px pitch, rz roll: all of him     by bz bodies up and forward, bx pitch, br roll, sq squash (+ is flatter), puff
 //   hx nod, hy turn, hz tilt, hd head sinks   open 0..1 the wing spreads, beat -1..1 down and up, lift its hem rises, wrap round his front
 //   tb tuft bends back(-) or forward, ts to the side, flop over    tl tail lifts, tf fans    tuck feet, reach forward, foot his left one lifted
-//   z along the ground, turn all of him about, tucked his left foot up in his belly, grip toes round a rail, shake side to side
+//   z along the ground, turn all of him about, tucked his left foot up in his belly, grip toes round a rail, shake side to side, wake his left eye while the other sleeps
 //   jaw opens, lid, cheek (closing as a smile), size, blush, air (for the shadow)
-const KEYS = ['y', 'px', 'rz', 'by', 'bz', 'bx', 'br', 'sq', 'puff', 'hx', 'hy', 'hz', 'hd', 'open', 'beat', 'lift', 'wrap', 'tb', 'ts', 'flop', 'tl', 'tf', 'tuck', 'reach', 'foot', 'jaw', 'lid', 'cheek', 'size', 'blush', 'air', 'turn', 'z', 'tucked', 'grip', 'shake'];
+const KEYS = ['y', 'px', 'rz', 'by', 'bz', 'bx', 'br', 'sq', 'puff', 'hx', 'hy', 'hz', 'hd', 'open', 'beat', 'lift', 'wrap', 'tb', 'ts', 'flop', 'tl', 'tf', 'tuck', 'reach', 'foot', 'jaw', 'lid', 'cheek', 'size', 'blush', 'air', 'turn', 'z', 'tucked', 'grip', 'shake', 'wake'];
 export const still = (o = {}) => { const p = {}; for (const k of KEYS) p[k] = o[k] || 0; return p; };
 export const between = (a, b, t) => { const p = {}; for (const k of KEYS) p[k] = a[k] + (b[k] - a[k]) * t; return p; };
 const S = Math.sin, PI = Math.PI, ez = (a, b, x) => smooth((x - a) / (b - a)), bell = (a, b, c, x) => Math.min(ez(a, b, x), 1 - ez(b, c, x));
@@ -173,7 +173,8 @@ export function rig(X, p) {
     const lifted = k === 'L' ? p.foot : 0; const up = k === 'L' ? p.tucked : 0; turns['foot.' + k] = [-p.reach * 0.7 + p.tuck * 0.55 + lifted * 0.10 + up * 0.25, 0, 0]; shifts['foot.' + k] = [m * -0.02 * p.tuck - lifted * 0.10 - up * 0.10 - p.grip * 0.09, p.tuck * 0.10 + lifted * 0.42 - p.wrap * 0.02 + up * 0.47, lifted * 0.66 + p.reach * 0.12 + p.tuck * 0.03 + up * 0.66]; turns['toes.' + k] = [p.tuck * 0.75 + lifted * 0.80 + up * 0.70 + p.grip * 0.95 * (1 - up), 0, 0];
   }
   const lid = smooth((p.lid - 0.2) / 0.7), e = [lid * (1 - p.cheek), p.cheek, 0, 0, 1 + p.size];
-  return { turns, chest: null, more: { shifts, sizes, spins, face: [...e, ...e, p.blush, p.jaw], air: p.air, asleep: 0 } };
+  const left = [lid * (1 - p.cheek) * (1 - p.wake), ...e.slice(1)];
+  return { turns, chest: null, more: { shifts, sizes, spins, face: [...left, ...e, p.blush, p.jaw], air: p.air, asleep: 0 } };
 }
 
 // Where the letter is: hanging from the tip of his beak by its corner, or lying on the ground where he let it go.

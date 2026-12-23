@@ -42,6 +42,7 @@ export const CHOICES = {
   moon: ['Moon', [['half', 'Half Moon'], ['crescent', 'Crescent'], ['full', 'Full Moon'], ['none', 'No Moon']]],
   evening: ['Evening', [['first', 'The very first'], ['pause', 'Later: Angler resting, Mrs. Birdsong knitting'], ['snag', 'Later: Angler’s line snagged, Mrs. Birdsong reading']]],
   bird: ['Mrs. Birdsong', [['', 'Whatever the moment brings'], ['glad', 'Glad you came'], ['doubt', 'A doubtful alibi'], ['finish', 'Letting you finish'], ['laugh', 'Private laugh'], ['interrupt', 'About to interrupt, finger up'], ['letFinish', 'Finger up, then slowly down'], ['mend', 'Turning her cuff to see the mend'], ['listen', 'Listening over her glasses'], ['aloud', 'Reading aloud'], ['cuffOut', 'The mend worn facing out']]],
+  button: ['Button', [['', 'Whatever the moment brings'], ['hat', 'Staying on her hat'], ['tucked', 'One foot tucked up'], ['asleep', 'Asleep'], ['pebble', 'With his pebble'], ['chair', 'On the empty chair'], ['flying', 'Flying from place to place']]],
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
@@ -51,7 +52,7 @@ export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],
   ['How it looks', ['coatA', 'coatB', 'markA', 'markB', 'earA', 'earB', 'tail', 'spot']],
   ['The garden', ['season', 'light', 'clock', 'moon']],
-  ['The evening', ['evening', 'bird', 'arrive', 'pages', 'habit', 'place']],
+  ['The evening', ['evening', 'bird', 'button', 'arrive', 'pages', 'habit', 'place']],
 ];
 export const LOOKS = GROUPS[1][1];
 

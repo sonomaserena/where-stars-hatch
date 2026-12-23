@@ -2,22 +2,22 @@
 
 Mrs. Birdsong's songbird (CH-03), as his own character ([D-086](../../design/decisions.md#d-086--the-beret-and-button-on-his-own), [D-087](../../design/decisions.md#d-087--button-made-in-felt)). He comes through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) like the axolotl and the bunny.
 
-**Where he stands, December 22, 2026: on his test page.** Serena, on seeing him: "He's adorable so far." His missing movements were made after that, and she hasn't seen them yet. He isn't in the game. No Meshy credits were used.
+**Where he stands, December 22, 2026: in the hosted game ([D-088](../../design/decisions.md#d-088--button-joins-the-hill)).** Serena, on this page: "He's adorable so far," and then "He's good to go." She hasn't seen him in the game yet. No Meshy credits were used.
 
 ![The CH-03 views, the model from the same sides, then What was that, One sharp scold, Where did it go, hopping, flying and napping](look.jpg)
 
 ## What's here
 
 - `bird.py`, `build_model.py`: his shape, colours, shading, bones and where his rope, stitches and eyes go. They write `felt-button.glb` (40,084 triangles, 34 bones, 1.1 MB). `hug.py` works out how his wings wrap round him without sinking in.
-- `button.js`: his marking, wool, rope, faces and movement, with no engine in it. `cloth.js`: his felt, wood and eyes.
-- `main.js`, `page.html`, `build.sh`: the test page. It runs on PlayCanvas and **the game's own felt studio** (`game/src/render/felt.js`), so he'll look the same in the game. To bring him in, move `button.js` and `cloth.js` into `game/src`.
+- **His own two files now live in the game,** and this page uses them from there: `game/src/core/felt-button.js` (his marking, wool, rope, faces and movement, with no engine in it) and `game/src/render/felt-button.js` (his felt, wood and eyes). `assets/residents/button.glb` is the game's copy of `felt-button.glb`. After a rebuild, copy it over and update its hash in `game/build.mjs` and `design/looks.json`.
+- `main.js`, `page.html`, `build.sh`: the test page, on PlayCanvas and the game's own felt studio.
 - `props.js`: the pebble, letter and rail he uses on the page. The game has its own.
 - `round.py` takes pictures beside the sheet. `phone.py` presses every button at phone size.
 
 ## How he's made
 
 - **Separate felt pieces that overlap:** body, two wings, three tuft feathers, three tail feathers, two feet, and a beak in two halves that opens.
-- **His marking is a sum, not paint.** `cream()` in `button.js` says where the cream is, and `cloth.js` has the same sum. Change both together.
+- **His marking is a sum, not paint.** `cream()` in the core file says where the cream is, and the render file has the same sum. Change both together.
 - **Each wing has a plump oval and five long feathers.** Folded, the feathers shrink to nothing inside the oval. As it opens they grow and fan out behind the rope.
 - **In the hug, the wings show their inner side,** which has its own row of stitches. That's how the sheet keeps the rope along the bottom.
 - **A pose is a flat list of numbers,** so any two mix. The list is at the top of "how he moves".
@@ -33,14 +33,13 @@ The hop, wingbeat, sleep, bend and head tilt follow [the seven takes](../../desi
 - His tail hangs lower from the side than drawn, so that it shows as three feathers from behind.
 - **Looking back** goes a little past his shoulder, not all the way round. Further than that, the wool on his back stretches.
 - **On the pebble**, some of it shows between his feet. In the clip he hides it completely.
-- **Not made yet:** standing on the beret, and flying from one place to another. Both belong in the game, with Mrs. Birdsong there.
-- **His size in the game** isn't settled. Start at 0.30 with his tuft (D-086).
+- **His size** in the game is 0.30 with his tuft.
 
 ## His little scenes
 
 ![The pebble, the letter, one foot tucked on a rail, and looking back](scenes.jpg)
 
-`pebbling`, `posting`, `perched`, `turning`, `back`, `shiver` and `fly` in `button.js` each take a time in seconds and give a pose. `letterAt` says where the letter is, held or dropped. Flying starts with a crouch and a jump, and the wings fold last when he lands.
+`pebbling`, `posting`, `perched`, `turning`, `back`, `shiver` and `fly` in the core file each take a time in seconds and give a pose. `letterAt` says where the letter is, held or dropped. Flying starts with a crouch and a jump, and the wings fold last when he lands.
 
 Two extra joints between his body and head (`neck1`, `neck2`) share out every turn and tilt.
 

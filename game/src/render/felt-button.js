@@ -1,8 +1,8 @@
-// Button's cloth, for the studio in game/src/render/felt.js: combed russet felt, cream wool with his marking in it,
+// Button's cloth, for the studio in felt.js (D-087): combed russet felt, cream wool with his marking in it,
 // carved wood, and dark round eyes.
-import { FACE_KIT, calmFace, faceUniforms } from '../../game/src/render/felt-face.js';
-import { bunnyCloth } from '../../game/src/render/felt-bunny.js';
-import { NF, DISC, EDGE, buttonWool, buttonYarn } from './button.js';
+import { FACE_KIT, calmFace, faceUniforms } from './felt-face.js';
+import { bunnyCloth } from './felt-bunny.js';
+import { NF, DISC, EDGE, buttonWool, buttonYarn } from '../core/felt-button.js';
 
 // combed wool: rows of short fat locks lying in V's like loose knitting, matted over with fine strands
 function draw(g, S, rnd, wrap) {
@@ -40,10 +40,10 @@ void main(){vec3 n=normalize(vN),b=pow(abs(n),vec3(4.));b/=b.x+b.y+b.z;float bod
  vec3 o=lit(c,N,vC.a,v);vec3 H=normalize(uLight+v);o+=vec3(1.,.90,.72)*pow(max(dot(N,H),0.),22.)*(wood*.16+foot*.10);o=mix(o,c*(.75+.25*vC.a),maw);
  gl_FragColor=vec4(air(vW)*o,1.);}`;
   const EYE_VS = (n, head) => `attribute vec3 aPos;attribute vec3 aNor;attribute vec2 aUv;\nuniform float uE;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${VERT}${skin(n)}
-void main(){vU=aUv;float cl=max(uF[0],uF[1]);vec3 q=aPos+aNor*(.014+.040*(1.-cl)*sqrt(max(0.,1.-dot(aUv/vec2(.105,.150),aUv/vec2(.105,.150)))));vec4 w=matrix_model*vec4(rest((uB[${head}]*vec4(q,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
+void main(){vU=aUv;float cl=uE>0.?max(uF[0],uF[1]):max(uF[5],uF[6]);vec3 q=aPos+aNor*(.014+.040*(1.-cl)*sqrt(max(0.,1.-dot(aUv/vec2(.105,.150),aUv/vec2(.105,.150)))));vec4 w=matrix_model*vec4(rest((uB[${head}]*vec4(q,1.)).xyz),1.);vW=w.xyz;gl_Position=matrix_viewProjection*w;}`;
   // round and nearly black, with one soft light; shut, it's a stitched curve. He has no brows, so nothing slants.
   const EYE_FS = `uniform sampler2D uTex;\nuniform float uE;\n${FACE_U}varying vec2 vU;varying vec3 vW;\n${AIR}${FACE_KIT}const vec3 THREAD=vec3(.235,.150,.105);
-void main(){float top=uF[0],bot=uF[1],sz=uF[4];vec2 r=vec2(.088,.132)*sz,p=vU/r;float x=p.x,cl=max(top,bot),bend=mix(-.25,.42,smoothstep(.80,1.,top)),low=smoothstep(.3,1.,bot);
+void main(){float top=uE>0.?uF[0]:uF[5],bot=uE>0.?uF[1]:uF[6],sz=uF[4];vec2 r=vec2(.088,.132)*sz,p=vU/r;float x=p.x,cl=max(top,bot),bend=mix(-.25,.42,smoothstep(.80,1.,top)),low=smoothstep(.3,1.,bot);
  float yT=mix(mix(1.3,-.30,top)+x*x*bend,.25-.45*x*x,low),yB=mix(mix(-1.4,.12-.45*x*x,bot),yT,smoothstep(.62,1.,top)),e=(length(p)-1.)*min(r.x,r.y),in_=max(e,max((p.y-yT)*r.y*.85,(yB-p.y)*r.y*.85)),open=1.-smoothstep(.75,1.,cl);vec4 o=vec4(0.);
  float w=texture2D(uTex,vU*2.1+.2).z-.5;vec3 c=mix(vec3(.270,.185,.120),vec3(.115,.078,.055),smoothstep(-1.,.15,p.y+.25*abs(x)))*(1.+w*.5);
  vec2 h=(vec2(vU.x*uE,vU.y)/r-vec2(.14,.46))/vec2(.27,.21);c=mix(c,vec3(1.,.965,.92),smoothstep(1.10,.86,length(h))*smoothstep(.75,.45,cl));vec2 h2=(p-vec2(-.25*uE,-.50))/vec2(.22,.12);c=mix(c,vec3(.62,.46,.33),smoothstep(1.3,.4,length(h2))*.40);
@@ -62,7 +62,7 @@ void main(){float top=uF[0],bot=uF[1],sz=uF[4];vec2 r=vec2(.088,.132)*sz,p=vU/r;
         for (let y = 0; y < ny - 1; y++) for (let x = 0; x < nx - 1; x++) { const o = y * nx + x; idx.push(o, o + 1, o + nx, o + 1, o + nx + 1, o + nx); }
         const m = shape([['aPos', new Float32Array(pos), 3], ['aNor', new Float32Array(nor), 3], ['aUv', new Float32Array(uv), 2]], pos.length / 3, idx), mat = material('eye', EYE_VS(P.bones.length, head), EYE_FS, m.at, { blend: true }); mat.setParameter('uE', s); put('eye', m.mesh, mat, undefined, -0.04);
       }
-      return more => { const a = more.air || 0, k = 1 - a * 0.10; set('uF[0]', more.face ? Float32Array.from(more.face) : calm); set('uAir', a); const at = more.shifts?.root || [0, 0, 0]; shade.e.setLocalPosition(at[0], 0.02, at[2] - 0.04); shade.e.setLocalScale(1.45 * k, 1, 1.25 * k); };
+      return more => { const a = more.air || 0, k = 1 - a * 0.10; set('uF[0]', more.face ? Float32Array.from(more.face) : calm); set('uAir', a); shade.e.enabled = more.shade !== false; const at = more.shifts?.root || [0, 0, 0]; shade.e.setLocalPosition(at[0], 0.02, at[2] - 0.04); shade.e.setLocalScale(1.45 * k, 1, 1.25 * k); };
     },
   };
 }
