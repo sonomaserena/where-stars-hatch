@@ -1,0 +1,501 @@
+{
+ "format": "wsh-studio-agent-job",
+ "version": 1,
+ "title": "The Nest, exterior concept sheet: first full draft",
+ "plan": "ARC-018-exterior-r01",
+ "assignment": "ARC-018-exterior",
+ "family": "architecture-documentation@1",
+ "layout": {
+  "hiddenSections": [
+   "furniture"
+  ],
+  "counts": {
+   "materials": 8,
+   "joins": 4,
+   "modules": 5,
+   "seasons": 4,
+   "states": 4,
+   "settings": 2
+  }
+ },
+ "artwork": [
+  {
+   "id": "d-front",
+   "file": "d-front.png",
+   "name": "d-front",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-side",
+   "file": "d-side.png",
+   "name": "d-side",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-rear",
+   "file": "d-rear.png",
+   "name": "d-rear",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "nest-main-r03",
+   "file": "nest-main-r03.png",
+   "name": "nest-main-r03",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-plan",
+   "file": "d-plan.png",
+   "name": "d-plan",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-section",
+   "file": "d-section.png",
+   "name": "d-section",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "layers",
+   "file": "layers.png",
+   "name": "layers",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "home",
+   "file": "home.png",
+   "name": "home",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-compare",
+   "file": "d-compare.png",
+   "name": "d-compare",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-parts",
+   "file": "d-parts.png",
+   "name": "d-parts",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-swing",
+   "file": "d-swing.png",
+   "name": "d-swing",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-openings",
+   "file": "d-openings.png",
+   "name": "d-openings",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-attach",
+   "file": "d-attach.png",
+   "name": "d-attach",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "d-moving",
+   "file": "d-moving.png",
+   "name": "d-moving",
+   "origin": "Drawn by Claude Code from the plan, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "roof-new",
+   "file": "roof-new.png",
+   "name": "roof-new",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "roof-loved",
+   "file": "roof-loved.png",
+   "name": "roof-loved",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "weave",
+   "file": "weave.png",
+   "name": "weave",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "eave",
+   "file": "eave.png",
+   "name": "eave",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "strand",
+   "file": "strand.png",
+   "name": "strand",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "grass",
+   "file": "grass.png",
+   "name": "grass",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "door",
+   "file": "door.png",
+   "name": "door",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "window",
+   "file": "window.png",
+   "name": "window",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "roof-r02",
+   "file": "roof-r02.png",
+   "name": "roof-r02",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "stovepipe",
+   "file": "stovepipe.png",
+   "name": "stovepipe",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "doorstep",
+   "file": "doorstep.png",
+   "name": "doorstep",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "spring",
+   "file": "spring.png",
+   "name": "spring",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "summer",
+   "file": "summer.png",
+   "name": "summer",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "autumn",
+   "file": "autumn.png",
+   "name": "autumn",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "winter",
+   "file": "winter.png",
+   "name": "winter",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "out-r02",
+   "file": "out-r02.png",
+   "name": "out-r02",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "rain",
+   "file": "rain.png",
+   "name": "rain",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "asked-in",
+   "file": "asked-in.png",
+   "name": "asked-in",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  },
+  {
+   "id": "door-open-r03",
+   "file": "door-open-r03.png",
+   "name": "door-open-r03",
+   "origin": "Painted with ElevenLabs from the plan and approved sheets, 2026-12-23",
+   "note": ""
+  }
+ ],
+ "panels": {
+  "elevations.elevations.front": {
+   "art": "d-front",
+   "expect": "Front outline on level ground: the lopsided coil, the low eave, the wall, the uneven rim of the weave, the round window left, the round-topped door right of centre, Button's hole high at the right with its peg, the stovepipe behind right, the doorstep stone, and the bank rising at both sides.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.side": {
+   "art": "d-side",
+   "expect": "The house's right side at the same scale: the bank climbing from the doorstep at the front to the eave at the back, the coil above it, and the stovepipe toward the rear.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.rear": {
+   "art": "d-rear",
+   "expect": "From behind at the same scale: one grassy bank up to the eave, with the coil and the stovepipe above it. No window or door.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.elevations.three-quarter": {
+   "art": "nest-main-r03",
+   "expect": "The whole house at a doll's eye height, seen from its front left in soft neutral daylight: a small, low, round house sunk into a grassy bank, its thick untidy willow weave holding faintly speckled cream felt walls, a brown thatch roof wound into one loose lopsided coil like a knitted bun, a few ends of lavender, rose and sage yarn worked into it, one deep round honey-wood window on the left with plain linen behind it, a round-topped robin's-egg blue plank door right of centre with a brass ring, a tiny round hole with a peg high under the eave at the right, a crooked tin stovepipe at the back, and a flat mossy doorstep with one pair of enormous felt slippers. Unlit, no smoke.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.plan.floor-plan": {
+   "art": "d-plan",
+   "expect": "Plan from above of the hilltop: the round house as one plain filled circle with nothing drawn inside, its bank, the doorstep, the path to the door, and in front of it the two chairs, the small table, the lamp and the telescope with an arrow showing it looks away from the house. Placement is provisional.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.section": {
+   "art": "d-section",
+   "expect": "Side profile of the outer shell and the slope only: doorstep, weave, wall, eave, coil and the bank against the back. The inside is one flat blank tone.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "elevations.section.cutaway": {
+   "art": "layers",
+   "expect": "A close piece of the front wall and eave with its layers peeled back one behind another like cloth: willow weave outside, then cream speckled felt, then a thick lining of pale wool, and the thatch coil resting on top. The wool fills the piece from edge to edge, with no opening and no room behind it.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.with-resident": {
+   "art": "home",
+   "expect": "Mrs. Birdsong standing on the path in front of the blue door in her lavender sweater, her head just under the top of the door, Button on the peg beneath his little hole, the two chairs and the telescope on the grass in front of the house.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "elevations.scale.comparison": {
+   "art": "d-compare",
+   "expect": "Three outlines on one ground line with a 1.7 m doll: the cottage, the Little Bakery and the Nest, the Nest clearly the smallest and lowest, each roof a different shape.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.exploded.exploded": {
+   "art": "d-parts",
+   "expect": "The house taken apart, bottom to top: grassy bank, doorstep stone, willow weave, felt wall with its openings, door and window ring, Button's peg, thatch coil, yarn ends, stovepipe. Each is a separate piece.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.joins.join-1": {
+   "art": "weave",
+   "expect": "Close view of the uneven rim of the willow weave, split ends sticking out, the speckled cream felt swelling up from inside it.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.joins.join-2": {
+   "art": "eave",
+   "expect": "Close view of the low thatch eave curving down over the felt wall, soft and thick, with Button's small round hole and its honey-wood peg tucked beneath.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.joins.join-3": {
+   "art": "strand",
+   "expect": "Close view of the lowest turn of the brown thatch coil near the door, with one two-coloured strand, butter yellow and soft lavender twisted together, threaded in and out of the thatch and its frayed end left loose, beside an older plain rose end.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.joins.join-4": {
+   "art": "grass",
+   "expect": "Close view of turf and small wildflowers growing up against the weave and reaching the eave.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.modules.module-1": {
+   "art": "door",
+   "expect": "The round-topped robin's-egg plank door closed in its honey-wood frame, worn at the edge, with a brass ring and no emblem.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.modules.module-2": {
+   "art": "window",
+   "expect": "The deep round window in its thick honey-wood ring, plain linen drawn behind the glass, the weave dipping beneath it.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.modules.module-3": {
+   "art": "roof-r02",
+   "expect": "The brown thatch coil on its own from above and to one side, one loose spiral with its end tucked under at the crown, and a few lavender, rose and sage yarn ends.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.modules.module-4": {
+   "art": "stovepipe",
+   "expect": "One crooked tin stovepipe with a small cap, standing in a short collar of thatch, a thin curl of pale smoke.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.modules.module-5": {
+   "art": "doorstep",
+   "expect": "The flat mossy stone with one pair of enormous soft felt slippers, and beside them one pair of small brown felt boots with cream stitching.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "construction.openings.door-swing": {
+   "art": "d-swing",
+   "expect": "The door opening inward from the doorstep, with the wool curtain hung across just inside it so that the opening is always covered.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.openings.openings": {
+   "art": "d-openings",
+   "expect": "The three openings to one scale, with their heights from \u00a73: the door, the round window and Button's hole.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.attachment": {
+   "art": "d-attach",
+   "expect": "Places on the house where separate pieces go: seasonal petals, leaves and snow, the player's strands from the lowest turn near the door outward, the slippers, the boots, Button's perch.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "construction.attachment.moving": {
+   "art": "d-moving",
+   "expect": "The door, the door curtain, the smoke, the glow and shadow behind the linen, loose yarn ends in the wind, and Button at his hole. A still version of each for reduced motion.",
+   "crop": "full",
+   "fit": "contain"
+  },
+  "states.seasons.season-1": {
+   "art": "spring",
+   "expect": "The same view of the house in spring: pale pink petals and a few fresh sprigs caught in the weave, new grass and small flowers on the bank.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-2": {
+   "art": "summer",
+   "expect": "The same view in high summer: long grass and clover leaning over the eave, the thatch sun-warmed.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-3": {
+   "art": "autumn",
+   "expect": "The same view in autumn: rust and gold leaves caught in the willow and on the turns of the coil, the grass going honey-coloured.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.seasons.season-4": {
+   "art": "winter",
+   "expect": "The same view under snow: one round cap of snow on the coil like a pompom hat, yarn ends poking through, snow along the rim of the weave, the doorstep swept.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-1": {
+   "art": "out-r02",
+   "expect": "The same view on a clear dusk: window dark, no smoke, only the enormous slippers on the step, and Mrs. Birdsong away at the telescope in front.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-2": {
+   "art": "rain",
+   "expect": "The same view in steady rain: the round window glowing honey-gold with one soft shadow on the linen, two round buns bent over an open book, smoke from the stovepipe, the small brown boots beside the slippers.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-3": {
+   "art": "asked-in",
+   "expect": "The same view on a blue evening: the door shut, the linen glowing warm and quite plain with no shadow on it, smoke curling up, the small brown boots beside the slippers, the chairs outside empty.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.states.state-4": {
+   "art": "door-open-r03",
+   "expect": "The same evening a moment earlier: the blue door swung inward on a heavy lavender wool curtain that fills the whole doorway, warm light only along the curtain's edge, Mrs. Birdsong on the step holding the edge of it for a player doll and their fox hatchling.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.settings.setting-1": {
+   "art": "roof-new",
+   "expect": "The roof and door from the same front left, closer in: a brown thatch coil with only four or five short yarn ends of lavender, rose and sage.",
+   "crop": "full",
+   "fit": "cover"
+  },
+  "states.settings.setting-2": {
+   "art": "roof-loved",
+   "expect": "Exactly the same view much later: the same brown coil, still plainly thatch, now with about a dozen two-coloured strands of peach, sage, butter and lavender threaded through its lower turns, thickest near the door.",
+   "crop": "full",
+   "fit": "cover"
+  }
+ },
+ "text": {
+  "elevations.sidebar.identity-text": "Mrs. Birdsong's house on the stargazing hill. Woven, wound and lined."
+ },
+ "swatches": {
+  "elevations.materials.swatch-1": {
+   "name": "Willow weave",
+   "hex": "#A46B21",
+   "valueSource": "Sampled from the woven-wattle fence on LM-04; not final"
+  },
+  "elevations.materials.swatch-2": {
+   "name": "Speckled\ncream felt",
+   "hex": "#FAD9B4",
+   "valueSource": "Sampled from the felt swatch on LM-04; not final"
+  },
+  "elevations.materials.swatch-3": {
+   "name": "Nest-brown\nthatch",
+   "hex": "#A47244",
+   "valueSource": "Sampled from the shaded side of her bun on CH-02; not final"
+  },
+  "elevations.materials.swatch-4": {
+   "name": "Robin's-egg paint",
+   "hex": "#8FBDB6",
+   "valueSource": "Proposed: a lighter, bluer version of LM-04's muted teal (#768078 as sampled); not final"
+  },
+  "elevations.materials.swatch-5": {
+   "name": "Honey wood",
+   "hex": "#EDA343",
+   "valueSource": "Sampled from the honey wood swatch on LM-04; not final"
+  },
+  "elevations.materials.swatch-6": {
+   "name": "Lavender yarn",
+   "hex": "#A6778C",
+   "valueSource": "Sampled from the knit swatch on CH-02; not final"
+  },
+  "elevations.materials.swatch-7": {
+   "name": "Rose yarn",
+   "hex": "#D47B6F",
+   "valueSource": "Sampled from the ball of yarn on CH-02; not final"
+  },
+  "elevations.materials.swatch-8": {
+   "name": "Sage yarn",
+   "hex": "#8D7A4B",
+   "valueSource": "Sampled from her trousers on CH-02; not final"
+  }
+ },
+ "notes": "",
+ "intake": "../intake/ARC-018"
+}
