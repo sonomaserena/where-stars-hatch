@@ -50,14 +50,26 @@ test('stages come from recorded evidence only', () => {
   assert.equal(planReview('# x\n\n## Generation and review record\n\n**Agent review** (x): `needs correction`. Founder artistic verdict: pending.\n').founder, 'pending');
 });
 
-test('the released title-screen hold preserves all six approved plans awaiting artwork', () => {
+test('the six founder-approved title-screen concepts retain the revised plans and ten original pages', () => {
   const brd = states.filter((s) => s.assignment.code.startsWith('BRD-'));
+  const pageCounts = {
+    'BRD-001-wordmark': 1, 'BRD-001-emblem-icons': 1,
+    'BRD-002-bedroom-composition': 1, 'BRD-002-modular-layers': 3,
+    'BRD-003-responsive-menu': 2, 'BRD-002-atmosphere-transition': 2
+  };
   assert.equal(brd.length, 6);
   for (const s of brd) {
-    assert.equal(s.stage, 'awaiting-generation', s.id);
-    assert.equal(s.underlying, 'awaiting-generation');
+    assert.equal(s.stage, 'art-approved', s.id);
+    assert.equal(s.underlying, 'art-approved');
+    assert.equal(s.review.founder, 'approved');
+    assert.equal(s.plan.id, s.id + '-r02', 'new founder direction is current');
+    assert.equal(s.plans.find(p => p.id === s.id + '-r01').status, 'superseded');
+    assert.equal(s.output.length, pageCounts[s.id]);
+    assert.deepEqual([...s.output].sort(), [...s.assignment.referencePaths].sort());
+    assert.ok(s.output.every(p => p.startsWith('concept-art/branding/' + s.id + '-r01')), 'original delivered page labels preserved');
     assert.equal(s.hold, null);
   }
+  assert.equal(new Set(brd.flatMap(s => s.output)).size, 10);
   assert.ok(!prod.holds.some((h) => h.id === 'title-screen-04b'));
   assert.ok(prod.holds.every((h) => h.verified));
 });
@@ -94,7 +106,7 @@ test('planning assignment carries identity, coverage and the gate, and says it i
 test('validation reports real discrepancies without rewriting records', () => {
   const v = prod.validation;
   assert.equal(v.counts.error, 0, JSON.stringify(v.issues.filter((i) => i.level === 'error'), null, 1));
-  assert.ok(v.issues.some((i) => i.code === 'register-pointer' && i.subject.startsWith('BRD')), 'BRD plans exist but planPaths is empty');
+  assert.ok(v.issues.some((i) => i.code === 'register-pointer' && i.subject.startsWith('BRD')), 'historical superseded BRD plans remain discoverable without being active pointers');
   for (const i of v.issues) assert.ok(i.text && i.action, 'every issue explains itself and says what to do');
 });
 
