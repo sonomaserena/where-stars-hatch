@@ -109,13 +109,13 @@ if 'finger' in ACT:
     fold = np.abs(W_.ravel() / np.pi - 1) * 2 - 1; there = lambda q: pr * (np.abs((q / pr - 1) % 4 - 2) - 1); uv = np.c_[c0[0] + there(fold * np.pi * R0 / 2 * per), c0[1] + there((U_.ravel() - .5) * Ln * per)]          # there and back across the patch, so it never smears at an edge
     keys = {'curl1': 1.0, 'curl2': 2.0, 'curl3': 3.3}; piece('Finger', bone, v, nn, f, skin, uv=uv, local=True, **{k: bend(y, px, sx, t) for k, t in keys.items()})
     # the rest of the hand, or a lone finger out of a round mitten says something she never would: three fingers curled beside it and a
-    # thumb across them. Points: along the knuckles away from the thumb, up the hand, out from the palm
+    # thumb across them, `fistSize` for a smaller hand. Points: along the knuckles away from the thumb, up the hand, out from the palm
     if 'fist' in A:
         mid_ = np.array(A['fist'], float); fp = []
         for path, r in [([(s_, .128, .010), (s_, .164, .034), (s_ * .99, .168, .070), (s_ * .97, .142, .100), (s_ * .95, .108, .106), (s_ * .93, .086, .090)], .0245) for s_ in (.004, .046, .084)] + [([(-.088, .040, .040), (-.080, .070, .080), (-.052, .090, .108), (-.014, .098, .124), (.022, .094, .124)], .0265)]:
             c = np.array(path); k = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]; t = np.linspace(0, k[-1], 22); c = np.stack([np.interp(t, k, c[:, i]) for i in range(3)], 1)
             for _ in range(5): c[1:-1] = (c[:-2] + 2 * c[1:-1] + c[2:]) / 4
-            c = mid_ + c[:, :1] * side + c[:, 1:2] * [0, 1, 0] + c[:, 2:] * palm; e = np.minimum(t, t[-1] - t) / r; v_, n_, f_ = loft(c, np.maximum(r * np.sqrt(np.clip(1 - (1 - np.minimum(e, 1)) ** 2, 0, 1)), 1e-4), 14); w_ = np.tile(np.linspace(0, 2 * np.pi, 15), 22); fp.append((v_, n_, np.c_[c0[0] + there((np.abs(w_ / np.pi - 1) * 2 - 1) * np.pi * r / 2 * per), c0[1] + there((np.repeat(t, 15) - t[-1] / 2) * per)], f_))
+            c = c * A.get('fistSize', 1); c = mid_ + c[:, :1] * side + c[:, 1:2] * [0, 1, 0] + c[:, 2:] * palm; e = np.minimum(t, t[-1] - t) / r; v_, n_, f_ = loft(c, np.maximum(r * np.sqrt(np.clip(1 - (1 - np.minimum(e, 1)) ** 2, 0, 1)), 1e-4), 14); w_ = np.tile(np.linspace(0, 2 * np.pi, 15), 22); fp.append((v_, n_, np.c_[c0[0] + there((np.abs(w_ / np.pi - 1) * 2 - 1) * np.pi * r / 2 * per), c0[1] + there((np.repeat(t, 15) - t[-1] / 2) * per)], f_))
         v_, n_, uv_, f_ = join(fp); tri = v_[f_]; flip = np.einsum('ij,ij->i', np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), n_[f_].mean(1)) < 0; f_[flip] = f_[flip][:, ::-1]; piece('Curled fingers', bone, v_, n_, f_, skin, uv=uv_, local=True)
     # its own loose fibres, bent with it
     n_ = 170; fu, fw = rng.uniform(.12, .93, n_), rng.uniform(0, 2 * np.pi, n_); fr = np.interp(fu, u, rad); P, N_, I = [], [], []; ln, wd, tw = rng.uniform(.010, .024, n_), rng.uniform(.0004, .0008, n_), rng.uniform(-1.4, 1.4, n_)

@@ -12,7 +12,7 @@ ROLES = ['skin', 'hair', 'hair2', 'knit', 'rib', 'cloth', 'shoe']; NAMES = C.get
 lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4); aces = lambda x: x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14)
 _x = np.linspace(0, 12, 200001); back = lambda y: np.interp(np.clip(y, 0, .985), aces(_x), _x)               # what light the engine must have had to draw this colour
 G, blob = read(os.path.join(ROOT, C['labelled']) if not os.path.isabs(C['labelled']) else C['labelled']); a = G['meshes'][0]['primitives'][0]['attributes']; col = acc(G, blob, a['COLOR_0'])[:, :3].astype(float); L = acc(G, blob, a['_FLOW'])[:, 3]
-want = {NAMES[k]: np.array(C.get('tone', {}).get(ROLES[k], np.median(col[L == k], 0)), float) for k in range(7) if (L == k).any()}; mult = {n: np.ones(3) for n in want}
+want = {NAMES[k]: np.array(C.get('ask', C.get('tone', {})).get(ROLES[k]) or C.get('tone', {}).get(ROLES[k], np.median(col[L == k], 0)), float) for k in range(7) if (L == k).any()}; mult = {n: np.ones(3) for n in want}
 GRAB = "async o=>{await STUDIO.pose('Idle',0,o);await STUDIO.pose('Idle',0,o);return document.getElementById('c').toDataURL('image/png')}"
 SET = "([n,k])=>{for(const m of STUDIO.cloth)if(m.name===n){m._d??=[m.diffuse.r**2.2,m.diffuse.g**2.2,m.diffuse.b**2.2];m.diffuse=new STUDIO.pc.Color(...m._d.map((x,i)=>Math.min(1,x*k[i])**(1/2.2)));m.update()}}"
 views = [{'view': {'yaw': y}} for y in (0, 180)]

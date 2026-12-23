@@ -90,6 +90,8 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const world = new Mat4(), inv = new Mat4(), tmp = new Mat4(); inv.copy(entity.getWorldTransform()).invert();
   const old = all.filter(x => x.name === 'Skin felt' && x.mi.skinInstance), sk0 = old[0].mi.skinInstance;
   const used = skin.bones.map(({ name, ibp, back }) => ({ node: sk0.bones.find(b => b.name === name), ibp: new Mat4().set(ibp), back: new Mat4().set(back) }));
+  // a pompom hangs from a small bone of its own at the hat's stalk, which acting.js rocks when she moves
+  const hung = hats.map(unpackHat); for (const h of hung) if (h.swing) { const top = used.find(u => u.node.name === 'Head'), stalk = new Entity('Pompom ' + h.season); top.node.addChild(stalk); stalk.setLocalPosition(...h.swing.at); h.bone = used.length; used.push({ node: stalk, ibp: new Mat4().mul2(new Mat4().setTranslate(...h.swing.at.map(x => -x)), top.ibp), back: top.back }); }
 
   const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
   function buffer(streams, count, first = 0) {
@@ -113,11 +115,11 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   // ---- hats of felt and straw (experiments/felt-birdsong-skin/hats.py), in the same wool, resting on her head bone ----
   const worn = {}, furs = [{ mi: fur, count: wool.count }], headBone = skin.bones.findIndex(b => b.name === 'Head'), ownPale = s => s.replace(/uPale/g, 'pale').replace('uniform vec3 pale;', '');
   const PALE = c => `vec3 pale=min(${c}*.66+vec3(1.,.95,.87)*.36,vec3(1.));`;
-  for (const bytes of hats) {
-    const h = unpackHat(bytes), c = h.pos.length / 3, j = new Uint8Array(c * 4).fill(headBone), w = new Uint8Array(c * 4); for (let i = 0; i < c; i++) w[i * 4] = 255;
+  for (const h of hung) {
+    const c = h.pos.length / 3, j = new Uint8Array(c * 4).fill(headBone), w = new Uint8Array(c * 4); for (let i = 0; i < c; i++) w[i * 4] = 255; if (h.swing) j.fill(h.bone, h.swing.from * 4);
     const body = shape([['aPos', h.pos, 3], ['aNor', h.nor, 3], ['aCol', h.col, 4, 1], ['aJ', j, 4], ['aW', w, 4, 1]], c, h.idx);
     const mi = draw('Hat ' + h.season, body.mesh, cloth('hat' + NB, COAT_VS(NB), ownPale(COAT_FS).replace('vec3 felt(vec3 c,vec3 at,vec3 n,out vec3 nn){', 'vec3 felt(vec3 c,vec3 at,vec3 n,out vec3 nn){' + PALE('c')), body.at));
-    const g = grow({ pos: h.pos, nor: h.nor, col: h.col, jnt: j, wgt: w, idx: h.idx, eyes: [], smile: null, grows: h.wool }, h.season === 'spring' ? 5200 : 1700);
+    const g = grow({ pos: h.pos, nor: h.nor, col: h.col, jnt: j, wgt: w, idx: h.idx, eyes: [], smile: null, grows: h.wool }, h.strands || (h.season === 'spring' ? 5200 : 1700));
     const e = buffer([['iP', g.root, 3], ['iN', g.way, 4, 1], ['iT', g.lie, 4, 1], ['iC', g.tone, 4, 1], ['iS', g.shape, 4], ['iJ', g.bone, 4], ['iW', g.hold, 4, 1]], g.count, 1);
     const f = draw('Hat wool ' + h.season, strand.mesh, cloth('hatwool' + NB, ownPale(WOOL_VS(NB)).replace('vec3 c=lit(', PALE('iC.rgb') + 'vec3 c=lit('), WOOL_FS, { ...strand.at, ...e.at }, { blend: true })); f.setInstancing(e.vb); furs.push({ mi: f, count: g.count });
     worn[h.season] = made.slice(-2); for (const x of worn[h.season]) x.enabled = false;
@@ -210,7 +212,7 @@ export function pack(skin) {
 // a hat: its shape, colours and how woolly each part is. perch: where Button's feet go, from her head bone
 export function unpackHat(bytes) {
   const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), at = (k, T) => new T(b.buffer, 4 + n + h.parts[k][0], h.parts[k][1]);
-  return { season: h.season, perch: h.perch, pos: Float32Array.from(at('pos', Uint16Array), x => h.lo + x * h.step), nor: Float32Array.from(at('nor', Int8Array), x => x / 127), col: at('col', Uint8Array), idx: at('idx', Uint16Array), wool: at('wool', Uint8Array) };
+  return { season: h.season, perch: h.perch, swing: h.swing, strands: h.strands, pos: Float32Array.from(at('pos', Uint16Array), x => h.lo + x * h.step), nor: Float32Array.from(at('nor', Int8Array), x => x / 127), col: at('col', Uint8Array), idx: at('idx', Uint16Array), wool: at('wool', Uint8Array) };
 }
 export function unpack(bytes) {
   const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), out = { bones: head.bones };

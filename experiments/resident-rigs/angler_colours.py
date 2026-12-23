@@ -77,8 +77,8 @@ def body(v, f):
     s['sweater'] = (x < .07) & (z > .15) & (y > .66); s['shoe'] = y < .075; s['trousers'] = (y > .20) & (y < .54); lab = spread(v, f, s); lab[(x > .681) & (rr < .1)] = 'skin'
     lab[(lab == 'sweater') & (x > .055) & (y < 1.075) & (rough(v, f)[1] > np.where((x > .078) & (y < .985), .0050, .0062))] = 'coat'; return whole(f, lab)          # the coat's turned-back edges are smooth where the knit isn't
 
-def capsule(a, b, up, r=.0068, flat=.75, n=6):          # one stitch: a short thread, flattened, its ends diving into the cloth
-    a, b = np.asarray(a, float), np.asarray(b, float); t = (b - a) / np.linalg.norm(b - a); side = np.cross(up, t); side /= np.linalg.norm(side); up = np.cross(t, side); V = []; k = 7
+def capsule(a, b, up, r=.0068, flat=.75, n=6, k=7):          # one stitch: a short thread, flattened, its ends diving into the cloth
+    a, b = np.asarray(a, float), np.asarray(b, float); t = (b - a) / np.linalg.norm(b - a); side = np.cross(up, t); side /= np.linalg.norm(side); up = np.cross(t, side); V = []
     for i in range(k):
         u = i / (k - 1); h = np.sqrt(max(0, 1 - (2 * u - 1) ** 6)) * r + 1e-5; c = a + (b - a) * u + up * (.35 * r - 1.1 * r * (2 * u - 1) ** 4)
         V += [c + side * h * np.cos(q) + up * h * flat * np.sin(q) for q in np.arange(n) * 2 * np.pi / n]

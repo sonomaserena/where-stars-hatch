@@ -40,7 +40,7 @@ def reach(T, root, k, *a, give=0., **q):          # give: how much further her s
 
 # ---- what she holds, measured from the middle of her two hands' work: x to her left, y up, z away from her
 KNIT = np.array([0, .655, .235]); NEEDLE = {k: (np.array([s * .205, -.135, .030]), np.array([s * -.055, .125, .012 + s * .012])) for k, s in (('.L', 1), ('.R', -1))}; AT = .56          # knob, tip; how far up the needle her hand is
-BOOK = np.array([0, .735, .225]); OPEN = 20.; WIDE, TALL = .165, .19
+BOOK = np.array([0, .735, .290]); OPEN = 20.; WIDE, TALL = .165, .19
 def needle(k, sway=0., dip=0.):          # the right one dips in and out along its length and tips a little
     a, b = NEEDLE[k]; d = unit(b - a); s = 1 if k == '.L' else -1; off = np.array([s * .004 * sway, .003 * sway, 0]) - d * .034 * dip; Q = turn(z=s * 7 * dip); mid = (a + b) / 2; return KNIT + off + mid + Q.apply(a - mid), KNIT + off + mid + Q.apply(b - mid)
 def knit(t, n=6.):
@@ -50,13 +50,13 @@ def knit(t, n=6.):
     return T, root, s, 1, ('needles',)
 def book(lift=0.): return BOOK + [0, .012 * lift, 0], turn(-24)          # the middle of the spine, and how it leans back toward her
 def page(k, u, v):          # a place on one side of the open book: u out from the spine, v up it
-    at, Q = book(); s = 1 if k == '.L' else -1; return at + Q.apply(turn(y=s * -OPEN).apply([s * u, v, 0]))
+    at, Q = book(); s = 1 if k == '.L' else -1; return at + Q.apply(turn(y=s * OPEN).apply([s * u, v, 0]))          # the spine is furthest from her, the edges come toward her
 def leaf_at(t): return ease(t, 4.95, 5.85)          # 0 on her right, 1 over on her left: the way an English page turns
-def leaf_point(over, u, v): at, Q = book(); return at + Q.apply(turn(y=OPEN + (180 - 2 * OPEN) * over).apply([-u, v, 0]))
+def leaf_point(over, u, v): at, Q = book(); return at + Q.apply(turn(y=-OPEN - (180 - 2 * OPEN) * over).apply([-u, v, 0]))          # it swings past her chin side, not behind the covers
 def read(t, n=8.):
     go = bump(t, 4.45, 4.95, 5.45, 6.3); breath = np.sin(2 * np.pi * t / 4); T, root, s = sitting(turn(0 + .5 * breath), turn(9 + .6 * breath, (3.5 - 7 * ease(t, .4, 4.2)) * (1 - ease(t, 6.6, 7.8)) + 3.5 * ease(t, 6.6, 7.8), 0))
     at, Q = book(); s.update(reach(T, root, '.L', page('.L', .150, -.055) + Q.apply([0, 0, .012]), along=Q.apply([-.25, 1, 0]), palm=Q.apply([-.75, 0, -.6]), local=HANDSPOT, grip=.62, elbow=(1, -.7, -.2), give=.05))
-    hold, edge = page('.R', .150, -.045) + Q.apply([0, 0, .012]), leaf_point(min(leaf_at(t), .55), .125, -.02) - Q.apply([0, 0, .012]); s.update(reach(T, root, '.R', hold + (edge - hold) * go, along=Q.apply([.25, 1, 0]), palm=Q.apply(np.array([.75, 0, -.6]) * (1 - go) + np.array([.55, 0, .5]) * go), local=HANDSPOT, grip=.62, elbow=(1, -.7, -.2), give=.05))
+    hold, edge = page('.R', .150, -.045) + Q.apply([0, 0, .012]), leaf_point(min(leaf_at(t), .55), .125, -.02) + Q.apply(turn(y=-OPEN - (180 - 2 * OPEN) * min(leaf_at(t), .55)).apply([0, 0, .012])); s.update(reach(T, root, '.R', hold + (edge - hold) * go, along=Q.apply([.25, 1, 0]), palm=Q.apply(np.array([.75, 0, -.6]) * (1 - go) + np.array([.85, 0, -.35]) * go), local=HANDSPOT, grip=.62, elbow=(1, -.7, -.2), give=.05))
     return T, root, s, 1, ('book', *(() if go > .001 else ('both',)))
 # ---- at the telescope: a knob on a soft brass cable hangs from the mount to where a hand can turn it. Her left eye is at the glass, not her nose
 EYE = np.array([.160, 1.41, .47]); TUBE = np.array([0, np.cos(1.18), np.sin(1.18)]); GLASS = np.array([0, 1.72, 1.08]) - .72 * TUBE; KNOB = np.array([.20, 1.06, .335])
@@ -76,7 +76,7 @@ def hat(t):
 # ---- the three held poses, solved sitting and standing alike, because they hang on the chest and the head
 def held(name):
     T, root, s = sitting(turn(-3), turn(3)); R, o = SPINE(T, root); Rh, oh = HEAD(T, root); q = lambda p: R @ np.array(p, float) + o
-    if name == 'point': reach(T, root, '.L', q([.47, 1.06, .30]), along=R @ np.array([-.2, .05, -.95]), palm=R @ np.array([-.35, -.1, .9]), local=FLAT, grip=.95, elbow=(1, -.9, .1)); m.hold(T, '.L', 1.)
+    if name == 'point': reach(T, root, '.L', q([.48, 1.10, .24]), along=R @ np.array([-.2, .05, -.95]), palm=R @ np.array([-.35, -.1, .9]), local=FLAT, grip=.95, elbow=(.5, -1, -.1)); m.hold(T, '.L', 1.)
     elif name == 'mend':
         reach(T, root, '.L', q([.04, .76, .38]), palm=R @ np.array([0, -.2, -1.]), local=FLAT, grip=.12, elbow=(1, -.5, .3)); cuff = r.move(np.array([[.665, .87, .03]]), np.array([[r.id['Forearm.L']]]), np.array([[1.]]), r.pose(T, root))[0]; reach(T, root, '.R', cuff, palm=R @ np.array([.4, .5, -.5]), local=FLAT, grip=.3, elbow=(1, -.7, .2))
     else: reach(T, root, '.L', Rh @ np.array([.10, 1.262, .485]) + oh, palm=R @ np.array([-.3, .1, -.95]), local=(.955, .93, -.01), grip=.3, elbow=(1, -.8, .3))
@@ -91,9 +91,11 @@ def arms_in(T, name, t=0.):
         if name == 'Greeting': W = r.pose(T); keep = 1 - ease(W['Hand' + k][1, 3], .68, .92)          # not the arm that's waving
         G = Rot.from_matrix(r.pose(T)['Spine'][:3, :3]); T['UpperArm' + k] = G.inv() * turn(z=s * ARMS * a * keep) * G * T['UpperArm' + k]
     return T
-def shared(name):
+LATE = 1 / 24          # the shared clips begin one frame in, so read from 0 they hold their first frame twice
+def shared(name):          # and the walk carries the doll forward and drops it back each time round. The garden does the carrying, so here she walks on the spot
+    drift = r.at(name, ends[name])[1][2] - r.at(name, LATE)[1][2] if name in ('Walk', 'Jog') else 0
     def f(t):
-        T, root = r.at(name, t); T = arms_in(dict(T), name, t)
+        t = min(t + LATE, ends[name]); T, root = r.at(name, t); root = root - [0, 0, drift * (t - LATE) / (ends[name] - LATE)]; T = arms_in(dict(T), name, t)
         if name != 'Sit': return T, root, seat(T, root, 0), 0, ()
         u = float(np.clip(root[1] / r.at('Sit', ends['Sit'])[1][1], 0, 1)); go = np.array([0, ROOT[1] * u - .05 * np.sin(np.pi * u), ROOT[2] * u]); T['Spine'] = T['Spine'] * Rot.identity(); s = legs(T, go, give=LONG * u); s.update(seat(T, go, u ** 3)); return T, go, s, u, ()
     return f
@@ -137,7 +139,7 @@ def check(name):
     print(f'{name:9s}', '; '.join(f'{k} {min(x):+.3f} to {max(x):+.3f}' for k, x in R.items()), f'; reach short by {max(MISS[name]):.3f}' if MISS.get(name) else '')
 ONLY = os.environ.get('ONLY', '').split() 
 for n, loop in (('Idle', True), ('Walk', True), ('Greeting', False), ('Sit', False), ('Jog', True)):
-    if not ONLY or n in ONLY: film(n, shared(n), ends[n], loop)
+    if not ONLY or n in ONLY: film(n, shared(n), ends[n] - LATE, loop)
 for q in (('Knit', knit, 6, True), ('Read', read, 8, True), ('Scope', scope, 6, True), ('Hat', hat, 2.9, False)):
     if not ONLY or q[0] in ONLY: film(*q)
 NOW = 'poses'; POSES = {n: held(n) for n in ('point', 'mend', 'push')}

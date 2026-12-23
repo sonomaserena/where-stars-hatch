@@ -24,7 +24,7 @@ if not all(0 <= x <= 1 for x in tone): sys.exit('The tone goes from 0 to 1, not 
 if not os.path.exists(model): sys.exit(f'{model} is missing. Run make.py CHARACTER.json --act first')
 D = tempfile.mkdtemp(prefix='skin-')
 for a, b in ((model, 'person.glb'), (f'{ROOT}/assets/hatchlings/hatchling-axolotl-felt.glb', 'axolotl.glb'), (VIEW + '/felt-grain.webp', ''), (VIEW + '/draco/draco_decoder_gltf.js', ''), (VIEW + '/draco/draco_decoder_gltf.wasm', '')): shutil.copy(a, os.path.join(D, b))
-person = lambda: json.dump({'tone': tone, 'armsIn': C.get('armsIn', 0), 'plain': K.get('plain', False), 'blush': C.get('blush', []), **({'looks': C['looks']} if 'looks' in C else {})}, open(D + '/person.json', 'w')); person(); open(D + '/index.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module" src="b.js"></script>')
+person = lambda: json.dump({'tone': tone, 'armsIn': C.get('armsIn', 0), 'plain': K.get('plain', False), 'blush': C.get('blush', []), **({'looks': C['looks']} if 'looks' in C else {})}, open(D + '/person.json', 'w')); person(); open(D + '/index.html', 'w').write('<!DOCTYPE html><meta charset="utf-8"><link rel="icon" href="data:,"><style>html,body{margin:0;overflow:hidden}canvas{display:block}</style><canvas id="c"></canvas><script type="module" src="b.js"></script>')
 subprocess.run(['npx', '--yes', 'esbuild@0.27.0', VIEW + '/skin.js', '--bundle', '--minify', '--format=esm', '--target=safari15.4', '--supported:top-level-await=true', f'--outfile={D}/b.js', '--log-level=warning'], check=True, env={**os.environ, 'NODE_PATH': ROOT + '/game/node_modules'})
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -40,7 +40,7 @@ with sync_playwright() as p:
     if '--fit' in args:
         at = K.get('at') or [0, C['face']['eye'][1] + .10]; lin = lambda x: x / 12.92 if x <= .04045 else ((x + .055) / 1.055) ** 2.4; back = lambda x: x * 12.92 if x <= .0031308 else 1.055 * x ** (1 / 2.4) - .055
         for turn in range(6):
-            patch = shot(zoom=9, pitch=0, x=at[0], y=at[1]).crop((200, 200, 440, 440)).split(); got = [sorted(c.tobytes())[28800] for c in patch]; print(f'round {turn + 1}: asked for {want}, got {got}, tone {[round(x, 3) for x in tone]}')
+            patch = shot(zoom=4.5, pitch=0, x=at[0], y=at[1]).crop((260, 260, 380, 380)).split(); got = [sorted(c.tobytes())[7200] for c in patch]; print(f'round {turn + 1}: asked for {want}, got {got}, tone {[round(x, 3) for x in tone]}')
             if max(abs(a - b) for a, b in zip(want, got)) <= 3 or turn == 5: break
             tone = [min(1, max(.02, back(lin(t) * lin(max(1, a) / 255) / lin(max(1, g) / 255)))) for t, a, g in zip(tone, want, got)]; person(); visit()
         F = json.load(open(sys.argv[1])); F['skin'] = {**F.get('skin', {}), 'tone': [round(x, 3) for x in tone]}; json.dump(F, open(sys.argv[1], 'w'), indent=2, ensure_ascii=False); tone = F['skin']['tone']; person(); visit()

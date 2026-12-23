@@ -1,0 +1,321 @@
+{
+  "name": "Mrs. Birdsong",
+  "source": "assets/mrs-birdsong/rigged/CH-02-mrs-birdsong-rigged-r01.glb",
+  "labelled": "experiments/felt-birdsong-r02/labelled.glb",
+  "out": "experiments/felt-birdsong-r02",
+  "file": "mrs-birdsong-r02",
+  "clothes": [
+    "Skin felt",
+    "Honey yarn",
+    "Silver yarn",
+    "Knit",
+    "Ribbing",
+    "Sage felt",
+    "Boot felt"
+  ],
+  "wear": [
+    {
+      "cloth": "cloth",
+      "material": "sage"
+    },
+    {
+      "cloth": "shoe",
+      "material": "boots"
+    },
+    {
+      "cloth": "shoe",
+      "material": "stitch"
+    },
+    {
+      "cloth": "knit",
+      "material": "knit"
+    },
+    {
+      "cloth": "rib",
+      "material": "ribbing"
+    },
+    {
+      "cloth": "hair",
+      "material": "honey"
+    },
+    {
+      "cloth": "hair2",
+      "material": "silver"
+    },
+    {
+      "cloth": "skin",
+      "material": "skin"
+    }
+  ],
+  "tone": {
+    "skin": [
+      242,
+      185,
+      142
+    ],
+    "hair": [
+      212,
+      156,
+      98
+    ],
+    "hair2": [
+      214,
+      190,
+      172
+    ],
+    "knit": [
+      172,
+      118,
+      144
+    ],
+    "rib": [
+      219,
+      181,
+      195
+    ],
+    "cloth": [
+      138,
+      132,
+      82
+    ]
+  },
+  "headAbove": 1.12,
+  "fuzz": {
+    "hair": {
+      "minAbsX": 0.3,
+      "minY": 1.42
+    },
+    "cheeks": {
+      "x": 0.262,
+      "y": 1.335,
+      "rx": 0.125,
+      "ry": 0.098,
+      "minZ": 0.1
+    },
+    "outer": [
+      "skin",
+      "hair"
+    ]
+  },
+  "blush": [
+    {
+      "at": [
+        0.25,
+        1.318,
+        0.085,
+        0.062
+      ],
+      "colour": [
+        232,
+        118,
+        88
+      ],
+      "both": true,
+      "strength": 0.72
+    },
+    {
+      "at": [
+        0,
+        1.395,
+        0.042,
+        0.038
+      ],
+      "colour": [
+        226,
+        126,
+        84
+      ],
+      "strength": 0.75
+    }
+  ],
+  "face": {
+    "eye": [
+      0.157,
+      1.44
+    ],
+    "glasses": 1.419,
+    "brow": [
+      [
+        0.126,
+        1.604
+      ],
+      [
+        0.15,
+        1.606
+      ],
+      [
+        0.175,
+        1.594
+      ],
+      [
+        0.198,
+        1.576
+      ],
+      [
+        0.216,
+        1.552
+      ]
+    ],
+    "smile": [
+      1.319,
+      0.066,
+      0.031
+    ]
+  },
+  "art": [
+    "concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png",
+    "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png",
+    "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"
+  ],
+  "skin": {
+    "tone": [
+      0.945,
+      0.708,
+      0.545
+    ]
+  },
+  "ask": {
+    "hair": [
+      215,
+      158,
+      100
+    ],
+    "hair2": [
+      196,
+      166,
+      144
+    ],
+    "knit": [
+      164,
+      106,
+      124
+    ],
+    "rib": [
+      217,
+      173,
+      180
+    ],
+    "cloth": [
+      134,
+      118,
+      77
+    ],
+    "shoe": [
+      130,
+      76,
+      44
+    ]
+  },
+  "grooves": {
+    "knit": 0.85,
+    "rib": 0.8,
+    "hair": 0.35,
+    "hair2": 0.35
+  },
+  "melt": {
+    "far": 0.075,
+    "behind": 0.0,
+    "above": 1.12
+  },
+  "dye": {
+    "0": [
+      442.7349,
+      1.2377,
+      1.3434
+    ],
+    "1": [
+      1.1474,
+      1.0961,
+      1.6385
+    ],
+    "2": [
+      1.3176,
+      1.0254,
+      1.1835
+    ],
+    "3": [
+      0.6974,
+      0.8926,
+      0.9458
+    ],
+    "4": [
+      2.5222,
+      1.0978,
+      1.6507
+    ],
+    "5": [
+      0.7796,
+      0.8903,
+      1.3358
+    ],
+    "6": [
+      0.5036,
+      0.6064,
+      0.8467
+    ]
+  },
+  "acting": {
+    "finger": {
+      "bone": "Hand.L",
+      "at": [
+        -0.01,
+        0.128,
+        -0.062
+      ],
+      "fist": [
+        0.004,
+        -0.004,
+        -0.02
+      ],
+      "palm": [
+        -0.945,
+        0,
+        0.326
+      ],
+      "length": 0.175,
+      "radius": 0.031,
+      "wool": [
+        252,
+        214,
+        180
+      ],
+      "fistSize": 0.84
+    },
+    "cuff": {
+      "bone": "Hand.L",
+      "profile": [
+        [
+          0.052,
+          0.096,
+          -0.005,
+          -0.004
+        ],
+        [
+          0.03,
+          0.124,
+          -0.005,
+          -0.004
+        ],
+        [
+          -0.02,
+          0.131,
+          -0.005,
+          -0.004
+        ],
+        [
+          -0.08,
+          0.135,
+          -0.005,
+          -0.004
+        ]
+      ],
+      "rows": 4,
+      "stitches": 18,
+      "ribs": 26,
+      "roll": 0.021,
+      "mendAt": -0.05,
+      "mendSpan": 1.15,
+      "wool": 260
+    }
+  }
+}

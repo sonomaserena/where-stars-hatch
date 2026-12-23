@@ -7,7 +7,7 @@ export function actor(entity, { Quat, Vec3 }) {
   if (!parts.Smile || !parts.Mouth) return null;   // a resident without the pieces keeps the face they have
   const set = (name, w) => { for (const { m, has } of parts[name].morphs) for (const k in w) if (has.has(k)) m.setWeight(k, w[k]); };
   const show = (name, on) => { const e = parts[name]?.e; if (e && e.enabled !== on) e.enabled = on; };
-  const lids = Object.keys(parts).filter(n => LIDS.test(n)), brows = Object.keys(parts).filter(n => BROW.test(n)), finger = ['Finger', 'Finger wool', 'Curled fingers'], cuff = ['Turned cuff', 'Cuff wool', 'Mend'];
+  const lids = Object.keys(parts).filter(n => LIDS.test(n)), brows = Object.keys(parts).filter(n => BROW.test(n)), has = n => parts[n], finger = ['Finger', 'Finger wool', 'Curled fingers'].filter(has), cuff = ['Turned cuff', 'Cuff wool', 'Mend'].filter(has);
   const head = entity.findByName('Head'), glasses = entity.findByName('Glasses'), rest = glasses?.getLocalPosition().clone(), q = new Quat(), now = {};
   const hats = Object.keys(parts).filter(n => /^(Hat|Hat wool|Pompom) \w+$/.test(n));
   for (const n of [...finger, ...cuff, ...hats, 'Mouth', 'Lid.L', 'Lid.R']) show(n, false);
@@ -19,12 +19,12 @@ export function actor(entity, { Quat, Vec3 }) {
     if (vel.length() > 6) { bob.vel = null; return; }   // she was put somewhere else, not walked there
     const push = bob.vel ? vel.clone().sub(bob.vel).mulScalar(1 / h) : new Vec3(); bob.vel = vel; if (push.length() > 12) push.normalize().mulScalar(12);
     for (const [k, v, axis, s] of [['x', 'vx', head.forward, 1], ['z', 'vz', head.right, 1]]) { bob[v] += (-150 * bob[k] - 9 * bob[v] + s * push.dot(axis) * 9) * Math.min(dt, 1 / 30); bob[k] = Math.max(-0.3, Math.min(0.3, bob[k] + bob[v] * Math.min(dt, 1 / 30))); }
-    parts[pompom].e.setLocalRotation(turned.setFromEulerAngles(bob.x * 57.3, 0, bob.z * 57.3));
+    pompom.setLocalRotation(turned.setFromEulerAngles(bob.x * 57.3, 0, bob.z * 57.3));
   }
   return {
     now,
     // which season's hat: the ones in the model are named for it. Bareheaded if there isn't one yet
-    wear(season) { for (const n of hats) show(n, n.endsWith(' ' + season)); pompom = parts['Pompom ' + season] ? 'Pompom ' + season : null; return !!parts['Hat ' + season]; },
+    wear(season) { for (const n of hats) show(n, n.endsWith(' ' + season)); pompom = parts['Pompom ' + season]?.e || (parts['Hat ' + season] ? null : entity.findByName('Pompom ' + season)); return !!parts['Hat ' + season]; },
     // to: from pose(). shut: how far through a blink. snap: go straight there
     move(to, dt, shut = 0, snap = false) {
       if (pompom && !snap && dt > 0) wobble(dt);

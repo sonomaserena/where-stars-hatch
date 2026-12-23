@@ -28,7 +28,8 @@ export function chartOrder(C) {
   return [...asp.filter(([x]) => !x.timeDependent), ...asp.filter(([x]) => x.timeDependent)].map(([, i]) => i);
 }
 
-export function createBirdsong({ garden, visit, emit, rand, now }) {
+// stroll: how fast she walks, and how fast her walking clip runs to match
+export function createBirdsong({ garden, visit, emit, rand, now, stroll = { pace: 0.75, rate: 2.4 } }) {
   const B = BIRDSONG, mem = garden.birdsong;
   const occ = garden.visits % 2 === 1 ? 'knit' : 'read';          // what's in her lap tonight
   const bird = {
@@ -49,7 +50,7 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
   const caption = (text, delay) => emit('caption', { text, delay });
   function walkTo(spot, then) {
     const to = at(spot);
-    bird.move = { from: bird.n, to, t: 0, dur: Math.max(0.6, dist(bird.n, to) / 0.75), then };
+    bird.move = { from: bird.n, to, t: 0, dur: Math.max(0.6, dist(bird.n, to) / stroll.pace), then };
     bird.clip = 'Walk';
   }
   function sitDown() { bird.state = 'quiet'; bird.clip = 'Sit'; bird.f = viewDir(bird.n); }
@@ -219,7 +220,7 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
     const tf = H.frame, pivot = place(tf, H.telescope[0], H.pivot, H.telescope[1]);
     const dir = v.norm(v.add(v.mul(tf.u, Math.cos(H.tubeTilt + bird.tilt)), v.mul(rotate(tf.f, tf.u, bird.tilt * 2), -Math.sin(H.tubeTilt + bird.tilt))));
     return {
-      birdsong: { pos: surface(bird.n), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? 2.4 : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
+      birdsong: { pos: surface(bird.n), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? stroll.rate : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
       telescope: { pos: pivot, quat: quatFromY(dir) },
       lamp: { pos: place(tf, H.lamp[0] + 0.28, H.lamp[2] - 0.13, H.lamp[1]), size: 0.9 },
       // the lamp's light in the evening haze above the hill: tall enough to show over the planet's curve

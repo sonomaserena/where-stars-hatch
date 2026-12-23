@@ -81,9 +81,15 @@ for q in dirs:
     r = ti * q[0] + n_ * q[1] + bi * q[2]; _, hit, loc = ray.intersects_id(v + n_ * .004, r, return_locations=True, multiple_hits=False); far = np.linalg.norm(loc - v[hit], axis=1); o = np.ones(len(v)); o[hit] = np.clip(far / .55, 0, 1) ** .7; sky += o / k_; o = np.ones(len(v)); o[hit] = np.clip(far / .085, 0, 1); near += o / k_
 ao = (np.clip(sky * 1.10, 0, 1) * np.where(np.isin(lw, YARN), np.clip((near - .22) / .50, .12, 1), np.clip((near - .15) / .6, .3, 1)))[node]
 
+if C.get('grooves'):                                                                 # a sculpt with shallow stitches: points lying lower than the cloth around them get more of the dark line. {"knit": 0 to 1, ...}
+    for name, k in C['grooves'].items():
+        m = lw == ROLE.index(name); R = .030 if name in ('knit', 'rib') else .022; at_ = cKDTree(v[m]); d = np.array([(v[m][q].mean(0) - p) @ n for q, p, n in zip(at_.query_ball_point(v[m], R), v[m], wn[m])]) / R; lo, hi = np.percentile(d, (45, 93)); t = np.clip((d - lo) / (hi - lo), 0, 1); g = np.ones(len(v)); g[m] = 1 - k * t * t * (3 - 2 * t); ao = ao * g[node]
+
 # ---------- colour: the sheet's flat dye for a cloth, or what the model already has, evened out
 rng = np.random.default_rng(7); col = C0 * 255
 for name, tone in C.get('tone', {}).items(): col[L == ROLE.index(name)] = tone
+if C.get('melt'):                                                                    # where the second hair colour runs into the first along the same strands: {"far": how wide, "behind": only further back than this, "above": only higher than this}
+    q = C['melt']; a = np.flatnonzero((L == 2) & (V[:, 2] < q.get('behind', 9)) & (V[:, 1] > q.get('above', -9))); far = cKDTree(V[L == 1]).query(V[a])[0]; t = np.clip(far / q['far'], 0, 1)[:, None]; col[a] = np.median(col[L == 1], 0) + (col[a] - np.median(col[L == 1], 0)) * (.35 + .65 * t * t * (3 - 2 * t))
 patch = rng.normal(size=len(v)); e = np.unique(np.sort(np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0); w_ = np.exp(15 * np.minimum(0, np.einsum('ij,ij->i', wn[e[:, 1]] - wn[e[:, 0]], v[e[:, 1]] - v[e[:, 0]]) / (np.linalg.norm(v[e[:, 1]] - v[e[:, 0]], axis=1) + 1e-9) + .06)); sw = np.zeros(len(v)); [np.add.at(sw, e[:, a], w_) for a in (0, 1)]
 for _ in range(10): q = np.zeros(len(v)); np.add.at(q, e[:, 0], patch[e[:, 1]] * w_); np.add.at(q, e[:, 1], patch[e[:, 0]] * w_); patch = q / (sw + 1e-9)
 col *= 1 + (np.where(np.isin(L, YARN), .05, .02) * np.clip(patch[node] / patch.std(), -2, 2))[:, None]

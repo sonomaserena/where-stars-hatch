@@ -172,7 +172,8 @@ export const DECOR_COUNTS = {};
 
 // The scenery as three meshes: lit (ordinary materials), glow (lanterns and windows, which light up
 // toward dusk) and water (the pond, drawn with a soft sheen).
-export function buildDecor({ season = 'autumn' } = {}) {
+// seatFront: where the seat of Mrs. Birdsong's chair starts, behind the place her heels stand (her second body needs it further back)
+export function buildDecor({ season = 'autumn', seatFront = 0 } = {}) {
   const mb = new MeshBuilder(), glow = new MeshBuilder(), water = new MeshBuilder(), rand = rng(42);
   OBSTACLES.length = 0; TREES.length = 0;
   const treeMeshes = [];
@@ -326,14 +327,14 @@ export function buildDecor({ season = 'autumn' } = {}) {
     lathe(mb, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
     // chairs: a seat on four legs and a back, facing the view (-z); seats are where a sitter's feet stand
     // deep: how much further back the seat goes, for a big sweater
-    const chair = (x, z, c, deep = 0) => {
+    const chair = (x, z, c, deep = 0, front = 0) => {
       const cf = gf(x, z + 0.22);
-      box(mb, cf, [0, H.seatHeight - 0.03, deep / 2], [0.24, 0.035, 0.22 + deep / 2], c);
+      box(mb, cf, [0, H.seatHeight - 0.03, (deep + front) / 2], [0.24, 0.035, 0.22 + (deep - front) / 2], c);
       box(mb, cf, [0, H.seatHeight + 0.32, 0.2 + deep], [0.24, 0.16, 0.03], c);
-      for (const [lx, lz] of [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18 + deep], [0.2, 0.18 + deep]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
+      for (const [lx, lz] of [[-0.2, front - 0.18], [0.2, front - 0.18], [-0.2, 0.18 + deep], [0.2, 0.18 + deep]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
       OBSTACLES.push([v.norm(cf.o), 0.3]);
     };
-    chair(H.chair[0], H.chair[1], hex('#b98fb8'), 0.16);
+    chair(H.chair[0], H.chair[1], hex('#b98fb8'), 0.16, seatFront);
     chair(H.otherChair[0], H.otherChair[1], hex('#8fa9b9'));
     // the table, two cups, a folded paper with a half-filled grid
     const tb = gf(H.table[0], H.table[1]);
