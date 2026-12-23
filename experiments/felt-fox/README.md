@@ -10,11 +10,13 @@ The Fox Hatchling, fourth and last through the [Folkcraft Flow](../../asset-foun
 
 ## Its page
 
-**Not on Netlify yet.** `wsh-fox-test` exists on Serena's Netlify account (team `serena-sonoma`, site `234a5daa-ab98-4bef-802f-5b4901e3bb65`), locked to her login, and it's empty. Netlify refused the upload on December 23, 2026: "account credit usage exceeded". That's her second account to run out. Don't buy credits without her OK. Her private Cloudflare is the free alternative, and a new page there needs her yes, as the game and the Studio did.
+`wsh-fox-test` on Serena's Cloudflare account, at `wsh-fox-test.neptune-archives.workers.dev`, live since December 23, 2026 at her request. It opens only from her private link, as the game does. The link's key is the Worker secret `GATE_KEY`. It isn't in this repository and can't be read back.
 
-Until then the page is a private Claude page called "Felt fox test", which she can open on a computer. Her phone couldn't open those the last time she tried.
+To update the page, run `build.sh`, then `python3 publish.py`. Her link keeps working. If the link is lost, `python3 publish.py --new` makes a new one and shuts off the old. Checked on the live address: 404 without the key or with a wrong one, and the page opens and runs from the link.
 
-To put it anywhere, run `build.sh` and publish a clean folder holding only `dist/index.html`, plus a `netlify.toml` that publishes `dist` if it's Netlify. Check that it answers 401 without a login. Leave the bunny's, axolotl's, bear's and Mrs. Birdsong's pages alone.
+**Never put test pages in Claude artifacts.** Her iPhone's iOS can't open them. This session made one anyway, and she was rightly fed up.
+
+**Netlify:** the project `wsh-fox-test` (team `serena-sonoma`) exists there, locked and unused. The upload was refused on December 23, 2026: "account credit usage exceeded". Serena says she has since switched to an account that works, but this session's connection still showed only `serena-sonoma`.
 
 ## What's here
 
@@ -22,7 +24,7 @@ To put it anywhere, run `build.sh` and publish a clean folder holding only `dist
 - `felt-fox.glb`: 50,112 triangles, 28 bones. Colour alpha is the baked soft shadow. `_ZONE` marks 0 head, 1 body, 2 tail, 3 ear wool, 4 ear lining, 5 nose, 8 bib, 9 front legs, 10 hind legs. `_CUT` says how far each point is from the edge of the second felt: cream mask, cocoa socks, cream tail tip. Threads, patterns, marks and face patches are in `extras`.
 - `main.js`: the felt surface, 26,000 loose curls, yarn and the drawn face. three.js, for the test page only. `pose.js` holds the movement and the moods, with no engine in it.
 - `round.py turn|dark|plain|faces|poses|moves|wear` puts the sheet beside the model. `colours.py` compares colours at the same spots. `look.py` is closer. `phone.py` presses every button at phone size. `pictures.py` makes the tall pictures for Serena.
-- `build.sh` makes `dist/index.html`, after `npm install`.
+- `build.sh` makes `dist/index.html`, after `npm install`. `publish.py` and `worker.js` put it on its private page.
 
 A frame draws about 336,000 triangles, against about 332,000 for the bear.
 
