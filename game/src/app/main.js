@@ -10,7 +10,7 @@ import { hatchlingFamily } from '../core/hatching.js';
 import { traits, traitLines, lookOf } from '../core/traits.js';
 import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
-import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, bookMesh } from '../core/props.js';
+import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
 import { JOURNAL, BOND, GROWTH } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
@@ -90,6 +90,9 @@ document.addEventListener('pointerdown', () => {
 
 // the doll is unpacked in the background while the title shows
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
+// Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
+const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm'].map(k => window.__asset(k)))
+  .then(([model, grain, js, wasm]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes })).catch(err => { console.error(err); return null; });
 mark('titleShown');
 
 // the births come first: a new garden starts from them, and a garden from before the charts is asked
@@ -153,7 +156,8 @@ async function begin(g) {
   trees = R.addTrees(decor.trees, TREES.map(t => v.mul(t.n, RADIUS)));
   mark('worldReady');
   say('Waking everyone up…', 80);
-  const [player, angler, bird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
+  const [player, angler, standInBird] = await R.loadDolls(doll.bytes, 3, { Sit: false, Greeting: false });
+  let bird = standInBird;
   mark('dollReady');
   // the Angler: the same doll in a sage cardigan, brown trousers and a wide straw hat (Bible CH-01),
   // a stand-in until residents have their own models
@@ -162,8 +166,8 @@ async function begin(g) {
   const hat = R.node(hatMesh(), 'prop');
   angler.attach('Head', hat, [0, 0.53, -0.05], quatAxis([1, 0, 0], -0.12));
   angler.play('Sit', 1, 1, 0);
-  // Mrs. Birdsong: the same doll again, a stand-in for CH-02 (Volume I, A): an oversized lavender knit, sage
-  // trousers, honey hair going silver in two buns, round brass glasses and the season's hat
+  // Mrs. Birdsong's stand-in, for a page without her own model: the same doll again, in an oversized lavender knit, sage
+  // trousers, honey hair going silver in two buns, round brass glasses and the season's hat (Volume I, A)
   bird.tint('Knit sweater', [0.7, 0.62, 0.86]);
   bird.tint('Corduroy', [0.56, 0.66, 0.5]);
   bird.tint('Coiled hair', [0.86, 0.78, 0.62]);
@@ -175,6 +179,18 @@ async function begin(g) {
   parts.knitting = R.node(knittingMesh(), 'prop'); parts.book = R.node(bookMesh(), 'prop');
   bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
   bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
+  // Mrs. Birdsong herself (CH-02), in felt and yarn (D-082). She waits a little for her model and otherwise walks on when it
+  // comes. No hat yet: the ones in props.js are cut for the doll's head and would hide her buns.
+  const herself = birdReady.then(async files => {
+    if (!files) return;
+    try {
+      const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones });
+      parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
+      for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
+      standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
+    } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
+  });
+  await Promise.race([herself, new Promise(r => setTimeout(r, 6000))]);
   // the orchard: what a shaken tree lets go of in this season, the apples, and one to carry
   const flake = SEASON === 'spring' ? ['#e595ad', '#ffffff'] : SEASON === 'autumn' ? ['#e7b857', '#c9824a'] : ['#86ad6b', '#a9c483'];
   parts.falls = Array.from({ length: 36 }, (_, i) => { const n = SEASON === 'winter' ? R.node(haloMesh('#f4f8ff'), 'halo') : R.node(flakeMesh(flake[i % 2], 0.05), 'prop'); if (n.entity.render) n.entity.render.castShadows = false; n.show(false); return n; });
@@ -186,7 +202,7 @@ async function begin(g) {
   // about it fails, the placeholder stays. Gardens from before the charts, which have no family, keep the bunny.
   // The game comes first: waking bigger on this visit is what sets its stage.
   const family = ((!TRY && localStorage.getItem('wsh-family')) || '').match(/^(bunny|fox|bear|axolotl)$/)?.[0] || hatchlingFamily(garden);   // the override is for local checks only
-  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking' } : {}) });
+  game = createGame({ garden, reducedMotion: reduced(), season: SEASON, ...(TRY ? { now: visitDate.getTime(), morning: TRY.age === 'waking', start: ['egg', 'waking'].includes(TRY.age) ? null : TRY.place } : {}) });
   if (TRY) setTheLight();
   try {
     showCreature(await readyCreature(family, garden.hatched?.stage));
@@ -517,6 +533,7 @@ function draw(f, dt = 1 / 60) {
   P.bird.show(Bd.show);
   // coming into view she is already in her pose; seen, she sits down or gets up as it happens
   if (Bd.show) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
+  P.bird.live?.(dt, { lively: !reduced(), knitting: Bd.held === 'knit' });
   P.birdSeen = Bd.show;
   P.knitting.show(Bd.held === 'knit'); P.book.show(Bd.held === 'book');
   P.telescope.set(f.telescope.pos, f.telescope.quat);

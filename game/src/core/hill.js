@@ -46,7 +46,7 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
     bird.clip = 'Walk';
   }
   function sitDown() { bird.state = 'quiet'; bird.clip = 'Sit'; bird.f = viewDir(bird.n); }
-  function toScope() { bird.state = 'rising'; walkTo(H.eyepiece, () => { bird.state = 'scope'; bird.clip = 'Idle'; bird.f = viewDir(bird.n); bird.nearT = 0; }); }
+  function toScope() { bird.state = 'rising'; walkTo(H.herSpot, () => { bird.state = 'scope'; bird.clip = 'Idle'; bird.f = viewDir(bird.n); bird.nearT = 0; }); }
   function toChair() { if (bird.state === 'returning' || bird.state === 'quiet') return; bird.state = 'returning'; walkTo(H.chair, () => { sitDown(); caption(B.sitsDown); night.ambient.quiet = false; }); }
 
   // ---------- talk ----------

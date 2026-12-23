@@ -74,12 +74,12 @@
     },
     {
       "id": "mrs-birdsong",
-      "model": "assets/doll/h-doll-slim-half-light-packed.glb",
-      "sha256": "b2e1a09db6d3a84800d3ed2f4e80418d1457624b0e2d72c5e6847a83b8fe59f9",
+      "model": "assets/residents/mrs-birdsong.glb",
+      "sha256": "1d09df772bb238faaf3455a258db1c62e4844b81148b0638611ad266ed70a4f0",
       "target": "concept-art/characters/CH-02-identity-turnaround-r01.png",
       "motion": "design/animation-references/CH-02-mrs-birdsong-motion-study-r01.mp4",
       "state": "unchecked",
-      "note": "Played by the shared test doll. Not yet compared with the sheet. Filmed December 22, 2026; read the clip notes before building her own model. They list what it needs, and the clips have the mended cuff wrong. Her own body, in felt and yarn, has Serena's yes on its test page, December 22, 2026: 'looks amazing now' (experiments/felt-mrs-birdsong). It is not in the game yet, so this entry is still about the doll."
+      "note": "Her own body, in felt and yarn (D-082), in the hosted game since December 22, 2026 (D-083). Serena accepted this same file on its test page that day: 'looks amazing now'. She hasn't seen it in the game yet, and her words there decide this entry. Missing against the sheet: her four hats, the mended cuff, the raised finger and her expressions. The single-page build is too small to hold her and still shows the tinted doll."
     }
   ]
 }

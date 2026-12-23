@@ -30,6 +30,13 @@ const BUDLINGS = { dir: new URL('../assets/budlings/', import.meta.url).pathname
 const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, files: {
   hearth: ['hearth-src036-v1.m4a', '0328cbe690c31e96a9ed9f91e57b7ccdc87a7a5700559f4ac7ec5462da3c5017'],
   clock: ['clock-src061-v2.m4a', '276bf07fd88746127b361831accc85d194b2dc02c0e609a4f236017f300e19c2'] } };
+// the residents made so far (D-082), with the felt grain and Google's Draco unpacker they share. Hosted build only, like
+// the recordings: the single page has no room for them and keeps the stand-in doll.
+const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
+  'resident-birdsong': ['mrs-birdsong.glb', '1d09df772bb238faaf3455a258db1c62e4844b81148b0638611ad266ed70a4f0'],
+  'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
+  'draco-js': ['draco/draco_decoder_gltf.js', '9927d2886d34906aec5258d091a162f3d9f59ab7e84fd6a81961987bca3c363f'],
+  'draco-wasm': ['draco/draco_decoder_gltf.wasm', '39b78cec9398af525d76f7eecf336ccf829891cec9524905e55fe686499834bf'] } };
 const LIMIT = 16 * 1024 * 1024; // the private test page's limit
 const FILE_LIMIT = 25 * 1024 * 1024; // Cloudflare's limit for one static file
 const HOSTED = process.argv.includes('--host'), OUT = HOSTED ? 'dist-host' : 'dist';
@@ -102,8 +109,8 @@ for (const [family, sha] of Object.entries(BUDLINGS.files)) {
 const placesMeta = JSON.parse(readFileSync(PLACES.dir + 'places.json', 'utf8')), placesBytes = readFileSync(PLACES.dir + PLACES.file);
 if (sha256(placesBytes) !== placesMeta.sha256) throw new Error('places.bin does not match places.json');
 asset('places', placesBytes, { sha256: placesMeta.sha256, count: placesMeta.places }, false);
-if (HOSTED) for (const [key, [file, sha]] of Object.entries(AUDIO.files)) {
-  const bytes = readFileSync(AUDIO.dir + file), got = sha256(bytes);
+if (HOSTED) for (const [dir, key, [file, sha]] of [AUDIO, RESIDENTS].flatMap(s => Object.entries(s.files).map(([k, f]) => [s.dir, k, f]))) {
+  const bytes = readFileSync(dir + file), got = sha256(bytes);
   if (got !== sha) throw new Error(file + ' does not match the recorded file: ' + got);
   asset(key, bytes, { name: file, bytes: bytes.length, sha256: got }, false);
 }

@@ -130,6 +130,7 @@ export const HILL = (() => {
     telescope: [0, 0], pivot: 1.72,     // the tube turns about this height above the tripod's feet
     tubeTilt: 1.18,                     // from straight up toward -z: about 22 degrees above level
     eyepiece: [0, 0.72],                // where someone stands to look (feet), facing -z
+    herSpot: [0, 1.08],                 // Mrs. Birdsong stands a little further back, for her glasses
     chair: [1.35, 0.75], otherChair: [2.7, 0.75], seatHeight: 0.3,  // feet positions, as on the bench
     table: [2.02, 0.95],
     lamp: [-1.05, 0.9, 2.7],            // x, z, height of the lamp globe
@@ -323,14 +324,15 @@ export function buildDecor({ season = 'autumn' } = {}) {
     for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2 + 0.5; tube(mb, tf, [[Math.cos(a) * 0.42, -0.05, Math.sin(a) * 0.42], [Math.cos(a) * 0.2, top * 0.55, Math.sin(a) * 0.2], [0, top, 0]], 0.028, P.timber, 5); }
     lathe(mb, tf, [[0.001, top - 0.02], [0.07, top - 0.02], [0.07, top + 0.05], [0.001, top + 0.05]], P.brass, 10);
     // chairs: a seat on four legs and a back, facing the view (-z); seats are where a sitter's feet stand
-    const chair = (x, z, c) => {
+    // deep: how much further back the seat goes, for a big sweater
+    const chair = (x, z, c, deep = 0) => {
       const cf = gf(x, z + 0.22);
-      box(mb, cf, [0, H.seatHeight - 0.03, 0], [0.24, 0.035, 0.22], c);
-      box(mb, cf, [0, H.seatHeight + 0.32, 0.2], [0.24, 0.16, 0.03], c);
-      for (const [lx, lz] of [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18], [0.2, 0.18]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
+      box(mb, cf, [0, H.seatHeight - 0.03, deep / 2], [0.24, 0.035, 0.22 + deep / 2], c);
+      box(mb, cf, [0, H.seatHeight + 0.32, 0.2 + deep], [0.24, 0.16, 0.03], c);
+      for (const [lx, lz] of [[-0.2, -0.18], [0.2, -0.18], [-0.2, 0.18 + deep], [0.2, 0.18 + deep]]) box(mb, cf, [lx, H.seatHeight / 2 - 0.03, lz], [0.025, H.seatHeight / 2, 0.025], P.timber);
       OBSTACLES.push([v.norm(cf.o), 0.3]);
     };
-    chair(H.chair[0], H.chair[1], hex('#b98fb8'));
+    chair(H.chair[0], H.chair[1], hex('#b98fb8'), 0.16);
     chair(H.otherChair[0], H.otherChair[1], hex('#8fa9b9'));
     // the table, two cups, a folded paper with a half-filled grid
     const tb = gf(H.table[0], H.table[1]);
@@ -353,7 +355,7 @@ export function buildDecor({ season = 'autumn' } = {}) {
     // a basket of yarn beside her chair, two colours
     const bk = gf(H.chair[0] - 0.42, H.chair[1] + 0.25);
     lathe(mb, bk, [[0.001, 0], [0.15, 0], [0.19, 0.16], [0.17, 0.17], [0.001, 0.05]], P.timber, 14);
-    ball(mb, bk, -0.05, 0.17, 0, 0.08, P.lavender, 10); ball(mb, bk, 0.06, 0.16, 0.03, 0.075, hex('#e8bd77'), 10);
+    ball(mb, bk, -0.05, 0.17, 0, 0.08, hex('#d9727a'), 10); ball(mb, bk, 0.06, 0.16, 0.03, 0.075, hex('#e8bd77'), 10);
     // the tall lamp: lit at dusk, it is what shows over the curve of the planet from the dock path
     const lf = gf(H.lamp[0], H.lamp[1]), lh = H.lamp[2];
     lathe(mb, lf, [[0.06, 0], [0.045, lh - 0.1], [0.001, lh - 0.1]], P.timber, 8);

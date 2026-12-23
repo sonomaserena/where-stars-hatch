@@ -5,7 +5,7 @@
 // The hatchling here is a placeholder: a bunny (the Air family, design 4) made of soft shapes, standing
 // in until the art stage makes the real families. It is not a design for the creature.
 import { v, hex, mix, quatAxis, quatMul } from './math.js';
-import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc, box } from './mesh.js';
+import { MeshBuilder, LOCAL, lathe, ellipsoid, ball, tube, disc, box, subFrame } from './mesh.js';
 
 const C = {
   pearl: hex('#f7f1f2'), pearl2: hex('#eee3ea'), pink: hex('#f2a7bd'), blush: hex('#f19aa9'), eye: hex('#2d2535'), white: hex('#ffffff'),
@@ -161,6 +161,38 @@ export function bookMesh() {
     box(mb, LOCAL, [s * 0.065, 0, 0], [0.065, 0.006, 0.09], B.cover);
     box(mb, LOCAL, [s * 0.062, 0.012, 0], [0.058, 0.008, 0.085], B.paper);
   }
+  return mb.finish();
+}
+
+// What her own model holds in her lap (CH-02: knitting needles, open book). Built round the middle of her two hands:
+// +x her left, +y up, +z away from her. LAP says how her arms come round it, turned from the Sit clip's by two-bone IK.
+const LAPWORK = { coral: hex('#d9727a'), coral2: hex('#e58a8b'), wood: hex('#d9a251'), olive: hex('#6d7335'), olive2: hex('#59602b'), page: hex('#f3e6c8'), band: hex('#c99a4a') };
+export const LAP = {
+  bones: { 'UpperArm.L': [-0.7222, -0.3195, -0.5593, -0.2519], 'Forearm.L': [-0.4109, 0.0121, -0.137, 0.9012], 'Hand.L': [-0.1672, 0.0157, -0.1605, 0.9726],
+    'UpperArm.R': [-0.7222, 0.3195, 0.5593, -0.2519], 'Forearm.R': [-0.4109, -0.0121, 0.137, 0.9012], 'Hand.R': [-0.1672, -0.0157, 0.1605, 0.9726] },
+  at: { bone: 'Spine', p: [0, 0.137, 0.48], q: [0.061, 0, 0, 0.9981] },
+};
+export function lapKnittingMesh() {
+  const mb = new MeshBuilder(), K = LAPWORK;
+  for (const s of [-1, 1]) { const knob = [s * 0.185, -0.12, 0.045], tip = [s * -0.045, 0.115, 0.03 + s * 0.012]; tube(mb, LOCAL, [knob, v.add(knob, v.mul(v.sub(tip, knob), 0.93)), tip], t => (t < 0.9 ? 0.0095 : 0.002), K.wood, 7); ball(mb, LOCAL, ...knob, 0.021, K.wood, 10); }
+  // five columns of stitches, each a pair of leaning strands
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 7; r++) for (const s of [-1, 1]) {
+    const x = (c - 2) * 0.031, y = 0.03 - r * 0.026, z = 0.03 + r * 0.004 - Math.abs(c - 2) * 0.003;
+    tube(mb, LOCAL, [[x + s * 0.0125, y + 0.013, z], [x + s * 0.0085, y, z + 0.006], [x + s * 0.002, y - 0.015, z]], t => 0.0088 - 0.004 * Math.abs(t - 0.4), s > 0 ? K.coral : K.coral2, 6);
+  }
+  tube(mb, LOCAL, [[0.066, 0.02, 0.03], [0.085, -0.04, 0.045], [0.09, -0.11, 0.05], [0.12, -0.18, 0.045], [0.17, -0.215, 0.02]], 0.0065, K.coral, 6);
+  return mb.finish();
+}
+export function lapBookMesh() {
+  const mb = new MeshBuilder(), K = LAPWORK;
+  // the covers face whoever is looking and the pages face her, leaning back a little
+  for (const s of [-1, 1]) {
+    const fr = subFrame(LOCAL, 0, -0.005, 0.05, s * 0.34);
+    box(mb, fr, [s * 0.085, 0, 0], [0.083, 0.095, 0.006], s > 0 ? K.olive : mix(K.olive, K.olive2, 0.4));
+    box(mb, fr, [s * 0.08, 0.004, -0.017], [0.075, 0.09, 0.011], K.page);
+  }
+  tube(mb, LOCAL, [[0, -0.1, 0.053], [0, 0.09, 0.053]], 0.015, K.olive2, 8);
+  for (let i = 0; i < 4; i++) tube(mb, LOCAL, [[0, -0.068 + i * 0.04, 0.054], [0, -0.06 + i * 0.04, 0.054]], 0.018, K.band, 8);
   return mb.finish();
 }
 

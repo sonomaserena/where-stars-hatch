@@ -51,7 +51,7 @@ export const FAVOURITE = {
   orchard: { n: ORCHARD.at(-1.2, 0.85), view: ORCHARD.at(ORCHARD.trees[0][0], ORCHARD.trees[0][1]) },
 };
 
-export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false }) {
+export function createGame({ garden, now = Date.now(), reducedMotion = false, seed = 7, season = seasonOf(new Date(now)), morning = false, start = null }) {
   const rand = rng(seed + garden.visits);
   const events = [];
   // once it has grown, every line that calls it a hatchling calls it a budling (design 5)
@@ -75,14 +75,16 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   // ---------- state ----------
   // the evening starts a few steps down the path from the door, facing the way to the dock
   const doorStep = v.norm(v.add(COTTAGE_DOOR, v.mul(COTTAGE_FRAME.f, 2.0 / RADIUS)));
-  const player = { w: walker(doorStep, tangent(v.sub(PLACES.dock, doorStep), doorStep)), speed: 0, gait: 'Walk',
+  // the test room can start a visit up the hill instead, a few steps in front of Mrs. Birdsong
+  const uphill = start === 'hill', begins = uphill ? HILL.at(1.7, -1.6) : doorStep, faces = uphill ? HILL.at(HILL.chair[0], HILL.chair[1]) : PLACES.dock;
+  const player = { w: walker(begins, tangent(v.sub(faces, begins), begins)), speed: 0, gait: 'Walk',
     mode: 'free', clip: 'Idle', rate: 1, loop: true, lift: 0, auto: null, seatT: 0, from: null, to: null };
-  const hatch = { w: walker(v.norm(v.add(doorStep, v.mul(COTTAGE_FRAME.r, 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
+  const hatch = { w: walker(v.norm(v.add(begins, v.mul(uphill ? HILL.frame.r : COTTAGE_FRAME.r, uphill ? -0.09 : 0.13))), player.w.f), mode: 'follow', lift: 0, hop: 0, hopT: 0,
     jump: null, squish: 0, lie: 0, lieTo: 0, still: false, q: null, pose: { pitch: 0, roll: 0, ears: 0, tall: 0 }, poseTo: { pitch: 0, roll: 0, ears: 0, tall: 0 }, eyes: 1, eyesClosedUntil: 0, ear: [0, 0], earT: [0, 0], look: 0, stretch: returning ? 1.6 : 0, speed: 0 };
   const angler = { seat: [...D.seats.anglerStart], shift: null, madeRoom: false, bob: 0, tip: 0, idleTalk: 0 };
   const frog = { visible: false, croakT: 0, nextCroak: 2, puff: 0, ripples: [], heardThisVisit: false };
   // the camera starts a little to one side, so the path and the lantern show past the player
-  const cam = { heading: rotate(player.w.f, player.w.n, -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
+  const cam = { heading: rotate(player.w.f, player.w.n, uphill ? 0.34 : -0.38), ...VIEWS.wander, view: 'wander', override: null, blend: 0, lastPose: null };
   const visit = { time: 0, hour: EVENING.start, metAngler: false, heardFrog: false, hintAt: 0, nearDockSince: -1, ambientShown: returning,
     frogFoundThisVisit: false, satTogether: false, sitTime: 0, ended: false, talkCount: 0,
     scene: null, snagSeen: false, sawKnee: false, offers: null, personalDone: false, asked: [],
@@ -118,7 +120,7 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     player.w = walker(v.norm(v.add(TUCK_SPOT, v.mul(v.sub(TUCK_SPOT, CUSHION.n), 0.55))), v.sub(CUSHION.n, TUCK_SPOT));
     cam.heading = rotate(toward(player.w, CUSHION.n), player.w.n, 0.5); cam.override = 'cushion';
     emit('caption', { text: visit.morning ? GROWTH.morning : GROWTH.nextVisit(garden.hatched.name), delay: visit.morning ? 1.4 : 0.6, raw: true });
-  } else if (returning && !opening) {
+  } else if (returning && !opening && !uphill) {
     const sc = HATCHLING.returns[(garden.hatchling.returnCursor || 0) % HATCHLING.returns.length];
     garden.hatchling.returnCursor = (garden.hatchling.returnCursor || 0) + 1;
     visit.scene = sc.id;

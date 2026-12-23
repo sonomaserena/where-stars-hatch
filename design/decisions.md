@@ -619,3 +619,14 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Dark cloth follows [doll skin](doll-skin.md).** Pale fibres and glow take the cloth's own colour on deep skin and dark hair, so they never go ashy.
 - **Cheek fuzz is a change to [doll skin](doll-skin.md),** which allows no halo on skin. Serena asked for it on Mrs. Birdsong's cheeks and loves it. It's chosen character by character.
 - **Next:** Mrs. Birdsong goes into the game (step 5 of the Folkcraft Flow).
+
+## D-083 · Mrs. Birdsong joins the game
+
+**December 22, 2026.** Serena said yes to putting her in the garden, with one condition: if the light looks wrong, change the light around her and leave her numbers alone. Her model and `felt-yarn.js` are the ones she accepted, unchanged.
+
+- **Hosted game only.** Her files (`assets/residents/`) come down as separate files. The single-page build has no room, so it keeps the tinted doll. The doll also stands in if her download fails.
+- **A soft light of her own.** The garden's sky is about half as bright as her studio's. In the afternoon her chin went brown, and at night her skin went brick red. A second light that only residents feel (`SOFT` in `game/src/render/playcanvas.js`) opens the shaded side: pale and low by day, lamp-warm after dark. Her back light dims with the sun.
+- **No sky through her sweater.** The game's canvas is see-through, and her soft fibres let the sky show as pale scratches. `solidify` in the same file closes them.
+- **Her hands meet in her lap,** as on CH-02, round coral knitting or an olive book. Both are new and made in code (`LAP` in `game/src/core/props.js`). Her chair is deeper, because its back came through her sweater.
+- **No hat yet.** The seasonal hats were cut for the doll's head and would hide her buns. They need knitting for her.
+- **To find her fast:** Test room, Start, "Up the hill with Mrs. Birdsong".

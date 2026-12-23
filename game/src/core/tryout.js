@@ -44,7 +44,7 @@ export const CHOICES = {
   arrive: ['When you arrive', [['doorstep', 'It’s asleep on the doormat'], ['bench', 'It’s on the Angler’s bench'], ['reeds', 'It’s down by the reeds']]],
   pages: ['Bond Book', [['none', 'No habits found'], ['some', 'One habit found'], ['all', 'Every habit found']]],
   habit: ['Habit to see', [['', 'Whichever comes'], ...Object.keys(WHERE).map(k => [k, HABIT[k]])]],
-  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage']]],
+  place: ['Start', [['garden', 'In the garden'], ['closer', 'Looking closer at it'], ['cottage', 'Inside the cottage'], ['hill', 'Up the hill with Mrs. Birdsong']]],
 };
 export const GROUPS = [
   ['The little one', ['family', 'age', 'mood', 'move']],

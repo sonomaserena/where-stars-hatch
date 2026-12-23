@@ -2,12 +2,13 @@
 // arrays, positions and quaternions into a PlayCanvas scene, plays the doll's clips and reports frame
 // statistics. Changing engines means rewriting this file and nothing in src/core.
 import {
-  Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
+  ADDRESS_REPEAT, Application, Asset, Color, Entity, Layer, Mesh, MeshInstance, StandardMaterial, Vec3, Quat,
   FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, PRIMITIVE_TRIANGLES, TONEMAP_ACES, GAMMA_SRGB,
-  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, version, meshoptInitialize,
+  SHADOW_PCF3_32F, BLEND_ADDITIVEALPHA, BLEND_NORMAL, CULLFACE_NONE, DITHER_BAYER8, SHADERLANGUAGE_GLSL, CULLFACE_BACK, DETAILMODE_OVERLAY, Vec2, BlendState, FUNC_GREATER, SEMANTIC_POSITION, ShaderMaterial, version, meshoptInitialize, dracoInitialize,
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
+import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
 // packed models (D-063) carry meshopt-compressed geometry; the decoder travels inside the game code
@@ -147,9 +148,81 @@ export function createRenderer(canvas) {
   roomKey.setEulerAngles(-62, 35, 0); roomFill.setEulerAngles(-25, 215, 0);
   roomKey.enabled = roomFill.enabled = roomFire.enabled = false;
   app.root.addChild(roomKey); app.root.addChild(roomFill); app.root.addChild(roomFire);
-  let base = worldLayers;   // what the camera draws when Look Closer's stage is down
+  let base = worldLayers, staged = false;   // what the camera draws when Look Closer's stage is down
 
   const felt = feltStudio(app, camera, FOV);
+
+  // a figure on the doll's bones: where it stands, which clip it plays, what it holds
+  function puppet(holder, e, durations) {
+    let current = '', rot = new Quat();
+    const boneCache = {}, tq = new Quat(), hq = new Quat();
+    return {
+      clips: Object.keys(durations), durations,
+      play(name, rate = 1, phase = null, fade = 0.25) {
+        e.anim.speed = rate;
+        if (current !== name) { e.anim.baseLayer.transition(name, fade); current = name; }
+        if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
+      },
+      rate(r) { e.anim.speed = r; },
+      // after the clip has posed the bones, turn some of them toward a held pose: bone -> local quaternion,
+      // blended by k (0 leaves the clip alone, 1 is the held pose)
+      hold(pose, k) {
+        for (const name in pose) {
+          const b = boneCache[name] ??= e.findByName(name); if (!b) continue;
+          const t = pose[name]; tq.set(t[0], t[1], t[2], t[3]);
+          b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
+        }
+      },
+      get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
+      set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
+      // hang a node on a bone, with a local offset in the bone's space
+      attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
+        const b = e.findByName(bone); if (!b) return false;
+        b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true;
+      },
+      // give this copy its own colour on the materials whose names contain `match`
+      tint(match, rgb) {
+        for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
+          if (!mi.material.name.includes(match)) continue;
+          const m = mi.material.clone(); m.diffuse = new Color(rgb[0], rgb[1], rgb[2]); m.update(); mi.material = m;
+        }
+      },
+      shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
+      // a resident out of sight is switched off, which also stops its skinning and animation
+      show(on) { if (holder.enabled !== on) holder.enabled = on; },
+      entity: holder,
+    };
+  }
+
+  // the residents in felt and yarn (felt-yarn.js). Each has a layer of their own for the light behind them
+  const wool = feltYarn({ StandardMaterial, Color, Vec2, Entity, Layer, SHADERLANGUAGE_GLSL, CULLFACE_BACK, DETAILMODE_OVERLAY, dracoInitialize }), residents = [];
+  // The garden's light round a resident. Their cloth was made for a softly lit studio, where the sky alone is nearly twice as
+  // bright as here, so a second, shadowless light only they can feel opens the shaded side: pale by day and low, as if
+  // off the ground, and lamp-warm after dark.
+  // It stands on the viewer's other side from the sun or moon. Change this when someone looks off outdoors, never felt-yarn.js.
+  const SOFT = { day: { color: [1, 0.92, 0.85], intensity: 0.5, height: -0.35 }, night: { color: [1, 0.84, 0.68], intensity: 0.75, height: 0.35 } };
+  function lightResidents(dir, intensity, glow) {
+    if (!residents.length) return;
+    const night = Math.max(0, Math.min(1, (glow - 0.6) / 0.5)), m = (a, b) => a + (b - a) * night, D = SOFT.day, N = SOFT.night;
+    const ahead = camera.forward, right = camera.right, up = camera.up, side = dir[0] * right.x + dir[1] * right.y + dir[2] * right.z < 0 ? -1 : 1;   // where the sun isn't
+    const y = norm(['x', 'y', 'z'].map(k => -ahead[k] * 0.8 + up[k] * m(D.height, N.height) + right[k] * 0.6 * side)), x = norm(cross(y, [ahead.y, ahead.z, ahead.x])), turn = quatFromBasis(x, y, cross(x, y));
+    for (const r of residents) {
+      r.back.light.intensity = BACK_LIGHT.intensity * Math.min(1, intensity / 1.1);   // as bright as late afternoon allows, and softer after dark
+      r.soft.light.color = new Color(...D.color.map((c, i) => m(c, N.color[i]))); r.soft.light.intensity = m(D.intensity, N.intensity); r.soft.setRotation(turn);
+    }
+  }
+  // The canvas is see-through, with the sky behind it, and soft fibres write a soft alpha: the sky would shine through her
+  // sweater in pale scratches. So wherever anything solid was drawn, make the picture solid: one sheet at the far end of the
+  // view that touches only alpha, and only where something stands in front of it.
+  function solidify(layer) {
+    const m = new ShaderMaterial({ uniqueName: 'solidify', attributes: { aPosition: SEMANTIC_POSITION },
+      vertexGLSL: 'attribute vec3 aPosition; void main(void) { gl_Position = vec4(aPosition.xy, 1.0, 1.0); }', fragmentGLSL: 'void main(void) { gl_FragColor = vec4(1.0); }' });
+    m.redWrite = m.greenWrite = m.blueWrite = m.depthWrite = false; m.depthFunc = FUNC_GREATER; m.cull = CULLFACE_NONE; m.blendType = BLEND_NORMAL; m.blendState = new BlendState(false, 0, 1, 0, 0, 1, 0, false, false, false, true); m.update();
+    const sheet = new Mesh(app.graphicsDevice); sheet.setPositions([-1, -1, 0, 3, -1, 0, -1, 3, 0]); sheet.setIndices([0, 1, 2]); sheet.update(PRIMITIVE_TRIANGLES);
+    const mi = new MeshInstance(sheet, m), e = new Entity('solidify'); mi.cull = false;
+    e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false, layers: [layer.id] }); return e;
+  }
+  const blobOf = (bytes, type) => URL.createObjectURL(new Blob([bytes], { type }));
 
   app.start();
   let dolls = [];
@@ -217,46 +290,43 @@ export function createRenderer(canvas) {
         e.addComponent('anim', { activate: true });
         for (const a of asset.resource.animations) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, loops[a.resource.name] ?? true);
         holder.addChild(e); app.root.addChild(holder);
-        let current = '', rot = new Quat();
-        const boneCache = {}, tq = new Quat(), hq = new Quat();
-        return {
-          clips: Object.keys(durations), durations,
-          play(name, rate = 1, phase = null, fade = 0.25) {
-            e.anim.speed = rate;
-            if (current !== name) { e.anim.baseLayer.transition(name, fade); current = name; }
-            if (phase != null) e.anim.baseLayer.activeStateCurrentTime = durations[name] * phase;
-          },
-          rate(r) { e.anim.speed = r; },
-          // after the clip has posed the bones, turn some of them toward a held pose: bone -> local quaternion,
-          // blended by k (0 leaves the clip alone, 1 is the held pose)
-          hold(pose, k) {
-            for (const name in pose) {
-              const b = boneCache[name] ??= e.findByName(name); if (!b) continue;
-              const t = pose[name]; tq.set(t[0], t[1], t[2], t[3]);
-              b.setLocalRotation(k >= 1 ? tq : hq.slerp(b.getLocalRotation(), tq, k));
-            }
-          },
-          get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
-          set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
-          // hang a node on a bone, with a local offset in the bone's space
-          attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
-            const b = e.findByName(bone); if (!b) return false;
-            b.addChild(node.entity); node.local(p, r, [1, 1, 1]); return true;
-          },
-          // give this copy its own colour on the materials whose names contain `match`
-          tint(match, rgb) {
-            for (const r of e.findComponents('render')) for (const mi of r.meshInstances) {
-              if (!mi.material.name.includes(match)) continue;
-              const m = mi.material.clone(); m.diffuse = new Color(rgb[0], rgb[1], rgb[2]); m.update(); mi.material = m;
-            }
-          },
-          shadows(cast) { for (const r of e.findComponents('render')) r.castShadows = cast; },
-          // a resident out of sight is switched off, which also stops its skinning and animation
-          show(on) { if (holder.enabled !== on) holder.enabled = on; },
-          entity: holder,
-        };
+        return puppet(holder, e, durations);
       });
       return dolls;
+    },
+    // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
+    // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting
+    async loadResident({ model, grain, js, wasm }, { name, armsIn = 0, free = [], lap = null }) {
+      wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
+      const load = async (type, bytes, mime, filename) => {
+        const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
+        await new Promise((resolve, reject) => { asset.ready(resolve); asset.on('error', reject); app.assets.load(asset); }); URL.revokeObjectURL(url); return asset.resource;
+      };
+      const [resource, weave] = await Promise.all([load('container', model, 'model/gltf-binary', name + '.glb'), load('texture', grain, 'image/webp', 'felt-grain.webp')]);
+      weave.addressU = weave.addressV = ADDRESS_REPEAT; weave.anisotropy = 8;
+      const holder = new Entity(name), who = wool.stand(resource, { grain: weave }), e = who.entity, durations = {}; e.name = name;
+      e.addComponent('anim', { activate: true });
+      for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !['Sit', 'Greeting'].includes(a.resource.name)); }
+      holder.addChild(e); app.root.addChild(holder);
+      const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
+      worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
+      const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;
+      const doll = puppet(holder, e, durations);
+      const fore = [e.findByName('Forearm.L'), e.findByName('Forearm.R')];
+      // once a frame, after the clip: arms where the sheet rests them or round what's in her lap, small working
+      // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
+      doll.live = (dt, { lively = true, knitting = false } = {}) => {
+        if (!holder.enabled) { lapK = null; return; }
+        const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
+        if (lapK > 0) doll.hold(lap, lapK * lapK * (3 - 2 * lapK));
+        if (lapK === 1 && knitting && lively) { busy += dt; const on = Math.min(1, Math.max(0, Math.sin(busy * 0.45) * 3 + 1.6)); fore.forEach((b, i) => b.setLocalRotation(b.getLocalRotation().mul(turn.setFromAxisAngle(Vec3.RIGHT, on * 3.2 * Math.sin(busy * 7 + i * Math.PI))))); }
+        const to = free.includes(doll.state.current) ? 0 : 1; ease += Math.max(-dt * 3, Math.min(dt * 3, to - ease)); const k = armsIn * ease * ease * (3 - 2 * ease);
+        for (const [b, s] of [[arm.L, -1], [arm.R, 1]]) if (b && k) b.setLocalRotation(turn.setFromAxisAngle(Vec3.BACK, s * k).mul(b.getLocalRotation()));
+        if (lively && (blinkAt -= dt) < 0) { shut = 1; blinkAt = 2.4 + Math.random() * 3.2; }
+        shut = Math.max(0, shut - dt / 0.24); who.blink(Math.sin(Math.PI * shut) ** 2);
+      };
+      doll.blink = who.blink;
+      return doll;
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame
     async loadCreature(bytes, fit) {
@@ -300,6 +370,7 @@ export function createRenderer(canvas) {
       felt.light({ dir, color, intensity, ambient, ambientIntensity, glow, lamps });
       sun.light.color = new Color(color[0] ** (1 / 2.2), color[1] ** (1 / 2.2), color[2] ** (1 / 2.2));
       sun.light.intensity = intensity;
+      lightResidents(dir, intensity, glow);
       app.scene.ambientLight = new Color(ambient[0] ** (1 / 2.2) * ambientIntensity, ambient[1] ** (1 / 2.2) * ambientIntensity, ambient[2] ** (1 / 2.2) * ambientIntensity);
       const up = [-dir[0], -dir[1], -dir[2]], side = Math.abs(up[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0];
       const f = norm(cross(side, up)), r = cross(up, f);
@@ -312,7 +383,7 @@ export function createRenderer(canvas) {
       add(node) { for (const r of node.entity.findComponents('render')) r.layers = [stageLayer.id]; },   // on the stage only
       include(handle) { onStage(handle.entity); },                                                        // in the world and on the stage
       show(on, light = 'day') {
-        felt.stage(on, light);
+        felt.stage(on, light); staged = on;
         camera.camera.layers = on ? [stageLayer.id] : base;
         stageKey.enabled = stageFill.enabled = on; sun.enabled = !on && base === worldLayers;
         roomKey.enabled = roomFill.enabled = roomFire.enabled = !on && base !== worldLayers;

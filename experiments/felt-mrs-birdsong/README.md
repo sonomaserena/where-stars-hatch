@@ -2,7 +2,7 @@
 
 The first resident through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md). December 22, 2026.
 
-**Where she stands: Serena accepted her look on December 22, 2026: "Mrs. Birdsong looks amazing now—do not change any of her texture or lighting numbers!" Next is the game (step 5). She isn't in it yet.** How she's made is now a skill for everyone else: [felt-yarn-character](../../asset-foundry/felt-yarn-character/SKILL.md). Round 1 was the same body in plain colour. Serena, the same day: "she definitely doesn't look like how she should as far as textures and stuff". Round 2 is this page.
+**Where she stands: Serena accepted her look on December 22, 2026: "Mrs. Birdsong looks amazing now—do not change any of her texture or lighting numbers!" She has been in the hosted game since that day ([D-083](../../design/decisions.md#d-083--mrs-birdsong-joins-the-game)), waiting for Serena's second look.** How she's made is now a skill for everyone else: [felt-yarn-character](../../asset-foundry/felt-yarn-character/SKILL.md). Round 1 was the same body in plain colour. Serena, the same day: "she definitely doesn't look like how she should as far as textures and stuff". Round 2 is this page.
 
 ![Approved art above, the model below](look.jpg)
 

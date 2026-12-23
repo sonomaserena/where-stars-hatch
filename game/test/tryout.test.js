@@ -47,3 +47,10 @@ test('a chosen habit shows first, and the room opens on your own little one', ()
   assert.deepEqual(cleanChoices({ family: 'dragon' }), cleanChoices(null));
   for (const [l] of CHOICES.light[1]) assert.ok(HOUR[l] > 17);
 });
+
+test('a visit can start up the hill, facing Mrs. Birdsong', () => {
+  const garden = tryoutGarden(cleanChoices({ evening: 'pause', place: 'hill' })).garden, g = createGame({ garden, start: 'hill' });
+  g.update(1 / 60, {});
+  const n = g.player.w.n, b = g.frame.birdsong, L = Math.hypot(...b.pos), to = b.pos.map((x, i) => x / L - n[i]);
+  assert.ok(b.show && Math.hypot(...to) * 7 < 3.5); assert.ok(to.reduce((s, x, i) => s + x * g.player.w.f[i], 0) > 0);
+});
