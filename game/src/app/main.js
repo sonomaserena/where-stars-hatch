@@ -185,11 +185,11 @@ async function begin(g) {
   bird.attach('Hand.L', parts.knitting, [0, 0.08, 0.04], quatAxis([0, 0, 1], 1.4));
   bird.attach('Hand.R', parts.book, [0, 0.08, 0.04], quatAxis([0, 0, 1], -1.4));
   // Mrs. Birdsong herself (CH-02), in felt and yarn (D-082). She waits a little for her model and otherwise walks on when it
-  // comes. Her hats are knitted into her own model, one to a season; the ones in props.js are cut for the doll's head.
+  // comes. Her autumn and winter hats are knitted into her own model. Her spring and summer ones come by themselves.
   const herself = birdReady.then(async files => {
     if (!files) return;
     try {
-      const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
+      const her = await R.loadResident({ ...files, hat: await hatReady }, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
       parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
       for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
       her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
@@ -289,6 +289,8 @@ function endPreview() {
 const standIn = stage => (STAGE_SCALE[stage] || 1) / (STAGE_SCALE[parts.creatureStage] || 1);
 // the real season (northern hemisphere for now); a local-only override exists for layout checks
 const SEASON = (() => { try { const override = !TRY && localStorage.getItem('wsh-season'); return Object.hasOwn(SEASONS,override) ? override : season(visitDate); } catch { return season(new Date()); } })();
+// her felt or straw hat, if it's the season for one. The knitted ones are part of her
+const hatReady = HOST === 'web' && (SEASON === 'spring' || SEASON === 'summer') ? window.__asset('resident-birdsong-' + SEASON).then(a => a.bytes).catch(err => { console.error(err); return null; }) : Promise.resolve(null);
 const nearFull = moonTonight(visitDate).lit >= 0.995;
 const reduced = () => garden.settings.reducedMotion ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -789,7 +791,7 @@ function birdsongStage(dt) {
   P.bird.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
   P.bird.live(dt, { lively: !still, act: birdPose(a < S.s ? { ...S, t: a } : undefined, { lively: !still }) });
   if (P.button) {
-    const on = game.button.now() === 'hat' || game.button.now() === 'bun' || game.button.st.at === 'hat' && !game.button.flying; P.button.show(on);
+    const on = game.button.now() === 'hat' || game.button.st.at === 'hat' && !game.button.flying; P.button.show(on);
     if (on) { const { pos, ahead } = P.bird.crown(perchFor(SEASON)), { turns, chest, more } = rig(P.buttonX, idleBird(still ? 0 : spot.t)); more.shade = true; P.button.pose(turns, chest, more); P.button.set([pos[0], pos[1] + STITCH(SEASON) * SMALL, pos[2]], basisQuat([0, 1, 0], tangent(ahead, [0, 1, 0])), [SMALL, SMALL, SMALL]); }
   }
   spotCamera(1.72 - z * 0.8, 0.33 + z * 0.14, floor);

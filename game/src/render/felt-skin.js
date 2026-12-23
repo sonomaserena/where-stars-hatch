@@ -77,7 +77,7 @@ const MOUTH_FS = `${PIECE}void main(){vec3 c=mix(pow(vD.rgb,vec3(1./2.2)),vec3(.
 const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform vec3 uTone;void main(){vec3 nn;vec3 o=normalize(vO),c=felt(uTone,vL,o,nn);c*=1.+dot(nn-o,vec3(.35,.8,.5))*.45;gl_FragColor=vec4(air(vW)*lit(c,normalize(vN),1.,normalize(view_position-vW)),1.);}`;
 
 // tone: how her skin is seen in full daylight, 0..1, from her sheet
-export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null } = {}) {
+export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [] } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
   const L = lum(tone), pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1); return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
@@ -109,6 +109,19 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
   const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
   const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth('wool' + NB, WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
 
+  // ---- hats of felt and straw (experiments/felt-birdsong-skin/hats.py), in the same wool, resting on her head bone ----
+  const worn = {}, furs = [{ mi: fur, count: wool.count }], headBone = skin.bones.findIndex(b => b.name === 'Head'), ownPale = s => s.replace(/uPale/g, 'pale').replace('uniform vec3 pale;', '');
+  const PALE = c => `vec3 pale=min(${c}*.66+vec3(1.,.95,.87)*.36,vec3(1.));`;
+  for (const bytes of hats) {
+    const h = unpackHat(bytes), c = h.pos.length / 3, j = new Uint8Array(c * 4).fill(headBone), w = new Uint8Array(c * 4); for (let i = 0; i < c; i++) w[i * 4] = 255;
+    const body = shape([['aPos', h.pos, 3], ['aNor', h.nor, 3], ['aCol', h.col, 4, 1], ['aJ', j, 4], ['aW', w, 4, 1]], c, h.idx);
+    const mi = draw('Hat ' + h.season, body.mesh, cloth('hat' + NB, COAT_VS(NB), ownPale(COAT_FS).replace('vec3 felt(vec3 c,vec3 at,vec3 n,out vec3 nn){', 'vec3 felt(vec3 c,vec3 at,vec3 n,out vec3 nn){' + PALE('c')), body.at));
+    const g = grow({ pos: h.pos, nor: h.nor, col: h.col, jnt: j, wgt: w, idx: h.idx, eyes: [], smile: null, grows: h.wool }, h.season === 'spring' ? 5200 : 1700);
+    const e = buffer([['iP', g.root, 3], ['iN', g.way, 4, 1], ['iT', g.lie, 4, 1], ['iC', g.tone, 4, 1], ['iS', g.shape, 4], ['iJ', g.bone, 4], ['iW', g.hold, 4, 1]], g.count, 1);
+    const f = draw('Hat wool ' + h.season, strand.mesh, cloth('hatwool' + NB, ownPale(WOOL_VS(NB)).replace('vec3 c=lit(', PALE('iC.rgb') + 'vec3 c=lit('), WOOL_FS, { ...strand.at, ...e.at }, { blend: true })); f.setInstancing(e.vb); furs.push({ mi: f, count: g.count });
+    worn[h.season] = made.slice(-2); for (const x of worn[h.season]) x.enabled = false;
+  }
+
   // ---- what they replace: her old skin, its fringe, and the short fibres that lay on it ----
   for (const { mi } of old) mi.visible = false;
   for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
@@ -134,11 +147,11 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
     used.forEach((u, i) => { tmp.mul2(inv, u.node.getWorldTransform()); tmp.mul2(tmp, u.ibp); tmp.mul2(tmp, u.back); list.set(tmp.data, i * 16); });
     const s = world.getScale().x, up = entity.up, d = light.dir, k = d[0] * up.x + d[1] * up.y + d[2] * up.z; let side = [d[0] - up.x * k, d[1] - up.y * k, d[2] - up.z * k]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
     const eyeAt = camera.getPosition(), h = entity.findByName('Head').getPosition(), far = eyeAt.distance(h), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = s * K;
-    const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; fur.instancingCount = Math.round(wool.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
+    const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; for (const f of furs) f.mi.instancingCount = Math.round(f.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
     set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
   }
   step();
-  return { step, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+  return { step, wear(season) { for (const k in worn) for (const e of worn[k]) e.enabled = k === season; return !!worn[season]; }, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
 }
 
 // What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on
@@ -190,6 +203,11 @@ export function pack(skin) {
   const head = { bones: skin.bones, parts: {} }, bits = []; let at = 0; for (const k in PARTS) { const a = skin[k], b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); head.parts[k] = [at, a.length]; const pad = (4 - b.length % 4) % 4; bits.push(b, new Uint8Array(pad)); at += b.length + pad; }
   let h = JSON.stringify(head); h += ' '.repeat((4 - h.length % 4) % 4); const out = new Uint8Array(4 + h.length + at); new DataView(out.buffer).setUint32(0, h.length, true); out.set(new TextEncoder().encode(h), 4); let o = 4 + h.length; for (const b of bits) { out.set(b, o); o += b.length; } return out;
 }
+// a hat: its shape, colours and how woolly each part is. perch: where Button's feet go, from her head bone
+export function unpackHat(bytes) {
+  const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), at = (k, T) => new T(b.buffer, 4 + n + h.parts[k][0], h.parts[k][1]);
+  return { season: h.season, perch: h.perch, pos: Float32Array.from(at('pos', Uint16Array), x => h.lo + x * h.step), nor: Float32Array.from(at('nor', Int8Array), x => x / 127), col: at('col', Uint8Array), idx: at('idx', Uint16Array), wool: at('wool', Uint8Array) };
+}
 export function unpack(bytes) {
   const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), out = { bones: head.bones };
   for (const k in PARTS) { const [at, len] = head.parts[k]; out[k] = new PARTS[k](b.buffer, 4 + n + at, len); } return out;
@@ -203,20 +221,21 @@ function soften(pos, nor, col, n, reach = 0.022) {
     if (!pass) { const a = near[i].map(([j]) => was[j * 4 + q]).sort((x, y) => x - y); col[i * 4 + q] = a[a.length >> 1]; } else { let s = 0, w = 0; for (const [j, k] of near[i]) { s += was[j * 4 + q] * k; w += k; } if (w) col[i * 4 + q] = s / w; } } }
 }
 // every fibre is rooted on the skin and carries that spot's bones with it, in random order, as on the hatchlings
-function grow({ pos, nor, col, jnt, wgt, idx, eyes, smile, pale, tone }, count) {
+// grows: how thickly each triangle grows it, for hats. Without tone, each fibre takes its paler self from the colour under it
+function grow({ pos, nor, col, jnt, wgt, idx, eyes, smile, pale, tone, grows }, count) {
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, T = idx.length / 3, sum = new Float32Array(T); let total = 0;
-  for (let f = 0; f < T; f++) { const [a, b, c] = [0, 1, 2].map(k => idx[f * 3 + k] * 3), e = [0, 1, 2].map(k => pos[b + k] - pos[a + k]), q = [0, 1, 2].map(k => pos[c + k] - pos[a + k]); total += Math.hypot(e[1] * q[2] - e[2] * q[1], e[2] * q[0] - e[0] * q[2], e[0] * q[1] - e[1] * q[0]); sum[f] = total; }
+  for (let f = 0; f < T; f++) { const [a, b, c] = [0, 1, 2].map(k => idx[f * 3 + k] * 3), e = [0, 1, 2].map(k => pos[b + k] - pos[a + k]), q = [0, 1, 2].map(k => pos[c + k] - pos[a + k]); total += Math.hypot(e[1] * q[2] - e[2] * q[1], e[2] * q[0] - e[0] * q[2], e[0] * q[1] - e[1] * q[0]) * (grows ? grows[f] / 255 : 1); sum[f] = total; }
   const root = new Float32Array(count * 3), shape = new Float32Array(count * 4), way = new Int8Array(count * 4), lie = new Int8Array(count * 4), dye = new Uint8Array(count * 4), bone = new Uint8Array(count * 4), hold = new Uint8Array(count * 4), LEN = 0.105 * K; let n = 0;
   for (let tries = 0; n < count && tries < count * 3; tries++) {
     const r = rnd() * total; let lo = 0, hi = T - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (sum[m] < r) lo = m + 1; else hi = m; }
     let a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; } const w = 1 - a - b, [i0, i1, i2] = [idx[lo * 3], idx[lo * 3 + 1], idx[lo * 3 + 2]], at = (q, s, j) => q[i0 * s + j] * w + q[i1 * s + j] * a + q[i2 * s + j] * b;
     const x = at(pos, 3, 0), y = at(pos, 3, 1), z = at(pos, 3, 2); let short = 1;
     const near = Math.min(...eyes.map(e => (z > 0 ? Math.hypot((x - e[0]) / 0.044, (y - e[1]) / 0.077) : 9))), lips = smile && z > 0 ? Math.hypot((x - smile[0]) / 0.075, (y - smile[1]) / 0.026) : 9; if (near < 1.02) continue;
-    short = Math.min(1, 0.35 + 0.5 * Math.min(near - 1, lips * 0.8)) * (y < 1.1 ? 0.7 : 1);                             // her hands are cropped closer, so they aren't fluffier than her knitting
-    const rosy = clamp((tone[1] * 255 - at(col, 4, 1)) / 60, 0, 1), mute = 1 - 0.72 * rosy;     // quiet over the blush
+    short = Math.min(1, 0.35 + 0.5 * Math.min(near - 1, lips * 0.8)) * (y < 1.1 || grows ? 0.7 : 1);                             // her hands are cropped closer, so they aren't fluffier than her knitting
+    const rosy = tone ? clamp((tone[1] * 255 - at(col, 4, 1)) / 60, 0, 1) : 0, mute = 1 - 0.72 * rosy;     // quiet over the blush
     root[n * 3] = x; root[n * 3 + 1] = y; root[n * 3 + 2] = z; for (let j = 0; j < 3; j++) way[n * 4 + j] = at(nor, 3, j) * 127; way[n * 4 + 3] = at(col, 4, 3) / 255 * 127;
     const turn = rnd() * 6.283, q = rnd() * 2 - 1, s1 = Math.sqrt(1 - q * q); lie[n * 4] = s1 * Math.cos(turn) * 127; lie[n * 4 + 1] = s1 * Math.sin(turn) * 127; lie[n * 4 + 2] = q * 127; lie[n * 4 + 3] = rnd() * 127;
-    const stray = rnd() < 0.03, luck = rnd(), k = (luck < 0.74 ? 0.25 + 0.6 * rnd() : 0) * mute, dark = luck > 0.94 ? 0.92 : 1; for (let j = 0; j < 3; j++) dye[n * 4 + j] = Math.min(255, (at(col, 4, j) * (1 - k) + pale[j] * 255 * k) * dark); dye[n * 4 + 3] = 255;
+    const stray = rnd() < 0.03, luck = rnd(), k = (luck < 0.74 ? 0.25 + 0.6 * rnd() : 0) * mute, dark = luck > 0.94 ? 0.92 : 1; for (let j = 0; j < 3; j++) dye[n * 4 + j] = Math.min(255, (at(col, 4, j) * (1 - k) + (pale ? pale[j] * 255 : at(col, 4, j) * 0.62 + CREAM[j] * 0.38) * k) * dark); dye[n * 4 + 3] = 255;
     const big = w > a ? (w > b ? i0 : i2) : a > b ? i1 : i2; for (let j = 0; j < 4; j++) { bone[n * 4 + j] = jnt[big * 4 + j]; hold[n * 4 + j] = wgt[big * 4 + j]; }
     shape[n * 4] = (stray ? LEN * (1.1 + rnd() * 0.9) : LEN * (0.5 + rnd())) * short; shape[n * 4 + 1] = stray ? 0.10 + rnd() * 0.26 : 0.02 + rnd() * 0.10; shape[n * 4 + 2] = (rnd() - 0.5) * (stray ? 5 : 4.6); shape[n * 4 + 3] = rnd() * 6.283; n++;
   }

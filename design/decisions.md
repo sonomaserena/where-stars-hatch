@@ -726,3 +726,13 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Look Closer:** a link beside her name on her speech card, or press and hold on her. Pressing and holding works on Button too. She stands on the felt rug in the season's hat, with Button on it if that's where he is. Tap her and she laughs, looks over her glasses or shows you the mended cuff. Three lines on her page are canon in her own words. The household mystery stays off it.
 - **Not checked:** a real phone, Safari, speed. She adds up to 90,000 triangles of loose wool, fewer from a distance. If she's slow, lower `FIBRES` first.
 - **Next:** her rose felt spring hat and straw summer hat.
+
+## D-092 · Mrs. Birdsong's spring and summer hats
+
+**December 23, 2026.** The last two of the four hats on CH-02, so she has one for every season.
+
+- **Spring:** the rose felt cloche, with a twisted honey cord, cream running stitches near the edge, a cream flower and three leaves. **Summer:** the honey straw, plaited row by row, with a sage ribbon, a bow and two tails over the brim. Both sit in the hollow between her buns, with the flower and the bow toward her left, as drawn. Button stands on either.
+- **Made in the same loose wool as her skin,** since they're felt and straw and not knitting (`experiments/felt-birdsong-skin/hats.py`, no Meshy credits). They come as two small files, and a phone fetches only the one in season (200 KB or 548 KB). Her own model is unchanged.
+- **Different from the sheet:** the brims pass in front of her buns and touch them at the sides. They cast no shadow on her hair.
+- **To see them:** Test room, "Season".
+- **Waiting for Serena's look in the game.** With that, she's finished. Not checked on a phone.

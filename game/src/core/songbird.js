@@ -10,10 +10,10 @@ import { BUTTON } from './content.js';
 import { still, between, idle, nap, hop, perched, pebbling, PEBBLE, HOP, ASKED, SHOWN, edge, found, again, room } from './felt-button.js';
 
 export const SIZE = 0.30 / 3.5;                      // 0.30 m tall with his tuft, a little under half a bunny hatchling (D-086)
-// where he stands on her, from her head bone: the same spots as `perch` in her character file (a test compares them)
-export const PERCH = { autumn: [-0.090, 0.884, 0.180], winter: [-0.160, 0.809, 0.325], bare: [-0.400, 0.730, -0.180] };
+// where he stands on her, from her head bone: the same spots as `perch` in her character file and her two hat files (a test compares them)
+export const PERCH = { autumn: [-0.090, 0.884, 0.180], winter: [-0.160, 0.809, 0.325], spring: [-0.093, 0.912, 0.254], summer: [-0.100, 0.907, 0.262], bare: [-0.400, 0.730, -0.180] };
 export const perchFor = season => PERCH[season] || PERCH.bare;
-export const STITCH = season => (season === 'autumn' ? 0.016 : 0.004);      // how deep his toes would sink in the knit
+export const STITCH = season => ({ autumn: 0.016, summer: 0.010 }[season] || 0.004);      // how deep his toes would sink in the knit
 const A = -0.62;                                     // how far behind the pebble he stands to look at it, in his own units
 const S = Math.sin, TAU = Math.PI * 2, ez = (a, b, x) => smooth((x - a) / (b - a)), bell = (a, b, c, x) => Math.min(ez(a, b, x), 1 - ez(b, c, x));
 const AIR = 1.7, LANDED = 0.45;                      // seconds from the crouch until his feet touch, and until his wings are folded
@@ -175,7 +175,7 @@ export function createButton({ garden, visit, emit, rand, season, birdsong, redu
       pebble: pebbleAt() };
   }
   // what he's doing this minute, for his Look Closer page
-  const now = () => (st.trip ? 'flying' : st.at === 'pebble' ? (st.ask || st.doing === 'pebble' ? 'pebble' : 'beside') : st.doing === 'asleep' || st.doing === 'tucked' ? st.doing : st.at === 'chair' ? 'chair' : season === 'autumn' || season === 'winter' ? 'hat' : 'bun');
+  const now = () => (st.trip ? 'flying' : st.at === 'pebble' ? (st.ask || st.doing === 'pebble' ? 'pebble' : 'beside') : st.doing === 'asleep' || st.doing === 'tucked' ? st.doing : st.at === 'chair' ? 'chair' : 'hat');
   const middle = () => st.seenAt || (st.at === 'hat' ? v.mul(her.n, RADIUS + 1.35) : v.add(SPOTS[st.at].pos, v.mul(SPOTS[st.at].n, 0.13)));
   return { st, update, frame, hello, ask, question, now, go,
     seen(pos) { st.seenAt = pos; },                  // the renderer says where he really is, so a tap finds him

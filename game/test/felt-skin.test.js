@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { unpack, pack } from '../src/render/felt-skin.js';
+import { unpack, unpackHat, pack } from '../src/render/felt-skin.js';
 import { readGlb } from '../src/core/creatures.js';
 import { BIRDSONG } from '../src/core/content.js';
 const read = p => new Uint8Array(readFileSync(new URL(p, import.meta.url)));
@@ -16,6 +16,13 @@ test('her skin file opens, is whole, and hangs on bones she has', () => {
   assert.ok(s.idx.every(i => i < n)); assert.ok(s.jnt.every(j => j < s.bones.length)); assert.ok(s.pos.every(x => Math.abs(x) < 2.2));
   const loose = json.meshes.find(m => m.name === 'Loose wool'); assert.equal(s.bald.length, Math.ceil(json.accessors[loose.primitives[0].attributes.POSITION].count / 40));
   assert.deepEqual(pack(s), bytes);
+});
+test('her felt and straw hats are whole, sit above her eyes and are open nowhere on top', () => {
+  for (const s of ['spring', 'summer']) {
+    const h = unpackHat(read(`../../assets/residents/mrs-birdsong-hat-${s}.bin`)), n = h.pos.length / 3; assert.equal(h.season, s); assert.ok(h.idx.every(i => i < n)); assert.equal(h.wool.length, h.idx.length / 3); assert.equal(h.col.length, n * 4);
+    let low = 9, top = 0, near = 9; for (let i = 0; i < n; i++) { low = Math.min(low, h.pos[i * 3 + 1]); top = Math.max(top, h.pos[i * 3 + 1]); if (h.pos[i * 3 + 1] > 2.05) near = Math.min(near, Math.hypot(h.pos[i * 3], h.pos[i * 3 + 2] - 0.125)); }
+    assert.ok(low > 1.6 && top < 2.15, `${s} ${low} ${top}`); assert.ok(near < 0.02);
+  }
 });
 test('her page never mentions the household mystery', () => {
   const all = JSON.stringify(BIRDSONG.notes); for (const w of ['Mr. Birdsong', 'husband', 'slippers', 'second cup', 'crossword']) assert.ok(!all.includes(w), w);

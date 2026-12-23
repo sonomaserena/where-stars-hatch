@@ -10,6 +10,7 @@ She asked for the residents' skin to be as handmade as the felt axolotl's, with 
 - **What didn't:** the shape of her face, her hair, knitting, trousers, boots, hats and the light on them. `felt-yarn.js` is unchanged.
 - **How:** 15,000 loose fibres in the axolotl's drawing, scaled to her head (`K`), over the axolotl's matted wool. Her blush and nose come from her own picture, smoothed (`soften`). `tone` is her skin as seen in daylight. The wool takes its pale fibres from the skin's own colour, for deep tones later. No deep tone has been tried yet.
 - **Different from the sheet:** her nose is softer edged than drawn, and her glasses are twisted waxed thread where the sheet has smooth brass wire.
+- **`hats.py`** makes her spring and summer hats (D-092), fitted to her hair from `data/hair.f32`.
 - **`bake.py`** works out her skin ahead of time and writes `assets/residents/mrs-birdsong-skin.bin`, which the game and this page both read.
 - **Not checked:** a phone's speed.
 

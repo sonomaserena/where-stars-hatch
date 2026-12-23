@@ -27,7 +27,7 @@ async function doll() {
   return { e, who };
 }
 const now = await doll(); if (TEST === 'bake') window.BAKED = pack(measureSkin(now.e));
-const skin = feltSkin(app, now.e, { camera, baked: answer }); now.acts = actor(now.e, pc); now.acts.wear('');
+const skin = feltSkin(app, now.e, { camera, baked: answer, hats: TEST === 'bake' ? [] : await Promise.all(['spring', 'summer'].map(s => file(`mrs-birdsong-hat-${s}.bin`))) }); now.acts = actor(now.e, pc); now.acts.wear('');
 const was = await doll(); was.acts = actor(was.e, pc); was.acts.wear('');
 // the axolotl, as she is in the game, no couple's colours on her
 const bytes = new Uint8Array(await (await fetch(near('axolotl.glb'))).arrayBuffer()), prep = prepareFelt(bytes, FAMILIES.axolotl, null, 'hatchling'), studio = feltStudio(app, camera, FOV); studio.stage(true, 'day');
@@ -45,12 +45,12 @@ function frame() {
   const y = view.y ?? 1 + (z > 1 ? Math.min(1, (z - 1) / 0.9) * 0.42 : 0) - nav * 0.5 * tall / z, a = view.yaw * Math.PI / 180, p = view.pitch * Math.PI / 180, x = view.x ?? 0;
   camera.setPosition(x + Math.sin(a) * Math.cos(p) * dist, y + Math.sin(p) * dist, Math.cos(a) * Math.cos(p) * dist); camera.lookAt(x, y, 0);
 }
-function place() { now.e.enabled = shown !== 'was'; was.e.enabled = shown === 'was'; axo.show(shown === 'axolotl'); stool.enabled = shown === 'axolotl'; (shown === 'was' ? was : now).acts.wear(hat); }
+function place() { now.e.enabled = shown !== 'was'; was.e.enabled = shown === 'was'; axo.show(shown === 'axolotl'); stool.enabled = shown === 'axolotl'; (shown === 'was' ? was : now).acts.wear(hat); skin.wear(hat); }
 function drawAxo() { const u = feltPose(prep.bones, { t: T, moving: false, asleep: false, eyes: 1, ears: [0, 0], delight: 0, wiggle: 0, reduced: true, tail: prep.tail }); axo.set([0.98, 0.82, 0.1], [0, 0, 0, 1], [1.25, 1.25, 1.25]); axo.pose(u.turns, [prep.bones.chest, u.chest], u); }
 place(); say('');
 if (TEST) {
   window.BIRD = { info: () => ({ count: skin.count }), async shot(o = {}) {
-    shown = o.shown || 'now'; face = o.face || ''; now.gesture = o.gesture || null; Object.assign(view, { yaw: 0, pitch: 0, zoom: 1.9, y: undefined, x: 0 }, o); now.acts.wear(o.hat || ''); was.acts.wear(o.hat || ''); place(); const d = shown === 'was' ? was : now;
+    shown = o.shown || 'now'; face = o.face || ''; now.gesture = o.gesture || null; Object.assign(view, { yaw: 0, pitch: 0, zoom: 1.9, y: undefined, x: 0 }, o); hat = o.hat || ''; now.acts.wear(hat); was.acts.wear(o.hat || ''); place(); const d = shown === 'was' ? was : now;
     d.e.anim.speed = 0; app.renderNextFrame = true;
     for (let i = 0; i < 2; i++) { await new Promise(r => { app.once('update', () => { live(d, 0.016, o.blink || 0, true); if (shown === 'axolotl') drawAxo(); frame(); skin.step(); r(); }); app.renderNextFrame = true; }); await new Promise(r => app.once('frameend', r)); }
     return canvas.toDataURL('image/png');

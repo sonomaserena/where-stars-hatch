@@ -300,7 +300,7 @@ export function createRenderer(canvas) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js)
-    async loadResident({ model, grain, js, wasm, skin: baked }, { name, armsIn = 0, free = [], lap = null, poses = {} }) {
+    async loadResident({ model, grain, js, wasm, skin: baked, hat }, { name, armsIn = 0, free = [], lap = null, poses = {} }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
@@ -313,7 +313,7 @@ export function createRenderer(canvas) {
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !['Sit', 'Greeting'].includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
       // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
-      const skin = feltSkin(app, e, { camera, baked });
+      const skin = feltSkin(app, e, { camera, baked, hats: hat ? [hat] : [] });
       app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
@@ -338,7 +338,7 @@ export function createRenderer(canvas) {
       };
       // a spot measured from her head bone, and which way her face is turned: where Button stands
       const crownAt = new Vec3(); doll.crown = p => { const h = e.findByName('Head').getWorldTransform(), q = h.transformPoint(crownAt.set(p[0], p[1], p[2])), d = h.transformVector(new Vec3(0, 0, 1)); return { pos: [q.x, q.y, q.z], ahead: [d.x, d.y, d.z] }; };
-      doll.now = acts?.now || {}; doll.wear = season => acts?.wear(season);
+      doll.now = acts?.now || {}; doll.wear = season => { const knitted = acts?.wear(season), felt = skin.wear(season); return knitted || felt; };
       return doll;
     },
     // a sculpted hatchling from a prepared GLB (felt already painted in): the game turns its bones each frame

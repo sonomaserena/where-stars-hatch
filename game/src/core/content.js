@@ -354,7 +354,7 @@ export const BUTTON = {
     her: 'When her finger goes up, he settles in for a long one. When she lets someone else finish, one eye opens.',
     fleck: 'He once turned a dull pebble over for you. The bright bit was underneath.',
     now: {
-      hat: 'On her hat, keeping an eye on things.', bun: 'On her hair, keeping an eye on things.', tucked: 'One foot tucked. One eye open.', asleep: 'Asleep, with his tuft down.',
+      hat: 'On her hat, keeping an eye on things.', tucked: 'One foot tucked. One eye open.', asleep: 'Asleep, with his tuft down.',
       pebble: 'Busy with his pebble.', beside: 'Sitting by his pebble. Neither of them is doing anything.', chair: 'On the empty chair, as if it had been left for him.', flying: 'On his way somewhere.',
     },
   },
