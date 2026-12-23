@@ -12,7 +12,9 @@ import { buttonCloth } from './felt-button.js';
 import { FACE_KIT, calmFace, facePatches, faceUniforms } from './felt-face.js';
 
 // matted wool: curly strands drawn over and over, then read back as height and slope
+const drawn = new Map();   // drawing it takes a phone a moment, so each is drawn once
 export function woolTile(S, draw = strands) {
+  const kept = drawn.get(draw); if (kept?.S === S) return kept.d;
   let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
   g.fillStyle='rgb(128,128,128)';g.fillRect(0,0,S,S);g.lineCap='round';
@@ -22,7 +24,7 @@ export function woolTile(S, draw = strands) {
   const m=S-1;for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;
     const dx=h[y*S+((x+2)&m)]-h[y*S+((x-2)&m)]+h[y*S+((x+1)&m)]-h[y*S+((x-1)&m)],dy=h[((y+2)&m)*S+x]-h[((y-2)&m)*S+x]+h[((y+1)&m)*S+x]-h[((y-1)&m)*S+x];
     d[i*4]=128-dx*110;d[i*4+1]=128-dy*110;d[i*4+2]=h[i]*255;d[i*4+3]=255}
-  return new Uint8Array(d.buffer.slice(0));}
+  const out = new Uint8Array(d.buffer.slice(0)); drawn.set(draw, { S, d: out }); return out;}
 function strands(g,S,rnd,wrap){
   for(let i=0;i<420;i++){const r=26+rnd()*60,x=rnd()*S,y=rnd()*S,l=rnd()<.5?70:190,a=.10+rnd()*.12;
     wrap(x,y,r,()=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(${l},${l},${l},${a})`);q.addColorStop(1,`rgba(${l},${l},${l},0)`);g.fillStyle=q;g.fillRect(-r,-r,2*r,2*r)})}
@@ -168,6 +170,12 @@ export function feltStudio(app, camera, fov) {
       const w = white(L); world.sky = w.map(x => 1 + (x / DAY - 1) * KEEP); world.sun = [-L.dir[0], -L.dir[1], -L.dir[2]]; world.lamps = L.lamps || []; world.glow = L.glow;
     },
     stage(on, light) { stage = on ? STAGE[light] : null; },
+    // the same light for a person's felt skin (felt-skin.js) standing at p
+    at(p) {
+      if (stage) return { sky: stage, dir: [-0.3, 0.86, 0.5], lamp: [0, 0, 0, 0] };
+      let lamp = [0, 0, 0, 0], best = 9; for (const [x, y, z] of world.lamps) { const f = Math.hypot(x - p.x, y - p.y, z - p.z); if (f < best) { best = f; lamp = [x, y, z, Math.max(0, world.glow - 0.3)]; } }
+      return { sky: world.sky, dir: world.sun, lamp };
+    },
     build(fit) {
       const P = fit.felt(), who = P.kind || 'axolotl', cloth = CLOTH[who], W = cloth.wool(P), Y = cloth.yarn(P), n = P.bones.length, mats = []; shared(who); const tex = tiles[who], strand = strandOf[who];
       const material = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => {

@@ -8,6 +8,7 @@ import {
 } from 'playcanvas';
 import { NAP, NAP_VERTEX, NAP_COAT, NAP_LAYER } from './nap.js';
 import { feltStudio } from './felt.js';
+import { feltSkin } from './felt-skin.js';
 import { feltYarn, BACK_LIGHT } from './felt-yarn.js';
 import { actor } from './acting.js';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
@@ -176,6 +177,7 @@ export function createRenderer(canvas) {
       },
       get state() { return { clip: e.anim.baseLayer.activeState, time: e.anim.baseLayer.activeStateCurrentTime, current, enabled: holder.enabled }; },
       set(p, r) { holder.setPosition(p[0], p[1], p[2]); holder.setRotation(rot.set(r[0], r[1], r[2], r[3])); },
+      size(k) { holder.setLocalScale(k, k, k); },
       // hang a node on a bone, with a local offset in the bone's space
       attach(bone, node, p = [0, 0, 0], r = [0, 0, 0, 1]) {
         const b = e.findByName(bone); if (!b) return false;
@@ -298,7 +300,7 @@ export function createRenderer(canvas) {
     // a resident made by asset-foundry/felt-yarn-character. The numbers for their cloth stay in felt-yarn.js. armsIn: degrees
     // their arms come in from the doll's own, except while a clip needs them (`free`). lap: how the arms are held, sitting.
     // poses: how they're held for a gesture (core/props.js)
-    async loadResident({ model, grain, js, wasm }, { name, armsIn = 0, free = [], lap = null, poses = {} }) {
+    async loadResident({ model, grain, js, wasm, skin: baked }, { name, armsIn = 0, free = [], lap = null, poses = {} }) {
       wool.draco({ js: blobOf(js, 'text/javascript'), wasm: blobOf(wasm, 'application/wasm') });
       const load = async (type, bytes, mime, filename) => {
         const url = blobOf(bytes, mime), asset = new Asset(filename, type, { url, filename }); app.assets.add(asset);
@@ -310,6 +312,9 @@ export function createRenderer(canvas) {
       e.addComponent('anim', { activate: true });
       for (const a of resource.animations) { durations[a.resource.name] = a.resource.duration; e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, !['Sit', 'Greeting'].includes(a.resource.name)); }
       holder.addChild(e); app.root.addChild(holder);
+      // their skin and sewn face, in the hatchlings' wool (D-089): lit as the hatchlings are, from wherever they stand
+      const skin = feltSkin(app, e, { camera, baked });
+      app.on('prerender', () => { if (!holder.enabled) return; skin.light(felt.at(e.getPosition())); skin.step(); });
       const { layer, light } = wool.backLight({ app, entity: e, camera, lights: [sun] });
       worldLayers.push(layer.id); camera.camera.layers = staged ? [stageLayer.id] : base; const soft = new Entity('soft'); soft.addComponent('light', { type: 'directional', castShadows: false, layers: [layer.id] }); holder.addChild(soft); residents.push({ back: light, soft }); holder.addChild(solidify(layer));   // she may arrive while they're indoors
       const arm = { L: e.findByName('UpperArm.L'), R: e.findByName('UpperArm.R') }, turn = new Quat(); let ease = 1, shut = 0, blinkAt = 2, lapK = null, busy = 0;

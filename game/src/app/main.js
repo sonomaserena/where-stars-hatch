@@ -15,7 +15,7 @@ import { silhouette, STAGES, quirkArt } from '../core/silhouettes.js';
 import { quirkPage, WHERE } from '../core/quirks.js';
 import { budMesh, budRest, cushionMesh, blanketMesh, rugMesh, hatchlingParts, frogParts, hatMesh, rodMesh, lineMesh, floatMesh, haloMesh, fireflyMesh, rippleMesh, appleMesh, pebbleMesh, flakeMesh, CARRY, telescopeMesh, glassesMesh, birdsongHat, bunsMesh, knittingMesh, lapKnittingMesh, lapBookMesh, LAP, bookMesh } from '../core/props.js';
 import { createStore, localBackend, newGarden, summary, createMirror, chooseGarden, forMirror, withLocalOnly, encode } from '../core/save.js';
-import { JOURNAL, BOND, GROWTH, BUTTON } from '../core/content.js';
+import { JOURNAL, BOND, GROWTH, BUTTON, BIRDSONG } from '../core/content.js';
 import { STAGE_SCALE, doorMarks, doorMarksMesh, JAMB } from '../core/growth.js';
 import { gardenSky } from './garden-sky.js';
 import { gardenLayers, SEASONS } from '../core/seasons.mjs';
@@ -94,8 +94,8 @@ document.addEventListener('pointerdown', () => {
 // the doll is unpacked in the background while the title shows
 const dollReady = readDoll('doll').then(d => { mark('dollUnpacked'); return d; });
 // Mrs. Birdsong's own model comes down meanwhile too. The single-page build doesn't carry her, and keeps the stand-in
-const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm'].map(k => window.__asset(k)))
-  .then(([model, grain, js, wasm]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes })).catch(err => { console.error(err); return null; });
+const birdReady = HOST !== 'web' ? Promise.resolve(null) : Promise.all(['resident-birdsong', 'felt-grain', 'draco-js', 'draco-wasm', 'resident-birdsong-skin'].map(k => window.__asset(k)))
+  .then(([model, grain, js, wasm, skin]) => ({ model: model.bytes, grain: grain.bytes, js: js.bytes, wasm: wasm.bytes, skin: skin.bytes })).catch(err => { console.error(err); return null; });
 // and Button, who is small enough to come along with her
 const buttonReady = HOST !== 'web' ? Promise.resolve(null) : window.__asset('resident-button').then(a => a.bytes).catch(err => { console.error(err); return null; });
 mark('titleShown');
@@ -192,7 +192,7 @@ async function begin(g) {
       const her = await R.loadResident(files, { name: 'Mrs. Birdsong', armsIn: 15.5, free: ['Sit', 'Greeting'], lap: LAP.bones, poses: LAP.poses });
       parts.knitting = R.node(lapKnittingMesh(), 'prop'); parts.book = R.node(lapBookMesh(), 'prop');
       for (const n of [parts.knitting, parts.book]) { n.show(false); her.attach(LAP.at.bone, n, LAP.at.p, LAP.at.q); }
-      her.wear(SEASON); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
+      her.wear(SEASON); R.stage.include(her); standInBird.show(false); parts.bird = her; parts.birdSeen = false; mark('birdsongReady');
     } catch (err) { console.error(err); errors.push('Mrs. Birdsong: ' + (err.message || err)); }
   });
   // Button (CH-03) once she's here: he's his own felt, drawn by the companions' studio, and stands on her hat
@@ -707,8 +707,8 @@ function chosen(t) {
 const mixHex = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(parseInt(a.slice(1 + i, 3 + i), 16) * (1 - k) + parseInt(b.slice(1 + i, 3 + i), 16) * k).toString(16).padStart(2, '0')).join('');
 function openCloser(who = '') {
   if (spot.open) return;
-  if (who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
-  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
+  if (who === 'birdsong' ? !parts.bird?.live || !game.act('closer:preview') : who === 'button' ? !parts.button || !game.act('button:closer') : !parts.creature || !garden.charts?.a || !garden.birth || !game.act(spot.preview || TRY ? 'closer:preview' : 'closer:open')) return;
+  spot.who = who; spot.tapped = -9; $('spot-stage').setAttribute('aria-label', (who === 'birdsong' ? 'Mrs. Birdsong on a felt rug. Drag to turn her round.' : who ? 'Button on a felt rug. Drag to turn him round.' : 'Your hatchling on its rug. Drag to turn it round.') + ' Pinch, scroll or use the views to come closer.');
   closerOffer?.remove(); closerOffer = null;
   const night = Math.min(1, Math.max(0, lastFrame?.sky?.stars ?? 0));
   const [c0, c1, c2] = [['#fff7e6', '#4c4a84'], ['#f3e7cf', '#2f2d5a'], ['#e3d2b6', '#201e42']].map(([d, n]) => mixHex(d, n, night));
@@ -725,7 +725,7 @@ function closeCloser() {
   if (!spot.open) return;
   spot.open = false; spot.pointers.clear();
   $('spotlight').hidden = true; $('game').classList.remove('spot');
-  R.stage.show(false); if (!spot.who) game.act('closer:close');
+  R.stage.show(false); if (spot.who === 'birdsong') { parts.bird.size(1); parts.birdSeen = false; } if (!spot.who) game.act('closer:close');
   endPreview();
   stamp = 0;   // the evening picks up where it paused, without a jump
 }
@@ -741,6 +741,7 @@ function spotTick(dt) {
   const still = reduced(), k = still ? 1 : Math.min(1, dt * 6), P = parts;
   spot.t += dt; spot.yaw += (spot.tYaw - spot.yaw) * k; spot.zoom += (spot.tZoom - spot.zoom) * k;
   if (spot.who === 'button') return buttonStage(dt);
+  if (spot.who === 'birdsong') return birdsongStage(dt);
   P.button?.show(false); P.pebble?.show(false);
   spot.wiggle = Math.max(0, spot.wiggle - dt * 1.6);
   // it blinks, and now and then flicks an ear
@@ -779,6 +780,25 @@ function buttonStage(dt) {
   P.button.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]), [BIG, BIG, BIG]); P.button.show(true);
   spotCamera(1.75 - z * 0.75, 0.29 + z * 0.10, floor);
 }
+// Mrs. Birdsong on the same rug, a third of her size so the stage's light and view fit her, with Button if he's on her hat.
+// Tap her: she laughs, looks at you over her glasses, or turns her cuff over to show you the back
+const SMALL = 0.32, SHOWS = [{ face: 'laugh', s: 2.2 }, { gesture: 'listen', s: 6 }, { gesture: 'mend', s: 6.4 }];
+function birdsongStage(dt) {
+  const P = parts, O = SPOT.at, floor = [O[0], O[1] + 0.034, O[2]], still = reduced(), z = spot.zoom, a = spot.t - (spot.tapped ?? -9), S = SHOWS[(spot.taps || 0) % SHOWS.length];
+  P.creature?.show(false); P.pebble?.show(false); P.knitting.show(false); P.book.show(false); P.bird.show(true); P.bird.size(SMALL); P.bird.play('Idle', still ? 0 : 1, null, 0);
+  P.bird.set(floor, basisQuat([0, 1, 0], [Math.sin(spot.yaw), 0, Math.cos(spot.yaw)]));
+  P.bird.live(dt, { lively: !still, act: birdPose(a < S.s ? { ...S, t: a } : undefined, { lively: !still }) });
+  if (P.button) {
+    const on = game.button.now() === 'hat' || game.button.now() === 'bun' || game.button.st.at === 'hat' && !game.button.flying; P.button.show(on);
+    if (on) { const { pos, ahead } = P.bird.crown(perchFor(SEASON)), { turns, chest, more } = rig(P.buttonX, idleBird(still ? 0 : spot.t)); more.shade = true; P.button.pose(turns, chest, more); P.button.set([pos[0], pos[1] + STITCH(SEASON) * SMALL, pos[2]], basisQuat([0, 1, 0], tangent(ahead, [0, 1, 0])), [SMALL, SMALL, SMALL]); }
+  }
+  spotCamera(1.72 - z * 0.8, 0.33 + z * 0.14, floor);
+}
+function birdsongNotes() {
+  const N = BIRDSONG.notes, B = lastFrame?.birdsong || {}, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
+  $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">${esc(BIRDSONG.name)}</h2><p class="sub">${esc(N.sub)}</p>
+    <dl>${row('Usual place', N.place)}${row(B.held === 'book' ? 'Reading today' : 'Right now', N.now[B.held || (B.atScope ? 'scope' : 'walk')])}${row('To look at', N.look)}${row('Likes', N.likes)}${row('Button', N.button)}${garden.birdsong.heard.dogFirst != null ? row('The growl', N.growl) : ''}</dl>`;
+}
 function buttonNotes() {
   const N = BUTTON.notes, row = (t, d) => `<dt>${t}</dt><dd><p>${esc(d)}</p></dd>`;
   $('closer-body').innerHTML = `<p class="kicker">Field notes</p><h2 class="name" id="spot-name">Button</h2><p class="sub">${esc(N.sub)}</p>
@@ -786,6 +806,7 @@ function buttonNotes() {
 }
 function renderNotes(formOpen = false) {
   if (spot.who === 'button') return buttonNotes();
+  if (spot.who === 'birdsong') return birdsongNotes();
   if (spot.preview) {
     const name = esc(garden.hatched?.name || 'your little one'), Fam = spot.preview.family[0].toUpperCase() + spot.preview.family.slice(1);
     $('closer-body').innerHTML = `<p class="kicker">For the founder</p><h2 class="name" id="spot-name">The ${esc(Fam)} Budling</h2>
@@ -928,10 +949,12 @@ function card(cls, html) {
 function showSpeech(e) {
   speech?.remove();
   const choices = e.choices.map(c => `<button data-choice="${esc(c.id)}"${c.id === 'look' ? ' class="primary"' : ''}>${esc(c.label)}</button>`).join('');
-  speech = card('speech', `<div class="who name">${esc(e.who)}</div><p>${esc(e.text)}</p>${choices ? `<div class="row">${choices}</div>` : ''}`);
+  const closer = e.voice === BIRDSONG.voice && parts.bird?.live ? '<button class="see closer" data-closer>Look closer</button>' : '';
+  speech = card('speech', `<div class="who name">${esc(e.who)}${closer}</div><p>${esc(e.text)}</p>${choices ? `<div class="row">${choices}</div>` : ''}`);
   if (e.voice) audio.play(e.voice);
   const el = speech;
   el.onclick = ev => {
+    if (ev.target.closest('[data-closer]')) { openCloser('birdsong'); return; }   // the card stays, for when you come back
     const b = ev.target.closest('[data-choice]');
     if (b) game.act(b.dataset.choice);
     el.remove(); if (speech === el) speech = null;
@@ -1133,9 +1156,9 @@ function bindInput() {
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), live: false, tap: touches.size === 0 });
     for (const t of touches.values()) { t.sx = t.x; t.sy = t.y; t.live = false; if (touches.size > 1) t.tap = false; }
     pinch = null; canvas.setPointerCapture(e.pointerId);
-    // press and hold on the hatchling opens Look Closer (D-031); an ordinary tap keeps its meaning
+    // press and hold on the hatchling, Mrs. Birdsong or Button opens Look Closer (D-031); an ordinary tap keeps its meaning
     clearTimeout(holdTimer);
-    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)?.id === 'hatchling') { t.tap = false; openCloser(); } }, 550); }
+    if (touches.size === 1) { const id = e.pointerId, x = e.clientX, y = e.clientY; holdTimer = setTimeout(() => { const t = touches.get(id); if (t && t.tap && !t.live && pickAt(x, y)) { const who = { hatchling: '', birdsong: 'birdsong', button: 'button' }[pickAt(x, y).id]; if (who != null) { t.tap = false; openCloser(who); } } }, 550); }
   });
   canvas.addEventListener('pointermove', e => {
     const t = touches.get(e.pointerId); if (!t) return;

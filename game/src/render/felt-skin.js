@@ -12,6 +12,10 @@ import { woolTile, VERT, air } from './felt.js';
 
 export const K = 0.42;            // her head against the axolotl's: the wool keeps the same size on both
 export const FIBRES = 15000;
+// After dark the skin dims a little further than a hatchling's does, to sit with their knitting, and keeps most of its own
+// warmth: a person is lit by lamps (SOFT, in playcanvas.js), and skin must never go grey (design/doll-skin.md)
+export const DUSK = { dim: 1.35, warm: 0.75 }, LAMPLIT = [1.05, 0.99, 0.95];
+export const TONE = [0.945, 0.708, 0.545];   // Mrs. Birdsong's skin as it's seen in full daylight
 const CREAM = [255, 240, 222], clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lum = c => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
 const AIR = air({ dim: '.86,.755,.70', bright: '1.03,1.03,1.03', under: '.94,.875,.83', crease: '.62,.40,.35', rim: '1.,.91,.83', edge: '.30' });
 const bones = n => `uniform mat4 uB[${n}];\nmat4 skin(vec4 j,vec4 w){return uB[int(j.x+.5)]*w.x+uB[int(j.y+.5)]*w.y+uB[int(j.z+.5)]*w.z+uB[int(j.w+.5)]*w.w;}\n`;
@@ -70,28 +74,88 @@ void main(){float s=.5+.5*sin((vL.x-vL.y*.8)*uTwist+vO.y*1.6),f=texture2D(uTex,v
 // her open mouth: the same colours, felted
 const MOUTH_FS = `${PIECE}void main(){vec3 c=mix(pow(vD.rgb,vec3(1./2.2)),vec3(.50,.19,.17),.35);c*=1.+(texture2D(uTex,vL.xy*8.).z-.5)*.7;gl_FragColor=vec4(air(vW)*c,1.);}`;
 // a finger or a fist, in the same wool as the rest of her
-const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform vec3 uTone;void main(){vec3 nn;vec3 c=felt(uTone,vL,normalize(vO),nn);gl_FragColor=vec4(air(vW)*lit(c,normalize(vN),1.,normalize(view_position-vW)),1.);}`;
+const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform vec3 uTone;void main(){vec3 nn;vec3 o=normalize(vO),c=felt(uTone,vL,o,nn);c*=1.+dot(nn-o,vec3(.35,.8,.5))*.45;gl_FragColor=vec4(air(vW)*lit(c,normalize(vN),1.,normalize(view_position-vW)),1.);}`;
 
 // tone: how her skin is seen in full daylight, 0..1, from her sheet
-export function feltSkin(app, entity, { tone = [0.945, 0.708, 0.545], camera, fibres = FIBRES } = {}) {
+export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
   const L = lum(tone), pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1); return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
   const cloth = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => { const m = new ShaderMaterial({ uniqueName: 'felt-skin-' + name, vertexGLSL, fragmentGLSL, attributes }); if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; } if (o.both) m.cull = CULLFACE_NONE; m.setParameter('uTex', tile); m.setParameter('uPale', pale); m.update(); mats.push(m); return m; };
   const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
 
-  // ---- her skin as the model holds it: shape, bones, and the blush baked into its picture ----
   const renders = entity.findComponents('render'), all = renders.flatMap(r => r.meshInstances.map(mi => ({ r, mi, name: mi.material.name })));
+  const skin = baked ? unpack(baked) : measureSkin(entity, tone), { pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx } = skin, n = F.length / 3;
+  const world = new Mat4(), inv = new Mat4(), tmp = new Mat4(); inv.copy(entity.getWorldTransform()).invert();
+  const old = all.filter(x => x.name === 'Skin felt' && x.mi.skinInstance), sk0 = old[0].mi.skinInstance;
+  const used = skin.bones.map(({ name, ibp, back }) => ({ node: sk0.bones.find(b => b.name === name), ibp: new Mat4().set(ibp), back: new Mat4().set(back) }));
+
+  const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
+  function buffer(streams, count, first = 0) {
+    const f = new VertexFormat(gd, streams.map(([, a, c, norm], i) => ({ semantic: A[first + i], components: c, type: kind(a), normalize: !!norm }))), out = new Uint8Array(f.size * count);
+    streams.forEach(([, a, c], i) => { const src = new Uint8Array(a.buffer, a.byteOffset, a.byteLength), b = c * a.BYTES_PER_ELEMENT, o = f.elements[i].offset; for (let k = 0; k < count; k++) out.set(src.subarray(k * b, k * b + b), k * f.size + o); });
+    return { vb: new VertexBuffer(gd, f, count, { data: out.buffer }), at: Object.fromEntries(streams.map(([name], i) => [name, A[first + i]])) };
+  }
+  function shape(streams, count, ix) { const { vb, at } = buffer(streams, count), mesh = new Mesh(gd); mesh.vertexBuffer = vb; mesh.indexBuffer[0] = new IndexBuffer(gd, INDEXFORMAT_UINT16, ix.length, BUFFER_STATIC, new Uint16Array(ix).buffer); mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: ix.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1, 0), new Vec3(1.2, 1.4, 1.2)); return { mesh, at }; }
+  const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
+  const NB = used.length;
+  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
+
+  // ---- her loose wool ----
+  const spot = name => { const e = entity.findByName(name); if (!e) return null; const p = e.getPosition(), q = inv.transformPoint(p); return [q.x, q.y, q.z]; };
+  const eyes = ['Eye.L', 'Eye.R'].map(spot).filter(Boolean), smile = spot('Smile');
+  const wool = grow({ pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone }, fibres);
+  const each = buffer([['iP', wool.root, 3], ['iN', wool.way, 4, 1], ['iT', wool.lie, 4, 1], ['iC', wool.tone, 4, 1], ['iS', wool.shape, 4], ['iJ', wool.bone, 4], ['iW', wool.hold, 4, 1]], wool.count, 1);
+  const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth('wool' + NB, WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
+
+  // ---- what they replace: her old skin, its fringe, and the short fibres that lay on it ----
+  for (const { mi } of old) mi.visible = false;
+  for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
+  const loose = all.find(x => x.name === 'Loose wool' && x.mi.skinInstance);
+  if (loose) { const ix = [], keep = [], m = loose.mi.mesh; m.getIndices(ix); for (let i = 0; i < ix.length; i += 3) { const r = Math.floor(ix[i] / 5); if (!(skin.bald[r >> 3] >> (r & 7) & 1)) keep.push(ix[i], ix[i + 1], ix[i + 2]); } m.setIndices(keep); m.update(PRIMITIVE_TRIANGLES); }
+
+  // ---- her face, sewn ----
+  const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };
+  const eye = cloth('eye', PIECE_VS, EYE_FS, at), glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
+  const mouth = cloth('mouth', '#define DYED\n' + PIECE_VS, MOUTH_FS, { ...at, vertex_color: SEMANTIC_COLOR }, { both: true }); mouth.setParameter('uFine', 0); mouth.setParameter('uNear', 0.008);
+  const YARN = [0.50, 0.30, 0.225], sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', [0.36, 0.22, 0.165], 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
+  const hand = cloth('hand', PIECE_VS, HAND_FS, at); hand.setParameter('uTone', tone); hand.setParameter('uFine', 0); hand.setParameter('uNear', 0);
+  sewn.fluff = thread('fluff', tone.map((x, i) => (x + pale[i]) / 2), 0, 0, 1);
+  for (const { r, mi, name } of all) {
+    const who = r.entity.name;
+    if (name === 'Eye felt') mi.material = eye; else if (name === 'Eye light') mi.material = glint; else if (name === 'Lash thread') mi.material = sewn.lash; else if (name === 'Brass') mi.material = sewn.wire; else if (who === 'Smile') mi.material = sewn.smile; else if (who === 'Mouth') mi.material = mouth; else if (who === 'Finger wool') mi.material = sewn.fluff; else if (name === 'Skin felt' && !mi.skinInstance) mi.material = hand;
+  }
+
+  // ---- each frame: her bones, and how near she is ----
+  const list = new Float32Array(16 * NB); let light = { up: null, dir: [-0.38, 0.86, 0.59], sky: [1, 1, 1], lamp: [0, 0, 0, 0] }, thick = -1;
+  function step() {
+    world.copy(entity.getWorldTransform()); inv.copy(world).invert();
+    used.forEach((u, i) => { tmp.mul2(inv, u.node.getWorldTransform()); tmp.mul2(tmp, u.ibp); tmp.mul2(tmp, u.back); list.set(tmp.data, i * 16); });
+    const s = world.getScale().x, up = entity.up, d = light.dir, k = d[0] * up.x + d[1] * up.y + d[2] * up.z; let side = [d[0] - up.x * k, d[1] - up.y * k, d[2] - up.z * k]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
+    const eyeAt = camera.getPosition(), h = entity.findByName('Head').getPosition(), far = eyeAt.distance(h), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = s * K;
+    const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; fur.instancingCount = Math.round(wool.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
+    set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); const m = light.sky.reduce((a, x) => a + Math.min(1, x), 0) / 3; set('uSky', light.sky.map((x, i) => m ** DUSK.dim * (Math.min(1, x) / Math.max(m, 0.01) * (1 - DUSK.warm) + LAMPLIT[i] * DUSK.warm))); set('uLamp', light.lamp);
+  }
+  step();
+  return { step, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+}
+
+// What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on
+// it. It takes a phone a while, so the game reads the answer from a file (experiments/felt-birdsong-skin/bake.py writes it).
+const PARTS = { pos: Float32Array, nor: Float32Array, col: Uint8Array, jnt: Uint8Array, wgt: Uint8Array, idx: Uint16Array, bald: Uint8Array };
+export function measureSkin(entity, tone = TONE) {
+  // ---- her skin as the model holds it: shape, bones, and the blush baked into its picture ----
+  const all = entity.findComponents('render').flatMap(r => r.meshInstances.map(mi => ({ mi, name: mi.material.name })));
   const stream = (mesh, sem, n) => { const a = []; const c = mesh.getVertexStream(sem, a); return { a, c, n }; };
   const pictures = new Map(), picture = t => { if (!pictures.has(t)) { const src = t.getSource(), w = 1024, c = document.createElement('canvas'); c.width = c.height = w; const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, w, w); pictures.set(t, { w, d: g.getImageData(0, 0, w, w).data }); } return pictures.get(t); };
-  const pos = [], nor = [], col = [], jnt = [], wgt = [], idx = [], used = [], inst = [];
-  const world = new Mat4(), inv = new Mat4(), tmp = new Mat4(); inv.copy(entity.getWorldTransform()).invert();
+  const pos = [], nor = [], col = [], jnt = [], wgt = [], idx = [], used = [];
+  const inv = new Mat4(); inv.copy(entity.getWorldTransform()).invert();
   const rest = [];                                      // where a bone puts the model's points while she stands as she was made
   for (const { mi, name } of all.filter(x => x.name === 'Skin felt' && x.mi.skinInstance)) {
     const mesh = mi.mesh, P = stream(mesh, SEMANTIC_POSITION, 3), N = stream(mesh, SEMANTIC_NORMAL, 3), U = stream(mesh, SEMANTIC_TEXCOORD0, 2), J = stream(mesh, SEMANTIC_BLENDINDICES, 4), W = stream(mesh, SEMANTIC_BLENDWEIGHT, 4), ix = []; mesh.getIndices(ix);
     const sk = mi.skinInstance, D = sk.skin.inverseBindPose, m = mi.material, tint = [m.diffuse.r, m.diffuse.g, m.diffuse.b], base = pos.length / 3, Q = picture(m.diffuseMap), O = m.aoMap && picture(m.aoMap), wmax = Math.max(...W.a.slice(0, 400));
-    inst.push({ mi, sk });
-    const boneAt = j => { let k = used.findIndex(u => u.node === sk.bones[j]); if (k < 0) { k = used.length; used.push({ node: sk.bones[j], ibp: D[j], back: null }); rest[k] = new Mat4().mul2(new Mat4().mul2(inv, sk.bones[j].getWorldTransform()), D[j]); used[k].back = rest[k].clone().invert(); } return k; };
+    const boneAt = j => { let k = used.findIndex(u => u.node === sk.bones[j]); if (k < 0) { k = used.length; used.push({ node: sk.bones[j], name: sk.bones[j].name, ibp: [...D[j].data], back: null }); rest[k] = new Mat4().mul2(new Mat4().mul2(inv, sk.bones[j].getWorldTransform()), D[j]); used[k].back = [...rest[k].clone().invert().data]; } return k; };
     const p = new Vec3(), look = (X, u, w, ch) => { let s = 0, n = 0; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { const a = clamp(Math.floor(u * X.w) + x, 0, X.w - 1), b = clamp(Math.floor(w * X.w) + y, 0, X.w - 1); s += X.d[(b * X.w + a) * 4 + ch]; n++; } return s / n / 255; };
     for (let i = 0; i < P.c; i++) {
       const js = [0, 1, 2, 3].map(q => boneAt(W.a[i * 4 + q] > 0 ? J.a[i * 4 + q] : J.a[i * 4])); rest[js[0]].transformPoint(p.set(P.a[i * 3], P.a[i * 3 + 1], P.a[i * 3 + 2]), p); pos.push(p.x, p.y, p.z);
@@ -108,65 +172,27 @@ export function feltSkin(app, entity, { tone = [0.945, 0.708, 0.545], camera, fi
   const mid = [0, 1, 2].map(q => { const a = []; for (let i = 0; i < n; i++) a.push(col[i * 4 + q]); a.sort((x, y) => x - y); return a[Math.floor(n * 0.5)]; });
   const seen = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) seen[i * 4 + q] = 255 * clamp(tone[q] * (col[i * 4 + q] / mid[q]), 0, 1); seen[i * 4 + 3] = 255 * col[i * 4 + 3]; }
 
-  const kind = a => (a instanceof Float32Array ? TYPE_FLOAT32 : a instanceof Int8Array ? TYPE_INT8 : TYPE_UINT8);
-  function buffer(streams, count, first = 0) {
-    const f = new VertexFormat(gd, streams.map(([, a, c, norm], i) => ({ semantic: A[first + i], components: c, type: kind(a), normalize: !!norm }))), out = new Uint8Array(f.size * count);
-    streams.forEach(([, a, c], i) => { const src = new Uint8Array(a.buffer, a.byteOffset, a.byteLength), b = c * a.BYTES_PER_ELEMENT, o = f.elements[i].offset; for (let k = 0; k < count; k++) out.set(src.subarray(k * b, k * b + b), k * f.size + o); });
-    return { vb: new VertexBuffer(gd, f, count, { data: out.buffer }), at: Object.fromEntries(streams.map(([name], i) => [name, A[first + i]])) };
-  }
-  function shape(streams, count, ix) { const { vb, at } = buffer(streams, count), mesh = new Mesh(gd); mesh.vertexBuffer = vb; mesh.indexBuffer[0] = new IndexBuffer(gd, INDEXFORMAT_UINT16, ix.length, BUFFER_STATIC, new Uint16Array(ix).buffer); mesh.primitive[0] = { type: PRIMITIVE_TRIANGLES, base: 0, baseVertex: 0, count: ix.length, indexed: true }; mesh.aabb = new BoundingBox(new Vec3(0, 1, 0), new Vec3(1.2, 1.4, 1.2)); return { mesh, at }; }
-  const made = [], draw = (name, mesh, m) => { const e = new Entity(name), mi = new MeshInstance(mesh, m); mi.cull = false; e.addComponent('render', { meshInstances: [mi], castShadows: false, receiveShadows: false }); entity.addChild(e); made.push(e); return mi; };
-  const NB = used.length, J8 = new Uint8Array(jnt), W8 = new Uint8Array(wgt), F = new Float32Array(pos), G = new Float32Array(nor);
-  const coat = shape([['aPos', F, 3], ['aNor', G, 3], ['aCol', seen, 4, 1], ['aJ', J8, 4], ['aW', W8, 4, 1]], n, idx); draw('felt skin', coat.mesh, cloth('coat' + NB, COAT_VS(NB), COAT_FS, coat.at));
-
-  // ---- her loose wool ----
-  const spot = name => { const e = entity.findByName(name); if (!e) return null; const p = e.getPosition(), q = inv.transformPoint(p); return [q.x, q.y, q.z]; };
-  const eyes = ['Eye.L', 'Eye.R'].map(spot).filter(Boolean), smile = spot('Smile');
-  const wool = grow({ pos: F, nor: G, col: seen, jnt: J8, wgt: W8, idx, eyes, smile, pale, tone }, fibres);
-  const each = buffer([['iP', wool.root, 3], ['iN', wool.way, 4, 1], ['iT', wool.lie, 4, 1], ['iC', wool.tone, 4, 1], ['iS', wool.shape, 4], ['iJ', wool.bone, 4], ['iW', wool.hold, 4, 1]], wool.count, 1);
-  const st = [], si = []; for (let i = 0; i <= 3; i++) { st.push(i / 3, -1, 0, i / 3, 1, 0); if (i < 3) { const k = i * 2; si.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-  const strand = shape([['aPos', new Float32Array(st), 3]], st.length / 3, si), fur = draw('felt wool', strand.mesh, cloth('wool' + NB, WOOL_VS(NB), WOOL_FS, { ...strand.at, ...each.at }, { blend: true })); fur.setInstancing(each.vb);
-
-  // ---- what they replace: her old skin, its fringe, and the short fibres that lay on it ----
-  for (const { mi } of inst) mi.visible = false;
-  for (const { mi, name } of all) if (/^Fuzz\.\d Skin felt/.test(name)) mi.visible = false;
   const grid = new Map(), cell = 0.03, key = (x, y, z) => Math.floor(x / cell) + ',' + Math.floor(y / cell) + ',' + Math.floor(z / cell);
   const put = (x, y, z, k) => { const g = key(x, y, z); let c = grid.get(g); if (!c) grid.set(g, c = []); c.push(x, y, z, k); };
-  for (let i = 0; i < n; i++) put(F[i * 3], F[i * 3 + 1], F[i * 3 + 2], 1);
+  for (let i = 0; i < n; i++) put(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2], 1);
   const p = new Vec3(), points = mi => { const P = stream(mi.mesh, SEMANTIC_POSITION, 3), J = stream(mi.mesh, SEMANTIC_BLENDINDICES, 4), sk = mi.skinInstance, m = sk.bones.map((b, j) => new Mat4().mul2(new Mat4().mul2(inv, b.getWorldTransform()), sk.skin.inverseBindPose[j])); return { c: P.c, at: i => m[J.a[i * 4]].transformPoint(p.set(P.a[i * 3], P.a[i * 3 + 1], P.a[i * 3 + 2]), p) }; };
   for (const { mi, name } of all) if (mi.skinInstance && /yarn|Knit|Ribbing/.test(name) && !name.startsWith('Fuzz')) { const q = points(mi); for (let i = 0; i < q.c; i++) { const a = q.at(i); put(a.x, a.y, a.z, 0); } }
   const loose = all.find(x => x.name === 'Loose wool' && x.mi.skinInstance);
+  let bald = new Uint8Array(0);
   if (loose) {
-    const q = points(loose.mi), ix = [], keep = []; loose.mi.mesh.getIndices(ix);
+    const q = points(loose.mi);
     const onSkin = i => { const a = q.at(i); let best = 1e9, skin = 0; for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) { const c = grid.get(key(a.x + x * cell, a.y + y * cell, a.z + z * cell)); if (c) for (let k = 0; k < c.length; k += 4) { const d = (c[k] - a.x) ** 2 + (c[k + 1] - a.y) ** 2 + (c[k + 2] - a.z) ** 2; if (d < best) { best = d; skin = c[k + 3]; } } } return skin; };
-    const memo = new Map(), root = i => { const r = i - i % 5; if (!memo.has(r)) memo.set(r, onSkin(r)); return memo.get(r); };
-    for (let i = 0; i < ix.length; i += 3) if (!root(ix[i])) keep.push(ix[i], ix[i + 1], ix[i + 2]);
-    loose.mi.mesh.setIndices(keep); loose.mi.mesh.update(PRIMITIVE_TRIANGLES);
+    bald = new Uint8Array(Math.ceil(q.c / 5 / 8)); for (let r = 0; r * 5 < q.c; r++) if (onSkin(r * 5)) bald[r >> 3] |= 1 << (r & 7);
   }
-
-  // ---- her face, sewn ----
-  const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };
-  const eye = cloth('eye', PIECE_VS, EYE_FS, at), glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
-  const mouth = cloth('mouth', '#define DYED\n' + PIECE_VS, MOUTH_FS, { ...at, vertex_color: SEMANTIC_COLOR }, { both: true }); mouth.setParameter('uFine', 0); mouth.setParameter('uNear', 0.008);
-  const YARN = [0.50, 0.30, 0.225], sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', [0.36, 0.22, 0.165], 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
-  const hand = cloth('hand', PIECE_VS, HAND_FS, at); hand.setParameter('uTone', tone); hand.setParameter('uFine', 0); hand.setParameter('uNear', 0);
-  for (const { r, mi, name } of all) {
-    const who = r.entity.name;
-    if (name === 'Eye felt') mi.material = eye; else if (name === 'Eye light') mi.material = glint; else if (name === 'Lash thread') mi.material = sewn.lash; else if (name === 'Brass') mi.material = sewn.wire; else if (who === 'Smile') mi.material = sewn.smile; else if (who === 'Mouth') mi.material = mouth; else if (name === 'Skin felt' && !mi.skinInstance) mi.material = hand;
-  }
-
-  // ---- each frame: her bones, and how near she is ----
-  const list = new Float32Array(16 * NB); let light = { up: null, dir: [-0.38, 0.86, 0.59], sky: [1, 1, 1], lamp: [0, 0, 0, 0] }, thick = -1;
-  function step() {
-    world.copy(entity.getWorldTransform()); inv.copy(world).invert();
-    used.forEach((u, i) => { tmp.mul2(inv, u.node.getWorldTransform()); tmp.mul2(tmp, u.ibp); tmp.mul2(tmp, u.back); list.set(tmp.data, i * 16); });
-    const s = world.getScale().x, up = entity.up, d = light.dir, k = d[0] * up.x + d[1] * up.y + d[2] * up.z; let side = [d[0] - up.x * k, d[1] - up.y * k, d[2] - up.z * k]; const l = Math.hypot(...side) || 1; side = side.map(x => x / l * 0.51);
-    const eyeAt = camera.getPosition(), h = entity.findByName('Head').getPosition(), far = eyeAt.distance(h), px = 2 * far * Math.tan(camera.camera.fov * Math.PI / 360) / Math.max(1, gd.height), size = s * K;
-    const want = clamp(size * 2.6 / px / 620, 0.14, 1); if (Math.abs(want - thick) > 0.04) { thick = want; fur.instancingCount = Math.round(wool.count * thick); set('uWide', 1.75 * Math.min(1.7, thick ** -0.5)); }
-    set('uB[0]', list); set('uPx', px); set('uSize', size); set('uUp', [up.x, up.y, up.z]); set('uLight', [up.x * 0.86 + side[0], up.y * 0.86 + side[1], up.z * 0.86 + side[2]]); set('uSky', light.sky); set('uLamp', light.lamp);
-  }
-  step();
-  return { step, light(o) { light = { ...light, ...o }; }, parts: made, count: wool.count };
+  return { bones: used.map(({ name, ibp, back }) => ({ name, ibp, back })), pos: new Float32Array(pos), nor: new Float32Array(nor), col: seen, jnt: new Uint8Array(jnt), wgt: new Uint8Array(wgt), idx: new Uint16Array(idx), bald };
+}
+export function pack(skin) {
+  const head = { bones: skin.bones, parts: {} }, bits = []; let at = 0; for (const k in PARTS) { const a = skin[k], b = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); head.parts[k] = [at, a.length]; const pad = (4 - b.length % 4) % 4; bits.push(b, new Uint8Array(pad)); at += b.length + pad; }
+  let h = JSON.stringify(head); h += ' '.repeat((4 - h.length % 4) % 4); const out = new Uint8Array(4 + h.length + at); new DataView(out.buffer).setUint32(0, h.length, true); out.set(new TextEncoder().encode(h), 4); let o = 4 + h.length; for (const b of bits) { out.set(b, o); o += b.length; } return out;
+}
+export function unpack(bytes) {
+  const b = bytes.slice(), n = new DataView(b.buffer).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), out = { bones: head.bones };
+  for (const k in PARTS) { const [at, len] = head.parts[k]; out[k] = new PARTS[k](b.buffer, 4 + n + at, len); } return out;
 }
 
 function soften(pos, nor, col, n, reach = 0.022) {
@@ -186,7 +212,7 @@ function grow({ pos, nor, col, jnt, wgt, idx, eyes, smile, pale, tone }, count) 
     let a = rnd(), b = rnd(); if (a + b > 1) { a = 1 - a; b = 1 - b; } const w = 1 - a - b, [i0, i1, i2] = [idx[lo * 3], idx[lo * 3 + 1], idx[lo * 3 + 2]], at = (q, s, j) => q[i0 * s + j] * w + q[i1 * s + j] * a + q[i2 * s + j] * b;
     const x = at(pos, 3, 0), y = at(pos, 3, 1), z = at(pos, 3, 2); let short = 1;
     const near = Math.min(...eyes.map(e => (z > 0 ? Math.hypot((x - e[0]) / 0.044, (y - e[1]) / 0.077) : 9))), lips = smile && z > 0 ? Math.hypot((x - smile[0]) / 0.075, (y - smile[1]) / 0.026) : 9; if (near < 1.02) continue;
-    short = Math.min(1, 0.35 + 0.5 * Math.min(near - 1, lips * 0.8));
+    short = Math.min(1, 0.35 + 0.5 * Math.min(near - 1, lips * 0.8)) * (y < 1.1 ? 0.7 : 1);                             // her hands are cropped closer, so they aren't fluffier than her knitting
     const rosy = clamp((tone[1] * 255 - at(col, 4, 1)) / 60, 0, 1), mute = 1 - 0.72 * rosy;     // quiet over the blush
     root[n * 3] = x; root[n * 3 + 1] = y; root[n * 3 + 2] = z; for (let j = 0; j < 3; j++) way[n * 4 + j] = at(nor, 3, j) * 127; way[n * 4 + 3] = at(col, 4, 3) / 255 * 127;
     const turn = rnd() * 6.283, q = rnd() * 2 - 1, s1 = Math.sqrt(1 - q * q); lie[n * 4] = s1 * Math.cos(turn) * 127; lie[n * 4 + 1] = s1 * Math.sin(turn) * 127; lie[n * 4 + 2] = q * 127; lie[n * 4 + 3] = rnd() * 127;

@@ -2,7 +2,7 @@
 // herself. Drawn by the game's own files, so what's seen here is what the game will draw.
 import * as pc from 'playcanvas';
 import { feltYarn, STUDIO as LIT } from '../../game/src/render/felt-yarn.js';
-import { feltSkin } from '../../game/src/render/felt-skin.js';
+import { feltSkin, measureSkin, pack } from '../../game/src/render/felt-skin.js';
 import { feltStudio } from '../../game/src/render/felt.js';
 import { prepareFelt, feltPose } from '../../game/src/core/felt.js';
 import { FAMILIES } from '../../game/src/core/creatures.js';
@@ -19,13 +19,16 @@ const near = f => new URL(f, location.href).href, load = (f, type) => new Promis
 fy.draco({ js: near('draco_decoder_gltf.js'), wasm: near('draco_decoder_gltf.wasm'), workers: 2 });
 app.start(); app.autoRender = false;
 const grain = await load('felt-grain.webp', 'texture'); grain.addressU = grain.addressV = pc.ADDRESS_REPEAT; grain.anisotropy = 8;
-async function doll(url) {
-  const res = await load(url, 'container'), who = fy.stand(res, { grain }), e = who.entity; app.root.addChild(e);
+const file = async f => new Uint8Array(await (await fetch(near(f))).arrayBuffer());
+const [body, answer] = await Promise.all([file('mrs-birdsong.glb'), TEST === 'bake' ? null : file('mrs-birdsong-skin.bin')]), here = URL.createObjectURL(new Blob([body]));   // fetched once, for before and now
+async function doll() {
+  const res = await new Promise((ok, no) => app.assets.loadFromUrlAndFilename(here + '#' + Math.random(), 'mrs-birdsong.glb', 'container', (e, a) => e ? no(e) : ok(a.resource))), who = fy.stand(res, { grain }), e = who.entity; app.root.addChild(e);
   e.addComponent('anim', { activate: true, speed: 1 }); for (const a of res.animations) if (['Idle', 'Walk'].includes(a.resource.name)) e.anim.assignAnimation(a.resource.name, a.resource, undefined, 1, true);
   return { e, who };
 }
-const now = await doll('mrs-birdsong.glb'), skin = feltSkin(app, now.e, { camera }); now.acts = actor(now.e, pc); now.acts.wear('');
-const was = await doll('mrs-birdsong.glb?before'); was.acts = actor(was.e, pc); was.acts.wear('');
+const now = await doll(); if (TEST === 'bake') window.BAKED = pack(measureSkin(now.e));
+const skin = feltSkin(app, now.e, { camera, baked: answer }); now.acts = actor(now.e, pc); now.acts.wear('');
+const was = await doll(); was.acts = actor(was.e, pc); was.acts.wear('');
 // the axolotl, as she is in the game, no couple's colours on her
 const bytes = new Uint8Array(await (await fetch(near('axolotl.glb'))).arrayBuffer()), prep = prepareFelt(bytes, FAMILIES.axolotl, null, 'hatchling'), studio = feltStudio(app, camera, FOV); studio.stage(true, 'day');
 const axo = studio.build({ felt: prep.felt, scale: prep.scale, floor: prep.floor });

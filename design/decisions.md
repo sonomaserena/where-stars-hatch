@@ -715,3 +715,14 @@ It doesn't authorize spending beyond Muse's subscription.
 - **While he answers, the narrator says nothing else.**
 - **To see any of it:** Test room, "Button": Turning his pebble over, Chasing his pebble, Making room for you.
 - **Still waiting:** the drip on the rail. The game has no rain, and Volume I says "No phantom drip."
+
+## D-091 · Mrs. Birdsong's felt skin joins the game, with a page of her own
+
+**December 23, 2026. Founder accepted the look** on her test page, asked whether her skin belongs with the axolotl now: "Yes that is exactly what was missing." She added, "it took a little delay for the screen to load but once it was on it was great."
+
+- **She has it in the game:** the same loose wool, sewn eyes, twisted smile and waxed-thread glasses, from `game/src/render/felt-skin.js`. This is the target for every person now ([doll skin](doll-skin.md)). `felt-yarn.js` and her model are unchanged.
+- **After dark** her skin dims a little further than a hatchling's, to sit with her knitting, and stays warm, because a plain dimming turned her hands grey (`DUSK`).
+- **The delay.** Her test page was fetching her 4.8 MB model twice. The game never did. What her skin is made of is now worked out ahead of time and kept in `assets/residents/mrs-birdsong-skin.bin`, so a phone has less to do. Run `experiments/felt-birdsong-skin/bake.py` if her model changes; `game/test/felt-skin.test.js` fails if the two don't match.
+- **Look Closer:** a link beside her name on her speech card, or press and hold on her. Pressing and holding works on Button too. She stands on the felt rug in the season's hat, with Button on it if that's where he is. Tap her and she laughs, looks over her glasses or shows you the mended cuff. Three lines on her page are canon in her own words. The household mystery stays off it.
+- **Not checked:** a real phone, Safari, speed. She adds up to 90,000 triangles of loose wool, fewer from a distance. If she's slow, lower `FIBRES` first.
+- **Next:** her rose felt spring hat and straw summer hat.

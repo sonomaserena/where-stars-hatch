@@ -367,6 +367,17 @@ export const BUTTON = {
 export const BIRDSONG = {
   name: 'Mrs. Birdsong',
   voice: 'birdsong',
+  // her Look Closer page. The lines in her own words are canon (Volume I, "Look Closer, example copy"). `growl` waits until
+  // she's told you that story, and `now` is only ever what she's really doing. The household mystery stays off it
+  notes: {
+    sub: 'The hill’s astronomer',
+    place: '“Up on the hill. There’s good light here for very small stitches.”',
+    look: 'Honey hair going silver, wound into two buns. Round brass glasses, which she mostly looks over. One cuff has been mended, and the back is the neat side.',
+    likes: 'Strong tea. A repair that holds. A whodunit nobody could have guessed.',
+    button: 'He rides on her hat, and puts his head under a wing when she stops to argue with the book.',
+    growl: '“My granddaughter does the original growl. Mine is a fair imitation.”',
+    now: { knit: 'Knitting, with one eye on the path.', book: '“The dog has given evidence. I have my doubts about the uncle.”', scope: 'At the telescope, with one hand on the brass.', walk: 'Up and about.' },
+  },
   // first meeting and later ones (B: affection, unfamiliar visitor / familiar company)
   welcomeFirst: { knit: 'Come where I can see you. There. It’s lovely to have a face above the knitting.', read: 'Oh, I’m glad you came up.' },
   welcomeFamiliar: { knit: 'Oh, I’m glad you came up.', read: 'I’ve been wanting to tell you this bit.', readAside: 'She finds her place.' },

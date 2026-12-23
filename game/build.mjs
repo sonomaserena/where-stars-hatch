@@ -34,6 +34,7 @@ const AUDIO = { dir: new URL('../assets/audio/', import.meta.url).pathname, file
 // the recordings: the single page has no room for them and keeps the stand-in doll.
 const RESIDENTS = { dir: new URL('../assets/residents/', import.meta.url).pathname, files: {
   'resident-birdsong': ['mrs-birdsong.glb', '7fff9fe04a9f5196a9705f8a2166ccb495430160983902177abd2496e36982d4'],
+  'resident-birdsong-skin': ['mrs-birdsong-skin.bin', '26834e71322bfd92a0f0a8e7230699f89d5904946b9adf7ce6a01497719a4184'],
   'resident-button': ['button.glb', 'de7e0d14828e75b1cf91df06916e29f6b045174917d3e8def9ee407df2a91647'],
   'felt-grain': ['felt-grain.webp', '769f903c5153e9e4dbc722943b787fa8185a1df7e2e65d3cf22413b65a5fb483'],
   'draco-js': ['draco/draco_decoder_gltf.js', '9927d2886d34906aec5258d091a162f3d9f59ab7e84fd6a81961987bca3c363f'],
