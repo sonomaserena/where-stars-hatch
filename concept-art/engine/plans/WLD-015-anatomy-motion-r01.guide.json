@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-015-anatomy-motion-r01",
+  "planSha256": "a957cad42525b33a397020e89eab0f43071e5ebe092a15c7b4db80910cf724cd",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-015 Luminous Snail from COL-023 bottom row third cell, fictional colour variant of WLD-006: same cream-beige wool body and continuous muscular foot, two long upper tentacles ending in black bead eyes, two shorter lower sensory tentacles, no face eyes. One rounded raised dusty lavender spiral wool shell with warm golden luminous spiral seam and sparse delicate golden stitches; caramel rolled opening lip. Soft restrained glow limited to the spiral seam, shell still visibly felted; no glowing foot, trails, wings or legs. Preserve shape, size and proportions of accepted WLD-006.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Cream Felt",
+      "hex": "#F4D8AB",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Dusty Lavender",
+      "hex": "#A99BC9",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Mulberry Shade",
+      "hex": "#786287",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Honey Light",
+      "hex": "#F6C777",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Caramel Lip",
+      "hex": "#D99F60",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss Sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Exact luminous snail identity",
+      "required": true
+    },
+    {
+      "id": "snail",
+      "path": "concept-art/environment/WLD-006-anatomy-motion-r01.png",
+      "role": "Approved parent species anatomy, proportions and plate layout only; lavender luminous shell governs",
+      "required": true
+    },
+    {
+      "id": "woodland",
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "role": "Approved moonlit woodland lighting",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Two upper bead-eye stalks, lower sensory pair; continuous foot.",
+      "purpose": "Front",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Exact lavender rounded shell, warm luminous spiral and cream foot.",
+      "purpose": "Three-quarter",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Single spiral carried, lip and body taper; far-side natural occlusion.",
+      "purpose": "Side",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Shell back and foot tail, no rear eyes.",
+      "purpose": "Rear",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Small snail beside felt boot and pebble.",
+      "purpose": "Relative scale",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Extension and withdrawal",
+      "required": true,
+      "subject": "Extended tentacles and head withdrawn under rolled shell lip.",
+      "purpose": "Extension and withdrawal",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Continuous foot",
+      "required": true,
+      "subject": "Unbroken broad underside; no legs.",
+      "purpose": "Continuous foot",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Tentacle and shell clearance",
+      "required": true,
+      "subject": "Clear shell lip and separate four tentacles.",
+      "purpose": "Tentacle and shell clearance",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Shortened relaxed body on damp moss.",
+      "purpose": "Rest",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny lavender honey point at misty moonlit woodland pond.",
+      "purpose": "Distance",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Still body, steady shell glow.",
+      "purpose": "Quiet static",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Rest",
+      "required": true,
+      "subject": "Rest",
+      "purpose": "Rest",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Extend upper and lower tentacles",
+      "required": true,
+      "subject": "Extend upper and lower tentacles",
+      "purpose": "Extend upper and lower tentacles",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Slow creep via foot wave",
+      "required": true,
+      "subject": "Slow creep via foot wave",
+      "purpose": "Slow creep via foot wave",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Continue creep, shell carried on back",
+      "required": true,
+      "subject": "Continue creep, shell carried on back",
+      "purpose": "Continue creep, shell carried on back",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Pause and retract",
+      "required": true,
+      "subject": "Pause and retract",
+      "purpose": "Pause and retract",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Broad unbroken foot meets damp moss",
+      "purpose": "Contact",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Start",
+      "required": true,
+      "subject": "Subtle surface foot wave without separate limbs",
+      "purpose": "Start",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Stop",
+      "required": true,
+      "subject": "Foot settles and head withdrawn",
+      "purpose": "Stop",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Shell material",
+      "required": true,
+      "subject": "Dusty lavender wool and golden luminous spiral seam",
+      "purpose": "Shell material",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Body wool",
+      "required": true,
+      "subject": "Cream needle-felt wool, dark bead on long stalk only.",
+      "purpose": "Body wool",
+      "from": "WLD-015-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "snail",
+        "woodland"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}

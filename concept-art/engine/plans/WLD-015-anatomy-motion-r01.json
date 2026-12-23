@@ -1,0 +1,27 @@
+{
+  "code": "WLD-015",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Luminous Snail anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "d15ea8d0c61ec5cabbc5155effec70be8c32fcb9"
+    },
+    {
+      "path": "concept-art/environment/WLD-006-anatomy-motion-r01.png",
+      "commit": "d15ea8d0c61ec5cabbc5155effec70be8c32fcb9"
+    },
+    {
+      "path": "concept-art/places/LM-02-lanternwood.png",
+      "commit": "d15ea8d0c61ec5cabbc5155effec70be8c32fcb9"
+    }
+  ],
+  "identity": "Exact WLD-015 Luminous Snail from COL-023 bottom row third cell, fictional colour variant of WLD-006: same cream-beige wool body and continuous muscular foot, two long upper tentacles ending in black bead eyes, two shorter lower sensory tentacles, no face eyes. One rounded raised dusty lavender spiral wool shell with warm golden luminous spiral seam and sparse delicate golden stitches; caramel rolled opening lip. Soft restrained glow limited to the spiral seam, shell still visibly felted; no glowing foot, trails, wings or legs. Preserve shape, size and proportions of accepted WLD-006.",
+  "materials": "Cream needle-felt wool body, dusty lavender raised wool shell, pale honey glowing fine thread along spiral, caramel wool lip, dark bead eye tips, damp moss. Strong tactile material, no plastic, slime, overexposure or neon.",
+  "scale": "Same small invertebrate scale as ordinary snail, smaller than frog, larger than tiny insects. Relative scale resident felt boot and pond pebble. Wander tiny lavender/honey point at woodland pond edge; Look Closer clearly readable anatomy and spiral; Little Universe subtle. Illustrative only.",
+  "states": "Damp/misty evening/night; suitable conditions; uncommon woodland/pond. Slow creep, cautious head extension and withdrawal, stationary rest. Quiet static option (steady gentle shell light, no flashing or forced animation/sound), no promised sightings or magical trail.",
+  "clearances": "Continuous broad foot rests on surface; one attached snail shell with lip opening, distinct upper eye stalk pair and lower sensory pair; head retracts into shell opening, shell carried rather than rolled. Shell seam light stays on shell. No legs; no measured geometry, clearance or behavior.",
+  "variation": "One unchanged luminous snail; damp or misty evening/night, uncommon woodland/pond.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}
