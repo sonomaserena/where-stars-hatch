@@ -1,0 +1,5 @@
+dist/
+node_modules/
+felt-fox.b64
+__pycache__/
+package-lock.json

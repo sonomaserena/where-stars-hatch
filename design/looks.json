@@ -18,7 +18,7 @@
       "target": "concept-art/companions/CH-04-hatchling-turnaround-r01.png",
       "motion": "design/animation-references/CH-04-fox-hatchling-motion-study-r01.mp4",
       "state": "drifted",
-      "note": "Yellow where the sheet is burnt orange, smooth where it is woolly curls. Paws have no cocoa, eyes are violet-black, the ears lack their stitched rims, and the bib is a painted patch instead of a felt collar. Filmed December 22, 2026; read the clip notes before building, because the turnaround clip's tail is wrong."
+      "note": "Yellow where the sheet is burnt orange, smooth where it is woolly curls. Paws have no cocoa, eyes are violet-black, the ears lack their stitched rims, and the bib is a painted patch instead of a felt collar. Filmed December 22, 2026; the turnaround clip's tail is wrong. Its felt replacement is built in experiments/felt-fox, and waits for Serena's first look (December 23, 2026). This entry still describes the old model in the game."
     },
     {
       "id": "bear-hatchling",
