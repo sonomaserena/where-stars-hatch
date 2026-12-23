@@ -2,7 +2,7 @@
 
 The frog on the lily, made in felt from [WLD-005](../../concept-art/environment/WLD-005-anatomy-motion-r01.png). It comes through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and is sculpted in code. No Meshy, no Muse clip, nothing spent.
 
-**Where it stands, December 23, 2026: on its own private test page.** Serena on the first one: she likes it. She set this up as a test of Gemini leading and Claude following, so round two is Gemini's notes, waiting for Gemini and for her. The game still draws the placeholder (`frogParts()` in `game/src/core/props.js`), and the "Look at the frog" camera hasn't been touched. Its row in `design/looks.json` and its Test room entries come when it goes into the game.
+**Where it stands, December 23, 2026: on its own private test page.** Serena on the first one: she likes it. She set this up as a test of Gemini leading and Claude following, so round two is Gemini's notes. Gemini has approved it from her iPhone screenshots. Still to come from Serena: whether it moves smoothly on her phone, and whether it goes into the game. The game still draws the placeholder (`frogParts()` in `game/src/core/props.js`), and the "Look at the frog" camera hasn't been touched. Its row in `design/looks.json` and its Test room entries come when it goes into the game.
 
 ![WLD-005's four views, the first frog from the same sides, its hop, and the pond at dusk and at night](look.jpg)
 
