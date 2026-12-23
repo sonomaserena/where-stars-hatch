@@ -8,6 +8,7 @@
   "headAbove": 1.12,
   "fuzz": { "hair": { "minAbsX": 0.30, "minY": 1.42 }, "cheeks": { "x": 0.262, "y": 1.335, "rx": 0.125, "ry": 0.098, "minZ": 0.1 } },
   "armsIn": 15.5,
+  "skin": { "tone": [0.945, 0.708, 0.545] },
   "art": ["concept-art/characters/turnarounds/CH-02-mrs-birdsong-front.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-side.png", "concept-art/characters/turnarounds/CH-02-mrs-birdsong-back.png"],
   "acting": {
     "finger": { "bone": "Hand.L", "at": [-0.008, 0.112, -0.045], "fist": [-0.015, 0, 0.005], "palm": [-0.869, 0, -0.491], "length": 0.195, "radius": 0.034, "wool": [252, 214, 180] },

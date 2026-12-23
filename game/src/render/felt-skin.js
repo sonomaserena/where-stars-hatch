@@ -60,13 +60,13 @@ vD=vec4(1.);
  vec4 nr=matrix_viewProjection*vec4(w.xyz+normalize(view_position-w.xyz)*uNear,1.);gl_Position=matrix_viewProjection*w;gl_Position.z=nr.z/nr.w*gl_Position.w;}`;   // uNear: drawn a hair nearer than it is, so wool never pokes through
 const PIECE = `uniform sampler2D uTex;\nuniform vec3 view_position;\nvarying vec3 vL;varying vec3 vN;varying vec3 vW;varying vec3 vO;varying vec4 vD;\n${AIR}`;
 // brown thread running out from a low middle, darker at the rim, with a soft uneven edge: the axolotl's eye
-const EYE_FS = `${PIECE}uniform vec2 uR;
+const EYE_FS = `${PIECE}uniform vec2 uR;uniform float uDeep;
 void main(){vec2 p=vL.xy/uR;float r=length(p);vec2 d=p-vec2(-.05,-.22);float an=atan(d.y,d.x),th=.5+.5*sin(an*46.+texture2D(uTex,p*.3).z*9.);
  float w=texture2D(uTex,p*.16+.2).z,w2=texture2D(uTex,vec2(p.x*.5,p.y*.09)+.6).z;
  vec3 c=mix(vec3(.150,.082,.058),vec3(.44,.295,.22),clamp(.42+(w-.5)*3.0+(th-.5)*.34+(w2-.5)*1.1,0.,1.));
  c=mix(c,vec3(.135,.070,.055),smoothstep(.78,.98,r)*.75);c*=mix(.80,1.20,smoothstep(-.9,.9,p.y));
  c=mix(c,vec3(.52,.33,.25),smoothstep(.35,.95,-p.y-.15*abs(p.x))*.30);
- gl_FragColor=vec4(c*air(vW),1.);}`;
+ gl_FragColor=vec4(c*uDeep*air(vW),1.);}`;
 const GLINT_FS = `${PIECE}void main(){vec3 c=mix(vec3(.90,.80,.76),vec3(.995,.945,.90),texture2D(uTex,vL.xy*9.).z);gl_FragColor=vec4(c*air(vW),1.);}`;
 // yarn twisted along its length. uAlong: which way it runs
 const YARN_FS = `${PIECE}uniform vec3 uTone;uniform float uTwist;uniform float uFlat;
@@ -80,7 +80,8 @@ const HAND_FS = `${PIECE}${FELT.replace('uniform sampler2D uTex;\n', '')}uniform
 export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, baked = null, hats = [] } = {}) {
   const gd = app.graphicsDevice, A = [SEMANTIC_POSITION, SEMANTIC_ATTR1, SEMANTIC_ATTR2, SEMANTIC_ATTR3, SEMANTIC_ATTR4, SEMANTIC_ATTR5, SEMANTIC_ATTR6, SEMANTIC_ATTR7], S = 1024, mats = [];
   const tile = new Texture(gd, { name: 'wool-skin', width: S, height: S, format: PIXELFORMAT_RGBA8, mipmaps: true, addressU: ADDRESS_REPEAT, addressV: ADDRESS_REPEAT, minFilter: FILTER_LINEAR_MIPMAP_LINEAR, magFilter: FILTER_LINEAR, anisotropy: 4, levels: [woolTile(S)] });
-  const L = lum(tone), pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1); return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
+  const L = lum(tone), deep = Math.min(1, L / 0.70);   // below 1 only for skin a good deal deeper than Mrs. Birdsong's: no cream in its fibres, and darker thread in its face
+  const pale = tone.map((x, i) => { const k = 0.72 * clamp(L * 1.25, 0.1, 1) * deep; return Math.min(1, x * (1.30 - k * 0.3) * (1 - k) + CREAM[i] / 255 * k); });   // on deep skin a fibre is a lighter thread of the same dye, never grey
   const cloth = (name, vertexGLSL, fragmentGLSL, attributes, o = {}) => { const m = new ShaderMaterial({ uniqueName: 'felt-skin-' + name, vertexGLSL, fragmentGLSL, attributes }); if (o.blend) { m.blendType = BLEND_NORMAL; m.depthWrite = false; m.cull = CULLFACE_NONE; } if (o.both) m.cull = CULLFACE_NONE; m.setParameter('uTex', tile); m.setParameter('uPale', pale); m.update(); mats.push(m); return m; };
   const set = (k, x) => { for (const m of mats) m.setParameter(k, x); };
 
@@ -130,9 +131,10 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
 
   // ---- her face, sewn ----
   const at = { vertex_position: SEMANTIC_POSITION, vertex_normal: SEMANTIC_NORMAL }, thread = (id, uTone, uTwist, uFine = 0, uFlat = 0, uNear = 0) => { const m = cloth(id, PIECE_VS, YARN_FS, at, { both: true }); m.setParameter('uTone', uTone); m.setParameter('uTwist', uTwist); m.setParameter('uFine', uFine); m.setParameter('uFlat', uFlat); m.setParameter('uNear', uNear); return m; };
-  const eye = cloth('eye', PIECE_VS, EYE_FS, at), glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
+  const eye = cloth('eye', PIECE_VS, EYE_FS, at), glint = cloth('glint', PIECE_VS, GLINT_FS, at); eye.setParameter('uR', [0.036, 0.068]); eye.setParameter('uDeep', deep); eye.setParameter('uFine', 0); glint.setParameter('uFine', 0); eye.setParameter('uNear', 0); glint.setParameter('uNear', 0);
   const mouth = cloth('mouth', '#define DYED\n' + PIECE_VS, MOUTH_FS, { ...at, vertex_color: SEMANTIC_COLOR }, { both: true }); mouth.setParameter('uFine', 0); mouth.setParameter('uNear', 0.008);
-  const YARN = [0.50, 0.30, 0.225], sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', [0.36, 0.22, 0.165], 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
+  const on = c => c.map(x => x * deep);   // on deep skin the thread is a darker brown, or the smile can't be seen
+  const YARN = on([0.50, 0.30, 0.225]), sewn = { smile: thread('smile', YARN, 300, -0.0012, 1, 0.012), lash: thread('lash', on([0.36, 0.22, 0.165]), 420, 0, 1, 0.006), wire: thread('wire', [0.62, 0.42, 0.235], 260, 0.0035) };
   const hand = cloth('hand', PIECE_VS, HAND_FS, at); hand.setParameter('uTone', tone); hand.setParameter('uFine', 0); hand.setParameter('uNear', 0);
   sewn.fluff = thread('fluff', tone.map((x, i) => (x + pale[i]) / 2), 0, 0, 1);
   for (const { r, mi, name } of all) {
@@ -157,7 +159,8 @@ export function feltSkin(app, entity, { tone = TONE, camera, fibres = FIBRES, ba
 // What her skin is made of: its shape and bones, the blush baked into her picture, and which of her old short fibres lay on
 // it. It takes a phone a while, so the game reads the answer from a file (experiments/felt-birdsong-skin/bake.py writes it).
 const PARTS = { pos: Float32Array, nor: Float32Array, col: Uint8Array, jnt: Uint8Array, wgt: Uint8Array, idx: Uint16Array, bald: Uint8Array };
-export function measureSkin(entity, tone = TONE) {
+// plain: leave out the picture, for a head with a face painted on it, and lay on only this blush, from the character file
+export function measureSkin(entity, tone = TONE, { plain = false, blush = [] } = {}) {
   // ---- her skin as the model holds it: shape, bones, and the blush baked into its picture ----
   const all = entity.findComponents('render').flatMap(r => r.meshInstances.map(mi => ({ mi, name: mi.material.name })));
   const stream = (mesh, sem, n) => { const a = []; const c = mesh.getVertexStream(sem, a); return { a, c, n }; };
@@ -183,7 +186,8 @@ export function measureSkin(entity, tone = TONE) {
   const n = pos.length / 3; soften(pos, nor, col, n);
   // her blush and nose keep their distance from the plain skin; the plain skin becomes the sheet's
   const mid = [0, 1, 2].map(q => { const a = []; for (let i = 0; i < n; i++) a.push(col[i * 4 + q]); a.sort((x, y) => x - y); return a[Math.floor(n * 0.5)]; });
-  const seen = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) seen[i * 4 + q] = 255 * clamp(tone[q] * (col[i * 4 + q] / mid[q]), 0, 1); seen[i * 4 + 3] = 255 * col[i * 4 + 3]; }
+  const seen = new Uint8Array(n * 4); for (let i = 0; i < n; i++) { for (let q = 0; q < 3; q++) seen[i * 4 + q] = 255 * clamp(tone[q] * (plain ? 1 : col[i * 4 + q] / mid[q]), 0, 1); seen[i * 4 + 3] = 255 * col[i * 4 + 3]; }
+  if (plain) for (const { at: [x, y, rx, ry], colour, both, strength = 1 } of blush) for (let i = 0; i < n; i++) if (nor[i * 3 + 2] > 0) { const k = strength * Math.exp(-1.2 * (((both ? Math.abs(pos[i * 3]) : pos[i * 3]) - x) ** 2 / rx ** 2 + (pos[i * 3 + 1] - y) ** 2 / ry ** 2)); for (let q = 0; q < 3; q++) seen[i * 4 + q] += (colour[q] - seen[i * 4 + q]) * k; }
 
   const grid = new Map(), cell = 0.03, key = (x, y, z) => Math.floor(x / cell) + ',' + Math.floor(y / cell) + ',' + Math.floor(z / cell);
   const put = (x, y, z, k) => { const g = key(x, y, z); let c = grid.get(g); if (!c) grid.set(g, c = []); c.push(x, y, z, k); };

@@ -1,6 +1,6 @@
 # The numbers, and why they're those numbers
 
-Accepted on Mrs. Birdsong, December 22, 2026. Locked.
+Accepted on Mrs. Birdsong, December 22, 2026. Locked. These are the yarn, clothes and baked felt. What her skin and face look like now is in [skin.md](skin.md).
 
 ## In PlayCanvas (`game/src/render/felt-yarn.js`)
 

@@ -747,3 +747,12 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Hair.** The sheet has fine strands drawn all along each lock. Ours has lost most of them and reads as smooth ribbons, with dark lines between.
 - **How.** Lay the same loose wool along each lock and stitch, and bring the colours and shading to the sheet. Remake the two knitted hats the way the spring and summer ones were made. Then check all four hats and the hair against her skin together, by day, dusk and night.
 - **What stays.** The shape of her hair never changes. Her skin, face, sweater and trousers stay as accepted. This reopens the locked numbers for her hair and knitted hats only, and only at that step.
+
+## D-094 · The felt skin joins the felt and yarn skill
+
+**December 23, 2026. Founder direction.** Serena asked for Mrs. Birdsong's new skin to go into the skill made from her, or have its own. It went into the same one ([felt-yarn-character](../asset-foundry/felt-yarn-character/SKILL.md) 0.2.0), because it's the next step for the same people.
+
+- **One command** works out anyone's skin, matches it to their sheet and takes the pictures (`scripts/skin.py`). [How to use it](../asset-foundry/felt-yarn-character/references/skin.md).
+- **Tried on the test doll,** with dark skin and a face painted on his head. That found three faults, now fixed: painted features smeared, deep skin came out light and orange with dusty fibres, and brown eyes and smiles sank into it. Deep skin now has fibres of its own dye and darker thread ([picture](../experiments/felt-birdsong-skin/deep-tones.jpg)).
+- **Mrs. Birdsong is unchanged:** her file came out byte for byte the same, and so did a sheet of comparison pictures.
+- **Not judged by Serena:** any tone but Mrs. Birdsong's. The player and the Angler are the first real use, at step 04S.

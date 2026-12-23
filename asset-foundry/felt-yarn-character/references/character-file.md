@@ -33,9 +33,11 @@ The numbers above show the shape of a file. They aren't the Angler's.
 | `source` | The rigged model. Its shape is never changed. |
 | `wear` | Which part is which cloth, by material name, box or colour. Rules run in order and later ones win. Every point needs a cloth, or the build stops and says what was missed. |
 | `tone` | The colour each cloth should be on screen, sampled from the sheet. `fit.py` aims for this. |
+| `skin` | For the felt skin ([skin.md](skin.md)). `tone` is written by `skin.py --fit`. `plain` leaves out a painted face. `at` is a clear patch of forehead to measure. |
 | `headAbove` | The height that splits head from body, so each gets its own maps. Put it at the neck. |
 | `fuzz` | Where the soft shells go. `"hair": {}` covers all of it. `minAbsX` and `minY` keep it to buns. Leave `cheeks` out for none. |
 | `face` | Eyes, brows and smile made as pieces, on the character's left side and mirrored. `glasses` takes a height. |
+| `blush` | Soft colour on the skin: where, how wide and high, its colour, and `strength`. `both` mirrors it. A plain head needs one for the nose. |
 | `dye` | Written by `fit.py`. Don't set it by hand. |
 | `triangles` | Thins a heavy model, and stops if any strand changes by more than 3%. |
 | `leaveOut` | Names of nodes to skip. |

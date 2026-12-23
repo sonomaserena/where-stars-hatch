@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { unpack, unpackHat, pack } from '../src/render/felt-skin.js';
+import { unpack, unpackHat, pack, TONE } from '../src/render/felt-skin.js';
 import { readGlb } from '../src/core/creatures.js';
 import { BIRDSONG } from '../src/core/content.js';
 const read = p => new Uint8Array(readFileSync(new URL(p, import.meta.url)));
@@ -23,6 +23,9 @@ test('her felt and straw hats are whole, sit above her eyes and are open nowhere
     let low = 9, top = 0, near = 9; for (let i = 0; i < n; i++) { low = Math.min(low, h.pos[i * 3 + 1]); top = Math.max(top, h.pos[i * 3 + 1]); if (h.pos[i * 3 + 1] > 2.05) near = Math.min(near, Math.hypot(h.pos[i * 3], h.pos[i * 3 + 2] - 0.125)); }
     assert.ok(low > 1.6 && top < 2.15, `${s} ${low} ${top}`); assert.ok(near < 0.02);
   }
+});
+test('the tone in her character file is the one the game gives her', () => {
+  const c = JSON.parse(readFileSync(new URL('../../asset-foundry/felt-yarn-character/characters/mrs-birdsong.json', import.meta.url), 'utf8')); assert.deepEqual(c.skin.tone, TONE);
 });
 test('her page never mentions the household mystery', () => {
   const all = JSON.stringify(BIRDSONG.notes); for (const w of ['Mr. Birdsong', 'husband', 'slippers', 'second cup', 'crossword']) assert.ok(!all.includes(w), w);

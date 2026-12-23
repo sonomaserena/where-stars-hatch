@@ -18,6 +18,8 @@ her.blink(0.5);                                           // 0 open, 1 shut
 her.tint('skin', [0.12, 0.05, 0.03]);                     // a new dye, in linear light, for the player's skin tones
 ```
 
+Then `feltSkin` in `game/src/render/felt-skin.js` lays the wool and sewn face over them, and `loadResident` calls it ([skin.md](skin.md)).
+
 ## Things to know first
 
 - **She doesn't fit the single-page build.** On December 22, 2026 it was 13.2 MB with a 16.8 MB limit, and her 3.5 MB file grows to about 4.4 MB inside a page. Use the hosted build (`node build.mjs --host`), where she's a file of her own.

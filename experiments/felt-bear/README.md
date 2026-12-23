@@ -2,7 +2,15 @@
 
 The Bear Hatchling, third through the [Folkcraft Flow](../../asset-foundry/folkcraft-flow/SKILL.md) and part of step 04A in the [rollout](../../design/visual-rollout.md). Serena asked for him on December 22, 2026.
 
-**Where he stands, December 22, 2026: built outside the game and waiting for Serena's first look (step 4). Nothing in `game/` has changed. Don't start on the game until she says she loves him.** Spending, buying and making anything public aren't authorized.
+**Where he stands: accepted outside the game, and not in it yet.** Serena, December 23, 2026, of his test page: "he looks good in the test." Next is step 5 of the flow, bringing him in unchanged. Nothing in `game/` has changed so far. Spending and buying aren't authorized.
+
+**To bring him in,** start from the bunny's two files, `felt-bunny.js` in `game/src/core` and `game/src/render`:
+
+- His cloth and wool in PlayCanvas, matching this page.
+- The couple's two colours, which `fresh()` keeps clear, then the four ear patterns, three Moon marks and the tails. They're in the model, but this page wears only one of each.
+- All fourteen faces, and a moment in the game that calls for each.
+- His sit, walk, hop, nap and paw pat, joined to what hatchlings do in the garden. The walk here is slow, so the game needs a quicker one. The game's posing also needs `w` (below).
+- The Test room, `design/looks.json`, both builds, and a second look from Serena.
 
 ![The CH-05 turnaround on the left, the model on the right](look.jpg)
 
