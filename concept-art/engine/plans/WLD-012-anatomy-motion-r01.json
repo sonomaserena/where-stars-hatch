@@ -1,0 +1,27 @@
+{
+  "code": "WLD-012",
+  "revision": 1,
+  "category": "wildlife",
+  "title": "Dragonfly anatomy and motion",
+  "references": [
+    {
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "commit": "29c6675d22ce7e3eb8fd4a5fe87b52cd34b42f1d"
+    },
+    {
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "commit": "29c6675d22ce7e3eb8fd4a5fe87b52cd34b42f1d"
+    },
+    {
+      "path": "concept-art/environment/WLD-003-anatomy-motion-r01.png",
+      "commit": "29c6675d22ce7e3eb8fd4a5fe87b52cd34b42f1d"
+    }
+  ],
+  "identity": "Exact WLD-012 Dragonfly from COL-023 and COL-040: slim elongated pond-teal felt body, narrow segmented tapering abdomen with fine honey-gold stitched rings, small rounded teal head with two large blue-green compound-eye lobes, two minute antennae not long stalks, teal thorax, six narrow cocoa legs in three pairs rooted on thorax, two long cream translucent forewings and two slightly broader cream hindwings with honey-gold embroidered veins. Four independent wing roots; no elytra, glow, butterfly silhouette or clothing.",
+  "materials": "Matte blue-green felt, dark teal shadows, honey-gold thread rings and vein stitching, cream organza-like translucent membranes, cocoa felt legs; no plastic.",
+  "scale": "Longest insect of comparison but tiny relative to resident; reed/leaf and felt resident fingertip scale, distant narrow teal cross near pond, Look Closer tactile, Little Universe dot; illustrative only.",
+  "states": "Spring/summer; day, occasional dusk; occasional near water. Perch horizontally on reed or rock with wings spread laterally at rest (dragonfly not damselfly); takeoff, hover, glide/turn, alight on reed. Quiet static variant, no required audio or encounter.",
+  "clearances": "Exactly four separate wing roots: one forewing and one hindwing each side of thorax. Wings remain laterally outstretched at rest, no vertical damselfly fold. Exactly six thoracic legs in ventral view, three each side; abdomen has no legs. Conceptual wing clearance not measured.",
+  "variation": "One unchanged dragonfly; spring/summer near water.",
+  "sourceStatus": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+}

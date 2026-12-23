@@ -1,0 +1,349 @@
+{
+  "format": "wsh-studio-panel-guide",
+  "version": 1,
+  "plan": "WLD-012-anatomy-motion-r01",
+  "planSha256": "304a47d26031aa227377d7038e89c417f469b1fae559e8e768bf75f8390858a6",
+  "family": "wildlife-study@1",
+  "author": "Lantern Workshop / Momo",
+  "layout": {
+    "counts": {
+      "motion": 5,
+      "details": 2,
+      "materials": 6
+    }
+  },
+  "consistency": "Exact WLD-012 Dragonfly from COL-023 and COL-040: slim elongated pond-teal felt body, narrow segmented tapering abdomen with fine honey-gold stitched rings, small rounded teal head with two large blue-green compound-eye lobes, two minute antennae not long stalks, teal thorax, six narrow cocoa legs in three pairs rooted on thorax, two long cream translucent forewings and two slightly broader cream hindwings with honey-gold embroidered veins. Four independent wing roots; no elytra, glow, butterfly silhouette or clothing.",
+  "swatches": {
+    "anatomy.materials.swatch-1": {
+      "name": "Pond teal",
+      "hex": "#87BDBD",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-2": {
+      "name": "Deep teal",
+      "hex": "#396968",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-3": {
+      "name": "Honey amber",
+      "hex": "#E8BD77",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-4": {
+      "name": "Parchment cream",
+      "hex": "#FFF3DF",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-5": {
+      "name": "Cocoa felt",
+      "hex": "#583A29",
+      "valueSource": "Illustrative anchor, match accepted art"
+    },
+    "anatomy.materials.swatch-6": {
+      "name": "Moss sage",
+      "hex": "#91AA78",
+      "valueSource": "Illustrative anchor, match accepted art"
+    }
+  },
+  "references": [
+    {
+      "id": "overview",
+      "path": "concept-art/environment/COL-023-overview-r01.png",
+      "role": "Dragonfly identity",
+      "required": true
+    },
+    {
+      "id": "insects",
+      "path": "concept-art/environment/COL-040-overview-r01.png",
+      "role": "Exact dragonfly wings, body, markings, habitat and scale",
+      "required": true
+    },
+    {
+      "id": "bee",
+      "path": "concept-art/environment/WLD-003-anatomy-motion-r01.png",
+      "role": "Layout only; do not copy bee anatomy",
+      "required": true
+    }
+  ],
+  "text": {},
+  "groups": {},
+  "panels": {
+    "anatomy.turnaround.front": {
+      "mode": "generate",
+      "label": "Front",
+      "required": true,
+      "subject": "Large paired teal eye lobes, two minute antennae, four wings visible laterally.",
+      "purpose": "Front",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.turnaround.three-quarter": {
+      "mode": "generate",
+      "label": "Three-quarter",
+      "required": true,
+      "subject": "Same slender ringed abdomen, four wings.",
+      "purpose": "Three-quarter",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.turnaround.side": {
+      "mode": "generate",
+      "label": "Side",
+      "required": true,
+      "subject": "Slender taper abdomen, wings edge-on and natural far-side occlusion.",
+      "purpose": "Side",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.turnaround.back": {
+      "mode": "generate",
+      "label": "Rear",
+      "required": true,
+      "subject": "Head facing away, long abdomen and laterally spread wings.",
+      "purpose": "Rear",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.scale.with-resident": {
+      "mode": "generate",
+      "label": "Relative scale",
+      "required": true,
+      "subject": "Tiny dragonfly by felt resident fingertip and reed.",
+      "purpose": "Relative scale",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.clearance.wings": {
+      "mode": "generate",
+      "label": "Wing pairs",
+      "required": true,
+      "subject": "Dorsal four clearly separate membranes, two forewings and two broader hindwings.",
+      "purpose": "Wing pairs",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.clearance.limbs": {
+      "mode": "generate",
+      "label": "Six legs",
+      "required": true,
+      "subject": "Ventral view with three short cocoa legs per side rooted in thorax only.",
+      "purpose": "Six legs",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.clearance.gaps": {
+      "mode": "generate",
+      "label": "Wing-root clearance",
+      "required": true,
+      "subject": "Four separate roots, individual wing movement space.",
+      "purpose": "Wing-root clearance",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.rest.rest": {
+      "mode": "generate",
+      "label": "Perched rest",
+      "required": true,
+      "subject": "All wings spread laterally, feet grip reed.",
+      "purpose": "Perched rest",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.read.distance": {
+      "mode": "generate",
+      "label": "Distance",
+      "required": true,
+      "subject": "Tiny teal cross beside bright pond.",
+      "purpose": "Distance",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "anatomy.read.static": {
+      "mode": "generate",
+      "label": "Quiet static",
+      "required": true,
+      "subject": "Same still repose with wings open, no sound.",
+      "purpose": "Quiet static",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.motion.pose-1": {
+      "mode": "generate",
+      "label": "Perch",
+      "required": true,
+      "subject": "Rest on reed, wings spread.",
+      "purpose": "Perch",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.motion.pose-2": {
+      "mode": "generate",
+      "label": "Takeoff",
+      "required": true,
+      "subject": "Feet release and body lifts.",
+      "purpose": "Takeoff",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.motion.pose-3": {
+      "mode": "generate",
+      "label": "Hover",
+      "required": true,
+      "subject": "Four wings extended, narrow abdomen stable.",
+      "purpose": "Hover",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.motion.pose-4": {
+      "mode": "generate",
+      "label": "Turn and glide",
+      "required": true,
+      "subject": "Gentle bank, four articulated wings.",
+      "purpose": "Turn and glide",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.motion.pose-5": {
+      "mode": "generate",
+      "label": "Alight",
+      "required": true,
+      "subject": "Feet grip reed, wings remain laterally open.",
+      "purpose": "Alight",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.contact.contact": {
+      "mode": "generate",
+      "label": "Contact",
+      "required": true,
+      "subject": "Small feet grip reed.",
+      "purpose": "Contact",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.contact.start": {
+      "mode": "generate",
+      "label": "Release",
+      "required": true,
+      "subject": "Feet disengage.",
+      "purpose": "Release",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.contact.stop": {
+      "mode": "generate",
+      "label": "Return",
+      "required": true,
+      "subject": "Feet grip reed again.",
+      "purpose": "Return",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.details.detail-1": {
+      "mode": "generate",
+      "label": "Wing membrane",
+      "required": true,
+      "subject": "Cream translucent organza with gold veins.",
+      "purpose": "Wing membrane",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    },
+    "motion.details.detail-2": {
+      "mode": "generate",
+      "label": "Body stitching",
+      "required": true,
+      "subject": "Teal wool and fine honey rings.",
+      "purpose": "Body stitching",
+      "from": "WLD-012-anatomy-motion plan §4",
+      "references": [
+        "overview",
+        "insects",
+        "bee"
+      ]
+    }
+  },
+  "open": [
+    "Founder artistic acceptance pending.",
+    "Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation."
+  ]
+}
