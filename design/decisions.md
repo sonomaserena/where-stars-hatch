@@ -642,4 +642,6 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Nothing on her was redrawn.** Her brows and smile are the same points, lifted out so they can move. At rest she matches the accepted file except for scattered pixels along the edges of those two. `act.py` adds the new pieces and works for any resident with an `acting` part in their character file.
 - **Motion reduced:** the faces still change, and her hands stay in her lap.
 - **To see any of it:** Test room, "Mrs. Birdsong".
+- **Accepted in the game, December 22, 2026.** Serena, on her phone: "She comes out well and the expressions and movements are noticeable."
+- **From her screenshots, fixed after:** the speech card covered the cuff while she explained it. Now the camera looks past the player at her while she talks, with her hands above the card, and the player stands on the side away from the cuff. A card with several questions on it still covers all but the top of her head. At the telescope one hand goes up to the brass, as the caption says it does. Serena hasn't seen these two yet.
 - **Still missing:** her four hats and Button.

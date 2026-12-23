@@ -44,7 +44,8 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
   function perform({ face = null, gesture = null, seconds = 0, talk = 0, then = null } = {}) { act = { face: face || 'neutral', gesture, t: 0, talk, ends: Math.max(seconds, gesture ? GESTURES[gesture].seconds : 0), then }; }
   // the repair, facing out for one evening after she's told you why (Volume I: "wear the repair facing out once")
   const cuffOut = () => occ === 'knit' && !!mem.heard.cuff && mem.heard.cuff < garden.visits && (!mem.heard.cuffLater || mem.heard.cuffLater === garden.visits);
-  const say = (text, choices, how = {}) => { perform({ ...how, seconds: faceTime(text), talk: Math.min(3.5, text.length * 0.045), then: choices?.length ? 'listen' : null }); emit('say', { who: B.name, text, choices: choices || [], voice: B.voice }); };
+  let talkUntil = -1;   // while her words are up, the camera makes room for her above them (game.js)
+  const say = (text, choices, how = {}) => { talkUntil = visit.time + (choices?.length ? 25 : 4.2 + text.length * 0.045); perform({ ...how, seconds: faceTime(text), talk: Math.min(3.5, text.length * 0.045), then: choices?.length ? 'listen' : null }); emit('say', { who: B.name, text, choices: choices || [], voice: B.voice }); };
   const caption = (text, delay) => emit('caption', { text, delay });
   function walkTo(spot, then) {
     const to = at(spot);
@@ -218,7 +219,7 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
     const tf = H.frame, pivot = place(tf, H.telescope[0], H.pivot, H.telescope[1]);
     const dir = v.norm(v.add(v.mul(tf.u, Math.cos(H.tubeTilt + bird.tilt)), v.mul(rotate(tf.f, tf.u, bird.tilt * 2), -Math.sin(H.tubeTilt + bird.tilt))));
     return {
-      birdsong: { pos: surface(bird.n), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? 2.4 : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut() },
+      birdsong: { pos: surface(bird.n), quat: q, clip: bird.clip, rate: bird.clip === 'Walk' ? 2.4 : 1, held: bird.state === 'quiet' ? (occ === 'knit' ? 'knit' : 'book') : null, act, cuffOut: cuffOut(), atScope: bird.state === 'scope' },
       telescope: { pos: pivot, quat: quatFromY(dir) },
       lamp: { pos: place(tf, H.lamp[0] + 0.28, H.lamp[2] - 0.13, H.lamp[1]), size: 0.9 },
       // the lamp's light in the evening haze above the hill: tall enough to show over the planet's curve
@@ -241,9 +242,9 @@ export function createBirdsong({ garden, visit, emit, rand, now }) {
     ];
   }
   // where the player stands to talk to her, and to look
-  const talkSpot = () => bird.state === 'quiet' || bird.state === 'returning' ? H.at(H.chair[0] - 0.15, H.chair[1] - 0.8) : H.at(H.eyepiece[0] + 0.8, H.eyepiece[1] + 0.25);
+  const talkSpot = () => bird.state === 'quiet' || bird.state === 'returning' ? H.at(H.chair[0] + 0.4, H.chair[1] - 0.8) : H.at(H.herSpot[0] + 0.95, H.herSpot[1] + 0.3);
   const lookSpot = () => at(H.eyepiece);
   const telescopeTap = () => bird.state === 'scope' ? 'talk' : canLook() ? 'look' : 'capped';
 
-  return { bird, night, occ, perform, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
+  return { bird, night, occ, perform, talking: () => visit.time < talkUntil && !bird.move, hush() { talkUntil = -1; }, talk, answer, eyepiece, update, frame, action, targets, talkSpot, lookSpot, telescopeTap, toChair, canLook };
 }

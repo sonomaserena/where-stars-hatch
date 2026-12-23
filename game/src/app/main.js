@@ -536,7 +536,7 @@ function draw(f, dt = 1 / 60) {
   if (Bd.show) { P.bird.set(Bd.pos, Bd.quat); P.bird.play(Bd.clip, Bd.rate, P.birdSeen ? null : Bd.clip === 'Sit' ? 1 : null, P.birdSeen ? 0.25 : 0); }
   if (P.bird.live) {
     const lively = !reduced(), shown = TRY?.bird ? birdTry(performance.now() / 1000) : { act: Bd.act, cuffOut: Bd.cuffOut };
-    P.bird.live(dt, { lively, knitting: Bd.held === 'knit', act: birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut }) });
+    P.bird.live(dt, { lively, knitting: Bd.held === 'knit', act: birdPose(shown.act || undefined, { lively, cuffOut: shown.cuffOut, atScope: Bd.atScope }) });
     // her knitting or her book rests on her knees while both hands are at the cuff
     const k = P.bird.now.fix || 0, m = i => LAP.at.p[i] + (LAP.down.p[i] - LAP.at.p[i]) * k, r = i => LAP.at.q[i] + (LAP.down.q[i] - LAP.at.q[i]) * k, l = Math.hypot(r(0), r(1), r(2), r(3));
     for (const n of [P.knitting, P.book]) n.local([m(0), m(1), m(2)], [r(0) / l, r(1) / l, r(2) / l, r(3) / l]);

@@ -38,9 +38,10 @@ her.tint('skin', [0.12, 0.05, 0.03]);                     // a new dye, in linea
 - `game/src/core/acting.js` says what to do and when. `game/src/render/acting.js` moves the pieces. Take the faces from the character's own expression sheet.
 - **A pointing hand needs its thumb and curled fingers.** One finger rising from the middle of a mitten looks like a rude gesture.
 - **Lowered eyes turn cross easily.** Keep the lid's curve shallow and lift the inner ends of the brows.
+- **Check every gesture with its speech card up,** at a phone's size. The card covered the cuff while Mrs. Birdsong explained it.
 - **Look at a turned cuff from the side.** From the hand's end it's a doily.
 - The pieces with moving shapes can't be Draco-packed, because PlayCanvas drops the shapes. `weld.py` keeps them small.
 
 ## Checked so far
 
-The test page draws Mrs. Birdsong through this module with every compared pixel the same as the page Serena approved. In her own layer, a ball standing beside her isn't touched by her back light. She has been in the hosted game since December 22, 2026 (D-083), checked in a desktop browser at five times of day. Serena, in the game: "She's pretty good actually!" The faces, finger and cuff (D-084) are waiting for her look. A real phone's speed is unknown, and nobody has judged the tint.
+The test page draws Mrs. Birdsong through this module with every compared pixel the same as the page Serena approved. In her own layer, a ball standing beside her isn't touched by her back light. She has been in the hosted game since December 22, 2026 (D-083), checked in a desktop browser at five times of day. Serena, in the game: "She's pretty good actually!" Of the faces, finger and cuff (D-084): "She comes out well and the expressions and movements are noticeable." A real phone's speed is unknown, and nobody has judged the tint.

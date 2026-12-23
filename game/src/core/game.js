@@ -778,7 +778,8 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
     }
     if (dir) {
       if (cam.view === 'closer' || cam.view === 'look') cam.view = 'wander';
-      if (['frog', 'shake', 'admire', 'cushion', 'measure'].includes(cam.override)) cam.override = null;
+      if (['frog', 'shake', 'admire', 'cushion', 'measure', 'birdsong'].includes(cam.override)) cam.override = null;
+      birdsong.hush();
       player.tucking = false;
       turnToward(player.w, dir, dt * 7);
       if (player.gait === 'Walk' && mag >= JOG_ON) player.gait = 'Jog'; else if (player.gait === 'Jog' && mag < JOG_OFF) player.gait = 'Walk';
@@ -853,12 +854,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
       cam.heading = rotate(h, player.w.n, turn * Math.min(1, dt * 2.2));
     }
     if (cam.override === 'shake' && visit.time > shakeView.until) cam.override = null;
+    // Mrs. Birdsong talking: look past you at her, with her hands above the speech card
+    const telling = birdsong.talking() && player.mode === 'free' && !player.auto && cam.view === 'wander' && dist(player.w.n, birdsong.bird.n) < 4;
+    if (telling && !cam.override) { cam.override = 'birdsong'; talkSide = null; } else if (!telling && cam.override === 'birdsong') cam.override = null;
     cam.blend += ((cam.override ? 1 : 0) - cam.blend) * Math.min(1, dt * (reducedMotion ? 6 : cam.held === 'shake' ? 3.2 : 1.6));
     const follow = cameraPose({ n: player.w.n, f: player.w.f }, cam);
     let pose = follow;
     if (cam.blend > 0.001) {
       if (cam.override) cam.held = cam.override;
-      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : benchPose(), t = smooth(cam.blend);
+      const b = cam.held === 'frog' ? frogPose() : cam.held === 'shake' ? shakePose() : cam.held === 'admire' ? admirePose() : cam.held === 'cushion' ? cushionPose() : cam.held === 'measure' ? measurePose() : cam.held === 'birdsong' ? birdsongPose() : benchPose(), t = smooth(cam.blend);
       pose = { pos: v.lerp(follow.pos, b.pos, t), target: v.lerp(follow.target, b.target, t), up: v.norm(v.lerp(follow.up, b.up, t)) };
     }
     cam.lastPose = pose;
@@ -877,6 +881,15 @@ export function createGame({ garden, now = Date.now(), reducedMotion = false, se
   }
 
   // the three of them on the bench, seen from behind, with the pond and the lily beyond
+  // from her front, with you on the side away from her mended cuff and her raised finger. Further round and the telescope's
+  // legs cross her; standing at it, she's seen from the open side. Aimed at her feet, so she sits in the top third, over the card
+  let talkSide = null;
+  function birdsongPose() {
+    const n = birdsong.bird.n, f = birdsong.bird.f;
+    if (talkSide == null) { const a = signedAngle(f, tangent(v.sub(player.w.n, n), n), n); talkSide = birdsong.bird.clip === 'Sit' ? clamp(a + 0.5, -0.2, 0.5) : -0.75; }
+    const eye = v.norm(rotate(n, v.cross(n, rotate(f, n, talkSide)), 3.7 / RADIUS));
+    return { pos: surface(eye, 1.75), target: surface(n, -0.1), up: n };
+  }
   function benchPose() {
     const fr = D.frame, up = at(-0.6, 0.6);
     return { pos: place(fr, -0.8, 3.1, 5.3), target: place(fr, -0.95, 0.2, -0.6), up };

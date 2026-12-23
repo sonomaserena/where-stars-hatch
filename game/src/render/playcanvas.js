@@ -319,12 +319,13 @@ export function createRenderer(canvas) {
       // movements when she's knitting, and a blink every few seconds. lively: false when motion is reduced
       doll.live = (dt, { lively = true, knitting = false, act = null } = {}) => {
         if (!holder.enabled) { lapK = null; return; }
-        const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0);
+        const fresh = lapK == null, now = acts?.now || {}, away = Math.max(now.point || 0, now.fix || 0, now.knob || 0);
         const down = lap && doll.state.current === 'Sit' ? 1 : 0; lapK = lapK == null ? down : lapK + Math.max(-dt * 2.5, Math.min(dt * 1.6, down - lapK));
         if (lapK > 0) doll.hold(lap, lapK * lapK * (3 - 2 * lapK));
         if (lapK === 1 && knitting && lively && !away) { busy += dt; const on = Math.min(1, Math.max(0, Math.sin(busy * 0.45) * 3 + 1.6)); fore.forEach((b, i) => b.setLocalRotation(b.getLocalRotation().mul(turn.setFromAxisAngle(Vec3.RIGHT, on * 3.2 * Math.sin(busy * 7 + i * Math.PI))))); }
-        if (now.fix) doll.hold(poses.mend, now.fix); if (now.point) doll.hold(poses.point, now.point);
-        const to = free.includes(doll.state.current) ? 0 : 1; ease += Math.max(-dt * 3, Math.min(dt * 3, to - ease)); const k = armsIn * ease * ease * (3 - 2 * ease);
+        if (now.fix) doll.hold(poses.mend, now.fix); if (now.knob) { doll.hold(poses.knob, now.knob); if (now.knob === 1 && lively) { busy += dt; const h = e.findByName('Hand.L'); h.setLocalRotation(h.getLocalRotation().mul(turn.setFromAxisAngle(Vec3.UP, 9 * Math.sin(busy * 0.9)))); } }   // a hair at a time
+        if (now.point) doll.hold(poses.point, now.point);
+        const to = free.includes(doll.state.current) ? 0 : 1; ease += Math.max(-dt * 3, Math.min(dt * 3, to - ease)); const k = (1 - away) * armsIn * ease * ease * (3 - 2 * ease);
         for (const [b, s] of [[arm.L, -1], [arm.R, 1]]) if (b && k) b.setLocalRotation(turn.setFromAxisAngle(Vec3.BACK, s * k).mul(b.getLocalRotation()));
         if (lively && (blinkAt -= dt) < 0) { shut = 1; blinkAt = 2.4 + Math.random() * 3.2; }
         shut = Math.max(0, shut - dt / 0.24); const lid = Math.sin(Math.PI * shut) ** 2;

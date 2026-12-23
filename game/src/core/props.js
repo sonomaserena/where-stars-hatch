@@ -173,8 +173,9 @@ export const LAP = {
   at: { bone: 'Spine', p: [0, 0.137, 0.48], q: [0.061, 0, 0, 0.9981] },
   // set down on her knees while both hands are busy
   down: { p: [0, -0.075, 0.44], q: [-0.56, 0, 0, 0.8285] },
-  // her left arm up beside her face, and both hands at her turned cuff
-  poses: { point: { 'UpperArm.L': [-0.6093, -0.736, -0.2952, -0.0014], 'Forearm.L': [-0.2457, -0.1609, -0.6159, 0.7311], 'Hand.L': [0.2402, 0.0216, -0.0605, 0.9686] },
+  // her left arm up beside her face, her left hand up at the telescope, and both hands at her turned cuff
+  poses: { knob: { 'UpperArm.L': [-0.3577, -0.6576, -0.4719, -0.4658], 'Forearm.L': [-0.0602, -0.0497, -0.0752, 0.9941], 'Hand.L': [0.0244, 0.0209, 0.0079, 0.9995] },
+    point: { 'UpperArm.L': [-0.6093, -0.736, -0.2952, -0.0014], 'Forearm.L': [-0.2457, -0.1609, -0.6159, 0.7311], 'Hand.L': [0.2402, 0.0216, -0.0605, 0.9686] },
     mend: { 'UpperArm.L': [-0.5854, -0.333, -0.6011, -0.4303], 'Forearm.L': [-0.0934, -0.0274, -0.0249, 0.9949], 'Hand.L': [-0.4382, 0.0121, -0.0935, 0.8939], 'UpperArm.R': [-0.6606, 0.233, 0.6103, -0.3698], 'Forearm.R': [-0.0933, 0.0275, 0.0253, 0.9949], 'Hand.R': [-0.3997, -0.0097, 0.2621, 0.8783] } },
 };
 export function lapKnittingMesh() {

@@ -1,6 +1,6 @@
 // Moves the pieces act.py adds to a resident (asset-foundry/felt-yarn-character): brows, lids, mouth, a finger, a turned cuff,
 // and glasses that slide. What to do comes from core/acting.js. Their cloth and its numbers stay in felt-yarn.js.
-const LIDS = /^(Eye|Glint|Lashes|Lid)\.([LR])$/, BROW = /^Brow(?: thread)?\.([LR])$/, HANDS = { point: 4, finger: 5, curl: 11, fix: 2.2, cuff: 2.2, lens: 2.5 };
+const LIDS = /^(Eye|Glint|Lashes|Lid)\.([LR])$/, BROW = /^Brow(?: thread)?\.([LR])$/, HANDS = { point: 4, finger: 5, curl: 11, fix: 2.2, knob: 1.6, cuff: 2.2, lens: 2.5 };
 
 export function actor(entity, { Quat }) {
   const parts = {}; for (const r of entity.findComponents('render')) (parts[r.entity.name] ??= { e: r.entity, morphs: [] }).morphs.push(...r.meshInstances.filter(mi => mi.morphInstance).map(mi => ({ m: mi.morphInstance, has: new Set(mi.morphInstance.morph.targets.map(t => t.name)) })));

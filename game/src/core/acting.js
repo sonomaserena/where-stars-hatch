@@ -38,11 +38,12 @@ export const GESTURES = {
 const PAIRS = { browUp: 1, browDown: 1, browWorry: 1, browFlat: 1 };
 // everything render/acting.js needs for this moment. act: { face, gesture, t, talk } (talk: seconds of speech left).
 // lively: false when motion is reduced: the faces still change, the hands stay in her lap (Volume I)
-export function pose({ face = 'neutral', gesture = null, t = 0, talk = 0 } = {}, { lively = true, cuffOut = false } = {}) {
+export function pose({ face = 'neutral', gesture = null, t = 0, talk = 0 } = {}, { lively = true, cuffOut = false, atScope = false } = {}) {
   const g = lively && GESTURES[gesture], still = !g && GESTURES[gesture] ? GESTURES[gesture].face(1) : face;
   const out = { point: 0, finger: 0, curl: 3, fix: 0, cuff: 0, lens: 0, open: 0, ah: 0, pitch: 0, yaw: 0, roll: 0, ...(g ? g.hands(t) : {}) };
   for (const [k, v] of Object.entries(FACES[g ? g.face(t) : still] || {})) if (PAIRS[k]) { out[k + 'L'] = v; out[k + 'R'] = v; } else out[k] = v;
   if (cuffOut) out.cuff = 1;
+  out.knob = atScope && lively ? 1 : 0;   // one hand up at the brass while she finds something in the telescope
   out.pitch += 11.5 * out.lens; if (out.lens) out.up = Math.max(out.up || 0, out.lens);
   // small mouth shapes while she speaks, with rests between words
   if (lively && (talk > 0 || g && g.talks && t < 5)) { const w = Math.sin(t * 13) * 0.5 + Math.sin(t * 7.3 + 1) * 0.6; out.open = Math.max(out.open, Math.min(1, Math.max(0, w))); }
