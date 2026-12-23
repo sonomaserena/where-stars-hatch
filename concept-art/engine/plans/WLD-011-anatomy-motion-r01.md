@@ -1,6 +1,6 @@
 # WLD-011 — Ladybird anatomy and motion r01
 
-- Status: `approved` for rendering under founder continuation (2026-12-22, Sentinel_b0c7b562546c8191b7c168f8c7e5551c); artistic acceptance separate.
+- Status: `art-approved` by founder (2026-12-22, Sentinel_27293171754c8191a3680a11d62e3f23); production validation separate.
 - Assignment: WLD-011-anatomy-motion, required focus study, revision 1; no prior plan.
 - Output: `concept-art/environment/WLD-011-anatomy-motion-r01.png`.
 - Pinned source: `e43f021c6c1612001e61f47124cebcb06b0f5c8e`.
@@ -82,5 +82,12 @@ Concept art only; no live model/rig authority.
 
 ## Open items
 
-- Non-blocking: Founder artistic acceptance pending.
 - Non-blocking: Actual geometry, wing and foot clearance, rigging, motion timing, accessibility and gameplay require production validation.
+
+## Artistic acceptance
+
+Founder accepted 2026-12-22 (Sentinel_27293171754c8191a3680a11d62e3f23). Momo and independent Selvedge inspected exact final PNG and COL-023, COL-040, WLD-004 references; PASS after correction of stray glow, spot count and thoracic leg roots. Coral dome, charcoal spots, cocoa bead-eyed head, two antennae, matte abdomen without glow, three spots per detached cover and rear cover, six legs (three roots each side), two cream membranes, five motion poses, contact/release/return, day foliage and quiet static. Minor perspective spot shifts; detached covers and rear govern. Exact placement, geometry, articulation, motion, accessibility and gameplay remain unverified.
+
+- Accepted artwork: `concept-art/environment/WLD-011-anatomy-motion-r01.png`
+- SHA-256: `e4e01bc12a8051fa88d7f4252a06ba75752b5913951e3116ed36b32d5e23bacd`
+- Bytes: 2482118

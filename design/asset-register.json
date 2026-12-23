@@ -6804,12 +6804,15 @@
       "approach": "focus",
       "requirement": "required",
       "revision": 1,
-      "status": "plan-approved",
+      "status": "art-approved",
       "specification": "design/living-rhythm.md",
       "planPaths": [
         "concept-art/engine/plans/WLD-011-anatomy-motion-r01.md"
       ],
-      "note": "Founder continuation authorizes one focused plate; artistic acceptance pending."
+      "note": "Founder accepted 2026-12-22 (Sentinel_27293171754c8191a3680a11d62e3f23). Momo and independent Selvedge inspected exact final PNG and COL-023, COL-040, WLD-004 references; PASS after correction of stray glow, spot count and thoracic leg roots. Coral dome, charcoal spots, cocoa bead-eyed head, two antennae, matte abdomen without glow, three spots per detached cover and rear cover, six legs (three roots each side), two cream membranes, five motion poses, contact/release/return, day foliage and quiet static. Minor perspective spot shifts; detached covers and rear govern. Exact placement, geometry, articulation, motion, accessibility and gameplay remain unverified.",
+      "referencePaths": [
+        "concept-art/environment/WLD-011-anatomy-motion-r01.png"
+      ]
     },
     {
       "id": "WLD-012-anatomy-motion",
