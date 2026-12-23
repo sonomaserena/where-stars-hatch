@@ -52,3 +52,9 @@ for v in ('front', 'back', 'side'):
         dash(c, [(x, 17) for x in range(54, 148, 3)]); dash(c, [(100, y) for y in range(22, 70, 3)])
     save(c, a, f'assets/gardener/reference/CH-17-trousers-{v}.png', fill=.8)
 for who in ('angler', 'gardener'): json.dump({f: h for f, h in done.items() if who in f}, open(f'assets/{who}/reference/pieces.json', 'w'), indent=1)
+# the Mothkeeper's head and hair, larger, from the retake pictures: everything above mid-coat, so the sculpt's detail goes into her twists
+P = {v: cv2.imread(f'assets/mothkeeper/reference/CH-19-r02-{v}.png') for v in ('front', 'threequarter', 'side', 'back')}; done.clear()
+for v, i in P.items():
+    m = np.abs(i.astype(int) - CREAM).sum(2) > 60; xs = np.nonzero(m[:700].any(0))[0]; x = int(np.clip((xs.min() + xs.max()) / 2 - 420, 0, 1536 - 840)); c = i[60:900, x:x + 840].astype(float); fade = np.ones((840, 1, 1)); fade[790:] = 0
+    f = f'assets/mothkeeper/reference/CH-19-head-{v}.png'; cv2.imwrite(f, cv2.resize(c * fade + CREAM * (1 - fade), (1536, 1536), interpolation=cv2.INTER_CUBIC).clip(0, 255).astype(np.uint8)); done[f] = sha(f)
+json.dump(done, open('assets/mothkeeper/reference/pieces.json', 'w'), indent=1)

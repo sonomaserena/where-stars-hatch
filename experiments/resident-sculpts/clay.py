@@ -1,9 +1,10 @@
 """Quick clay sheet of a sculpt, and what is joined to what.
-blender -b --factory-startup -P experiments/resident-sculpts/clay.py -- model.glb out.jpg
-Prints the piece count, open edges and size. Views: front, three-quarter, side, back, and from below (gaps under hems and arms)."""
+blender -b --factory-startup -P experiments/resident-sculpts/clay.py -- model.glb out.jpg [head]
+Prints the piece count, open edges and size. Views: front, three-quarter, side, back, and from below (gaps under hems and arms).
+With head: the head alone, from the angles the turnaround sheets use, so hair and hats can be compared with the art."""
 import bpy, sys, math, json, os, numpy as np
 from mathutils import Vector
-src, out = sys.argv[sys.argv.index('--') + 1:][:2]
+src, out, *head = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=src)
 o = [x for x in bpy.data.objects if x.type == 'MESH'][0]; me = o.data
 co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
@@ -23,8 +24,9 @@ s.render.resolution_x = 560; s.render.resolution_y = 700; s.view_settings.view_t
 w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.9, .85, .78, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .55
 c = Vector((lo + hi) / 2); H = max(hi[2] - lo[2], (hi[0] - lo[0]) * 1.25); cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); s.collection.objects.link(cam); s.camera = cam; cam.data.type = 'ORTHO'; cam.data.ortho_scale = H * 1.05
 sun = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); s.collection.objects.link(sun); sun.data.energy = 3; sun.data.angle = .2
+if head: c.z = hi[2] - (hi[2] - lo[2]) * .24; cam.data.ortho_scale = (hi[2] - lo[2]) * .56
 row = []
-for az, el in ((0, 0), (40, 5), (90, 0), (180, 0), (20, -50)):
+for az, el in ((0, 0), (-35, 0), (-90, 0), (180, 0)) if head else ((0, 0), (40, 5), (90, 0), (180, 0), (20, -50)):
     az, el = math.radians(az), math.radians(el); d = Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
     cam.location = c + d * 6; cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler(); l = Vector((math.sin(az - .8), -math.cos(az - .8), .9 if el >= 0 else -.6)); sun.rotation_euler = (-l).to_track_quat('-Z', 'Y').to_euler()
     f = f'{out}.{len(row)}.png'; s.render.filepath = f; bpy.ops.render.render(write_still=True); i = bpy.data.images.load(f); q = np.empty(560 * 700 * 4, np.float32); i.pixels.foreach_get(q); row.append(q.reshape(700, 560, 4)); os.remove(f)
