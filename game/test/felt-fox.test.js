@@ -30,6 +30,16 @@ test('every pair stays an orange fox, and the second person has his bib', () => 
   assert.ok(pale(W).every((x, j) => Math.abs(x - pale(V)[j]) < 12), 'and so is the end of his tail');
 });
 
+test('you can see both people in him: the first person’s own colour runs through his curls and stitches their ear (D-097)', () => {
+  const V = curls(prepareCreature(bytes(), 'fox').felt()), venus = (a, b) => [{ shape: 'sprig', colour: a }, { shape: 'scallops', colour: b }];
+  const P = prepareCreature(bytes(), 'fox', look(LAV, PEACH, { venus: venus(LAV, PEACH), markings: [{ kind: 'crescent', colour: LAV }] })).felt(), W = curls(P);
+  for (const k of ['root', 'shape', 'lie']) assert.ok(Buffer.from(W[k].buffer).equals(Buffer.from(V[k].buffer)), 'the same curls in the same places: ' + k);
+  const lavender = w => { let n = 0; for (let i = 0; i < w.count; i++) if (w.tone[i * 4 + 2] > w.tone[i * 4 + 1] + 15) n++; return n / w.count; };
+  assert.equal(lavender(V), 0, 'none without charts'); assert.ok(lavender(W) > 0.25 && lavender(W) < 0.5, 'lavender curls: ' + lavender(W));
+  const Y = stitches(P); let left = 0, right = 0; for (let i = 0; i < Y.twist.length; i++) if (Y.col[i * 4 + 2] > Y.col[i * 4 + 1] + 15 && Y.pos[i * 3 + 1] > 1.7) { if (Y.pos[i * 3] > 0.2) left++; if (Y.pos[i * 3] < -0.2) right++; }
+  assert.ok(left > 80 && !right, `a lavender sprig in the first person’s ear only: ${left}, ${right}`);
+});
+
 test('his Budling is dressed just as before, whatever the Hatchling wears', () => {
   const { coat, tint } = BUDLINGS.fox; assert.equal(coat.base, '#D99258'); assert.equal(coat.tip, '#FFF3DF'); assert.equal(coat.eye, '#3b2f4a'); assert.deepEqual(tint, { base: ['A', 0.3], belly: ['B', 0.3], muzzle: ['B', 0.18], inner: ['B', 0.3], rim: ['A', 0.2] });
 });

@@ -100,7 +100,8 @@ Loose wool is costly: the axolotl has 34,000 fibres, thinned when she's small on
 
 ## What the fourth one taught us
 
-- Dye every animal in all four colours and look before going on. A strong coat with almost no blue in it goes pink with a drop of lavender. Ease off whatever the dye adds.
+- Dye every animal in all four colours and look before going on. A strong coat with almost no blue in it goes pink with a drop of lavender. Easing the dye off was the wrong cure: Serena couldn't see the lavender at all. Dye the coat only as far as the sheet does, and felt in some curls of the pure colour.
+- Ask of every couple: can you point to each person's colour without being told where it is? Look at all four animals in the same pair, side by side.
 - Where two colours of felt meet, store the distance to the edge in the model and let the wool's height rag the line. Painted edges look printed.
 - A tail is one straight chain of bones. Short, curled, swept and tucked in for a nap are all poses of it, so any two can blend.
 - Put two Moon marks on at once and look from the front. The petals sat on top of the crescent until a test said so.

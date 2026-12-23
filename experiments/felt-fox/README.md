@@ -8,6 +8,8 @@ In the game he's drawn by `game/src/render/felt-fox.js` and dressed and moved by
 
 ![His colours, his moves, and him in the garden](in-game.jpg)
 
+Serena couldn't see the first person's colour in the game, so his colours there changed the same day ([D-097](../../design/decisions.md#d-097--both-peoples-colours-show-on-the-felt-fox)): [both colours showing](both-colours.jpg). The colours in the picture above are the earlier ones.
+
 ![The CH-04 turnaround on the left, the model on the right](look.jpg)
 
 [Every face](faces.jpg), [the poses](poses.jpg) and [what the charts change](charts.jpg), each beside the sheet.

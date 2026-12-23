@@ -784,3 +784,13 @@ It doesn't authorize spending beyond Muse's subscription.
 - **Not done.** His faces aren't written into captions. An older fox is still the CH-34 Budling, exactly as before. The Foundry's measured clearance tests weren't run.
 - **To see him:** Test room, "Animal", then "Movement" for his four moves and "Face" for all fourteen.
 - **Weight.** About 336,000 triangles up close, against the bear's 332,000, thinned from further away. Not timed on a phone.
+
+## D-097 · Both people's colours show on the felt fox
+
+**December 23, 2026.** Serena, testing him in the game with Rowan's lavender and Wren's peach: "it doesn't seem the colors are on the fox hatchling the way it should be? I see no lavender for example." She was right. The charts were read correctly, but the first person's colour only leaned his coat, and D-096 had eased that lean until it couldn't be seen. **She hasn't seen the fix yet.**
+
+- **His coat is dyed as deeply as CH-04's painted colour pairs,** measured from the sheet for sage and lavender, and matched to them by eye for peach and butter.
+- **Half his orange curls are the first person's own colour,** felted in among the rest. The sheet doesn't show this. Its lavender fox is a dusty rose, and Serena asked to see lavender.
+- **Each ear is stitched in the colour of the person whose Venus it is.** Before, both were nearly the same orange, as the sheet draws them.
+- Without charts he is still the fox she accepted, to the byte. No curl moved. His mask, socks, nose and the end of his tail stay his own.
+- **The bear is nearly as shy with the first person's colour.** Serena accepted him as he is, so he is unchanged unless she asks. The bunny and the axolotl show both colours plainly.
